@@ -23,6 +23,7 @@ namespace AppDRO
         private bool _clickprocess;
         private Edl256.cmBaseINPC _oEntity;
 
+        EdlDRO.Trazabilidad.rgTransacErr objReg;
         List<SntDRO.dgTransmission> objTrans = new List<SntDRO.dgTransmission>();
         public cnRegsTransacErr()
         {
@@ -32,8 +33,8 @@ namespace AppDRO
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            dtgParent.ItemsSource = obj.Detail;
+            objReg = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
+            dtgParent.ItemsSource = objReg.Detail;
         }
 
         #region OnLoaded
@@ -53,10 +54,9 @@ namespace AppDRO
                 {
                     ValEntity(_oEntity);
                 }
-                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-                obj.Doc = "  ";
-                obj.FindType = " ";
-                obj.ProcType = "R";
+                objReg.Doc = "  ";
+                objReg.FindType = " ";
+                objReg.ProcType = "R";
                 _clickprocess = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -81,8 +81,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            var Query = obj.Detail.Where(x => x.Process).ToList();
+            var Query = objReg.Detail.Where(x => x.Process).ToList();
             if (Query == null || Query.Count == 0)
                 RetVal = "NO HA SELECCIONADO NINGUNA SERIE PARA PROCESAR";
             return RetVal;
@@ -96,29 +95,28 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
                 pgbUpdate(5);
-                foreach (SntDRO.dgTransmission item in obj.Detail.Where(x => x.Process).ToList())
+                foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process).ToList())
                 {
-                    item.State = obj.ProcType;
-                    item.Note = obj.Note;
+                    item.State = objReg.ProcType;
+                    item.Note = objReg.Note;
                 }
                 BrlDRO.Trazabilidad.brRegTransacErr oBrl = new BrlDRO.Trazabilidad.brRegTransacErr();
-                if (obj.ProcType == "R")
+                if (objReg.ProcType == "R")
                 {
-                    foreach (SntDRO.dgTransmission item in obj.Detail.Where(x => x.Process).ToList())
+                    foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process).ToList())
                     {
                         objTrans.Clear();
                         objTrans.Add(item);
-                        Transmission(obj.ProcType);
+                        Transmission(objReg.ProcType);
                     }
                 }
                 else
                 {
-                    oBrl.UpdData(obj.Detail, Wpf256.bcApplication._UserLog);
+                    oBrl.UpdData(objReg.Detail, Wpf256.bcApplication._UserLog);
                 }
                 pgbEnd();
-                ErrMsg = obj.SumQtyErr > 0 ? "ERRORES" : "";
+                ErrMsg = objReg.SumQtyErr > 0 ? "ERRORES" : "";
             }
             catch (Exception exCmd)
             {
@@ -137,10 +135,9 @@ namespace AppDRO
                 {
                     SntDRO.brTransUpd oBrl = new SntDRO.brTransUpd();
                     oBrl.InfData(ProcType, objTrans, Wpf256.bcApplication.AppTesting, Wpf256.bcApplication._UserLog);
-                    EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
                     for (int i = 0; i < objTrans.Count; i++)
                     {
-                        obj.Detail.Where(x => x.Doc == objTrans[i].Doc &
+                        objReg.Detail.Where(x => x.Doc == objTrans[i].Doc &
                             x.DocID == objTrans[i].DocID &
                             x.SerialID == objTrans[i].SerialID)
                             .Update(x => x.InfTransNum = objTrans[i].InfTransNum)
@@ -158,9 +155,8 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            if (obj.Doc == "  " & obj.DocNum == 0 & obj.SAgentID == 0 & obj.PAgentID == 0 &
-                obj.ProductID == 0 & obj.SerialID == 0 & obj.TransNum == 0 & obj.ErrorID == 0)
+            if (objReg.Doc == "  " & objReg.DocNum == 0 & objReg.SAgentID == 0 & objReg.PAgentID == 0 &
+                objReg.ProductID == 0 & objReg.SerialID == 0 & objReg.TransNum == 0 & objReg.ErrorID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("NO SE HA ESPECIFICADO NINGUN PARAMETRO DE BUSQUEDA");
             }
@@ -171,9 +167,9 @@ namespace AppDRO
                 {
                     pgbBegin(3);
                     pgbUpdate(1);
-                    oBrl.GetData(obj, Wpf256.bcApplication._UserLog);
+                    oBrl.GetData(objReg, Wpf256.bcApplication._UserLog);
                     pgbUpdate(2);
-                    if (obj.Detail.Count == 0)
+                    if (objReg.Detail.Count == 0)
                     {
                         pgbEnd();
                         Wpf256.CustomControls.TaskDialog.Show("NO SE HA ENCONTRADO NINGUN REGISTRO");
@@ -208,7 +204,6 @@ namespace AppDRO
         #region dtgParent_MouseDoubleClick
         private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
             #region control
             //solo permite el doble click sobre las filas del grid principal
             //impide que se consideren los dobleclik sobre las filas de las
@@ -235,7 +230,7 @@ namespace AppDRO
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (columnHeader.DisplayIndex == 3)
                 {
-                    obj.Detail.Update(x => x.Process = _clickprocess).ToList();
+                    objReg.Detail.Update(x => x.Process = _clickprocess).ToList();
                     _clickprocess = !_clickprocess;
                 }
             }
@@ -255,19 +250,18 @@ namespace AppDRO
         #region dtgParent_RowDetailsVisibilityChanged
         private void dtgParent_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
             if (dtgParent.SelectedIndex != -1)
             {
-                int DocID = obj.Detail[dtgParent.SelectedIndex].DocID;
-                int SerialID = obj.Detail[dtgParent.SelectedIndex].SerialID;
-                string Flag = obj.Detail[dtgParent.SelectedIndex].Flag;
-                var Query = obj.Detail.Where(x => x.DocID == DocID & x.SerialID == SerialID).ToList();
+                int DocID = objReg.Detail[dtgParent.SelectedIndex].DocID;
+                int SerialID = objReg.Detail[dtgParent.SelectedIndex].SerialID;
+                string Flag = objReg.Detail[dtgParent.SelectedIndex].Flag;
+                var Query = objReg.Detail.Where(x => x.DocID == DocID & x.SerialID == SerialID).ToList();
                 foreach (DataGrid dtg in Wpf256.ControlsHelper.FindLogicalChildren<DataGrid>(e.DetailsElement))
                 {
                     dtg.ItemsSource = Query;
                     if (dtg.Name == "dtgErrorDetail3")
                     {
-                        dtg.Visibility = Flag=="red" ? Visibility.Visible : Visibility.Collapsed;
+                        dtg.Visibility = Flag == "red" ? Visibility.Visible : Visibility.Collapsed;
                     }
                 }
             }
@@ -284,33 +278,32 @@ namespace AppDRO
             try
             {
                 _oEntity = oEntity;
-                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-                switch (obj.FiltType)
+                switch (objReg.FiltType)
                 {
                     case 2:
                         EdlDRO.cmPAgent oPAgent = (EdlDRO.cmPAgent)oEntity;
                         if (oPAgent.Name != null)
                         {
-                            obj.PAgentID = oPAgent.AgentID;
-                            obj.Cuit = oPAgent.Cuit;
-                            obj.Gln = oPAgent.Gln;
-                            obj.ATypeID = oPAgent.ATypeID;
+                            objReg.PAgentID = oPAgent.AgentID;
+                            objReg.Cuit = oPAgent.Cuit;
+                            objReg.Gln = oPAgent.Gln;
+                            objReg.ATypeID = oPAgent.ATypeID;
                         }
                         else
                         {
-                            obj.SAgentID = 0;
-                            obj.PAgentID = 0;
+                            objReg.SAgentID = 0;
+                            objReg.PAgentID = 0;
                         }
                         break;
                     case 3:
                         EdlDRO.cmProduct oProduct = (EdlDRO.cmProduct)oEntity;
                         if (oProduct.Name != null)
                         {
-                            obj.Gtin = oProduct.Gtin;
+                            objReg.Gtin = oProduct.Gtin;
                         }
                         else
                         {
-                            obj.Gtin = "";
+                            objReg.Gtin = "";
                         }
                         break;
                     case 4:
@@ -319,15 +312,15 @@ namespace AppDRO
                         EdlDRO.cmSAgent oSAgent = (EdlDRO.cmSAgent)oEntity;
                         if (oSAgent.Name != null)
                         {
-                            obj.SAgentID = oSAgent.AgentID;
-                            obj.Cuit = oSAgent.Cuit;
-                            obj.Gln = oSAgent.Gln;
-                            obj.ATypeID = oSAgent.ATypeID;
+                            objReg.SAgentID = oSAgent.AgentID;
+                            objReg.Cuit = oSAgent.Cuit;
+                            objReg.Gln = oSAgent.Gln;
+                            objReg.ATypeID = oSAgent.ATypeID;
                         }
                         else
                         {
-                            obj.SAgentID = 0;
-                            obj.PAgentID = 0;
+                            objReg.SAgentID = 0;
+                            objReg.PAgentID = 0;
                         }
                         break;
                 }
@@ -342,11 +335,18 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-                Customers.Visibility = obj.FiltType < 2 ? Visibility.Visible : Visibility.Collapsed;
-                Suppliers.Visibility = obj.FiltType == 2 ? Visibility.Visible : Visibility.Collapsed;
-                Products.Visibility = obj.FiltType == 3 ? Visibility.Visible : Visibility.Collapsed;
-                ProdSerials.Visibility = obj.FiltType == 4 ? Visibility.Visible : Visibility.Collapsed;
+                objReg.SAgentID = 0;
+                objReg.PAgentID = 0;
+                objReg.ProductID = 0;
+                objReg.SerialID = 0;
+                //EdlDRO.cmPAgent oPAgent = (EdlDRO.cmPAgent)this.oEntity;
+                //if (oPAgent.Name != null)
+                //{
+                //}
+                Customers.Visibility = objReg.FiltType < 2 ? Visibility.Visible : Visibility.Collapsed;
+                Suppliers.Visibility = objReg.FiltType == 2 ? Visibility.Visible : Visibility.Collapsed;
+                Products.Visibility = objReg.FiltType == 3 ? Visibility.Visible : Visibility.Collapsed;
+                ProdSerials.Visibility = objReg.FiltType == 4 ? Visibility.Visible : Visibility.Collapsed;
             }
             catch { }
         }
@@ -354,7 +354,7 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
+
         }
     }
 }

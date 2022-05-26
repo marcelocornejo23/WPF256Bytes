@@ -22,7 +22,7 @@ As
 		a.Cuit,a.ivaid,IvaName=isnull(d.Name,''),
 		a.ATypeID,a.Gln,ATypeName=isnull(c.Name,''),
 		GlnActive=case when a.active=0 or a.Enabled=0 then 0 
-			when a.SNTDateBaja is not null and a.SNTDateBaja<=getdate() 
+			when isnull(a.SNTDateBaja,'20010101')>'20010101' and a.SNTDateBaja<=getdate() 
 			then 0 else 1 end,
 		a.ExcepCompras,a.ExcepVentas,a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja,
 		Compras=case when a.ExcepCompras=1 then 1 else isnull(c.Compras,0) end,

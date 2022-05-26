@@ -31,7 +31,21 @@ namespace EdlDRO.Trazabilidad
         public int FiltType
         {
             get { return _filttype; }
-            set { _filttype = value; RaisePropertyChanged("FiltType"); }
+            set
+            {
+                _filttype = value; RaisePropertyChanged("FiltType");
+                if (FiltType == 0)
+                {
+                    SAgentID = 0;
+                    PAgentID = 0;
+                    ProductID = 0;
+                    SerialID = 0;
+                    RaisePropertyChanged("SAgentID");
+                    RaisePropertyChanged("PAgentID");
+                    RaisePropertyChanged("ProductID");
+                    RaisePropertyChanged("SerialID");
+                }
+            }
         }
         public string FindType
         {

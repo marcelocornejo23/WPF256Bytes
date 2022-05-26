@@ -43,16 +43,16 @@
             Style="{DynamicResource ButtonStyle}"/>
        
 
-        <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="2" Margin="10,10,10,0"
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="2" Margin="10,10,10,0"
             Width="1070" Height="480" CanUserAddRows="False" IsReadOnly="True"
-            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
-            Style="{DynamicResource DataGridStyle}">
+            RowStyle="{StaticResource DataGridRowInfoStyle}"
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding gtin}" Header="GTIN" Width="90"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding descripcion}" Header="PRODUCTO" Width="296"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding presentacion}" Header="PRESENTACION" Width="370"
+                <DataGridTextColumn Binding="{Binding presentacion}" Header="PRESENTACION" Width="358"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding unidades}" Header="UNIDADES" Width="57"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -84,7 +84,7 @@
                     </Grid>                    
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
     </Grid>
 </ui:cnRegs>
  

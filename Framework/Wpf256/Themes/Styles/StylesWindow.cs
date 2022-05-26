@@ -42,11 +42,51 @@ namespace Wpf256
                     if (bcApplication._OpenForms > 1)
                         openforms = "Existen " + bcApplication._OpenForms.ToString() + " Formularios Abiertos";
                     if (Wpf256.CustomControls.TaskDialog.ShowNoYes(openforms, "Esta Seguro que Desea Abandonar la Aplicacion") == MessageBoxResult.Yes)
+                    {
+                        WindowClose(sender);
                         window.Close();
+                    }
                 }
-                else window.Close();
+                else
+                {
+                    WindowClose(sender);
+                    window.Close();
+                }
             }
-            else window.Close();
+            else
+            {
+                WindowClose(sender);
+                window.Close();
+            }
+        }
+
+        private void WindowClose(object sender)
+        {
+            var window = (Window)((FrameworkElement)sender).TemplatedParent;
+            Wpf256.bcMainWindow Win = (Wpf256.bcMainWindow)window;
+            if (Win != null)
+            {
+                var Men = (Wpf256.ucMenuTop)Win.FindName("ucMainMenu");
+                if (Men != null)
+                {
+                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                    if (Con != null)
+                    {
+                        for (int i = 0; i < Con.Children.Count; i++)
+                        {
+                            Wpf256.MdiChild mdi = Con.Children[i];
+                            if (mdi is MdiForm)
+                            {
+                                foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(mdi))
+                                {
+                                    cnp.Cancel();
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
         private void CloseWindow(object sender, RoutedEventArgs e)
         {
@@ -99,7 +139,6 @@ namespace Wpf256
                 window.DragMove();
             }
         }
-
         private void OnWindowSizeChanged(object sender, SizeChangedEventArgs e)
         {
             try
@@ -142,7 +181,6 @@ namespace Wpf256
             }
             catch { }
         }
-
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
         {
             var window = (Window)((FrameworkElement)sender).TemplatedParent;
@@ -156,11 +194,11 @@ namespace Wpf256
                     iconcomp.Visibility = Visibility.Hidden;
                 }
                 CustomControls.ccCboScreenResolutions cbo = (CustomControls.ccCboScreenResolutions)window.Template.FindName("cboScreenResolutions", window);
-                if(cbo!=null) cbo.Visibility = Visibility.Hidden;
+                if (cbo != null) cbo.Visibility = Visibility.Hidden;
                 TextBlock txt = (TextBlock)window.Template.FindName("TitleWindow", window);
                 txt.Margin = new Thickness(35, 5, 0, 0);
                 Button btn = (Button)window.Template.FindName("btnLoc", window);
-                if(btn!=null) btn.Visibility = Visibility.Collapsed;
+                if (btn != null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnMin", window);
                 if (btn != null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnMax", window);
@@ -168,7 +206,7 @@ namespace Wpf256
                 btn = (Button)window.Template.FindName("btnKeys", window);
                 if (btn != null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnClo", window);
-                if (btn != null) btn.Visibility = window.Title == "Combinaciones de Teclas" ? Visibility.Visible: Visibility.Collapsed;
+                if (btn != null) btn.Visibility = window.Title == "Combinaciones de Teclas" ? Visibility.Visible : Visibility.Collapsed;
             }
             // Update constraints.
             UpdateWindowConstraints(window);
@@ -184,8 +222,6 @@ namespace Wpf256
             //wr.addResizerLeftDown((Rectangle)window.Template.FindName("bottomLeftSizeGrip", window));
             //wr.addResizerRightDown((Rectangle)window.Template.FindName("bottomRightSizeGrip", window));
         }
-
-
         private void OnBorderMouseMove(object sender, MouseEventArgs e)
         {
             var window = (Window)((FrameworkElement)sender).TemplatedParent;
@@ -211,7 +247,6 @@ namespace Wpf256
                 }
             }
         }
-
         private void UpdateWindowConstraints(Window window)
         {
             if (window != null)
@@ -220,7 +255,7 @@ namespace Wpf256
                 GridLength borderWidth = (GridLength)window.FindResource("BorderWidth");
                 if (borderWidth != null)
                 {
-                    if(bcApplication.ScreenWorkAreaHeight==0)
+                    if (bcApplication.ScreenWorkAreaHeight == 0)
                     {
                         bcApplication.ScreenWorkAreaHeight = SystemParameters.WorkArea.Height;
                         bcApplication.ScreenWorkAreaWidth = SystemParameters.WorkArea.Width;

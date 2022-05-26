@@ -95,11 +95,11 @@
             lblWidth="50" cntMargin="865,0,0,0"
             Style="{DynamicResource wpfDateStyle}"/>
 
-        <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="3" Margin="10,10,10,0"
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3" Margin="10,10,10,0"
             Width="1070" Height="460" CanUserAddRows="False" 
-            MouseDoubleClick="dtgDetail_MouseDoubleClick"
-            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
-            Style="{DynamicResource DataGridStyle}">
+            MouseDoubleClick="dtgDetail_MouseDoubleClick" IsReadOnly="True"
+            RowStyle="{StaticResource DataGridRowInfoStyle}"
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding _id_transaccion}" 
                     Header="TRANSACCION" Width="120" IsReadOnly="True"
@@ -117,7 +117,7 @@
                     Header="FACTURA" Width="100" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding _nombre}" 
-                    Header="PRODUCTO" Width="220" IsReadOnly="True"
+                    Header="PRODUCTO" Width="208" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding _gtin}" 
                     Header="GTIN" Width="90" IsReadOnly="True"
@@ -157,7 +157,7 @@
                     </Grid>                    
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
     </Grid>
 </ui:cnRegs>
  

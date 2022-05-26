@@ -49,16 +49,16 @@
             cntMargin="1008,5,10,0" valBinding="True"
             Style="{DynamicResource LbtTextBlockStyle}"/>        
 
-        <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="2" Margin="10,10,10,0"
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="2" Margin="10,10,10,0"
             Width="1070" Height="480" CanUserAddRows="False" IsReadOnly="True"
-            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
-            Style="{DynamicResource DataGridStyle}">
+            RowStyle="{StaticResource DataGridRowInfoStyle}"
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding gln}" Header="GLN" Width="85"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding cuit}" Header="CUIT" Width="75"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding nombre_tipo_agente}" Header="TIPO DE AGENTE" Width="220"
+                <DataGridTextColumn Binding="{Binding nombre_tipo_agente}" Header="TIPO DE AGENTE" Width="208"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding razon_social}" Header="DESCRIPCION" Width="447"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -97,7 +97,7 @@
                     </Grid>                    
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
     </Grid>
 </ui:cnRegs>
  
