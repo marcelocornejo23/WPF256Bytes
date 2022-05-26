@@ -460,6 +460,58 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [pur].[uspGetSuppliersDro]
+(
+	@SearchText varchar(100),@SearchByID bit,
+	@UserLog varchar(20)
+)
+As
+--Exec pur.uspGetSuppliers '',0,'marcelo'
+--Exec pur.uspGetSuppliers 'L',0,'marcelo'
+--Exec pur.uspGetSuppliers '43',0,'marcelo'
+--Exec pur.uspGetSuppliers '30583783519',0,'marcelo'
+Begin
+	Begin Try
+		Set @SearchByID=IsNumeric(@SearchText)
+		If @SearchByID=0
+			Select a.SupplierID,a.Name,b.provcode,
+				cityname=b.name,a.active,a.phone,a.cuit
+				From [pur].[vSuppliers] a
+				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+				Where a.Enabled=1 and (@SearchText='' 
+					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+					and a.InvTypeID=1
+		Else
+			Begin
+				If Len(@SearchText)<6
+					Select a.SupplierID,a.Name,b.provcode,
+						cityname=b.name,a.active,a.phone,a.cuit
+						From [pur].[vSuppliers] a
+						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+						Where Convert(int,@SearchText)=a.SupplierID
+							and a.Enabled=1
+							and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+							and a.InvTypeID=1
+				Else
+					Select a.SupplierID,a.Name,b.provcode,
+						cityname=b.name,a.active,a.phone,a.cuit
+						From [pur].[vSuppliers] a
+						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+						Where (Len(@SearchText)=11 and a.Cuit=@SearchText)
+							and a.Enabled=1
+							and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+							and a.InvTypeID=1
+			End
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+
+End	
+GO
 
 
 

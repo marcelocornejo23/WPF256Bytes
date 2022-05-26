@@ -664,6 +664,35 @@ namespace BrlDRO
             return oEntity;
         }
         #endregion
+
+
+        #region GetList
+        public List<EdlERP.enSupplier> GetList(string SearchText, bool SearchByID, string UserLog)
+        {
+            List<EdlERP.enSupplier> oEntities = new List<EdlERP.enSupplier>();
+            try
+            {
+                DalDRO.daDocSuppliers oDal = new DalDRO.daDocSuppliers();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enSupplier oEntity = new EdlERP.enSupplier();
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.Phone = dr["Phone"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }
 
