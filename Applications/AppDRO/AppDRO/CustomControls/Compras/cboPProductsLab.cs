@@ -43,7 +43,7 @@ namespace AppDRO
                 }
                 if (ValidMsg == "")
                 {
-                    var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                    var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
                     foreach (EdlDRO.enProduct oEntity in SortedList)
                     {
                         _oItems.Add(new Edl256.edComboBox()

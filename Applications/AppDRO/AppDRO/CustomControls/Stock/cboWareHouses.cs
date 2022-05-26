@@ -74,16 +74,16 @@ namespace AppDRO
                     switch (objParent.DocTyp)
                     {
                         case "AN":
-                            if (oEntity.WarehID == 13) IsValid = false;
+                            if (oEntity.WarehID == 11) IsValid = false;
                             break;
                         case "AP":
-                            if (oEntity.WarehID != 13) IsValid = false;
+                            if (oEntity.WarehID != 11) IsValid = false;
                             break;
                         case "OT":
-                            if (oEntity.WarehID == 12) IsValid = false;
+                            if (oEntity.WarehID == 10) IsValid = false;
                             break;
                         case "OD":
-                            if (oEntity.WarehID == 11) IsValid = false;
+                            if (oEntity.WarehID == 9) IsValid = false;
                             break;
                     }
                     if (IsValid)

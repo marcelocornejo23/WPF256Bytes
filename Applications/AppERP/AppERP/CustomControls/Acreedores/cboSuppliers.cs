@@ -26,7 +26,7 @@ namespace AppERP
                     val.SearchByID = true;
                     val._oItems.Clear();
                     List<EdlERP.enSupplier> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                    val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    val._oItems.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).Select(y => new Edl256.edComboBox
                     {
                         IdInt = y.SupplierID,
                         Name = y.Name.ToString(),
@@ -104,7 +104,7 @@ namespace AppERP
             try
             {
                 List<EdlERP.enSupplier> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
                 foreach (EdlERP.enSupplier oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

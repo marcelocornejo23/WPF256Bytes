@@ -50,7 +50,7 @@ namespace AppDRO
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
                         int LaboratoryID = 0;
-                        List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID, 
+                        List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID,
                             val.SearchText, Wpf256.bcApplication._UserLog);
                         foreach (EdlDRO.enProduct oEntity in oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail))
                         {
@@ -101,7 +101,7 @@ namespace AppDRO
                 EdlDRO.cmDroDocs ent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
                 int LaboratoryID = ent.LaboratoryID;
                 List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID, SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
@@ -182,9 +182,9 @@ namespace AppDRO
             try
             {
                 int LaboratoryID = 0;
-                List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID,  
+                List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID,
                     SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
@@ -221,7 +221,7 @@ namespace AppDRO
         public override void ValueChanged()
         {
             EdlERP.dgEntityGroup obj = (EdlERP.dgEntityGroup)dgParent.Items[dgParent.SelectedIndex];
-            obj.EntityName = oEntity.ValStr1.Trim()+" "+ oEntity.ValStr2.Trim();
+            obj.EntityName = oEntity.ValStr1.Trim() + " " + oEntity.ValStr2.Trim();
         }
         #endregion
     }

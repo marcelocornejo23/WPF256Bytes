@@ -433,7 +433,7 @@ namespace EdlDRO.Ventas
                 case "WarehID":
                     if (WarehID > 0)
                     {
-                        if (WarehID == 7 || WarehID == 8)
+                        if (WarehID == 5 || WarehID == 6)
                         {
                             // distribucion y automatico
                         }

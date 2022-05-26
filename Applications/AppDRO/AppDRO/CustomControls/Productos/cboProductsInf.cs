@@ -38,7 +38,7 @@ namespace AppDRO
                 try
                 {
                     List<EdlDRO.AlfaBeta.enDrug> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
-                    var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                    var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
                     foreach (EdlDRO.AlfaBeta.enDrug oEntity in SortedList)
                     {
                         _oItems.Add(new Edl256.edComboBox()
@@ -112,7 +112,7 @@ namespace AppDRO
         #region AddItems
         private void AddItems(List<EdlDRO.enProductInf> oEntities)
         {
-            var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+            var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
             foreach (EdlDRO.enProductInf oEntity in SortedList)
             {
                 _oItems.Add(new Edl256.edComboBox()
@@ -404,7 +404,7 @@ namespace AppDRO
         #region AddItems
         private void AddItems(List<EdlDRO.enProductInf> oEntities)
         {
-            var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+            var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
             foreach (EdlDRO.enProductInf oEntity in SortedList)
             {
                 _oItems.Add(new Edl256.edComboBox()

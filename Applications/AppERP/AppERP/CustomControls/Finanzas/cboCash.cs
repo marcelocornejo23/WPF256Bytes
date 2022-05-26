@@ -26,7 +26,7 @@ namespace AppERP
                     val.SearchByID = true;
                     val._oItems.Clear();
                     List<EdlERP.enCash> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                    val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    val._oItems.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).Select(y => new Edl256.edComboBox
                     {
                         IdInt = y.CashID,
                         Name = y.Name.ToString(),
@@ -62,7 +62,7 @@ namespace AppERP
                 if (val != null)
                 {
                     List<EdlERP.enCash> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                    val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    val._oItems.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).Select(y => new Edl256.edComboBox
                     {
                         IdInt = y.CashID,
                         Name = y.Name.ToString(),

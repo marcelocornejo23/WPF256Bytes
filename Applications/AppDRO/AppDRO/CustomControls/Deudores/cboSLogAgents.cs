@@ -108,7 +108,7 @@ namespace AppDRO
             try
             {
                 List<EdlDRO.enAgent> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.AgentName).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.AgentName).ToList();
                 foreach (EdlDRO.enAgent oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

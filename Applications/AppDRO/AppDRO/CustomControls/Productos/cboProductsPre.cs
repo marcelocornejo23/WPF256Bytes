@@ -33,7 +33,7 @@ namespace AppDRO
             {
                 EdlDRO.Ventas.cmRegPricesCust objReg = (EdlDRO.Ventas.cmRegPricesCust)ucParent._oEntContext;
                 List<EdlDRO.Ventas.dgProductPricesCust> oEntities = oBrl.GetProductsPre(objReg.CustomerID, SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.Ventas.dgProductPricesCust oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

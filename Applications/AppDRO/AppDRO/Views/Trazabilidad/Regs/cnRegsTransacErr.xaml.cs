@@ -335,14 +335,11 @@ namespace AppDRO
         {
             try
             {
+                objReg.AgentID = 0;
                 objReg.SAgentID = 0;
                 objReg.PAgentID = 0;
                 objReg.ProductID = 0;
                 objReg.SerialID = 0;
-                //EdlDRO.cmPAgent oPAgent = (EdlDRO.cmPAgent)this.oEntity;
-                //if (oPAgent.Name != null)
-                //{
-                //}
                 Customers.Visibility = objReg.FiltType < 2 ? Visibility.Visible : Visibility.Collapsed;
                 Suppliers.Visibility = objReg.FiltType == 2 ? Visibility.Visible : Visibility.Collapsed;
                 Products.Visibility = objReg.FiltType == 3 ? Visibility.Visible : Visibility.Collapsed;

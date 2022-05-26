@@ -71,25 +71,25 @@ namespace AppDRO
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "AN":
-                                    if (oEntities[0].WarehID == 13)
+                                    if (oEntities[0].WarehID == 11)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "YA PERTENECE AL DEPOSITO DE FALTANTES" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "AP":
-                                    if (oEntities[0].WarehID != 13)
+                                    if (oEntities[0].WarehID != 11)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "NO PERTENECE AL DEPOSITO DE FALTANTES" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "OT":
-                                    if (oEntities[0].WarehID == 12)
+                                    if (oEntities[0].WarehID == 10)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "YA PERTENECE AL DEPOSITO DE DESTRUCCION" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "OD":
-                                    if (oEntities[0].WarehID == 11)
+                                    if (oEntities[0].WarehID == 9)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "YA PERTENECE AL DEPOSITO DE DEVOLUCIONES A PROVEEDORES" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
@@ -107,7 +107,7 @@ namespace AppDRO
                 }
                 if (ValidMsg == "")
                 {
-                    var SortedList = oEntities.OrderBy(x => x.ProductName).ToList();
+                    var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.ProductName).ToList();
                     foreach (EdlDRO.dgProdSerDetail oEntity in SortedList)
                     {
                         _oItems.Add(new Edl256.edComboBox()
@@ -267,7 +267,7 @@ namespace AppDRO
                 }
                 if (String.IsNullOrEmpty(ValidMsg))
                 {
-                    var SortedList = oEntities.OrderBy(x => x.ProductName).ToList();
+                    var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.ProductName).ToList();
                     foreach (EdlDRO.dgProdSerDetail oEntity in SortedList)
                     {
                         _oItems.Add(new Edl256.edComboBox()

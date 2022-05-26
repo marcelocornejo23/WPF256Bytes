@@ -25,7 +25,7 @@ namespace AppDRO
                 }
                 List<EdlDRO.enProduct> oEntities = oBrl.GetProductsFox(LaboratoryID, DrugID,
                     SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
@@ -88,7 +88,7 @@ namespace AppDRO
                 }
                 List<EdlDRO.enProduct> oEntities = oBrl.GetProductsHos(LaboratoryID, DrugID,
                     SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail).ToList();
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

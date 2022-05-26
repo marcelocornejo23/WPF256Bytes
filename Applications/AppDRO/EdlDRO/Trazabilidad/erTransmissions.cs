@@ -16,6 +16,7 @@ namespace EdlDRO.Trazabilidad
         private int _docpto;
         private int _docnum;
         private long _transnum;
+        private int _agentid;
         private int _sagentid;
         private int _pagentid;
         private string _cuit;
@@ -36,10 +37,12 @@ namespace EdlDRO.Trazabilidad
                 _filttype = value; RaisePropertyChanged("FiltType");
                 if (FiltType == 0)
                 {
+                    AgentID = 0;
                     SAgentID = 0;
                     PAgentID = 0;
                     ProductID = 0;
                     SerialID = 0;
+                    RaisePropertyChanged("AgentID");
                     RaisePropertyChanged("SAgentID");
                     RaisePropertyChanged("PAgentID");
                     RaisePropertyChanged("ProductID");
@@ -76,6 +79,11 @@ namespace EdlDRO.Trazabilidad
         {
             get { return _transnum; }
             set { _transnum = value; RaisePropertyChanged("TransNum"); }
+        }
+        public int AgentID
+        {
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
         public int SAgentID
         {
