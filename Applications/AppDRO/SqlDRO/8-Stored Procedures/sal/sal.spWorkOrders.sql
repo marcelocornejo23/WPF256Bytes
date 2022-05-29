@@ -316,7 +316,7 @@ Begin
 						ExpDate=substring(convert(nvarchar(MAX),VtoDate,12),1,4),
 						SerieLength,UnitItem,row_number() over(partition by ProductID
 						Order By ProductID,BatchID) as rn
-						From [pro].[vProdSerials] 
+						From [pro].[vProdSerials] Where Active=1
 						Group By ProductID,BatchID,StockID,WarehID,SerialID,
 							BatchName,VtoDate,Active,TraceCode,LabelCode,
 							SerieLength,UnitItem) as e

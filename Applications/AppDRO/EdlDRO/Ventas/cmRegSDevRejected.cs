@@ -403,7 +403,7 @@ namespace EdlDRO.Ventas
     #region dgProdOrdRej
     public class dgProdOrdRej : Edl256.dgRow
     {
-        public int WarehID = 11;
+        public int WarehID = 13;
         private int _qtyord;
         private int _qtydes;
 
@@ -910,7 +910,7 @@ namespace EdlDRO.Ventas
     public class cmRegDevRejected : rgDevRejected
     {
         public bool OrdProc;
-        public int WarehID = 15;
+        public int WarehID = 13;
         public int ShipTypeID = 4;
 
         public List<enWorkOrderRej> RejOrders = new List<enWorkOrderRej>();
@@ -922,6 +922,20 @@ namespace EdlDRO.Ventas
         public List<dgDevRejectedDetail> DevRejectedDetails = new List<dgDevRejectedDetail>();
         public Edl256.FullObservableCollection<dgBoxLabel> dgBoxLabel = new Edl256.FullObservableCollection<dgBoxLabel>();
         public rgPackage Package = new rgPackage();
+
+        private string _printerdoc;
+        public string PrinterDoc
+        {
+            get { return _printerdoc; }
+            set { _printerdoc = value; RaisePropertyChanged("PrinterDoc"); }
+        }
+
+        private string _printerlab;
+        public string PrinterLab
+        {
+            get { return _printerlab; }
+            set { _printerlab = value; RaisePropertyChanged("PrinterLab"); }
+        }
 
         private int _boxes;
         public int Boxes
@@ -1109,7 +1123,7 @@ namespace EdlDRO.Ventas
 
             Package.Priority = Priority;
             Package.ColdType = ColdType;
-            Package.Note = Note;
+            Package.Note = "";
 
             Package.AgentID = AgentID;
             Package.AgentName = AgentName;
@@ -1119,6 +1133,16 @@ namespace EdlDRO.Ventas
             Package.CityName = AgentCityName;
             Package.PostalCode = AgentPostalCode;
             Package.ProvCode = AgentProvCode;
+
+            Package.Docs = "";
+            foreach (dgDevRejected item in DevRejected.Where(x => x.DocNum > 0))
+            {
+                if (!String.IsNullOrEmpty(Package.Docs))
+                    Package.Docs += ",";
+                Package.Docs += item.DocLet + "-" +
+                    Edl256.Helper.StrZero(item.DocPto, 2) + "-" +
+                    Edl256.Helper.StrZero(item.DocNum, 8);
+            }
         }
         #endregion
 

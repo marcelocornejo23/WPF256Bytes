@@ -299,7 +299,7 @@ namespace EdlDRO
     #region dgProdOrdDes
     public class dgProdOrdDes : Edl256.dgRow
     {
-        public int WarehID = 11;
+        public int WarehID = 10;
         private int _qtyord;
         private int _qtydes;
 
@@ -915,7 +915,7 @@ namespace EdlDRO
     public class cmRegDestruction : rgDestruction
     {
         public bool OrdProc;
-        public int WarehID = 12;
+        public int WarehID = 10;
         public int EventTypeIDDev = 7;
         public int EventTypeIDVto = 23;
         public int EventTypeIDPro = 22;
@@ -1196,7 +1196,7 @@ namespace EdlDRO
 
             Package.Priority = Priority;
             Package.ColdType = ColdType;
-            Package.Note = Note;
+            Package.Note = "";
 
             Package.AgentID = AgentID;
             Package.AgentName = AgentName;
@@ -1206,6 +1206,16 @@ namespace EdlDRO
             Package.CityName = AgentCityName;
             Package.PostalCode = AgentPostalCode;
             Package.ProvCode = AgentProvCode;
+
+            Package.Docs = "";
+            foreach (dgDestruction item in Destructions.Where(x => x.DocNum > 0))
+            {
+                if (!String.IsNullOrEmpty(Package.Docs))
+                    Package.Docs += ",";
+                Package.Docs += item.DocLet + "-" +
+                    Edl256.Helper.StrZero(item.DocPto, 2) + "-" +
+                    Edl256.Helper.StrZero(item.DocNum, 8);
+            }
         }
         #endregion
 

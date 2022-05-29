@@ -243,7 +243,7 @@ namespace EdlDRO.Compras
     #region dgProdOrdDev
     public class dgProdOrdDev : Edl256.dgRow
     {
-        public int WarehID = 11;
+        public int WarehID = 9;
         private int _qtyord;
         private int _qtydes;
 
@@ -875,7 +875,7 @@ namespace EdlDRO.Compras
 
         #region Varios
         public bool OrdProc;
-        public int WarehID = 11;
+        public int WarehID = 9;
         public int EventTypeIDDev = 5;
         public int EventTypeIDVto = 18;
         public int EventTypeIDPro = 20;
@@ -1181,7 +1181,7 @@ namespace EdlDRO.Compras
 
             Package.Priority = Priority;
             Package.ColdType = ColdType;
-            Package.Note = Note;
+            Package.Note = "";
 
             Package.AgentID = AgentID;
             Package.AgentName = AgentName;
@@ -1192,6 +1192,15 @@ namespace EdlDRO.Compras
             Package.PostalCode = AgentPostalCode;
             Package.ProvCode = AgentProvCode;
 
+            Package.Docs = "";
+            foreach (dgDevolution item in Devolutions.Where(x => x.DocNum > 0))
+            {
+                if (!String.IsNullOrEmpty(Package.Docs))
+                    Package.Docs += ",";
+                Package.Docs += item.DocLet + "-" +
+                    Edl256.Helper.StrZero(item.DocPto, 2) + "-" +
+                    Edl256.Helper.StrZero(item.DocNum, 8);
+            }
         }
         #endregion
 

@@ -1130,9 +1130,7 @@ namespace EdlDRO.Ventas
             Package.CarrierZoneID = CarrierZoneID;
             Package.CarrierZoneName = CarrierZoneName;
 
-            Package.Priority = Priority;
-            Package.ColdType = ColdType;
-            Package.Note = ShipNote;
+
 
             Package.AgentID = AgentID;
             Package.AgentName = AgentName;
@@ -1143,13 +1141,30 @@ namespace EdlDRO.Ventas
             Package.PostalCode = AgentPostalCode;
             Package.ProvCode = AgentProvCode;
 
+            Package.Note = "";
+            foreach (cmWorkOrder item in WorkOrders)
+            {
+                Package.Priority = Package.Priority == 0 || item.Priority < Package.Priority ? item.Priority : Package.Priority;
+                Package.ColdType = Package.ColdType == 0 ? item.ColdType : Package.ColdType != item.ColdType ? 3 : item.ColdType;
+
+                foreach (cmDocOrder itex in item.Orders)
+                {
+                    if (!String.IsNullOrEmpty(itex.ShipNote))
+                    {
+                        if (!String.IsNullOrEmpty(Package.Note))
+                            Package.Note += ",";
+                        Package.Note += itex.ShipNote;
+                    }
+                }
+            }
+
             Package.Docs = "";
-            foreach (dgWorkDoc item in dgWorkDocs)
+            foreach (dgWorkDoc item in dgWorkDocs.Where(x => x.DocNum > 0))
             {
                 if (!String.IsNullOrEmpty(Package.Docs))
                     Package.Docs += ",";
-                Package.Docs += item.DocLet + "-" + 
-                    Edl256.Helper.StrZero(item.DocPto, 2) + "-" + 
+                Package.Docs += item.DocLet + "-" +
+                    Edl256.Helper.StrZero(item.DocPto, 2) + "-" +
                     Edl256.Helper.StrZero(item.DocNum, 8);
             }
         }

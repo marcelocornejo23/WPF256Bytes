@@ -267,6 +267,10 @@ namespace AppDRO
             try
             {
                 BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(objDoc.AgentID, objDoc.CityID,
+                    objDoc.CarrierID, Wpf256.bcApplication._UserLog);
+                objDoc.CarrierZoneID = oZon.CarrierZoneID;
+                objDoc.CarrierZoneName = oZon.Name;
                 EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objDoc.CarrierID, objDoc.ShipTypeID,
                     objDoc.ColdType, objDoc.Urgent, Wpf256.bcApplication._UserLog);
                 objDoc.ServiceTypeID = oCod.ServiceTypeID;

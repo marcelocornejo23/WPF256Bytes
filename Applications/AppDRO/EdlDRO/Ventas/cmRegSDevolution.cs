@@ -312,7 +312,7 @@ namespace EdlDRO.Ventas
     #region dgProdOrdDev
     public class dgProdOrdDev : Edl256.dgRow
     {
-        public int WarehID = 9;
+        public int WarehID = 7;
         public bool SerieOrder = false;
         private int _qtyord;
         private int _qtying;
@@ -1032,7 +1032,7 @@ namespace EdlDRO.Ventas
     public class cmRegDevolution : rgDevolution
     {
         public bool OrdProc;
-        public int WarehID = 9;
+        public int WarehID = 7;
         public int EventTypeIDDev = 6;
         public int EventTypeIDVto = 19;
         public int EventTypeIDPro = 21;
