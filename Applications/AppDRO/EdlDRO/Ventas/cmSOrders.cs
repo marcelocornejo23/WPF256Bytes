@@ -634,9 +634,13 @@ namespace EdlDRO.Ventas
         }
         private void SetColdType()
         {
-            int CTempNat = Detail.Where(x => x.ProductID != 0 & x.CTempID == 0).Select(x => x.QtyOrd).Sum();
-            int CTempCol = Detail.Where(x => x.ProductID != 0 & x.CTempID != 0).Select(x => x.QtyOrd).Sum();
-            ColdType = CTempNat == 1 & CTempCol == 1 ? 3 : (CTempNat == 0 & CTempCol == 1 ? 1 : 2);
+            int CTempNat = Detail.Where(x => x.ProductID != 0 & x.CTempID == 1).Select(x => x.QtyOrd).Sum();
+            int CTempCol = Detail.Where(x => x.ProductID != 0 & x.CTempID > 1).Select(x => x.QtyOrd).Sum();
+            ColdType = 0;
+            if(CTempNat+CTempCol>0)
+            {
+                ColdType = CTempNat > 0 & CTempCol > 0 ? 3 : (CTempNat > 0 ? 1 : 2);
+            }
         }
         #endregion
 

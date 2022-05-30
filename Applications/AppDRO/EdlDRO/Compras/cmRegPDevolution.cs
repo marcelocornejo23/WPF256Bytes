@@ -1176,8 +1176,6 @@ namespace EdlDRO.Compras
 
             Package.CarrierID = CarrierID;
             Package.CarrierName = CarrierName;
-            Package.CarrierZoneID = CarrierZoneID;
-            Package.CarrierZoneName = CarrierZoneName;
 
             Package.Priority = Priority;
             Package.ColdType = ColdType;

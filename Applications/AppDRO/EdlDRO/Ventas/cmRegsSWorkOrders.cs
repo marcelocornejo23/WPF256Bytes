@@ -1127,10 +1127,6 @@ namespace EdlDRO.Ventas
 
             Package.CarrierID = CarrierID;
             Package.CarrierName = CarrierName;
-            Package.CarrierZoneID = CarrierZoneID;
-            Package.CarrierZoneName = CarrierZoneName;
-
-
 
             Package.AgentID = AgentID;
             Package.AgentName = AgentName;
