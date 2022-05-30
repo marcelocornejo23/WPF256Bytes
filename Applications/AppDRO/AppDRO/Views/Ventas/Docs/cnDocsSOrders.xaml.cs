@@ -70,10 +70,17 @@ namespace AppDRO
         }
         #endregion
 
-        #region SetSearch
+        #region SetSearch   /*por defecto busca pendiente*/
         public override void SetSearch()
         {
             objDoc.StdID = " ";
+        }
+        #endregion
+
+        #region SetQuery    /*si la busqueda tiene id resetea el estado*/
+        public override void SetQuery()
+        {
+            objDoc.StdID = objDoc.DocID != 0 ? objDoc.StdID = "" : objDoc.StdID;
         }
         #endregion
 

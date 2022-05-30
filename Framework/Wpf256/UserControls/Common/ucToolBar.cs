@@ -707,6 +707,7 @@ namespace Wpf256
                         cnChild.SetSearch();
                         break;
                     case "tbQuery":
+                        cnChild.SetQuery();
                         cnChild.FormAction = Wpf256.Forms.Action.Query;
                         _ItemCount = cnChild.ItemQuery();
                         if (_ItemCount > 0)

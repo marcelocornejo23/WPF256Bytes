@@ -178,6 +178,7 @@ namespace AppDRO
                 oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
                 int prnnum = Convert.ToInt32(RetVal);
                 objReg.Detail.Where(x => x.PrnNum == 0).Update(x => x.PrnNum = prnnum);
+                objReg.Detail.Where(x => x.PrnNum == prnnum).Update(x => x.PrnDate = DateTime.Now);
             }
             pgbEnd();
             return RetVal;
