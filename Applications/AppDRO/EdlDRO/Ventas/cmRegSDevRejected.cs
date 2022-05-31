@@ -1120,6 +1120,7 @@ namespace EdlDRO.Ventas
             Package.CarrierName = CarrierName;
 
             Package.Priority = Priority;
+            Package.Urgent = Package.Priority == 1 ? true : false;
             Package.ColdType = ColdType;
             Package.Note = "";
 

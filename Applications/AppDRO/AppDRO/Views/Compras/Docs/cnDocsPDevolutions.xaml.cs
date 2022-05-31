@@ -153,100 +153,93 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.cnDocs FormRep)
         {
-            try
-            {
-                string dsSort = "ComprobanteNumero ASC";
-                Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
-                Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
-                List<EdlDRO.Compras.cmDocDevolution> objDocs = new List<EdlDRO.Compras.cmDocDevolution>();
-                objDocs.Add(objDoc);
-                BrlDRO.Compras.brDocDevolucion oBiz = new BrlDRO.Compras.brDocDevolucion();
-                List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
+            string dsSort = "ComprobanteNumero ASC";
+            Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
+            Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
+            List<EdlDRO.Compras.cmDocDevolution> objDocs = new List<EdlDRO.Compras.cmDocDevolution>();
+            objDocs.Add(objDoc);
+            BrlDRO.Compras.brDocDevolucion oBiz = new BrlDRO.Compras.brDocDevolucion();
+            List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
 
-                #region DataTables
-                foreach (EdlDRO.enDocRemito item in Comprobantes)
+            #region DataTables
+            foreach (EdlDRO.enDocRemito item in Comprobantes)
+            {
+                dtParent.AdddtComprobanteRow(
+                    item.DocID, "",
+                    item.EmpresaRazonSocial,
+                    item.EmpresaNombreFantasia,
+                    item.EmpresaDomicilio,
+                    item.EmpresaLocalidad,
+                    item.EmpresaProvincia,
+                    item.EmpresaCodigoPostal,
+                    item.EmpresaCondicionIva,
+                    item.EmpresaCUIT,
+                    item.EmpresaGLN,
+                    item.EmpresaCondicionIngresosBrutos,
+                    item.EmpresaInscripcionIngresosBrutos,
+                    item.EmpresaFechaInicioActividades,
+                    item.EmpresaLogoCabecera,
+                    item.EmpresaLogoDetalle,
+                    item.ComprobanteCopia,
+                    item.ComprobanteLetra,
+                    item.ComprobanteCodigo,
+                    item.Comprobante,
+                    item.ComprobantePuntoVenta,
+                    item.ComprobanteNumero,
+                    item.ComprobanteCodigoBarras,
+                    item.FechaEmision,
+                    item.AgenteCodigo,
+                    item.Agente,
+                    item.AgenteGln,
+                    item.AgenteDomicilio,
+                    item.AgenteLocalidad,
+                    item.AgenteProvincia,
+                    item.AgenteCodigoPostal,
+                    item.EntidadCodigo,
+                    item.EntidadCuit,
+                    item.Entidad,
+                    item.EntidadLocalidad,
+                    item.EntidadProvincia,
+                    item.EntidadTipo,
+                    item.Transporte,
+                    item.Productos.Sum(x => x.Cantidad),
+                    item.ObservacionesCabecera,
+                    item.ObservacionesPie,
+                    item.CAE,
+                    item.CAEFechaVencimiento,
+                    item.CAECodificado,
+                    item.CAECodigoBarras,
+                    item.DetalleTipo,
+                    item.ObsAdicionales1,
+                    item.ObsAdicionales2,
+                    item.ObsAdicionales3,
+                    item.Anulado);
+                foreach (EdlDRO.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
                 {
-                    dtParent.AdddtComprobanteRow(
-                        item.DocID,"",
-                        item.EmpresaRazonSocial,
-                        item.EmpresaNombreFantasia,
-                        item.EmpresaDomicilio,
-                        item.EmpresaLocalidad,
-                        item.EmpresaProvincia,
-                        item.EmpresaCodigoPostal,
-                        item.EmpresaCondicionIva,
-                        item.EmpresaCUIT,
-                        item.EmpresaGLN,
-                        item.EmpresaCondicionIngresosBrutos,
-                        item.EmpresaInscripcionIngresosBrutos,
-                        item.EmpresaFechaInicioActividades,
-                        item.EmpresaLogoCabecera,
-                        item.EmpresaLogoDetalle,
-                        item.ComprobanteCopia,
-                        item.ComprobanteLetra,
-                        item.ComprobanteCodigo,
-                        item.Comprobante,
-                        item.ComprobantePuntoVenta,
-                        item.ComprobanteNumero,
-                        item.ComprobanteCodigoBarras,
-                        item.FechaEmision,
-                        item.AgenteCodigo,
-                        item.Agente,
-                        item.AgenteGln,
-                        item.AgenteDomicilio,
-                        item.AgenteLocalidad,
-                        item.AgenteProvincia,
-                        item.AgenteCodigoPostal,
-                        item.EntidadCodigo,
-                        item.EntidadCuit,
-                        item.Entidad,
-                        item.EntidadLocalidad,
-                        item.EntidadProvincia,
-                        item.EntidadTipo,
-                        item.Transporte,
-                        item.Productos.Sum(x => x.Cantidad),
-                        item.ObservacionesCabecera,
-                        item.ObservacionesPie,
-                        item.CAE,
-                        item.CAEFechaVencimiento,
-                        item.CAECodificado,
-                        item.CAECodigoBarras,
-                        item.DetalleTipo,
-                        item.ObsAdicionales1,
-                        item.ObsAdicionales2,
-                        item.ObsAdicionales3,
-                        item.Anulado);
-                    foreach (EdlDRO.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
-                    {
-                        dtProducts.AdddtProductoRow(
-                            det.DocID,
-                            det.Item,
-                            det.ProductID,
-                            det.Producto,
-                            det.Laboratorio,
-                            det.Obs,
-                            det.Lote,
-                            det.Vto,
-                            det.Cantidad,
-                            det.Serie);
-                    }
+                    dtProducts.AdddtProductoRow(
+                        det.DocID,
+                        det.Item,
+                        det.ProductID,
+                        det.Producto,
+                        det.Laboratorio,
+                        det.Obs,
+                        det.Lote,
+                        det.Vto,
+                        det.Cantidad,
+                        det.Serie);
                 }
-                #endregion
-
-                DataSet dsSource = new DataSet();
-                dsSource.Tables.Add(dtParent);
-                dsSource.Tables.Add(dtProducts);
-
-                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
-                Type type = Type.GetType(Reporte);
-                ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
-                    dsSort, objDoc.PrnDocCopie, true);
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            #endregion
+
+            DataSet dsSource = new DataSet();
+            dsSource.Tables.Add(dtParent);
+            dsSource.Tables.Add(dtProducts);
+
+            string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
+            Type type = Type.GetType(Reporte);
+            ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+            FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+                dsSort, objDoc.PrnDocCopie, true);
         }
         #endregion
         public override void Debug()

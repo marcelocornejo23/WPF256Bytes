@@ -33,23 +33,16 @@ namespace AppERP
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+            BrlERP.brRepAccounts oBiz = new BrlERP.brRepAccounts();
+            List<EdlERP.enAccount> oCol = oBiz.RepData(Wpf256.bcApplication._UserLog);
+            var SortedList = oCol.OrderBy(x => x.AccountID);
+            Reports.Contabilidad.dsRepContabilidad.dtAccountsDataTable dt = new Reports.Contabilidad.dsRepContabilidad.dtAccountsDataTable();
+            foreach (EdlERP.enAccount oEnt in SortedList)
             {
-                Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
-                BrlERP.brRepAccounts oBiz = new BrlERP.brRepAccounts();
-                List<EdlERP.enAccount> oCol = oBiz.RepData(Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.AccountID);
-                Reports.Contabilidad.dsRepContabilidad.dtAccountsDataTable dt = new Reports.Contabilidad.dsRepContabilidad.dtAccountsDataTable();
-                foreach (EdlERP.enAccount oEnt in SortedList)
-                {
-                    dt.AdddtAccountsRow(oEnt.AccountID, Wpf256.BaseHelper.AccountFormat(oEnt.AccountID, oEnt.Name, oEnt.Entries));
-                }
-                FormRep.BuildReport(new Reports.Contabilidad.rpAccounts(), dt, oCF);
+                dt.AdddtAccountsRow(oEnt.AccountID, Wpf256.BaseHelper.AccountFormat(oEnt.AccountID, oEnt.Name, oEnt.Entries));
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            FormRep.BuildReport(new Reports.Contabilidad.rpAccounts(), dt, oCF);
         }
         #endregion
     }

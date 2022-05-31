@@ -62,60 +62,53 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
-            {
-                EdlDRO.rfAgent obj = (EdlDRO.rfAgent)_oEntContext;
-                BrlDRO.brAgents oBiz = new BrlDRO.brAgents();
-                List<EdlDRO.rpAgent> oCol1 = oBiz.RepData(obj.Filter,
-                    obj.ATypeID, obj.ProvinceID, obj.CityID,
-                    Wpf256.bcApplication._UserLog);
+            EdlDRO.rfAgent obj = (EdlDRO.rfAgent)_oEntContext;
+            BrlDRO.brAgents oBiz = new BrlDRO.brAgents();
+            List<EdlDRO.rpAgent> oCol1 = oBiz.RepData(obj.Filter,
+                obj.ATypeID, obj.ProvinceID, obj.CityID,
+                Wpf256.bcApplication._UserLog);
 
-                #region Orders
-                var SortedList1 = oCol1.OrderBy(x => x.Name);
+            #region Orders
+            var SortedList1 = oCol1.OrderBy(x => x.Name);
+            switch (obj.Orders)
+            {
+                case 1:
+                    SortedList1 = oCol1.OrderBy(x => x.AgentID);
+                    break;
+                case 2:
+                    SortedList1 = oCol1.OrderBy(x => x.Cuit);
+                    break;
+                case 3:
+                    SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.Name);
+                    break;
+            }
+            #endregion
+
+            #region Groups
+            Reports.Trazabilidad.dsRepTrazabilidad.dtAgentsDataTable dt1 = new Reports.Trazabilidad.dsRepTrazabilidad.dtAgentsDataTable();
+            foreach (EdlDRO.rpAgent oEnt in SortedList1)
+            {
+                string Grupo = "";
                 switch (obj.Orders)
                 {
                     case 1:
-                        SortedList1 = oCol1.OrderBy(x => x.AgentID);
+                        Grupo = oEnt.ATypeName;
                         break;
-                    case 2:
-                        SortedList1 = oCol1.OrderBy(x => x.Cuit);
-                        break;
-                    case 3:
-                        SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.Name);
+                    case 5:
+                        Grupo = oEnt.ProvinceName;
                         break;
                 }
-                #endregion
-
-                #region Groups
-                Reports.Trazabilidad.dsRepTrazabilidad.dtAgentsDataTable dt1 = new Reports.Trazabilidad.dsRepTrazabilidad.dtAgentsDataTable();
-                foreach (EdlDRO.rpAgent oEnt in SortedList1)
-                {
-                    string Grupo = "";
-                    switch (obj.Orders)
-                    {
-                        case 1:
-                            Grupo = oEnt.ATypeName;
-                            break;
-                        case 5:
-                            Grupo = oEnt.ProvinceName;
-                            break;
-                    }
-                    dt1.AdddtAgentsRow(Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5),
-                        oEnt.Name,
-                        Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
-                        oEnt.ProvCode, oEnt.CityName,
-                        oEnt.Cuit, oEnt.IvaName,
-                        oEnt.Gln, oEnt.ATypeName,
-                        Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), Grupo);
-                }
-                #endregion
-
-                FormRep.BuildReport(new Reports.Trazabilidad.rpAgents(), dt1, oCF);
+                dt1.AdddtAgentsRow(Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5),
+                    oEnt.Name,
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
+                    oEnt.ProvCode, oEnt.CityName,
+                    oEnt.Cuit, oEnt.IvaName,
+                    oEnt.Gln, oEnt.ATypeName,
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), Grupo);
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            #endregion
+
+            FormRep.BuildReport(new Reports.Trazabilidad.rpAgents(), dt1, oCF);
         }
         #endregion
 

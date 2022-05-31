@@ -95,90 +95,83 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;
+            obj.Doc = String.IsNullOrEmpty(obj.Doc) ? "" : obj.Doc;
+            BrlDRO.Trazabilidad.brRepTransacInf oBiz = new BrlDRO.Trazabilidad.brRepTransacInf();
+            switch (obj.Report)
             {
-                EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;
-                obj.Doc = String.IsNullOrEmpty(obj.Doc) ? "" : obj.Doc;
-                BrlDRO.Trazabilidad.brRepTransacInf oBiz = new BrlDRO.Trazabilidad.brRepTransacInf();
-                switch (obj.Report)
-                {
-                    case 0:
-                        List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = oBiz.RepTransacInfDet(obj.Doc, obj.DateIni, obj.DateEnd,
-                            Wpf256.bcApplication._UserLog);
-                        RepInfDet(FormRep, oCol0);
-                        break;
-                    case 1:
-                        List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol1 = oBiz.RepTransacInfDoc(obj.Doc, obj.DocPto, obj.DocNum,
-                            Wpf256.bcApplication._UserLog);
-                        RepInfDet(FormRep, oCol1);
-                        break;
-                    case 2:
-                        List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol2 = oBiz.RepTransacInfSer(obj.SerialID, 
-                            Wpf256.bcApplication._UserLog);
-                        RepInfDet(FormRep, oCol2);
-                        break;
-                    case 3:
-                        List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol3 = oBiz.RepTransacInfFul(obj.SerialID,
-                            Wpf256.bcApplication._UserLog);
-                        RepInfDet(FormRep, oCol3);
-                        break;
-                    case 4:
-                        List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol4 = oBiz.RepTransacInfTra(obj.TransNum,
-                            Wpf256.bcApplication._UserLog);
-                        RepInfDet(FormRep, oCol4);
-                        break;
-                    case 5:
-                        #region Estadistica Mensual
-                        List<EdlERP.General.rpMonthly> oCol5 = oBiz.RepTransacInfStt(obj.Doc,
-                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList5 = oCol5.OrderBy(x => x.Periodo).ThenBy(x => x.OrdNum);
-                        AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt5 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
-                        string Period = "";
-                        string parentname = "";
-                        string entityname = "";
-                        string entitydet = "";
-                        int decimals = 0;
-                        foreach (EdlERP.General.rpMonthly item in SortedList5)
-                        {
-                            decimal Total = item.ENE + item.FEB + item.MAR + item.ABR +
-                               item.MAY + item.JUN + item.JUL + item.AGO +
-                               item.SEP + item.OCT + item.NOV + item.DIC;
-                            parentname = item.Periodo;
-                            entityname = item.Concepto;
-                            dt5.AdddtMonthlyRow(parentname, parentname, entityname, entitydet, Period,
-                                item.ENE, item.FEB, item.MAR, item.ABR,
-                                item.MAY, item.JUN, item.JUL, item.AGO,
-                                item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
-                        }
-                        FormRep.BuildReport(new AppERP.Reports.General.rpGenMensual(), dt5, oCF);
-                        break;
+                case 0:
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = oBiz.RepTransacInfDet(obj.Doc, obj.DateIni, obj.DateEnd,
+                        Wpf256.bcApplication._UserLog);
+                    RepInfDet(FormRep, oCol0);
+                    break;
+                case 1:
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol1 = oBiz.RepTransacInfDoc(obj.Doc, obj.DocPto, obj.DocNum,
+                        Wpf256.bcApplication._UserLog);
+                    RepInfDet(FormRep, oCol1);
+                    break;
+                case 2:
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol2 = oBiz.RepTransacInfSer(obj.SerialID,
+                        Wpf256.bcApplication._UserLog);
+                    RepInfDet(FormRep, oCol2);
+                    break;
+                case 3:
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol3 = oBiz.RepTransacInfFul(obj.SerialID,
+                        Wpf256.bcApplication._UserLog);
+                    RepInfDet(FormRep, oCol3);
+                    break;
+                case 4:
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol4 = oBiz.RepTransacInfTra(obj.TransNum,
+                        Wpf256.bcApplication._UserLog);
+                    RepInfDet(FormRep, oCol4);
+                    break;
+                case 5:
+                    #region Estadistica Mensual
+                    List<EdlERP.General.rpMonthly> oCol5 = oBiz.RepTransacInfStt(obj.Doc,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    var SortedList5 = oCol5.OrderBy(x => x.Periodo).ThenBy(x => x.OrdNum);
+                    AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt5 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
+                    string Period = "";
+                    string parentname = "";
+                    string entityname = "";
+                    string entitydet = "";
+                    int decimals = 0;
+                    foreach (EdlERP.General.rpMonthly item in SortedList5)
+                    {
+                        decimal Total = item.ENE + item.FEB + item.MAR + item.ABR +
+                           item.MAY + item.JUN + item.JUL + item.AGO +
+                           item.SEP + item.OCT + item.NOV + item.DIC;
+                        parentname = item.Periodo;
+                        entityname = item.Concepto;
+                        dt5.AdddtMonthlyRow(parentname, parentname, entityname, entitydet, Period,
+                            item.ENE, item.FEB, item.MAR, item.ABR,
+                            item.MAY, item.JUN, item.JUL, item.AGO,
+                            item.SEP, item.OCT, item.NOV, item.DIC, Total, decimals);
+                    }
+                    FormRep.BuildReport(new AppERP.Reports.General.rpGenMensual(), dt5, oCF);
+                    break;
+                #endregion
+                case 6:
+                    #region Pendientes
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol6 = oBiz.RepTransacPenDet(obj.Doc, obj.DateIni, obj.DateEnd,
+                        Wpf256.bcApplication._UserLog);
+                    var SortedList = oCol6.OrderBy(x => x.DocDate).ThenBy(x => x.TransNum).ThenBy(x => x.DocPto).
+                        ThenBy(x => x.DocPto).ThenBy(x => x.ProductName).ThenBy(x => x.GTIN).ThenBy(x => x.numero_serial);
+                    Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable dt = new Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable();
+                    foreach (EdlDRO.Trazabilidad.rpTransacInfDet item in SortedList)
+                    {
+                        dt.AdddtTransacInfDetRow(item.Doc, item.DocID, Wpf256.BaseHelper.StrZero(item.DocPto, 5),
+                            Wpf256.BaseHelper.StrZero(item.DocNum, 8), item.DocDate, item.TransNum,
+                            item.CreDate, item.Convenio, item.f_evento, item.h_evento, item.id_evento, item.evento, item.ErrMsg, item.State,
+                            Wpf256.BaseHelper.StrZero(item.OperadorID, 5, true), item.Operador, item.GLN, item.CUIT,
+                            Wpf256.BaseHelper.StrZero(item.EntidadID, 5, true), item.Entidad, item.n_remito, item.n_factura,
+                            item.SerialID, item.GTIN, item.numero_serial, Wpf256.BaseHelper.StrZero(item.ProductID, 5, true),
+                            item.ProductName, item.Detail, item.ProductName.TrimEnd() + " " + item.Detail.TrimEnd(),
+                            item.lote, item.vencimiento, "");
+                    }
+                    FormRep.BuildReport(new Reports.Trazabilidad.rpTransacPenDet(), dt, oCF);
                     #endregion
-                    case 6:
-                        #region Pendientes
-                        List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol6 = oBiz.RepTransacPenDet(obj.Doc, obj.DateIni, obj.DateEnd,
-                            Wpf256.bcApplication._UserLog);
-                        var SortedList = oCol6.OrderBy(x => x.DocDate).ThenBy(x => x.TransNum).ThenBy(x => x.DocPto).
-                            ThenBy(x => x.DocPto).ThenBy(x => x.ProductName).ThenBy(x => x.GTIN).ThenBy(x => x.numero_serial);
-                        Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable dt = new Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable();
-                        foreach (EdlDRO.Trazabilidad.rpTransacInfDet item in SortedList)
-                        {
-                            dt.AdddtTransacInfDetRow(item.Doc, item.DocID, Wpf256.BaseHelper.StrZero(item.DocPto, 5),
-                                Wpf256.BaseHelper.StrZero(item.DocNum, 8), item.DocDate, item.TransNum,
-                                item.CreDate, item.Convenio, item.f_evento, item.h_evento, item.id_evento, item.evento, item.ErrMsg, item.State,
-                                Wpf256.BaseHelper.StrZero(item.OperadorID, 5, true), item.Operador, item.GLN, item.CUIT,
-                                Wpf256.BaseHelper.StrZero(item.EntidadID, 5, true), item.Entidad, item.n_remito, item.n_factura,
-                                item.SerialID, item.GTIN, item.numero_serial, Wpf256.BaseHelper.StrZero(item.ProductID, 5, true),
-                                item.ProductName, item.Detail, item.ProductName.TrimEnd() + " " + item.Detail.TrimEnd(),
-                                item.lote, item.vencimiento,"");
-                        }
-                        FormRep.BuildReport(new Reports.Trazabilidad.rpTransacPenDet(), dt, oCF);
-                        #endregion
-                        break;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                    break;
             }
         }
 

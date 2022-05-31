@@ -32,31 +32,24 @@ namespace AppWPF
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            EdlWPF.rfMenu obj = (EdlWPF.rfMenu)_oEntContext;
+            BrlWPF.brRegsMenu oBiz = new BrlWPF.brRegsMenu();
+            List<EdlWPF.cmMenu> oCol = oBiz.RepData(obj.PadID, Wpf256.bcApplication._UserLog);
+            var SortedList = oCol.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
+            Reports.dsRepUtilidades.dtMenuDataTable dt = new Reports.dsRepUtilidades.dtMenuDataTable();
+            foreach (EdlWPF.cmMenu oEnt in SortedList)
             {
-                EdlWPF.rfMenu obj = (EdlWPF.rfMenu)_oEntContext;
-                BrlWPF.brRegsMenu oBiz = new BrlWPF.brRegsMenu();
-                List<EdlWPF.cmMenu> oCol = oBiz.RepData(obj.PadID,Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
-                Reports.dsRepUtilidades.dtMenuDataTable dt = new Reports.dsRepUtilidades.dtMenuDataTable();
-                foreach (EdlWPF.cmMenu oEnt in SortedList)
-                {
-                    dt.AdddtMenuRow(oEnt.PadMenu,
-                        oEnt.SubMenu,
-                        oEnt.Header,
-                        oEnt.AssemblyName,
-                        oEnt.ParentControl,
-                        oEnt.UserControl,
-                        oEnt.Icon,
-                        oEnt.Parameter,
-                        oEnt.AccessFilterName);
-                }
-                FormRep.BuildReport(new Reports.rpMenu(), dt, oCF);
+                dt.AdddtMenuRow(oEnt.PadMenu,
+                    oEnt.SubMenu,
+                    oEnt.Header,
+                    oEnt.AssemblyName,
+                    oEnt.ParentControl,
+                    oEnt.UserControl,
+                    oEnt.Icon,
+                    oEnt.Parameter,
+                    oEnt.AccessFilterName);
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            FormRep.BuildReport(new Reports.rpMenu(), dt, oCF);
         }
         #endregion
     }

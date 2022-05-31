@@ -36,42 +36,35 @@ namespace AppERP
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
+            EdlERP.Deudores.rpLimCreDocs obj = (EdlERP.Deudores.rpLimCreDocs)_oEntContext;
+            if (obj.DateIni < DateTime.ParseExact("20200101", "yyyyMMdd", null))
+            {
+                obj.DateIni = DateTime.ParseExact("20200101", "yyyyMMdd", null);
+            }
+            BrlERP.Deudores.brRepCtrlLimCred oBiz = new BrlERP.Deudores.brRepCtrlLimCred();
+
+
             try
             {
-                EdlERP.Deudores.rpLimCreDocs obj = (EdlERP.Deudores.rpLimCreDocs)_oEntContext;
-                if(obj.DateIni < DateTime.ParseExact("20200101", "yyyyMMdd", null))
-                {
-                    obj.DateIni = DateTime.ParseExact("20200101", "yyyyMMdd", null);
-                }
-                BrlERP.Deudores.brRepCtrlLimCred oBiz = new BrlERP.Deudores.brRepCtrlLimCred();
-
-
-                try
-                {
-                    List<EdlERP.Deudores.enLimCreDocs> Invoices = GetDocClipper(Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateIni),
-                        Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateEnd), Wpf256.bcApplication._UserLog);
-                    int Flag = oBiz.UpdData(Invoices, Wpf256.bcApplication._UserLog);
-                }
-                catch { }
-
-
-                List<EdlERP.Deudores.enCtrlLimCred> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, obj.CustomerID, Wpf256.bcApplication._UserLog);
-                var SortedList=oCol.OrderBy(x => x.CustomerName).ThenBy(x=>x.CustomerID).ThenBy(x=>x.DocDate).ThenBy(x => x.DocNum);
-                Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable dt = new Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable();
-                foreach (EdlERP.Deudores.enCtrlLimCred item in SortedList)
-                {
-                    dt.AdddtCtrlLimCredRow(item.DocDate, Edl256.Helper.StrZero(item.CustomerID,5), item.CustomerName, item.DocFull,
-                        item.AmountInv, item.AmountVal, item.AmountPen,
-                        item.AmountInv + item.AmountVal + item.AmountPen,
-                        item.AmountCre, item.AmountPev, 
-                        item.PerTol, item.AmountExc, item.AmountCreVen, item.AmountExcVen);
-                }
-                FormRep.BuildReport(new Reports.Deudores.rpCtrlLimCred(), dt, oCF);
+                List<EdlERP.Deudores.enLimCreDocs> Invoices = GetDocClipper(Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateIni),
+                    Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateEnd), Wpf256.bcApplication._UserLog);
+                int Flag = oBiz.UpdData(Invoices, Wpf256.bcApplication._UserLog);
             }
-            catch (Exception exCmd)
+            catch { }
+
+
+            List<EdlERP.Deudores.enCtrlLimCred> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, obj.CustomerID, Wpf256.bcApplication._UserLog);
+            var SortedList = oCol.OrderBy(x => x.CustomerName).ThenBy(x => x.CustomerID).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
+            Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable dt = new Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable();
+            foreach (EdlERP.Deudores.enCtrlLimCred item in SortedList)
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                dt.AdddtCtrlLimCredRow(item.DocDate, Edl256.Helper.StrZero(item.CustomerID, 5), item.CustomerName, item.DocFull,
+                    item.AmountInv, item.AmountVal, item.AmountPen,
+                    item.AmountInv + item.AmountVal + item.AmountPen,
+                    item.AmountCre, item.AmountPev,
+                    item.PerTol, item.AmountExc, item.AmountCreVen, item.AmountExcVen);
             }
+            FormRep.BuildReport(new Reports.Deudores.rpCtrlLimCred(), dt, oCF);
         }
         #endregion
 

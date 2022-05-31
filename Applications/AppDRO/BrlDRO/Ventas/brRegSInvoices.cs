@@ -72,6 +72,7 @@ namespace BrlDRO
                         oWorkOrder.FCE = Bdl256.fnHelper.ConvertToBool(dr["FCE"]);
                         oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                         oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
+                        oWorkOrder.AgentCityID = Bdl256.fnHelper.ConvertToInt32(dr["AgentCityID"]);
                         oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
                         oWorkOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                         oWorkOrder.AgentAddress = dr["AgentAddress"].ToString().Trim();

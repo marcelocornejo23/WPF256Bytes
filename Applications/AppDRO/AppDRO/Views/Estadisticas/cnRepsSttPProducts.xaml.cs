@@ -42,17 +42,10 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
-            {
-                EdlERP.Deudores.rfInvoice obj = (EdlERP.Deudores.rfInvoice)_oEntContext;
-                BrlERP.Deudores.brRepInvoices oBiz = new BrlERP.Deudores.brRepInvoices();
-                int decimals = obj.STypes == 0 ? 0 : 2;
-
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            EdlERP.Deudores.rfInvoice obj = (EdlERP.Deudores.rfInvoice)_oEntContext;
+            BrlERP.Deudores.brRepInvoices oBiz = new BrlERP.Deudores.brRepInvoices();
+            int decimals = obj.STypes == 0 ? 0 : 2;
+            Wpf256.CustomControls.TaskDialog.Show("NO ESTA IMPLEMENTADA LA IMPRESION");
         }
         #endregion
     }

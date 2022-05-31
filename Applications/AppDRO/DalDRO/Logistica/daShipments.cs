@@ -210,8 +210,12 @@ namespace DalDRO
                 try
                 {
                     oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
+
+                    //SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    //da.Fill(dt);
+
+                    var dataReader = oCmd.ExecuteReader();
+                    dt.Load(dataReader);
                 }
                 catch (Exception exCmd)
                 {

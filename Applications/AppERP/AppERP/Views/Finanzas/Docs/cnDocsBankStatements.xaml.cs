@@ -181,14 +181,7 @@ namespace AppERP
         #region SetReport
         public override void SetReport(Wpf256.cnDocs FormRep)
         {
-            try
-            {
-
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            Wpf256.CustomControls.TaskDialog.Show("NO ESTA IMPLEMENTADA LA IMPRESION");
         }
         #endregion
 

@@ -214,121 +214,114 @@ namespace AppERP
         #region SetReport
         public override void SetReport(Wpf256.cnDocs FormRep)
         {
-            try
+            string dsSort = "ComprobanteNumero ASC";
+            Reports.Deudores.dsComRecibo.dtFacturasDataTable dtFacturas = new Reports.Deudores.dsComRecibo.dtFacturasDataTable();
+            Reports.Deudores.dsComRecibo.dtValoresDataTable dtValores = new Reports.Deudores.dsComRecibo.dtValoresDataTable();
+            Reports.Deudores.dsComRecibo.dtRetIngBrutosDataTable dtRetIngBrutos = new Reports.Deudores.dsComRecibo.dtRetIngBrutosDataTable();
+            Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable dtOtrosValores = new Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable();
+            Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
+
+            List<EdlERP.Acreedores.cmDocPayments> objDocs = new List<EdlERP.Acreedores.cmDocPayments>();
+            objDocs.Add(objDoc);
+            BrlERP.Acreedores.brDocOPago oBiz = new BrlERP.Acreedores.brDocOPago();
+            List<EdlERP.Acreedores.enDocOPago> Comprobantes = oBiz.GetComprobantes(objDocs);
+
+            #region DataTables
+            foreach (EdlERP.Acreedores.enDocOPago item in Comprobantes)
             {
-                string dsSort = "ComprobanteNumero ASC";
-                Reports.Deudores.dsComRecibo.dtFacturasDataTable dtFacturas = new Reports.Deudores.dsComRecibo.dtFacturasDataTable();
-                Reports.Deudores.dsComRecibo.dtValoresDataTable dtValores = new Reports.Deudores.dsComRecibo.dtValoresDataTable();
-                Reports.Deudores.dsComRecibo.dtRetIngBrutosDataTable dtRetIngBrutos = new Reports.Deudores.dsComRecibo.dtRetIngBrutosDataTable();
-                Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable dtOtrosValores = new Reports.Deudores.dsComRecibo.dtOtrosValoresDataTable();
-                Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
-
-                List<EdlERP.Acreedores.cmDocPayments> objDocs = new List<EdlERP.Acreedores.cmDocPayments>();
-                objDocs.Add(objDoc);
-                BrlERP.Acreedores.brDocOPago oBiz = new BrlERP.Acreedores.brDocOPago();
-                List<EdlERP.Acreedores.enDocOPago> Comprobantes = oBiz.GetComprobantes(objDocs);
-
-                #region DataTables
-                foreach (EdlERP.Acreedores.enDocOPago item in Comprobantes)
+                dtParent.AdddtComprobanteRow(
+                    item.DocID,
+                    item.EmpresaRazonSocial,
+                    item.EmpresaNombreFantasia,
+                    item.EmpresaDomicilio,
+                    item.EmpresaLocalidad,
+                    item.EmpresaProvincia,
+                    item.EmpresaCodigoPostal,
+                    item.EmpresaCondicionIva,
+                    item.EmpresaCUIT,
+                    item.EmpresaGLN,
+                    item.EmpresaCondicionIngresosBrutos,
+                    item.EmpresaInscripcionIngresosBrutos,
+                    item.EmpresaFechaInicioActividades,
+                    item.EmpresaLogoCabecera,
+                    item.EmpresaLogoDetalle,
+                    item.ComprobanteCopia,
+                    item.ComprobanteLetra,
+                    item.Comprobante,
+                    item.ComprobantePuntoVenta,
+                    item.ComprobanteNumero,
+                    item.ComprobanteCodigoBarras, 0, item.FechaEmision,
+                    item.FechaEmision,
+                    item.EntidadCodigo,
+                    item.EntidadCondicionIva,
+                    item.EntidadCuit,
+                    item.EntidadRazonSocial,
+                    item.EntidadDomicilio,
+                    item.EntidadLocalidad,
+                    item.EntidadProvincia,
+                    item.EntidadCodigoPostal,
+                    item.ObservacionesCabecera,
+                    item.ObservacionesPie,
+                    item.TotalValores,
+                    item.TotalAjuste,
+                    item.TotalEfectivo,
+                    item.TotalRetGanancias,
+                    item.TotalRetIngBrutos,
+                    item.TotalOtrosValores,
+                    item.TotalPagado,
+                    item.TotalCancelado,
+                    "Efectivo:",
+                    item.Anulado);
+                foreach (EdlERP.Acreedores.enOPagoFacturas fac in item.Facturas)
                 {
-                    dtParent.AdddtComprobanteRow(
-                        item.DocID,
-                        item.EmpresaRazonSocial,
-                        item.EmpresaNombreFantasia,
-                        item.EmpresaDomicilio,
-                        item.EmpresaLocalidad,
-                        item.EmpresaProvincia,
-                        item.EmpresaCodigoPostal,
-                        item.EmpresaCondicionIva,
-                        item.EmpresaCUIT,
-                        item.EmpresaGLN,
-                        item.EmpresaCondicionIngresosBrutos,
-                        item.EmpresaInscripcionIngresosBrutos,
-                        item.EmpresaFechaInicioActividades,
-                        item.EmpresaLogoCabecera,
-                        item.EmpresaLogoDetalle,
-                        item.ComprobanteCopia,
-                        item.ComprobanteLetra,
-                        item.Comprobante,
-                        item.ComprobantePuntoVenta,
-                        item.ComprobanteNumero,
-                        item.ComprobanteCodigoBarras, 0, item.FechaEmision,
-                        item.FechaEmision,
-                        item.EntidadCodigo,
-                        item.EntidadCondicionIva,
-                        item.EntidadCuit,
-                        item.EntidadRazonSocial,
-                        item.EntidadDomicilio,
-                        item.EntidadLocalidad,
-                        item.EntidadProvincia,
-                        item.EntidadCodigoPostal,
-                        item.ObservacionesCabecera,
-                        item.ObservacionesPie,
-                        item.TotalValores,
-                        item.TotalAjuste,
-                        item.TotalEfectivo,
-                        item.TotalRetGanancias,
-                        item.TotalRetIngBrutos,
-                        item.TotalOtrosValores,
-                        item.TotalPagado,
-                        item.TotalCancelado,
-                        "Efectivo:",
-                        item.Anulado);
-                    foreach (EdlERP.Acreedores.enOPagoFacturas fac in item.Facturas)
-                    {
-                        dtFacturas.AdddtFacturasRow(
-                            fac.DocID,
-                            fac.Item,
-                            fac.Comprobante,
-                            fac.Fecha,
-                            fac.Importe);
-                    }
-                    foreach (EdlERP.Acreedores.enOPagoValores val in item.Valores)
-                    {
-                        dtValores.AdddtValoresRow(
-                            val.DocID,
-                            val.Item,
-                            val.Tipo,
-                            val.Descripcion,
-                            val.Numero,
-                            val.Fecha,
-                            val.Importe,
-                            val.Importe > 0 ? "" : "ANULADO");
-                    }
-                    foreach (EdlERP.Acreedores.enOPagoRetIngBrutos val in item.RetIngBrutos)
-                    {
-                        dtRetIngBrutos.AdddtRetIngBrutosRow(
-                            val.DocID,
-                            val.Descripcion,
-                            val.Importe);
-                    }
-                    foreach (EdlERP.Acreedores.enOPagoOtrosValores val in item.OtrosValores)
-                    {
-                        dtOtrosValores.AdddtOtrosValoresRow(
-                            val.DocID,
-                            val.Descripcion,
-                            val.Importe);
-                    }
+                    dtFacturas.AdddtFacturasRow(
+                        fac.DocID,
+                        fac.Item,
+                        fac.Comprobante,
+                        fac.Fecha,
+                        fac.Importe);
                 }
-                #endregion
-
-                DataSet dsSource = new DataSet();
-                dsSource.Tables.Add(dtParent);
-                dsSource.Tables.Add(dtFacturas);
-                dsSource.Tables.Add(dtValores);
-                dsSource.Tables.Add(dtRetIngBrutos);
-                dsSource.Tables.Add(dtOtrosValores);
-
-                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRecibo"];
-                Type type = Type.GetType(Reporte);
-                ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
-                    dsSort, objDoc.PrnDocCopie, true);
+                foreach (EdlERP.Acreedores.enOPagoValores val in item.Valores)
+                {
+                    dtValores.AdddtValoresRow(
+                        val.DocID,
+                        val.Item,
+                        val.Tipo,
+                        val.Descripcion,
+                        val.Numero,
+                        val.Fecha,
+                        val.Importe,
+                        val.Importe > 0 ? "" : "ANULADO");
+                }
+                foreach (EdlERP.Acreedores.enOPagoRetIngBrutos val in item.RetIngBrutos)
+                {
+                    dtRetIngBrutos.AdddtRetIngBrutosRow(
+                        val.DocID,
+                        val.Descripcion,
+                        val.Importe);
+                }
+                foreach (EdlERP.Acreedores.enOPagoOtrosValores val in item.OtrosValores)
+                {
+                    dtOtrosValores.AdddtOtrosValoresRow(
+                        val.DocID,
+                        val.Descripcion,
+                        val.Importe);
+                }
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            #endregion
+
+            DataSet dsSource = new DataSet();
+            dsSource.Tables.Add(dtParent);
+            dsSource.Tables.Add(dtFacturas);
+            dsSource.Tables.Add(dtValores);
+            dsSource.Tables.Add(dtRetIngBrutos);
+            dsSource.Tables.Add(dtOtrosValores);
+
+            string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRecibo"];
+            Type type = Type.GetType(Reporte);
+            ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+            FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+                dsSort, objDoc.PrnDocCopie, true);
         }
         #endregion
 

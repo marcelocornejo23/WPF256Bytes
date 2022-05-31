@@ -49,44 +49,37 @@ namespace AppERP
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            EdlERP.rfFinDocs obj = (EdlERP.rfFinDocs)_oEntContext;
+            BrlERP.Finanzas.brRepFinDocs oBiz = new BrlERP.Finanzas.brRepFinDocs();
+            List<EdlERP.rpFinDocs> oCol = oBiz.RepData(obj.Report, obj.BankID, obj.CashID, obj.DateIni, obj.DateEnd,
+                Wpf256.bcApplication._UserLog);
+            var SortedList = oCol.OrderBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
+            Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable();
+            foreach (EdlERP.rpFinDocs item in SortedList)
             {
-                EdlERP.rfFinDocs obj = (EdlERP.rfFinDocs)_oEntContext;
-                BrlERP.Finanzas.brRepFinDocs oBiz = new BrlERP.Finanzas.brRepFinDocs();
-                List<EdlERP.rpFinDocs> oCol = oBiz.RepData(obj.Report, obj.BankID, obj.CashID, obj.DateIni, obj.DateEnd,
-                    Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
-                Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable();
-                foreach (EdlERP.rpFinDocs item in SortedList)
-                {
-                    dt.AdddtDocumentsRow(item.DocDate,
-                        item.DocTyp + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
-                        item.StdID,
-                        Wpf256.BaseHelper.StrZero(item.EntityID, 5),
-                        item.Description,
-                        obj.Report == 1 || obj.Report == 2 ? item.Funds : item.Note,
-                        item.Amount);
-                }
-                switch(obj.Report)
-                {
-                    case 0:
-                        FormRep.BuildReport(new Reports.Finanzas.rpDeposits(), dt, oCF);
-                        break;
-                    case 1:
-                        FormRep.BuildReport(new Reports.Finanzas.rpBankTransfers(), dt, oCF);
-                        break;
-                    case 2:
-                        FormRep.BuildReport(new Reports.Finanzas.rpCashTransfers(), dt, oCF);
-                        break;
-                    case 3:
-                    case 4:
-                        FormRep.BuildReport(new Reports.Finanzas.rpPaymentsVar(), dt, oCF);
-                        break;
-                }
+                dt.AdddtDocumentsRow(item.DocDate,
+                    item.DocTyp + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                    item.StdID,
+                    Wpf256.BaseHelper.StrZero(item.EntityID, 5),
+                    item.Description,
+                    obj.Report == 1 || obj.Report == 2 ? item.Funds : item.Note,
+                    item.Amount);
             }
-            catch (Exception exCmd)
+            switch (obj.Report)
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                case 0:
+                    FormRep.BuildReport(new Reports.Finanzas.rpDeposits(), dt, oCF);
+                    break;
+                case 1:
+                    FormRep.BuildReport(new Reports.Finanzas.rpBankTransfers(), dt, oCF);
+                    break;
+                case 2:
+                    FormRep.BuildReport(new Reports.Finanzas.rpCashTransfers(), dt, oCF);
+                    break;
+                case 3:
+                case 4:
+                    FormRep.BuildReport(new Reports.Finanzas.rpPaymentsVar(), dt, oCF);
+                    break;
             }
         }
         #endregion

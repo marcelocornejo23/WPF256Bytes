@@ -42,67 +42,60 @@ namespace AppWPF
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            EdlWPF.rfPermission obj = (EdlWPF.rfPermission)_oEntContext;
+            switch (obj.Report)
             {
-                EdlWPF.rfPermission obj = (EdlWPF.rfPermission)_oEntContext;
-                switch (obj.Report)
-                {
-                    case 0:
-                        BrlWPF.brRegsPermissions oBiz0 = new BrlWPF.brRegsPermissions();
-                        List<EdlWPF.cmPermission> oCol0 = oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
-                            obj.PadID, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
-                        Reports.dsRepUtilidades.dtPermissionsDataTable dt0 = new Reports.dsRepUtilidades.dtPermissionsDataTable();
-                        foreach (EdlWPF.cmPermission oEnt in SortedList0)
-                        {
-                            dt0.AdddtPermissionsRow(oEnt.UserName,
-                                oEnt.UserGroupName,
-                                oEnt.UserLevelName,
-                                oEnt.PadName,
-                                oEnt.MenuName,
-                                oEnt.TemplateName,
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsShortCut),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsVisible),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabled),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledQ),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledR),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledU),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS),
-                                oEnt.IsFilter == 0 ? "" : oEnt.IsFilter.ToString(),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsCustom));
-                        }
-                        FormRep.BuildReport(new Reports.rpPermissions(), dt0, oCF);
-                        break;
-                    case 1:
-                        BrlWPF.brRegsPermissionGroups oBiz1 = new BrlWPF.brRegsPermissionGroups();
-                        List<EdlWPF.cmPermission> oCol1 = oBiz1.RepData(obj.UserGroupID, obj.UserProfileID,
-                            obj.PadID, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
-                        Reports.dsRepUtilidades.dtPermissionGroupsDataTable dt1 = new Reports.dsRepUtilidades.dtPermissionGroupsDataTable();
-                        foreach (EdlWPF.cmPermission oEnt in SortedList1)
-                        {
-                            dt1.AdddtPermissionGroupsRow(oEnt.UserGroupName,
-                                oEnt.UserLevelName,
-                                oEnt.PadName,
-                                oEnt.MenuName,
-                                oEnt.TemplateName,
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsShortCut),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsVisible),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabled),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledQ),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledR),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledU),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS));
-                        }
-                        FormRep.BuildReport(new Reports.rpPermissionGroups(), dt1, oCF);
-                        break;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                case 0:
+                    BrlWPF.brRegsPermissions oBiz0 = new BrlWPF.brRegsPermissions();
+                    List<EdlWPF.cmPermission> oCol0 = oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
+                        obj.PadID, Wpf256.bcApplication._UserLog);
+                    var SortedList0 = oCol0.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
+                    Reports.dsRepUtilidades.dtPermissionsDataTable dt0 = new Reports.dsRepUtilidades.dtPermissionsDataTable();
+                    foreach (EdlWPF.cmPermission oEnt in SortedList0)
+                    {
+                        dt0.AdddtPermissionsRow(oEnt.UserName,
+                            oEnt.UserGroupName,
+                            oEnt.UserLevelName,
+                            oEnt.PadName,
+                            oEnt.MenuName,
+                            oEnt.TemplateName,
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsShortCut),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsVisible),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabled),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledQ),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledR),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledU),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS),
+                            oEnt.IsFilter == 0 ? "" : oEnt.IsFilter.ToString(),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsCustom));
+                    }
+                    FormRep.BuildReport(new Reports.rpPermissions(), dt0, oCF);
+                    break;
+                case 1:
+                    BrlWPF.brRegsPermissionGroups oBiz1 = new BrlWPF.brRegsPermissionGroups();
+                    List<EdlWPF.cmPermission> oCol1 = oBiz1.RepData(obj.UserGroupID, obj.UserProfileID,
+                        obj.PadID, Wpf256.bcApplication._UserLog);
+                    var SortedList1 = oCol1.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
+                    Reports.dsRepUtilidades.dtPermissionGroupsDataTable dt1 = new Reports.dsRepUtilidades.dtPermissionGroupsDataTable();
+                    foreach (EdlWPF.cmPermission oEnt in SortedList1)
+                    {
+                        dt1.AdddtPermissionGroupsRow(oEnt.UserGroupName,
+                            oEnt.UserLevelName,
+                            oEnt.PadName,
+                            oEnt.MenuName,
+                            oEnt.TemplateName,
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsShortCut),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsVisible),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabled),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledQ),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledR),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledU),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS));
+                    }
+                    FormRep.BuildReport(new Reports.rpPermissionGroups(), dt1, oCF);
+                    break;
             }
         }
         #endregion

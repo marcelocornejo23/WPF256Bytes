@@ -33,26 +33,19 @@ namespace AppWPF
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+            BrlWPF.brPrinters oBiz = new BrlWPF.brPrinters();
+            List<EdlWPF.enPrinter> oCol = oBiz.RepData(obj.Filter, Wpf256.bcApplication._UserLog);
+            var SortedList = oCol.OrderBy(x => x.Location).ThenBy(x => x.Name).ToList();
+            Reports.dsRepUtilidades.dtPrintersDataTable dt = new Reports.dsRepUtilidades.dtPrintersDataTable();
+            foreach (EdlWPF.enPrinter oEnt in SortedList)
             {
-                Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
-                BrlWPF.brPrinters oBiz = new BrlWPF.brPrinters();
-                List<EdlWPF.enPrinter> oCol = oBiz.RepData(obj.Filter, Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.Location).ThenBy(x => x.Name).ToList();
-                Reports.dsRepUtilidades.dtPrintersDataTable dt = new Reports.dsRepUtilidades.dtPrintersDataTable();
-                foreach (EdlWPF.enPrinter oEnt in SortedList)
-                {
-                    dt.AdddtPrintersRow(Wpf256.BaseHelper.StrZero(oEnt.PrinterID, 3),
-                        oEnt.Name, oEnt.Description, oEnt.Location,oEnt.IPAddress,
-                        Wpf256.BaseHelper.BoolToString(oEnt.Active),
-                        Wpf256.BaseHelper.BoolToString(oEnt.Maintenance));
-                }
-                FormRep.BuildReport(new Reports.rpPrinters(), dt, oCF);
+                dt.AdddtPrintersRow(Wpf256.BaseHelper.StrZero(oEnt.PrinterID, 3),
+                    oEnt.Name, oEnt.Description, oEnt.Location, oEnt.IPAddress,
+                    Wpf256.BaseHelper.BoolToString(oEnt.Active),
+                    Wpf256.BaseHelper.BoolToString(oEnt.Maintenance));
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            FormRep.BuildReport(new Reports.rpPrinters(), dt, oCF);
         }
         #endregion
     }

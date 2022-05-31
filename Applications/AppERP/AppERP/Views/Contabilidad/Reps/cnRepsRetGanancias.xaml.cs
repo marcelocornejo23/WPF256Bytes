@@ -33,34 +33,27 @@ namespace AppERP
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
+            BrlERP.brRetGanancias oBiz = new BrlERP.brRetGanancias();
+            List<EdlERP.enRetencionesPas> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+            var SortedList = oCol.OrderBy(x => x.DocDate).ThenBy(x => x.CerPto).ThenBy(x => x.CerNum);
+            Reports.Contabilidad.dsRepContabilidad.dtRetencionesDataTable dt = new Reports.Contabilidad.dsRepContabilidad.dtRetencionesDataTable();
+            foreach (EdlERP.enRetencionesPas item in SortedList)
             {
-                Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
-                BrlERP.brRetGanancias oBiz = new BrlERP.brRetGanancias();
-                List<EdlERP.enRetencionesPas> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.DocDate).ThenBy(x => x.CerPto).ThenBy(x => x.CerNum);
-                Reports.Contabilidad.dsRepContabilidad.dtRetencionesDataTable dt = new Reports.Contabilidad.dsRepContabilidad.dtRetencionesDataTable();
-                foreach (EdlERP.enRetencionesPas item in SortedList)
-                {
-                    dt.AdddtRetencionesRow(Wpf256.BaseHelper.StrZero(item.CerPto, 4) + Wpf256.BaseHelper.StrZero(item.CerNum, 8),
-                        item.DocDate,
-                        Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
-                        item.Cuit,
-                        item.Concepto,
-                        item.AmountMin,
-                        item.Tasa,
-                        item.AmountPayM,
-                        item.AmountPay,
-                        item.AmountGrav,
-                        item.AmountRetM,
-                        item.AmountRet,"");
-                }
-                FormRep.BuildReport(new Reports.Contabilidad.rpRetGanancias(), dt, oCF);
+                dt.AdddtRetencionesRow(Wpf256.BaseHelper.StrZero(item.CerPto, 4) + Wpf256.BaseHelper.StrZero(item.CerNum, 8),
+                    item.DocDate,
+                    Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                    item.Cuit,
+                    item.Concepto,
+                    item.AmountMin,
+                    item.Tasa,
+                    item.AmountPayM,
+                    item.AmountPay,
+                    item.AmountGrav,
+                    item.AmountRetM,
+                    item.AmountRet, "");
             }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            FormRep.BuildReport(new Reports.Contabilidad.rpRetGanancias(), dt, oCF);
         }
         #endregion
     }

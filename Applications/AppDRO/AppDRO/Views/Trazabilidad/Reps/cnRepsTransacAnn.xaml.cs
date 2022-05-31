@@ -33,37 +33,30 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            try
+            EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;
+            obj.Doc = String.IsNullOrEmpty(obj.Doc) ? "" : obj.Doc;
+            BrlDRO.Trazabilidad.brRepTransacInf oBiz = new BrlDRO.Trazabilidad.brRepTransacInf();
+            switch (obj.Report)
             {
-                EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;
-                obj.Doc = String.IsNullOrEmpty(obj.Doc) ? "" : obj.Doc;
-                BrlDRO.Trazabilidad.brRepTransacInf oBiz = new BrlDRO.Trazabilidad.brRepTransacInf();
-                switch (obj.Report)
-                {
-                    case 0:
-                        List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = oBiz.RepTransacAnnDet(obj.Doc, obj.DateIni, obj.DateEnd,
-                            Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.TransNum).ThenBy(x => x.DocPto).
-                            ThenBy(x => x.DocPto).ThenBy(x => x.ProductName).ThenBy(x => x.GTIN).ThenBy(x => x.numero_serial);
-                        Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable dt0 = new Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable();
-                        foreach (EdlDRO.Trazabilidad.rpTransacInfDet item in SortedList0)
-                        {
-                            dt0.AdddtTransacInfDetRow(item.Doc, item.DocID, Wpf256.BaseHelper.StrZero(item.DocPto, 5),
-                                Wpf256.BaseHelper.StrZero(item.DocNum, 8), item.DocDate, item.TransNum,
-                                item.CreDate, item.Convenio, item.f_evento, item.h_evento, item.id_evento, item.evento, item.ErrMsg, item.State,
-                                Wpf256.BaseHelper.StrZero(item.OperadorID, 5, true), item.Operador, item.GLN, item.CUIT,
-                                Wpf256.BaseHelper.StrZero(item.EntidadID, 5, true), item.Entidad, item.n_remito, item.n_factura,
-                                item.SerialID, item.GTIN, item.numero_serial, Wpf256.BaseHelper.StrZero(item.ProductID, 5, true),
-                                item.ProductName, item.Detail, item.ProductName.TrimEnd()+" "+item.Detail.TrimEnd(),
-                                item.lote, item.vencimiento,"");
-                        }
-                        FormRep.BuildReport(new Reports.Trazabilidad.rpTransacInfDet(), dt0, oCF);
-                        break;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                case 0:
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = oBiz.RepTransacAnnDet(obj.Doc, obj.DateIni, obj.DateEnd,
+                        Wpf256.bcApplication._UserLog);
+                    var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.TransNum).ThenBy(x => x.DocPto).
+                        ThenBy(x => x.DocPto).ThenBy(x => x.ProductName).ThenBy(x => x.GTIN).ThenBy(x => x.numero_serial);
+                    Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable dt0 = new Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable();
+                    foreach (EdlDRO.Trazabilidad.rpTransacInfDet item in SortedList0)
+                    {
+                        dt0.AdddtTransacInfDetRow(item.Doc, item.DocID, Wpf256.BaseHelper.StrZero(item.DocPto, 5),
+                            Wpf256.BaseHelper.StrZero(item.DocNum, 8), item.DocDate, item.TransNum,
+                            item.CreDate, item.Convenio, item.f_evento, item.h_evento, item.id_evento, item.evento, item.ErrMsg, item.State,
+                            Wpf256.BaseHelper.StrZero(item.OperadorID, 5, true), item.Operador, item.GLN, item.CUIT,
+                            Wpf256.BaseHelper.StrZero(item.EntidadID, 5, true), item.Entidad, item.n_remito, item.n_factura,
+                            item.SerialID, item.GTIN, item.numero_serial, Wpf256.BaseHelper.StrZero(item.ProductID, 5, true),
+                            item.ProductName, item.Detail, item.ProductName.TrimEnd() + " " + item.Detail.TrimEnd(),
+                            item.lote, item.vencimiento, "");
+                    }
+                    FormRep.BuildReport(new Reports.Trazabilidad.rpTransacInfDet(), dt0, oCF);
+                    break;
             }
         }
         #endregion

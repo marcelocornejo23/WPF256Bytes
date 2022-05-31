@@ -34,6 +34,7 @@ namespace EdlDRO.Ventas
         private int _invcopdif;
         private int _qtyord;
         private int _qtydes;
+        private int _priority;
         public int WorkID
         {
             get { return _workid; }
@@ -85,6 +86,11 @@ namespace EdlDRO.Ventas
         {
             get { return _invcopdif; }
             set { _invcopdif = value; RaisePropertyChanged("InvCopDif"); }
+        }
+        public int Priority
+        {
+            get { return _priority; }
+            set { _priority = value; RaisePropertyChanged("Priority"); }
         }
         public int QtyOrd
         {
@@ -1006,6 +1012,7 @@ namespace EdlDRO.Ventas
                     Description = y.First().FacTypeName,
                     NoteDoc = y.First().NoteDoc,
                     ColdType = y.First().ColdType,
+                    Priority = y.First().Priority,
                     QtyOrd = y.First().SumQtyOrd
                 }).ToList().OrderBy(x => x.WorkID == WorkOrders[0].WorkID ? 0 : 1).ThenBy(x => x.WorkID));
                 CustomerName = WorkOrders[0].CustomerName;
@@ -1017,6 +1024,8 @@ namespace EdlDRO.Ventas
                 CustIvaName = WorkOrders[0].CustIvaName;
                 AgentName = WorkOrders[0].AgentName;
                 AgentAddress = WorkOrders[0].AgentAddress;
+                AgentAddressNote = WorkOrders[0].AgentAddressNote;
+                AgentCityID = WorkOrders[0].AgentCityID;
                 AgentCityName = WorkOrders[0].AgentCityName;
                 AgentPostalCode = WorkOrders[0].AgentPostalCode;
                 AgentProvCode = WorkOrders[0].AgentProvCode;
@@ -1045,23 +1054,6 @@ namespace EdlDRO.Ventas
         }
         public void SetWorkDocs()
         {
-            int alternationindex = 0;
-            int index = 0;
-            Boxes = 1;
-            for (int i = 0; i < dgWorkOrders.Count; i++)
-            {
-                if (dgWorkOrders[i].ColdType > 1 || dgWorkOrders[i].QtyFal == 0)
-                {
-                    Boxes = 2;
-                }
-            }
-            dgBoxLabel.Clear();
-            dgBoxLabel oLab = new dgBoxLabel();
-            oLab.CarrierID = CarrierID;
-            oLab.CarrierName = CarrierName;
-            oLab.Boxes = Boxes;
-            oLab.Print = true;
-            dgBoxLabel.Add(oLab);
             dgFacTypes.Clear();
             dgFacTypes.AddRange(WorkOrders.GroupBy(x => new { x.FacTypeID, x.FacTypeName, x.NoteDoc })
                 .Select(y => new dgFacType
@@ -1072,9 +1064,21 @@ namespace EdlDRO.Ventas
                     QtyRem = y.Sum(z => z.QtyRem),
                     QtyInv = y.Sum(z => z.QtyInv),
                 }).ToList());
+
+            int alternationindex = 0;
+            int index = 0;
+            int QtyNat = 0;
+            int QtyCol = 0;
             dgWorkDocs.Clear();
             foreach (rgDocDispatchNote item in DispatchNotes)
             {
+                foreach (dgDispatchNoteDetail itep in item.Detail)
+                {
+                    if (itep.CTempID == 1)
+                        QtyNat += itep.Quantity;
+                    else
+                        QtyCol += itep.Quantity;
+                }
                 string[] RCopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
                 string RCopies = RCopList[1].ToString();
                 index++;
@@ -1092,9 +1096,17 @@ namespace EdlDRO.Ventas
                 obj.AlternationIndex = alternationindex;
                 dgWorkDocs.Add(obj);
             }
+
             alternationindex = alternationindex == 0 ? 1 : 0;
             foreach (rgDocInvoice item in Invoices)
             {
+                foreach (dgInvoiceDetail itep in item.Detail)
+                {
+                    if (itep.CTempID == 1)
+                        QtyNat += itep.Quantity;
+                    else
+                        QtyCol += itep.Quantity;
+                }
                 string[] ICopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
                 string ICopies = ICopList[1].ToString();
                 index++;
@@ -1112,8 +1124,18 @@ namespace EdlDRO.Ventas
                 obj.AlternationIndex = alternationindex;
                 dgWorkDocs.Add(obj);
             }
+
             RaisePropertyChanged("SubQtyRem");
             RaisePropertyChanged("SubQtyInv");
+
+            Boxes = QtyNat > 0 & QtyCol > 0 ? 2 : 1;
+            dgBoxLabel.Clear();
+            dgBoxLabel oLab = new dgBoxLabel();
+            oLab.CarrierID = CarrierID;
+            oLab.CarrierName = CarrierName;
+            oLab.Boxes = Boxes;
+            oLab.Print = true;
+            dgBoxLabel.Add(oLab);
         }
         #endregion
 
@@ -1124,10 +1146,8 @@ namespace EdlDRO.Ventas
             Package.EntityID = CustomerID;
             Package.EntityName = CustomerName;
             Package.ShipTypeID = ShipTypeID;
-
             Package.CarrierID = CarrierID;
             Package.CarrierName = CarrierName;
-
             Package.AgentID = AgentID;
             Package.AgentName = AgentName;
             Package.Address = AgentAddress;
@@ -1136,24 +1156,27 @@ namespace EdlDRO.Ventas
             Package.CityName = AgentCityName;
             Package.PostalCode = AgentPostalCode;
             Package.ProvCode = AgentProvCode;
-
             Package.Note = "";
-            foreach (cmWorkOrder item in WorkOrders)
+            Package.Detail.Clear();
+            foreach (dgWorkOrder item in dgWorkOrders.Where(x => x.QtyFal == 0))
             {
+                Package.Detail.Add(new enPackageDetail() { SendID = item.WorkID });
                 Package.Priority = Package.Priority == 0 || item.Priority < Package.Priority ? item.Priority : Package.Priority;
                 Package.ColdType = Package.ColdType == 0 ? item.ColdType : Package.ColdType != item.ColdType ? 3 : item.ColdType;
-
-                foreach (cmDocOrder itex in item.Orders)
+                foreach (cmWorkOrder itew in WorkOrders.Where(x => x.WorkID == item.WorkID))
                 {
-                    if (!String.IsNullOrEmpty(itex.ShipNote))
+                    foreach (cmDocOrder itex in itew.Orders)
                     {
-                        if (!String.IsNullOrEmpty(Package.Note))
-                            Package.Note += ",";
-                        Package.Note += itex.ShipNote;
+                        if (!String.IsNullOrEmpty(itex.ShipNote))
+                        {
+                            if (!String.IsNullOrEmpty(Package.Note))
+                                Package.Note += ",";
+                            Package.Note += itex.ShipNote;
+                        }
                     }
                 }
             }
-
+            Package.Urgent = Package.Priority == 1 ? true : false;
             Package.Docs = "";
             foreach (dgWorkDoc item in dgWorkDocs.Where(x => x.DocNum > 0))
             {
