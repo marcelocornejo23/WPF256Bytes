@@ -146,7 +146,7 @@ Return
 		Left Outer Join [pro].[Products] h On g.ProductID=h.ProductID
 		Left Outer Join [alf].[Laboratories] i On h.LaboratoryID=i.LaboratoryID
 		Left Outer Join (Select customerid,priority,row_number()
-			over (partition by customerid,priority Order by priority) as rn
+			over (partition by customerid Order by priority) as rn
 			From [sal].[WorkOrders] Where UpdUser=''
 			group by customerid,priority) as x
 			On a.CustomerID=x.CustomerID

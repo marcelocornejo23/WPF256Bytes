@@ -91,6 +91,7 @@ namespace AppDRO
                         pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
                     }
                 }
+                this.Close();
             }
             catch (Exception exCmd)
             {
