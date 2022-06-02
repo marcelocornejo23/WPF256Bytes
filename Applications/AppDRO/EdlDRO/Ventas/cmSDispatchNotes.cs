@@ -321,6 +321,45 @@ namespace EdlDRO.Ventas
             set { _obsadicionales4 = value; RaisePropertyChanged("ObsAdicionales4"); }
         }
         #endregion
+
+        #region Facturado
+        private string _facdoc;
+        private string _faclet;
+        private int _facpto;
+        private int _facnum;
+        private DateTime _facdate;
+        private string _facstd;
+        public string FacDoc
+        {
+            get { return _facdoc; }
+            set { _facdoc = value; RaisePropertyChanged("FacDoc"); }
+        }
+        public string FacLet
+        {
+            get { return _faclet; }
+            set { _faclet = value; RaisePropertyChanged("FacLet"); }
+        }
+        public int FacPto
+        {
+            get { return _facpto; }
+            set { _facpto = value; RaisePropertyChanged("FacPto"); }
+        }
+        public int FacNum
+        {
+            get { return _facnum; }
+            set { _facnum = value; RaisePropertyChanged("FacNum"); }
+        }
+        public DateTime FacDate
+        {
+            get { return _facdate; }
+            set { _facdate = value; RaisePropertyChanged("FacDate"); }
+        }
+        public string FacStd
+        {
+            get { return _facstd; }
+            set { _facstd = value; RaisePropertyChanged("FacStd"); }
+        }
+        #endregion
     }
     #endregion
 

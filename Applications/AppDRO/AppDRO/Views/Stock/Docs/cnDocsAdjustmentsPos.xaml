@@ -62,7 +62,7 @@
                     Key="Fecha:" valBinding="True"
                     cntTabOrder="1" cntIsRequired="True" 
                     cntMargin="-40,0,0,0" lblWidth="100"
-                    cntIsGridQuery="True"
+                    cntIsGridQuery="True" cntIsReadOnly="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:"  cntIsGridQuery="True"

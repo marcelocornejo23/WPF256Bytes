@@ -49,13 +49,47 @@ As
 		Left Outer Join [log].[Shipments] y On w.ShipID=y.ShipID
 GO
 
+Create or Alter View [sal].[vDofOrders]
+As
+	Select Doc=a.DocTyp,a.DocLet,a.DocPto,a.DocNum,a.DocDate,a.StdID,b.OrdID
+		From [sal].[DispatchNotes] a
+		Left Outer Join [sal].[DispatchNotesDetail] b On a.DocID=b.DocID
+		Left Outer Join (Select y.DocID,y.OrdID,row_number()
+			Over (Partition by y.DocID,y.OrdID Order By y.DocID Desc) as rn
+			From [sal].[DispatchNotesDetail] y
+			Left Outer Join [sal].[DispatchNotes] z On y.DocID=z.DocID
+			Group By y.DocID,y.OrdID) as x
+			On b.DocID=x.DocID
+		Where x.rn=1
+			and isnull(b.OrdID,0)>0
+		Group By a.DocTyp,a.DocLet,a.DocPto,a.DocNum,a.DocDate,a.StdID,b.OrdID	
+	Union
+	Select Doc=a.Doc,a.DocLet,a.DocPto,a.DocNum,a.DocDate,a.StdID,b.OrdID
+		From [sal].[Invoices] a
+		Left Outer Join [sal].[InvoicesDetail] b On a.DocID=b.DocID
+		Left Outer Join (Select y.DocID,y.OrdID,row_number()
+			Over (Partition by y.DocID,y.OrdID Order By y.DocID Desc) as rn
+			From [sal].[InvoicesDetail] y
+			Left Outer Join [sal].[Invoices] z On y.DocID=z.DocID
+			Where z.Doc='FC' and z.DocTypeID in (11,12,91)
+			Group By y.DocID,y.OrdID) as x
+			On b.DocID=x.DocID
+		Where x.rn=1
+			and isnull(b.OrdID,0)>0
+		Group By a.Doc,a.DocLet,a.DocPto,a.DocNum,a.DocDate,a.StdID,b.OrdID	
+GO
+
 Create Or Alter View [sal].[vDocOrders]
 As
 	Select a.*,
+		FacDoc=isnull(q.Doc,''),FacLet=isnull(q.DocLet,''),
+		FacPto=isnull(q.DocPto,0),FacNum=isnull(q.DocNum,0),
+		FacDate=q.DocDate,FacStd=isnull(q.StdID,''),
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
 		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
 		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0)
 		From [sal].[vOrders] a
+		Left Outer Join [sal].[vDofOrders] q On a.DocID=q.OrdID
 		Left Outer Join [qms].[vDetourDocs] x On a.DocTyp=x.DocTyp and a.DocID=x.DocID
 		Left Outer Join [qms].[vComplaintDocs] y On a.DocTyp=y.DocTyp and a.DocID=y.DocID
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID

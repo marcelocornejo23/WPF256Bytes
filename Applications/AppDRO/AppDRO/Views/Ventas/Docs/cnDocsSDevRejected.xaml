@@ -105,13 +105,15 @@
                 <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
                     Key="Nº de Guia:" lblWidth="80"
                     cntMargin="-25,0,0,0" valBinding="True"
+                    cntIsReadOnly="True"
                     Style="{DynamicResource genDocPacStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
                     Key="Despacho:" valBinding="True"
+                    cntIsReadOnly="True"
                     cntMargin="115,0,0,0" lblWidth="65"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
-                    valBinding="True"
+                    valBinding="True" cntIsReadOnly="True"
                     lblWidth="0" cntMargin="260,0,0,0" 
                     Style="{DynamicResource genDocPacStyle}"/>
             </Grid>
@@ -127,7 +129,7 @@
                     Key="Fecha:" valBinding="True"
                     cntTabOrder="1" cntIsRequired="True" 
                     cntMargin="10,0,0,0" lblWidth="45"
-                    cntIsGridQuery="true"
+                    cntIsGridQuery="true" cntIsReadOnly="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" cntIsGridQuery="true"

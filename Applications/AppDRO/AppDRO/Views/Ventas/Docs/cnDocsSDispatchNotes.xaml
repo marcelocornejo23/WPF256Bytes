@@ -131,17 +131,17 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
                     Key="Nº Guia:" lblWidth="55"
-                    cntMargin="0,0,0,0" 
-                    cntIsEnabled="False" valBinding="True"
+                    cntMargin="0,0,0,0"
+                    valBinding="True" cntIsReadOnly="True"
                     Style="{DynamicResource genDocPacStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
-                    Key="Despacho:" valBinding="True" 
-                    cntIsEnabled="False"
+                    Key="Despacho:" 
+                    valBinding="True" cntIsReadOnly="True"
                     cntMargin="140,0,0,0" lblWidth="65"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
                     lblWidth="0" cntMargin="285,0,0,0" 
-                    cntIsEnabled="False" valBinding="True"
+                    valBinding="True" cntIsReadOnly="True"
                     Style="{DynamicResource genDocPacStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
@@ -155,7 +155,7 @@
                     Key="Fecha:" lblWidth="50" cntMargin="-10,0,0,0"
                     cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
-                    cntIsEnabled="False"
+                    cntIsReadOnly="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
                     cntTabOrder="2" valBinding="True"
@@ -518,6 +518,36 @@
             </ui:bcStackPanel>
         </Grid>
         <Grid Grid.Row="2" Margin="10,5,10,5">
+
+            <erp:ccCboDocLet x:Name="FacLet" 
+                Key="Fact:" lblWidth="25"
+                valBinding="True" cntIsEnabled="False"
+                cntMargin="0,5,0,0"
+                Style="{DynamicResource genDocLetStyle}"/>
+            <dro:ccCboFacOrd x:Name="FacDoc" 
+                valBinding="True" cntIsEnabled="False"
+                cntMargin="75,5,0,0" 
+                Style="{DynamicResource genDocStyle}"/>
+            <cc:ccLblTextBox x:Name="FacPto" 
+                valBinding="True" cntIsReadOnly="True"
+                cntMargin="130,5,0,0"  
+                Style="{DynamicResource genDocPtoStyle}"/>
+            <cc:ccLblTextBox x:Name="FacNum" 
+                valBinding="True" cntIsReadOnly="True"
+                cntMargin="175,5,0,0"  
+                Style="{DynamicResource genDocNumStyle}"/>
+            <cc:ccLblDatePicker x:Name="FacDate" 
+                lblWidth="0" 
+                valBinding="True" cntIsReadOnly="True"
+                cntMargin="240,5,0,0"
+                Style="{DynamicResource wpfDateStyle}"/>
+            <cc:ccLblTextBox x:Name="FacStd" 
+                lblWidth="0" cntIsEnabled="False"
+                valWidth="20" valBinding="True" 
+                cntMargin="320,5,0,0"
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+
+
             <cc:ccPopupExpander 
                 CntMain="AppDRO.cnTotSDispatchDoc,AppDRO"
                 CntChild="AppDRO.cnTotSOrderDet,AppDRO"

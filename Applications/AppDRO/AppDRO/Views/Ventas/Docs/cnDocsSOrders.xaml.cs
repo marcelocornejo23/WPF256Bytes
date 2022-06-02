@@ -80,7 +80,11 @@ namespace AppDRO
         #region SetQuery    /*si la busqueda tiene id resetea el estado*/
         public override void SetQuery()
         {
-            objDoc.StdID = objDoc.DocID != 0 || objDoc.WorkID != 0 ? objDoc.StdID = "" : objDoc.StdID;
+            objDoc.StdID = objDoc.DocID != 0 || objDoc.WorkID != 0 || 
+                objDoc.PackID != 0 || objDoc.ShipID != 0 ||
+                objDoc.CreDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
+                objDoc.FacDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
+                objDoc.FacNum != 0 ? objDoc.StdID = "" : objDoc.StdID;
         }
         #endregion
 

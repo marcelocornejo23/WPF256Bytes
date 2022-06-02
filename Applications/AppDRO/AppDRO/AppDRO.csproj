@@ -165,6 +165,7 @@
     <Compile Include="CustomControls\Trazabilidad\cboTransTypes.cs" />
     <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevDocs.cs" />
+    <Compile Include="CustomControls\Ventas\cboSDocs.cs" />
     <Compile Include="CustomControls\Ventas\cboSPriceListTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSOrdersSisCauses.cs" />

@@ -61,7 +61,7 @@
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" valBinding="True"
                     cntTabOrder="1" cntIsGridQuery="True"
-                    cntIsRequired="True" 
+                    cntIsRequired="True" cntIsReadOnly="True"
                     cntMargin="20,0,0,0" lblWidth="100"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboRegCauses Grid.Row="0" x:Name="DocCauseID" 

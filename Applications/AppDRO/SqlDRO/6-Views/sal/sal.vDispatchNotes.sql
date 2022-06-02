@@ -36,9 +36,29 @@ As
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
 GO
 
+Create or Alter View [sal].[vDofDispatchNotes]
+As
+	Select Doc=a.Doc,a.DocLet,a.DocPto,a.DocNum,a.DocDate,a.StdID,b.DisID
+		From [sal].[Invoices] a
+		Left Outer Join [sal].[InvoicesDetail] b On a.DocID=b.DocID
+		Left Outer Join (Select y.DocID,y.DisID,row_number()
+			Over (Partition by y.DocID,y.DisID Order By y.DocID Desc) as rn
+			From [sal].[InvoicesDetail] y
+			Left Outer Join [sal].[Invoices] z On y.DocID=z.DocID
+			Where z.Doc='FC'
+			Group By y.DocID,y.DisID) as x
+			On b.DocID=x.DocID
+		Where x.rn=1
+			and isnull(b.DisID,0)>0
+		Group By a.Doc,a.DocLet,a.DocPto,a.DocNum,a.DocDate,a.StdID,b.DisID	
+GO
+
 Create Or Alter View [sal].[vDocDispatchNotes]
 As
 	Select a.*,
+		FacDoc=isnull(q.Doc,''),FacLet=isnull(q.DocLet,''),
+		FacPto=isnull(q.DocPto,0),FacNum=isnull(q.DocNum,0),
+		FacDate=q.DocDate,FacStd=isnull(q.StdID,''),
 		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(c.name,''),
 		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
 		ShipDate=s.UpdDate,
@@ -46,6 +66,7 @@ As
 		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
 		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0)
 		From [sal].[vDispatchNotes] a
+		Left Outer Join [sal].[vDofDispatchNotes] q On a.DocID=q.DisID
 		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
 		Left Outer Join [log].[Carriers] c On w.CarrierID=c.CarrierID
 		Left Outer Join [log].[Shipments] s On w.ShipID=s.ShipID

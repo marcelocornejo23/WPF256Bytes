@@ -95,6 +95,13 @@ namespace BrlDRO.Ventas
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
                     oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
+
+                    oEntity.FacLet = dr["FacLet"].ToString().Trim();
+                    oEntity.FacDoc = dr["FacDoc"].ToString().Trim();
+                    oEntity.FacPto = Bdl256.fnHelper.ConvertToInt32(dr["FacPto"]);
+                    oEntity.FacNum = Bdl256.fnHelper.ConvertToInt32(dr["FacNum"]);
+                    oEntity.FacDate = Bdl256.fnHelper.ConvertToDateTime(dr["FacDate"]);
+                    oEntity.FacStd = dr["FacStd"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

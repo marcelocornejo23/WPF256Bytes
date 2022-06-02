@@ -53,7 +53,7 @@
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" valBinding="True" 
-                    cntIsGridQuery="True"
+                    cntIsGridQuery="True" cntIsReadOnly="True"
                     cntTabOrder="1" cntIsRequired="True" 
                     cntMargin="20,0,0,0" lblWidth="40"
                     Style="{DynamicResource wpfDateStyle}"/>

@@ -129,7 +129,7 @@
                 <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
                     Key="Nº Guia:" lblWidth="55"
                     cntMargin="0,0,0,0" 
-                    cntIsEnabled="False" valBinding="True"
+                    valBinding="True" cntIsReadOnly="True"
                     Style="{DynamicResource genDocPacStyle}"/>
                 <cc:ccLblCheckBox Grid.Row="3" x:Name="FixCarrier" 
                     Key="Fijar:" lblWidth="0" 
@@ -137,13 +137,13 @@
                     valBinding="True" cntMargin="125,0,0,0"
                     Style="{DynamicResource LblCheckBoxStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
-                    Key="Despacho:" valBinding="True" 
-                    cntIsEnabled="False"
+                    Key="Despacho:" 
+                    valBinding="True" cntIsReadOnly="True"
                     cntMargin="140,0,0,0" lblWidth="65"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
                     lblWidth="0" cntMargin="285,0,0,0" 
-                    cntIsEnabled="False" valBinding="True"
+                    valBinding="True" cntIsReadOnly="True"
                     Style="{DynamicResource genDocPacStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
@@ -157,7 +157,7 @@
                     Key="Fecha:" lblWidth="40" cntMargin="0,0,0,0"
                     cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
-                    cntIsEnabled="False"
+                    cntIsReadOnly="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox x:Name="WorkID" 
                     Key="OT:" lblWidth="30"  
@@ -351,9 +351,37 @@
                         valBinding="true" valWidth="220"  
                         cntMargin="0,5,0,0" cntIsReadOnly="True"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <erp:ccCboDocLet Grid.Row="1" x:Name="FacLet" 
+                        Key="Fact:" lblWidth="25"
+                        valBinding="True" cntIsEnabled="False"
+                        cntMargin="350,5,0,0"
+                        Style="{DynamicResource genDocLetStyle}"/>
+                    <dro:ccCboFacOrd Grid.Row="1" x:Name="FacDoc" 
+                        valBinding="True" cntIsReadOnly="True" 
+                        cntMargin="425,5,0,0" 
+                        Style="{DynamicResource genDocStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="FacPto" 
+                        valBinding="True" cntIsReadOnly="True"
+                        cntMargin="480,5,0,0"  
+                        Style="{DynamicResource genDocPtoStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="FacNum" 
+                        valBinding="True" cntIsReadOnly="True"
+                        cntMargin="525,5,0,0"  
+                        Style="{DynamicResource genDocNumStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="1" x:Name="FacDate" 
+                        lblWidth="0" 
+                        valBinding="True" cntIsReadOnly="True"
+                        cntMargin="590,5,0,0"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="FacStd" 
+                        lblWidth="0" cntIsEnabled="False"
+                        valWidth="20" valBinding="True" 
+                        cntMargin="670,5,0,0"
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="1" x:Name="PriceUnit" 
-                        Key="Cotizacion por Unidad:" lblWidth="120"
-                        valBinding="True" cntMargin="370,5,0,0"
+                        Key="Cot.Unidad:" lblWidth="65" 
+                        cntTipNote="Cotizacion por Unidad"
+                        valBinding="True" cntMargin="690,5,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>                    
                     <cc:ccLblCheckBox x:Name="Reservar" Grid.Row="1"
                         Key="Reservar:" lblWidth="50" Visibility="Hidden"
@@ -528,13 +556,44 @@
                         valBinding="true" valWidth="220"  
                         cntMargin="0,5,0,0" cntIsReadOnly="True"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
+                    
+                    <erp:ccCboDocLet Grid.Row="1" x:Name="x_FacLet" 
+                        Key="Fact:" lblWidth="25"
+                        valBinding="True" cntIsEnabled="False"
+                        cntMargin="350,5,0,0"
+                        Style="{DynamicResource genDocLetStyle}"/>
+                    <dro:ccCboFacOrd Grid.Row="1" x:Name="x_FacDoc" 
+                        valBinding="True" cntIsReadOnly="True" 
+                        cntMargin="425,5,0,0" 
+                        Style="{DynamicResource genDocStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="x_FacPto" 
+                        valBinding="True" cntIsReadOnly="True"
+                        cntMargin="480,5,0,0"  
+                        Style="{DynamicResource genDocPtoStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="x_FacNum" 
+                        valBinding="True" cntIsReadOnly="True"
+                        cntMargin="525,5,0,0"  
+                        Style="{DynamicResource genDocNumStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="1" x:Name="x_FacDate" 
+                        lblWidth="0" 
+                        valBinding="True" cntIsReadOnly="True"
+                        cntMargin="590,5,0,0"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="x_FacStd" 
+                        lblWidth="0" cntIsEnabled="False"
+                        valWidth="20" valBinding="True" 
+                        cntMargin="670,5,0,0"
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                  
+
+
                     <cc:ccLblCheckBox x:Name="x_Reservar" Grid.Row="1"
                         Key="Reservar:" lblWidth="50" Visibility="Hidden"
-                        valBinding="True" cntMargin="691,5,0,0"
+                        valBinding="True" cntMargin="775,5,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblCheckBox x:Name="x_Facturar" Grid.Row="1"
                         Key="Facturar:" lblWidth="50" Visibility="Hidden"
-                        valBinding="True" cntMargin="761,5,0,0"
+                        valBinding="True" cntMargin="845,5,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>   
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="927,0,0,0" valBinding="True"

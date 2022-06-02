@@ -87,6 +87,7 @@
                     Key="Fecha:" valBinding="True"
                     cntTabOrder="5" cntIsRequired="True" 
                     cntMargin="0,0,0,0" lblWidth="40"
+                    cntIsReadOnly="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="IngID" 
                     Key="Nº Ing/Dev:" 

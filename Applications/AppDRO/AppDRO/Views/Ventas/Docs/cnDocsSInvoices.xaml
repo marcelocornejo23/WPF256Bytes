@@ -132,16 +132,16 @@
                 <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
                     Key="Nº Guia:" lblWidth="55"
                     cntMargin="0,0,0,0" 
-                    cntIsEnabled="False" valBinding="True"
+                    valBinding="True" cntIsReadOnly="True"
                     Style="{DynamicResource genDocPacStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
-                    Key="Despacho:" valBinding="True" 
-                    cntIsEnabled="False"
+                    Key="Despacho:" 
+                    valBinding="True" cntIsReadOnly="True"
                     cntMargin="140,0,0,0" lblWidth="65"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
                     lblWidth="0" cntMargin="285,0,0,0" 
-                    cntIsEnabled="False" valBinding="True"
+                    valBinding="True" cntIsReadOnly="True"
                     Style="{DynamicResource genDocPacStyle}"/>
             </Grid>
             <Grid Grid.Column="2">

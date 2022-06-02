@@ -53,8 +53,9 @@ namespace Wpf256.CustomControls
                 val.dtpDateNow = dtpDateNow;
                 if (valBinding)
                 {
+                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
                     Binding myBinding = new Binding();
-                    myBinding.Path = new PropertyPath(this.Name);
+                    myBinding.Path = new PropertyPath(pathName);
                     myBinding.Mode = BindingMode.TwoWay;
                     myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                     BindingOperations.SetBinding(val, DatePicker.SelectedDateProperty, myBinding);
@@ -69,8 +70,9 @@ namespace Wpf256.CustomControls
             {
                 if (valBinding)
                 {
+                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
                     Binding myBinding = new Binding();
-                    myBinding.Path = new PropertyPath(this.Name);
+                    myBinding.Path = new PropertyPath(pathName);
                     myBinding.Mode = BindingMode.TwoWay;
                     myBinding.Converter = new StringDateConverter();
                     myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
