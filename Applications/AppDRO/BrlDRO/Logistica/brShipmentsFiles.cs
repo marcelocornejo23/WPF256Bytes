@@ -76,9 +76,9 @@ namespace BrlDRO
                         oEntity.DispatchID = dr["DispatchID"].ToString().Trim();
                         oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
                         oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
-                        //oEntity.DPersonID = Bdl256.fnHelper.ConvertToInt32(dr["DPersonID"]);
-                        //oEntity.DPersonName = dr["DPersonName"].ToString().Trim();
                         oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
+                        oEntity.DPersonID = Bdl256.fnHelper.ConvertToInt32(dr["DPersonID"]);
+                        oEntity.DPersonName = dr["DPersonName"].ToString().Trim();
                         oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                         oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
                         oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
@@ -94,13 +94,12 @@ namespace BrlDRO
                         oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                         oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                         oEntity.Address = dr["Address"].ToString().Trim();
-                        //oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
-                        //oEntity.Note = dr["Note"].ToString().Trim();
+                        oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
+                        oEntity.Note = dr["Note"].ToString().Trim();
                         oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                         oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
-                        //oEntity.RouteOrd = Bdl256.fnHelper.ConvertToInt32(dr["RouteOrd"]);
                         oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
-                        //oEntity.Urgent = Bdl256.fnHelper.ConvertToBool(dr["Urgent"]);
+                        oEntity.Urgent = oEntity.Priority == 1 ? true : false;
                         oEntity.ServiceTypeName = dr["ServiceTypeName"].ToString().Trim();
                         oEntity.ServiceCode = dr["ServiceCode"].ToString().Trim();
                         oEntity.Docs = dr["Docs"].ToString().Trim();

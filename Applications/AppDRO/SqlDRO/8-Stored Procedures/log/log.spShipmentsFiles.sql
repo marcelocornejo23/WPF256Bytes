@@ -32,23 +32,25 @@ Create Or Alter View [log].[vShipmentsFilesDet]
 As
 Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	a.ShipID,ShipDate=a.UpdDate,
+	a.DPersonID,DPersonName=isnull(e.Name,''),
 	c.CarrierID,c.CarrierName,CarrierZoneName=isnull(d.Name,''),
 	c.ShipTypeID,c.PackID,c.UpdDate,
 	c.AgentID,c.AgentName,c.EntityName,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
-	c.ColdType,c.Priority,c.DeliveryPayment,
+	c.AddressNote,c.Note,c.ColdType,c.Priority,c.DeliveryPayment,
 	c.ServiceCode,c.ServiceTypeName,
 	c.ReEntry,Boxes=count(b.PackCode)
 	From [log].[Shipments] a
 	Left Outer Join [log].[ShipmentsBoxes] b On a.ShipID=b.ShipID
 	Left Outer Join [log].[vPackages] c On b.PackID=c.PackID
 	Left Outer Join [log].[CarrierZones] d On a.CarrierZoneID=d.CarrierZoneID
+	Left Outer Join [log].[DeliveryPerson] e On a.DPersonID=e.DPersonID
 	Where b.ShipTypeID<>9
 	Group By a.ShipID,a.UpdDate,c.ShipTypeID,c.PackID,c.UpdDate,
-		c.CarrierID,c.CarrierName,d.Name,c.ReEntry,
+		c.CarrierID,c.CarrierName,a.DPersonID,e.Name,d.Name,c.ReEntry,
 		c.AgentID,c.AgentName,c.EntityName,
 		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
-		c.ColdType,c.Priority,c.DeliveryPayment,
+		c.AddressNote,c.Note,c.ColdType,c.Priority,c.DeliveryPayment,
 		c.ServiceCode,c.ServiceTypeName
 GO
 
@@ -60,9 +62,9 @@ Create Or Alter Procedure [log].[uspGetShipmentsFilesDet]
 As
 Begin
 
-	Select a.*,Comprobantes=b.Docs
+	Select a.*,Docs=isnull(b.Docs,'')
 		From [log].[vShipmentsFilesDet] a
-		Cross Apply [log].[ufnGetShipDocs](ShipTypeID,PackID) b
+		Outer Apply [log].[ufnGetShipDocs](ShipTypeID,PackID) b
 		Left Outer Join dbo.ufnSplitList(@DispatchList) z ON a.DispatchID = z.Value
 		Where z.Value is not null
 End	

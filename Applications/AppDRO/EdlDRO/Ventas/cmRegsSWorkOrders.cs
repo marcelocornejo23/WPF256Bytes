@@ -1272,6 +1272,7 @@ namespace EdlDRO.Ventas
                                         BarCode = Products[i].BarCode,
                                         BatchID = Products[i].BatchID,
                                         SerialID = Products[i].SerialID,
+                                        SNTInf = Products[i].SNTInf,
                                         Quantity = QtyDes,
                                         Batch = Products[i].Batch,
                                         VtoDate = Products[i].VtoDate,

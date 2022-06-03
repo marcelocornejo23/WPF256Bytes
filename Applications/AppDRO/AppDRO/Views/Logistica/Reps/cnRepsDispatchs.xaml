@@ -23,10 +23,11 @@
             txtStringFormatDisabled="0;;#"
             ValueChanged="ShipID_ValueChanged"
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
+        <dro:ccCboCarriers Grid.Row="1" x:Name="CarrierID" 
+            Key="Transporte:" cboMaxItemsCollection="100" 
             valBinding="true" valWidth="250" 
             RaiseValueChanged="CarrierID_RaiseValueChanged"
-            Style="{DynamicResource logRCarrierStyle}"/>
+            Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboCarrierZones Grid.Row="2" x:Name="CarrierZoneID" 
             Key="Zona de Reparto:" 
             valBinding="true" valWidth="250" 

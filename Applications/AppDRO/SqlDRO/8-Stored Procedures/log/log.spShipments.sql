@@ -225,9 +225,9 @@ Create Or Alter Procedure [log].[uspRepShipments]
 As
 Begin
 	Begin Try
-		Select a.*,b.Docs
+		Select a.*,Docs=isnull(b.Docs,'')
 		From [log].[vShipments] a
-		Cross Apply [log].[ufnGetShipDocs](a.ShipTypeID,a.PackID) b
+		Outer Apply [log].[ufnGetShipDocs](a.ShipTypeID,a.PackID) b
 		Where a.ShipID=@ShipID or 
 			(@ShipID=0 
 				and (a.CarrierID=@CarrierID or @CarrierID=0)

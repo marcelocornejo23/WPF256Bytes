@@ -439,6 +439,7 @@ namespace Wpf256
                 sw = new StreamWriter(pathFile, false);
                 if (WriteHeader)
                 {
+                    FixColumnLength = true; //SINO NUNCA ESCRIBIRA EL ENCABEZADO
                     for (int i = 0; i < dt.Columns.Count; i++)
                     {
                         int MaxLength = 0;

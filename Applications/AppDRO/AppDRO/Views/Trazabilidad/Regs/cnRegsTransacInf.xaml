@@ -111,7 +111,7 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding numero_serial}" Header="SERIE" Width="136"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"
+                <DataGridTextColumn Header="E" IsReadOnly="True"
                     Binding="{Binding Flag}" 
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
