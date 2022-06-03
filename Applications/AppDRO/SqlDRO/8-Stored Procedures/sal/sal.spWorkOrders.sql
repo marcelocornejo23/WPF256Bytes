@@ -351,18 +351,32 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 
-			Declare @DocPto int,@DocNum int,@DocQty int,
+			--HABILITAR CUANDO SE FACTURE EN DEPOSITO--------------------
+			--Declare @DocPto int,@DocNum int,@DocQty int,
+			--	@Cai char(14),@CaiExp date,
+			--	@DocDate smalldatetime=getdate()
+			--Select Top 1 @DocPto=DocPto,@DocQty=count(DocID)	
+			--	From OpenXml (@iDoc,@XmlPath,2)	
+			--	With (DocPto int,DocID int)
+			--	Group By DocPto
+			--Select @DocNum=DocNum,@Cai=Cai,@CaiExp=CaiExp 
+			--	From [gen].[DocNums] Where DocTyp='RV' and DocPto=@DocPto
+			--Update [gen].[DocNums] Set DocNum=DocNum+@DocQty,
+			--	UpdUser=@UserLog,UpdDate=getdate()
+			--	Where DocTyp='RV' and DocPto=@DocPto
+			--------------------------------------------------------------
+
+			--DESHABILITAR CUANDO SE FACTURE EN DEPOSITO------------------
+			Declare @DocPto int=2,@DocNum int,@DocQty int=1,
 				@Cai char(14),@CaiExp date,
 				@DocDate smalldatetime=getdate()
-			Select Top 1 @DocPto=DocPto,@DocQty=count(DocID)	
-				From OpenXml (@iDoc,@XmlPath,2)	
-				With (DocPto int,DocID int)
-				Group By DocPto
-			Select @DocNum=DocNum,@Cai=Cai,@CaiExp=CaiExp 
-				From [gen].[DocNums] Where DocTyp='RV' and DocPto=@DocPto
-			Update [gen].[DocNums] Set DocNum=DocNum+@DocQty,
-				UpdUser=@UserLog,UpdDate=getdate()
-				Where DocTyp='RV' and DocPto=@DocPto
+			Select Top 1 @DocNum=a.DisNum,@Cai=b.Cai,@CaiExp=b.CaiExp 
+				From [sal].[Orders] a
+				Left Outer Join [gen].[DocNums] b On b.DocTyp='RV' 
+					and b.DocPto=@DocPto
+				Where a.WorkID=(Select WorkID 
+					From OpenXml (@iDoc,@XmlPath,2) With (WorkID int))
+			--------------------------------------------------------------
 
 			Insert Into [sal].[DispatchNotes]
 				(InvTypeID,FacTypeID,FacItemID,DocTypeID,DocPto,DocNum,Trans,

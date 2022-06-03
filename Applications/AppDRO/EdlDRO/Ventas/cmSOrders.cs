@@ -451,6 +451,11 @@ namespace EdlDRO.Ventas
             set { _obsadicionales4 = value; RaisePropertyChanged("ObsAdicionales4"); }
         }
         #endregion
+
+        #region Remito
+        public DateTime DisDate { get; set; }
+        public int DisNum { get; set; }
+        #endregion
     }
     #endregion
 

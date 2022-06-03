@@ -402,6 +402,23 @@ namespace AppDRO
             //}
         }
         #endregion
+
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
+            try
+            {
+                RetVal = oBrl.GetDisNum(objDoc.DocID, objDoc.DisNum, objDoc.DisDate, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
         public override void Debug()
         {
         }

@@ -37,7 +37,7 @@ As
 		CarrierID=case when w.CarrierID is not null then w.CarrierID else a.CarrierID end,
 		CarrierName=isnull(x.name,''),
 		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
-		ShipDate=y.UpdDate
+		ShipDate=y.UpdDate,a.DisDate,a.DisNum
 		From [sal].[Orders] a
 		Left Outer Join [sal].[vCustomers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [snt].[vAgents] c On a.AgentID=c.AgentID

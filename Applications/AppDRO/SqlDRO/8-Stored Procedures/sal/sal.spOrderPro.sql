@@ -12,18 +12,23 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Set @WorkID=0
-		Select @WorkID=WorkID,
-			@PrepType=case when @PrepType<>PrepType then 3 else PrepType end,
-			@ColdType=case when @ColdType<>ColdType then 3 else ColdType end,
-			@Priority=case when @Priority<Priority then @Priority else Priority end,
-			@DeliveryPayment=case when @DeliveryPayment=1 
-				then @DeliveryPayment else DeliveryPayment end
-			From [sal].[WorkOrders]
-			Where CustomerID=@CustomerID and AgentID=@AgentID
-				and InvTypeID=@InvTypeID
-				and FacTypeID=@FacTypeID
-				and FacItemID=@FacItemID
-				and PrnUser='' and UpdUser=''
+
+		--HABILITAR PARA QUE VARIOS PEDIDOS ESTEN EN UNA MISMA ORDEN DE TRABAJO
+		--Select @WorkID=WorkID,
+		--	@PrepType=case when @PrepType<>PrepType then 3 else PrepType end,
+		--	@ColdType=case when @ColdType<>ColdType then 3 else ColdType end,
+		--	@Priority=case when @Priority<Priority then @Priority else Priority end,
+		--	@DeliveryPayment=case when @DeliveryPayment=1 
+		--		then @DeliveryPayment else DeliveryPayment end
+		--	From [sal].[WorkOrders]
+		--	Where CustomerID=@CustomerID and AgentID=@AgentID
+		--		and InvTypeID=@InvTypeID
+		--		and FacTypeID=@FacTypeID
+		--		and FacItemID=@FacItemID
+		--		and PrnUser='' and UpdUser=''
+		--LO DESHABILITE PARA QUE SIEMPRE GENERE UNA ORDEN DE TRABAJO POR PEDIDO
+
+
 		If isnull(@WorkID,0)=0
 			Begin
 				Insert Into [sal].[WorkOrders]

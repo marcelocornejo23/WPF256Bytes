@@ -112,6 +112,9 @@ namespace BrlDRO.Ventas
                     oEntity.FacNum = Bdl256.fnHelper.ConvertToInt32(dr["FacNum"]);
                     oEntity.FacDate = Bdl256.fnHelper.ConvertToDateTime(dr["FacDate"]);
                     oEntity.FacStd = dr["FacStd"].ToString().Trim();
+
+                    oEntity.DisNum = Bdl256.fnHelper.ConvertToInt32(dr["DisNum"]);
+                    oEntity.DisDate = Bdl256.fnHelper.ConvertToDateTime(dr["DisDate"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -302,6 +305,46 @@ namespace BrlDRO.Ventas
                         UpdUser = dr["DelUser"].ToString().Trim(),
                         UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["DelDate"])
                     });
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetDisNum
+        public string GetDisNum(int DocID, int DisNum, DateTime DisDate, string UserLog)
+        {
+            string RetVal = "";
+            try
+            {
+                DalDRO.Ventas.daOrders oDal = new DalDRO.Ventas.daOrders();
+                DataTable dt = oDal.GetOrdersDisNum(DocID, DisNum, UserLog);
+                if (dt.Rows.Count == 1)
+                {
+                    DataRow dr = dt.Rows[0];
+                    int DisOrd = Bdl256.fnHelper.ConvertToInt32(dr["DisOrd"]);
+                    string ErrMsg= dr["ErrMsg"].ToString();
+                    if (!string.IsNullOrEmpty(ErrMsg))
+                    { 
+                        RetVal = dr["ErrMsg"].ToString();
+                        if (dr["Doc"].ToString() != "XX")
+                        {
+                            RetVal += " EN EL PEDIDO " + Edl256.Helper.StrZero(Convert.ToInt32(dr["OrdID"].ToString()), 8);
+                        }
+                    }
+                    else
+                    {
+                        if(DocID==0 || DocID>DisOrd)
+                        {
+                            if (DisNum == 0) RetVal = "DEBE INGRESAR EL NUMERO DE REMITO";
+                            if (DisDate == DateTime.ParseExact("20010101", "yyyyMMdd", null))
+                                RetVal = DisNum == 0 ? "DEBE INGRESAR EL NUMERO Y FECHA DEL REMITO" : "DEBE INGRESAR LA FECHA DEL REMITO";
+                        }
+                    }
                 }
             }
             catch (Exception ex)
