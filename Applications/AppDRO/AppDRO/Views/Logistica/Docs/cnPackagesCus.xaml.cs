@@ -49,7 +49,7 @@ namespace AppDRO
                 if (objDoc.AgentID != 0)
                 {
                     AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
-                    cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
+                    cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, true);
                 }
             }
         }

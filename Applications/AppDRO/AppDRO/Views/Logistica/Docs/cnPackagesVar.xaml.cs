@@ -37,7 +37,7 @@ namespace AppDRO
                     objDoc.ProvCode = CityID.oEntity.ProvCode;
                 }
                 AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
-                cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
+                cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, true);
             }
         }
         #endregion

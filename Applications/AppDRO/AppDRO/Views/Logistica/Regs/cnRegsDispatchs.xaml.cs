@@ -81,7 +81,7 @@ namespace AppDRO
         {
             string RetVal = "";
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            if (obj.CarrierID == 0 || obj.CarrierZoneID == 0)
+            if (obj.CarrierID == 0 || (obj.CarrierZoneID == 0 & obj.CarrierID != 999))
                 RetVal = "DEBE SELECCIONAR EL TRANSPORTE Y LA ZONA DE REPARTO";
             else
             {
@@ -300,7 +300,7 @@ namespace AppDRO
                         SCarrierID.IsEnabled = false;
                         SCarrierZoneID.IsEnabled = false;
                         btnSearch.IsEnabled = false;
-                        if (UserLevelID == 1 || obj.SCarrierID==998)
+                        if (UserLevelID == 1 || obj.SCarrierID == 998)
                         {
                             CarrierID.IsEnabled = true;
                             CarrierZoneID.IsEnabled = true;

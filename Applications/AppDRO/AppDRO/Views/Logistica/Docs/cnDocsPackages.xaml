@@ -85,7 +85,7 @@
                 <DataGridTextColumn Binding="{Binding DocTyp}"
                     Header="TIPO" Width="30" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="DOCID" Width="60">
+                <cc:dgTemplateColumn Header="NUMERO" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DocID, StringFormat={}{0:0;;#}}" 
