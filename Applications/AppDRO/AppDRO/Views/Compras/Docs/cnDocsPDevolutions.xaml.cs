@@ -26,9 +26,13 @@ namespace AppDRO
         public cnDocsPDevolutions()
         {
             _IsCnDocs = true;
+            EdlDRO.Compras.cmDocDevolution ndf = new EdlDRO.Compras.cmDocDevolution();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.DocDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.Compras.cmDocDevolution def = new EdlDRO.Compras.cmDocDevolution();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.Compras.cmDocDevolution();
             _oBrl = new BrlDRO.Compras.brDocsDevolutions();
@@ -46,14 +50,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("DC");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.Compras.cmDocDevolution def = new EdlDRO.Compras.cmDocDevolution();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

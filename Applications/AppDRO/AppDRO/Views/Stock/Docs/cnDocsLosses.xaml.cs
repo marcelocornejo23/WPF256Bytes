@@ -23,9 +23,14 @@ namespace AppDRO
         public cnDocsLosses()
         {
             _IsCnDocs = true;
+            EdlDRO.cmDocLosses ndf = new EdlDRO.cmDocLosses();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.EventTypeID = 9;
+            ndf.StockID = 1;
+            ndf.DocDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.cmDocLosses def = new EdlDRO.cmDocLosses();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocLosses();
             _oBrl = new BrlDRO.brDocsLosses();
@@ -43,15 +48,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("PE");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.cmDocLosses def = new EdlDRO.cmDocLosses();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.EventTypeID = 9;
-                def.StockID = 1;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

@@ -23,9 +23,14 @@ namespace AppDRO
         public cnDocsAdjustmentsNeg()
         {
             _IsCnDocs = true;
+            EdlDRO.cmDocAdjustmentNeg ndf = new EdlDRO.cmDocAdjustmentNeg();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.WarehID = 11;
+            ndf.DocDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.cmDocAdjustmentNeg def = new EdlDRO.cmDocAdjustmentNeg();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocAdjustmentNeg();
             _oBrl = new BrlDRO.brDocsAdjustmentsNeg();
@@ -43,15 +48,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("AN");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.cmDocAdjustmentNeg def = new EdlDRO.cmDocAdjustmentNeg();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.WarehID = 13;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

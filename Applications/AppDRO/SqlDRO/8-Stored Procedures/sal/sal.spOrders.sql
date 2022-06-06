@@ -314,3 +314,214 @@ Begin
 	End Catch
 End	
 GO
+
+Create Or Alter Procedure [sal].[uspAddDocsOrders]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathDetail varchar(100),
+	@UserLog varchar(20),@RetVal Varchar(12) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocID int
+			Declare	@Reservar bit,@Facturar bit,
+				@WorkID int,@SisCauseID int
+			Select @SisCauseID=SisCauseID,
+				@Reservar=Reservar,@Facturar=Facturar
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (Reservar bit,Facturar bit,SisCauseID int)
+			Insert Into [sal].[Orders]
+				(InvTypeID,FacTypeID,FacItemID,DocTypeID,
+					CustomerID,CustInvID,CustPayID,
+					SPersonID,StockID,AgentID,InvDate,
+					PurchaseOrder,TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,
+					FixPrice,DecPrice,FDiscount,DiscountG,
+					Fragile,HighValue,DeliveryPayment,Priority,
+					Reservar,Facturar,SisCauseID,ShipNote,
+					NotDispatch,ColdType,LargeVolumes,FixCarrier,
+					CarrierID,PrepType,PrepMan,Note,
+					DisDate,DisNum,CreUser)
+				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
+					CustomerID,CustInvID,CustPayID,
+					SPersonID,StockID,AgentID,InvDate,
+					PurchaseOrder,TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,
+					FixPrice,DecPrice,FDiscount,DiscountG,
+					Fragile,HighValue,DeliveryPayment,Priority,
+					Reservar,Facturar,SisCauseID,ShipNote,
+					NotDispatch,ColdType,LargeVolumes,FixCarrier,
+					CarrierID,PrepType,PrepMan,Note,
+					DisDate,DisNum,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
+						CustomerID int,CustInvID int,CustPayID int,InvDate date,
+						SPersonID int,StockID int,AgentID int,Reservar bit,Facturar bit,
+						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
+						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
+						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
+						Fragile bit,HighValue bit,DeliveryPayment bit,
+						Priority tinyint,NotDispatch bit,ShipNote varchar(250),
+						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
+						PrepType int,PrepMan bit,POrdMan bit,ResNum int,WorkID int,
+						SisCauseID int,FileName varchar(50),Note varchar(250),
+						DisDate datetime,DisNum int)		
+			Set @DocID=(Select Scope_Identity())	
+			Set @RetVal=Convert(char(12),@DocID)
+			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			Exec sp_xml_removedocument @iDoc
+
+			If @Reservar=1
+				Begin
+					Declare @Keys KeyTable
+					Insert @Keys Values (@DocID)
+					Declare @ResNum int=100000000+@DocID,@Global bit=0,@Reservado bit=0
+					Exec [sal].[uspOrdersEvalRes] @Keys,@Global,@UserLog,@SisCauseID output
+					If @SisCauseID=0
+						Begin
+							Declare	@ResDate datetime=getdate()
+							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
+								@Reservado output,@SisCauseID output
+							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+								Begin
+									Declare @ShipDate date=getdate()
+									Exec [sal].[uspOrdersEvalPro] @Keys,@Global,@ShipDate,@UserLog,@SisCauseID output
+									If @SisCauseID=0
+										Begin
+											Declare @ProDate datetime=getdate()
+											Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@UserLog,
+												@WorkID output,@SisCauseID output
+										End
+								End
+						End
+				End
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspUpdDocsOrders]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathDetail varchar(100),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int,@DocID int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare	@Reservar bit,@Facturar bit,
+				@SisCauseID int,@WorkID int
+			Select @SisCauseID=SisCauseID,@DocID=DocID,@WorkID=WorkID,
+				@Reservar=Reservar,@Facturar=Facturar
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int,WorkID int,Reservar bit,Facturar bit,SisCauseID int)
+			Update [sal].[Orders]
+				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
+					CustomerID=x.CustomerID,CustInvID=x.CustInvID,CustPayID=x.CustPayID,
+					SPersonID=x.SPersonID,StockID=x.StockID,AgentID=x.AgentID,
+					PurchaseOrder=x.PurchaseOrder,DocTypeID=x.DocTypeID,
+					TemplateID=x.TemplateID,DesTyp=x.DesTyp,DesID=x.DesID,
+					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
+					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
+					FDiscount=x.FDiscount,DiscountG=x.DiscountG,
+					Fragile=x.Fragile,HighValue=x.HighValue,DeliveryPayment=x.DeliveryPayment,
+					Reservar=x.Reservar,Facturar=x.Facturar,ShipNote=x.ShipNote,
+					Priority=x.Priority,NotDispatch=x.NotDispatch,ColdType=x.ColdType,
+					LargeVolumes=x.LargeVolumes,FixCarrier=x.FixCarrier,CarrierID=x.CarrierID,
+					PrepType=x.PrepType,PrepMan=x.PrepMan,POrdMan=x.POrdMan,
+					SisCauseID=x.SisCauseID,StdID=x.StdID,Note=x.Note,
+					InvDate=x.InvDate,DisDate=x.DisDate,DisNum=x.DisNum,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [sal].[Orders] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
+						CustomerID int,CustInvID int,CustPayID int,
+						SPersonID int,StockID int,AgentID int,Reservar bit,Facturar bit,
+						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
+						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
+						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
+						Fragile bit,HighValue bit,DeliveryPayment bit,InvDate date,
+						Priority tinyint,NotDispatch bit,ShipNote varchar(250),
+						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
+						PrepType int,PrepMan bit,POrdMan bit,ResNum int,WorkID int,
+						SisCauseID int,FileName varchar(50),Note varchar(250),
+						DisDate datetime,DisNum int,StdID char(1))  x
+				Where a.DocID=x.DocID	
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+
+			If @Reservar=1
+				Begin
+					Declare @Keys KeyTable
+					Insert @Keys Values (@DocID)
+					Declare @ResNum int=100000000+@DocID,@Global bit=0,@Reservado bit=0
+					Exec [sal].[uspOrdersEvalRes] @Keys,@Global,@UserLog,@SisCauseID output
+					If @SisCauseID=0
+						Begin
+							Declare	@ResDate datetime=getdate()
+							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
+								@Reservado output,@SisCauseID output
+							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+								Begin
+									Declare @ShipDate date=getdate()
+									Exec [sal].[uspOrdersEvalPro] @Keys,@Global,@ShipDate,@UserLog,@SisCauseID output
+									If @SisCauseID=0
+										Begin
+											Declare @ProDate datetime=getdate()
+											Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@UserLog,
+												@WorkID output,@SisCauseID output
+										End
+								End
+						End
+				End
+			Else
+				Begin
+					Set @WorkID=0
+					Update [sal].[Orders] Set 
+						ResDate=null,ResUser='',ResNum=0,
+						ProDate=null,ProUser='',WorkID=0
+						Where DocID=@DocID and StdID<>'X'
+				End
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

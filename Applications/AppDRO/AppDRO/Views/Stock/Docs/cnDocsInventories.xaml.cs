@@ -23,6 +23,12 @@ namespace AppDRO
         public cnDocsInventories()
         {
             _IsCnDocs = true;
+            EdlDRO.cmDocInventories ndf = new EdlDRO.cmDocInventories();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.DocDate = DateTime.Now;
+            ndf.MinExpDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.cmDocInventories def = new EdlDRO.cmDocInventories();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -43,15 +49,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("IN");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.cmDocInventories def = new EdlDRO.cmDocInventories();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.DocDate = DateTime.Now;
-                def.MinExpDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

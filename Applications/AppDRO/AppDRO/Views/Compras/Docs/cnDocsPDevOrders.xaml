@@ -96,7 +96,7 @@
                     Style="{DynamicResource genDocNumStyle}"/>
                 <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
                     cntTabOrder="1" valBinding="true" 
-                    cntIsRequired="True" cntIsReadOnly="False"
+                    cntIsRequired="True" 
                     cntMargin="240,0,0,0" Key="Prio:"
                     Style="{DynamicResource genPriorityStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 

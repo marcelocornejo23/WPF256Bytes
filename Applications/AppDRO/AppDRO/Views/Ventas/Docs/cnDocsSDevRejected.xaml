@@ -94,7 +94,7 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPriority Grid.Row="1" x:Name="Priority" 
                     cntTabOrder="1" valBinding="true"
-                    cntIsRequired="True" cntIsReadOnly="False"
+                    cntIsRequired="True" 
                     cntMargin="225,0,0,0" Key="Prioridad:"  
                     Style="{DynamicResource genPriorityStyle}"/>
                 <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 

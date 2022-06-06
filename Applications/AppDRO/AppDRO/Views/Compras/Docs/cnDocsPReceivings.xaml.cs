@@ -25,6 +25,16 @@ namespace AppDRO
         public cnDocsPReceivings()
         {
             _IsCnDocs = true;
+            EdlDRO.Compras.cmDocReceiving ndf = new EdlDRO.Compras.cmDocReceiving();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.EventTypeID = 2;
+            ndf.StockID = 1;
+            ndf.DocDate = DateTime.Now;
+            ndf.Priority = 3;
+            ndf.RemLet = "R";
+            ndf.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
+            ndf.MinExpDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -45,19 +55,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("IC");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.EventTypeID = 2;
-                def.StockID = 1;
-                def.DocDate = DateTime.Now;
-                def.Priority = 3;
-                def.RemLet = "R";
-                def.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
-                def.MinExpDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

@@ -327,18 +327,10 @@ namespace BrlDRO.Ventas
                 {
                     DataRow dr = dt.Rows[0];
                     int DisOrd = Bdl256.fnHelper.ConvertToInt32(dr["DisOrd"]);
-                    string ErrMsg= dr["ErrMsg"].ToString();
-                    if (!string.IsNullOrEmpty(ErrMsg))
-                    { 
-                        RetVal = dr["ErrMsg"].ToString();
-                        if (dr["Doc"].ToString() != "XX")
-                        {
-                            RetVal += " EN EL PEDIDO " + Edl256.Helper.StrZero(Convert.ToInt32(dr["OrdID"].ToString()), 8);
-                        }
-                    }
-                    else
+                    RetVal = dr["ErrMsg"].ToString();
+                    if (!string.IsNullOrEmpty(RetVal))
                     {
-                        if(DocID==0 || DocID>DisOrd)
+                        if (DocID == 0 || DocID > DisOrd)
                         {
                             if (DisNum == 0) RetVal = "DEBE INGRESAR EL NUMERO DE REMITO";
                             if (DisDate == DateTime.ParseExact("20010101", "yyyyMMdd", null))

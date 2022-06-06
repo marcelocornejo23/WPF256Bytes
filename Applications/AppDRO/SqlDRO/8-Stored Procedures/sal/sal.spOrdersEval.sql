@@ -149,8 +149,8 @@ Begin
 			@CarrierID int
 		Declare C_ORDERS Cursor Static For
 			Select a.DocID,a.AgentID,CityID=isnull(b.CityID,0),
-				CurCarrierID=a.CarrierID,a.FixCarrier,
-				a.NotDispatch,a.ColdType,a.DeliveryPayment,
+				CurCarrierID=a.CarrierID,a.FixCarrier,a.NotDispatch,
+				a.ColdType,a.DeliveryPayment,a.Priority,
 				a.LargeVolumes,a.HighValue,a.Fragile
 				From [sal].[Orders] a
 				Left Outer Join [snt].[Agents] b On a.AgentID=b.AgentID
@@ -160,14 +160,14 @@ Begin
 		Open C_ORDERS
 		Fetch Next From C_ORDERS Into @DocID,@AgentID,
 			@CityID,@CurCarrierID,@FixCarrier,@NotDispatch,
-			@ColdType,@DeliveryPayment,@LargeVolumes,
-			@HighValue,@Fragile
+			@ColdType,@DeliveryPayment,@Priority,
+			@LargeVolumes,@HighValue,@Fragile
 		While @@Fetch_Status<>-1
 			Begin
 				Set @SisCauseID=0
 				Exec [log].[uspGetCarrierDest] @AgentID,@CityID,@ShipDate,
 					@CurCarrierID,@FixCarrier,@NotDispatch,
-					@ColdType,@DeliveryPayment,	
+					@ColdType,@DeliveryPayment,@Priority,
 					@LargeVolumes,@HighValue,@Fragile,
 					@UserLog,@CarrierID output,@SisCauseID output
 				Update [sal].[Orders] 
@@ -176,8 +176,8 @@ Begin
 						and (SisCauseID<>@SisCauseID or CarrierID<>@CarrierID)
 				Fetch Next From C_ORDERS Into @DocID,@AgentID,
 					@CityID,@CurCarrierID,@FixCarrier,@NotDispatch,
-					@ColdType,@DeliveryPayment,@LargeVolumes,
-					@HighValue,@Fragile
+					@ColdType,@DeliveryPayment,@Priority,
+					@LargeVolumes,@HighValue,@Fragile
 			End
 		Close C_ORDERS
 		Deallocate C_ORDERS

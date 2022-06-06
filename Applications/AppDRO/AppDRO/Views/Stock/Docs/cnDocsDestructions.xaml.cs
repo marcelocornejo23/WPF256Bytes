@@ -26,9 +26,13 @@ namespace AppDRO
         public cnDocsDestructions()
         {
             _IsCnDocs = true;
+            EdlDRO.cmDocDestruction ndf = new EdlDRO.cmDocDestruction();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.DocDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.cmDocDestruction def = new EdlDRO.cmDocDestruction();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocDestruction();
             _oBrl = new BrlDRO.brDocsDestructions();
@@ -45,14 +49,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("DE");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.cmDocDestruction def = new EdlDRO.cmDocDestruction();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

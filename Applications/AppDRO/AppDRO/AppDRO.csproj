@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>492</ApplicationRevision>
+    <ApplicationRevision>493</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -955,6 +955,12 @@
     <Compile Include="Views\Ventas\Docs\cnDocsSDevCredits.xaml.cs">
       <DependentUpon>cnDocsSDevCredits.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemESOrders.xaml.cs">
+      <DependentUpon>cnTemESOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemISOrders.xaml.cs">
+      <DependentUpon>cnTemISOrders.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempWOrdDet.xaml.cs">
       <DependentUpon>cnTempWOrdDet.xaml</DependentUpon>
     </Compile>
@@ -1780,6 +1786,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTemESOrders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTemISOrders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTempWOrdDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -2354,12 +2368,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>

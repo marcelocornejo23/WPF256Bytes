@@ -26,9 +26,13 @@ namespace AppDRO
         public cnDocsSDevRejected()
         {
             _IsCnDocs = true;
+            EdlDRO.Ventas.cmDocDevRejected ndf = new EdlDRO.Ventas.cmDocDevRejected();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.DocDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.Ventas.cmDocDevRejected def = new EdlDRO.Ventas.cmDocDevRejected();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.Ventas.cmDocDevRejected();
             _oBrl = new BrlDRO.Ventas.brDocsDevRejected();
@@ -46,14 +50,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("DV");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.Ventas.cmDocDevRejected def = new EdlDRO.Ventas.cmDocDevRejected();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

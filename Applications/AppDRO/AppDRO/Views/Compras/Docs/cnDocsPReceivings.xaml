@@ -150,7 +150,7 @@
                             Style="{DynamicResource genDocNumStyle}"/>
                         <erp:ccCboPriority Grid.Row="1" x:Name="Priority" 
                             valBinding="true" 
-                            cntIsRequired="True" cntIsReadOnly="False"
+                            cntIsRequired="True"
                             cntMargin="290,0,0,0" Key="Prioridad:"  
                             Style="{DynamicResource genPriorityStyle}"/>                        
                         <erp:ccCboDocLet Grid.Row="2" x:Name="InvLet" 

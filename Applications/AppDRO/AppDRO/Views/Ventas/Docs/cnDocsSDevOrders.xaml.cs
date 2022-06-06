@@ -25,6 +25,13 @@ namespace AppDRO
         public cnDocsSDevOrders()
         {
             _IsCnDocs = true;
+            EdlDRO.Ventas.cmDocDevOrder ndf = new EdlDRO.Ventas.cmDocDevOrder();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.DocTyp = "PD";
+            ndf.DocDate = DateTime.Now;
+            ndf.Priority = 3;
+            ndf.StockID = 1;
+            _oNewContext = ndf;
             EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -45,12 +52,6 @@ namespace AppDRO
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "PD";
-                def.DocDate = DateTime.Now;
-                def.Priority = 3;
-                _oNewContext = def;
                 dtgPGroup.CanUserAddRows = true;
                 dtgPGroup.Columns[0].IsReadOnly = false;
                 dtgPGroup.Columns[7].IsReadOnly = true;

@@ -453,8 +453,18 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Remito
-        public DateTime DisDate { get; set; }
-        public int DisNum { get; set; }
+        private DateTime _disdate;
+        private int _disnum;
+        public DateTime DisDate
+        {
+            get { return _disdate; }
+            set { _disdate = value; RaisePropertyChanged("DisDate"); }
+        }
+        public int DisNum
+        {
+            get { return _disnum; }
+            set { _disnum = value; RaisePropertyChanged("DisNum"); }
+        }
         #endregion
     }
     #endregion

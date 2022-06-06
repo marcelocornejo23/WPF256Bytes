@@ -23,9 +23,15 @@ namespace AppDRO
         public cnDocsPDevOrders()
         {
             _IsCnDocs = true;
+            EdlDRO.Compras.cmDocDevOrder ndf = new EdlDRO.Compras.cmDocDevOrder();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.WarehID = 9;
+            ndf.Priority = 3;
+            ndf.DocDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.Compras.cmDocDevOrder def = new EdlDRO.Compras.cmDocDevOrder();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.Compras.cmDocDevOrder();
             _oBrl = new BrlDRO.Compras.brDocsDevOrders();
@@ -43,16 +49,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("OD");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.Compras.cmDocDevOrder def = new EdlDRO.Compras.cmDocDevOrder();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.WarehID = 11;
-                def.Priority = 3;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

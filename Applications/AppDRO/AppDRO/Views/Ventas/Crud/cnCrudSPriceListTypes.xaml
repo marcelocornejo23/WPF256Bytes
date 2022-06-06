@@ -35,7 +35,7 @@
             Style="{DynamicResource wpfActiveStyle}"/>
         <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
             valBinding="true" cntMargin="200,0,10,0"
-            cntIsRequired="True" 
+            cntIsRequired="True" cntIsReadOnly="True"
             Style="{DynamicResource genPriorityStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
             Key="Nombre:" cntTabOrder="2"

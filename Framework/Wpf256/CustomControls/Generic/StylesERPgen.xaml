@@ -214,7 +214,6 @@
         <Setter Property="Key" Value="Prioridad:"/>
         <Setter Property="lblWidth" Value="55"/>
         <Setter Property="valWidth" Value="45"/>
-        <Setter Property="cntIsReadOnly" Value="True"/>
     </Style>
 
     <Style x:Key="genActGeneralStyle" TargetType="{x:Type cc:ccLblComboMul}" 

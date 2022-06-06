@@ -127,7 +127,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
                     cntTabOrder="1" valBinding="true" 
-                    cntIsRequired="True" cntIsReadOnly="False"
+                    cntIsRequired="True" 
                     cntMargin="130,0,0,0" 
                     Style="{DynamicResource genPriorityStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 

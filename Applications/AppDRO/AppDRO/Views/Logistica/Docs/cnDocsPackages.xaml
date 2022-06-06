@@ -170,7 +170,7 @@
                 valBinding="true" valWidth="80"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <erp:ccCboPriority Grid.Row="2" x:Name="Priority" 
-                valBinding="true" cntIsReadOnly="False"
+                valBinding="true" 
                 cntIsRequired="True" lblWidth="60"
                 cntMargin="10,0,10,0" Key="Prioridad:"  
                 Style="{DynamicResource genPriorityStyle}"/>

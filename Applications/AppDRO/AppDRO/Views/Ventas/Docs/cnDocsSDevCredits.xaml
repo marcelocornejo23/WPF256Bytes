@@ -198,7 +198,7 @@
                         </Grid.RowDefinitions>
                         <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
                             cntTabOrder="1" valBinding="true" 
-                            cntIsRequired="True" cntIsReadOnly="False"
+                            cntIsRequired="True" 
                             cntMargin="0,0,0,0" 
                             Style="{DynamicResource genPriorityStyle}"/>
                         <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 

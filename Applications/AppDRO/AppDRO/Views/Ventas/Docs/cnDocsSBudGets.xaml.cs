@@ -27,6 +27,12 @@ namespace AppDRO
         public cnDocsSBudGets()
         {
             _IsCnDocs = true;
+            EdlDRO.Ventas.cmDocBudGet ndf = new EdlDRO.Ventas.cmDocBudGet();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.Priority = 3;
+            ndf.CreDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.Ventas.cmDocBudGet def = new EdlDRO.Ventas.cmDocBudGet();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -48,12 +54,6 @@ namespace AppDRO
             _Taxes = par.Taxes;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.Ventas.cmDocBudGet def = new EdlDRO.Ventas.cmDocBudGet();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.Priority = 3;
-                def.CreDate = DateTime.Now;
-                _oNewContext = def;
                 dtgDetail.IsEnabled = false;
             }
             if (FormAction == Wpf256.Forms.Action.Update)

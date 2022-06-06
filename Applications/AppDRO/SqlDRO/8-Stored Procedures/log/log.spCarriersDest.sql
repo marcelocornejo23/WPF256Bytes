@@ -120,7 +120,7 @@ Create Or Alter Procedure [log].[uspGetCarrierDest]
 (
 	@AgentID int,@CityID int,@ShipDate date,
 	@CurCarrierID int,@FixCarrier bit,@NotDispatch bit,
-	@ColdType int,@DeliveryPayment bit,
+	@ColdType int,@DeliveryPayment bit,@Priority int,
 	@LargeVolumes bit,@HighValue bit,@Fragile bit,
 	@UserLog varchar(20),
 	@CarrierID int output,@SisCauseID int output
@@ -180,9 +180,9 @@ Begin
 					Set @SisCauseID=26 --TRANSPORTE NO ALTO VALOR'
 				If @SisCauseID=0 and @Fragile=1 and @SelFragile=0
 					Set @SisCauseID=27 --TRANSPORTE NO FRAGILES'
-				If @SisCauseID=0 and @DeliveryNat=0
+				If @SisCauseID=0 and @DeliveryNat=0 and @Priority>1
 					Set @SisCauseID=22 --TRANSPORTE ENTREGA DIFERIDA
-				If @SisCauseID=0 and @DeliveryCol=0
+				If @SisCauseID=0 and @DeliveryCol=0 and @Priority>1
 					Set @SisCauseID=23 --TRANSPORTE DIFERIDO FRIO
 			End
 		Set @Flag=@@Rowcount

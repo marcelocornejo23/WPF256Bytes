@@ -26,6 +26,17 @@ namespace AppDRO
         public cnDocsSTenders()
         {
             _IsCnDocs = true;
+            EdlDRO.Ventas.cmDocTender ndf = new EdlDRO.Ventas.cmDocTender();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.DocDate = DateTime.Now;
+            ndf.StockID = 1;
+            ndf.Priority = 3;
+            ndf.DecPrice = 3;
+            ndf.PriceUnit = true;
+            ndf.UtiPrice = true;
+            ndf.EnabledPUtil = true;
+            ndf.CreDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -43,20 +54,6 @@ namespace AppDRO
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1LI");
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.DocDate = DateTime.Now;
-                def.StockID = 1;
-                def.Priority = 3;
-                def.DecPrice = 3;
-                def.PriceUnit = true;
-                def.UtiPrice = true;
-                def.EnabledPUtil = true;
-                def.CreDate = DateTime.Now;
-                _oNewContext = def;
-            }
             btnProducts.IsEnabled = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
         }
         public override void SetParameters()

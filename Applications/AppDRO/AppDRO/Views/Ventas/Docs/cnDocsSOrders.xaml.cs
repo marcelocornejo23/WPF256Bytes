@@ -27,6 +27,17 @@ namespace AppDRO
         public cnDocsSOrders()
         {
             _IsCnDocs = true;
+            EdlDRO.Ventas.cmDocOrder ndf = new EdlDRO.Ventas.cmDocOrder();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.EventTypeID = 1;
+            ndf.StockID = 1;
+            ndf.Priority = 3;
+            ndf.InvDate = DateTime.Now;
+            ndf.CreDate = DateTime.Now;
+            ndf.DisDate = DateTime.Now;
+            ndf.Reservar = true;
+            ndf.Facturar = true;
+            _oNewContext = ndf;
             EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -49,16 +60,6 @@ namespace AppDRO
             _Taxes = par.Taxes;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.EventTypeID = 1;
-                def.StockID = 1;
-                def.Priority = 3;
-                def.InvDate = DateTime.Now;
-                def.CreDate = DateTime.Now;
-                def.Reservar = true;
-                def.Facturar = true;
-                _oNewContext = def;
                 dtgDetail.IsEnabled = false;
             }
             if (FormAction == Wpf256.Forms.Action.Update)
@@ -180,8 +181,8 @@ namespace AppDRO
                     break;
                 default:
                     Template.BarTitle = "    G E N E R A L";
-                    Template.CntMain = "AppDRO.cnTemISGeneral,AppDRO";
-                    Template.CntChild = "AppDRO.cnTemESGeneral,AppDRO";
+                    Template.CntMain = "AppDRO.cnTemISOrders,AppDRO";
+                    Template.CntChild = "AppDRO.cnTemESOrders,AppDRO";
                     break;
             }
             Template.Setup();

@@ -23,9 +23,14 @@ namespace AppDRO
         public cnDocsTransfers()
         {
             _IsCnDocs = true;
+            EdlDRO.cmDocTransfers ndf = new EdlDRO.cmDocTransfers();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.StockProdID = 1;
+            ndf.DocDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.cmDocTransfers def = new EdlDRO.cmDocTransfers();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocTransfers();
             _oBrl = new BrlDRO.brDocsTransfers();
@@ -42,15 +47,6 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("TR");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.cmDocTransfers def = new EdlDRO.cmDocTransfers();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.StockProdID = 1;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
         }
         #endregion
 

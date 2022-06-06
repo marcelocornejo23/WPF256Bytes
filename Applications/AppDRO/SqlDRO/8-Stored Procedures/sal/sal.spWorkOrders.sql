@@ -368,9 +368,9 @@ Begin
 
 			--DESHABILITAR CUANDO SE FACTURE EN DEPOSITO------------------
 			Declare @DocPto int=2,@DocNum int,@DocQty int=1,
-				@Cai char(14),@CaiExp date,
-				@DocDate smalldatetime=getdate()
-			Select Top 1 @DocNum=a.DisNum,@Cai=b.Cai,@CaiExp=b.CaiExp 
+				@Cai char(14),@CaiExp date,@DocDate smalldatetime
+			Select Top 1 @DocNum=a.DisNum,@Cai=b.Cai,@CaiExp=b.CaiExp,
+				@DocDate=a.DisDate
 				From [sal].[Orders] a
 				Left Outer Join [gen].[DocNums] b On b.DocTyp='RV' 
 					and b.DocPto=@DocPto
