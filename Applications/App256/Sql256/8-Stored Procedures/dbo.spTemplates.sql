@@ -1,9 +1,9 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetTemplate]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspGetTemplate]
+	DROP PROCEDURE [dbo].[uspGetTemplateDetails]
 GO
 
-Create Procedure [dbo].[uspGetTemplate]
+Create Procedure [dbo].[uspGetTemplateDetails]
 	(@TemplateID int)
 As
 Begin
@@ -19,5 +19,6 @@ Begin
 		From [dbo].[Templates] a
 		Left Outer Join [dbo].[TemplateDetails] b On a.TemplateID=b.TemplateID
 		Where a.TemplateID=@TemplateID and Active=1
+			and b.TemplateID is not null
 End	
 GO

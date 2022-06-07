@@ -208,7 +208,7 @@ namespace Wpf256
             if (TemplateID != 0)
             {
                 Brl256.brTemplates oBr = new Brl256.brTemplates();
-                _oCtrCollection = oBr.GetTemplate(TemplateID);
+                _oCtrCollection = oBr.GetTemplateDetails(TemplateID);
             }
             SetControls();
             SetDataGrid();

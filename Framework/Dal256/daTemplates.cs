@@ -9,14 +9,14 @@ namespace Dal256
 {
     public class daTemplates
     {
-        #region GetTemplate
-        public DataTable GetTemplate(int TemplateID)
+        #region GetTemplateDetails
+        public DataTable GetTemplateDetails(int TemplateID)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[dbo].[uspGetTemplate]", oCon);
+                SqlCommand oCmd = new SqlCommand("[dbo].[uspGetTemplateDetails]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@TemplateID", SqlDbType.Int).Value = TemplateID;

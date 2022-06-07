@@ -60,13 +60,15 @@ namespace Wpf256
             {
                 CustomControls.bcMenuItem Mnu = (CustomControls.bcMenuItem)e.OriginalSource;
                 MenuEvent(Con, Mnu.Name.ToString(), Mnu.PadName.ToString(),
-                    Mnu.ToolTip.ToString(), Mnu.MenuID, Mnu.TemplateID, 
+                    Mnu.ToolTip.ToString(), Mnu.MenuID, 
+                    Mnu.TemplateID, Mnu.TemplateUserControl,
                     Mnu.IconName.ToString(), Mnu.Parameter);
             }
         }
 
         public static void MenuEvent(Wpf256.MdiContainer Con, string MenuName, 
-            string PadMenu, string MenuHeader, int MenuID, int TemplateID, string IconName, string Parameter)
+            string PadMenu, string MenuHeader, int MenuID, 
+            int TemplateID, string TemplateUserControl, string IconName, string Parameter)
         {
             try
             {
@@ -80,7 +82,7 @@ namespace Wpf256
                         int sep2 = MenuName.LastIndexOf("_");
                         string Assembly = MenuName.Substring(0, sep1);
                         string ParentControl = MenuName.Substring(sep1 + 1, sep2 - sep1 - 1);
-                        string UserControl = MenuName.Substring(sep2 + 1);
+                        string UserControl = String.IsNullOrEmpty(TemplateUserControl) ? MenuName.Substring(sep2 + 1) : TemplateUserControl;
                         bool MenuOK = false;
                         Type ctrl = null;
                         Type type = null;

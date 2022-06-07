@@ -117,8 +117,8 @@ namespace Wpf256.CustomControls
                                 if (Mnu.IsOpen)
                                 {
                                     ucMenuTop.MenuEvent(Con, Mnu.Name.ToString(), Mnu.PadName.ToString(),
-                                        Mnu.ToolTip.ToString(), Mnu.MenuID, Mnu.TemplateID, Mnu.
-                                        IconName.ToString(), Mnu.Parameter);
+                                        Mnu.ToolTip.ToString(), Mnu.MenuID, Mnu.TemplateID, Mnu.TemplateUserControl,
+                                        Mnu.IconName.ToString(), Mnu.Parameter);
                                 }
                             }
                         }

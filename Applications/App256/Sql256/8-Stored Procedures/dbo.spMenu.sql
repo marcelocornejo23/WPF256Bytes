@@ -27,7 +27,7 @@ Begin
 			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
 			IsEnabled=case when a.MenuID=0 then 1 else isnull(b.IsEnabled,@DefaultActive) end,
 			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
-			TemplateID=isnull(b.TemplateID,0),
+			TemplateID=isnull(b.TemplateID,0),TemplateUserControl=isnull(e.UserControl,''),
 			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
 			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
 			IsEnabledI=isnull(b.IsEnabledI,@DefaultActive),
@@ -42,6 +42,7 @@ Begin
 				and c.UserID=@UserID
 			Left Outer Join [dbo].[vSubMenuPermissions] d On a.PadID=d.PadID
 				and a.Header=d.SubMenu and d.UserID=@UserID and a.Icon='SubMenu'
+			Left Outer Join [dbo].[Templates] e On b.TemplateID=e.TemplateID
 			Where case when a.AssemblyName='Wpf256' then 0
 				when a.Icon='SubMenu' and d.PadID is not null then 1
 				when a.Icon<>'SubMenu' and
@@ -68,7 +69,7 @@ Begin
 			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
 			IsEnabled=isnull(b.IsEnabled,@DefaultActive),
 			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
-			TemplateID=isnull(b.TemplateID,0),
+			TemplateID=isnull(b.TemplateID,0),TemplateUserControl=isnull(f.UserControl,''),
 			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
 			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
 			IsEnabledI=isnull(b.IsEnabledI,@DefaultActive),
@@ -82,6 +83,7 @@ Begin
 				and b.UserID=@UserID
 			Left Outer Join [dbo].[ufnMenuUsers](@UserID) d On a.MenuID=d.MenuID
 			Left Outer Join [dbo].[PadMenu] e On a.PadID=e.PadID
+			Left Outer Join [dbo].[Templates] f On b.TemplateID=f.TemplateID
 			Where d.MenuID is not null 
 				and b.IsVisible=1
 				and d.OrdNum is not null

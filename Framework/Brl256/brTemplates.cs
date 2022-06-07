@@ -9,14 +9,14 @@ namespace Brl256
 {
     public class brTemplates
     {
-        #region GetTemplate
-        public List<Edl256.edTemplate> GetTemplate(int TemplateID)
+        #region GetTemplateDetails
+        public List<Edl256.edTemplate> GetTemplateDetails(int TemplateID)
         {
             List<Edl256.edTemplate> oEntities = new List<Edl256.edTemplate>();
             try
             {
                 Dal256.daTemplates oDal = new Dal256.daTemplates();
-                DataTable dt = oDal.GetTemplate(TemplateID);
+                DataTable dt = oDal.GetTemplateDetails(TemplateID);
                 foreach (DataRow dr in dt.Rows)
                 {
                     Edl256.edTemplate oEntity = new Edl256.edTemplate();

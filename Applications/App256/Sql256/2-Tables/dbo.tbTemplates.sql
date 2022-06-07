@@ -10,6 +10,7 @@ CREATE TABLE [dbo].[Templates](
 	[TemplateID] [int] IDENTITY(1,1) NOT NULL,
 	[Name] [char](50) NOT NULL,
 	[MenuID] [int] NOT NULL,
+	[UserControl] [varchar](50) NOT NULL default(''),
 	[Active] [bit] NOT NULL default (1),
 	[Enabled] [bit] NOT NULL default (1),
 	[UpdUser] [dbo].[UpdUser],
