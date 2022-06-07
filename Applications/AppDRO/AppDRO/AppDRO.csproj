@@ -478,6 +478,9 @@
     <Compile Include="Views\Acreedores\cnCrudPFacTypes.xaml.cs">
       <DependentUpon>cnCrudPFacTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Acreedores\cnCrudSuppliersOper.xaml.cs">
+      <DependentUpon>cnCrudSuppliersOper.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Acreedores\cnCrudSuppliers.xaml.cs">
       <DependentUpon>cnCrudSuppliers.xaml</DependentUpon>
     </Compile>
@@ -553,6 +556,9 @@
     <Compile Include="Views\Compras\Regs\wiWorkPDevolutions.xaml.cs">
       <DependentUpon>wiWorkPDevolutions.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Deudores\cnCrudCustomersOper.xaml.cs">
+      <DependentUpon>cnCrudCustomersOper.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Deudores\cnDocsSInvProdc.xaml.cs">
       <DependentUpon>cnDocsSInvProdc.xaml</DependentUpon>
     </Compile>
@@ -606,6 +612,9 @@
     </Compile>
     <Compile Include="Views\Productos\Crud\cnCrudProductGroupsTypes.xaml.cs">
       <DependentUpon>cnCrudProductGroupsTypes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Productos\Crud\cnCrudProductsOper.xaml.cs">
+      <DependentUpon>cnCrudProductsOper.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Productos\Crud\cnCrudProductsTab3.xaml.cs">
       <DependentUpon>cnCrudProductsTab3.xaml</DependentUpon>
@@ -1150,6 +1159,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\Acreedores\cnCrudSuppliersOper.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Acreedores\cnCrudSuppliers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1250,6 +1263,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Deudores\cnCrudCustomersOper.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Deudores\cnDocsSInvProdc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1321,6 +1338,10 @@
     <Page Include="Views\Productos\Crud\cnCrudProductGroupsTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnCrudProductsOper.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Productos\Crud\cnCrudProductsTab3.xaml">
       <Generator>MSBuild:Compile</Generator>

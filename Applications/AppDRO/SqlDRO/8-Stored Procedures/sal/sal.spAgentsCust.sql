@@ -72,8 +72,8 @@ Begin
 		Select a.CustomerID,a.AgentID,
 			AgentName=isnull(b.AgentName,''),b.Cuit,
 			b.Gln,b.ATypeID,b.ATypeName,b.GlnActive,
-			a.Active,a.OrdNum,
-			Address=isnull(b.Address,''),
+			Active=case when a.Active=0 then 0 else b.Active end,
+			a.OrdNum,Address=isnull(b.Address,''),
 			AddressNote=isnull(b.AddressNote,''),
 			CityID=isnull(b.CityID,0),
 			PostalCode=isnull(b.PostalCode,''),
@@ -96,6 +96,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [sal].[uspGetCrudAgentsCust] 
 (

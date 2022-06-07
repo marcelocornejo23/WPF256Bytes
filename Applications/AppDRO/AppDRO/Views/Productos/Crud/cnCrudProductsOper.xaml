@@ -1,0 +1,36 @@
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudProductsOper"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="ProductID"
+             cntQueryOrder="Name"
+             cntAllowBtnState="True" cntAllowBtnAudit="True"         
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <TabControl x:Name="tabChildForm" Background="Transparent">
+            <cc:bcTabItem x:Name="Tab0" Header="Datos Principales"
+                Style="{DynamicResource TabItemFormStyle}">
+                <local:cnCrudProductsTab0/>
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab1" Header="Datos Tecnicos"
+                Style="{DynamicResource TabItemFormStyle}">
+                <local:cnCrudProductsTab1/>
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab2" Header="Costos y Precios"
+                Style="{DynamicResource TabItemFormStyle}">
+                <local:cnCrudProductsTab2/>
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab3" Header="Resumen"
+                Style="{DynamicResource TabSummFormStyle}">
+                <local:cnCrudProductsTab3/>
+            </cc:bcTabItem>
+        </TabControl>
+    </Grid>
+</ui:cnCRUD>

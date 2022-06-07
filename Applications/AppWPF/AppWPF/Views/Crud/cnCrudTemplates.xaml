@@ -35,7 +35,7 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
             Key="Nombre:" cntTabOrder="2"
             cntIsGridQuery="true"    
-            valWidth="200" 
+            valWidth="200" txtCharacterCasing="Upper"
             cntIsRequired="true"  
             valBinding="True" lblWidth="50" cntMargin="0,0,10,0"        
             Style="{DynamicResource LbvTextBoxStyle}"/>

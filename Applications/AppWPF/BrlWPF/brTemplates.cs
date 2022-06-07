@@ -55,9 +55,9 @@ namespace BrlWPF
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.UserControl = dr["UserControl"].ToString().Trim();
                     oEntity.PadID = Bdl256.fnHelper.ConvertToInt32(dr["PadID"]);
-                    oEntity.PadName = dr["Name"].ToString().Trim();
+                    oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
-                    oEntity.MenuName = dr["Name"].ToString().Trim();
+                    oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
