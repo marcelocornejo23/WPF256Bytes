@@ -23,7 +23,7 @@ GO
 
 Create Procedure [dbo].[uspGetTemplates]
 (
-	@UserLog varchar(20)
+	@MenuID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -32,7 +32,7 @@ Begin
 	Begin Try
 		Select TemplateID,Name
 			From [dbo].[Templates]
-			Where Enabled=1 and Active=1
+			Where MenuID=@MenuID and Enabled=1 and Active=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -60,10 +60,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Templates]
-				(Name,Active,CreUser)
-				Select Name,Active,@UserLog
+				(Name,Active,MenuID,UserControl,CreUser)
+				Select Name,Active,MenuID,UserControl,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit)
+					With (Name char(30),Active bit,MenuID int,UserControl varchar(50))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Set @EntityID=(Select Scope_Identity())
 
@@ -128,10 +128,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [dbo].[Templates]
 				Set Name=x.Name,Active=x.Active,
+					MenuID=x.MenuID,UserControl=x.UserControl,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Templates] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (TemplateID int,Name char(30),Active bit) x
+					With (TemplateID int,Name char(30),Active bit,
+						MenuID int,UserControl varchar(50)) x
 				Where a.TemplateID=x.TemplateID	
 			Set @Flag=@@Rowcount
 
@@ -183,30 +185,53 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudTemplates] 
+Create Procedure [dbo].[uspGetCrudTemplates] 
 	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
+		@Condition varchar(200),@UserLog varchar(20)
 	)
 As
 Begin
 	Set Nocount On
 	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
 	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [dbo].[Templates]
-			Where TemplateID In (Select TemplateID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (TemplateID int))
+		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
+		Set @Source='[dbo].[Templates]'
+		Set @Columns='Templateid,name,active,menuid,usercontrol,enabled,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
 		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
 	End Try
 	Begin Catch
 		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [dbo].[uspGetCrudTemplates] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
+		Set @Source='[dbo].[vTemplates]'
+		Set @Columns='Templateid,name,active,enabled,
+			padid,padname,menuid,menuname,usercontrol,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
@@ -243,33 +268,6 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Procedure [dbo].[uspGetCrudTemplates] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Nocount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
-		Set @Source='[dbo].[Templates]'
-		Set @Columns='Templateid,name,active,enabled,
-			upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

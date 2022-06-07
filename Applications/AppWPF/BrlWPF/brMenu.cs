@@ -7,6 +7,33 @@ using System.Threading.Tasks;
 
 namespace BrlWPF
 {
+    public class brMenu
+    {
+        #region GetList
+        public List<EdlWPF.enMenu> GetList(int PadID, string UserLog)
+        {
+            List<EdlWPF.enMenu> oEntities = new List<EdlWPF.enMenu>();
+            try
+            {
+                DalWPF.daMenu oDal = new DalWPF.daMenu();
+                DataTable dt = oDal.GetList(PadID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlWPF.enMenu oEntity = new EdlWPF.enMenu();
+                    oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
+                    oEntity.Name = dr["Header"].ToString().Trim();
+                    oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brRegsMenu
     {
         #region GetData
@@ -15,7 +42,7 @@ namespace BrlWPF
             try
             {
                 Edl256.FullObservableCollection <EdlWPF.dgMenu> oEntities = new Edl256.FullObservableCollection<EdlWPF.dgMenu>();
-                DalWPF.daMenu oDal = new DalWPF.daMenu();
+                DalWPF.daRegsMenu oDal = new DalWPF.daRegsMenu();
                 DataTable dt = oDal.GetData(PadID==0 ? "": PadID.ToString(), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -70,7 +97,7 @@ namespace BrlWPF
             int Flag = -1;
             try
             {
-                DalWPF.daMenu oDal = new DalWPF.daMenu();
+                DalWPF.daRegsMenu oDal = new DalWPF.daRegsMenu();
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
                 string XmlPath = "ArrayOfDgMenu/dgMenu";
                 Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
@@ -89,7 +116,7 @@ namespace BrlWPF
             List<EdlWPF.cmMenu> oEntities = new List<EdlWPF.cmMenu>();
             try
             {
-                DalWPF.daMenu oDal = new DalWPF.daMenu();
+                DalWPF.daRegsMenu oDal = new DalWPF.daRegsMenu();
                 DataTable dt = oDal.RepData(PadID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {

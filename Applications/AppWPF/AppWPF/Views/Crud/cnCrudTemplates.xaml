@@ -19,27 +19,46 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="TemplateID" 
-                cntTabOrder="1" lblWidth="50" cntMargin="0,0,10,0"   
-                valWidth="25" txtMaxLength="2"
-                txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
-                Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            cntTabOrder="1" lblWidth="50" cntMargin="0,0,10,0"   
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active"  
-                cntTabOrder="2"
-                cntMargin="190,0,10,0"
-                valBinding="True"      
-                Style="{DynamicResource wpfActiveStyle}"/>
+            cntTabOrder="2"
+            cntMargin="190,0,10,0"
+            valBinding="True"      
+            Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
-                Key="Nombre:" cntTabOrder="2"
-                cntIsGridQuery="true"    
-                valWidth="200" txtCharacterCasing="Upper" 
-                cntIsRequired="true"  
-                valBinding="True" lblWidth="50" cntMargin="0,0,10,0"        
-                Style="{DynamicResource LbvTextBoxStyle}"/>
+            Key="Nombre:" cntTabOrder="2"
+            cntIsGridQuery="true"    
+            valWidth="200" 
+            cntIsRequired="true"  
+            valBinding="True" lblWidth="50" cntMargin="0,0,10,0"        
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <my:ccCboPadMenu Grid.Row="2" x:Name="PadID" 
+            Key="PadMenu:" valWidth="120" 
+            cntMargin="0,0,10,0" valBinding="True"
+            HandlerValueChanged="PadID_HandlerValueChanged"
+            cntIsRequired="true" lblWidth="50"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <my:ccCboMenu Grid.Row="2" x:Name="MenuID" 
+            Key="Menu:" valWidth="200" 
+            cboMaxItemsCollection="500"
+            cntMargin="180,0,10,0" valBinding="True"
+            cntIsRequired="true" lblWidth="40"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="UserControl" 
+            Key="Plantilla:" cntTabOrder="2"
+            valWidth="200" txtMaxLength="50"
+            valBinding="True" lblWidth="50" 
+            cntMargin="0,0,10,0"        
+            Style="{DynamicResource LbvTextBoxStyle}"/>
 
-
-        <Grid Grid.Row="2" Margin="10,10,10,10">
+        <Grid Grid.Row="4" Margin="10,10,10,10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -70,7 +89,7 @@
             </Grid>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1"
                 Width="957" Height="200" FrozenColumnCount="4"
-                HorizontalScrollBarVisibility="Visible"
+                HorizontalScrollBarVisibility="Visible" cntIsRequired="False"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding PageNo, StringFormat='{}{00:00}'}"
@@ -347,6 +366,5 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
-
     </Grid>
 </ui:cnCRUD>

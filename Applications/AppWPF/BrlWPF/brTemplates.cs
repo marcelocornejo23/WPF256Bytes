@@ -11,13 +11,13 @@ namespace BrlWPF
     public class brTemplates
     {
         #region GetList
-        public List<EdlWPF.enTemplate> GetList(string UserLog)
+        public List<EdlWPF.enTemplate> GetList(int MenuID, string UserLog)
         {
             List<EdlWPF.enTemplate> oEntities = new List<EdlWPF.enTemplate>();
             try
             {
                 DalWPF.daTemplates oDal = new DalWPF.daTemplates();
-                DataTable dt = oDal.GetList(UserLog);
+                DataTable dt = oDal.GetList(MenuID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enTemplate oEntity = new EdlWPF.enTemplate();
@@ -53,6 +53,11 @@ namespace BrlWPF
                     EdlWPF.cmTemplate oEntity = new EdlWPF.cmTemplate();
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.UserControl = dr["UserControl"].ToString().Trim();
+                    oEntity.PadID = Bdl256.fnHelper.ConvertToInt32(dr["PadID"]);
+                    oEntity.PadName = dr["Name"].ToString().Trim();
+                    oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
+                    oEntity.MenuName = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

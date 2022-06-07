@@ -109,7 +109,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <my:dgCboTemplates Style="{DynamicResource ComboBoxGridStyle}"  
+                            <my:dgCboTemplatesPermissionsGroups Style="{DynamicResource ComboBoxGridStyle}"  
                                 IsReadOnly="True" cboParentName="TemplateName"
                                 SelectedValue="{Binding Path=TemplateID, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged}"/>

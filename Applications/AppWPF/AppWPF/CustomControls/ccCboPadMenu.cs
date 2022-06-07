@@ -13,6 +13,29 @@ namespace AppWPF
 {
     public class ccCboPadMenu : Wpf256.CustomControls.ccLblComboBox
     {
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            if (val != null)
+            {
+                val.ValueChanged += Val_ValueChanged;
+            }
+        }
+        #endregion
+
+        #region val_ValueChanged
+        private void Val_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            if (val.SelectedIndex != -1)
+            {
+                RaiseEvent(new RoutedEventArgs(HandlerValueChangedEvent));
+            }
+        }
+        #endregion
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {

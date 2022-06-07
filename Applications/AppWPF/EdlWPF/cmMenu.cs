@@ -6,6 +6,15 @@ using System.Text;
 
 namespace EdlWPF
 {
+    #region enMenu
+    public class enMenu
+    {
+        public int MenuID { get; set; }
+        public string Name { get; set; }
+        public int OrdNum { get; set; }
+    }
+    #endregion
+
     #region cmMenu
     public class cmMenu : Edl256.cmBaseINPC
     {

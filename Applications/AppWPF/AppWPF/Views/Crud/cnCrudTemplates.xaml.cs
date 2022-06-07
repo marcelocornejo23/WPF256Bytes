@@ -125,5 +125,13 @@ namespace AppWPF
             return Flag;
         }
         #endregion
+
+        private void PadID_HandlerValueChanged(object sender, RoutedEventArgs e)
+        {
+            MenuID.UpdList(objDat.PadID);
+        }
+        public override void Debug()
+        {
+        }
     }
 }

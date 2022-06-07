@@ -17,8 +17,12 @@ namespace EdlWPF
     public class cmTemplate : Edl256.cmCRUD
     {
         private int _templateid;
+        private int _padid;
+        private string _padname;
         private int _menuid;
+        private string _menuname;
         private string _name;
+        private string _usercontrol;
         private bool? _active;
         private bool? _enabled;
 
@@ -28,15 +32,35 @@ namespace EdlWPF
             get { return _templateid; }
             set { _templateid = value; RaisePropertyChanged("TemplateID"); }
         }
+        public int PadID
+        {
+            get { return _padid; }
+            set { _padid = value; RaisePropertyChanged("PadID"); }
+        }
+        public string PadName
+        {
+            get { return _padname; }
+            set { _padname = value; RaisePropertyChanged("PadName"); }
+        }
         public int MenuID
         {
             get { return _menuid; }
             set { _menuid = value; RaisePropertyChanged("MenuID"); }
         }
+        public string MenuName
+        {
+            get { return _menuname; }
+            set { _menuname = value; RaisePropertyChanged("MenuName"); }
+        }
         public string Name
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string UserControl
+        {
+            get { return _usercontrol; }
+            set { _usercontrol = value; RaisePropertyChanged("UserControl"); }
         }
         public bool? Active
         {
