@@ -26,7 +26,7 @@ namespace AppDRO
         int _RemPto;
         int _RemCopies;
         int _RemCopDif;
-        private bool SelItem = false;
+        private bool SelItem = true;
         public cnRegsDestructions()
         {
             _oEntContext = new EdlDRO.cmRegDestruction();

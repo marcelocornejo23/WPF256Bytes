@@ -28,7 +28,7 @@ namespace AppDRO
         int _RemPto;
         int _RemCopies;
         int _RemCopDif;
-        private bool SelItem = false;
+        private bool SelItem = true;
         public cnRegsSDevRejected()
         {
             _oEntContext = new EdlDRO.Ventas.cmRegDevRejected();
