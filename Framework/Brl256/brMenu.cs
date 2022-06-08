@@ -33,7 +33,6 @@ namespace Brl256
                     oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
                     oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
-                    oEntity.TemplateUserControl = dr["TemplateUserControl"].ToString().Trim();
                     oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
                     oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);
                     oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledI"]);
@@ -80,7 +79,6 @@ namespace Brl256
                     oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
                     oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
-                    oEntity.TemplateUserControl = dr["TemplateUserControl"].ToString().Trim();
                     oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
                     oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);
                     oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledI"]);

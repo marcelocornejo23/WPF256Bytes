@@ -20,7 +20,6 @@ namespace Wpf256.CustomControls
     {
         public int MenuID;
         public int TemplateID;
-        public string TemplateUserControl;
         public string IconName;
         public string PadName;
         public string SubMenu;
@@ -44,7 +43,7 @@ namespace Wpf256.CustomControls
                     if (Con != null)
                     {
                         ucMenuTop.MenuEvent(Con, Name.ToString(), PadName.ToString(),
-                            txt.Text.ToString(), MenuID, TemplateID, TemplateUserControl,
+                            txt.Text.ToString(), MenuID, TemplateID, 
                             IconName.ToString(), Parameter.ToString());
                     }
                 }

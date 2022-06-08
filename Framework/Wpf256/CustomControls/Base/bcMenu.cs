@@ -19,7 +19,6 @@ namespace Wpf256.CustomControls
     {
         public int MenuID;
         public int TemplateID;
-        public string TemplateUserControl;
         public string IconName;
         public string PadName;
         public bool IsOpen;

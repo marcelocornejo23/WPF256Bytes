@@ -9,7 +9,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetMenuTop]
 GO	
 
-Create Procedure [dbo].[uspGetMenuFly]
+Create or Alter Procedure [dbo].[uspGetMenuFly]
 	(@UserName Char(20))
 As
 Begin
@@ -23,11 +23,14 @@ Begin
 			@DefaultLevel tinyint=
 		case when @UserGroupID=1 then 1 else 3 end
 	If @Active=1
-		Select UserID=@Userid,OpenMenu=@OpenMenu,a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,d.padid,
-			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
+		Select UserID=@Userid,OpenMenu=@OpenMenu,a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,
+			PadID=isnull(d.padid,0),a.AssemblyName,a.ParentControl,
+			UserControl=case when e.UserControl is not null 
+				then e.UserControl else a.UserControl end,
+			a.Icon,a.Parameter,
 			IsEnabled=case when a.MenuID=0 then 1 else isnull(b.IsEnabled,@DefaultActive) end,
 			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
-			TemplateID=isnull(b.TemplateID,0),TemplateUserControl=isnull(e.UserControl,''),
+			TemplateID=isnull(b.TemplateID,0),
 			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
 			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
 			IsEnabledI=isnull(b.IsEnabledI,@DefaultActive),
@@ -52,7 +55,7 @@ Begin
 End
 GO
 
-Create Procedure [dbo].[uspGetMenuTop]
+Create or Alter Procedure [dbo].[uspGetMenuTop]
 	(@UserName Char(20))
 As
 Begin
@@ -66,10 +69,13 @@ Begin
 		case when @UserGroupID=1 then 1 else 3 end
 	If @Active=1
 		Select a.MenuID,a.SubMenu,a.Header,d.OrdNum,PadName=isnull(e.Name,''),
-			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
+			a.AssemblyName,a.ParentControl,
+			UserControl=case when f.UserControl is not null 
+				then f.UserControl else a.UserControl end,
+			a.Icon,a.Parameter,
 			IsEnabled=isnull(b.IsEnabled,@DefaultActive),
 			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
-			TemplateID=isnull(b.TemplateID,0),TemplateUserControl=isnull(f.UserControl,''),
+			TemplateID=isnull(b.TemplateID,0),
 			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
 			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
 			IsEnabledI=isnull(b.IsEnabledI,@DefaultActive),

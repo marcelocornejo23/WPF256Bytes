@@ -23,7 +23,6 @@ namespace Edl256
         public bool IsEnabled { get; set; }
         public int UserLevelID { get; set; }
         public int TemplateID { get; set; }
-        public string TemplateUserControl { get; set; }
         public bool IsEnabledQ { get; set; }
         public bool IsEnabledR { get; set; }
         public bool IsEnabledI { get; set; }
