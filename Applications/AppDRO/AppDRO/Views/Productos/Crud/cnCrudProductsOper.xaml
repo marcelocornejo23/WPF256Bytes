@@ -23,14 +23,6 @@
                 Style="{DynamicResource TabItemFormStyle}">
                 <local:cnCrudProductsTab1/>
             </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab2" Header="Costos y Precios"
-                Style="{DynamicResource TabItemFormStyle}">
-                <local:cnCrudProductsTab2/>
-            </cc:bcTabItem>
-            <cc:bcTabItem x:Name="Tab3" Header="Resumen"
-                Style="{DynamicResource TabSummFormStyle}">
-                <local:cnCrudProductsTab3/>
-            </cc:bcTabItem>
         </TabControl>
     </Grid>
 </ui:cnCRUD>
