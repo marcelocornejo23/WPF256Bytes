@@ -17,7 +17,7 @@ CREATE TABLE [dbo].[Computers](
 	[PrintServerID] [tinyint] NOT NULL default(1),
 	[IPAddress] [char](15) NOT NULL default(''),
 	[MacAddress] [char](12) NOT NULL default(''),
-	[Location] [varchar](50) NOT NULL default(''),
+	[LocationID] [tinyint] NOT NULL default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

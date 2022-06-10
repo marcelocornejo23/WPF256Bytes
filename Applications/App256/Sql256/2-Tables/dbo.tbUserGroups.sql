@@ -1,6 +1,6 @@
 ﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'UserGroupForms' AND TABLE_SCHEMA = 'dbo')
-    DROP TABLE  [dbo].[ComputerForms]
+    DROP TABLE  [dbo].[UserGroupForms]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'UserGroups' AND TABLE_SCHEMA = 'dbo')
     DROP TABLE  [dbo].[UserGroups]

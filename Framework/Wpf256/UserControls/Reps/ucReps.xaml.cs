@@ -23,7 +23,6 @@ namespace Wpf256
 {
     public partial class ucReps : bcChildWindow
     {
-        private int MenuID = 0;
         private CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         private DataTable oDT;
         private List<Edl256.dtColumnFormat> oCF;

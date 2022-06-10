@@ -111,7 +111,8 @@
     <None Include="Python\0-ConfigurarExternalScript.sql" />
     <None Include="0-Data Base\DropObjects.sql" />
     <None Include="6-Views\dbo.vTemplates.sql" />
-    <None Include="2-Tables\dbo.tbPrinterUser.sql" />
+    <None Include="2-Tables\dbo.tbPrinterMenuUser.sql" />
+    <None Include="2-Tables\dbo.tbLocations.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />

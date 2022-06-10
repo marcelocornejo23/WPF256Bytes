@@ -15,6 +15,7 @@ namespace Wpf256
     /// </summary>
     public class bcChildWindow : UserControl
     {
+        public int MenuID = 0;
         public string FormID = "";
         public double SChange = 1;
         public bool IsReSize = true;

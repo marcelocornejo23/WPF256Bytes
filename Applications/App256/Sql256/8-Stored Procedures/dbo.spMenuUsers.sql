@@ -21,12 +21,16 @@ Begin
 			a.UserID,UserGroupID=0,
 			IsShortCut=case when d.MenuID is null then 0 else 1 end,
 			OrdNum=case when d.MenuID is null then 0 else d.OrdNum end,
-			IsOpen=isnull(d.IsOpen,0)
+			IsOpen=isnull(d.IsOpen,0),
+			PrintTrayID=isnull(e.PrintTrayID,0),
+			LocationID=isnull(e.LocationID,0)
 			From [dbo].[Permissions] a
 			Left Outer Join [dbo].[Menu] b On a.MenuID=b.MenuID
 			Left Outer Join [dbo].[PadMenu] c On b.PadID=c.PadID
 			Left Outer Join [dbo].[MenuUsers] d On a.MenuID=d.MenuID
 				and a.UserID=d.UserID 
+			Left Outer Join [dbo].[PrinterMenuUsers] e On a.MenuID=e.MenuID
+				and e.UserID=a.UserID
 			Where a.UserID=@UserID
 		Set @Flag=@@Rowcount
 	End Try
@@ -83,6 +87,33 @@ Begin
 					Left Outer Join [dbo].[MenuUsers] b On a.UserID=b.UserID 
 						and a.MenuID=b.MenuID
 					Where b.MenuID Is Null
+
+			Delete a From [dbo].[PrinterMenuUsers] a
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+					With (UserID int,MenuID int,PrintTrayID int) b
+					On a.UserID=b.UserID
+						and a.MenuID=b.MenuID
+						and b.PrintTrayID>0
+				Where a.UserID=@UserID and	b.MenuID is null
+
+			Update [dbo].[PrinterMenuUsers]
+				Set PrintTrayID=z.PrintTrayID,LocationID=z.LocationID
+				From [dbo].[PrinterMenuUsers] y,
+				(Select UserID=x.UserID,MenuID=x.MenuID,
+					PrintTrayID=x.PrintTrayID,
+					LocationID=x.LocationID
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (UserID int,MenuID int,PrintTrayID int,LocationID int) x) z
+				Where y.UserID=z.UserID and y.MenuID=z.MenuID
+
+			Insert Into [dbo].[PrinterMenuUsers]
+				(UserID,MenuID,PrintTrayID,LocationID)
+				Select a.UserID,a.MenuID,a.PrintTrayID,a.LocationID
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (UserID int,MenuID int,PrintTrayID int,LocationID int) a
+					Left Outer Join [dbo].[PrinterMenuUsers] b On a.UserID=b.UserID 
+						and a.MenuID=b.MenuID
+					Where b.MenuID Is Null and a.PrintTrayID>0
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
