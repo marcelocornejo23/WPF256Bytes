@@ -46,6 +46,7 @@
   <ItemGroup>
     <Compile Include="cmAssemblyMenu.cs" />
     <Compile Include="cmComputers.cs" />
+    <Compile Include="cmLocations.cs" />
     <Compile Include="cmMenu.cs" />
     <Compile Include="cmAccessFilters.cs" />
     <Compile Include="cmPadMenu.cs" />

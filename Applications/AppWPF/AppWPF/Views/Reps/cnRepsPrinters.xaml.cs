@@ -36,12 +36,12 @@ namespace AppWPF
             Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
             BrlWPF.brPrinters oBiz = new BrlWPF.brPrinters();
             List<EdlWPF.enPrinter> oCol = oBiz.RepData(obj.Filter, Wpf256.bcApplication._UserLog);
-            var SortedList = oCol.OrderBy(x => x.Location).ThenBy(x => x.Name).ToList();
+            var SortedList = oCol.OrderBy(x => x.LocationName).ThenBy(x => x.Name).ToList();
             Reports.dsRepUtilidades.dtPrintersDataTable dt = new Reports.dsRepUtilidades.dtPrintersDataTable();
             foreach (EdlWPF.enPrinter oEnt in SortedList)
             {
                 dt.AdddtPrintersRow(Wpf256.BaseHelper.StrZero(oEnt.PrinterID, 3),
-                    oEnt.Name, oEnt.Description, oEnt.Location, oEnt.IPAddress,
+                    oEnt.Name, oEnt.Description, oEnt.LocationName, oEnt.IPAddress,
                     Wpf256.BaseHelper.BoolToString(oEnt.Active),
                     Wpf256.BaseHelper.BoolToString(oEnt.Maintenance));
             }

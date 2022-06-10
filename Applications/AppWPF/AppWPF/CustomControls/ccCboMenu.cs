@@ -21,7 +21,7 @@ namespace AppWPF
         #endregion
 
         #region UpdList
-        public void UpdList(int PadID)
+        public new void UpdList(int PadID)
         {
             BrlWPF.brMenu oBrl = new BrlWPF.brMenu();
             try

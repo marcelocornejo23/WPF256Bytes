@@ -54,14 +54,15 @@ Begin
 	Set @UserGroupID=(Select UserGroupID From [dbo].[UserGroups]
 		Where Name=@UserGroupName)
 	If @UserGroupID Is Null Set @UserGroupID=0
-	Select @ComputerID=ComputerID,@ComputerLocation=Location
-		From [dbo].[Computers]
-		Where Name=@ComputerName
+	Select @ComputerID=ComputerID,@ComputerLocation=isnull(b.Name,'')
+		From [dbo].[Computers] a
+		Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
+		Where a.Name=@ComputerName
 	If @ComputerID Is Null Set @ComputerID=0
 	Set @PrintTrayID=(Select a.PrintTrayID From [dbo].[PrinterMenuUsers] a
-		Left Outer Join [dbo].[Computers] b On a.ComputerID=b.ComputerID
+		Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
 		Where UserID=@UserID and MenuID=@MenuID
-			and (a.ComputerID=0 or @ComputerLocation=b.Location))
+			and (a.LocationID=0 or @ComputerLocation=b.Name))
 	If IsNull(@PrintTrayID,0)=0
 		Set @PrintTrayID=(Select PrintTrayID From [dbo].[ComputerForms]
 			Where PrintFormID=@PrintFormID and ComputerID=@ComputerID)

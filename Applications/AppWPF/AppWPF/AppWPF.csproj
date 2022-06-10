@@ -106,6 +106,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="CustomControls\ccCboBothSides.cs" />
+    <Compile Include="CustomControls\ccCboLocations.cs" />
     <Compile Include="CustomControls\ccCboMenu.cs" />
     <Compile Include="CustomControls\ccCboOrientations.cs" />
     <Compile Include="CustomControls\ccCboAccessFilters.cs" />

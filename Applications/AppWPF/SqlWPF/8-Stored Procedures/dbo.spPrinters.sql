@@ -50,10 +50,12 @@ Create Procedure [dbo].[uspRepPrinters]
 As
 Begin
 	Begin Try
-		Select PrinterID,Name,Description,Location,IPAddress,Active,Maintenance
-			From [dbo].[Printers]
-			Where Enabled=1 and (case when @Filter=0 and Active=1 then 1
-				when @Filter=1 and Active=0 then 1
+		Select a.PrinterID,a.Name,a.Description,a.IPAddress,a.Active,a.Maintenance,
+			a.LocationID,LocationName=isnull(b.Name,'')
+			From [dbo].[Printers] a
+			Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
+			Where a.Enabled=1 and (case when @Filter=0 and a.Active=1 then 1
+				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1)
 	End Try
 	Begin Catch
@@ -83,14 +85,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Printers]
 				(Name,Description,Active,Trays,Maintenance,MacAddress,
-					Location,IPAddress,Driver,ComputerID,CreUser)
+					LocationID,IPAddress,Driver,ComputerID,CreUser)
 				Select Name,Description,Active,Trays,Maintenance,MacAddress,
-					Location,IPAddress,Driver,ComputerID,@UserLog
+					LocationID,IPAddress,Driver,ComputerID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(20),Description varchar(100),
 						Active bit,Trays tinyint,IPAddress char(15),
 						Maintenance bit,MacAddress char(12),
-						Location varchar(50),Driver varchar(50),
+						LocationID int,Driver varchar(50),
 						ComputerID int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
@@ -134,14 +136,14 @@ Begin
 					Active=x.Active,Trays=x.Trays,
 					Maintenance=x.Maintenance,MacAddress=x.MacAddress,
 					IPAddress=x.IPAddress,ComputerID=x.ComputerID,
-					Location=x.Location,Driver=x.Driver,
+					LocationID=x.LocationID,Driver=x.Driver,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Printers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PrinterID int,Name varchar(20),
 						Description varchar(100),Active bit,IPAddress char(15),
 						Trays tinyint,Maintenance bit,MacAddress char(12),
-						Location varchar(50),Driver varchar(50),ComputerID int) x
+						LocationID int,Driver varchar(50),ComputerID int) x
 				Where a.PrinterID=x.PrinterID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select PrinterID 
@@ -245,7 +247,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[Printers]'
 		Set @Columns='Printerid,name,description,active,enabled,trays,maintenance,macaddress,
-			location,ipaddress,driver,computerid,upduser,upddate,creuser,credate' 
+			locationid,ipaddress,driver,computerid,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -277,9 +279,11 @@ Begin
 	Set Nocount On
 	Declare @Flag int
 	Begin Try
-		Select PrinterID,Name,Trays,Location,Description,
-			IPAddress,MacAddress,Maintenance,Active
-			From [dbo].[Printers] Where Enabled=1
+		Select a.PrinterID,a.Name,a.Description,a.IPAddress,a.Active,a.Maintenance,
+			a.LocationID,LocationName=isnull(b.Name,'')
+			From [dbo].[Printers] a
+			Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
+			Where a.Enabled=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -311,7 +315,7 @@ Begin
 				(Select PrinterID From OpenXml (@iDoc,@XmlPath,2) With (PrinterID int))
 			Update [dbo].[Printers]
 				Set Name=x.Name,Trays=x.Trays,
-					Location=x.Location,Description=x.Description,
+					LocationID=x.LocationID,Description=x.Description,
 					IPAddress=x.IPAddress,MacAddress=x.MacAddress,
 					Maintenance=x.Maintenance,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -319,15 +323,15 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PrinterID int,Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Trays int,
-						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
+						IPAddress char(15),MacAddress char(12),LocationID int) x
 				Where a.PrinterID=x.PrinterID	
 			Insert Into [dbo].[Printers]
-				(Name,Trays,Description,Location,IPAddress,MacAddress,Maintenance,Active)
-				Select x.Name,x.Trays,x.Description,x.Location,x.IPAddress,x.MacAddress,x.Maintenance,x.Active
+				(Name,Trays,Description,LocationID,IPAddress,MacAddress,Maintenance,Active)
+				Select x.Name,x.Trays,x.Description,x.LocationID,x.IPAddress,x.MacAddress,x.Maintenance,x.Active
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (PrinterID int,Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Trays int,
-						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
+						IPAddress char(15),MacAddress char(12),LocationID int) x
 					Left Outer Join [dbo].[Printers] y On x.PrinterID=y.PrinterID
 					Where y.PrinterID Is Null
 			Set @Flag=@@Rowcount

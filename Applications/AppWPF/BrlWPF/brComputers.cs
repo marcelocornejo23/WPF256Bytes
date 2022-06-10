@@ -49,7 +49,7 @@ namespace BrlWPF
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.Users = dr["Users"].ToString().Trim();
-                    oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.LocationName = dr["LocationName"].ToString().Trim();
                     oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
@@ -91,7 +91,7 @@ namespace BrlWPF
                     oEntity.PrintServerID = Bdl256.fnHelper.ConvertToInt32(dr["PrintServerID"]);
                     oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
-                    oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.LocationID = Bdl256.fnHelper.ConvertToInt32(dr["LocationID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
@@ -202,21 +202,22 @@ namespace BrlWPF
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Description = dr["Description"].ToString().Trim();
                     oEntity.Users = dr["Users"].ToString().Trim();
-                    oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.LocationID = Bdl256.fnHelper.ConvertToInt32(dr["LocationID"]);
+                    oEntity.LocationName = dr["LocationName"].ToString().Trim();
                     oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.Location).ThenBy(x => x.Users).ThenBy(x => x.Name));
+                oCollection.AddRange(oEntities.OrderBy(x => x.LocationName).ThenBy(x => x.Users).ThenBy(x => x.Name));
                 string location="";
                 int alternationindex = 1;
                 for (int i = 0; i < oCollection.Count; i++)
                 {
-                    if (oCollection[i].Location != location)
+                    if (oCollection[i].LocationName != location)
                     {
-                        location = oCollection[i].Location;
+                        location = oCollection[i].LocationName;
                         alternationindex = alternationindex == 0 ? 1 : 0;
                     }
                     oCollection[i].AlternationIndex = alternationindex;

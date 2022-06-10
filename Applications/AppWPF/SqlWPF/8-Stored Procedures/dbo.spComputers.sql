@@ -56,11 +56,12 @@ Create Procedure [dbo].[uspRepComputers]
 As
 Begin
 	Begin Try
-	Select ComputerID,Name,Description,Users,Location,Active,Maintenance,
-		IPAddress,MacAddress
-		From [dbo].[Computers]
-		Where Enabled=1 and (case when @Filter=0 and Active=1 then 1
-			when @Filter=1 and Active=0 then 1
+	Select a.ComputerID,a.Name,a.Description,a.Users,a.Active,a.Maintenance,
+		a.IPAddress,a.MacAddress,a.LocationID,LocationName=isnull(b.Name,'')
+		From [dbo].[Computers] a
+		Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
+		Where a.Enabled=1 and (case when @Filter=0 and a.Active=1 then 1
+			when @Filter=1 and a.Active=0 then 1
 			when @Filter=2 then 1 else 0 end=1)
 	End Try
 	Begin Catch
@@ -166,14 +167,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Computers]
 				(Name,Description,Users,Active,Maintenance,PrintServerID,
-					IPAddress,MacAddress,Location,CreUser)
+					IPAddress,MacAddress,LocationID,CreUser)
 				Select Name,Description,Users,Active,Maintenance,PrintServerID,
-					IPAddress,MacAddress,Location,@UserLog
+					IPAddress,MacAddress,LocationID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Users varchar(100),
 						IPAddress char(15),MacAddress char(12),PrintServerID int,
-						Location varchar(50))
+						LocationID int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -215,13 +216,13 @@ Begin
 					Users=x.Users,Active=x.Active,
 					Maintenance=x.Maintenance,PrintServerID=x.PrintServerID,
 					IPAddress=x.IPAddress,MacAddress=x.MacAddress,
-					Location=x.Location,UpdUser=@UserLog,UpdDate=GETDATE()
+					LocationID=x.LocationID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Computers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (ComputerID int,Name varchar(20),Users varchar(100),
 						Description varchar(100),Active bit,
 						Maintenance bit,PrintServerID int,IPAddress char(15),
-						MacAddress char(12),Location varchar(50)) x
+						MacAddress char(12),LocationID int) x
 				Where a.ComputerID=x.ComputerID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select ComputerID 
@@ -325,7 +326,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[Computers]'
 		Set @Columns='Computerid,name,description,users,active,enabled,maintenance,printserverid,
-			ipaddress,macaddress,location,upduser,upddate,creuser,credate' 
+			ipaddress,macaddress,locationid,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -357,9 +358,11 @@ Begin
 	Set Nocount On
 	Declare @Flag int
 	Begin Try
-		Select ComputerID,Name,Users,Location,Description,
-			IPAddress,MacAddress,Maintenance,Active
-			From [dbo].[Computers] Where Enabled=1
+	Select a.ComputerID,a.Name,a.Description,a.Users,a.Active,a.Maintenance,
+		a.IPAddress,a.MacAddress,a.LocationID,LocationName=isnull(b.Name,'')
+		From [dbo].[Computers] a
+		Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
+			Where a.Enabled=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -390,7 +393,7 @@ Begin
 			Delete From [dbo].[Computers] Where ComputerID Not In
 				(Select ComputerID From OpenXml (@iDoc,@XmlPath,2) With (ComputerID int))
 			Update [dbo].[Computers]
-				Set Name=x.Name,Users=x.Users,Location=x.Location,Description=x.Description,
+				Set Name=x.Name,Users=x.Users,LocationID=x.LocationID,Description=x.Description,
 					IPAddress=x.IPAddress,MacAddress=x.MacAddress,
 					Maintenance=x.Maintenance,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -398,15 +401,15 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (ComputerID int,Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Users varchar(100),
-						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
+						IPAddress char(15),MacAddress char(12),LocationID int) x
 				Where a.ComputerID=x.ComputerID	
 			Insert Into [dbo].[Computers]
-				(Name,Users,Description,Location,IPAddress,MacAddress,Maintenance,Active)
-				Select x.Name,x.Users,x.Description,x.Location,x.IPAddress,x.MacAddress,x.Maintenance,x.Active
+				(Name,Users,Description,LocationID,IPAddress,MacAddress,Maintenance,Active)
+				Select x.Name,x.Users,x.Description,x.LocationID,x.IPAddress,x.MacAddress,x.Maintenance,x.Active
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ComputerID int,Name varchar(20),Description varchar(100),
 						Active bit,Maintenance bit,Users varchar(100),
-						IPAddress char(15),MacAddress char(12),Location varchar(50)) x
+						IPAddress char(15),MacAddress char(12),LocationID int) x
 					Left Outer Join [dbo].[Computers] y On x.ComputerID=y.ComputerID
 					Where y.ComputerID Is Null
 			Set @Flag=@@Rowcount

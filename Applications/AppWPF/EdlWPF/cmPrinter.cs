@@ -11,7 +11,8 @@ namespace EdlWPF
         public int PrinterID { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
-        public string Location { get; set; }
+        public int LocationID { get; set; }
+        public string LocationName { get; set; }
         public string IPAddress { get; set; }
         public bool Active { get; set; }
         public bool Maintenance { get; set; }
@@ -31,7 +32,7 @@ namespace EdlWPF
         private int _trays;
         private string _ipaddress;
         private string _macaddress;
-        private string _location;
+        private int _locationid;
         private string _driver;
         private int _computerid;
 
@@ -99,10 +100,10 @@ namespace EdlWPF
             get { return _driver; }
             set { _driver = value; RaisePropertyChanged("Driver"); }
         }
-        public string Location
+        public int LocationID
         {
-            get { return _location; }
-            set { _location = value; RaisePropertyChanged("Location"); }
+            get { return _locationid; }
+            set { _locationid = value; RaisePropertyChanged("LocationID"); }
         }
         public int ComputerID
         {
@@ -140,7 +141,8 @@ namespace EdlWPF
         private int _trays;
         private string _name;
         private string _description = "";
-        private string _location;
+        private int _locationid;
+        private string _locationname;
         private string _ipaddress = "";
         private string _macaddress = "";
         private bool _active = true;
@@ -162,10 +164,15 @@ namespace EdlWPF
             get { return _description; }
             set { _description = value; RaisePropertyChanged("Description"); }
         }
-        public string Location
+        public int LocationID
         {
-            get { return _location; }
-            set { _location = value; RaisePropertyChanged("Location"); }
+            get { return _locationid; }
+            set { _locationid = value; RaisePropertyChanged("LocationID"); }
+        }
+        public string LocationName
+        {
+            get { return _locationname; }
+            set { _locationname = value; RaisePropertyChanged("LocationName"); }
         }
         public string IPAddress
         {
@@ -220,8 +227,8 @@ namespace EdlWPF
                     if (string.IsNullOrEmpty(Name))
                         ErrorMsg = "EL NOMBRE NO PUEDE QUEDAR VACIO";
                     break;
-                case "Location":
-                    if (string.IsNullOrEmpty(Location))
+                case "LocationID":
+                    if (LocationID == 0)
                         ErrorMsg = "LA UBICACION NO PUEDE QUEDAR VACIA";
                     break;
                 case "Trays":
