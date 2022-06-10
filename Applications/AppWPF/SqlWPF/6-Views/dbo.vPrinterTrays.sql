@@ -4,8 +4,10 @@ GO
 
 Create View [dbo].[vPrinterTrays]
 As
-	Select a.PrintTrayID,a.PrinterID,a.Tray,a.PrintFormID,a.Active,a.Enabled,a.IsPrivate,
-		PrinterName=b.Name+
+	Select a.PrintTrayID,a.PrinterID,a.Tray,a.PrintFormID,
+		Active=case when b.Active=0 then 0 else a.Active end,
+		Enabled=case when b.Enabled=0 then 0 else a.Enabled end,
+		a.IsPrivate,Printer=b.Name,PrinterName=b.Name+
 			'-'+Convert(char(1),a.Tray)+case when c.Name is not null then 
 			'-'+c.Name else '' end,
 		PrintFormName=isnull(c.Name,''),PaperSize=isnull(d.Name,''),
@@ -19,3 +21,4 @@ As
 		Left Outer Join [dbo].[PaperTypes] e On c.PaperTypeID=e.PaperTypeID
 		Left Outer Join [dbo].[Computers] f On b.ComputerID=f.ComputerID
 GO
+

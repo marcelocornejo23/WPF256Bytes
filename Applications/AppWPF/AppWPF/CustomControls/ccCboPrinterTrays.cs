@@ -29,7 +29,7 @@ namespace AppWPF
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
             {
-                List<Edl256.edPrinterTray> oEntities = oBrl.GetList(PrintFormName,"","");
+                List<Edl256.edPrinterTray> oEntities = oBrl.GetList(PrintFormName,"",0,"");
                 var SortedList = oEntities.OrderByDescending(x => x.IsDefault).ThenBy(x => x.Location).ToList();
                 foreach (Edl256.edPrinterTray oEntity in SortedList)
                 {

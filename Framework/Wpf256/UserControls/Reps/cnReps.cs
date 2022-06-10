@@ -176,7 +176,7 @@ namespace Wpf256
                         }
                     }
                     CustomControls.ccCboPrinterTrays prn = (CustomControls.ccCboPrinterTrays)ucParent.FindName("PrnTrays");
-                    prn.UpdList(ReportTypes[0].PrintForm);
+                    prn.UpdList(MenuID, ReportTypes[0].PrintForm);
                 }
                 IniReport();
             }

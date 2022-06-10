@@ -19,12 +19,12 @@ namespace Wpf256.CustomControls
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            UpdList(cboParameter);
+            UpdList(0, cboParameter);
         }
         #endregion
 
         #region UpdList
-        public void UpdList(string PrintFormName, string PdfPrinter = null)
+        public void UpdList(int MenuID, string PrintFormName, string PdfPrinter = null)
         {
             if (String.IsNullOrWhiteSpace(PrintFormName))
                 PrintFormName = "GENERAL";
@@ -38,7 +38,7 @@ namespace Wpf256.CustomControls
             try
             {
                 List<Edl256.edPrinterTray> oEntities = oBrl.GetList(PrintFormName,
-                   Wpf256.bcApplication._ComputerName, Wpf256.bcApplication._UserLog);
+                   Wpf256.bcApplication._ComputerName, MenuID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

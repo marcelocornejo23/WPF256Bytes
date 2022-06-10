@@ -10,7 +10,7 @@ namespace Dal256
     public class daPrinterTrays : Bdl256.bdINPC
     {
         #region GetList
-        public DataTable GetList(string PrintFormName, string ComputerName, string UserLog)
+        public DataTable GetList(string PrintFormName, string ComputerName, int MenuID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -21,6 +21,7 @@ namespace Dal256
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("PrintFormName", SqlDbType.VarChar).Value = PrintFormName;
                 oCmd.Parameters.Add("@ComputerName", SqlDbType.VarChar).Value = ComputerName;
+                oCmd.Parameters.Add("@MenuID", SqlDbType.Int).Value = MenuID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

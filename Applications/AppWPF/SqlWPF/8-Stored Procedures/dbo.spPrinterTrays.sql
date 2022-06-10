@@ -13,19 +13,23 @@ Create Procedure [dbo].[uspGetPrinterTrays]
 (
 	@PrintFormName varchar(20),
 	@ComputerName varchar(20),
+	@MenuID int,
 	@UserLog varchar(20)
 )
 As
 Begin
-	Declare @UserGroupName varchar(20),
+	Declare @UserGroupName varchar(20),@UserID int,
 		@PrintServerID int,@PrintServer varchar(20),
 		@UserGroupID int,@ComputerID int,
 		@PrintTrayID int,@PrintFormID int,
 		@ComputerLocation varchar(50)
 	If @UserLog<>''
-		Set @UserGroupName=(Select b.Name From [dbo].[Users] a
-			Left Outer Join [dbo].[UserGroups] b On a.UserGroupID=b.UserGroupID
-			Where a.UserName=@UserLog)
+		Begin
+			Set @UserID=(Select UserID From [dbo].[Users] Where UserName=@UserLog)
+			Set @UserGroupName=(Select b.Name From [dbo].[Users] a
+				Left Outer Join [dbo].[UserGroups] b On a.UserGroupID=b.UserGroupID
+				Where a.UserName=@UserLog)
+		End
 	If @UserGroupName Is Null Set @UserGroupName=''
 	Set @PrintFormID=(Select PrintFormID From [dbo].[PrintForms]
 		Where Name=@PrintFormName)
@@ -54,9 +58,14 @@ Begin
 		From [dbo].[Computers]
 		Where Name=@ComputerName
 	If @ComputerID Is Null Set @ComputerID=0
-	Set @PrintTrayID=(Select PrintTrayID From [dbo].[ComputerForms]
-		Where PrintFormID=@PrintFormID and ComputerID=@ComputerID)
-	If @PrintTrayID Is Null Or @PrintTrayID=0
+	Set @PrintTrayID=(Select a.PrintTrayID From [dbo].[PrinterMenuUsers] a
+		Left Outer Join [dbo].[Computers] b On a.ComputerID=b.ComputerID
+		Where UserID=@UserID and MenuID=@MenuID
+			and (a.ComputerID=0 or @ComputerLocation=b.Location))
+	If IsNull(@PrintTrayID,0)=0
+		Set @PrintTrayID=(Select PrintTrayID From [dbo].[ComputerForms]
+			Where PrintFormID=@PrintFormID and ComputerID=@ComputerID)
+	If IsNull(@PrintTrayID,0)=0
 		Begin
 			Set @PrintTrayID=(Select PrintTrayID From [dbo].[UserGroupForms]
 				Where PrintFormID=@PrintFormID and UserGroupID=@UserGroupID)			
@@ -67,25 +76,29 @@ Begin
 					If @PrintTrayID Is Null Set @PrintTrayID=0
 				End
 		End
-	Select PrintTrayID,PrinterName,Location,IsDefault=1,
+	Select PrintTrayID,Printer,PrinterName,Location,IsDefault=1,Tray,
 		PrinterTrayName=case 
 		    when LocalPrinter<>'' then '\\'+LocalPrinter+'\' 
 			when @PrintServer<>'' then '\\'+@PrintServer+'\' 
 			else '' end+PrinterName,
 		OrdNum=case when rtrim(@ComputerLocation)=rtrim(Location)
-			then 0 else 1 end
+			then 0 else 1 end,
+		OrdTray=0
 		From [dbo].[vPrinterTrays]
 		Where PrintTrayID=@PrintTrayID and Active=1
 	Union
-	Select PrintTrayID,PrinterName,Location,IsDefault=0,
+	Select PrintTrayID,Printer,PrinterName,Location,IsDefault=0,Tray,
 		PrinterTrayName=case 
 		    when LocalPrinter<>'' then '\\'+LocalPrinter+'\' 
 			when @PrintServer<>'' then '\\'+@PrintServer+'\' 
 			else '' end+PrinterName,
-		OrdNum=case when rtrim(@ComputerLocation)=rtrim(Location)
-			then 0 else 1 end
+		OrdNum=case when rtrim(@ComputerLocation)=rtrim(Location) then 0 else 1 end,
+		OrdTray=case when PrintFormName=@PrintFormName then 0 else 1 end
 		From [dbo].[vPrinterTrays]
-		Where PrintFormName=@PrintFormName
+		Where PrintFormID In (Select b.PrintFormID From [dbo].[PrintForms] a
+				Left Outer Join [dbo].[PrintForms] b On a.PaperSizeID=b.PaperSizeID
+					and a.Orientation=b.Orientation
+				Where a.Name=@PrintFormName)
 			and PrintTrayID<>@PrintTrayID 
 			and Active=1 and IsPrivate=0
 End	

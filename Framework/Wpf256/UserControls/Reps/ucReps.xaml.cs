@@ -23,6 +23,7 @@ namespace Wpf256
 {
     public partial class ucReps : bcChildWindow
     {
+        private int MenuID = 0;
         private CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         private DataTable oDT;
         private List<Edl256.dtColumnFormat> oCF;
@@ -377,7 +378,7 @@ namespace Wpf256
             obj.FileName = ReportName.Replace(" ", "_");
             obj.EmailSubject = ReportName;
             string PrnForm = ReportTypes[Report.SelectedIndex].PrintForm;
-            PrnTrays.UpdList(PrnForm);
+            PrnTrays.UpdList(MenuID, PrnForm);
             foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
             {
                 if (oCF != null)

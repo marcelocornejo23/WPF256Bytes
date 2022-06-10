@@ -142,7 +142,6 @@ Insert Into [dbo].[UserLevels] (UserLevelID,Name) values (3,'BASICO')
 Set Identity_Insert [dbo].[UserLevels] Off
 GO
 
-
 Delete From [dbo].[PaperSizes]
 Set Identity_Insert [dbo].[PaperSizes] On 
 Insert Into [dbo].[PaperSizes]	
@@ -162,6 +161,9 @@ Insert Into [dbo].[PaperSizes]
 Insert Into [dbo].[PaperSizes]	
 	(PaperSizeID,Name,Width,Length) Values (8,'ETIQSERIE',40,20)
 Set Identity_Insert [dbo].[PaperSizes] Off
+DECLARE @MAX INT
+SELECT @MAX=ISNULL(MAX(PaperSizeID),0) From [dbo].[PaperSizes]
+DBCC CHECKIDENT ('[dbo].[PaperSizes]', RESEED,@MAX)
 GO
 
 Delete From [dbo].[PaperTypes]
@@ -177,43 +179,45 @@ Insert Into [dbo].[PaperTypes]
 Insert Into [dbo].[PaperTypes]	
 	(PaperTypeID,Name) Values (5,'ETIQUETA')
 Set Identity_Insert [dbo].[PaperTypes] Off
+DECLARE @MAX INT
+SELECT @MAX=ISNULL(MAX(PaperTypeID),0) From [dbo].[PaperTypes]
+DBCC CHECKIDENT ('[dbo].[PaperTypes]', RESEED,@MAX)
 GO
 
 Delete From [dbo].[PrintForms]
 Set Identity_Insert [dbo].[PrintForms] On 
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (1,'GENERAL',4,1,'VERTICAL','NO',1,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (1,'GENERAL',4,1,'VERTICAL','NO',1,1,1)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (2,'REMITOS',4,2,'VERTICAL','NO',1,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (2,'BORRADOR',4,4,'VERTICAL','NO',1,1,1)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (3,'FACTURAS',4,3,'VERTICAL','NO',1,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (3,'GRALOFICIO',2,1,'VERTICAL','NO',1,0,0)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (4,'ETIQDESP',7,5,'HORIZONTAL','NO',1,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (4,'GENERAL2P',4,1,'VERTICAL','NO',2,0,0)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (5,'ETIQSERIE',8,1,'VERTICAL','NO',1,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (5,'BORRADOR2P',4,4,'VERTICAL','NO',2,0,0)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (6,'BORRADOR',4,4,'VERTICAL','NO',1,1)
-
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (6,'GENERALAC',4,1,'VERTICAL','SI, GIRAR',2,0,0)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (7,'GRALOFICIO',2,1,'VERTICAL','NO',1,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (7,'BORRADORAC',4,4,'VERTICAL','SI, GIRAR',2,0,0)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (8,'GENERAL2P',4,1,'VERTICAL','NO',2,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (8,'ETIQDESP',7,5,'HORIZONTAL','NO',1,1,1)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (9,'BORRADOR2P',4,4,'VERTICAL','NO',2,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (9,'ETIQSERIE',8,5,'VERTICAL','NO',1,1,1)
 Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (10,'GENERALAC',4,1,'VERTICAL','SI, GIRAR',2,1)
-Insert Into [dbo].[PrintForms]
-	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
-	Values (11,'BORRADORAC',4,4,'VERTICAL','SI, GIRAR',2,1)
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active,Enabled)
+	Values (10,'REMITO-PTO-2',4,1,'VERTICAL','NO',1,1,1)
 Set Identity_Insert [dbo].[PrintForms] Off
+DECLARE @MAX INT
+SELECT @MAX=ISNULL(MAX(PrintFormID),0) From [dbo].[PrintForms]
+DBCC CHECKIDENT ('[dbo].[PrintForms]', RESEED,@MAX)
 GO
