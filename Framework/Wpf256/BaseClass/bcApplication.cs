@@ -23,6 +23,7 @@ namespace Wpf256
     {
         #region Properties
         public static bool AppTesting = System.Configuration.ConfigurationManager.AppSettings["apptesting"] == "false" ? false : true;
+        public static bool AppPdf = System.Configuration.ConfigurationManager.AppSettings["apppdf"] == "false" ? false : true;
         public static bool DebugTesting = false;
         public static bool AfipTesting = false;
         public static bool IsLoadMenu = false;

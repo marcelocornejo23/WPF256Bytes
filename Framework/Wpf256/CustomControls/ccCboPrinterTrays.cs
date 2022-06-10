@@ -30,11 +30,8 @@ namespace Wpf256.CustomControls
                 PrintFormName = "GENERAL";
             if (String.IsNullOrWhiteSpace(PdfPrinter))
                 PdfPrinter = "NO";
-
-            //if (bcApplication.AppTesting || System.Configuration.ConfigurationManager.AppSettings["apppdf"] == "true")
-            if (System.Configuration.ConfigurationManager.AppSettings["apppdf"] == "true")
+            if (Wpf256.bcApplication.AppPdf)
                 PdfPrinter = "YES";
-
 
             cboParameter = PrintFormName;
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
@@ -58,11 +55,12 @@ namespace Wpf256.CustomControls
                             ValStr1 = "",
                         });
                     }
-                    foreach (Edl256.edPrinterTray oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenBy(x => x.OrdNum).ThenBy(x => x.Location))
+                    foreach (Edl256.edPrinterTray oEntity in oEntities.OrderByDescending(x => x.IsDefault).ThenBy(x => x.OrdNum).
+                        ThenBy(x => x.Location).ThenBy(x => x.Printer).ThenBy(x => x.OrdTray).ThenBy(x => x.Tray))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdStr = oEntity.PrinterTrayName.ToString().Replace(@"\\" + Wpf256.bcApplication._ComputerName+"x" + @"\", ""),
+                            IdStr = oEntity.PrinterTrayName.ToString().Replace(@"\\" + Wpf256.bcApplication._ComputerName + "x" + @"\", ""),
                             Name = oEntity.PrinterName,
                             ValStr0 = oEntity.PrinterTrayName.ToString(),
                             ValStr1 = oEntity.Location.ToString(),

@@ -18,7 +18,6 @@ namespace Wpf256
 {
     public partial class ucRegs : bcChildWindow
     {
-        public bool PrnVisible;
         public ucRegs()
         {
             Loaded += OnLoaded;
@@ -41,7 +40,6 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            if (PrnVisible) PrinterDoc.Visibility = Visibility.Visible;
             base.ucLoaded(sender, e);
             if (_oPermission != null && !_oPermission.IsEnabledI)
             {
@@ -49,10 +47,15 @@ namespace Wpf256
                 btnCancel.Content = "FINALIZAR";
                 btnCancel.ToolTip = "FINALIZAR";
             }
+            SetPrinter(false);
+            Init();
+        }
+        public void SetPrinter(bool PrnVisible)
+        {
+            if (PrnVisible) PrinterDoc.Visibility = Visibility.Visible;
             pgbProcess.Width = this.ActualWidth - (PrnVisible ? 300 : 0) -
                 (btnCancel.Content.ToString() == "FINALIZAR" ? 110 : 180);
             pgbProcess.OriginalWidth = pgbProcess.Width;
-            Init();
         }
         #endregion
 

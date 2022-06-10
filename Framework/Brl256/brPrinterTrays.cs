@@ -22,11 +22,14 @@ namespace Brl256
                 {
                     Edl256.edPrinterTray oEntity = new Edl256.edPrinterTray();
                     oEntity.PrintTrayID = Bdl256.fnHelper.ConvertToInt32(dr["PrintTrayID"]);
+                    oEntity.Printer = dr["Printer"].ToString().Trim();
                     oEntity.PrinterTrayName = dr["PrinterTrayName"].ToString().Trim();
                     oEntity.PrinterName = dr["PrinterName"].ToString().Trim();
                     oEntity.Location = dr["Location"].ToString().Trim();
+                    oEntity.Tray = Bdl256.fnHelper.ConvertToInt32(dr["Tray"]);
                     oEntity.IsDefault = Bdl256.fnHelper.ConvertToBool(dr["IsDefault"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntity.OrdTray = Bdl256.fnHelper.ConvertToInt32(dr["OrdTray"]);
                     oEntities.Add(oEntity);
                 }
             }
