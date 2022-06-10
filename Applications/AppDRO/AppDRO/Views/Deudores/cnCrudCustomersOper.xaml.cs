@@ -21,6 +21,9 @@ namespace AppDRO
     {
         private EdlDRO.cmCrudCustomer objDat;
         private bool Tab1Refresh = false;
+        private bool Tab2Refresh = false;
+        private bool Tab3Refresh = false;
+        private bool Tab4Refresh = false;
         private bool Tab5Refresh = false;
         public cnCrudCustomersOper()
         {
@@ -49,6 +52,9 @@ namespace AppDRO
         public override void ItemDetailClear()
         {
             Tab1Refresh = false;
+            Tab2Refresh = false;
+            Tab3Refresh = false;
+            Tab4Refresh = false;
             Tab5Refresh = false;
         }
         public override void ItemDetailNew()
@@ -58,6 +64,8 @@ namespace AppDRO
             {
                 oBrl.GetSubAccounts(objDat.SubAccounts, 0, Wpf256.bcApplication._UserLog);
                 oBrl.GetAdmDocs(objDat.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetPercepcionesIB(objDat.PercepcionesIB, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetEmails(objDat.Notifications, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -74,6 +82,9 @@ namespace AppDRO
                     if (FormAction == Wpf256.Forms.Action.Update)
                     {
                         GetDetail(oBrl, "Tab1");
+                        GetDetail(oBrl, "Tab2");
+                        GetDetail(oBrl, "Tab3");
+                        GetDetail(oBrl, "Tab4");
                         GetDetail(oBrl, "Tab5");
                     }
                     else
@@ -98,6 +109,28 @@ namespace AppDRO
                         Tab1Refresh = true;
                         oBrl.GetSubAccounts(objDat.SubAccounts, objDat.CustomerID, Wpf256.bcApplication._UserLog);
                         oBrl.GetFacTypes(objDat.FacTypes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                    }
+                    break;
+                case "Tab2":
+                    if (!Tab2Refresh)
+                    {
+                        Tab2Refresh = true;
+                        oBrl.GetPercepcionesIB(objDat.PercepcionesIB, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetTaxes(objDat.Taxes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                    }
+                    break;
+                case "Tab3":
+                    if (!Tab3Refresh)
+                    {
+                        Tab3Refresh = true;
+                        oBrl.GetEmails(objDat.Notifications, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                    }
+                    break;
+                case "Tab4":
+                    if (!Tab4Refresh)
+                    {
+                        Tab4Refresh = true;
+                        oBrl.GetBusinessAgents(objDat.BusinessAgents, objDat.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab5":

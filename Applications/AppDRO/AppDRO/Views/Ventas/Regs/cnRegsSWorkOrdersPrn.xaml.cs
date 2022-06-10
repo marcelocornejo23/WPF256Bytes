@@ -35,6 +35,12 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                ucr.PrnVisible = true;
+            }
             dtgDetail._Action = Wpf256.Forms.Action.Insert;
             dtgDetail.IsReadOnlyChanged();
             Init();

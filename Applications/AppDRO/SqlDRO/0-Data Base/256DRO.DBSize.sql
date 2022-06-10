@@ -77,3 +77,8 @@ EXECUTE sp_unbindefault N'sal.Orders.RetCauseID'
 Alter Table sal.Orders
 	Drop Column RetCauseID
 GO
+
+DECLARE @MAX INT
+SELECT @MAX=ISNULL(MAX(PaperTypeID),0) From [dbo].[PaperTypes]
+DBCC CHECKIDENT ('[dbo].[PaperTypes]', RESEED,@MAX)
+GO

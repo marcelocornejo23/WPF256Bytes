@@ -86,6 +86,7 @@ namespace AppDRO
                 {
                     switch (TabName)
                     {
+                        case "":
                         case "Tab0":
                             if (!Tab0Refresh)
                             {

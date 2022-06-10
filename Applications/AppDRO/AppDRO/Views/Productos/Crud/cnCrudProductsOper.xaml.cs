@@ -20,6 +20,7 @@ namespace AppDRO
     {
         private EdlDRO.cmCrudProduct objDat;
         private bool Tab0Refresh = false;
+        private bool Tab2Refresh = false;
         public int dtgStockDetail = -1;
         public cnCrudProductsOper()
         {
@@ -84,11 +85,19 @@ namespace AppDRO
                 {
                     switch (TabName)
                     {
+                        case "":
                         case "Tab0":
                             if (!Tab0Refresh)
                             {
                                 Tab0Refresh = true;
                                 oBrl.GetProductStock(objDat.Stock, objDat.ProductID, Wpf256.bcApplication._UserLog);
+                            }
+                            break;
+                        case "Tab2":
+                            if (!Tab2Refresh)
+                            {
+                                Tab2Refresh = true;
+                                oBrl.GetProductCosts(objDat.Costs, objDat.ProductID, Wpf256.bcApplication._UserLog);
                             }
                             break;
                     }

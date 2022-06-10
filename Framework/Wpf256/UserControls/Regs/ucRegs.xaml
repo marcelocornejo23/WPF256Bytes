@@ -24,6 +24,12 @@
                 <DockPanel Grid.Row="0" Name="dkpContainer" VerticalAlignment="Top"/>
                 <DockPanel Grid.Row="2" Background="Black"/>
                 <DockPanel Grid.Row="3" Background="White">
+                    <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterDoc" 
+                        Key="Impresora:" lblWidth="60"
+                        cboParameter="GENERAL"
+                        valBinding="True" Visibility="Hidden"
+                        valWidth="200" cntMargin="10,5,0,0"
+                        Style="{DynamicResource wpfPrinterTrayStyle}"/>
                     <cc:ccProgressBar x:Name="pgbProcess" Height="25"
                         Margin="12,0,3,0" Width="10" 
                         Style="{DynamicResource ProgressBarHiddenStyle}"/>
