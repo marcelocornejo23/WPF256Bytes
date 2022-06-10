@@ -39,7 +39,7 @@ namespace AppDRO
             if (chw != null)
             {
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                ucr.PrnVisible = true;
+                ucr.SetPrinter(true);
             }
             dtgDetail._Action = Wpf256.Forms.Action.Insert;
             dtgDetail.IsReadOnlyChanged();
