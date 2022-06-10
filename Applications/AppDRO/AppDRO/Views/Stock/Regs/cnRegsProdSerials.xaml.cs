@@ -330,7 +330,7 @@ namespace AppDRO
             if (IsValid)
             {
                 if (String.IsNullOrEmpty(objReg.PrinterLab))
-                    PrinterLab.UpdList(PrinterLab.cboParameter);
+                    PrinterLab.UpdList(MenuID, PrinterLab.cboParameter);
                 BrlDRO.brRegProdSerials oBrl = new BrlDRO.brRegProdSerials();
                 try
                 {

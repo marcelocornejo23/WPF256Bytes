@@ -131,7 +131,7 @@ namespace AppDRO
         }
         private void Search(int prnnum)
         {
-            PrinterDoc.UpdList(PrinterDoc.cboParameter);
+            PrinterDoc.UpdList(MenuID, PrinterDoc.cboParameter);
             PrinterDoc.IsEnabled = true;
             objReg.PrnNum = prnnum;
             CarrierID.IsEnabled = false;

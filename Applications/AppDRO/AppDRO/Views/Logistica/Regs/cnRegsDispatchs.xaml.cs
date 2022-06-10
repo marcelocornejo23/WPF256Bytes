@@ -283,8 +283,8 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            PrinterDoc.UpdList(PrinterDoc.cboParameter);
-            PrinterLab.UpdList(PrinterLab.cboParameter);
+            PrinterDoc.UpdList(MenuID, PrinterDoc.cboParameter);
+            PrinterLab.UpdList(MenuID, PrinterLab.cboParameter);
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             if ((obj.SCarrierID != 0 & obj.SCarrierZoneID != 0) || obj.SCarrierID == 998 || obj.SCarrierID == 999)
             {

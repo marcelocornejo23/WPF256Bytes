@@ -95,7 +95,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             if (String.IsNullOrEmpty(objReg.PrinterLab))
-                PrinterLab.UpdList(PrinterLab.cboParameter);
+                PrinterLab.UpdList(MenuID, PrinterLab.cboParameter);
             string RetVal = "";
             if (objReg.StockID == 0)
             {

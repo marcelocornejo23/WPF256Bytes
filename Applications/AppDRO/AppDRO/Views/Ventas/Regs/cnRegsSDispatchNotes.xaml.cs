@@ -85,7 +85,7 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             if (String.IsNullOrEmpty(objReg.PrinterDoc))
-                PrinterDoc.UpdList(PrinterDoc.cboParameter);
+                PrinterDoc.UpdList(MenuID, PrinterDoc.cboParameter);
             BrlDRO.brRegSDispacthNotes oBrl = new BrlDRO.brRegSDispacthNotes();
             try
             {

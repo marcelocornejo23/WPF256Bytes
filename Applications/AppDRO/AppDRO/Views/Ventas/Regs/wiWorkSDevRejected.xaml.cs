@@ -33,8 +33,8 @@ namespace AppDRO
         {
             objReg = (EdlDRO.Ventas.cmRegDevRejected)DataContext;
             objReg.DevRejected.Update(x => x.Copies = Copies);
-            PrinterDoc.UpdList(PrinterDoc.cboParameter);
-            PrinterLab.UpdList(PrinterLab.cboParameter);
+            PrinterDoc.UpdList(cnReg.MenuID, PrinterDoc.cboParameter);
+            PrinterLab.UpdList(cnReg.MenuID, PrinterLab.cboParameter);
         }
         #endregion
 

@@ -219,9 +219,9 @@ namespace AppDRO
                     }
                     else
                     {
-                        PrinterRem.UpdList(PrinterRem.cboParameter);
+                        PrinterRem.UpdList(MenuID, PrinterRem.cboParameter);
                         PrinterRem.IsEnabled = true;
-                        PrinterInv.UpdList(PrinterInv.cboParameter);
+                        PrinterInv.UpdList(MenuID, PrinterInv.cboParameter);
                         PrinterInv.IsEnabled = true;
                         objReg.InvLet = _InvLet;
                         objReg.InvPto = _InvPto;

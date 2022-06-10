@@ -212,7 +212,7 @@ namespace AppDRO
                     }
                     else
                     {
-                        PrinterDoc.UpdList(PrinterDoc.cboParameter);
+                        PrinterDoc.UpdList(MenuID, PrinterDoc.cboParameter);
                         PrinterDoc.IsEnabled = true;
                         objReg.RemPto = _RemPto;
                         EntityID.UpdList(objReg.SupplierID);

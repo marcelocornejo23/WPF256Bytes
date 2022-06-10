@@ -119,7 +119,7 @@ namespace AppDRO
             if (IsValid)
             {
                 if (String.IsNullOrEmpty(objReg.PrinterLab))
-                    PrinterLab.UpdList(PrinterLab.cboParameter);
+                    PrinterLab.UpdList(MenuID, PrinterLab.cboParameter);
                 BrlDRO.brRegProdPacks oBrl = new BrlDRO.brRegProdPacks();
                 try
                 {
