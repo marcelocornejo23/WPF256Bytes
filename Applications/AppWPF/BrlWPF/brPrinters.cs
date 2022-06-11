@@ -90,6 +90,7 @@ namespace BrlWPF
                     oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.LocationID = Bdl256.fnHelper.ConvertToInt32(dr["LocationID"]);
+                    oEntity.LocationName = dr["LocationName"].ToString().Trim();
                     oEntity.Driver = dr["Driver"].ToString().Trim();
                     oEntity.ComputerID = Bdl256.fnHelper.ConvertToInt32(dr["ComputerID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

@@ -245,9 +245,9 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
-		Set @Source='[dbo].[Printers]'
+		Set @Source='[dbo].[vPrinters]'
 		Set @Columns='Printerid,name,description,active,enabled,trays,maintenance,macaddress,
-			locationid,ipaddress,driver,computerid,upduser,upddate,creuser,credate' 
+			locationid,locationname,ipaddress,driver,computerid,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

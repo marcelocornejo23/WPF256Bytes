@@ -2,7 +2,7 @@
 	DROP VIEW [dbo].[vComputers]
 GO
 
-Create View [dbo].[vUserGroups]
+Create View [dbo].[vComputers]
 As
 	Select a.*,LocationName=isnull(b.Name,'')
 		From [dbo].[Computers] a

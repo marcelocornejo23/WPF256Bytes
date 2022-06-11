@@ -87,6 +87,7 @@
     <None Include="8-Stored Procedures\dbo.spLocations.sql" />
     <None Include="6-Views\dbo.vComputers.sql" />
     <None Include="6-Views\dbo.vUserGroups.sql" />
+    <None Include="6-Views\dbo.vPrinters.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spUserLevels.sql" />
