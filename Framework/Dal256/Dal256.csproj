@@ -47,6 +47,7 @@
     <Compile Include="daAfipFCE.cs" />
     <Compile Include="daFiles.cs" />
     <Compile Include="daKeyBindings.cs" />
+    <Compile Include="daLocations.cs" />
     <Compile Include="daMenu.cs" />
     <Compile Include="daMenuUsers.cs" />
     <Compile Include="daPrinterTrays.cs" />

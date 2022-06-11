@@ -20,6 +20,7 @@ namespace Wpf256
 {
     public partial class cnRegsMenuUsers : Wpf256.cnRegs
     {
+        Edl256.rgMenuUser objReg;
         public List<Edl256.dgMenuUser> _oEntCollection = new List<Edl256.dgMenuUser>();
         private ListCollectionView _collectionView;
 
@@ -28,8 +29,8 @@ namespace Wpf256
             _oEntContext = new Edl256.rgMenuUser();
             Loaded += OnLoaded;
             InitializeComponent();
-            Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
-            dtgShortCut.ItemsSource = obj.Detail;
+            objReg = (Edl256.rgMenuUser)_oEntContext;
+            dtgShortCut.ItemsSource = objReg.Detail;
         }
 
         #region OnLoaded
@@ -47,8 +48,7 @@ namespace Wpf256
             try
             {
                 Edl256.InpcHelper.ResetProperties(_oEntContext);
-                Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
-                obj.UserID = Wpf256.bcApplication._oUserLog.UserID;
+                objReg.UserID = Wpf256.bcApplication._oUserLog.UserID;
                 btnBegin.IsEnabled = true;
                 UserID.IsEnabled = true;
                 dtgParent.IsEnabled = false;
@@ -67,18 +67,22 @@ namespace Wpf256
         {
             try
             {
-                Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
                 dtgParent.ItemsSource = "";
-                 _oEntCollection.Clear();
+                _oEntCollection.Clear();
                 Brl256.brRegsMenuUsers oBiz = new Brl256.brRegsMenuUsers();
-                oBiz.GetData(_oEntCollection, obj.UserID, Wpf256.bcApplication._UserLog);
+                oBiz.GetData(_oEntCollection, objReg.UserID, Wpf256.bcApplication._UserLog);
                 _collectionView = new ListCollectionView(_oEntCollection);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                 dtgParent.ItemsSource = _collectionView;
-                obj.Detail.Clear();
+                objReg.Printers.Clear();
+                foreach (Edl256.dgMenuUser item in _oEntCollection.Where(w => w.PrintTrayID > 0).ToList())
+                {
+                    objReg.Printers.Add(item);
+                }
+                objReg.Detail.Clear();
                 foreach (Edl256.dgMenuUser item in _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList())
                 {
-                    obj.Detail.Add(item);
+                    objReg.Detail.Add(item);
                 }
                 if (_oEntCollection.Count == 0)
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN RESULTADO", "VERIFIQUE LOS PARAMETROS DE BUSQUEDA");
@@ -118,10 +122,15 @@ namespace Wpf256
             string RetVal = "";
             try
             {
-                Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
                 pgbBegin(10);
+                objReg.Printers.Clear();
+                foreach (Edl256.dgMenuUser item in _collectionView)
+                {
+                    if (item.PrintTrayID > 0)
+                        objReg.Printers.Add(item);
+                }
                 Brl256.brRegsMenuUsers oBiz = new Brl256.brRegsMenuUsers();
-                int Flag = oBiz.UpdData(obj.Detail, Wpf256.bcApplication._UserLog);
+                RetVal = oBiz.UpdData(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -170,13 +179,10 @@ namespace Wpf256
             }
             dtgParent.ItemsSource = "";
             dtgParent.ItemsSource = _collectionView;
-            //var SortedList = _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList();
-            //dtgShortCut.ItemsSource = SortedList;
-            Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
-            obj.Detail.Clear();
+            objReg.Detail.Clear();
             foreach (Edl256.dgMenuUser item in _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList())
             {
-                obj.Detail.Add(item);
+                objReg.Detail.Add(item);
             }
         }
         #endregion
@@ -203,13 +209,16 @@ namespace Wpf256
                 _oEntCollection.Where(w => w.MenuID == menuid).ToList().ForEach(i => i.OrdNum = 0);
                 _oEntCollection.Where(w => w.OrdNum > order).ToList().ForEach(i => i.OrdNum = i.OrdNum - 1);
             }
-            Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
-            obj.Detail.Clear();
+            objReg.Detail.Clear();
             foreach (Edl256.dgMenuUser item in _oEntCollection.Where(w => w.IsShortCut == true).ToList().OrderBy(x => x.OrdNum).ToList())
             {
-                obj.Detail.Add(item);
+                objReg.Detail.Add(item);
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }

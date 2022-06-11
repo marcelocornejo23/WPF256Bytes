@@ -25,8 +25,9 @@
             Width="70" Margin="850,0,10,0" 
             Click="btnBegin_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
-        <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
-            Width="450" Height="490" CanUserAddRows="False"
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
+            Width="460" Height="490" CanUserAddRows="False" 
+            RowDetailsVisibilityMode="Collapsed" cntRowExpand="True"
             HorizontalAlignment="Left" RowHeight="24"          
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"  
@@ -46,7 +47,7 @@
                     Header="PAD" Width="150" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding MenuName}" 
-                    Header="MENU" Width="232" IsReadOnly="True"
+                    Header="MENU" Width="234" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTemplateColumn Header="ACC" IsReadOnly="True" Width="30">
                     <DataGridTemplateColumn.CellTemplate>
@@ -58,9 +59,36 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
+                <DataGridTextColumn Binding="{Binding Flag}" 
+                    Header=" "  IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
-        </cc:ccDataGrid>
-        <cc:ceDataGrid x:Name="dtgShortCut" Grid.Row="2" Margin="400,0,10,0"
+            <DataGrid.RowDetailsTemplate>
+                <DataTemplate>
+                    <Border BorderThickness="1,1,1,1" Background="Gray" BorderBrush="Black" 
+                        Width="414" HorizontalAlignment="Left">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <cc:dgCboPrinterTrays Grid.Row="0" x:Name="PrintTrayID" 
+                                Key="Impresora:" lblWidth="60"
+                                cboParameter="GENERAL"
+                                valBinding="True" lblForeground="White"
+                                valWidth="260" cntMargin="30,5,0,0"
+                                Style="{DynamicResource wpfPrinterTrayStyle}"/>
+                            <cc:ccCboLocations Grid.Row="1" x:Name="LocationID" 
+                                Key="Ubicacion:" lblWidth="60"
+                                valBinding="true" lblForeground="White"
+                                valWidth="260" cntMargin="30,5,0,0"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </DataGrid.RowDetailsTemplate>            
+        </cc:ceDataGrid>
+        <cc:ceDataGrid x:Name="dtgShortCut" Grid.Row="2" Margin="410,0,10,0"
             Width="452" Height="490" CanUserAddRows="False"
             HorizontalAlignment="Right" RowHeight="24" 
             cntCanUserDropRow="true" cntIsRequired="True"
@@ -74,7 +102,7 @@
                     Header="MENU" Width="235" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding IsOpen, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="ABR" Width="30" IsReadOnly="False"/>                
+                    Header="ABR" Width="30" IsReadOnly="False"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>

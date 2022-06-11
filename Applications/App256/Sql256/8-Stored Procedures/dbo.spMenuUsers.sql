@@ -23,7 +23,10 @@ Begin
 			OrdNum=case when d.MenuID is null then 0 else d.OrdNum end,
 			IsOpen=isnull(d.IsOpen,0),
 			PrintTrayID=isnull(e.PrintTrayID,0),
-			LocationID=isnull(e.LocationID,0)
+			PrinterName=isnull(g.Name+'-'+Convert(char(1),f.Tray)+
+				case when h.Name is not null then '-'+h.Name else '' end,''),
+			LocationID=isnull(e.LocationID,0),
+			LocationName=isnull(i.Name,'')
 			From [dbo].[Permissions] a
 			Left Outer Join [dbo].[Menu] b On a.MenuID=b.MenuID
 			Left Outer Join [dbo].[PadMenu] c On b.PadID=c.PadID
@@ -31,6 +34,10 @@ Begin
 				and a.UserID=d.UserID 
 			Left Outer Join [dbo].[PrinterMenuUsers] e On a.MenuID=e.MenuID
 				and e.UserID=a.UserID
+			Left Outer Join [dbo].[PrinterTrays] f On e.PrintTrayID=f.PrintTrayID
+			Left Outer Join [dbo].[Printers] g On f.PrinterID=g.PrinterID
+			Left Outer Join [dbo].[PrintForms] h on f.PrintFormID=h.PrintFormID
+			Left Outer Join [dbo].[Locations] i On e.LocationID=i.LocationID
 			Where a.UserID=@UserID
 		Set @Flag=@@Rowcount
 	End Try
@@ -46,8 +53,10 @@ GO
 
 Create  Procedure [dbo].[uspUpdRegsMenuUsers]
 (
-	@XmlPath varchar(50),@XmlCollection nvarchar(max),
-		@UserLog varchar(20)
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathDetail varchar(100),
+	@XmlPathPrinters varchar(100),
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -57,14 +66,14 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @UserID int
-			Select Top 1 @UserID=UserID
+			Declare @UserID int=(Select UserID
 				From OpenXml (@idoc,@XmlPath,2)
-				With (UserID int)
+				With (UserID int))
+
 			Delete a From [dbo].[MenuUsers] a
-				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+				Left Outer Join OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (UserID int,MenuID int,OrdNum int) b
 					On a.UserID=b.UserID
 						and a.MenuID=b.MenuID
@@ -75,21 +84,22 @@ Begin
 				From [dbo].[MenuUsers] y,
 				(Select UserID=x.UserID,MenuID=x.MenuID,
 					OrdNum=x.OrdNum,IsOpen=x.IsOpen
-					From OpenXml (@iDoc,@XmlPath,2) 
+					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (UserID int,MenuID int,OrdNum int,IsOpen bit) x) z
 				Where y.UserID=z.UserID and y.MenuID=z.MenuID
 
 			Insert Into [dbo].[MenuUsers]
 				(UserID,MenuID,OrdNum,IsOpen)
 				Select a.UserID,a.MenuID,a.OrdNum,a.IsOpen
-					From OpenXml (@iDoc,@XmlPath,2) 
+					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (UserID int,MenuID int,OrdNum int,IsOpen bit) a
 					Left Outer Join [dbo].[MenuUsers] b On a.UserID=b.UserID 
 						and a.MenuID=b.MenuID
 					Where b.MenuID Is Null
+			Set @Flag=@@Rowcount
 
 			Delete a From [dbo].[PrinterMenuUsers] a
-				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
+				Left Outer Join OpenXml (@iDoc,@XmlPathPrinters,2) 
 					With (UserID int,MenuID int,PrintTrayID int) b
 					On a.UserID=b.UserID
 						and a.MenuID=b.MenuID
@@ -102,19 +112,18 @@ Begin
 				(Select UserID=x.UserID,MenuID=x.MenuID,
 					PrintTrayID=x.PrintTrayID,
 					LocationID=x.LocationID
-					From OpenXml (@iDoc,@XmlPath,2) 
+					From OpenXml (@iDoc,@XmlPathPrinters,2) 
 					With (UserID int,MenuID int,PrintTrayID int,LocationID int) x) z
 				Where y.UserID=z.UserID and y.MenuID=z.MenuID
 
 			Insert Into [dbo].[PrinterMenuUsers]
 				(UserID,MenuID,PrintTrayID,LocationID)
 				Select a.UserID,a.MenuID,a.PrintTrayID,a.LocationID
-					From OpenXml (@iDoc,@XmlPath,2) 
+					From OpenXml (@iDoc,@XmlPathPrinters,2) 
 					With (UserID int,MenuID int,PrintTrayID int,LocationID int) a
 					Left Outer Join [dbo].[PrinterMenuUsers] b On a.UserID=b.UserID 
 						and a.MenuID=b.MenuID
 					Where b.MenuID Is Null and a.PrintTrayID>0
-			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -129,5 +138,6 @@ Begin
 End
 Return @Flag
 GO
+
 
 

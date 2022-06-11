@@ -25,6 +25,8 @@ namespace Edl256
         private int _menuid;
         private string _menuname;
         private int _menuordnum;
+        private int _printtrayid;
+        private int _locationid;
         private bool _isshortcut;
         private bool _isopen;
 
@@ -84,6 +86,25 @@ namespace Edl256
             get { return _menuordnum; }
             set { _menuordnum = value; RaisePropertyChanged("MenuOrdNum"); }
         }
+        public int PrintTrayID
+        {
+            get { return _printtrayid; }
+            set { _printtrayid = value; RaisePropertyChanged("PrintTrayID");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                return PrintTrayID > 0 ? "green" : "";
+            }
+        }
+        public int LocationID
+        {
+            get { return _locationid; }
+            set { _locationid = value; RaisePropertyChanged("LocationID"); }
+        }
         public bool IsShortCut
         {
             get { return _isshortcut; }
@@ -107,11 +128,13 @@ namespace Edl256
             set { _userid = value; RaisePropertyChanged("UserID"); }
         }
 
+        public Edl256.FullObservableCollection<dgMenuUser> Printers = new Edl256.FullObservableCollection<dgMenuUser>();
         public Edl256.FullObservableCollection<dgMenuUser> Detail = new Edl256.FullObservableCollection<dgMenuUser>();
 
         #region ResetList
         public override void ResetList()
         {
+            if (Printers != null) Printers.Clear();
             if (Detail != null) Detail.Clear();
         }
         #endregion

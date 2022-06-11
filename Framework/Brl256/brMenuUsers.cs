@@ -28,6 +28,8 @@ namespace Brl256
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
                     oEntity.MenuOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["MenuOrdNum"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntity.PrintTrayID = Bdl256.fnHelper.ConvertToInt32(dr["PrintTrayID"]);
+                    oEntity.LocationID = Bdl256.fnHelper.ConvertToInt32(dr["LocationID"]);
                     oEntity.IsShortCut = Bdl256.fnHelper.ConvertToBool(dr["IsShortCut"]);
                     oEntity.IsOpen = Bdl256.fnHelper.ConvertToBool(dr["IsOpen"]);
                     oEntities.Add(oEntity);
@@ -55,21 +57,28 @@ namespace Brl256
         #endregion
 
         #region UpdData
-        public int UpdData(Edl256.FullObservableCollection<Edl256.dgMenuUser> oCollection, string UserLog)
+        public string UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            int Flag = -1;
+            Dal256.daMenuUsers oDal = new Dal256.daMenuUsers();
+            string RetVal = "";
             try
             {
-                Dal256.daMenuUsers oDal = new Dal256.daMenuUsers();
-                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
-                string XmlPath = "ArrayOfDgMenuUser/dgMenuUser";
-                Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
+                Edl256.rgMenuUser obj = (Edl256.rgMenuUser)oEntity;
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathDetail = XmlPath + "/Detail/dgMenuUser";
+                string XmlPathPrinters = XmlPath + "/Printers/dgMenuUser";
+                RetVal = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, XmlPathPrinters, UserLog);
             }
             catch (Exception ex)
             {
                 throw ex;
             }
-            return Flag;
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
         }
         #endregion
     }
