@@ -32,7 +32,7 @@ namespace Wpf256
     {
         public ccBtnShortCut()
         {
-            _MenuID = 6;
+            MenuID = 6;
             _Assembly = "Wpf256";
             _ParentControl = "ucRegs";
             _UserControl = "cnRegsMenuUsers";
@@ -46,7 +46,7 @@ namespace Wpf256
     {
         public ccBtnKeyBinding()
         {
-            _MenuID = 6;
+            MenuID = 6;
             _Assembly = "Wpf256";
             _ParentControl = "ucRegs";
             _UserControl = "cnRegsKeyBindings";

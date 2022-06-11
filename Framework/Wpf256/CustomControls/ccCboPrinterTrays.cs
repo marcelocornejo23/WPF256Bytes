@@ -19,7 +19,13 @@ namespace Wpf256.CustomControls
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            UpdList(0, cboParameter);
+            int MenuID = 0;
+            bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                MenuID = chw.MenuID;
+            }
+            UpdList(MenuID, cboParameter);
         }
         #endregion
 
@@ -179,7 +185,7 @@ namespace Wpf256.CustomControls
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt= oEntity.PrintTrayID,
+                            IdInt = oEntity.PrintTrayID,
                             Name = oEntity.PrinterName,
                             ValStr0 = oEntity.PrinterTrayName.ToString(),
                             ValStr1 = oEntity.Location.ToString(),

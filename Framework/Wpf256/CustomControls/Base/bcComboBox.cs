@@ -121,7 +121,7 @@ namespace Wpf256.CustomControls
             {
                 SelectedIndex = Index;
                 //REVISAR
-                //Index == -1 & IsEnabled & IsPreLoaded & Items.Count <= MaxItemsCollection ? 0 : Index;
+                //Index == -1 & IsEnabled & IsPreLoaded & Items.Count <= MaxItemsCollection ? 0 : I++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ndex;
             }
         }
         #endregion
@@ -300,6 +300,7 @@ namespace Wpf256.CustomControls
                     }
                     SetSelectedItems(-9);
                 }
+
                 // si no lo encontro carga MaxItemsCollection (30) empezando con el valor del control (id)
                 // o cargando toda la coleccion si la cantidad de _oItems es menor o igual a MaxItemsCollection
                 if (((!String.IsNullOrEmpty(id) & SelectedValue == null) || SelectedValue != null) & SelectedIndex < 0)

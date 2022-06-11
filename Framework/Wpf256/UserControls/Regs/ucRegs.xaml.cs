@@ -47,15 +47,9 @@ namespace Wpf256
                 btnCancel.Content = "FINALIZAR";
                 btnCancel.ToolTip = "FINALIZAR";
             }
-            SetPrinter(false);
-            Init();
-        }
-        public void SetPrinter(bool PrnVisible)
-        {
-            if (PrnVisible) PrinterDoc.Visibility = Visibility.Visible;
-            pgbProcess.Width = this.ActualWidth - (PrnVisible ? 300 : 0) -
-                (btnCancel.Content.ToString() == "FINALIZAR" ? 110 : 180);
+            pgbProcess.Width = this.ActualWidth - (btnCancel.Content.ToString() == "FINALIZAR" ? 110 : 180);
             pgbProcess.OriginalWidth = pgbProcess.Width;
+            Init();
         }
         #endregion
 

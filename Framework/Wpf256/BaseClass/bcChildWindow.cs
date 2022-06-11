@@ -24,7 +24,6 @@ namespace Wpf256
         public List<Edl256.edFileType> _oFileTypes = new List<Edl256.edFileType>();
 
         #region SetPermissions
-        public int _MenuID;
         public Edl256.edPermission _oPermission;
 
         /// <summary>
@@ -36,7 +35,7 @@ namespace Wpf256
         {
             foreach (Edl256.edPermission oPermission in bcApplication._oPermissions)
             {
-                if (oPermission.MenuID == _MenuID)
+                if (oPermission.MenuID == MenuID)
                 {
                     _oPermission = oPermission;
                     break;
@@ -45,7 +44,7 @@ namespace Wpf256
             _oFileTypes.Clear();
             foreach (Edl256.edFileTypeMe oFileTypeMe in bcApplication._oFileTypesMe)
             {
-                if (oFileTypeMe.MenuID == _MenuID)
+                if (oFileTypeMe.MenuID == MenuID)
                 {
                     _oFileTypes.Add(new Edl256.edFileType() { FileTypeID = oFileTypeMe.FileTypeID, Name = oFileTypeMe.Name });
                 }
@@ -141,7 +140,7 @@ namespace Wpf256
             {
                 if (_oFiles.Count > 0)
                 {
-                    _oFiles.Select(x => x.MenuID = _MenuID).ToList();
+                    _oFiles.Select(x => x.MenuID = MenuID).ToList();
                     _oFiles.Select(x => x.ParentID = ParentID).ToList();
                     _oFiles.Where(x => x.FileTypeID == 0).Select(x => x.FileTypeID = _oFileTypes[0].FileTypeID).ToList();
                     Brl256.brFiles oBrl = new Brl256.brFiles();

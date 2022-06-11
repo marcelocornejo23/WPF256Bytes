@@ -141,7 +141,7 @@ namespace Wpf256
                         }
                     }
                     Rep.DataContext = _oEntContext;
-                    int UserLevelID = bcApplication._oPermissions.Where(x => x.MenuID == Rep._MenuID).Select(x => x.UserLevelID).First();
+                    int UserLevelID = bcApplication._oPermissions.Where(x => x.MenuID == Rep.MenuID).Select(x => x.UserLevelID).First();
                     Rep.ReportTypes = ReportTypes.Where(x => UserLevelID <= x.UserLevelID).ToList();
                     string[] Reports = new string[Rep.ReportTypes.Count];
                     for (int i = 0; i < Rep.ReportTypes.Count; i++)

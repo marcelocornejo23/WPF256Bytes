@@ -205,7 +205,7 @@ namespace Wpf256.CustomControls
     #region btnMenu
     public class bcBtnMenu : bcBtnPath
     {
-        public int _MenuID = 0;
+        public int MenuID = 0;
         public string _Assembly = "";
         public string _ParentControl = "";
         public string _UserControl = "";
@@ -239,12 +239,12 @@ namespace Wpf256.CustomControls
                         string FormID = _ParentControl + _UserControl + (bcApplication._OpenForms + 1).ToString();
                         Wpf256.bcChildWindow ucChildWindow = (Wpf256.bcChildWindow)Activator.CreateInstance(type, true);
                         ucChildWindow.FormID = FormID;
-                        ucChildWindow._MenuID = _MenuID;
+                        ucChildWindow.MenuID = MenuID;
                         ucChildWindow.Title = MenuHeader;
                         if (ctrl != null)
                         {
                             Wpf256.cnChildForm cnChild = (Wpf256.cnChildForm)Activator.CreateInstance(ctrl);
-                            cnChild.MenuID = _MenuID;
+                            cnChild.MenuID = MenuID;
                             cnChild.FormID = FormID;
                             cnChild.TemplateID = 0;
                             cnChild.MenuParameter = "";

@@ -12,9 +12,9 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.LocationID,a.Name
-			From [dbo].[Locations] a
-			Where a.Active=1
+		Select LocationID,Name
+			From [dbo].[Locations]
+			Where Enabled=1 and Active=1 
 	End Try
 	Begin Catch
 		Set @Flag=-1

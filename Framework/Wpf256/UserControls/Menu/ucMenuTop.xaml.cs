@@ -103,7 +103,7 @@ namespace Wpf256
                             string FormID = ParentControl + UserControl + (bcApplication._OpenForms + 1).ToString();
                             Wpf256.bcChildWindow ucChildWindow = (Wpf256.bcChildWindow)Activator.CreateInstance(type, true);
                             ucChildWindow.FormID = FormID;
-                            ucChildWindow._MenuID = MenuID;
+                            ucChildWindow.MenuID = MenuID;
                             ucChildWindow.Title = MenuHeader;
                             if (ctrl != null)
                             {
