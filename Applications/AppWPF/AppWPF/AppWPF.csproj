@@ -173,6 +173,9 @@
     <Compile Include="Views\Crud\cnCrudPrintForms.xaml.cs">
       <DependentUpon>cnCrudPrintForms.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Crud\cnCrudLocations.xaml.cs">
+      <DependentUpon>cnCrudLocations.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Crud\cnCrudUserProfiles.xaml.cs">
       <DependentUpon>cnCrudUserProfiles.xaml</DependentUpon>
     </Compile>
@@ -272,6 +275,10 @@
     <Page Include="Views\Crud\cnCrudPrintForms.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Crud\cnCrudLocations.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Crud\cnCrudUserProfiles.xaml">
       <Generator>MSBuild:Compile</Generator>

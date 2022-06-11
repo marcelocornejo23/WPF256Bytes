@@ -35,10 +35,10 @@
         <wpf:ccCboPrintServers Grid.Row="2" x:Name="PrintServerID" 
             Key="PrintServer:" valBinding="true" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="Location" 
-            Key="Ubicacion:" valBinding="True" 
-            valWidth="200" txtMaxLength="50" 
-            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccCboLocations Grid.Row="3" x:Name="LocationID" 
+            Key="Ubicacion:" valBinding="true" 
+            cntIsGridQuery="True"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgPrinterForms" Grid.Row="6" 
             Margin="10,10,10,10" Width="520" Height="200"
@@ -63,7 +63,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding Location}" 
-                    Header="UBICACION" Width="140" IsReadOnly="True"
+                    Header="UBICACION" Width="132" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>

@@ -140,11 +140,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[UserGroups]
-				(Name,Active,PrintServerID,Location,CreUser)
-				Select Name,Active,PrintServerID,Location,@UserLog
+				(Name,Active,PrintServerID,LocationID,CreUser)
+				Select Name,Active,PrintServerID,LocationID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,
-						PrintServerID tinyint,Location varchar(50))
+						PrintServerID tinyint,LocationID int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -182,12 +182,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [dbo].[UserGroups]
 				Set Name=x.Name,Active=x.Active,
-					PrintServerID=x.PrintServerID,Location=x.Location,
+					PrintServerID=x.PrintServerID,LocationID=x.LocationID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[UserGroups] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (UserGroupID int,Name char(30),Active bit,
-						PrintServerID tinyint,Location varchar(50)) x
+						PrintServerID tinyint,LocationID int) x
 				Where a.UserGroupID=x.UserGroupID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select UserGroupID 
@@ -240,7 +240,6 @@ End
 Return @Flag
 GO
 
-
 Create Procedure [dbo].[uspActCrudUserGroups] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -287,9 +286,9 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
-		Set @Source='[dbo].[UserGroups]'
-		Set @Columns='usergroupid,name,active,enabled,printserverid,location,
-			upduser,upddate,creuser,credate' 
+		Set @Source='[dbo].[vUserGroups]'
+		Set @Columns='usergroupid,name,active,enabled,printserverid,
+			locationid,locationname,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

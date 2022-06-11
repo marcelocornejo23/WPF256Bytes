@@ -22,7 +22,7 @@ namespace EdlWPF
         private bool? _active;
         private bool? _enabled;
         private int _printserverid;
-        private string _location;
+        private int _locationid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int UserGroupID
@@ -63,10 +63,10 @@ namespace EdlWPF
             get { return _printserverid; }
             set { _printserverid = value; RaisePropertyChanged("PrintServerID"); }
         }
-        public string Location
+        public int LocationID
         {
-            get { return _location; }
-            set { _location = value; RaisePropertyChanged("Location"); }
+            get { return _locationid; }
+            set { _locationid = value; RaisePropertyChanged("LocationID"); }
         }
     }
     #endregion

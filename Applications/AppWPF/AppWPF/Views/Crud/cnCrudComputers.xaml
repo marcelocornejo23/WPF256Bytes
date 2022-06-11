@@ -99,7 +99,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Location}" 
-                                Header="UBICACION" Width="140" IsReadOnly="True"
+                                Header="UBICACION" Width="132" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                            
                         </DataGrid.Columns>
                     </cc:ceDataGrid>

@@ -85,6 +85,8 @@
     <None Include="8-Stored Procedures\dbo.spParameters.sql" />
     <None Include="z-Deploy\256WPF.09-sp.sql" />
     <None Include="8-Stored Procedures\dbo.spLocations.sql" />
+    <None Include="6-Views\dbo.vComputers.sql" />
+    <None Include="6-Views\dbo.vUserGroups.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spUserLevels.sql" />
