@@ -46,7 +46,7 @@
                             valWidth="200" cntIsRequired="true"
                             cntIsGridQuery="true" valBinding="True"   
                             Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="3" x:Name="Description" 
+                        <cc:ccLblTextBox Grid.Row="3" x:Name="Description" 
                             Key="Descripcion:" 
                             valWidth="400" valBinding="True"   
                             Style="{DynamicResource LbvTextBoxStyle}"/>                    
@@ -61,11 +61,11 @@
                             cntMargin="185,0,10,0" lblWidth="100" 
                             cntIsGridQuery="False"
                             Style="{DynamicResource wpfActiveStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="IPAddress" 
+                        <cc:ccLblTextBox Grid.Row="5" x:Name="IPAddress" 
                             Key="Direccion IP:" valBinding="True"
                             valWidth="90" txtMaxLength="15"
                             Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="MacAddress" 
+                        <cc:ccLblTextBox Grid.Row="6" x:Name="MacAddress" 
                             Key="MacAddress:" valBinding="True"
                             valWidth="90" txtMaxLength="12"
                             Style="{DynamicResource LbvTextBoxStyle}"/>
@@ -73,10 +73,10 @@
                             Key="Driver:" valBinding="True"
                             valWidth="200" txtMaxLength="50"
                             Style="{DynamicResource LbvTextBoxStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="8" x:Name="Location" 
-                            Key="Ubicacion:" valBinding="True" 
-                            valWidth="200" txtMaxLength="50"
-                            Style="{DynamicResource LbvTextBoxStyle}"/>
+                        <cc:ccCboLocations Grid.Row="8" x:Name="LocationID" 
+                            Key="Ubicacion:" valBinding="true" 
+                            cntIsGridQuery="True"
+                            Style="{DynamicResource LbvComboBoxStyle}"/>
                         <wpf:ccCboComputers Grid.Row="9" x:Name="ComputerID" 
                             Key="Impresora Local:" valBinding="true" 
                             Style="{DynamicResource LbvComboBoxStyle}"/>                    

@@ -71,11 +71,10 @@
                             cntMargin="185,0,10,0" lblWidth="100"  
                             cntIsGridQuery="False"
                             Style="{DynamicResource wpfActiveStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="Location" 
-                            Key="Ubicacion:" valBinding="True" 
-                            valWidth="200" txtMaxLength="50" valQueryWidth="100"
-                            cntIsRequired="true" cntIsGridQuery="true" 
-                            Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccCboLocations Grid.Row="8" x:Name="LocationID" 
+                        Key="Ubicacion:" valBinding="true" 
+                        cntIsGridQuery="True"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
 
                     <cc:ceDataGrid x:Name="dtgPrinterForms" Grid.Row="9" 
                             Margin="10,10,10,10" Width="520" Height="200"
