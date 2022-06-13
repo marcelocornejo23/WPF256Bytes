@@ -173,7 +173,8 @@
                     Style="{DynamicResource genDocNumStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
                     IsEntity="False" Height="50" Margin="10,0,0,5"     
-                    BarTitle="    G E N E R A L"   
+                    BarTitle="    G E N E R A L" 
+                    InitEnabled="True"  
                     CntMain="AppDRO.cnTemISGeneral,AppDRO"     
                     CntChild="AppDRO.cnTemESGeneral,AppDRO"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>

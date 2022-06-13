@@ -135,7 +135,8 @@
                     Style="{DynamicResource genDocIDStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
                     IsEntity="False" Height="50" Margin="10,0,0,5"     
-                    BarTitle="    L I C I T A C I O N"   
+                    BarTitle="    L I C I T A C I O N" 
+                    InitEnabled="True"   
                     CntMain="AppDRO.cnTemISTenders,AppDRO"     
                     CntChild="AppDRO.cnTemOPTenders,AppDRO"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
