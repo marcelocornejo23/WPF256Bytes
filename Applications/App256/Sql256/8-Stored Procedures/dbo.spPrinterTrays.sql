@@ -3,7 +3,7 @@
 	DROP PROCEDURE [dbo].[uspGetPrinterTrays]
 GO
 
-Create Procedure [dbo].[uspGetPrinterTrays]
+Create or Alter Procedure [dbo].[uspGetPrinterTrays]
 (
 	@PrintFormName varchar(20),
 	@ComputerName varchar(20),
@@ -12,62 +12,68 @@ Create Procedure [dbo].[uspGetPrinterTrays]
 )
 As
 Begin
-	Declare @UserGroupName varchar(20),@UserID int,
+	--PrintServer Prioridades (Computers,Location,UserGroups,Primer PrintServer)
+	--PrintTrayID Prioridades (MenuID,ComputerForms,LocationForms,UserGroupForms,ComputerForms Primer Computer)
+	Declare @UserID int,@UserGroupID int,@UserGroupName varchar(20),
 		@PrintServerID int,@PrintServer varchar(20),
-		@UserGroupID int,@ComputerID int,
-		@PrintTrayID int,@PrintFormID int,
-		@ComputerLocation varchar(50)
-	If @UserLog<>''
-		Begin
-			Set @UserID=(Select UserID From [dbo].[Users] Where UserName=@UserLog)
-			Set @UserGroupName=(Select b.Name From [dbo].[Users] a
-				Left Outer Join [dbo].[UserGroups] b On a.UserGroupID=b.UserGroupID
-				Where a.UserName=@UserLog)
-		End
-	If @UserGroupName Is Null Set @UserGroupName=''
-	Set @PrintFormID=(Select PrintFormID From [dbo].[PrintForms]
-		Where Name=@PrintFormName)
-	If @PrintFormID Is Null Set @PrintFormID=0
-	Set @PrintServerID=(Select a.PrintServerID 
+		@PrintTrayID int,@PrintFormID int,@LocationID int,
+		@ComputerID int,@ComputerLocation varchar(50)
+	Select @UserID=a.UserID,@UserGroupID=a.UserGroupID,@UserGroupName=b.Name
+		From [dbo].[Users] a
+		Left Outer Join [dbo].[UserGroups] b On a.UserGroupID=b.UserGroupID
+		Where a.UserName=@UserLog
+	Select @PrintFormID=PrintFormID From [dbo].[PrintForms]
+		Where Name=@PrintFormName
+	Select @ComputerID=a.ComputerID,@ComputerLocation=b.Name,
+		@PrintServerID=a.PrintServerID,@LocationID=b.LocationID
 		From [dbo].[Computers] a
-		Left Outer Join [dbo].[PrintServers] b On a.PrintServerID=b.PrintServerID
-		Where a.Name=@ComputerName and b.Active=1)
-	If @PrintServerID Is Null
+		Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
+		Left Outer Join [dbo].[PrintServers] c On c.PrintServerID=
+			case when a.PrintServerID>0 then a.PrintServerID else b.PrintServerID end
+		Where a.Name=@ComputerName and c.Active=1
+	Set @UserID=isnull(@UserID,0)
+	Set @UserGroupID=isnull(@UserGroupID,0)
+	Set @UserGroupName=isnull(@UserGroupName,'')
+	Set @PrintFormID=isnull(@PrintFormID,0)
+	Set @ComputerID=isnull(@ComputerID,0)
+	Set @ComputerLocation=isnull(@ComputerLocation,'')
+	Set @LocationID=isnull(@LocationID,0)
+	If isnull(@PrintServerID,0)=0
 		Begin
-			Set @PrintServerID=(Select a.PrintServerID 
+			Select @PrintServerID=a.PrintServerID 
 				From [dbo].[UserGroups] a
 				Left Outer Join [dbo].[PrintServers] b On a.PrintServerID=b.PrintServerID
-				Where a.Name=@UserGroupName and b.Active=1)
-			If @PrintServerID Is Null	
+				Where a.Name=@UserGroupName and b.Active=1
+			If isnull(@PrintServerID,0)=0
 				Set @PrintServerID=(Select Top 1 PrintServerID From [dbo].[PrintServers]
 					Where Enabled=1 and Active=1 Order By PrintServerID)
 		End
-	Set @PrintServer=(Select Name From [dbo].[PrintServers]
-		Where PrintServerID=@PrintServerID)
-	if @PrintServer Is Null Set @PrintServer=''
-	Set @UserGroupID=(Select UserGroupID From [dbo].[UserGroups]
-		Where Name=@UserGroupName)
-	If @UserGroupID Is Null Set @UserGroupID=0
-	Select @ComputerID=ComputerID,@ComputerLocation=isnull(b.Name,'')
-		From [dbo].[Computers] a
-		Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
-		Where a.Name=@ComputerName
-	If @ComputerID Is Null Set @ComputerID=0
-	Set @PrintTrayID=(Select a.PrintTrayID From [dbo].[PrinterMenuUsers] a
+	Select @PrintServer=Name From [dbo].[PrintServers]
+		Where PrintServerID=@PrintServerID
+	Set @PrintServer=isnull(@PrintServer,'')
+	Select @PrintTrayID=a.PrintTrayID 
+		From [dbo].[PrinterMenuUsers] a
 		Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
 		Where UserID=@UserID and MenuID=@MenuID
-			and (a.LocationID=0 or @ComputerLocation=b.Name))
+			and (a.LocationID=0 or @ComputerLocation=b.Name)
 	If IsNull(@PrintTrayID,0)=0
-		Set @PrintTrayID=(Select PrintTrayID From [dbo].[ComputerForms]
-			Where PrintFormID=@PrintFormID and ComputerID=@ComputerID)
+		Select @PrintTrayID=PrintTrayID
+			From [dbo].[ComputerForms] 
+			Where ComputerID=@ComputerID and PrintFormID=@PrintFormID
 	If IsNull(@PrintTrayID,0)=0
 		Begin
-			Set @PrintTrayID=(Select PrintTrayID From [dbo].[UserGroupForms]
-				Where PrintFormID=@PrintFormID and UserGroupID=@UserGroupID)			
-			If @PrintTrayID Is Null Or @PrintTrayID=0
+			Select @PrintTrayID=PrintTrayID
+				From [dbo].[LocationForms] 
+				Where LocationID=@LocationID and PrintFormID=@PrintFormID			
+			If IsNull(@PrintTrayID,0)=0
 				Begin
-					Set @PrintTrayID=(Select PrintTrayID From [dbo].[ComputerForms]
-						Where PrintFormID=@PrintFormID and ComputerID=1)
+					Select @PrintTrayID=PrintTrayID
+						From [dbo].[UserGroupForms] 
+						Where UserGroupID=@UserGroupID and PrintFormID=@PrintFormID
+					If IsNull(@PrintTrayID,0)=0
+						Select @PrintTrayID=PrintTrayID
+							From [dbo].[ComputerForms] 
+							Where ComputerID=1 and PrintFormID=@PrintFormID
 					If @PrintTrayID Is Null Set @PrintTrayID=0
 				End
 		End
@@ -98,3 +104,4 @@ Begin
 			and Active=1 and IsPrivate=0
 End	
 GO
+
