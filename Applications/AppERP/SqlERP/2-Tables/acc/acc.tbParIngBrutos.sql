@@ -46,6 +46,10 @@ CREATE TABLE [acc].[ParIngBrutos](
 	[AppPerPas] [varchar](20) NOT NULL DEFAULT(''),
 	[AppRetAct] [varchar](20) NOT NULL DEFAULT(''),
 	[AppRetPas] [varchar](20) NOT NULL DEFAULT(''),
+	[CodRegPer] [int] NOT NULL DEFAULT(0),
+	[CodRegRet] [int] NOT NULL DEFAULT(0),
+	[CodOpePer] [int] NOT NULL DEFAULT(0),
+	[CodOpeRet] [int] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
  CONSTRAINT [PK_acc.ParIngBrutos] PRIMARY KEY CLUSTERED 

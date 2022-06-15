@@ -63,6 +63,8 @@ namespace BrlERP.Contabilidad
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.Frecuecia = dr["Frecuencia"].ToString().Trim();
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
+                    oEntity.TipoRegimen = Bdl256.fnHelper.ConvertToInt32(dr["CodRegPer"]);
+                    oEntity.TipoOperacion = Bdl256.fnHelper.ConvertToInt32(dr["CodOpePer"]);
                     oCollection.Add(oEntity);
                 }
             }
@@ -111,6 +113,8 @@ namespace BrlERP.Contabilidad
                     oEntity.AsoDoc = dr["AsoDoc"].ToString().Trim();
                     oEntity.AsoPto = Bdl256.fnHelper.ConvertToInt32(dr["AsoPto"]);
                     oEntity.AsoNum = Bdl256.fnHelper.ConvertToInt32(dr["AsoNum"]);
+                    oEntity.TipoRegimen = Bdl256.fnHelper.ConvertToInt32(dr["CodRegPer"]);
+                    oEntity.TipoOperacion = Bdl256.fnHelper.ConvertToInt32(dr["CodOpePer"]);
                     oCollection.Add(oEntity);
                 }
             }
@@ -153,6 +157,8 @@ namespace BrlERP.Contabilidad
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
                     oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
                     oEntity.CerNum = dr["CerNum"].ToString().Trim();
+                    oEntity.TipoRegimen = Bdl256.fnHelper.ConvertToInt32(dr["CodRegRet"]);
+                    oEntity.TipoOperacion = Bdl256.fnHelper.ConvertToInt32(dr["CodOpeRet"]);
                     oCollection.Add(oEntity);
                 }
             }
@@ -196,6 +202,8 @@ namespace BrlERP.Contabilidad
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
                     oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
                     oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]).ToString();
+                    oEntity.TipoRegimen = Bdl256.fnHelper.ConvertToInt32(dr["CodRegRet"]);
+                    oEntity.TipoOperacion = Bdl256.fnHelper.ConvertToInt32(dr["CodOpeRet"]);
                     oCollection.Add(oEntity);
                 }
             }

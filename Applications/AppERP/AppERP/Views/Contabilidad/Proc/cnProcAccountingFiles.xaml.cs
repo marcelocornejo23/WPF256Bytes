@@ -97,8 +97,8 @@ namespace AppERP
                                 break;
                             case 5:
                             case 6:
-                                oColIvaDigital = oBrl.RepIvaDigital(item.FileTypeID, item.FileTypeName,  obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.IvaDigital.AddRange(oColIvaDigital.OrderBy(x => x.RegDate).ThenBy(x=>x.CbteTipo).ThenBy(x=>x.DocPto).ThenBy(x=>x.DocNum));
+                                oColIvaDigital = oBrl.RepIvaDigital(item.FileTypeID, item.FileTypeName, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                obj.IvaDigital.AddRange(oColIvaDigital.OrderBy(x => x.RegDate).ThenBy(x => x.CbteTipo).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum));
                                 break;
                             case 7:
                             case 8:
@@ -214,7 +214,7 @@ namespace AppERP
                 string FileName = item.FileName.Replace(".TXT", "");
                 if (item.Aplicativo.Contains("Libro"))
                 {
-                    List<EdlERP.Contabilidad.cmIvaDigital> oCollection = obj.IvaDigital.Where(x => x.FileTypeName == item.FileTypeName & 
+                    List<EdlERP.Contabilidad.cmIvaDigital> oCollection = obj.IvaDigital.Where(x => x.FileTypeName == item.FileTypeName &
                         x.Periodo == item.Periodo).ToList();
                     pgpBegin(oCollection.Count + 10);
                     if (item.Aplicativo == "LibroVentas")
@@ -226,7 +226,7 @@ namespace AppERP
                 {
                     if (item.Aplicativo.Contains("Alicuotas"))
                     {
-                        List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection = obj.IvaDigitalAlicuotas.Where(x => x.FileTypeName == item.FileTypeName & 
+                        List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection = obj.IvaDigitalAlicuotas.Where(x => x.FileTypeName == item.FileTypeName &
                             x.Periodo == item.Periodo).ToList();
                         pgpBegin(oCollection.Count + 10);
                         if (item.Aplicativo == "AlicuotasVentas")
@@ -237,40 +237,64 @@ namespace AppERP
                     else
                     {
                         List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
-                        x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
+                            x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
                         pgpBegin(oCollection.Count + 10);
                         string filedesign = item.Aplicativo;
                         if (!item.Aplicativo.Contains("Arciba") & !item.Aplicativo.Contains("Sicore"))
                             filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
-                        switch (filedesign)
+                        List<EdlERP.Contabilidad.cmPerRetenciones> oColGroups = oCollection.GroupBy(x => new { x.AfipCode }).
+                            Select(y=> new EdlERP.Contabilidad.cmPerRetenciones {AfipCode=y.First().AfipCode }).ToList();
+                        foreach (var iteg in oColGroups)
                         {
-                            case "Sircar1Per":
-                                Sircar1Per(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1PerDataTable());
-                                break;
-                            case "Sircar2Per":
-                                Sircar2Per(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable());
-                                break;
-                            case "Sircar1Ret":
-                                Sircar1Ret(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1RetDataTable());
-                                break;
-                            case "Sircar2Ret":
-                                Sircar2Ret(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable());
-                                break;
-                            case "SiferePer":
-                                SiferePer(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable());
-                                break;
-                            case "SifereRet":
-                                SifereRet(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSifereRetDataTable());
-                                break;
-                            case "SiagerPer":
-                                SiagerPer(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
-                                break;
-                            case "SiagerRet":
-                                SiagerRet(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
-                                break;
-                            case "Sicore":
-                                Sicore(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable());
-                                break;
+                            string AfipCode = iteg.AfipCode;
+                            switch (filedesign)
+                            {
+                                case "Sircar1Per":
+                                    Sircar1Per(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSircar1PerDataTable());
+                                    break;
+                                case "Sircar2Per":
+                                    Sircar2Per(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable());
+                                    break;
+                                case "Sircar1Ret":
+                                    Sircar1Ret(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSircar1RetDataTable());
+                                    break;
+                                case "Sircar2Ret":
+                                    Sircar2Ret(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable());
+                                    break;
+                                case "SiferePer":
+                                    SiferePer(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable());
+                                    break;
+                                case "SifereRet":
+                                    SifereRet(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSifereRetDataTable());
+                                    break;
+                                case "SiagerPer":
+                                    SiagerPer(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
+                                    break;
+                                case "SiagerRet":
+                                    SiagerRet(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
+                                    break;
+                                case "Sicore":
+                                    Sicore(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                        new Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable());
+                                    break;
+                            }
                         }
                     }
                 }
@@ -295,7 +319,7 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    //borrar int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
                     int ComprobanteTipo = oFile.GetComprobanteTipo(item.Doc, item.CbteTipo);
                     dt.AdddtSircar1PerRow(Renglon,
                         ComprobanteTipo,
@@ -306,7 +330,7 @@ namespace AppERP
                          item.AmountGrav,
                          item.Tasa,
                          item.AmountTax,
-                         TipoRegimen,
+                         item.TipoRegimen,
                          item.AfipCode);
                     Index++;
                     pgpUpdate(Index);
@@ -337,9 +361,9 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    //borrar int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
                     int ComprobanteTipo = oFile.GetComprobanteTipo(item.Doc, item.CbteTipo);
-                    int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
+                    //borrar int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
                     string ConstanciaNumero = oFile.GetComprobanteTipo(item.AsoDoc, item.AsoCbteTipo).ToString() +
                         item.AsoLet + Edl256.Helper.StrZero(item.AsoPto, 4) + Edl256.Helper.StrZero(item.AsoNum, 8);
                     dt.AdddtSircar2PerRow(Renglon,
@@ -351,9 +375,9 @@ namespace AppERP
                          item.AmountGrav,
                          item.Tasa,
                          item.AmountTax,
-                         TipoRegimen,
+                         item.TipoRegimen,
                          item.AfipCode,
-                         TipoOperacion,
+                         item.TipoOperacion,
                          ConstanciaNumero);
                     Index++;
                     pgpUpdate(Index);
@@ -384,7 +408,7 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    //int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
                     int ComprobanteOrigen = 1;  // 1-generado por software propio, 2-generado por sircar
                     int ComprobanteTipo = 1; // 1-comprobante de retencion, 2-comprobante de anulacion de retencion
                     dt.AdddtSircar1RetRow(Renglon,
@@ -396,7 +420,7 @@ namespace AppERP
                          item.AmountGrav,
                          item.Tasa,
                          item.AmountTax,
-                         TipoRegimen,
+                         item.TipoRegimen,
                          item.AfipCode);
                     Index++;
                     pgpUpdate(Index);
@@ -427,10 +451,10 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
+                    //borrar int TipoRegimen = oFile.GetTipoRegimen(item.AfipCode);
                     int ComprobanteOrigen = 1;  // 1-generado por software propio, 2-generado por sircar
                     int ComprobanteTipo = 1; // 1-comprobante de retencion, 2-comprobante de anulacion de retencion
-                    int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
+                    //borrar int TipoOperacion = oFile.GetTipoOperacion(item.AfipCode, item.IngBTypeID);
                     string ConstanciaNumero = Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(Convert.ToInt32(item.CerNum), 8);
                     string ConstanciaOriginal = Edl256.Helper.StrZero(0, 14);
                     dt.AdddtSircar2RetRow(Renglon,
@@ -442,9 +466,9 @@ namespace AppERP
                          item.AmountGrav,
                          item.Tasa,
                          item.AmountTax,
-                         TipoRegimen,
+                         item.TipoRegimen,
                          item.AfipCode,
-                         TipoOperacion,
+                         item.TipoOperacion,
                          item.DocDate,
                          ConstanciaNumero,
                          ConstanciaOriginal);
@@ -732,17 +756,17 @@ namespace AppERP
                     string DocumentoNumero = "000000000" + item.Cuit;
                     decimal ImportePerNca = 0;
                     decimal ImportePerNac = 0;
-                    dt.AdddtIvaDigitalVentasRow(item.RegDate, item.CbteTipo, 
+                    dt.AdddtIvaDigitalVentasRow(item.RegDate, item.CbteTipo,
                         item.DocPto, item.DocNum, item.DocNum,
-                        DocumentoTipo, DocumentoNumero, 
-                        item.TaxName.Length>30?item.TaxName.Substring(0,30):item.TaxName,
-                        item.Amount, 
-                        item.AmountNGra, 
+                        DocumentoTipo, DocumentoNumero,
+                        item.TaxName.Length > 30 ? item.TaxName.Substring(0, 30) : item.TaxName,
+                        item.Amount,
+                        item.AmountNGra,
                         ImportePerNca,
-                        item.AmountExe, 
-                        ImportePerNac, 
+                        item.AmountExe,
+                        ImportePerNac,
                         item.AmountPIBr,
-                        item.AmountPMun, 
+                        item.AmountPMun,
                         item.AmountIInt,
                         item.CodigoMoneda, item.TipoCambio,
                         item.IvaTasas, item.CodigoOperacion,
@@ -775,8 +799,8 @@ namespace AppERP
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmIvaDigital item in oCollection)
                 {
-                    string CuitEmisor= "00000000000";
-                    string DenominacionEmisor= "";
+                    string CuitEmisor = "00000000000";
+                    string DenominacionEmisor = "";
                     int DocumentoTipo = 80;
                     string DocumentoNumero = "000000000" + item.Cuit;
                     string DespachoImportacion = "                ";
@@ -786,13 +810,13 @@ namespace AppERP
                         item.DocPto, item.DocNum, DespachoImportacion,
                         DocumentoTipo, DocumentoNumero,
                         item.TaxName.Length > 30 ? item.TaxName.Substring(0, 30) : item.TaxName,
-                        item.Amount, 
-                        item.AmountNGra, 
-                        item.AmountExe, 
+                        item.Amount,
+                        item.AmountNGra,
+                        item.AmountExe,
                         item.AmountPIva,
-                        ImportePerNac, 
+                        ImportePerNac,
                         item.AmountPIBr,
-                        item.AmountPMun, 
+                        item.AmountPMun,
                         item.AmountIInt,
                         item.CodigoMoneda, item.TipoCambio,
                         item.IvaTasas, item.CodigoOperacion,
@@ -829,7 +853,7 @@ namespace AppERP
                 foreach (EdlERP.Contabilidad.cmIvaDigitalAlicuotas item in oCollection)
                 {
                     dt.AdddtIvaDigitalAlicuotasVentasRow(item.CbteTipo,
-                        item.DocPto, item.DocNum, 
+                        item.DocPto, item.DocNum,
                         item.AmountGrav,
                         item.IvaCodigo,
                         item.AmountIva);
@@ -865,7 +889,7 @@ namespace AppERP
                     string DocumentoNumero = "000000000" + item.Cuit;
                     dt.AdddtIvaDigitalAlicuotasComprasRow(item.CbteTipo,
                         item.DocPto, item.DocNum,
-                        DocumentoTipo,DocumentoNumero,
+                        DocumentoTipo, DocumentoNumero,
                         item.AmountGrav,
                         item.IvaCodigo,
                         item.AmountIva);

@@ -38,7 +38,8 @@ Begin
 			Frecuencia=z.FrePerPas,Aplicativo=z.AppPerPas,
 			AsoCbteTipo=isnull(y.CbteTipo,0),
 			AsoDoc=isnull(y.Doc,'  '),AsoLet=isnull(y.DocLet,' '),
-			AsoPto=isnull(y.DocPto,0),AsoNum=isnull(y.DocNum,0)
+			AsoPto=isnull(y.DocPto,0),AsoNum=isnull(y.DocNum,0),
+			CodRegPer=z.CodRegPer,CodOpePer=z.CodOpePer
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [sal].[Invoices] c On a.DocID=c.DocID
@@ -70,7 +71,8 @@ Begin
 			c.DocDate,c.RegDate,e.AfipCode,
 			AmountTax=case when c.Doc='NC' then a.AmountTax*-1 else a.AmountTax end,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
-			Frecuencia=z.FrePerAct,Aplicativo=z.AppPerAct
+			Frecuencia=z.FrePerAct,Aplicativo=z.AppPerAct,
+			CodRegPer=z.CodRegPer,CodOpePer=z.CodOpePer
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [pur].[Invoices] c On a.DocID=c.DocID
@@ -98,7 +100,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [acc].[uspRepRetencionesActivo]
 GO
 
-Create or Alter Procedure [acc].[uspRepRetencionesPasivo]
+Create Procedure [acc].[uspRepRetencionesPasivo]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@ProvinceID int,@UserLog varchar(20)
@@ -110,7 +112,8 @@ Begin
 			c.DocDate,RegDate=c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetPas,Aplicativo=z.AppRetPas,
-			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0)
+			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0),
+			CodRegPer=z.CodRegPer,CodOpePer=z.CodOpePer
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
@@ -119,7 +122,6 @@ Begin
 		Left Outer Join [acc].[RetPasIngBrutos] f On a.DocID=f.DocID
 			and a.TaxID=f.TaxID and f.StdID<>'A'
 		Left Outer Join [acc].[ParIngBrutos] z On e.ProvinceID=z.ProvinceID
-			and a.TaxID=f.TaxID
 		Where b.TaxGroupID=4 and b.TaxTypeID=10
 			and c.DocDate>=@DateIni and c.DocDate<dateadd(dd,1,@DateEnd)
 			and (@ProvinceID=0 or b.ProvinceID=@ProvinceID)
@@ -144,7 +146,8 @@ Begin
 			c.DocDate,RegDate=c.DocDate,AmountTax=a.Amount,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct,
-			CerPto=a.DocPto,CerNum=a.DocNum
+			CerPto=a.DocPto,CerNum=a.DocNum,
+			CodRegPer=z.CodRegPer,CodOpePer=z.CodOpePer
 		From [acc].[RetencionesAct] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [sal].[Payments] c On a.DocID=c.DocID

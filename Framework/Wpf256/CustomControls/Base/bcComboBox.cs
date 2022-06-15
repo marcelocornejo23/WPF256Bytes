@@ -587,15 +587,12 @@ namespace Wpf256.CustomControls
                             if (e.Key != System.Windows.Input.Key.Down & e.Key != System.Windows.Input.Key.Up)
                                 IsDropDownOpen = false;
                         }
-                        //if ((e.Key == System.Windows.Input.Key.Enter & (SearchByNumeric || IsEnterSearch)) || IsKeyBinding ||
-                        //    (Text.ToString().Trim().Length == MinLengthToSearch & HumanKeyPress & !SearchByNumeric & !IsEnterSearch))
                         if ((e.Key == System.Windows.Input.Key.Enter & (SearchByNumeric || IsEnterSearch)) || IsKeyBinding ||
                             ((!InSerching || Text.ToString().Trim().Length == MinLengthToSearch) & HumanKeyPress & !SearchByNumeric & !IsEnterSearch))
                         {
                             int lengthText = Text.ToString().Trim().Length;
                             int lengthPreviewSearch = TextEnterSearch.Length;
-                            //SearchEnter = Text.ToString() != TextPreview.ToString();
-                            SearchEnter = Text.ToString() != TextPreview.ToString() & Text.ToString().Trim().Length >= MinLengthToSearch;
+                            SearchEnter = Text.ToString() != TextPreview.ToString() & (Text.ToString().Trim().Length >= MinLengthToSearch || SearchByNumeric);
                             //true;
                             if (!String.IsNullOrEmpty(TextEnterSearch) & !String.IsNullOrEmpty(Text) & !IsEnterSearch
                                 & lengthText >= lengthPreviewSearch)
@@ -610,7 +607,7 @@ namespace Wpf256.CustomControls
                     }
                     if (SearchEnter)
                     {
-                        if (Text.ToString().Trim().Length < MinLengthToSearch & !IsEnterSearch)
+                        if (Text.ToString().Trim().Length < MinLengthToSearch & !IsEnterSearch & !SearchByNumeric)
                         {
                             CustomControls.TaskDialog.ShowWarning("NO SE PUEDE REALIZAR LA BUSQUEDA", "DEBE INGRESAR AL MENOS " +
                                 MinLengthToSearch.ToString().Trim() + " CARACTERES PARA INICIAR LA CONSULTA");

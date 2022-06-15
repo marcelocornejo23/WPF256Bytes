@@ -202,7 +202,6 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>                
-
                 <DataGridTextColumn Binding="{Binding AppPerAct}" 
                     Header="PERACT" Width="50" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -215,7 +214,6 @@
                 <DataGridTextColumn Binding="{Binding FreRetAct}" 
                     Header="F" Width="20" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-
                 <DataGridTextColumn Binding="{Binding AppPerPas}" 
                     Header="PERPAS" Width="50" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -228,6 +226,75 @@
                 <DataGridTextColumn Binding="{Binding FreRetPas}" 
                     Header="F" Width="20" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+
+                <cc:dgTemplateColumn Header="REGPER" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CodRegPer, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger Style="{DynamicResource dgTemplateTextBoxNumericStyle}" MaxLength="3">
+                                <TextBox.Text>
+                                    <Binding Path="CodRegPer" StringFormat="{}{0:0;;#}"/>
+                                </TextBox.Text>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="REGRET" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CodRegRet, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger Style="{DynamicResource dgTemplateTextBoxNumericStyle}" MaxLength="3">
+                                <TextBox.Text>
+                                    <Binding Path="CodRegRet" StringFormat="{}{0:0;;#}"/>
+                                </TextBox.Text>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="OPEPER" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CodOpePer, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger Style="{DynamicResource dgTemplateTextBoxNumericStyle}" MaxLength="3">
+                                <TextBox.Text>
+                                    <Binding Path="CodOpePer" StringFormat="{}{0:0;;#}"/>
+                                </TextBox.Text>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="OPERET" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CodOpeRet, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger Style="{DynamicResource dgTemplateTextBoxNumericStyle}" MaxLength="3">
+                                <TextBox.Text>
+                                    <Binding Path="CodOpeRet" StringFormat="{}{0:0;;#}"/>
+                                </TextBox.Text>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>

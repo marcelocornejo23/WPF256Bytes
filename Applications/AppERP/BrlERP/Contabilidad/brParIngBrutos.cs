@@ -51,6 +51,10 @@ namespace BrlERP
                     oEntity.AppPerPas = dr["AppPerPas"].ToString().Trim();
                     oEntity.AppRetAct = dr["AppRetAct"].ToString().Trim();
                     oEntity.AppRetPas = dr["AppRetPas"].ToString().Trim();
+                    oEntity.CodRegPer = Bdl256.fnHelper.ConvertToInt32(dr["CodRegPer"]);
+                    oEntity.CodRegRet = Bdl256.fnHelper.ConvertToInt32(dr["CodRegRet"]);
+                    oEntity.CodOpePer = Bdl256.fnHelper.ConvertToInt32(dr["CodOpePer"]);
+                    oEntity.CodOpeRet = Bdl256.fnHelper.ConvertToInt32(dr["CodOpeRet"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName));

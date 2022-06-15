@@ -7,9 +7,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Procedure [acc].[uspGetRegsParIngBrutos] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -37,8 +37,18 @@ Begin
 			Adelanto=isnull(b.Adelanto,0),
 			TasaAdel=isnull(b.TasaAdel,0),
 			CoefAdel=isnull(b.CoefAdel,0),
-			FrePerAct,FrePerPas,FreRetAct,FreRetPas,
-			AppPerAct,AppPerPas,AppRetAct,AppRetPas
+			FrePerAct=isnull(b.FrePerAct,'M'),
+			FrePerPas=isnull(b.FrePerPas,'M'),
+			FreRetAct=isnull(b.FreRetAct,'M'),
+			FreRetPas=isnull(b.FreRetPas,'M'),
+			AppPerAct=isnull(b.AppPerAct,''),
+			AppPerPas=isnull(b.AppPerPas,''),
+			AppRetAct=isnull(b.AppRetAct,''),
+			AppRetPas=isnull(b.AppRetPas,''),
+			CodRegPer=isnull(b.CodRegPer,0),
+			CodRegRet=isnull(b.CodRegRet,0),
+			CodOpePer=isnull(b.CodOpePer,0),
+			CodOpeRet=isnull(b.CodOpeRet,0)
 			From [gen].[Provinces] a
 			Left Outer Join [acc].[ParIngBrutos] b On a.ProvinceID=b.ProvinceID
 			Left Outer Join [acc].[Accounts] c On b.AccVtaID=c.AccountID
@@ -85,6 +95,8 @@ Begin
 					FreRetAct=x.FreRetAct,FreRetPas=x.FreRetPas,
 					AppPerAct=x.AppPerAct,AppPerPas=x.AppPerPas,
 					AppRetAct=x.AppRetAct,AppRetPas=x.AppRetPas,
+					CodRegPer=x.CodRegPer,CodRegRet=x.CodRegRet,
+					CodOpePer=x.CodOpePer,CodOpeRet=x.CodOpeRet,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [acc].[ParIngBrutos] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -100,7 +112,9 @@ Begin
 						FreRetAct char(1),FreRetPas char(1),
 						AppPerAct varchar(20),AppPerPas varchar(20),
 						AppRetAct varchar(20),AppRetPas varchar(20),
-						Adelanto bit,TasaAdel money,CoefAdel money) x
+						Adelanto bit,TasaAdel money,CoefAdel money,
+						CodRegPer int,CodRegRet int,
+						CodOpePer int,CodOpeRet int) x
 				Where a.ProvinceID=x.ProvinceID	
 			Insert Into [acc].[ParIngBrutos]
 				(ProvinceID,AccVtaID,TaxPerID,TaxRetID,
@@ -109,14 +123,16 @@ Begin
 					Tasa1Ret,IMin1Ret,Tasa2Ret,IMin2Ret,
 					Adelanto,TasaAdel,CoefAdel,
 					FrePerAct,FrePerPas,FreRetAct,FreRetPas,
-					AppPerAct,AppPerPas,AppRetAct,AppRetPas)
+					AppPerAct,AppPerPas,AppRetAct,AppRetPas,
+					CodRegPer,CodRegRet,CodOpePer,CodOpeRet)
 				Select x.ProvinceID,x.AccVtaID,x.TaxPerID,x.TaxRetID,
 					x.AgentPer,x.AgentRet,x.ExentPer,x.ExentRet,
 					X.Tasa1Per,x.IMin1Per,x.Tasa2Per,x.IMin2Per,
 					x.Tasa1Ret,x.IMin1Ret,x.Tasa2Ret,x.IMin2Ret,
 					x.Adelanto,x.TasaAdel,x.CoefAdel,
 					x.FrePerAct,x.FrePerPas,x.FreRetAct,x.FreRetPas,
-					x.AppPerAct,x.AppPerPas,x.AppRetAct,x.AppRetPas
+					x.AppPerAct,x.AppPerPas,x.AppRetAct,x.AppRetPas,
+					x.CodRegPer,x.CodRegRet,x.CodOpePer,x.CodOpeRet
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProvinceID int,AccVtaID char(7),
 						TaxPerID int,TaxRetID int,
@@ -130,7 +146,9 @@ Begin
 						FrePerAct char(1),FrePerPas char(1),
 						FreRetAct char(1),FreRetPas char(1),
 						AppPerAct varchar(20),AppPerPas varchar(20),
-						AppRetAct varchar(20),AppRetPas varchar(20)) x
+						AppRetAct varchar(20),AppRetPas varchar(20),
+						CodRegPer int,CodRegRet int,
+						CodOpePer int,CodOpeRet int) x
 					Left Outer Join [acc].[ParIngBrutos] y On x.ProvinceID=y.ProvinceID
 					Where y.ProvinceID Is Null
 			Set @Flag=@@Rowcount

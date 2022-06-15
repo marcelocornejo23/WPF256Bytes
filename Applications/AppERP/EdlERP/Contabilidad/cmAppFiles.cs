@@ -145,7 +145,8 @@ namespace EdlERP.Contabilidad
         private int _cerpto;
         private string _cernum;
         private decimal _perexclusion;
-
+        private int _tiporegimen;
+        private int _tipooperacion;
         public string FileTypeName
         {
             get { return _filetypename; }
@@ -344,6 +345,16 @@ namespace EdlERP.Contabilidad
         {
             get { return _perexclusion; }
             set { _perexclusion = value; RaisePropertyChanged("PerExclusion"); }
+        }
+        public int TipoRegimen
+        {
+            get { return _tiporegimen; }
+            set { _tiporegimen = value; RaisePropertyChanged("TipoRegimen"); }
+        }
+        public int TipoOperacion
+        {
+            get { return _tipooperacion; }
+            set { _tipooperacion = value; RaisePropertyChanged("TipoOperacion"); }
         }
     }
     #endregion
@@ -775,7 +786,7 @@ namespace EdlERP.Contabilidad
             }
             return RetVal;
         }
-        public int GetTipoRegimen(string Juridisccion)
+        public int borrarGetTipoRegimen(string Juridisccion)
         {
             int RetVal = 0;
             switch (Juridisccion)
@@ -818,7 +829,7 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoOperacion", MaxLength = 1 });
         }
 
-        public int GetTipoOperacion(string Juridisccion, int IngBTypeID)
+        public int borrarGetTipoOperacion(string Juridisccion, int IngBTypeID)
         {
             int RetVal = 0;
             switch (Juridisccion)
@@ -859,7 +870,7 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoRegimen", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
         }
 
-        public int GetTipoRegimen(string Juridisccion)
+        public int borrarGetTipoRegimen(string Juridisccion)
         {
             int RetVal = 0;
             switch (Juridisccion)
@@ -888,7 +899,7 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ConstanciaFecha", MaxLength = 10, Format = "ddMMyyyy" });
         }
 
-        public int GetTipoOperacion(string Juridisccion, int IngBTypeID)
+        public int borrarGetTipoOperacion(string Juridisccion, int IngBTypeID)
         {
             int RetVal = 0;
             switch (Juridisccion)

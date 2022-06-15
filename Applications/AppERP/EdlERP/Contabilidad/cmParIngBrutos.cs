@@ -53,6 +53,10 @@ namespace EdlERP
         private string _appperpas;
         private string _appretact;
         private string _appretpas;
+        private int _codregper;
+        private int _codregret;
+        private int _codopeper;
+        private int _codoperet;
         public string ProvinceName
         {
             get { return _provincename; }
@@ -98,6 +102,28 @@ namespace EdlERP
             get { return _appretpas; }
             set { _appretpas = value; RaisePropertyChanged("AppRetPas"); }
         }
+
+        public int CodRegPer
+        {
+            get { return _codregper; }
+            set { _codregper = value; RaisePropertyChanged("CodRegPer"); }
+        }
+        public int CodRegRet
+        {
+            get { return _codregret; }
+            set { _codregret = value; RaisePropertyChanged("CodRegRet"); }
+        }
+        public int CodOpePer
+        {
+            get { return _codopeper; }
+            set { _codopeper = value; RaisePropertyChanged("CodOpePer"); }
+        }
+        public int CodOpeRet
+        {
+            get { return _codoperet; }
+            set { _codoperet = value; RaisePropertyChanged("CodOpeRet"); }
+        }
+
         public string AccVtaID { get; set; }
         public string AccVtaName { get; set; }
         public bool AgentPer { get; set; }
