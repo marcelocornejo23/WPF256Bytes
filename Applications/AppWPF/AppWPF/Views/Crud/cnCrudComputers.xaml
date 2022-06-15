@@ -42,6 +42,7 @@
                             Style="{DynamicResource wpfActiveStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
                             Key="Nombre:" valQueryWidth="100"
+                            txtCharacterCasing="Upper"
                             valWidth="200" cntIsRequired="true"
                             cntIsGridQuery="true" valBinding="True"   
                             Style="{DynamicResource LbvTextBoxStyle}"/>

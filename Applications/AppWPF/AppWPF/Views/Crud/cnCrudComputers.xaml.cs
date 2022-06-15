@@ -113,5 +113,9 @@ namespace AppWPF
             return Flag;
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }

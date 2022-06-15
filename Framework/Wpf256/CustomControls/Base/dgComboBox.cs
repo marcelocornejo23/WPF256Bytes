@@ -1107,8 +1107,8 @@ namespace Wpf256.CustomControls
                     if (!cboIsEnabledDoubleClickClearText)
                     {
                         if (SelectedIndex != -1)
-                        {
-                            Edl256.edComboBox oEntity = (Edl256.edComboBox)Items[SelectedIndex];
+                            {
+                                Edl256.edComboBox oEntity = (Edl256.edComboBox)Items[SelectedIndex];
                             Text = oEntity.Name;
                         }
                     }

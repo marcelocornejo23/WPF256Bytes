@@ -290,8 +290,7 @@ namespace AppERP
                                         new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
                                     break;
                                 case "Sicore":
-                                    Sicore(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
-                                        oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
+                                    Sicore(obj.WriteSchema, PathFolder, FileName, oCollection,
                                         new Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable());
                                     break;
                             }

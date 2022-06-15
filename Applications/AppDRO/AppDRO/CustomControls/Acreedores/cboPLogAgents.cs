@@ -226,7 +226,7 @@ namespace AppDRO
                             }
                             else
                             {
-                                if (val._oItems.Count == 1)
+                                if (val._oItems.Where(x => (bool)x.Active).ToList().Count == 1)
                                     val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
                             }
                         }

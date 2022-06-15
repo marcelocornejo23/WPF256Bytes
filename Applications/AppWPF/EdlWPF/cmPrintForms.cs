@@ -141,7 +141,15 @@ namespace EdlWPF
         public int PrintTrayID
         {
             get { return _printtrayid; }
-            set { _printtrayid = value; RaisePropertyChanged("PrintTrayID"); }
+            set { _printtrayid = value; RaisePropertyChanged("PrintTrayID"); 
+                if(PrintTrayID==0)
+                {
+                    PrinterName = "";
+                    Location = "";
+                    RaisePropertyChanged("PrinterName");
+                    RaisePropertyChanged("Location");
+                }
+            }
         }
         public string PrinterName
         {
