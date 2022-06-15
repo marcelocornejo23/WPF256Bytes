@@ -113,7 +113,7 @@ Begin
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetPas,Aplicativo=z.AppRetPas,
 			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0),
-			CodRegPer=z.CodRegPer,CodOpePer=z.CodOpePer
+			CodRegRet=z.CodRegRet,CodOpeRet=z.CodOpeRet
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [pur].[Payments] c On a.DocID=c.DocID
@@ -147,7 +147,7 @@ Begin
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetAct,Aplicativo=z.AppRetAct,
 			CerPto=a.DocPto,CerNum=a.DocNum,
-			CodRegPer=z.CodRegPer,CodOpePer=z.CodOpePer
+			CodRegRet=z.CodRegRet,CodOpeRet=z.CodOpeRet
 		From [acc].[RetencionesAct] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 		Left Outer Join [sal].[Payments] c On a.DocID=c.DocID

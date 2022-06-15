@@ -238,7 +238,6 @@ namespace AppERP
                     {
                         List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
                             x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
-                        pgpBegin(oCollection.Count + 10);
                         string filedesign = item.Aplicativo;
                         if (!item.Aplicativo.Contains("Arciba") & !item.Aplicativo.Contains("Sicore"))
                             filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
@@ -247,50 +246,51 @@ namespace AppERP
                         foreach (var iteg in oColGroups)
                         {
                             string AfipCode = iteg.AfipCode;
+                            pgpBegin(oCollection.Where(x => x.AfipCode == AfipCode).ToList().Count + 10);
                             switch (filedesign)
                             {
                                 case "Sircar1Per":
-                                    Sircar1Per(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    Sircar1Per(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSircar1PerDataTable());
                                     break;
                                 case "Sircar2Per":
-                                    Sircar2Per(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    Sircar2Per(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable());
                                     break;
                                 case "Sircar1Ret":
-                                    Sircar1Ret(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    Sircar1Ret(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSircar1RetDataTable());
                                     break;
                                 case "Sircar2Ret":
-                                    Sircar2Ret(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    Sircar2Ret(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable());
                                     break;
                                 case "SiferePer":
-                                    SiferePer(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    SiferePer(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable());
                                     break;
                                 case "SifereRet":
-                                    SifereRet(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    SifereRet(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSifereRetDataTable());
                                     break;
                                 case "SiagerPer":
-                                    SiagerPer(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    SiagerPer(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
                                     break;
                                 case "SiagerRet":
-                                    SiagerRet(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    SiagerRet(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
                                     break;
                                 case "Sicore":
-                                    Sicore(obj.WriteSchema, PathFolder, AfipCode + FileName,
+                                    Sicore(obj.WriteSchema, PathFolder, AfipCode + "-" + FileName,
                                         oCollection.Where(x => x.AfipCode == AfipCode).ToList(),
                                         new Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable());
                                     break;

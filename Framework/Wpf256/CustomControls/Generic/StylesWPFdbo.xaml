@@ -160,7 +160,7 @@
         <Setter Property="DisplayMemberPath" Value="PrinterName"/>
         <Setter Property="col0Header" Value="descripcion"/>
         <Setter Property="col1Header" Value="ubicacion"/>
-        <Setter Property="col0Width" Value="200"/>
+        <Setter Property="col0Width" Value="250"/>
         <Setter Property="col1Width" Value="140"/>
     </Style>
 
@@ -172,7 +172,7 @@
         <Setter Property="valWidth" Value="200"/>
         <Setter Property="col0Header" Value="impresora"/>
         <Setter Property="col1Header" Value="ubicacion"/>
-        <Setter Property="col0Width" Value="220"/>
+        <Setter Property="col0Width" Value="250"/>
         <Setter Property="col1Width" Value="140"/>
         <Setter Property="value0Path" Value="printertrayname"/>
         <Setter Property="value1Path" Value="location"/>
@@ -185,7 +185,7 @@
         <Setter Property="valWidth" Value="200"/>
         <Setter Property="col0Header" Value="impresora"/>
         <Setter Property="col1Header" Value="ubicacion"/>
-        <Setter Property="col0Width" Value="220"/>
+        <Setter Property="col0Width" Value="250"/>
         <Setter Property="col1Width" Value="140"/>
         <Setter Property="value0Path" Value="printertrayname"/>
         <Setter Property="value1Path" Value="location"/>
@@ -197,7 +197,7 @@
         <Setter Property="valWidth" Value="242"/>
         <Setter Property="col0Header" Value="impresora"/>
         <Setter Property="col1Header" Value="ubicacion"/>
-        <Setter Property="col0Width" Value="230"/>
+        <Setter Property="col0Width" Value="250"/>
         <Setter Property="col1Width" Value="140"/>
         <Setter Property="value0Path" Value="printertrayname"/>
         <Setter Property="value1Path" Value="location"/>
