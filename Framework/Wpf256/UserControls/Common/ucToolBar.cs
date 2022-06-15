@@ -736,13 +736,13 @@ namespace Wpf256
                         Flag = cnChild.ItemSave(_ItemIndex);
                         if (Flag)
                         {
-                            // limpia la pantalla despues de grabar un registro nuevo
-                            // es necesario en docs pero no en crud
-                            if (cnChild._IsCnDocs & cnChild.FormAction == Wpf256.Forms.Action.Insert)
-                            {
-                                _ItemCount = 0;
-                                cnChild.ItemSearch();
-                            }
+                            //// limpia la pantalla despues de grabar un registro nuevo
+                            //// es necesario en docs pero no en crud
+                            //if (cnChild._IsCnDocs & cnChild.FormAction == Wpf256.Forms.Action.Insert)
+                            //{
+                            //    _ItemCount = 0;
+                            //    cnChild.ItemSearch();
+                            //}
                             cnChild.FormAction = Wpf256.Forms.Action.Init;
                             SetCtrEnabled(cnChild.FormAction, false);
                             SetBtnEnabled(cnChild.FormAction);

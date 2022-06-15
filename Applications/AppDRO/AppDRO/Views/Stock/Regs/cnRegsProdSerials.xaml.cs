@@ -142,9 +142,9 @@ namespace AppDRO
                             VtoDate.IsEnabled = false;
                             try
                             {
-                                int year = Edl256.Helper.ConvertToInt32("20" + oGS1Code.FecVto.Substring(4, 2));
+                                int year = Edl256.Helper.ConvertToInt32("20" + oGS1Code.FecVto.Substring(0, 2));
                                 int month = Edl256.Helper.ConvertToInt32(oGS1Code.FecVto.Substring(2, 2));
-                                int day = Edl256.Helper.ConvertToInt32(oGS1Code.FecVto.Substring(0, 2));
+                                int day = Edl256.Helper.ConvertToInt32(oGS1Code.FecVto.Substring(4, 2));
                                 objReg.VtoDate = new DateTime(year, month, day);
                             }
                             catch
@@ -160,9 +160,9 @@ namespace AppDRO
                         {
                             try
                             {
-                                int year = Edl256.Helper.ConvertToInt32("20" + oGS1Code.FecEla.Substring(4, 2));
+                                int year = Edl256.Helper.ConvertToInt32("20" + oGS1Code.FecEla.Substring(0, 2));
                                 int month = Edl256.Helper.ConvertToInt32(oGS1Code.FecEla.Substring(2, 2));
-                                int day = Edl256.Helper.ConvertToInt32(oGS1Code.FecEla.Substring(0, 2));
+                                int day = Edl256.Helper.ConvertToInt32(oGS1Code.FecEla.Substring(4, 2));
                                 objReg.ElaDate = new DateTime(year, month, day);
                             }
                             catch

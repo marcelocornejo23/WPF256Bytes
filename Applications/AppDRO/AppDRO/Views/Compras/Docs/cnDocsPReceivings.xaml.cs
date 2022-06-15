@@ -86,7 +86,10 @@ namespace AppDRO
                 objDoc.AgentID = 0;
             }
             SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
-            FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
+            bool SelFirstItem = true;   //fuerza que se elija el primer item
+            //los q cargan ingresos seleccionana cualquier tipo de compra
+            //lo deberia determinar la orden de compra
+            FacTipoID.UpdList(objDoc.SupplierID, true, SelItem, SelFirstItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
             AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
         }

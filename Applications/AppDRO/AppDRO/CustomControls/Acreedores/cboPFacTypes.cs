@@ -55,9 +55,9 @@ namespace AppDRO
                         #endregion
                         #region Drogueria
                         ValInt9 = oEntity.StockID,
-                        ValInta= oEntity.TemplateID,
-                        ValIntb= oEntity.DecPrice,
-                        ValLog4= oEntity.PriceUnit,
+                        ValInta = oEntity.TemplateID,
+                        ValIntb = oEntity.DecPrice,
+                        ValLog4 = oEntity.PriceUnit,
                         #endregion
                         #region FacCommercials
                         ValDec5 = oEntity.Discount3,
@@ -158,7 +158,7 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int EntityID, bool UpdList, bool SelItem)
+        public void UpdList(int EntityID, bool UpdList, bool SelItem, bool SelFirstItem = false)
         {
             BrlDRO.Acreedores.brFacTypesEnt oBrl = new BrlDRO.Acreedores.brFacTypesEnt();
             try
@@ -193,7 +193,7 @@ namespace AppDRO
                             {
                                 if (val._oItems.Count > 1)
                                 {
-                                    if (val._oItems[0].ValLog1)
+                                    if (val._oItems[0].ValLog1 || SelFirstItem)
                                         val.SelectedIndex = val.FirstItem;
                                 }
                             }
