@@ -87,6 +87,7 @@ namespace BrlWPF
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBoolean(dr["Maintenance"]);
                     oEntity.Trays = Bdl256.fnHelper.ConvertToInt32(dr["Trays"]);
+                    oEntity.TraysPrn = Bdl256.fnHelper.ConvertToBoolean(dr["TraysPrn"]);
                     oEntity.IPAddress = dr["IPAddress"].ToString().Trim();
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.LocationID = Bdl256.fnHelper.ConvertToInt32(dr["LocationID"]);
@@ -209,6 +210,7 @@ namespace BrlWPF
                     oEntity.MacAddress = dr["MacAddress"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Maintenance = Bdl256.fnHelper.ConvertToBool(dr["Maintenance"]);
+                    oEntity.TraysPrn = Bdl256.fnHelper.ConvertToBool(dr["TraysPrn"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.LocationName).ThenBy(x => x.Name));

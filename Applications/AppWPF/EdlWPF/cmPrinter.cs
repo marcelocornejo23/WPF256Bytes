@@ -30,6 +30,7 @@ namespace EdlWPF
         private bool? _enabled;
         private bool? _maintenance;
         private int _trays;
+        private bool? _traysprn;
         private string _ipaddress;
         private string _macaddress;
         private int _locationid;
@@ -75,6 +76,11 @@ namespace EdlWPF
                 }
                 return retval;
             }
+        }
+        public bool? TraysPrn
+        {
+            get { return _traysprn; }
+            set { _traysprn = value; RaisePropertyChanged("TraysPrn"); }
         }
         public bool? Maintenance
         {
@@ -153,6 +159,7 @@ namespace EdlWPF
         private string _macaddress = "";
         private bool _active = true;
         private bool _maintenance;
+        private bool _traysprn;
 
         #region Properties
         public int PrinterID
@@ -164,6 +171,11 @@ namespace EdlWPF
         {
             get { return _trays; }
             set { _trays = value; RaisePropertyChanged("Trays"); }
+        }
+        public bool TraysPrn
+        {
+            get { return _traysprn; }
+            set { _traysprn = value; RaisePropertyChanged("TraysPrn"); }
         }
         public string Description
         {

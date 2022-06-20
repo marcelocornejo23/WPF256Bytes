@@ -122,7 +122,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spPrintForms.sql" />
-    <None Include="6-Views\dbo.vPrinterTrays.sql" />
     <None Include="8-Stored Procedures\dbo.spPaperTypes.sql" />
     <None Include="8-Stored Procedures\dbo.spPaperSizes.sql" />
     <None Include="6-Views\dbo.vPrintForms.sql" />

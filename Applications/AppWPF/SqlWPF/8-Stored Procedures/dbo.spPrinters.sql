@@ -1,3 +1,4 @@
+
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetPrinters]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetPrinters]
@@ -50,7 +51,8 @@ Create Procedure [dbo].[uspRepPrinters]
 As
 Begin
 	Begin Try
-		Select a.PrinterID,a.Name,a.Description,a.IPAddress,a.Active,a.Maintenance,
+		Select a.PrinterID,a.Name,a.Description,a.IPAddress,a.Active,
+			a.Maintenance,a.Trays,a.TraysPrn,
 			a.LocationID,LocationName=isnull(b.Name,'')
 			From [dbo].[Printers] a
 			Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
@@ -84,13 +86,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [dbo].[Printers]
-				(Name,Description,Active,Trays,Maintenance,MacAddress,
+				(Name,Description,Active,Trays,TraysPrn,Maintenance,MacAddress,
 					LocationID,IPAddress,Driver,ComputerID,CreUser)
-				Select Name,Description,Active,Trays,Maintenance,MacAddress,
+				Select Name,Description,Active,Trays,TraysPrn,Maintenance,MacAddress,
 					LocationID,IPAddress,Driver,ComputerID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(20),Description varchar(100),
-						Active bit,Trays tinyint,IPAddress char(15),
+						Active bit,Trays tinyint,TraysPrn bit,IPAddress char(15),
 						Maintenance bit,MacAddress char(12),
 						LocationID int,Driver varchar(50),
 						ComputerID int)
@@ -133,7 +135,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [dbo].[Printers]
 				Set Name=x.Name,Description=x.Description,
-					Active=x.Active,Trays=x.Trays,
+					Active=x.Active,Trays=x.Trays,TraysPrn=x.TraysPrn,
 					Maintenance=x.Maintenance,MacAddress=x.MacAddress,
 					IPAddress=x.IPAddress,ComputerID=x.ComputerID,
 					LocationID=x.LocationID,Driver=x.Driver,
@@ -142,7 +144,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PrinterID int,Name varchar(20),
 						Description varchar(100),Active bit,IPAddress char(15),
-						Trays tinyint,Maintenance bit,MacAddress char(12),
+						Trays tinyint,TraysPrn bit,Maintenance bit,MacAddress char(12),
 						LocationID int,Driver varchar(50),ComputerID int) x
 				Where a.PrinterID=x.PrinterID	
 			Set @Flag=@@Rowcount
@@ -246,7 +248,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
 		Set @Source='[dbo].[vPrinters]'
-		Set @Columns='Printerid,name,description,active,enabled,trays,maintenance,macaddress,
+		Set @Columns='Printerid,name,description,active,enabled,trays,traysprn,maintenance,macaddress,
 			locationid,locationname,ipaddress,driver,computerid,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -279,7 +281,8 @@ Begin
 	Set Nocount On
 	Declare @Flag int
 	Begin Try
-		Select a.PrinterID,a.Name,a.Description,a.IPAddress,a.Active,a.Maintenance,
+		Select a.PrinterID,a.Name,a.Description,a.IPAddress,a.Active,
+			a.Trays,a.TraysPrn,a.Maintenance,
 			a.LocationID,LocationName=isnull(b.Name,'')
 			From [dbo].[Printers] a
 			Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
@@ -314,7 +317,7 @@ Begin
 			Delete From [dbo].[Printers] Where PrinterID Not In
 				(Select PrinterID From OpenXml (@iDoc,@XmlPath,2) With (PrinterID int))
 			Update [dbo].[Printers]
-				Set Name=x.Name,Trays=x.Trays,
+				Set Name=x.Name,Trays=x.Trays,TraysPrn=x.TraysPrn,
 					LocationID=x.LocationID,Description=x.Description,
 					IPAddress=x.IPAddress,MacAddress=x.MacAddress,
 					Maintenance=x.Maintenance,Active=x.Active,
@@ -322,7 +325,7 @@ Begin
 				From [dbo].[Printers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PrinterID int,Name varchar(20),Description varchar(100),
-						Active bit,Maintenance bit,Trays int,
+						Active bit,Maintenance bit,Trays int,TraysPrn bit,
 						IPAddress char(15),MacAddress char(12),LocationID int) x
 				Where a.PrinterID=x.PrinterID	
 			Insert Into [dbo].[Printers]
