@@ -10,6 +10,7 @@ CREATE TABLE [dbo].[Printers](
 	[Active] [bit] NOT NULL default (1),
 	[Enabled] [bit] NOT NULL default (1),
 	[Trays] [tinyint] NOT NULL default(1),
+	[TraysPrn] [bit] NOT NULL default(0),
 	[Maintenance] [bit] NOT NULL default (0),
 	[IPAddress] [char](15) NOT NULL default(''),
 	[MacAddress] [char](12) NOT NULL default(''),
