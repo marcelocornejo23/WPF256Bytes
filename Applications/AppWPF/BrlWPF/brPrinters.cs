@@ -121,6 +121,7 @@ namespace BrlWPF
                 {
                     EdlWPF.dgPrinterTrays oEntity = new EdlWPF.dgPrinterTrays();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["PrinterID"]);
+                    oEntity.PrintTrayID = Bdl256.fnHelper.ConvertToInt32(dr["PrintTrayID"]);
                     oEntity.Tray = Bdl256.fnHelper.ConvertToInt32(dr["Tray"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.IsPrivate = Bdl256.fnHelper.ConvertToBool(dr["IsPrivate"]);

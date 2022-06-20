@@ -23,6 +23,8 @@ namespace Wpf256.CustomControls
         public Forms.Action _Action = Forms.Action.Init;
         public string DisplayValue = "";
         public cnChildForm ucParent;
+        public bool ChgEnabled;
+        public bool CtrEnabled;
 
         #region Key
         public static readonly DependencyProperty KeyProperty = DependencyProperty.Register(

@@ -23,7 +23,7 @@ Begin
 				Insert Into #Trays (Tray) Values (@i)
 				Set @i=@i+1
 			End
-		Select PrinterID=@EntityID,a.Tray,
+		Select PrinterID=@EntityID,a.Tray,PrintTrayID=isnull(b.PrintTrayID,0),
 			Active=isnull(b.Active,0),IsPrivate=isnull(b.IsPrivate,0),
 			PrintFormID=isnull(b.PrintFormID,0),PrintFormName=isnull(c.Name,''),
 			PaperSize=isnull(c.PaperSize,''),PaperType=isnull(c.PaperType,''),
@@ -65,9 +65,9 @@ Begin
 					Active=x.Active,IsPrivate=x.IsPrivate
 				From [dbo].[PrinterTrays] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (PrinterID int,Tray tinyint,PrintFormID int,
+					With (PrintTrayID int,PrintFormID int,
 						Active bit,IsPrivate bit) x
-				Where a.PrinterID=@EntityID and a.Tray=x.Tray
+				Where a.PrintTrayID=x.PrintTrayID
 			Insert Into [dbo].[PrinterTrays]
 				(PrinterID,Tray,PrintFormID,Active,IsPrivate)
 				Select @EntityID,x.Tray,x.PrintFormID,x.Active,x.IsPrivate

@@ -49,6 +49,10 @@ namespace Wpf256.CustomControls
                     //    int a = 1;
                     //}
                     string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
+                    if (pathName == "disnum")
+                    {
+                        int a = 1;
+                    }
                     myBinding.Path = new PropertyPath(pathName);
                     myBinding.Mode = BindingMode.TwoWay;
                     try
@@ -94,8 +98,12 @@ namespace Wpf256.CustomControls
                 val.TextAlignment = txtTextAlignment;
                 val.FontWeight = txtFontWeight;
             }
+            CtrEnabled = false;
             if (!string.IsNullOrEmpty(txtStringFormatEnabled) || !string.IsNullOrEmpty(txtStringFormatDisabled) || !string.IsNullOrEmpty(txtValidationRule))
+            {
+                CtrEnabled = true;
                 IsEnabledChanged += OnIsEnabledChanged;
+            }
         }
         #endregion
 
@@ -111,7 +119,10 @@ namespace Wpf256.CustomControls
         #region OnIsEnabledChanged
         public void OnIsEnabledChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-
+            IsEnabledChg();
+        }
+        public void IsEnabledChg()
+        {
             bcTextBox val = this.Template.FindName("txt", this) as bcTextBox;
             if (val != null)
             {
@@ -135,6 +146,7 @@ namespace Wpf256.CustomControls
                     BindingOperations.SetBinding(val, TextBox.TextProperty, myBinding);
                 }
             }
+            ChgEnabled = true;
         }
         #endregion
 

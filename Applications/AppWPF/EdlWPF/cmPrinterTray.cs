@@ -8,6 +8,7 @@ namespace EdlWPF
     #region dgPrinterTrays
     public class dgPrinterTrays : Edl256.dgRowCrud
     {
+        private int _printtrayid;
         private int _tray;
         private bool _active;
         private bool _isprivate;
@@ -41,6 +42,11 @@ namespace EdlWPF
         #endregion
 
         #region Properties
+        public int PrintTrayID
+        {
+            get { return _printtrayid; }
+            set { _printtrayid = value; RaisePropertyChanged("PrintTrayID"); }
+        }
         public bool Active
         {
             get { return _active; }
