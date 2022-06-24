@@ -357,6 +357,7 @@
                     <cc:ccLblTextBox Grid.Row="8" x:Name="ShipFileEmail" 
                         cntTabOrder="9" Key="Email Archivos:"
                         valBinding="true" lblWidth="100"
+                        txtHeight="60"
                         Style="{DynamicResource genEmailStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="9" x:Name="ShipFileEsp" 
                         Key="Formato Especial:" cntTabOrder="13" 

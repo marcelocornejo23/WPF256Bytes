@@ -207,7 +207,7 @@
                     FontSize="7" FontWeight="Bold"/>
             </Grid>
             <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrnTrayName" 
-                Key="Impresora:" cboParameter="ETIQDESP"
+                Key="Impresora:" 
                 valBinding="True" lbl1Width="60"
                 valWidth="230" cntMargin="10,5,10,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>

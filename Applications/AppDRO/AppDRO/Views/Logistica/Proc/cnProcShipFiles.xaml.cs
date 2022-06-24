@@ -280,7 +280,8 @@ namespace AppDRO
                             oEnt.ProvinceName,
                             oEnt.Boxes,
                             oEnt.DocsCount,
-                            (oEnt.ColdType == 1 ? "NATURAL" : "FRIO") + (oEnt.ColdType != 1 ? "URGENTE" : oEnt.ShipPriority),
+                            (oEnt.ColdType == 1 ? "NATURAL" : "FRIO") + " - " + (oEnt.ColdType != 1 ? "URGENTE" : "NORMAL"),
+                            //(oEnt.ColdType == 1 ? "NATURAL" : "FRIO") + (oEnt.ColdType != 1 ? "URGENTE" : oEnt.ShipPriority),
                             oEnt.Docs);
                     }
                     i++;

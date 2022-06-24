@@ -774,6 +774,7 @@ namespace Wpf256
                     ctrl.IsEnabled = ctrlEnabled;
                     if(ctrl.CtrEnabled & !ctrl.ChgEnabled)
                     {
+                        //DisNum en SOrders no tomaba el cambio en IsEnabled y no cambiaba txtStringFormat
                         Wpf256.CustomControls.ccLblTextBox var = (Wpf256.CustomControls.ccLblTextBox)ctrl;
                         if(var!=null)
                         {

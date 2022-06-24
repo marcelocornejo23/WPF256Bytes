@@ -7,7 +7,7 @@ As
 Begin
 	Declare @RetVal nvarchar(max)=''
 	If @ShipTypeID=1
-		Select @RetVal=COALESCE(@RetVal + ', ', '')+Doc
+		Select @RetVal=COALESCE(@RetVal + ',', '')+Doc
 			From (
 				Select Doc=c.DocLet+'-'+Right('00'+Convert(varchar(2),c.DocPto),2)+
 					'-'+Right('00000000'+Convert(varchar(8),c.DocNum),8)
@@ -23,7 +23,7 @@ Begin
 					Left Outer Join [sal].[Invoices] c On b.WorkID=c.WorkID
 					Where a.PackID=@PackID and c.docid is not null) x 
 	If @ShipTypeID=2
-		Select @RetVal=COALESCE(@RetVal + ', ', '')+
+		Select @RetVal=COALESCE(@RetVal + ',', '')+
 			c.DocLet+'-'+Right('00'+Convert(varchar(2),c.DocPto),2)+
 			'-'+Right('00000000'+Convert(varchar(8),c.DocNum),8)
 			From [log].[PackagesDetail] a
@@ -31,7 +31,7 @@ Begin
 			Left Outer Join [sto].[DispatchNotes] c On b.DisID=c.DocID
 			Where a.PackID=@PackID and c.DocID is not null
 	If @ShipTypeID=3
-		Select @RetVal=COALESCE(@RetVal + ', ', '')+
+		Select @RetVal=COALESCE(@RetVal + ',', '')+
 			c.DocLet+'-'+Right('00'+Convert(varchar(2),c.DocPto),2)+
 			'-'+Right('00000000'+Convert(varchar(8),c.DocNum),8)
 			From [log].[PackagesDetail] a
@@ -39,7 +39,7 @@ Begin
 			Left Outer Join [sto].[DispatchNotes] c On b.DisID=c.DocID
 			Where a.PackID=@PackID and c.DocID is not null
 	If @ShipTypeID=4
-		Select @RetVal=COALESCE(@RetVal + ', ', '')+
+		Select @RetVal=COALESCE(@RetVal + ',', '')+
 			c.DocLet+'-'+Right('00'+Convert(varchar(2),c.DocPto),2)+
 			'-'+Right('00000000'+Convert(varchar(8),c.DocNum),8)
 			From [log].[PackagesDetail] a

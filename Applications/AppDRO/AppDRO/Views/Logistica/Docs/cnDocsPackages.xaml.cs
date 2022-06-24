@@ -52,6 +52,16 @@ namespace AppDRO
         }
         #endregion
 
+        #region GetParameters
+        public override void GetParameters()
+        {
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("0ED");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            objDoc.PrintFormName = par.PrintFormName;
+        }
+        #endregion
+
         #region ShipTypeID
         private void ShipTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {

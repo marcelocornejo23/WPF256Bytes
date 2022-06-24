@@ -342,8 +342,12 @@ namespace Wpf256
                             btnEnabled = true;
                         break;
                     case "tbPrinter":
+                        Edl256.enDocParams oPar = (Edl256.enDocParams)cnChild._oParameters;
+                        bool PrinterAfterUpdate = false;
+                        if (oPar != null) PrinterAfterUpdate = oPar.PrintAfterUpdate;
                         bool enabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init
-                            || FormAction == Wpf256.Forms.Action.Query) & _ItemCount > 0);
+                            || FormAction == Wpf256.Forms.Action.Query 
+                            || (FormAction == Wpf256.Forms.Action.Update & PrinterAfterUpdate)) & _ItemCount > 0);
                         btnEnabled = FormAction == Wpf256.Forms.Action.Insert ? false : enabled;
                         if (!cnChild.cntPrinterInForm)
                         {

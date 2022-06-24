@@ -295,6 +295,11 @@ namespace Wpf256
             bool FixColumnLength = true, string Separator = "",
             string DecimalSeparator = ".", string DateFolder = "")
         {
+            if (string.IsNullOrEmpty(Separator))
+            {
+                //sino hay separador se fuerza a que las columnas tengan ancho fijo
+                FixColumnLength = true;
+            }
             string[] RetVal = new string[WriteSchema ? 2 : 1];
             StreamWriter sw = null;
             try
@@ -439,20 +444,22 @@ namespace Wpf256
                 sw = new StreamWriter(pathFile, false);
                 if (WriteHeader)
                 {
-                    FixColumnLength = true; //SINO NUNCA ESCRIBIRA EL ENCABEZADO
                     for (int i = 0; i < dt.Columns.Count; i++)
                     {
-                        int MaxLength = 0;
                         string ColumnName = dt.Columns[i].ColumnName;
                         if (FixColumnLength)
                         {
+                            int MaxLength = 0;
                             MaxLength = sf.Where(x => x.Caption == ColumnName).First().MaxLength;
                             if (MaxLength != 8000 && MaxLength > 0)
                                 ColumnName = BaseHelper.RSpace(ColumnName, MaxLength);
                         }
+                        else
+                        {
+                            ColumnName.Trim();
+                        }
                         string separator = i == dt.Columns.Count - 1 ? "" : Separator;
-                        if (MaxLength > 0)
-                            sw.Write(ColumnName + separator);
+                        sw.Write(ColumnName + separator);
                     }
                     sw.WriteLine();
                 }
@@ -528,9 +535,16 @@ namespace Wpf256
                                     }
                                     break;
                             }
-                            if (FixColumnLength & MaxLength != 8000)
-                                ColumnValue = Format == "N" ? BaseHelper.LSpace(ColumnValue, MaxLength) :
-                                    BaseHelper.RSpace(ColumnValue, MaxLength);
+                            if (FixColumnLength)
+                            {
+                                if (MaxLength != 8000)
+                                    ColumnValue = Format == "N" ? BaseHelper.LSpace(ColumnValue, MaxLength) :
+                                        BaseHelper.RSpace(ColumnValue, MaxLength);
+                            }
+                            else
+                            {
+                                ColumnValue.Trim();
+                            }
                             string separator = i == array.Length - 1 ? "" : Separator;
                             sw.Write(ColumnValue + separator);
                         }
