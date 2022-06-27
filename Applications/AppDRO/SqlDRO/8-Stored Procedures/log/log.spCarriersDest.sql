@@ -93,6 +93,7 @@ Return
 GO
 
 Create Or Alter Procedure [log].[uspGetCarriersDest] 
+--solo transportes posibles
 (
 	@AgentID int,@CityID int,
 	@CarrierID int,@NotDispatch bit,
@@ -104,6 +105,60 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select * From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog)
+	Union
+	Select a.CarrierID,CarrierName=b.Name,b.Active,
+		a.CarrierZoneID,CarrierZoneName=isnull(c.name,''),
+		a.DeliveryHour,a.CDay,a.CFri,a.CSat,
+		b.PickupTime,b.PickupRequest,a.DeliveryPayment,
+		a.LargeVolumes,a.HighValue,a.Fragile,
+		a.DevOrders,a.Documents,
+		a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,
+		OrdNum=case when a.EntityType='A' then 1
+			when a.EntityType='C' then 2 else 3 end
+		From [log].[Carriers] a 
+		Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
+			and c.CarrierZoneID=a.CarrierZoneID
+		Where a.CarrierID Not In 
+			(Select CarrierID From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog))
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [log].[uspGetCarriersDest] 
+--transportes posibles y el resto activos
+(
+	@AgentID int,@CityID int,
+	@CarrierID int,@NotDispatch bit,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select * From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog)
+	Union
+	Select a.CarrierID,CarrierName=a.Name,a.Active,
+		b.CarrierZoneID,CarrierZoneName=isnull(b.name,''),
+		DeliveryHour='24',CDay=1,CFri=1,CSat=1,
+		PickupTime='19:00',PickupRequest=1,DeliveryPayment=1,
+		LargeVolumes=1,HighValue=1,Fragile=1,
+		DevOrders=1,Documents=1,
+		DMon=1,DTue=1,DWed=1,DThu=1,DFri=1,DSat=1,
+		OrdNum=9
+		From [log].[Carriers] a 
+		Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID 
+		Where a.CarrierID Not In 
+			(Select CarrierID From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog))
+			and a.Active=1 and a.Enabled=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
