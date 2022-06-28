@@ -51,10 +51,11 @@ namespace AppDRO
         {
             if (objReg.Package.PackID == 0)
             {
-                if (Wpf256.CustomControls.TaskDialog.ShowPassword(cnReg, "DEBE GENERAR LA ETIQUETA DE DESPACHO", "INGRESE SU PASSWORD PARA CANCELAR EL PROCESO", true))
-                {
-                    this.Close();
-                }
+                //if (Wpf256.CustomControls.TaskDialog.ShowPassword(cnReg, "DEBE GENERAR LA ETIQUETA DE DESPACHO", "INGRESE SU PASSWORD PARA CANCELAR EL PROCESO", true))
+                //{
+                //    this.Close();
+                //}
+                Wpf256.CustomControls.TaskDialog.Show("DEBE GENERAR LA ETIQUETA DE DESPACHO");
             }
             else
             {
@@ -66,37 +67,49 @@ namespace AppDRO
         #region bntLabel_Click
         private void btnLabel_Click(object sender, RoutedEventArgs e)
         {
-            try
+            if (String.IsNullOrEmpty(objReg.PrinterLab) & objReg.dgBoxLabel[0].Boxes > 0)
             {
-                if (objReg.Package.PackID == 0)
-                {
-                    objReg.SetPackage();
-                    BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
-                    EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(objReg.Package.AgentID, objReg.Package.CityID, 
-                        objReg.Package.CarrierID, Wpf256.bcApplication._UserLog);
-                    objReg.Package.CarrierZoneID = oZon.CarrierZoneID;
-                    objReg.Package.CarrierZoneName = oZon.Name;
-                    EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objReg.Package.CarrierID, objReg.Package.ShipTypeID,
-                        objReg.Package.ColdType, objReg.Package.Urgent, Wpf256.bcApplication._UserLog);
-                    objReg.Package.ServiceTypeID = oCod.ServiceTypeID;
-                    objReg.Package.ServiceTypeName = oCod.Name;
-                    objReg.Package.ServiceCode = oCod.ServiceCode;
-                    objReg.Package.PackID = oBrl.UpdPackages(objReg.Package, Wpf256.bcApplication._UserLog);
-                }
-                if (objReg.Package.Boxes > 0)
-                {
-                    Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
-                    for (int i = 0; i < objReg.Package.Boxes; i++)
-                    {
-                        string zplcommand = pkg.CreateZplCommand(objReg.Package, i + 1);
-                        pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
-                    }
-                }
-                this.Close();
+                Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR LA IMPRESORA DE ETIQUETAS");
             }
-            catch (Exception exCmd)
+            else
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                try
+                {
+                    if (objReg.Package.PackID == 0)
+                    {
+                        objReg.SetPackage();
+                        BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                        EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(objReg.Package.AgentID, objReg.Package.CityID,
+                            objReg.Package.CarrierID, Wpf256.bcApplication._UserLog);
+                        objReg.Package.CarrierZoneID = oZon.CarrierZoneID;
+                        objReg.Package.CarrierZoneName = oZon.Name;
+                        EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objReg.Package.CarrierID, objReg.Package.ShipTypeID,
+                            objReg.Package.ColdType, objReg.Package.Urgent, Wpf256.bcApplication._UserLog);
+                        objReg.Package.ServiceTypeID = oCod.ServiceTypeID;
+                        objReg.Package.ServiceTypeName = oCod.Name;
+                        objReg.Package.ServiceCode = oCod.ServiceCode;
+                        objReg.Package.PackID = oBrl.UpdPackages(objReg.Package, Wpf256.bcApplication._UserLog);
+                        objReg.dgBoxLabel[0].PackID = objReg.Package.PackID;
+                    }
+                    if (objReg.Package.Boxes > 0)
+                    {
+                        Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
+                        for (int i = 0; i < objReg.Package.Boxes; i++)
+                        {
+                            string zplcommand = pkg.CreateZplCommand(objReg.Package, i + 1);
+                            pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
+                        }
+                    }
+                    else
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("SE GRABO LA ETIQUETA DE DESPACHO", "NUMERO DE GUIA: " + objReg.Package.PackID.ToString().Trim());
+                    }
+                    this.Close();
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

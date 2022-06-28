@@ -191,12 +191,19 @@ namespace AppDRO
         #region ItemPrint
         public override void ItemPrint(bool Preview, string OtherDocs = null)
         {
-            objDoc.SetDocs();
-            Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
-            for (int i = 0; i < objDoc.Boxes; i++)
+            if (String.IsNullOrEmpty(objDoc.PrnTrayName))
             {
-                string zplcommand = pkg.CreateZplCommand(objDoc, i + 1);
-                pkg.SendDataByPrinterName(zplcommand, objDoc.PrnTrayName);
+                Wpf256.CustomControls.TaskDialog.Show("NO SE HA SELECCIONADO LA IMPRESORA");
+            }
+            else
+            {
+                objDoc.SetDocs();
+                Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
+                for (int i = 0; i < objDoc.Boxes; i++)
+                {
+                    string zplcommand = pkg.CreateZplCommand(objDoc, i + 1);
+                    pkg.SendDataByPrinterName(zplcommand, objDoc.PrnTrayName);
+                }
             }
         }
         #endregion

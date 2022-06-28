@@ -1111,7 +1111,7 @@ namespace EdlDRO.Ventas
         #region SetPackage
         public void SetPackage()
         {
-            Package.Boxes = Boxes;
+            Package.Boxes = dgBoxLabel[0].Boxes;
             Package.EntityID = CustomerID;
             Package.EntityName = CustomerName;
             Package.ShipTypeID = ShipTypeID;

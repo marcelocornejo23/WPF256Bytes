@@ -188,6 +188,9 @@ Create Or Alter Trigger [sal].[fdOrdersDetail] On [sal].[OrdersDetail] For Delet
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		Delete a From [sal].[OrdersReserve] a
+			Left Outer Join Deleted b On a.DocID=b.DocID and a.ProductID=b.ProductID
+			Where a.DocID=b.DocID and a.ProductID=b.ProductID
 		Update [sto].[ProductStock] 
 			Set QtySOrd=QtySOrd-+(d.QtyOrd-d.QtyInv)
 			From [sto].[ProductStock] p,Deleted d
@@ -247,8 +250,9 @@ Create Or Alter Trigger [sal].[fdOrdersReserve] On [sal].[OrdersReserve] For Del
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete [sal].[OrdersProcess] Where DocID In 
-			(Select DocID From Deleted Group By DocID)
+		Delete a From [sal].[OrdersProcess] a
+			Left Outer Join Deleted b On a.DocID=b.DocID and a.ProductID=b.ProductID
+			Where a.DocID=b.DocID and a.ProductID=b.ProductID
 		Update [sal].[OrdersDetail] Set QtyRes=y.QtyRes-z.QtyRes
 			From [sal].[OrdersDetail] y,
 			(Select DocID,ProductID,QtyRes=sum(Quantity)
