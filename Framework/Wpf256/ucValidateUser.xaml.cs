@@ -196,7 +196,11 @@ namespace Wpf256
             else
             {
                 bcApplication._UserLog = txtUserName.Value.ToString().Trim().ToUpper();
-                win.DialogResult = true;
+                try
+                {
+                    win.DialogResult = true;
+                }
+                catch { }
             }
         }
         #endregion

@@ -145,30 +145,33 @@ namespace AppDRO
         #region ValueChanged
         public override void ValueChanged()
         {
-            this.contador = this.contador + 1;
-            if (this.contador > 1)
+            if (dgParent.SelectedIndex > -1)
             {
-                int a = 1;
+                this.contador = this.contador + 1;
+                if (this.contador > 1)
+                {
+                    int a = 1;
+                }
+                EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
+                obj.ProductName = oEntity.ValStr1;
+                // mostraba el titulo presentacion y despues detail
+                obj.Detail = oEntity.ValStrh;
+                obj.LaboratoryID = oEntity.ValInt3;
+                obj.LaboratoryName = oEntity.ValStr3;
+                obj.DrugID = oEntity.ValInt4;
+                obj.DrugName = oEntity.ValStr4;
+                obj.CTempID = oEntity.ValInt5;
+                obj.CTempName = oEntity.ValStr5;
+                obj.CTempNote = oEntity.ValStr6;
+                obj.HTypeID = oEntity.ValInt6;
+                obj.Gtin = oEntity.ValStr7;
+                obj.BarCode = oEntity.ValStr8;
+                obj.Troquel = oEntity.ValStr9;
+                obj.SNTInf = oEntity.ValLog0;
+                obj.Serialized = oEntity.ValLog1;
+                obj.Labelled = oEntity.ValLog2;
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
             }
-            EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
-            obj.ProductName = oEntity.ValStr1;
-            // mostraba el titulo presentacion y despues detail
-            obj.Detail = oEntity.ValStrh;
-            obj.LaboratoryID = oEntity.ValInt3;
-            obj.LaboratoryName = oEntity.ValStr3;
-            obj.DrugID = oEntity.ValInt4;
-            obj.DrugName = oEntity.ValStr4;
-            obj.CTempID = oEntity.ValInt5;
-            obj.CTempName = oEntity.ValStr5;
-            obj.CTempNote = oEntity.ValStr6;
-            obj.HTypeID = oEntity.ValInt6;
-            obj.Gtin = oEntity.ValStr7;
-            obj.BarCode = oEntity.ValStr8;
-            obj.Troquel = oEntity.ValStr9;
-            obj.SNTInf = oEntity.ValLog0;
-            obj.Serialized = oEntity.ValLog1;
-            obj.Labelled = oEntity.ValLog2;
-            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
     }

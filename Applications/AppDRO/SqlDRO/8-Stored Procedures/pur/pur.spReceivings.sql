@@ -406,3 +406,32 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [pur].[uspGetDocReg]
+(
+	@DocID int,@SupplierID int,
+	@RemPto int,@RemNum int,
+	@InvPto int,@InvNum int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select Top 1 DocID,SupplierID,
+			RemPto,RemNum,InvPto,InvNum,CreUser,CreDate
+			From [pur].[Receivings]
+			Where DocID<>@DocID and SupplierID=@SupplierID and
+				((RemNum=@RemNum and @RemNum>0) or (@InvNum=@InvNum and @InvNum>0))
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

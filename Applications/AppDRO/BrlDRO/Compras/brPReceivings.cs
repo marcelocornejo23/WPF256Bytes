@@ -271,5 +271,35 @@ namespace BrlDRO.Compras
             return oEntities;
         }
         #endregion
+
+        #region GetDocReg
+        public EdlDRO.Compras.enDocReg GetDocReg(EdlDRO.Compras.cmDocReceiving objDoc, string UserLog)
+        {
+            EdlDRO.Compras.enDocReg oEntity = new EdlDRO.Compras.enDocReg();
+            DalDRO.Compras.daReceivings oDal = new DalDRO.Compras.daReceivings();
+            try
+            {
+                DataTable dt = oDal.GetDocReg(objDoc.DocID, objDoc.SupplierID, 
+                    objDoc.RemPto, objDoc.RemNum, objDoc.InvPto, objDoc.InvNum, UserLog);
+                if(dt.Rows.Count==1)
+                {
+                    DataRow dr = (DataRow)dt.Rows[0];
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);
+                    oEntity.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]);
+                    oEntity.InvPto = Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]);
+                    oEntity.InvNum = Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
     }
 }

@@ -20,7 +20,7 @@ namespace AppDRO
     {
         private EdlDRO.Compras.cmDocReceiving objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private int WarehID=1;
+        private int WarehID = 1;
         private bool SelItem;
         public cnDocsPReceivings()
         {
@@ -211,7 +211,7 @@ namespace AppDRO
         #endregion
 
         #region dtgDetail_DataGridColumnEdit
-        private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
+        private void dtgDetail_New_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgReceivingDetail objDet = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             dtgDetail.Columns[4].IsReadOnly = objDet.BatchID == 0 ? false : true;
@@ -222,12 +222,61 @@ namespace AppDRO
             cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
             cell.IsTabStop = objDet.BatchID != 0 ? false : true;
         }
+        private void dtgDetail_Edit_DataGridColumnEdit(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.Compras.dgReceivingDetail objDet = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            dtgDetail.Columns[3].IsReadOnly = objDet.BatchID == 0 ? false : true;
+            dtgDetail.Columns[4].IsReadOnly = objDet.BatchID == 0 ? false : true;
+            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
+            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 3);
+            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+            cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
+            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+        }
         #endregion
 
         #region ValidFormSave
         public override string ValidFormSave()
         {
             string RetVal = "";
+            BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
+            try
+            {
+                objDoc.MinExpDate = objDoc.DocDate;
+                string MinExpDate = Edl256.Helper.DateToYYMM(objDoc.MinExpDate);
+                foreach (EdlDRO.Compras.dgReceivingDetail item in objDoc.Detail)
+                {
+                    if (Convert.ToInt32(item.ExpDate) < Convert.ToInt32(MinExpDate))
+                    {
+                        RetVal += item.ProdDesc.Trim() + " " + item.Batch.Trim() + " " + item.ExpDate + Environment.NewLine;
+                    }
+                }
+                if (!String.IsNullOrEmpty(RetVal))
+                {
+                    RetVal = "PRODUCTOS CON VENCIMIENTOS NO PERMITIDOS - VECIMIENTO MINIMO " + MinExpDate + Environment.NewLine + Environment.NewLine + RetVal;
+                }
+                if (String.IsNullOrEmpty(RetVal))
+                {
+                    EdlDRO.Compras.enDocReg oEntity = oBrl.GetDocReg(objDoc, Wpf256.bcApplication._UserLog);
+                    if (oEntity.DocID != 0)
+                    {
+                        string Msg = "YA SE HA REGISTRADO ESTE COMPROBANTE, INGRESO: " + Edl256.Helper.StrZero(oEntity.DocID, 8) +
+                            Environment.NewLine +
+                            (oEntity.RemNum > 0 ? "REMITO: " + Edl256.Helper.StrZero(oEntity.RemPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.RemNum, 8) : "") +
+                            (oEntity.InvNum > 0 ? " FACTURA: " + Edl256.Helper.StrZero(oEntity.InvPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.InvNum, 8) : "") +
+                            Environment.NewLine +
+                            oEntity.CreDate.ToString() + " " + oEntity.CreUser.Trim() +
+                            Environment.NewLine + Environment.NewLine +
+                            "DESEA AGREGAR MAS PRODUCTOS";
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.No)
+                            RetVal = "NODIALOG";
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
             return RetVal;
         }
         #endregion

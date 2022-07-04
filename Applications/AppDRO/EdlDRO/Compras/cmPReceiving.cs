@@ -176,6 +176,20 @@ namespace EdlDRO.Compras
     }
     #endregion
 
+    #region enDocReg
+    public class enDocReg
+    {
+        public int DocID { get; set; }
+        public int SupplierID { get; set; }
+        public int RemPto { get; set; }
+        public int RemNum { get; set; }
+        public int InvPto { get; set; }
+        public int InvNum { get; set; }
+        public string CreUser { get; set; }
+        public DateTime CreDate { get; set; }
+    }
+    #endregion
+
     #region dgReceivingDetail
     public class dgReceivingDetail : EdlDRO.dgProdStoDetail
     {
@@ -306,37 +320,47 @@ namespace EdlDRO.Compras
             switch (ColumnName)
             {
                 case "ProductID":
-                    if (ProductID == 0)
+                    if (ProductID == 0 & (QtyRem > 0 || QtyIng > 0))
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "Batch":
-                    if (String.IsNullOrWhiteSpace(Batch))
+                    if (String.IsNullOrWhiteSpace(Batch) & ProductID > 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "ExpDate":
-                    if (String.IsNullOrWhiteSpace(ExpDate))
-                        ErrorMsg = "DEBE ESPECIFICAR EL VENCIMIENTO (AA/MM)";
-                    else
+                    if (ProductID > 0)
                     {
-                        if (ExpDate.Length != 4)
-                            ErrorMsg = "VENCIMIENTO INVALIDO";
+                        if (String.IsNullOrWhiteSpace(ExpDate))
+                            ErrorMsg = "DEBE ESPECIFICAR EL VENCIMIENTO (AA/MM)";
                         else
                         {
-                            try
-                            {
-                                DateTime expdate = DateTime.ParseExact("20" + ExpDate + "01", "yyyyMMdd", null);
-                            }
-                            catch
-                            {
+                            if (ExpDate.Length != 4)
                                 ErrorMsg = "VENCIMIENTO INVALIDO";
-                            }
+                            else
+                            {
+                                try
+                                {
+                                    DateTime expdate = DateTime.ParseExact("20" + ExpDate + "01", "yyyyMMdd", null);
+                                }
+                                catch
+                                {
+                                    ErrorMsg = "VENCIMIENTO INVALIDO";
+                                }
 
+                            }
                         }
                     }
                     break;
                 case "QtyRem":
-                    if (QtyRem < QtyIng)
-                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR A LA YA INGRESADA";
+                    if (QtyRem < 0)
+                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
+                    else
+                    {
+                        if (ProductID == 0 || String.IsNullOrWhiteSpace(Batch))
+                        {
+                            ErrorMsg = "DEBE ESPECIFICAR EL PRODUCTO Y LOTE";
+                        }
+                    }
                     break;
             }
             return ErrorMsg;
@@ -344,6 +368,11 @@ namespace EdlDRO.Compras
 
         public override StringBuilder CompareColumns(StringBuilder error)
         {
+            if (ProductID == 0 & BatchID == 0 & QtyRem == 0)
+            {
+                error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                    "DEBE ESPECIFICAR EL PRODUCTO Y LOTE");
+            }
             //if (QtyRem + QtyIng + QtyDev <= 0 & ProductID != 0)
             //{
             //    error.Append((error.Length != 0 ? Environment.NewLine : "") +

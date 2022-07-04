@@ -114,10 +114,23 @@ namespace Wpf256.CustomControls
         }
         private void PasswordBox_LostFocus(System.Object sender, System.Windows.RoutedEventArgs e)
         {
-            if(!String.IsNullOrWhiteSpace(Value.ToString()))
+            try
             {
-                ControlsHelper.SendKey(Key.Enter);
+                if (!String.IsNullOrWhiteSpace(Value.ToString()))
+                {
+                    UserControl uc = ControlsHelper.FindParentUserControl(this);
+                    if (uc != null)
+                    {
+                        ucValidateUser us = (ucValidateUser)uc;
+                        us.ValidUserPass();
+                    }
+                    else
+                    {
+                        ControlsHelper.SendKey(Key.Enter);
+                    }
+                }
             }
+            catch { }
         }
     }
     #endregion
