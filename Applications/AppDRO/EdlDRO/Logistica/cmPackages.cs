@@ -385,6 +385,47 @@ namespace EdlDRO
     }
     #endregion
 
+    #region dgPackEnv
+    public class dgPackEnv : Edl256.dgRow
+    {
+        private int _packid;
+        private string _packcode;
+
+        #region Properties
+        public int PackID
+        {
+            get { return _packid; }
+            set
+            {
+                _packid = value; RaisePropertyChanged("PackID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string PackCode
+        {
+            get { return _packcode; }
+            set
+            {
+                _packcode = value; RaisePropertyChanged("PackCode");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackID.ToString();
+            }
+        }
+        #endregion
+
+        public Edl256.FullObservableCollection<dgPackDet> Detail = new Edl256.FullObservableCollection<dgPackDet>();
+    }
+    #endregion
+
     #region cmDocPackage
     public class cmDocPackage : cmPackage
     {
@@ -431,6 +472,7 @@ namespace EdlDRO
 
         #region Detail
         public Edl256.FullObservableCollection<dgPackDet> Detail = new Edl256.FullObservableCollection<dgPackDet>();
+        public Edl256.FullObservableCollection<dgPackEnv> Envios = new Edl256.FullObservableCollection<dgPackEnv>();
         public cmDocPackage()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;

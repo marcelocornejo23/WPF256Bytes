@@ -40,6 +40,7 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.cmDocPackage)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
+            dtgEnvios.ItemsSource = objDoc.Envios;
             Loaded += OnLoaded;
         }
 
@@ -69,6 +70,7 @@ namespace AppDRO
             cnCus.Visibility = objDoc.ShipTypeID == 1 || objDoc.ShipTypeID == 4 ? Visibility.Visible : Visibility.Collapsed;
             cnSup.Visibility = objDoc.ShipTypeID == 2 || objDoc.ShipTypeID == 3 ? Visibility.Visible : Visibility.Collapsed;
             dtgDetail.Visibility = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
+            dtgEnvios.Visibility = dtgDetail.Visibility;
             PackCode.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(75, 0, 55, 0) : new Thickness(110, 0, 55, 0);
             PackID.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(275, 0, 0, 0) : new Thickness(345, 0, 0, 0);
             grd4.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(0, 5, 0, 0) : new Thickness(35, 5, 0, 0);

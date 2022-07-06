@@ -23,7 +23,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <cc:ccLblTextBox Grid.Row="0" x:Name="AgentName" 
@@ -61,83 +61,111 @@
         <dro:cnPackagesCus Grid.Row="1" Margin="10,5,10,5" x:Name="cnCus"/>
         <dro:cnPackagesSup Grid.Row="1" Margin="10,5,10,5" x:Name="cnSup"/>
 
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3"
-            Width="316" Height="90" Margin="25,0,10,0" Visibility="Collapsed"
-            DataGridBeginEdit="dtgDetail_DataGridBeginEdit"
-            Style="{DynamicResource DataGridEditErrorStyle}">
-            <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="ORDEN" Width="70">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding SendID, StringFormat={}{0:0;;#}}" 
+        <Grid Grid.Row="3" Margin="0,5,0,0" x:Name="grd3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <cc:ceDataGrid x:Name="dtgDetail" Grid.Column="0"
+                Width="316" Height="120" Margin="10,0,10,0" Visibility="Collapsed"
+                DataGridBeginEdit="dtgDetail_DataGridBeginEdit"
+                Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.Columns>
+                    <cc:dgTemplateColumn Header="ORDEN" Width="70">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding SendID, StringFormat={}{0:0;;#}}" 
                                 Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxInteger MaxLength="8"   
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="8"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
                                 Text="{Binding Path=SendID, StringFormat={}{0:0;;#}, 
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
-                <DataGridTextColumn Binding="{Binding DocTyp}"
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding DocTyp}"
                     Header="TIPO" Width="30" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="NUMERO" Width="60">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding DocID, StringFormat={}{0:0;;#}}" 
+                    <cc:dgTemplateColumn Header="NUMERO" Width="60">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DocID, StringFormat={}{0:0;;#}}" 
                                 Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxInteger MaxLength="8"   
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="8"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
                                 Text="{Binding Path=DocID, StringFormat={}{0:0;;#}, 
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
-                <DataGridTextColumn Binding="{Binding DocLet}"
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding DocLet}"
                     Header="LET" Width="30" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="PTO" Width="30">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding DocPto, StringFormat={}{0:0;;#}}" 
+                    <cc:dgTemplateColumn Header="PTO" Width="30">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DocPto, StringFormat={}{0:0;;#}}" 
                                 Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxInteger MaxLength="8"   
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="8"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
                                 Text="{Binding Path=DocPto, StringFormat={}{0:0;;#}, 
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="DOCNUM" Width="60">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding DocNum, StringFormat={}{0:0;;#}}" 
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="DOCNUM" Width="60">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DocNum, StringFormat={}{0:0;;#}}" 
                                 Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxInteger MaxLength="8"   
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="8"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
                                 Text="{Binding Path=DocNum, StringFormat={}{0:0;;#}, 
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
-            </DataGrid.Columns>
-        </cc:ceDataGrid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                </DataGrid.Columns>
+            </cc:ceDataGrid>
+            <cc:ceDataGrid x:Name="dtgEnvios" Grid.Column="1"
+                Width="140" Height="120" Margin="10,0,10,0" Visibility="Collapsed"
+                Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.Columns>
+                    <cc:dgTemplateColumn Header="ENVIO" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding SendID, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="8"   
+                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
+                                Text="{Binding Path=SendID, StringFormat={}{0:0;;#}, 
+                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                </DataGrid.Columns>
+            </cc:ceDataGrid>
+        </Grid>
 
         <Grid Grid.Row="4" Margin="0,5,0,0" x:Name="grd4">
             <Grid.RowDefinitions>
