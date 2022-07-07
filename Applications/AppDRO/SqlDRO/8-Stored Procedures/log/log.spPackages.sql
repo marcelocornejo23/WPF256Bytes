@@ -1,4 +1,32 @@
-﻿Create Or Alter Procedure [log].[uspUpdPackages]
+﻿Create Or Alter Procedure [log].[uspGetPackages]
+(
+	@PackID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PackID,a.ShipTypeID,a.StdID,
+			a.EntityID,a.EntityName,a.AgentID,a.AgentName,
+			b.SendID,b.DocTyp,b.DocID,b.DocTypeID,
+			b.DocLet,b.DocPto,b.DocNum
+			From [log].[Packages] a
+			Left Outer Join [log].[vPackagesDetail] b On a.PackID=b.PackID
+			Where a.PackID=@PackID 
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [log].[uspUpdPackages]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetail varchar(100),

@@ -279,6 +279,85 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgEnvios_DataGridCellValue
+        private void dtgEnvios_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            if (objDoc != null)
+            {
+                string PackCode = objDoc.Envios[objDoc.Envios.Count - 1].PackCode.ToString();
+                if (PackCode.Length != 13)
+                {
+                    dtgEnvios.ValidErrorMsg = "EL CODIGO DE LA ETIQUETA ES INVALIDO";
+                }
+                else
+                {
+                    int PackID = Bdl256.fnHelper.ConvertToInt32(PackCode.Substring(1, 9));
+                    int BoxNum = Bdl256.fnHelper.ConvertToInt32(PackCode.Substring(10, 3));
+                    if (objDoc.PackID == 0)
+                    {
+                        dtgEnvios.ValidErrorMsg = "EL CODIGO DE LA ETIQUETA ES INVALIDO";
+                    }
+                    else
+                    {
+                        if (objDoc.PackID == PackID)
+                        {
+                            dtgEnvios.ValidErrorMsg = "ESTE ENVIO ES EL MISMO QUE EL ENVIO PRINCIPAL";
+                        }
+                        else
+                        {
+                            foreach (EdlDRO.dgPackDet item in objDoc.Detail.Where(x => x.PackID == PackID))
+                            {
+                                dtgEnvios.ValidErrorMsg = "ESTE ENVIO YA HA SIDO AGREGADO";
+                                break;
+                            }
+                            if (String.IsNullOrEmpty(dtgEnvios.ValidErrorMsg))
+                            {
+                                objDoc.Envios[objDoc.Envios.Count - 1].PackID = PackID;
+                                try
+                                {
+                                    BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
+                                    EdlDRO.dgPackEnv oPackage = oBrl.GetPackages(PackID, Wpf256.bcApplication._UserLog);
+                                    string Msg = "";
+                                    if (oPackage.PackID == 0)
+                                    {
+                                        Msg = "NO EXISTE NINGUN ENVIO CON ESTE CODIGO DE BARRAS";
+                                    }
+                                    else
+                                    {
+                                        if (!String.IsNullOrEmpty(oPackage.StdID))
+                                        {
+                                            Msg = "ESTE ENVIO YA FUE DESPACHADO";
+                                        }
+                                        else
+                                        {
+                                            if (objDoc.ShipTypeID != oPackage.ShipTypeID ||
+                                                objDoc.EntityID != oPackage.EntityID ||
+                                                objDoc.AgentID != oPackage.AgentID)
+                                            {
+                                                Msg = "ESTE ENVIO NO COINCIDE CON EL ENVIO PRINCIPAL" +
+                                                    Environment.NewLine + Environment.NewLine + "ENTIDAD: " + oPackage.EntityName +
+                                                    Environment.NewLine + Environment.NewLine + "AGENTE: " + oPackage.AgentName;
+                                            }
+                                        }
+                                    }
+                                    dtgEnvios.ValidErrorMsg = Msg;
+                                    if (String.IsNullOrEmpty(Msg))
+                                    {
+                                        objDoc.Detail.AddRange(oPackage.Detail);
+                                    }
+                                }
+                                catch (Exception exCmd)
+                                {
+                                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
         #region ValidFormSave
         public override string ValidFormSave()
         {

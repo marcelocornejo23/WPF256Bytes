@@ -144,25 +144,21 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ceDataGrid x:Name="dtgEnvios" Grid.Column="1"
-                Width="140" Height="120" Margin="10,0,10,0" Visibility="Collapsed"
+                Width="135" Height="120" Margin="10,0,10,0" 
+                Visibility="Collapsed"
+                DataGridCellValue="dtgEnvios_DataGridCellValue"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
-                    <cc:dgTemplateColumn Header="ENVIO" Width="120">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding SendID, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <cc:dgTextBoxInteger MaxLength="8"   
-                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
-                                Text="{Binding Path=SendID, StringFormat={}{0:0;;#}, 
-                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>
+                    <DataGridTextColumn Header="OTROS ENVIOS" Width="100" 
+                            Binding="{Binding PackCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}">
+                        <DataGridTextColumn.EditingElementStyle>
+                            <Style TargetType="TextBox" 
+                                    BasedOn="{StaticResource DataGridTextBoxErrorStyle}">
+                                <Setter Property="MaxLength" Value="13" />
+                            </Style>
+                        </DataGridTextColumn.EditingElementStyle>
+                    </DataGridTextColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>

@@ -239,5 +239,47 @@ namespace BrlDRO
             return Flag;
         }
         #endregion
+
+        #region GetPackages
+        public EdlDRO.dgPackEnv GetPackages(int PackID, string UserLog)
+        {
+            EdlDRO.dgPackEnv oPackage = new EdlDRO.dgPackEnv();
+            DalDRO.daDocsPackages oDal = new DalDRO.daDocsPackages();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgPackDet> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPackDet>();
+                DataTable dt = oDal.GetPackages(PackID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    if (oPackage.PackID == 0)
+                    {
+                        oPackage.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                        oPackage.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
+                        oPackage.EntityName = dr["EntityName"].ToString().Trim();
+                        oPackage.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                        oPackage.AgentName = dr["AgentName"].ToString().Trim();
+                        oPackage.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
+                        oPackage.StdID = dr["StdID"].ToString().Trim();
+                    }
+                    EdlDRO.dgPackDet oEntity = new EdlDRO.dgPackDet();
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
+                    oEntity.SendID = Bdl256.fnHelper.ConvertToInt32(dr["SendID"]);
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntities.Add(oEntity);
+                }
+                oPackage.Detail.AddRange(oEntities.OrderBy(x => x.DocTyp).ThenBy(x => x.DocLet).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum).ThenBy(x => x.DocID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oPackage;
+        }
+        #endregion
     }
 }

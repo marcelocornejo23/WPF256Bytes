@@ -40,7 +40,9 @@ namespace EdlDRO
         public int PackID
         {
             get { return _packid; }
-            set { _packid = value; RaisePropertyChanged("PackID");
+            set
+            {
+                _packid = value; RaisePropertyChanged("PackID");
                 RaisePropertyChanged("PackCode");
             }
         }
@@ -72,7 +74,9 @@ namespace EdlDRO
         public int ShipTypeID
         {
             get { return _shiptypeid; }
-            set { _shiptypeid = value; RaisePropertyChanged("ShipTypeID");
+            set
+            {
+                _shiptypeid = value; RaisePropertyChanged("ShipTypeID");
                 RaisePropertyChanged("PackCode");
             }
         }
@@ -388,8 +392,10 @@ namespace EdlDRO
     #region dgPackEnv
     public class dgPackEnv : Edl256.dgRow
     {
+        #region Fields
         private int _packid;
         private string _packcode;
+        #endregion
 
         #region Properties
         public int PackID
@@ -410,6 +416,12 @@ namespace EdlDRO
                 RaisePropertyChanged("UniqueID");
             }
         }
+        public int ShipTypeID;
+        public int EntityID;
+        public string EntityName;
+        public int AgentID;
+        public string AgentName;
+        public string StdID;
         #endregion
 
         #region Validation Unique
@@ -487,13 +499,30 @@ namespace EdlDRO
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
+            if (Envios != null) Envios.Clear();
         }
         #endregion
 
         #region DeleteItemList
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
-            Detail.RemoveAt(currIndex);
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgPackDet":
+                    Detail.RemoveAt(currIndex);
+                    break;
+                case "dgPackEnv":
+                    dgPackEnv obj = Envios[currIndex];
+                    List<dgPackDet> objDet = new List<dgPackDet>();
+                    objDet.AddRange(Detail);
+                    foreach (dgPackDet item in objDet.Where(x => x.PackID == obj.PackID))
+                    {
+                        Detail.Remove(item);
+                    }
+                    Envios.RemoveAt(currIndex);
+                    break;
+            }
         }
         #endregion
 
