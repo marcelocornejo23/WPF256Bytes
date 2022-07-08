@@ -279,76 +279,101 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgDetail_DataGridCellValue
+        private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            //if (objDoc != null)
+            //{
+            //    try
+            //    {
+            //        BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
+            //        EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[objDoc.Detail.Count - 1];
+            //        int PackID = oBrl.GetPackagePack(objDoc.ShipTypeID, objDet.SendID, 
+            //            objDet.DocLet, objDet.DocPto, objDet.DocNum, Wpf256.bcApplication._UserLog);
+            //        if (PackID != 0)
+            //            dtgDetail.ValidErrorMsg = "ESTE COMPROBANTE ESTA INCLUIDO EN EL ENVIO " + PackID.ToString();
+            //    }
+            //    catch (Exception exCmd)
+            //    {
+            //        Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            //    }
+            //}
+        }
+        #endregion
+
         #region dtgEnvios_DataGridCellValue
         private void dtgEnvios_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             if (objDoc != null)
             {
-                string PackCode = objDoc.Envios[objDoc.Envios.Count - 1].PackCode.ToString();
-                if (PackCode.Length != 13)
+                if (!String.IsNullOrEmpty(objDoc.Envios[objDoc.Envios.Count - 1].PackCode))
                 {
-                    dtgEnvios.ValidErrorMsg = "EL CODIGO DE LA ETIQUETA ES INVALIDO";
-                }
-                else
-                {
-                    int PackID = Bdl256.fnHelper.ConvertToInt32(PackCode.Substring(1, 9));
-                    int BoxNum = Bdl256.fnHelper.ConvertToInt32(PackCode.Substring(10, 3));
-                    if (objDoc.PackID == 0)
+                    string PackCode = objDoc.Envios[objDoc.Envios.Count - 1].PackCode.ToString();
+                    if (PackCode.Length != 13)
                     {
                         dtgEnvios.ValidErrorMsg = "EL CODIGO DE LA ETIQUETA ES INVALIDO";
                     }
                     else
                     {
-                        if (objDoc.PackID == PackID)
+                        int PackID = Bdl256.fnHelper.ConvertToInt32(PackCode.Substring(1, 9));
+                        int BoxNum = Bdl256.fnHelper.ConvertToInt32(PackCode.Substring(10, 3));
+                        if (objDoc.PackID == 0)
                         {
-                            dtgEnvios.ValidErrorMsg = "ESTE ENVIO ES EL MISMO QUE EL ENVIO PRINCIPAL";
+                            dtgEnvios.ValidErrorMsg = "EL CODIGO DE LA ETIQUETA ES INVALIDO";
                         }
                         else
                         {
-                            foreach (EdlDRO.dgPackDet item in objDoc.Detail.Where(x => x.PackID == PackID))
+                            if (objDoc.PackID == PackID)
                             {
-                                dtgEnvios.ValidErrorMsg = "ESTE ENVIO YA HA SIDO AGREGADO";
-                                break;
+                                dtgEnvios.ValidErrorMsg = "ESTE ENVIO ES EL MISMO QUE EL ENVIO PRINCIPAL";
                             }
-                            if (String.IsNullOrEmpty(dtgEnvios.ValidErrorMsg))
+                            else
                             {
-                                objDoc.Envios[objDoc.Envios.Count - 1].PackID = PackID;
-                                try
+                                foreach (EdlDRO.dgPackDet item in objDoc.Detail.Where(x => x.PackID == PackID))
                                 {
-                                    BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
-                                    EdlDRO.dgPackEnv oPackage = oBrl.GetPackages(PackID, Wpf256.bcApplication._UserLog);
-                                    string Msg = "";
-                                    if (oPackage.PackID == 0)
+                                    dtgEnvios.ValidErrorMsg = "ESTE ENVIO YA HA SIDO AGREGADO";
+                                    break;
+                                }
+                                if (String.IsNullOrEmpty(dtgEnvios.ValidErrorMsg))
+                                {
+                                    objDoc.Envios[objDoc.Envios.Count - 1].PackID = PackID;
+                                    try
                                     {
-                                        Msg = "NO EXISTE NINGUN ENVIO CON ESTE CODIGO DE BARRAS";
-                                    }
-                                    else
-                                    {
-                                        if (!String.IsNullOrEmpty(oPackage.StdID))
+                                        BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
+                                        EdlDRO.dgPackEnv oPackage = oBrl.GetPackageDocs(PackID, Wpf256.bcApplication._UserLog);
+                                        string Msg = "";
+                                        if (oPackage.PackID == 0)
                                         {
-                                            Msg = "ESTE ENVIO YA FUE DESPACHADO";
+                                            Msg = "NO EXISTE NINGUN ENVIO CON ESTE CODIGO DE BARRAS";
                                         }
                                         else
                                         {
-                                            if (objDoc.ShipTypeID != oPackage.ShipTypeID ||
-                                                objDoc.EntityID != oPackage.EntityID ||
-                                                objDoc.AgentID != oPackage.AgentID)
+                                            if (!String.IsNullOrEmpty(oPackage.StdID))
                                             {
-                                                Msg = "ESTE ENVIO NO COINCIDE CON EL ENVIO PRINCIPAL" +
-                                                    Environment.NewLine + Environment.NewLine + "ENTIDAD: " + oPackage.EntityName +
-                                                    Environment.NewLine + Environment.NewLine + "AGENTE: " + oPackage.AgentName;
+                                                Msg = "ESTE ENVIO YA FUE DESPACHADO";
+                                            }
+                                            else
+                                            {
+                                                if (objDoc.ShipTypeID != oPackage.ShipTypeID ||
+                                                    objDoc.EntityID != oPackage.EntityID ||
+                                                    objDoc.AgentID != oPackage.AgentID)
+                                                {
+                                                    Msg = "ESTE ENVIO NO COINCIDE CON EL ENVIO PRINCIPAL" +
+                                                        Environment.NewLine + Environment.NewLine + "ENTIDAD: " + oPackage.EntityName +
+                                                        Environment.NewLine + Environment.NewLine + "AGENTE: " + oPackage.AgentName;
+                                                }
                                             }
                                         }
+                                        dtgEnvios.ValidErrorMsg = Msg;
+                                        if (String.IsNullOrEmpty(Msg))
+                                        {
+                                            objDoc.Detail.AddRange(oPackage.Detail);
+                                        }
                                     }
-                                    dtgEnvios.ValidErrorMsg = Msg;
-                                    if (String.IsNullOrEmpty(Msg))
+                                    catch (Exception exCmd)
                                     {
-                                        objDoc.Detail.AddRange(oPackage.Detail);
+                                        Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
                                     }
-                                }
-                                catch (Exception exCmd)
-                                {
-                                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
                                 }
                             }
                         }
@@ -400,6 +425,33 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
+        }
+
+        private void dtgDetail_DataGridCellValid(object sender, RoutedEventArgs e)
+        {
+            if (objDoc != null)
+            {
+                try
+                {
+                    EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[objDoc.Detail.Count - 1];
+                    if (objDet.SendID != 0 || objDet.DocNum > 0)
+                    {
+                        BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
+                        int PackID = oBrl.GetPackagePack(objDoc.ShipTypeID, objDet.SendID,
+                            objDet.DocLet, objDet.DocPto, objDet.DocNum, Wpf256.bcApplication._UserLog);
+                        if (PackID != 0)
+                        {
+                            string MsgErr = "ESTE COMPROBANTE ESTA INCLUIDO EN EL ENVIO " + PackID.ToString();
+                            objDoc.Detail[dtgDetail.SelectedIndex].MsgErr = MsgErr;
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", MsgErr);
+                        }
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+            }
         }
     }
 }

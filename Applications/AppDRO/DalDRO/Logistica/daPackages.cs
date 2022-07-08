@@ -282,14 +282,65 @@ namespace DalDRO
         }
         #endregion
 
-        #region GetPackages
-        public DataTable GetPackages(int PackID, string UserLog)
+        #region GetPackagePack
+        public int GetPackagePack(int ShipTypeID, int SendID, string DocLet, 
+            int DocPto, int DocNum, string UserLog)
+        {
+            int RetVal = 0;
+            int Flag = -1;
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[log].[uspGetPackagePack]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("ShipTypeID", SqlDbType.Int).Value = ShipTypeID;
+                oCmd.Parameters.Add("SendID", SqlDbType.Int).Value = SendID;
+                oCmd.Parameters.Add("DocLet", SqlDbType.Char, 1).Value = DocLet;
+                oCmd.Parameters.Add("DocPto", SqlDbType.Int).Value = DocPto;
+                oCmd.Parameters.Add("DocNum", SqlDbType.Int).Value = DocNum;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parRetVal = new SqlParameter("@PackID", SqlDbType.Int);
+                parRetVal.Direction = ParameterDirection.Output;
+                oCmd.Parameters.Add(parRetVal);
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    RetVal = (int)parRetVal.Value;
+                    Flag = (int)parReturn.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetPackageDocs
+        public DataTable GetPackageDocs(int PackID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[log].[uspGetPackages]", oCon);
+                SqlCommand oCmd = new SqlCommand("[log].[uspGetPackageDocs]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("PackID", SqlDbType.Int).Value = PackID;

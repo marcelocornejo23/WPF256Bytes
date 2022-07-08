@@ -276,6 +276,7 @@ namespace EdlDRO
         private string _doclet;
         private int _docpto;
         private int _docnum;
+        private string _msgerr;
 
         #region Properties
         public int PackID
@@ -351,6 +352,11 @@ namespace EdlDRO
                 RaisePropertyChanged("UniqueID");
             }
         }
+        public string MsgErr
+        {
+            get { return _msgerr; }
+            set { _msgerr = value; RaisePropertyChanged("MsgErr"); }
+        }
         #endregion
 
         #region IDataErrorInfo
@@ -371,6 +377,10 @@ namespace EdlDRO
                         if ((ShipTypeID == 2 || ShipTypeID == 3 || ShipTypeID == 4) & DocID == 0 & DocNum == 0)
                             ErrorMsg = "DEBE INGRESAR EL NUMERO DE REMITO";
                     }
+                    break;
+                case "MsgErr":
+                    if (!String.IsNullOrEmpty(MsgErr))
+                        ErrorMsg = MsgErr;
                     break;
             }
             return ErrorMsg;

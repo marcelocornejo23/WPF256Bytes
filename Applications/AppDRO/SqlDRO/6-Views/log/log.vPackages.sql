@@ -50,14 +50,14 @@ GO
 
 Create Or Alter View [log].[vPackagesDetail]
 As
-	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+	Select a.PackID,a.ShipTypeID,a.StdID,b.SendID,c.DocTyp,c.DocID,
 		c.DocLet,c.DocPto,c.DocNum,c.DocTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [sal].[DispatchNotes] c On b.SendID=c.WorkID
 	Where a.ShipTypeID=1 and b.PackID is not null
 	Union
-	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+	Select a.PackID,a.ShipTypeID,a.StdID,b.SendID,c.DocTyp,c.DocID,
 		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
 		DocNum=isnull(d.DocNum,0),DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
@@ -66,7 +66,7 @@ As
 	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
 	Where a.ShipTypeID=2 and b.PackID is not null
 	Union
-	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+	Select a.PackID,a.ShipTypeID,a.StdID,b.SendID,c.DocTyp,c.DocID,
 		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
 		DocNum=isnull(d.DocNum,0),DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
@@ -75,7 +75,7 @@ As
 	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
 	Where a.ShipTypeID=3 and b.PackID is not null
 	Union
-	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+	Select a.PackID,a.ShipTypeID,a.StdID,b.SendID,c.DocTyp,c.DocID,
 		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
 		DocNum=isnull(d.DocNum,0),DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
@@ -84,7 +84,7 @@ As
 	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
 	Where a.ShipTypeID=4 and b.PackID is not null
 	Union
-	Select a.PackID,a.ShipTypeID,b.SendID,DocTyp='XX',DocID=c.PackID,
+	Select a.PackID,a.ShipTypeID,a.StdID,b.SendID,DocTyp='XX',DocID=c.PackID,
 		DocLet='',DocPto=0,DocNum=0,DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID

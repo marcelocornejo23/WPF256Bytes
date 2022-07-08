@@ -67,8 +67,10 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <cc:ceDataGrid x:Name="dtgDetail" Grid.Column="0"
-                Width="316" Height="120" Margin="10,0,10,0" Visibility="Collapsed"
+                Width="316" Height="120" Margin="5,0,5,0" Visibility="Collapsed"
                 DataGridBeginEdit="dtgDetail_DataGridBeginEdit"
+                DataGridCellValue="dtgDetail_DataGridCellValue"   
+                DataGridCellValid="dtgDetail_DataGridCellValid"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <cc:dgTemplateColumn Header="ORDEN" Width="70">
@@ -144,7 +146,7 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ceDataGrid x:Name="dtgEnvios" Grid.Column="1"
-                Width="135" Height="120" Margin="10,0,10,0" 
+                Width="137" Height="120" Margin="5,0,5,0" 
                 Visibility="Collapsed"
                 DataGridCellValue="dtgEnvios_DataGridCellValue"
                 Style="{DynamicResource DataGridEditErrorStyle}">

@@ -240,15 +240,33 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetPackages
-        public EdlDRO.dgPackEnv GetPackages(int PackID, string UserLog)
+        #region GetPackagePack
+        public int GetPackagePack(int ShipTypeID, int SendID, 
+            string DocLet, int DocPto, int DocNum, string UserLog)
+        {
+            int RetVal = 0;
+            DalDRO.daDocsPackages oDal = new DalDRO.daDocsPackages();
+            try
+            {
+                RetVal = oDal.GetPackagePack(ShipTypeID,SendID,DocLet,DocPto,DocNum, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetPackageDocs
+        public EdlDRO.dgPackEnv GetPackageDocs(int PackID, string UserLog)
         {
             EdlDRO.dgPackEnv oPackage = new EdlDRO.dgPackEnv();
             DalDRO.daDocsPackages oDal = new DalDRO.daDocsPackages();
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.dgPackDet> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPackDet>();
-                DataTable dt = oDal.GetPackages(PackID, UserLog);
+                DataTable dt = oDal.GetPackageDocs(PackID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     if (oPackage.PackID == 0)
@@ -270,6 +288,7 @@ namespace BrlDRO
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.IsLocked = true;
                     oEntities.Add(oEntity);
                 }
                 oPackage.Detail.AddRange(oEntities.OrderBy(x => x.DocTyp).ThenBy(x => x.DocLet).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum).ThenBy(x => x.DocID));

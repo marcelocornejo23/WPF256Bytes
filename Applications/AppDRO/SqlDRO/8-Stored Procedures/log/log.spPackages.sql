@@ -1,32 +1,4 @@
-﻿Create Or Alter Procedure [log].[uspGetPackages]
-(
-	@PackID int,@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select a.PackID,a.ShipTypeID,a.StdID,
-			a.EntityID,a.EntityName,a.AgentID,a.AgentName,
-			b.SendID,b.DocTyp,b.DocID,b.DocTypeID,
-			b.DocLet,b.DocPto,b.DocNum
-			From [log].[Packages] a
-			Left Outer Join [log].[vPackagesDetail] b On a.PackID=b.PackID
-			Where a.PackID=@PackID 
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [log].[uspUpdPackages]
+﻿Create Or Alter Procedure [log].[uspUpdPackages]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetail varchar(100),
@@ -372,7 +344,6 @@ Return @Flag
 GO
 
 
-
 Create Or Alter Procedure [log].[uspAddDocsPackages]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -561,6 +532,63 @@ Begin
 		Set @Source='[log].[vDocPackages]'
 		Set @Sql='Select * From '+@Source+' Where '+@Condition
 		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+Create Or Alter Procedure [log].[uspGetPackageDocs]
+(
+	@PackID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PackID,a.ShipTypeID,a.StdID,
+			a.EntityID,a.EntityName,a.AgentID,a.AgentName,
+			b.SendID,b.DocTyp,b.DocID,b.DocTypeID,
+			b.DocLet,b.DocPto,b.DocNum
+			From [log].[Packages] a
+			Left Outer Join [log].[vPackagesDetail] b On a.PackID=b.PackID
+			Where a.PackID=@PackID 
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [log].[uspGetPackagePack]
+(
+	@ShipTypeID int,@SendID int,
+	@DocLet char(1),@DocPto int,@DocNum int,
+	@UserLog varchar(20),@PackID int output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select Top 1 @PackID=a.PackID
+			From [log].[vPackagesDetail] a
+			Where a.ShipTypeID=@ShipTypeID
+				and (a.SendID=@SendID or (a.DocLet=@DocLet and a.DocPto=@DocPto and a.DocNum=@DocNum))
+				and a.StdID<>'A'
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
