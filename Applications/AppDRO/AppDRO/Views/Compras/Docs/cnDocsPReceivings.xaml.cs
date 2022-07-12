@@ -72,14 +72,17 @@ namespace AppDRO
                     objDoc.SuppPayID = oSupplier.SuppPayID == 0 ? oSupplier.SupplierID : oSupplier.SuppPayID;
                     btnSearch.IsEnabled = true;
                 }
+                else
+                {
+                    objDoc.SuppPayID = 0;
+                }
                 objDoc.InvLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
                 FacTipoID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
                 LaboratoryID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
                 AgentID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
             }
-            if (objDoc.SupplierID == 0)
+            if (FormAction != Wpf256.Forms.Action.Update)
             {
-                objDoc.SuppPayID = 0;
                 objDoc.FacTypeID = 0;
                 objDoc.InvTypeID = 0;
                 objDoc.LaboratoryID = 0;
@@ -214,24 +217,26 @@ namespace AppDRO
         private void dtgDetail_New_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgReceivingDetail objDet = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            dtgDetail.Columns[4].IsReadOnly = objDet.BatchID == 0 ? false : true;
-            dtgDetail.Columns[5].IsReadOnly = objDet.BatchID == 0 ? false : true;
+            bool SinLote = string.IsNullOrEmpty(objDet.Batch) || objDet.BatchID == 0 ? true : false;
+            dtgDetail.Columns[4].IsReadOnly = SinLote ? false : true;
+            dtgDetail.Columns[5].IsReadOnly = SinLote ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+            cell.IsTabStop = SinLote ? true : false;
             cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
-            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+            cell.IsTabStop = SinLote ? true : false;
         }
         private void dtgDetail_Edit_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgReceivingDetail objDet = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            dtgDetail.Columns[3].IsReadOnly = objDet.BatchID == 0 ? false : true;
-            dtgDetail.Columns[4].IsReadOnly = objDet.BatchID == 0 ? false : true;
+            bool SinLote = string.IsNullOrEmpty(objDet.Batch) || objDet.BatchID == 0 ? true : false;
+            dtgDetail.Columns[3].IsReadOnly = SinLote ? false : true;
+            dtgDetail.Columns[4].IsReadOnly = SinLote ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 3);
-            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+            cell.IsTabStop = SinLote ? true : false;
             cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+            cell.IsTabStop = SinLote ? true : false;
         }
         #endregion
 
@@ -257,19 +262,27 @@ namespace AppDRO
                 }
                 if (String.IsNullOrEmpty(RetVal))
                 {
-                    EdlDRO.Compras.enDocReg oEntity = oBrl.GetDocReg(objDoc, Wpf256.bcApplication._UserLog);
-                    if (oEntity.DocID != 0)
+                    if (objDoc.RemNum == 0 & objDoc.InvNum == 0)
                     {
-                        string Msg = "YA SE HA REGISTRADO ESTE COMPROBANTE, INGRESO: " + Edl256.Helper.StrZero(oEntity.DocID, 8) +
-                            Environment.NewLine +
-                            (oEntity.RemNum > 0 ? "REMITO: " + Edl256.Helper.StrZero(oEntity.RemPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.RemNum, 8) : "") +
-                            (oEntity.InvNum > 0 ? " FACTURA: " + Edl256.Helper.StrZero(oEntity.InvPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.InvNum, 8) : "") +
-                            Environment.NewLine +
-                            oEntity.CreDate.ToString() + " " + oEntity.CreUser.Trim() +
-                            Environment.NewLine + Environment.NewLine +
-                            "DESEA AGREGAR MAS PRODUCTOS";
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.No)
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("NO HA REGISTRADO EL NUMERO DE REMITO O FACTURA", "DESEA CONTINUAR") == MessageBoxResult.No)
                             RetVal = "NODIALOG";
+                    }
+                    else
+                    {
+                        EdlDRO.Compras.enDocReg oEntity = oBrl.GetDocReg(objDoc, Wpf256.bcApplication._UserLog);
+                        if (oEntity.DocID != 0)
+                        {
+                            string Msg = "YA SE HA REGISTRADO ESTE COMPROBANTE, INGRESO: " + Edl256.Helper.StrZero(oEntity.DocID, 8) +
+                                Environment.NewLine +
+                                (oEntity.RemNum > 0 ? "REMITO: " + Edl256.Helper.StrZero(oEntity.RemPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.RemNum, 8) : "") +
+                                (oEntity.InvNum > 0 ? " FACTURA: " + Edl256.Helper.StrZero(oEntity.InvPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.InvNum, 8) : "") +
+                                Environment.NewLine +
+                                oEntity.CreDate.ToString() + " " + oEntity.CreUser.Trim() +
+                                Environment.NewLine + Environment.NewLine +
+                                "DESEA AGREGAR MAS PRODUCTOS";
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.No)
+                                RetVal = "NODIALOG";
+                        }
                     }
                 }
             }

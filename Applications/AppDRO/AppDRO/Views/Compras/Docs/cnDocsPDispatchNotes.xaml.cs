@@ -48,7 +48,7 @@ namespace AppDRO
                 //LaboratoryID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
                 AgentID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
             }
-            if (objDoc.SupplierID == 0)
+            if (FormAction != Wpf256.Forms.Action.Update)
             {
                 //objDoc.SuppPayID = 0;
                 objDoc.FacTypeID = 0;

@@ -67,14 +67,13 @@ namespace AppDRO
                     objDoc.PayTypeID = oSupplier.PayTypeID;
                     objDoc.DaysDue = oSupplier.DaysDue;
                 }
-                else
-                {
-                    objDoc.InvTypeID = 0;
-                    objDoc.FacTypeID = 0;
-                    objDoc.PayTypeID = 0;
-                    objDoc.LaboratoryID = 0;
-                }
                 UpdatePrices();
+            }
+            if (FormAction != Wpf256.Forms.Action.Update)
+            {
+                objDoc.InvTypeID = 0;
+                objDoc.FacTypeID = 0;
+                objDoc.LaboratoryID = 0;
             }
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);

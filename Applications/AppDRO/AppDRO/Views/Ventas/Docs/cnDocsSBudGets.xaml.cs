@@ -92,7 +92,7 @@ namespace AppDRO
                 objDoc.CityName = oEntity.CityName;
                 _CustIvaID = oEntity.IvaID;
             }
-            else
+            if (FormAction != Wpf256.Forms.Action.Update)
             {
                 objDoc.InvTypeID = 0;
                 objDoc.FacTypeID = 0;

@@ -105,6 +105,7 @@ namespace AppDRO
                 if (AllowAddNew)
                 {
                     _oItems.Add(new Edl256.edComboBox() { ValLog0 = true });
+                    cboSelectFirsItem = true;
                 }
                 var SortedList = oEntities;
                 if (cboParameter == "OrderByAscending")
@@ -143,10 +144,13 @@ namespace AppDRO
         public override void ValueChanged()
         {
             EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
-            obj.Batch = oEntity.Name;
-            obj.ExpDate = oEntity.ValStr1;
-            obj.VtoDate = oEntity.ValDte0;
             obj.AddNewBatch = oEntity.ValLog0;
+            if (!string.IsNullOrEmpty(oEntity.Name))
+            {
+                obj.Batch = oEntity.Name;
+                obj.ExpDate = oEntity.ValStr1;
+                obj.VtoDate = oEntity.ValDte0;
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -154,7 +158,6 @@ namespace AppDRO
         #region GetPostSearch
         public override void GetPostSearch()
         {
-            int toto = dgParent.SelectedIndex;
             EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
             if (_oItems.Count == 1)
             {

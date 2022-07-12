@@ -279,25 +279,33 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_DataGridCellValue
-        private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
+        #region dtgDetail_DataGridCellValid
+        private void dtgDetail_DataGridCellValid(object sender, RoutedEventArgs e)
         {
-            //if (objDoc != null)
-            //{
-            //    try
-            //    {
-            //        BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
-            //        EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[objDoc.Detail.Count - 1];
-            //        int PackID = oBrl.GetPackagePack(objDoc.ShipTypeID, objDet.SendID, 
-            //            objDet.DocLet, objDet.DocPto, objDet.DocNum, Wpf256.bcApplication._UserLog);
-            //        if (PackID != 0)
-            //            dtgDetail.ValidErrorMsg = "ESTE COMPROBANTE ESTA INCLUIDO EN EL ENVIO " + PackID.ToString();
-            //    }
-            //    catch (Exception exCmd)
-            //    {
-            //        Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            //    }
-            //}
+            if (objDoc != null)
+            {
+                try
+                {
+                    int Index = objDoc.Detail.Count - 1;
+                    EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[Index];
+                    if (objDet.SendID != 0 || objDet.DocNum > 0)
+                    {
+                        BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
+                        int PackID = oBrl.GetPackagePack(objDoc.ShipTypeID, objDet.SendID,
+                            objDet.DocLet, objDet.DocPto, objDet.DocNum, Wpf256.bcApplication._UserLog);
+                        if (PackID != 0)
+                        {
+                            string MsgErr = "ESTE COMPROBANTE ESTA INCLUIDO EN EL ENVIO " + PackID.ToString();
+                            objDoc.Detail[Index].MsgErr = MsgErr;
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", MsgErr);
+                        }
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+            }
         }
         #endregion
 
@@ -350,7 +358,7 @@ namespace AppDRO
                                         {
                                             if (!String.IsNullOrEmpty(oPackage.StdID))
                                             {
-                                                Msg = "ESTE ENVIO YA FUE DESPACHADO";
+                                                Msg = "ESTE ENVIO NO SE ENCUENTRA PENDIENTE DE DESPACHO";
                                             }
                                             else
                                             {
@@ -425,33 +433,6 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
-        }
-
-        private void dtgDetail_DataGridCellValid(object sender, RoutedEventArgs e)
-        {
-            if (objDoc != null)
-            {
-                try
-                {
-                    EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[objDoc.Detail.Count - 1];
-                    if (objDet.SendID != 0 || objDet.DocNum > 0)
-                    {
-                        BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
-                        int PackID = oBrl.GetPackagePack(objDoc.ShipTypeID, objDet.SendID,
-                            objDet.DocLet, objDet.DocPto, objDet.DocNum, Wpf256.bcApplication._UserLog);
-                        if (PackID != 0)
-                        {
-                            string MsgErr = "ESTE COMPROBANTE ESTA INCLUIDO EN EL ENVIO " + PackID.ToString();
-                            objDoc.Detail[dtgDetail.SelectedIndex].MsgErr = MsgErr;
-                            Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", MsgErr);
-                        }
-                    }
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-                }
-            }
         }
     }
 }

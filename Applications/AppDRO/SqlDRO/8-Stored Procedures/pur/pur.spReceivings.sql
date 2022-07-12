@@ -422,7 +422,7 @@ Begin
 			RemPto,RemNum,InvPto,InvNum,CreUser,CreDate
 			From [pur].[Receivings]
 			Where DocID<>@DocID and SupplierID=@SupplierID and
-				((RemNum=@RemNum and @RemNum>0) or (@InvNum=@InvNum and @InvNum>0))
+				((RemNum=@RemNum and @RemNum>0) or (InvNum=@InvNum and @InvNum>0))
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

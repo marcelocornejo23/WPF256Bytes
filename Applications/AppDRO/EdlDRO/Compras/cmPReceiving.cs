@@ -328,7 +328,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "ExpDate":
-                    if (ProductID > 0)
+                    if (!String.IsNullOrEmpty(Batch))
                     {
                         if (String.IsNullOrWhiteSpace(ExpDate))
                             ErrorMsg = "DEBE ESPECIFICAR EL VENCIMIENTO (AA/MM)";
@@ -356,9 +356,12 @@ namespace EdlDRO.Compras
                         ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
                     else
                     {
-                        if (ProductID == 0 || String.IsNullOrWhiteSpace(Batch))
+                        if (QtyRem > 0)
                         {
-                            ErrorMsg = "DEBE ESPECIFICAR EL PRODUCTO Y LOTE";
+                            if (ProductID == 0 || String.IsNullOrWhiteSpace(Batch))
+                            {
+                                ErrorMsg = "DEBE ESPECIFICAR PRODUCTO Y LOTE";
+                            }
                         }
                     }
                     break;
@@ -368,24 +371,11 @@ namespace EdlDRO.Compras
 
         public override StringBuilder CompareColumns(StringBuilder error)
         {
-            if (ProductID == 0 & BatchID == 0 & QtyRem == 0)
+            if (ProductID == 0 & String.IsNullOrEmpty(Batch))
             {
                 error.Append((error.Length != 0 ? Environment.NewLine : "") +
-                    "DEBE ESPECIFICAR EL PRODUCTO Y LOTE");
+                    "DEBE INGRESAR PRODUCTO Y LOTE");
             }
-            //if (QtyRem + QtyIng + QtyDev <= 0 & ProductID != 0)
-            //{
-            //    error.Append((error.Length != 0 ? Environment.NewLine : "") +
-            //        "DEBE INGRESAR LAS UNIDADES");
-            //}
-            //else
-            //{
-            //    if (QtyIng + QtyDev < QtySer)
-            //    {
-            //        error.Append((error.Length != 0 ? Environment.NewLine : "") +
-            //            "LAS UNIDADES INGRESADAS NO PUEDEN SER MENORES A LAS YA SERIALIZADAS");
-            //    }
-            //}
             return error;
         }
         #endregion
@@ -396,7 +386,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return ProductID.ToString() + "*" + Batch;
+                return ProductID.ToString() + "*" + (String.IsNullOrEmpty(Batch) ? "" : Batch);
             }
         }
         #endregion

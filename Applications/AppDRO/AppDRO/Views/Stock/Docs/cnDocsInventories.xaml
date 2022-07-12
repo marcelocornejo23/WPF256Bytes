@@ -93,10 +93,6 @@
                         Width="710" Height="300" DataGridColumnEdit="dtgDetail_DataGridColumnEdit"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
-                        <cc:ceDataGrid.Resources>
-                            <cc:BindingProxy x:Key="TargetProxyEditing" Data="{Binding Path=cntIsEditing, ElementName=cntForm}"/>
-                            <cc:BindingProxy x:Key="SourceProxyBatch" Data="{Binding Path=Text, ElementName=dgBatch, Mode=TwoWay}"/>
-                        </cc:ceDataGrid.Resources>
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
@@ -139,19 +135,9 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" CharacterCasing="Upper" x:Name="dgBatch">
-                                            <TextBox.Text>
-                                                <Binding Path="Batch" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
-                                                    <Binding.ValidationRules>
-                                                        <cc:StringIsNullOrEmptyValidationRule CheckOnlyIsFormEditing="False"
-                                                                ErrorMessage="DEBE INGRESAR EL NUMERO DE LOTE" >
-                                                            <cc:CheckerIsFormEditingValue Value="{Binding Data, Source={StaticResource TargetProxyEditing}}" 
-                                                                    BindingToTrigger="{Binding Data, Source={StaticResource SourceProxyBatch}}"/>
-                                                        </cc:StringIsNullOrEmptyValidationRule>
-                                                    </Binding.ValidationRules>
-                                                </Binding>
-                                            </TextBox.Text>
-                                        </cc:dgTextBox>
+                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" 
+                                                Text="{Binding Batch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                CharacterCasing="Upper" MaxLength="20"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

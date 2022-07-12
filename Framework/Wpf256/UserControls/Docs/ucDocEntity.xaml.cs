@@ -36,6 +36,7 @@ namespace Wpf256
                 string tooltip = null;
                 string ctrlname = ctrl.Name.ToLower();
                 bool ctrlEnabled = ctrlsEnabled;
+                bool ChgEnabled = false;
                 if (ctrlsEnabled)
                 {
                     tooltip = "";
@@ -79,6 +80,18 @@ namespace Wpf256
                                 tooltip = tooltip + "El texto ingresado sera formateado a Mayusculas";
                                 break;
                         }
+                        ctrl.ChgEnabled = false;
+                        ctrl.IsEnabled = ctrlEnabled;
+                        //if (ctrl.CtrEnabled & !ctrl.ChgEnabled)
+                        //{
+                        //DisNum en SOrders no tomaba el cambio en IsEnabled y no cambiaba txtStringFormat
+                        Wpf256.CustomControls.ccLblTextBox var = (Wpf256.CustomControls.ccLblTextBox)ctrl;
+                        if (var != null)
+                        {
+                            var.IsEnabledChg();
+                        }
+                        //}
+                        ChgEnabled = true;
                     }
                     if (tooltip.Length == 0)
                         tooltip = null;
@@ -90,7 +103,8 @@ namespace Wpf256
                         cbo.TargetUpdateFlag = false;
                     }
                 }
-                ctrl.IsEnabled = ctrlEnabled;
+                if (!ChgEnabled)
+                    ctrl.IsEnabled = ctrlEnabled;
                 ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
                 if (ctrlEnabled)
                     ctrEn++;

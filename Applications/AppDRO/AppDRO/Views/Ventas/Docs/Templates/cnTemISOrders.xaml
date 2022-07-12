@@ -24,6 +24,7 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="DisNum" 
             lblWidth="0" cntMargin="120,0,0,0" 
             valBinding="True" cntIsRequired="True"
+            txtStringFormatDisabled="########"
             Style="{DynamicResource genDocNumStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="PurchaseOrder" 
             Key="OC:" lblWidth="20" 

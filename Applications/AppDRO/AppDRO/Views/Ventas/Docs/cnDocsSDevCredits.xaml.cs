@@ -71,6 +71,7 @@ namespace AppDRO
             if (FacTipoID.oEntity.AccAcrID != null)
             {
                 objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
+                string BarTitle = Template.BarTitle;
                 switch (objDoc.FacTypeID)
                 {
                     case 1:
@@ -89,7 +90,10 @@ namespace AppDRO
                         Template.CntChild = "AppDRO.cnTemOSTenders,AppDRO";
                         break;
                 }
-                Template.Setup();
+                if (BarTitle != Template.BarTitle)
+                {
+                    Template.Setup();
+                }
             }
             if (String.IsNullOrEmpty(objDoc.FacTipoID))
             {

@@ -184,6 +184,13 @@ namespace Wpf256.CustomControls
             get { return ((string)base.GetValue(cboParameterProperty)); }
             set { SetValue(cboParameterProperty, value); }
         }
+        public static DependencyProperty cboSelectFirsItemProperty =
+            DependencyProperty.Register("cboSelectFirsItem", typeof(bool), typeof(dgComboBox), new PropertyMetadata(false));
+        public bool cboSelectFirsItem
+        {
+            get { return (bool)GetValue(cboSelectFirsItemProperty); }
+            set { SetValue(cboSelectFirsItemProperty, value); }
+        }
         #endregion
 
         #region Fields
@@ -352,7 +359,10 @@ namespace Wpf256.CustomControls
         private void LoadItems(List<Edl256.edComboBox> oItems, bool ctrMaxItemsCollection)
         {
             Items.Clear();
-            if (oItems.Count > 0) AddHeader();
+            if (oItems.Count > 0) 
+            {
+                AddHeader(); 
+            }
             Index = -1;
             int i = FirstItem;
             foreach (Edl256.edComboBox oEntity in oItems)
@@ -1031,6 +1041,10 @@ namespace Wpf256.CustomControls
         #region OnLostFocus
         private void OnLostFocus(object sender, RoutedEventArgs e)
         {
+            if(SelectedIndex==-1 && cboSelectFirsItem)
+            {
+                SelectedIndex = FirstItem;
+            }
             if (BaseHelper.IsNumeric(Text) & cboIsNumericSearch & cboIsPreLoaded)
             {
                 SearchByEnter();

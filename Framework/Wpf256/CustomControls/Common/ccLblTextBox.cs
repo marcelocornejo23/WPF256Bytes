@@ -129,8 +129,15 @@ namespace Wpf256.CustomControls
                 if (valBinding)
                 {
                     string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
-                    string StringFormat = txtStringFormatDisabled;
-                    if (IsEnabled) StringFormat = txtStringFormatEnabled;
+                    string StringFormat = txtStringFormatEnabled;
+                    if (!IsEnabled) 
+                    {
+                        //if (pathName == "DisNum")
+                        //{
+                        //    int a = 1;
+                        //}
+                        StringFormat = txtStringFormatDisabled; 
+                    }
                     Binding myBinding = new Binding();
                     myBinding.Path = new PropertyPath(pathName);
                     myBinding.Mode = BindingMode.TwoWay;

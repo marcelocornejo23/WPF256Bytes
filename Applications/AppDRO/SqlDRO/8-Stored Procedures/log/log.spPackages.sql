@@ -158,6 +158,24 @@ Begin
 					On y.PackID=z.PackID and y.SendID=z.SendID
 					Where y.PackID=@PackID and z.SendID is null
 
+			Update [log].[PackagesDetail]
+				Set PackID=@PackID
+				From [log].[PackagesDetail] y,
+				(Select PackID=x.PackID
+					From OpenXml (@iDoc,@XmlPath,2)
+					With (PackID int) x
+					Where x.PackID>0 and x.PackID<>@PackID) z
+				Where y.PackID=z.PackID
+
+			Update [log].[Packages]
+				Set StdID='A',UpdUser=@UserLog,UpdDate=getdate()
+				From [log].[Packages] y,
+				(Select PackID=x.PackID
+					From OpenXml (@iDoc,@XmlPath,2)
+					With (PackID int) x
+					Where x.PackID>0 and x.PackID<>@PackID) z
+				Where y.PackID=z.PackID
+
 			If @ShipTypeID=1
 				Begin
 					Declare @WorkID int=0,@PrepType int=1,@DocTypeID int=99,@Cai char(14)=''
@@ -227,14 +245,22 @@ Begin
 						(PackID,SendID)
 						Select @PackID,SendID=y.WorkID
 							From OpenXml (@iDoc,@XmlPath,2)
-								With (DocPto int,DocNum int) x
+								With (PackID int,DocPto int,DocNum int) x
 							Left Outer Join [sal].[DispatchNotes] y On x.DocPto=y.DocPto
 								and x.DocNum=y.DocNum
 							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
 								and z.SendID=y.WorkID
-							Where z.SendID is null
+							Where x.PackID=0 and z.SendID is null
 								and y.CustomerID=@EntityID and y.AgentID=@AgentID
 							Group By y.WorkID
+					Update [sal].[WorkOrders]
+						Set CarrierID=@CarrierID
+						From [sal].[WorkOrders] y,
+						(Select WorkID=a.SendID
+							From [log].[PackagesDetail] a
+							Group By a.SendID) z
+						Where y.WorkID=z.WorkID 
+							and y.CarrierID<>@CarrierID
 				End
 			If @ShipTypeID=2
 				Begin
@@ -243,29 +269,37 @@ Begin
 						Select @PackID,z.SendID From (
 							Select SendID=w.WorkID
 								From OpenXml (@iDoc,@XmlPath,2)
-									With (DocPto int,DocNum int) x
+									With (PackID int,DocPto int,DocNum int) x
 								Left Outer Join [sto].[DispatchNotes] y On x.DocPto=y.DocPto
 									and x.DocNum=y.DocNum
 								Left Outer Join [pur].[Devolutions] w On y.DocID=w.DisID
 								Left Outer Join [pur].[WorkOrdersDev] q On w.WorkID=q.WorkID
 								Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
 									and z.SendID=w.WorkID
-								Where x.DocNum>0 and z.SendID is null
+								Where x.PackID=0 and x.DocNum>0 and z.SendID is null
 									and q.SupplierID=@EntityID and q.AgentID=@AgentID
 								Group By w.WorkID
 							Union
 							Select SendID=w.WorkID
 								From OpenXml (@iDoc,@XmlPath,2)
-									With (DocID int,DocNum int) x
+									With (PackID int,DocID int,DocNum int) x
 								Left Outer Join [pur].[Devolutions] w On x.DocID=w.DocID
 								Left Outer Join [pur].[WorkOrdersDev] q On w.WorkID=q.WorkID
 								Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
 									and z.SendID=w.WorkID
-								Where x.DocID>0 and x.DocNum=0 
+								Where x.PackID=0 and x.DocID>0 and x.DocNum=0 
 									and z.SendID is null
 									and q.SupplierID=@EntityID and q.AgentID=@AgentID
 								Group By w.WorkID) z
 						Group By z.SendID
+						Update [pur].[WorkOrdersDev]
+							Set CarrierID=@CarrierID
+							From [pur].[WorkOrdersDev] y,
+							(Select WorkID=a.SendID
+								From [log].[PackagesDetail] a
+								Group By a.SendID) z
+							Where y.WorkID=z.WorkID 
+								and y.CarrierID<>@CarrierID
 				End
 			If @ShipTypeID=3
 				Begin
@@ -274,29 +308,37 @@ Begin
 						Select @PackID,z.SendID From (
 							Select SendID=w.WorkID
 								From OpenXml (@iDoc,@XmlPath,2)
-									With (DocPto int,DocNum int) x
+									With (PackID int,DocPto int,DocNum int) x
 								Left Outer Join [sto].[DispatchNotes] y On x.DocPto=y.DocPto
 									and x.DocNum=y.DocNum
 								Left Outer Join [sto].[Destructions] w On y.DocID=w.DisID
 								Left Outer Join [sto].[WorkOrdersDes] q On w.WorkID=q.WorkID
 								Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
 									and z.SendID=w.WorkID
-								Where x.DocNum>0 and z.SendID is null
+								Where x.PackID=0 and x.DocNum>0 and z.SendID is null
 									and q.SupplierID=@EntityID and q.AgentID=@AgentID
 								Group By w.WorkID
 							Union
 							Select SendID=w.WorkID
 								From OpenXml (@iDoc,@XmlPath,2)
-									With (DocID int,DocNum int) x
+									With (PackID int,DocID int,DocNum int) x
 								Left Outer Join [sto].[Destructions] w On x.DocID=w.DocID
 								Left Outer Join [sto].[WorkOrdersDes] q On w.WorkID=q.WorkID
 								Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
 									and z.SendID=w.WorkID
-								Where x.DocID>0 and x.DocNum=0 
+								Where x.PackID=0 and x.DocID>0 and x.DocNum=0 
 									and z.SendID is null
 									and q.SupplierID=@EntityID and q.AgentID=@AgentID
 								Group By w.WorkID) z
 						Group By z.SendID
+						Update [sto].[WorkOrdersDes]
+							Set CarrierID=@CarrierID
+							From [sto].[WorkOrdersDes] y,
+							(Select WorkID=a.SendID
+								From [log].[PackagesDetail] a
+								Group By a.SendID) z
+							Where y.WorkID=z.WorkID 
+								and y.CarrierID<>@CarrierID
 				End
 			If @ShipTypeID=4
 				Begin
@@ -304,16 +346,24 @@ Begin
 						(PackID,SendID)
 						Select @PackID,SendID=w.WorkID
 							From OpenXml (@iDoc,@XmlPath,2)
-								With (DocPto int,DocNum int) x
+								With (PackID int,DocPto int,DocNum int) x
 							Left Outer Join [sto].[DispatchNotes] y On x.DocPto=y.DocPto
 								and x.DocNum=y.DocNum
 							Left Outer Join [sal].[DevRejected] w On y.DocID=w.DisID
 							Left Outer Join [sal].[WorkOrdersRej] q On w.WorkID=q.WorkID
 							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
 								and z.SendID=w.WorkID
-							Where z.SendID is null
+							Where x.PackID=0 and z.SendID is null
 								and q.CustomerID=@EntityID and q.AgentID=@AgentID
 							Group By w.WorkID
+						Update [sal].[WorkOrdersRej]
+							Set CarrierID=@CarrierID
+							From [sal].[WorkOrdersRej] y,
+							(Select WorkID=a.SendID
+								From [log].[PackagesDetail] a
+								Group By a.SendID) z
+							Where y.WorkID=z.WorkID 
+								and y.CarrierID<>@CarrierID
 				End
 			If @ShipTypeID=9
 				Begin
@@ -321,10 +371,10 @@ Begin
 						(PackID,SendID)
 						Select @PackID,SendID=x.SendID
 							From OpenXml (@iDoc,@XmlPath,2)
-								With (SendID int) x
+								With (PackID int,SendID int) x
 							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
 								and z.SendID=x.SendID
-							Where z.SendID is null
+							Where x.PackID=0 and z.SendID is null
 							Group By x.SendID
 				End
 			Set @Flag=@@Rowcount
@@ -342,7 +392,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [log].[uspAddDocsPackages]
 (
@@ -589,6 +638,7 @@ Begin
 			Where a.ShipTypeID=@ShipTypeID
 				and (a.SendID=@SendID or (a.DocLet=@DocLet and a.DocPto=@DocPto and a.DocNum=@DocNum))
 				and a.StdID<>'A'
+		If @PackID is null Set @PackID=0
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

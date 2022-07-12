@@ -67,7 +67,7 @@ namespace AppDRO
                 UpdatePrices();
             }
             Reservar.Visibility = FormAction == Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
-            Facturar.Visibility = FormAction ==  Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
+            Facturar.Visibility = FormAction == Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
         }
         #endregion
 
@@ -81,11 +81,12 @@ namespace AppDRO
         #region SetQuery    /*si la busqueda tiene id resetea el estado*/
         public override void SetQuery()
         {
-            objDoc.StdID = objDoc.DocID != 0 || objDoc.WorkID != 0 || 
-                objDoc.PackID != 0 || objDoc.ShipID != 0 ||
+            objDoc.StdID = objDoc.DocID != 0 || objDoc.WorkID != 0 ||
+                objDoc.PackID != 0 || objDoc.ShipID != 0 || objDoc.DisNum != 0 ||
                 objDoc.CreDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
                 objDoc.ShipDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
                 objDoc.FacDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
+                objDoc.DisDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
                 objDoc.FacNum != 0 ? objDoc.StdID = "" : objDoc.StdID;
         }
         #endregion
@@ -120,7 +121,7 @@ namespace AppDRO
                 objDoc.CityName = oEntity.CityName;
                 _CustIvaID = oEntity.IvaID;
             }
-            else
+            if (FormAction != Wpf256.Forms.Action.Update)
             {
                 objDoc.InvTypeID = 0;
                 objDoc.FacTypeID = 0;
@@ -167,6 +168,7 @@ namespace AppDRO
                 }
             }
             objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
+            string BarTitle = Template.BarTitle;
             switch (objDoc.TemplateID)
             {
                 case 2:
@@ -185,7 +187,10 @@ namespace AppDRO
                     Template.CntChild = "AppDRO.cnTemESOrders,AppDRO";
                     break;
             }
-            Template.Setup();
+            if (BarTitle != Template.BarTitle)
+            {
+                Template.Setup();
+            }
             objDoc.PListID = FacTipoID.oEntity.PListID;
             objDoc.DecPrice = FacTipoID.oEntity.DecPrice;
             objDoc.FixPrice = FacTipoID.oEntity.FixPrice;
