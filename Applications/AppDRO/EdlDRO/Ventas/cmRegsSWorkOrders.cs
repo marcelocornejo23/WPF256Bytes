@@ -594,6 +594,8 @@ namespace EdlDRO.Ventas
         private int _invcopies;
         private int _invcopdif;
         private int _rempto;
+        private string _remcai;
+        private DateTime _remcaiexp;
         private int _invpto;
         private string _invlet;
         private bool _stopfacturas;
@@ -785,6 +787,16 @@ namespace EdlDRO.Ventas
         {
             get { return _rempto; }
             set { _rempto = value; RaisePropertyChanged("RemPto"); }
+        }
+        public string RemCai
+        {
+            get { return _remcai; }
+            set { _remcai = value; RaisePropertyChanged("RemCai"); }
+        }
+        public DateTime RemCaiExp
+        {
+            get { return _remcaiexp; }
+            set { _remcaiexp = value; RaisePropertyChanged("RemCaiExp"); }
         }
         public int InvPto
         {
@@ -1529,6 +1541,8 @@ namespace EdlDRO.Ventas
             Remito.DocTyp = "RV";
             Remito.DocLet = "R";
             Remito.DocPto = RemPto;
+            Remito.Cai = RemCai;
+            Remito.CaiExp = RemCaiExp;
             Remito.WorkID = work.WorkID;
             Remito.CustomerID = work.CustomerID;
             Remito.CustInvID = work.CustInvID;

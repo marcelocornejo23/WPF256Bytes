@@ -28,6 +28,8 @@ namespace AppDRO
         string _InvLet;
         int _InvPto;
         int _RemPto;
+        string _RemCai;
+        DateTime _RemCaiExp;
         public Edl256.enParameters _oParameters;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
@@ -66,6 +68,8 @@ namespace AppDRO
                 if (oAppDocTypR.Count > 0)
                 {
                     _RemPto = oAppDocTypR[0].DocPto;
+                    _RemCai = oAppDocTypR[0].Cai;
+                    _RemCaiExp = oAppDocTypR[0].CaiExp;
                 }
                 List<EdlERP.enAppDocTyp> oAppDocTypF = oBrl.GetList("FV", "", Wpf256.bcApplication._UserLog);
                 if (oAppDocTypF.Count > 0)
@@ -226,6 +230,8 @@ namespace AppDRO
                         objReg.InvLet = _InvLet;
                         objReg.InvPto = _InvPto;
                         objReg.RemPto = _RemPto;
+                        objReg.RemCai = _RemCai;
+                        objReg.RemCaiExp = _RemCaiExp;
                         CustomerID.UpdList(objReg.CustomerID);
                         AgentID.UpdList(objReg.AgentID);
                         WorkNum.IsEnabled = false;
@@ -681,7 +687,7 @@ namespace AppDRO
             }
             catch (Exception ex)
             {
-                throw ex;
+                Wpf256.CustomControls.TaskDialog.ShowException("HUBO ERRORES EN EL PROCESO DE IMPRESION", ex);
             }
         }
         #endregion
@@ -841,7 +847,7 @@ namespace AppDRO
             }
             catch (Exception ex)
             {
-                throw ex;
+                Wpf256.CustomControls.TaskDialog.ShowException("HUBO ERRORES EN EL PROCESO DE IMPRESION", ex);
             }
         }
         #endregion

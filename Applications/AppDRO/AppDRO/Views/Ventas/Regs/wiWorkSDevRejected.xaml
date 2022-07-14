@@ -143,23 +143,18 @@
             valWidth="250" cntMargin="30,0,0,0"
             Style="{DynamicResource wpfPrinterTrayStyle}"/>
 
-        <cc:ccButton Grid.Row="4" x:Name="btnFinalize" 
-            HorizontalAlignment="Left"
-            Content="FINALIZAR" ToolTip="Finalizar"       
-            Width="70" Margin="115,10,0,10"
-            Click="btnFinalize_Click" FontSize="9"
-            Style="{DynamicResource ButtonStyle}"/>
-        <cc:ccButton Grid.Row="4" x:Name="btnLabel" 
-            HorizontalAlignment="Left"  
-            Content="ETIQUETA" ToolTip="Imprimir Etiqueta"         
-            Width="70" Margin="195,10,0,10"
-            Click="btnLabel_Click"
-            Style="{DynamicResource ButtonStyle}"/>
         <cc:ccButton Grid.Row="4" x:Name="btnPrint" 
             HorizontalAlignment="Left"  
             Content="REIMPRIMIR" ToolTip="ReImprimir"         
-            Width="70" Margin="275,10,0,10"
+            Width="70" Margin="90,10,0,10"
             Click="btnPrint_Click" 
+            Style="{DynamicResource ButtonStyle}"/>        
+        <cc:ccButton Grid.Row="4" x:Name="btnLabel" 
+            HorizontalAlignment="Left"  
+            Content="ETIQUETA" ToolTip="Imprimir Etiqueta"         
+            Width="70" Margin="275,10,0,10"
+            Click="btnLabel_Click"
             Style="{DynamicResource ButtonStyle}"/>
+
     </Grid>
 </Window>

@@ -276,7 +276,7 @@
                             <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/> 
-                            <cc:dgTemplateColumn Header="PRECIO BASEX" Width="90" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellStyle>
                                     <Style>
                                         <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />

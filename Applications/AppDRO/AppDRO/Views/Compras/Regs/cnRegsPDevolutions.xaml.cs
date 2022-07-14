@@ -685,7 +685,7 @@ namespace AppDRO
             }
             catch (Exception exCmd)
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                Wpf256.CustomControls.TaskDialog.ShowException("HUBO ERRORES EN EL PROCESO DE IMPRESION", exCmd);
             }
         }
         #endregion

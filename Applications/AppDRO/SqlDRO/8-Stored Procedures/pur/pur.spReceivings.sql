@@ -75,7 +75,7 @@ Begin
 					With (ProductID int,BatchID int,
 						Batch varchar(20),ExpDate char(4)) x
 					Left Outer Join [pro].[Products] y On x.ProductID=y.ProductID
-					Left Outer Join [pro].[Batchs] z On x.ProductID=y.ProductID
+					Left Outer Join [pro].[Batchs] z On x.ProductID=z.ProductID
 						and x.Batch=z.Batch and x.ExpDate=z.ExpDate
 						and z.Active=1
 					Where x.BatchID=0 and z.BatchID is null

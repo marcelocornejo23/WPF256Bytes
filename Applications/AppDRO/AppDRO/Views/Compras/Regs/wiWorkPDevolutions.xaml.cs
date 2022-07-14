@@ -45,23 +45,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region btnFinalize_Click
-        private void btnFinalize_Click(object sender, RoutedEventArgs e)
-        {
-            if (objReg.Package.PackID == 0)
-            {
-                if (Wpf256.CustomControls.TaskDialog.ShowPassword(cnReg, "DEBE GENERAR LA ETIQUETA DE DESPACHO", "INGRESE SU PASSWORD PARA CANCELAR EL PROCESO", true))
-                {
-                    this.Close();
-                }
-            }
-            else
-            {
-                this.Close();
-            }
-        }
-        #endregion
-
         #region bntLabel_Click
         private void btnLabel_Click(object sender, RoutedEventArgs e)
         {

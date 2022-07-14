@@ -231,12 +231,12 @@ namespace AppDRO
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "GuiaFecha", MaxLength = 8, Format = "D" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "Reingresos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CompCantidad", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "CompCantidad", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
                     }
                     else
                     {
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "cajas", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "remitos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "remitos", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
                     }
                 }
                 int i = 0;

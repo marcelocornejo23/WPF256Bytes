@@ -39,6 +39,7 @@ namespace BrlERP
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cai = dr["Cai"].ToString().Trim();
+                    oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
                     oEntities.Add(oEntity);
                 }
             }
