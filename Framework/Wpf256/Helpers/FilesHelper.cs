@@ -617,6 +617,7 @@ namespace Wpf256
     #region XlsFileHelper
     public class XlsFileHelper
     {
+        #region WriteReportToXLS
         public static string WriteReportToXLS(CrystalDecisions.CrystalReports.Engine.ReportClass oCR,
             string PathFolder, string FileName, string Extension = "XLS",
             string DateFolderType = "", string DateFileType = "", string DateFolder = "")
@@ -637,11 +638,7 @@ namespace Wpf256
             }
             return pathFile;
         }
-
-        public static void WriteDataTableToXLS(DataTable dt,
-            string PathFolder, string FileName, bool FileTime = true)
-        {
-        }
+        #endregion
 
         #region Create
         public static bool Create(string Folder, string File,
@@ -685,6 +682,69 @@ namespace Wpf256
                 throw ex;
             }
             return RetVal;
+        }
+        #endregion
+
+        #region WriteDataTableToXLS
+        public static string WriteDataTableToXLS(DataTable DataTable,
+            string PathFolder, string FileName, string Extension = "XLS",
+            string DateFolderType = "", string DateFileType = "", string DateFolder = "")
+        {
+            string pathFile = "";
+            try
+            {
+                string[] PathFile = FilesHelper.SetFile(PathFolder, FileName, Extension, DateFolderType, DateFileType, DateFolder);
+                string pathFolder = PathFile[0];
+                pathFile = PathFile[0] + PathFile[1];
+                if (!Directory.Exists(pathFolder))
+                    Directory.CreateDirectory(pathFolder);
+                int ColumnsCount;
+
+                if (DataTable == null || (ColumnsCount = DataTable.Columns.Count) == 0)
+                    throw new Exception("ExportToExcel: Null or empty input table!\n");
+
+                // load excel, and create a new workbook
+                Microsoft.Office.Interop.Excel.Application Excel = new Microsoft.Office.Interop.Excel.Application();
+                Excel.Workbooks.Add();
+
+                // single worksheet
+                Microsoft.Office.Interop.Excel._Worksheet Worksheet = Excel.ActiveSheet;
+
+                object[] Header = new object[ColumnsCount];
+
+                // column headings               
+                for (int i = 0; i < ColumnsCount; i++)
+                    Header[i] = DataTable.Columns[i].ColumnName;
+
+                Microsoft.Office.Interop.Excel.Range HeaderRange = Worksheet.get_Range((Microsoft.Office.Interop.Excel.Range)(Worksheet.Cells[1, 1]), (Microsoft.Office.Interop.Excel.Range)(Worksheet.Cells[1, ColumnsCount]));
+                HeaderRange.Value = Header;
+                HeaderRange.Interior.Color = System.Drawing.ColorTranslator.ToOle(System.Drawing.Color.LightGray);
+                HeaderRange.Font.Bold = true;
+
+                // DataCells
+                int RowsCount = DataTable.Rows.Count;
+                object[,] Cells = new object[RowsCount, ColumnsCount];
+
+                for (int j = 0; j < RowsCount; j++)
+                    for (int i = 0; i < ColumnsCount; i++)
+                        Cells[j, i] = DataTable.Rows[j][i];
+
+                Worksheet.get_Range((Microsoft.Office.Interop.Excel.Range)(Worksheet.Cells[2, 1]), (Microsoft.Office.Interop.Excel.Range)(Worksheet.Cells[RowsCount + 1, ColumnsCount])).Value = Cells;
+                try
+                {
+                    Worksheet.SaveAs(pathFile);
+                    Excel.Quit();
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return pathFile;
         }
         #endregion
     }

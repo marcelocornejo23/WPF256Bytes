@@ -367,7 +367,7 @@ namespace AppDRO
                 }
                 if (objSum.FileXls)
                 {
-                    string XlsFile = Wpf256.XlsFileHelper.WriteReportToXLS(oCR, objSum.Folder, FileName, "XLS",
+                    string XlsFile = Wpf256.XlsFileHelper.WriteDataTableToXLS(oDT, objSum.Folder, FileName, "XLS",
                         DateFolderType, DateFileType);
                     Attachments.Add(XlsFile);
                 }

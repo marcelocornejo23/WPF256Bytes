@@ -233,7 +233,7 @@ namespace Wpf256
                                 }
                                 if (obj.FileXLS)
                                 {
-                                    string XlsFile = XlsFileHelper.WriteReportToXLS(oCR, obj.Folder, obj.FileName, "XLS",
+                                    string XlsFile = XlsFileHelper.WriteDataTableToXLS(oDT, obj.Folder, obj.FileName, "XLS",
                                         DateFolderType, DateFileType);
                                     Attachments.Add(XlsFile);
                                 }
