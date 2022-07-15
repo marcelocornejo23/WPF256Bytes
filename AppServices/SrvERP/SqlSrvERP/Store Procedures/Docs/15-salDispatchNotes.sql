@@ -181,6 +181,36 @@ Begin
 				Left Outer Join [256DRO].[snt].[Agents] c On a.AgentID=c.AgentID
 				Where a.AgentID>0 and b.AgentID is null and c.AgentID is not null
 				Group By a.CustomerID,a.AgentID
+
+			Update [256DRO].[sal].[DispatchNotes] 
+				Set FacItemID=2 Where DocID=71104
+
+			Set Identity_Insert [256DRO].[sal].[WorkOrders] On
+			Insert Into [256DRO].[sal].[WorkOrders]
+				(WorkID,InvTypeID,FacTypeID,FacItemID,
+					CustomerID,AgentID,CarrierID,
+					PrepType,ColdType,Priority,
+					PackID,ShipID,ShipDate,
+					PrnNum,PrnUser,PrnDate,PreUser,PreDate,
+					UpdUser,UpdDate,CreUser,CreDate)
+				Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
+					a.CustomerID,a.AgentID,CarrierID=b.SCarrierID,
+					b.PreType,b.ColType,b.Priority,
+					b.SPackID,b.ShipID,c.UpdDate,
+					b.PrnID,b.PrnUser,b.PrnDate,b.PreUser,b.PreDate,
+					b.UpdUser,b.UpdDate,b.ProUser,b.ProDate
+					From [256DRO].[sal].[DispatchNotes] a
+					Left Outer Join [ERPBosch].[Sales].[JobOrders] b On a.WorkID=b.JobID
+					Left Outer Join [ERPBosch].[Logistics].[Shipments] c On b.ShipID=c.ShipID
+					Left Outer Join [256DRO].[sal].[WorkOrders] z On a.WorkID=z.WorkID
+					Where a.WorkID>0 and z.WorkID is null and b.JobID is not null
+					Group By a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
+						a.CustomerID,a.AgentID,b.SCarrierID,
+						b.PreType,b.ColType,b.Priority,
+						b.SPackID,b.ShipID,c.UpdDate,
+						b.PrnID,b.PrnUser,b.PrnDate,b.PreUser,b.PreDate,
+						b.UpdUser,b.UpdDate,b.ProUser,b.ProDate
+			Set Identity_Insert [256DRO].[sal].[WorkOrders] Off
 		Commit Transaction
 	End Try
 	Begin Catch

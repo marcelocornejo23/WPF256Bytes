@@ -32,8 +32,50 @@ Begin
 End
 GO
 
+Drop Trigger [snt].[fiTransacInf]
+GO
 
 Exec [256SRV].[snt].[uspUpdFromSntTransactions] 'MC'
+GO
+
+CREATE OR ALTER Trigger [snt].[fiTransacInf] On [snt].[TransacInf] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
+		Declare @WRetDevID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev') -- DEV.VTA
+		Update [sto].[Transactions]	
+			Set TransNum=z.TransNum,
+				WarehID=case when z.Doc='IC' or z.Doc='IN' then @WStoManID
+					when z.Doc='ID' then @WRetDevID else y.WarehID end
+			From [sto].[Transactions] y,
+			(Select i.Doc,i.DocID,i.SerialID,i.TransNum
+				From Inserted i
+				Where i.TransNum>0 and i.ErrMsg='' and i.State='') z
+			Where y.DocTyp=z.Doc and y.DocTypID=z.DocID
+				and y.SerialID=z.SerialID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
+Declare @WRetDevID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev') -- DEV.VTA
+Update [sto].[Transactions]	
+	Set TransNum=z.TransNum,
+		WarehID=case when z.Doc='IC' or z.Doc='IN' then @WStoManID
+			when z.Doc='ID' then @WRetDevID else y.WarehID end
+	From [sto].[Transactions] y,
+	(Select i.Doc,i.DocID,i.SerialID,i.TransNum
+		From [256DRO].[snt].[TransacInf] i
+		Where i.TransNum>0 and i.ErrMsg='' and i.State='') z
+	Where y.DocTyp=z.Doc and y.DocTypID=z.DocID
+		and y.SerialID=z.SerialID
 GO
 
 Update pro.Products
@@ -45,3 +87,12 @@ Update pro.Products
 		left outer join sto.productstock b on a.productid=b.productid
 		where b.QtyDisp>0)
 GO
+
+Select * From [256DRO].[sto].[ProdExpBatchs] Where QtySAdj<>0
+Update [256DRO].[sto].[ProdExpBatchs] Set QtySAdj=0 Where QtySAdj<>0
+GO
+
+Select * From [256DRO].[sto].[ProdExpBatchs] Where WStoMan<0
+Update [256DRO].[sto].[ProdExpBatchs] Set QtySAdj=WStoMan Where WStoMan<0
+GO
+

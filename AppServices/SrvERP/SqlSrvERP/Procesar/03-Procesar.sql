@@ -262,3 +262,48 @@ Insert Into [256DRO].[sto].[IncomesManagement]
 		Where b.State<>'A' and a.Control=0 and c.Controlled=0
 			and a.QtyIng=0
 GO
+
+Declare @OrdWorkID int,@SalWorkID int,@WorWorkID int
+Select Top 1 @OrdWorkID=WorkID From [256DRO].[sal].[Orders] Order By WorkID Desc
+Select Top 1 @SalWorkID=WorkID From [256DRO].[sal].[DispatchNotes] Order By WorkID Desc
+Select Top 1 @WorWorkID=WorkID From [256DRO].[sal].[WorkOrders] Order By WorkID Desc
+Select @OrdWorkID,@SalWorkID,@WorWorkID
+DBCC CHECKIDENT ('[256DRO].[sal].[WorkOrders]', RESEED, 110001)
+GO
+
+Update [256DRO].[snt].[Agents] Set Enabled=1,Active=1 Where AgentID In 
+(Select a.AgentID From [256DRO].[sal].[Orders] a
+	Left Outer Join [256DRO].[snt].[Agents] b On a.AgentID=b.AgentID
+	Where a.CreDate>'20220101' and (b.Active=0 or b.Enabled=0)
+	Group By a.AgentID)
+GO
+Update [256DRO].[snt].[Agents] Set Enabled=1,Active=1 Where AgentID In 
+(Select a.AgentID From [256DRO].[pur].[Receivings] a
+	Left Outer Join [256DRO].[snt].[Agents] b On a.AgentID=b.AgentID
+	Where a.CreDate>'20220101' and (b.Active=0 or b.Enabled=0)
+	Group By a.AgentID)
+GO
+
+Update [256DRO].[pur].[Receivings] Set SupplierID=11102,SuppPayID=11102 Where SupplierID=484
+Update [256DRO].[pur].[DevOrders] Set SupplierID=11102 Where SupplierID=484
+GO
+
+Insert Into [256DRO].[pur].[LaboratoriesSupp]
+	(SupplierID,LaboratoryID,SuppPayID,Active)
+	Select a.SupplierID,c.LaboratoryID,a.SuppPayID,Active=1
+	From [256DRO].[pur].[Receivings] a
+	Left Outer Join [256DRO].[pur].[ReceivingsDetail] b On a.DocID=b.DocID
+	Left Outer Join [256DRO].[pro].[Products] c On b.ProductID=c.ProductID
+	Left Outer Join [256DRO].[pur].[LaboratoriesSupp] d On a.SupplierID=d.SupplierID
+		and c.LaboratoryID=d.LaboratoryID
+	Where d.LaboratoryID is null 
+	Group By a.SupplierID,c.LaboratoryID,a.SuppPayID
+GO
+
+Update [256DRO].[pro].[Products] Set Serialized=1,SNTInf=1
+	From [256DRO].[pro].[Products] y,
+	(Select b.ProductID From [ERPBosch].[products].[Products] a
+		Left Outer Join [256DRO].[pro].[Products] b On b.ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID)
+		Where a.InfAnmat=1 and b.SNTInf=0 and a.active=1) z
+	Where y.ProductID=z.ProductID
+GO

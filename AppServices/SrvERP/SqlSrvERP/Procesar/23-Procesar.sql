@@ -1,4 +1,8 @@
-﻿Exec [256SRV].[log].[uspUpdFromErpCarriers] 'MC'
+﻿Update [256DRO].[log].[Carriers] Set ShipTxtHeader=1,ShipTxtSeparator=';' 
+	Where CarrierID=29
+GO
+
+Exec [256SRV].[log].[uspUpdFromErpCarriers] 'MC'
 Exec [256SRV].[log].[uspUpdFromErpCarrierZones] 'MC'
 Exec [256SRV].[log].[uspUpdFromErpDeliveryPerson] 'MC'
 Exec [256SRV].[log].[uspUpdFromErpCarrierCoverage] 'MC'
@@ -60,3 +64,15 @@ GO
 --		Left Outer Join [256DRO].[pro].[Products] b On b.ProductID=[256SRV].[erp].[ufnGetProductID](a.ART)
 --		Where a.LIS in (1,2,3) and b.ProductID is not null
 --GO
+
+Select carrierid,name,ShipFileEmail,ShipFileEsp,ShipFilePdf,ShipFileTxt,ShipFileXls 
+From [256DRO].[log].[Carriers] Where ShipFileEmail<>''
+GO
+
+Update [256DRO].[log].[Carriers] Set ShipFileEmail='marcelo.cornejo@256bytes.com.ar' Where CarrierID=29
+Update [256DRO].[log].[Carriers] Set ShipFileEmail='marcelo.cornejo@256bytes.com.ar' Where CarrierID=36
+GO
+Update [256DRO].[log].[Carriers] Set ShipFileEmail='logistica@drogueriabosch.com.ar;EChibotta@correoargentino.com.ar;MMoresco@correoargentino.com.ar' Where CarrierID=29
+Update [256DRO].[log].[Carriers] Set ShipFileEmail='gerenciacomercial@servijursrl.com.ar;carolina.garetto@drogueriabosch.com.ar;julian.rodriguez@drogueriabosch.com.ar' Where CarrierID=36
+GO
+

@@ -40,15 +40,17 @@ Begin
 End
 GO
 
-Create Or Alter Function [erp].[ufnGetSupplierID](@ERPSupplierID int)
+Create or Alter Function [erp].[ufnGetSupplierID](@ERPSupplierID int)
 Returns Int
 As
 Begin
 	Declare @RetVal int=case when @ERPSupplierID=10040 then 470
+		when @ERPSupplierID=484 then 11102
 		else @ERPSupplierID end
 	Return @RetVal 
 End
 GO
+
 
 Create Or Alter Function [erp].[ufnGetWarehID](@SDepID int)
 Returns Int
