@@ -109,7 +109,7 @@
                 BarTitle="    A G E N T E  S A N I TA R I O  V E N T A S"   
                 CntMain="AppDRO.cnEntSAgentReg,AppDRO"     
                 CntChild="AppDRO.cnEntSAgentDet,AppDRO"   
-                Visibility="Visible"
+                Visibility="Visible" 
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander Grid.Column="0" x:Name="Suppliers" 
                 IsEntity="True" Height="75" InitEnabled="True" 

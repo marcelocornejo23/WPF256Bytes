@@ -1,7 +1,7 @@
 ﻿Create Or Alter View [snt].[vReceivings]
 As
 	Select a.DocID,a.DocDate,a.RemLet,a.RemPto,a.RemNum,
-		a.InvLet,a.InvPto,a.InvNum,
+		a.InvLet,a.InvPto,a.InvNum,a.InvTypeID,
 		EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
 		a.AgentID,AgentName=isnull(c.Name,''),
 		Gln=isnull(c.Gln,''),Cuit=isnull(c.Cuit,''),
@@ -16,7 +16,7 @@ GO
 
 Create Or Alter View [snt].[vDispatchNotes]
 As
-	Select a.DocID,a.DocDate,a.WorkID,
+	Select a.DocID,a.DocDate,a.WorkID,a.InvTypeID,
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
@@ -33,7 +33,7 @@ GO
 
 Create Or Alter View [snt].[vInvoices]
 As
-	Select a.DocID,a.DocDate,a.WorkID,
+	Select a.DocID,a.DocDate,a.WorkID,a.InvTypeID,
 		RemLet='',RemPto=0,RemNum=0,
 		InvLet=a.DocLet,InvPto=a.DocPto,InvNum=a.DocNum,
 		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
@@ -52,7 +52,7 @@ Create Or Alter View [snt].[vPDevolutions]
 As
 	Select a.DocID,a.DocDate,a.WorkID,RemLet=isnull(c.DocLet,''),
 		RemPto=isnull(c.DocPto,0),RemNum=isnull(c.DocNum,0),
-		InvLet='',InvPto=0,InvNum=0,
+		InvLet='',InvPto=0,InvNum=0,a.StockID,
 		EntityID=b.SupplierID,EntityName=isnull(d.Name,''),
 		b.AgentID,AgentName=isnull(e.Name,''),
 		Gln=isnull(e.Gln,''),Cuit=isnull(e.Cuit,''),
@@ -70,7 +70,7 @@ GO
 
 Create Or Alter View [snt].[vSDevolutions]
 As
-	Select a.DocID,a.DocDate,
+	Select a.DocID,a.DocDate,a.StockID,a.WorkID,
 		RemLet=case when f.DevLet='R' then f.DevLet else '' end,
 		RemPto=case when f.DevLet='R' then f.DevPto else 0 end,
 		RemNum=case when f.DevLet='R' then f.DevNum else 0 end,
@@ -90,14 +90,16 @@ As
 		Left Outer Join [sal].[vDevOrders] f On b.OrdID=f.DocID
 		Left Outer Join [snt].[vEvents] z On a.EventTypeID=z.EventTypeID
 			and z.ATypeTID=4 and z.ATypeSID=e.ATypeID
-		Group By a.DocID,a.DocDate,f.DevLet,f.DevPto,f.DevNum,
+		Group By a.DocID,a.DocDate,a.StockID,a.WorkID,
+			f.DevLet,f.DevPto,f.DevNum,
 			c.CustomerID,d.Name,c.AgentID,e.Name,e.ATypeID,
 			e.Gln,e.Cuit,z.EventID,z.EventName,z.EventType
 GO
 
 Create Or Alter View [snt].[vDestructions]
 As
-	Select a.DocID,a.DocDate,a.WorkID,RemLet=isnull(c.DocLet,''),
+	Select a.DocID,a.DocDate,a.WorkID,a.StockID,
+		RemLet=isnull(c.DocLet,''),
 		RemPto=isnull(c.DocPto,0),RemNum=isnull(c.DocNum,0),
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=0,EntityName='',
@@ -112,7 +114,7 @@ GO
 
 Create Or Alter View [snt].[vLosses]
 As
-	Select a.DocID,a.DocDate,
+	Select a.DocID,a.DocDate,a.StockID,
 		RemLet='',RemPto=0,RemNum=0,
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=0,EntityName='',

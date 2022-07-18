@@ -64,7 +64,7 @@ namespace AppDRO
                 }
                 UpdatePrices();
             }
-            if (FormAction != Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 objDoc.InvTypeID = 0;
                 objDoc.FacTypeID = 0;

@@ -125,6 +125,7 @@ Return
 		a.InvTypeID,InvTypeName=isnull(c.Name,''),
 		a.CarrierID,CarrierName=isnull(d.Name,''),
 		a.AgentID,AgentName=isnull(e.Name,''),
+		AgentGln=isnull(e.Gln,''),AgentAddress=isnull(e.Address,''),
 		AgentProvCode=isnull(e.ProvCode,''),AgentCityName=isnull(e.CityName,''),
 		a.StockID,StockName=isnull(f.Name,''),
 		CusPriority=x.Priority,
@@ -159,7 +160,7 @@ Return
 			and a.WorkID Not In (Select WorkID From [sal].[WorkOrdersInProcess])
 			and rn=1
 		Group By a.WorkID,a.CustomerID,b.Name,a.InvTypeID,c.Name,
-			a.CarrierID,d.Name,a.AgentID,e.Name,e.ProvCode,e.CityName,
+			a.CarrierID,d.Name,a.AgentID,e.Name,e.Gln,e.Address,e.ProvCode,e.CityName,
 			a.StockID,f.Name,x.Priority,
 			a.FacTypeID,a.FacItemID,a.CreUser,a.CreDate,
 			y.PrnNum,y.PrnUser,y.PrnDate,y.PreUser,y.PreDate,

@@ -218,7 +218,6 @@ namespace Wpf256.CustomControls
         public List<Edl256.edComboBox> _oItems = new List<Edl256.edComboBox>();
         private bool IsDropDownOpened = false;
 
-        public bool IsDeviceKeyPressEnabled = false;
         public bool DeviceKeyPressOnly = false;
         private DateTime IniTextChangeTime;
         private DateTime EndTextChangeTime;
@@ -424,7 +423,7 @@ namespace Wpf256.CustomControls
         #region TextBoxBase_TextChanged
         private void TextBoxBase_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (IsDeviceKeyPressEnabled)
+            if (cboIsDeviceKeyPressEnabled)
             {
                 HumanKeyPress = false;
                 int Length = Text.Length;
@@ -441,7 +440,8 @@ namespace Wpf256.CustomControls
                         int MilliSeconds = (EndTextChangeTime - IniTextChangeTime).Milliseconds;
                         if (MilliSeconds >= bcApplication.MilliSecondHumanKeyPress)
                         {
-                            HumanKeyPress = true;
+                            //DEJO QUE SIEMPRE SEA FALSO PORQUE SINO NO ME LEE BIEN LAS SERIES
+                            //HumanKeyPress = true;
                             EvaluateTextChange = false;
                         }
                     }
@@ -587,7 +587,13 @@ namespace Wpf256.CustomControls
         #region OnGotFocus
         private void OnGotFocus(object sender, RoutedEventArgs e)
         {
-            InSearching = false;
+            //var txt = (TextBox)this.Template.FindName("PART_EditableTextBox", this);
+            //if (txt != null)
+            //{
+            //    txt.CharacterCasing = CharacterCasing.Upper;
+            //}
+
+                InSearching = false;
             GetValueDisplayPath();
             IsDropDownOpen = false;
             if (ucParent == null)
@@ -768,8 +774,10 @@ namespace Wpf256.CustomControls
 
         #region OnKeyUp
         public Key KeyPostSearch;
+
         private void OnKeyUp(object sender, KeyEventArgs e)
         {
+            #region Inicializar
             LastKey = e.Key;
             if (e.Key == Key.Escape)
             {
@@ -791,6 +799,7 @@ namespace Wpf256.CustomControls
             }
             eKey = e;
             bool IsNumeric = Text == null ? false : BaseHelper.IsNumeric(Text.ToString().Trim());
+            #endregion
 
             #region Search
             if (!SearchByNumeric)
@@ -811,7 +820,9 @@ namespace Wpf256.CustomControls
                                 if (e.Key != System.Windows.Input.Key.Down & e.Key != System.Windows.Input.Key.Up)
                                     IsDropDownOpen = false;
                             }
-                            if ((e.Key == System.Windows.Input.Key.Enter & SearchByNumeric) || (((!InSearching & Text.ToString().Trim().Length >= cboMinLengthToSearch) || Text.ToString().Trim().Length == cboMinLengthToSearch) & HumanKeyPress & !SearchByNumeric))
+                            if ((e.Key == System.Windows.Input.Key.Enter & SearchByNumeric) || 
+                                (((!InSearching & Text.ToString().Trim().Length >= cboMinLengthToSearch) || 
+                                Text.ToString().Trim().Length == cboMinLengthToSearch) & HumanKeyPress & !SearchByNumeric))
                             {
                                 int lengthText = Text.ToString().Trim().Length;
                                 int lengthPreviewSearch = TextEnterSearch.Length;
@@ -1041,7 +1052,7 @@ namespace Wpf256.CustomControls
         #region OnLostFocus
         private void OnLostFocus(object sender, RoutedEventArgs e)
         {
-            if(SelectedIndex==-1 && cboSelectFirsItem)
+            if (SelectedIndex==-1 && cboSelectFirsItem)
             {
                 SelectedIndex = FirstItem;
             }
@@ -1155,6 +1166,7 @@ namespace Wpf256.CustomControls
         #region ExecGetList
         private void ExecGetList()
         {
+            string toto = SearchText;
             IsDoubleClickEnabled = true;
             GetList();
             //LO AGREGE PARA CBOWAREHOUSES Y CBOBATCHS

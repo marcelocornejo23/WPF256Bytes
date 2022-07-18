@@ -28,7 +28,6 @@
             Key="Nombre / Razón Social:" cntTabOrder="3" cntMargin="105,0,0,0"
             cntIsGridQuery="true" txtMaxLength="40"    
             valWidth="255" txtCharacterCasing="Upper" 
-            cntIsRequired="true"     
             valBinding="True"      
             Style="{DynamicResource LbhTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="AddressStreet" 

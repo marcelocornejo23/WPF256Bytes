@@ -141,6 +141,8 @@ namespace EdlDRO.Ventas
         private string _invtypename;
         private string _customername;
         private string _agentname;
+        private string _agentgln;
+        private string _agentaddress;
         private string _agentprovcode;
         private string _agentcityname;
         private string _carriername;
@@ -159,6 +161,16 @@ namespace EdlDRO.Ventas
         {
             get { return _agentname; }
             set { _agentname = value; RaisePropertyChanged("AgentName"); }
+        }
+        public string AgentGln
+        {
+            get { return _agentgln; }
+            set { _agentgln = value; RaisePropertyChanged("AgentGln"); }
+        }
+        public string AgentAddress
+        {
+            get { return _agentaddress; }
+            set { _agentaddress = value; RaisePropertyChanged("AgentAddress"); }
         }
         public string AgentCityName
         {

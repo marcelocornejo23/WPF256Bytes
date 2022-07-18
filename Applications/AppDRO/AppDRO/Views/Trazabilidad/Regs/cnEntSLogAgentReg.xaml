@@ -17,7 +17,7 @@
         </Grid.RowDefinitions>
         <local:ccCboRegSAgents Grid.Row="1" x:Name="AgentID" 
             cntTabOrder="1"
-            valBinding="true" cntIsRequired="true" cntIsGridQuery="true" 
+            valBinding="true"
             valWidth="330" cntMargin="0,0,10,0" 
             Style="{DynamicResource genAgentStyle}"/>
     </Grid>

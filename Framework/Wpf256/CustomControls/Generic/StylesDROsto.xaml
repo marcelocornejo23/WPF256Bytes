@@ -232,6 +232,7 @@
         <Setter Property="cboIsNumericSearch" Value="true"/>
         <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
         <Setter Property="cboIsEnterSearch" Value="True"/>
+        <Setter Property="cboIsDeviceKeyPressEnabled" Value="True"/>
         <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>

@@ -208,7 +208,8 @@ namespace AppDRO
                 {
                     dtc.AdddtComprobanteRow(item.WorkID, item.PrnNum, item.PrnDate,
                         item.InvTypeID, item.InvTypeName, item.StockName,
-                        item.CustomerID, item.CustomerName, item.AgentName,
+                        item.CustomerID, item.CustomerName, item.AgentName, 
+                        item.AgentGln, item.AgentAddress,
                         item.AgentProvCode, item.AgentCityName, item.CarrierName);
                 }
 

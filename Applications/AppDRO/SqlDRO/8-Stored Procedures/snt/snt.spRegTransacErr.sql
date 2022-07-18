@@ -11,7 +11,7 @@ As
 Begin
 	Begin Try
 		Select *
-			From [snt].[vTransacInfDet]
+			From [snt].[vTransacInfDer]
 			Where State=@State and ErrMsg<>''
 				and (@Doc='  ' or Doc=@Doc)
 				and (@DocPto=0 or DocPto=@DocPto)

@@ -11,14 +11,14 @@ namespace BrlDRO.Trazabilidad
     public class brRegTransacErr
     {
         #region GetData
-        public void GetData(EdlDRO.Trazabilidad.rgTransacErr obj, string UserLog)
+        public void GetData(EdlDRO.Trazabilidad.rgTransacErr objReg, string UserLog)
         {
             try
             {
                 DalDRO.Trazabilidad.daRegTransacErr oDal = new DalDRO.Trazabilidad.daRegTransacErr();
-                DataTable dt = oDal.GetData(obj.FindType, obj.Doc, obj.DocPto, obj.DocNum,
-                    obj.SAgentID, obj.PAgentID, obj.ProductID, obj.SerialID, 
-                    obj.TransNum, obj.ErrorID, UserLog);
+                DataTable dt = oDal.GetData(objReg.FindType, objReg.Doc, objReg.DocPto, objReg.DocNum,
+                    objReg.SAgentID, objReg.PAgentID, objReg.ProductID, objReg.SerialID,
+                    objReg.TransNum, objReg.ErrorID, UserLog);
                 Edl256.FullObservableCollection<SntDRO.dgTransmission> oEntities = new Edl256.FullObservableCollection<SntDRO.dgTransmission>();
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -55,8 +55,12 @@ namespace BrlDRO.Trazabilidad
                         oEntity.gln_destino = dr["GLN"].ToString().Trim();
                         oEntity.cuit_destino = dr["CUIT"].ToString().Trim();
                     }
-                    oEntity.n_remito = dr["n_remito"].ToString().Trim();
-                    oEntity.n_factura = dr["n_factura"].ToString().Trim();
+                    oEntity.n_remito = dr["RemLet"].ToString().Trim() == "" ? "" : dr["RemLet"].ToString().Trim() +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]), 5) +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]), 8);
+                    oEntity.n_factura = dr["InvLet"].ToString().Trim() == "" ? "" : dr["InvLet"].ToString().Trim() +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]), 5) +
+                        Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]), 8);
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
                     oEntity.gtin = dr["GTIN"].ToString().Trim();
                     oEntity.numero_serial = dr["numero_serial"].ToString().Trim();
@@ -67,7 +71,7 @@ namespace BrlDRO.Trazabilidad
                     oEntity.vencimiento = dr["vencimiento"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
-                obj.Detail.AddRange(oEntities.OrderBy(x => x.DocDate).ThenBy(x => x.Doc).
+                objReg.Detail.AddRange(oEntities.OrderBy(x => x.DocDate).ThenBy(x => x.Doc).
                     ThenBy(x => x.DocPto).ThenBy(x => x.DocNum).ThenBy(x => x.ProductName).
                     ThenBy(x => x.gtin).ThenBy(x => x.numero_serial));
             }

@@ -51,6 +51,8 @@ namespace BrlDRO.Ventas
                         oWorkOrder.InvTypeName = dr["InvTypeName"].ToString().Trim();
                         oWorkOrder.CustomerName = dr["CustomerName"].ToString().Trim();
                         oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
+                        oWorkOrder.AgentGln = dr["AgentGln"].ToString().Trim();
+                        oWorkOrder.AgentAddress = dr["AgentAddress"].ToString().Trim();
                         oWorkOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                         oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
                         oWorkOrder.CarrierName = dr["CarrierName"].ToString().Trim();

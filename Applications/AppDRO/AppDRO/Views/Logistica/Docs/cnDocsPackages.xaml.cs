@@ -131,8 +131,8 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 objDoc.CarrierName = CarrierID.oEntity.CarrierName;
-                objDoc.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
-                objDoc.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
+                //objDoc.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
+                //objDoc.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
                 objDoc.CarrierZoneID = CarrierID.oEntity.CarrierZoneID;
                 objDoc.CarrierZoneName = CarrierID.oEntity.CarrierZoneName;
             }
