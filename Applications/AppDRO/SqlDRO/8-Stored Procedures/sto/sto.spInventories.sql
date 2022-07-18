@@ -52,7 +52,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sto].[uspUpdDocsInventoriesDetail]
+Create or Alter Procedure [sto].[uspUpdDocsInventoriesDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)

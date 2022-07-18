@@ -294,6 +294,25 @@ namespace AppDRO
         }
         #endregion
 
+        #region ValidEdit
+        public override string ValidEdit()
+        {
+            string RetVal = "";
+            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+            if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+            switch (obj.StdID)
+            {
+                case "A":
+                    RetVal = "El Comprobante se encuentra Anulado";
+                    break;
+                //case "X":
+                //    RetVal = "El Comprobante no se encuentra Pendiente";
+                //    break;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region ValidDuplicate
         public override string ValidDuplicate()
         {

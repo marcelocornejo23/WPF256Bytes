@@ -131,7 +131,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [log].[uspUpdDocsPackagesDetail]
+Create or Alter  Procedure [log].[uspUpdDocsPackagesDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@PackID int,@UserLog varchar(20)
@@ -217,12 +217,24 @@ Begin
 							Select @InvTypeID=InvTypeID,@FacTypeID=FacTypeID,@FacItemID=FacItemID
 								From [sal].[WorkOrders] Where WorkID=@WorkID
 						End
+					--Update [sal].[Orders]
+					--	Set AgentID=@AgentID,CarrierID=@CarrierID
+					--	From [sal].[Orders] 
+					--	Where WorkID In (Select SendID From [log].[PackagesDetail]
+					--		Where PackID=@PackID) and
+					--		(AgentID<>@AgentID or CarrierID<>@CarrierID)
 					Update [sal].[Orders]
-						Set AgentID=@AgentID,CarrierID=@CarrierID
+						Set CarrierID=@CarrierID
 						From [sal].[Orders] 
 						Where WorkID In (Select SendID From [log].[PackagesDetail]
-							Where PackID=@PackID) and
-							(AgentID<>@AgentID or CarrierID<>@CarrierID)
+							Where PackID=@PackID) and CarrierID<>@CarrierID
+					Update [sal].[DispatchNotes] Set WorkID=@WorkID
+						From [sal].[DispatchNotes] y,
+						(Select DocPto=x.DocPto,DocNum=x.DocNum
+							FROM OpenXml (@iDoc,@XmlPath,2)
+								With (DocPto int,DocNum int) x) z
+						Where y.DocPto=z.DocPto and y.DocNum=z.DocNum
+							and y.WorkID=0
 					Update [sal].[DispatchNotes]
 						Set AgentID=@AgentID
 						From [sal].[DispatchNotes] 
@@ -252,6 +264,7 @@ Begin
 								and z.SendID=y.WorkID
 							Where x.PackID=0 and z.SendID is null
 								and y.CustomerID=@EntityID and y.AgentID=@AgentID
+								and y.WorkID>0
 							Group By y.WorkID
 					Update [sal].[WorkOrders]
 						Set CarrierID=@CarrierID
@@ -392,6 +405,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [log].[uspAddDocsPackages]
 (
@@ -622,7 +636,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [log].[uspGetPackagePack]
+Create or Alter Procedure [log].[uspGetPackagePack]
 (
 	@ShipTypeID int,@SendID int,
 	@DocLet char(1),@DocPto int,@DocNum int,
@@ -636,7 +650,7 @@ Begin
 		Select Top 1 @PackID=a.PackID
 			From [log].[vPackagesDetail] a
 			Where a.ShipTypeID=@ShipTypeID
-				and (a.SendID=@SendID or (a.DocLet=@DocLet and a.DocPto=@DocPto and a.DocNum=@DocNum))
+				and ((a.SendID=@SendID and @SendID>0) or (a.DocLet=@DocLet and a.DocPto=@DocPto and a.DocNum=@DocNum))
 				and a.StdID<>'A'
 		If @PackID is null Set @PackID=0
 		Set @Flag=@@Rowcount
@@ -650,3 +664,4 @@ Begin
 End
 Return @Flag
 GO
+

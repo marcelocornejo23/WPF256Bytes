@@ -335,7 +335,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspUpdWorkOrdersDis]
+Create or Alter Procedure [sal].[uspUpdWorkOrdersDis]
 (
 	@XmlPath varchar(250),@XmlPathDetail varchar(250),
 	@XmlCollection nvarchar(max),@UserLog varchar(20)
@@ -367,10 +367,10 @@ Begin
 			--------------------------------------------------------------
 
 			--DESHABILITAR CUANDO SE FACTURE EN DEPOSITO------------------
-			Declare @DocPto int=2,@DocNum int,@DocQty int=1,
+			Declare @DocPto int=2,@DocNum int,@DocQty int=1,@WorkID int,
 				@Cai char(14),@CaiExp date,@DocDate smalldatetime
 			Select Top 1 @DocNum=a.DisNum,@Cai=b.Cai,@CaiExp=b.CaiExp,
-				@DocDate=a.DisDate
+				@DocDate=a.DisDate,@WorkID=a.workid
 				From [sal].[Orders] a
 				Left Outer Join [gen].[DocNums] b On b.DocTyp='RV' 
 					and b.DocPto=@DocPto
@@ -384,12 +384,12 @@ Begin
 					AgentID,SPersonID,PayTypeID,DaysDue,PayMethID,DaysVal,
 					FDiscount,DiscountG,FixPrice,DecPrice,TemplateID,
 					PurchaseOrder,Copies,Cai,CaiExp,Note,CreUser)
-				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
-					DocPto,@DocNum+DocID-1,0,
-					@DocDate,WorkID,StockID,CustomerID,CustInvID,CustPayID,
-					AgentID,SPersonID,PayTypeID,DaysDue,PayMethID,DaysVal,
-					FDiscount,DiscountG,FixPrice,DecPrice,TemplateID,
-					PurchaseOrder,Copies,Cai,CaiExp,Note,@UserLog
+				Select x.InvTypeID,x.FacTypeID,x.FacItemID,x.DocTypeID,
+					x.DocPto,@DocNum+x.DocID-1,0,
+					@DocDate,x.WorkID,x.StockID,x.CustomerID,x.CustInvID,x.CustPayID,
+					x.AgentID,x.SPersonID,x.PayTypeID,x.DaysDue,x.PayMethID,x.DaysVal,
+					x.FDiscount,x.DiscountG,x.FixPrice,x.DecPrice,x.TemplateID,
+					x.PurchaseOrder,x.Copies,x.Cai,x.CaiExp,x.Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)	
 					With (DocID int,DocPto int,WorkID int,StockID int,
 						InvTypeID int,FacTypeID int,FacItemID int,
@@ -399,7 +399,10 @@ Begin
 						FDiscount bit,DiscountG money,FixPrice int,
 						DecPrice int,TemplateID int,DocTypeID int,
 						PurchaseOrder varchar(20),Copies int,
-						Cai char(14),CaiExp date,Note varchar(250))
+						Cai char(14),CaiExp date,Note varchar(250)) x
+					Left Outer Join [sal].[DispatchNotes] y On y.DocPto=@DocPto
+						and y.DocNum=@DocNum+x.DocID-1
+					Where y.DocID is null
 
 			Insert Into [sal].[DispatchNotesDetail]
 				(DocID,OrdID,DesTyp,DesID,Item,PackID,ProductID,BatchID,
@@ -421,6 +424,19 @@ Begin
 						and y.DocNum=@DocNum+x.DocID-1
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
+
+			Update [sal].[DispatchNotes] set workid=@WorkID
+				Where DocPto=@DocPto and DocNum=@DocNum
+
+			Update [sal].[DispatchNotes] Set AgentID=z.AgentID
+				From [sal].[DispatchNotes] y,
+				(Select DocID=a.DocID,AgentID=b.AgentID
+					From [sal].[DispatchNotes] a
+					Left Outer Join [sal].[WorkOrders] b On a.WorkID=b.WorkID
+					Where a.DocPto=@DocPto and a.DocNum=@DocNum
+						and a.WorkID>0 and b.WorkID is not null
+						and a.AgentID<>b.AgentID) z
+				Where y.DocID=z.DocID
 
 			Select a.DocID,a.DocDate,a.DocNum,a.Cai,a.CaiExp
 				From [sal].[DispatchNotes] a

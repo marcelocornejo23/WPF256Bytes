@@ -67,8 +67,8 @@ Return
 			and b.CarrierZoneID=c.CarrierZoneID
 		Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
 			and d.Name='GENERAL'
-		Where a.CarrierID=@CarrierID 
-			or (a.CarrierID=999 and @NotDispatch=1)
+		Where a.CarrierID=@CarrierID or a.CarrierID=999
+			--or (a.CarrierID=999 and @NotDispatch=1)
 	Union
 	Select a.CarrierID,CarrierName=b.Name,b.Active,
 		a.CarrierZoneID,CarrierZoneName=isnull(c.name,''),
@@ -146,19 +146,18 @@ Begin
 	Begin Try
 		Select * From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog)
 	Union
-	Select a.CarrierID,CarrierName=a.Name,a.Active,
-		b.CarrierZoneID,CarrierZoneName=isnull(b.name,''),
-		DeliveryHour='24',CDay=1,CFri=1,CSat=1,
-		PickupTime='19:00',PickupRequest=1,DeliveryPayment=1,
-		LargeVolumes=1,HighValue=1,Fragile=1,
-		DevOrders=1,Documents=1,
-		DMon=1,DTue=1,DWed=1,DThu=1,DFri=1,DSat=1,
-		OrdNum=9
-		From [log].[Carriers] a 
-		Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID 
-		Where a.CarrierID Not In 
-			(Select CarrierID From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog))
-			and a.Active=1 and a.Enabled=1
+		Select a.CarrierID,CarrierName=a.Name,a.Active,
+			b.CarrierZoneID,CarrierZoneName=isnull(b.name,''),
+			DeliveryHour='24',CDay=1,CFri=1,CSat=1,
+			PickupTime='19:00',PickupRequest=1,DeliveryPayment=1,
+			LargeVolumes=1,HighValue=1,Fragile=1,
+			DevOrders=1,Documents=1,
+			DMon=1,DTue=1,DWed=1,DThu=1,DFri=1,DSat=1,OrdNum=9
+			From [log].[Carriers] a 
+			Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID 
+			Where a.CarrierID Not In 
+				(Select CarrierID From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog))
+				and a.Active=1 and a.Enabled=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

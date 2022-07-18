@@ -26,7 +26,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspUpdDocsReceivingsDetail]
+Create or Alter Procedure [pur].[uspUpdDocsReceivingsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -110,6 +110,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 Create Or Alter Procedure [pur].[uspAddDocsReceivings]

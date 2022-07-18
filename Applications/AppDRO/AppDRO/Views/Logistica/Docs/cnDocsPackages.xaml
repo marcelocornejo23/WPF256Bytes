@@ -72,7 +72,7 @@
                 DataGridCellValid="dtgDetail_DataGridCellValid"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
-                    <cc:dgTemplateColumn Header="ORDEN" Width="70">
+                    <cc:dgTemplateColumn Header="ORDEN" Width="70" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding SendID, StringFormat={}{0:0;;#}}" 
@@ -89,9 +89,9 @@
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
                     <DataGridTextColumn Binding="{Binding DocTyp}"
-                    Header="TIPO" Width="30" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <cc:dgTemplateColumn Header="NUMERO" Width="60">
+                        Header="TIPO" Width="30" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <cc:dgTemplateColumn Header="NUMERO" Width="60" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding DocID, StringFormat={}{0:0;;#}}" 
@@ -107,10 +107,10 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding DocLet}"
-                    Header="LET" Width="30" 
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <cc:dgTemplateColumn Header="PTO" Width="30">
+                    <DataGridTextColumn Binding="{Binding DocLet}" IsReadOnly="True"
+                        Header="LET" Width="30" 
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <cc:dgTemplateColumn Header="PTO" Width="30" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding DocPto, StringFormat={}{0:0;;#}}" 
