@@ -38,6 +38,39 @@ Begin
 End
 GO
 
+Create Or Alter Trigger [log].[fuPackages] On [log].[Packages] For Update
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete y From [log].[PackagesBoxes] y
+			Left Outer Join (Select PackID=a.PackID,BoxNum=b.BoxNum 
+				From Inserted a
+				Left Outer Join [log].[PackagesBoxes] b On a.PackID=b.PackID
+				Where b.BoxNum>a.Boxes and b.ShipID=0) z On y.PackID=z.PackID
+			Where y.PackID=z.PackID and y.BoxNum=z.BoxNum
+		Insert Into [log].[PackagesBoxes]
+			(PackID,BoxNum)
+			Select y.PackID,y.BoxNum From (
+			Select PackID=i.PackID,
+				BoxNum=row_number() over(partition by i.PackID order by i.PackID)
+				From Inserted i
+				Cross Apply [tmp].[ufnNumbers](1,i.Boxes,1)
+				Where i.BoxGeneric=0) y
+			Left Outer Join [log].[PackagesBoxes] z On y.PackID=z.PackID
+				and y.BoxNum=z.BoxNum
+			Where z.BoxNum is null
+			Order By y.PackID
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
 Create Or Alter Trigger [log].[fiPackagesDetail] On [log].[PackagesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On

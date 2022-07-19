@@ -102,6 +102,7 @@
                         Key="Transporte:" lblWidth="70"
                         valBinding="true" valWidth="270" 
                         cntIsRequired="true" cntMargin="0,0,0,0"
+                        cboMaxItemsCollection="200"
                         RaiseValueChanged="CarrierID_RaiseValueChanged"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <dro:ccCboStocks Grid.Row="3" x:Name="StockID" 

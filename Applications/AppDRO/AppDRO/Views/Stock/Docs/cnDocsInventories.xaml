@@ -249,9 +249,15 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
+                        RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Width="710" Height="300" HorizontalScrollBarVisibility="Visible"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridPProdIng/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
@@ -316,22 +322,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>                            
-                            <DataGridCheckBoxColumn Binding="{Binding Controlled, UpdateSourceTrigger=PropertyChanged}"
-                                    Header="CON" Width="25" IsReadOnly="True"
-                                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding Flag}" 
-                                    Header=" " IsReadOnly="True"
-                                    CellStyle="{StaticResource DataGridFlagStyle}"/>
-                            <DataGridTextColumn Binding="{Binding ConUser}"
-                                    Header="CONTROL USUARIO" Width="150" IsReadOnly="True"
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgDatePickerColumn Header="CONTROL FECHA" Width="100">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Style="{DynamicResource TextBlockConDateStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgDatePickerColumn>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsProd x:Name="DocViewL" 

@@ -35,7 +35,8 @@ Begin
 			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
 			a.QtyInv,a.QtyIng,a.QtyRet,
 			a.Controlled,a.ConUser,a.ConDate,
-			a.SNTInf,a.Serialized,a.Labelled
+			a.SNTInf,a.Serialized,a.Labelled,
+			b.Gtin,b.Troquel,b.Certificate,b.CTempID,b.CTypeID
 			From [sto].[InventoriesDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID

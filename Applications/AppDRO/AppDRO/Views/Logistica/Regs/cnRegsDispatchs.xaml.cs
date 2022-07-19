@@ -336,34 +336,37 @@ namespace AppDRO
             if (obj != null)
             {
                 string PackCode = obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].PackCode.ToString();
-                dtgPackagesBoxCod.ValidErrorMsg = "EL ENVIO " + PackCode.Substring(0, 10) + " NO ESTA SOLICITADO EN ESTE DESPACHO";
-                int PackID = Convert.ToInt32(PackCode.Substring(1, 9));
-                for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                if (!String.IsNullOrEmpty(PackCode))
                 {
-                    if (PackID == obj.PackagesDetail[i].PackID)
+                    dtgPackagesBoxCod.ValidErrorMsg = "EL ENVIO " + PackCode.Substring(0, 10) + " NO ESTA SOLICITADO EN ESTE DESPACHO";
+                    int PackID = Convert.ToInt32(PackCode.Substring(1, 9));
+                    for (int i = 0; i < obj.PackagesDetail.Count; i++)
                     {
-                        if (!Wpf256.DataGridHelper.IsUniqueRow(obj.PackagesBoxCod.Cast<Edl256.dgRow>().ToList()))
+                        if (PackID == obj.PackagesDetail[i].PackID)
                         {
-                            dtgPackagesBoxCod.ValidErrorMsg = "ESTA ETIQUETA YA FUE LEIDA " + PackCode;
-                            break;
-                        }
-                        else
-                        {
-                            if (obj.PackagesDetail[i].Boxes == obj.PackagesDetail[i].BoxDes)
+                            if (!Wpf256.DataGridHelper.IsUniqueRow(obj.PackagesBoxCod.Cast<Edl256.dgRow>().ToList()))
                             {
-                                dtgPackagesBoxCod.ValidErrorMsg = "EL ENVIO " + PackCode.Substring(0, 10) + " YA FUE COMPLETADO";
+                                dtgPackagesBoxCod.ValidErrorMsg = "ESTA ETIQUETA YA FUE LEIDA " + PackCode;
                                 break;
                             }
                             else
                             {
-                                obj.PackagesDetail[i].BoxDes += 1;
-                                obj.UpdateSum();
+                                if (obj.PackagesDetail[i].Boxes == obj.PackagesDetail[i].BoxDes)
+                                {
+                                    dtgPackagesBoxCod.ValidErrorMsg = "EL ENVIO " + PackCode.Substring(0, 10) + " YA FUE COMPLETADO";
+                                    break;
+                                }
+                                else
+                                {
+                                    obj.PackagesDetail[i].BoxDes += 1;
+                                    obj.UpdateSum();
+                                }
+                                dtgPackagesBoxCod.ValidErrorMsg = "";
                             }
-                            dtgPackagesBoxCod.ValidErrorMsg = "";
+                            obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].AgentName = obj.PackagesDetail[i].AgentName;
+                            obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].IsLocked = true;
+                            break;
                         }
-                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].AgentName = obj.PackagesDetail[i].AgentName;
-                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].IsLocked = true;
-                        break;
                     }
                 }
                 if (dtgPackagesBoxCod.ValidErrorMsg != "")

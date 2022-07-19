@@ -89,6 +89,7 @@
                     valBinding="true" valWidth="270" 
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
                     cntIsReadOnly="True"
+                    cboMaxItemsCollection="200"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
             </Grid>
             <Grid Grid.Column="2">

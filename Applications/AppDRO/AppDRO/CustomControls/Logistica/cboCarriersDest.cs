@@ -46,7 +46,7 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.enCarrierDest oEntity in oEntities.OrderBy(x=>x.NotDispatch).ThenBy(x => x.OrdNum))
+                    foreach (EdlDRO.enCarrierDest oEntity in oEntities.OrderByDescending(x => x.NotDispatch).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

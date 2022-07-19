@@ -53,7 +53,7 @@
                         Style="{DynamicResource LbvTextBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="Gln" 
                         cntTabOrder="3" valBinding="true" 
-                        cntIsRequired="true" cntIsGridQuery="True"
+                        cntIsGridQuery="True"
                         Style="{DynamicResource proGlnStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="3" x:Name="GlnActive" 
                         Key="Activo:" cntTabOrder="3" 
@@ -75,12 +75,12 @@
 
                     <cc:ccLblTextBox Grid.Row="6" x:Name="AddressStreet" 
                         cntTabOrder="5"
-                        valBinding="true" 
+                        valBinding="true" cntIsRequired="True"
                         Style="{DynamicResource genAddressStreetStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="AddressNumber" 
                         cntMargin="280,0,10,0"
                         cntTabOrder="6"
-                        valBinding="true" 
+                        valBinding="true" cntIsRequired="True"
                         Style="{DynamicResource genAddressNumberStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="AddressFloor" 
                         cntMargin="375,0,10,0"
@@ -171,14 +171,12 @@
                         Style="{DynamicResource LbvTextBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="Cuit" 
                         cntTabOrder="2"
-                        cntIsRequired="true"  
                         valBinding="True"     
                         Style="{DynamicResource accCuitStyle}"/>
                     <erp:ccCboIva Grid.Row="2" x:Name="IvaID" 
                         cntMargin="195,0,10,0"
                         cntTabOrder="3" valWidth="210"
                         valBinding="true" 
-                        cntIsRequired="true"
                         Style="{DynamicResource accIvaStyle}"/>
                     <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateAlta" 
                         Key="Fecha de Alta:" lblWidth="100"

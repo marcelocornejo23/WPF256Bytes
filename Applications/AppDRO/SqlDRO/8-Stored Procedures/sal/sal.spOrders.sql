@@ -1,4 +1,4 @@
-﻿Create Or Alter Procedure [sal].[uspGeOrdersStages]
+﻿Create Or Alter Procedure [sal].[uspGetOrdersStages]
 (
 	@DocID int,@UserLog varchar(20)
 )
@@ -30,7 +30,7 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [sal].[uspGeOrdersSisCauses]
+Create Or Alter Procedure [sal].[uspGetOrdersSisCauses]
 (
 	@UserLog varchar(20)
 )
@@ -42,6 +42,53 @@ Begin
 		Select SisCauseID,Name,Active
 			From [sal].[OrdersSisCauses]
 			Where Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [sal].[uspGetOrdersDisNum]
+(
+	@DocID int,@DisNum int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @DisPto int,@DisIni int,@DisEnd int,@DisOrd int
+		Select Top 1 @DisPto=DisPto,@DisIni=DisIni,
+			@DisEnd=DisEnd,@DisOrd=DisOrd
+			From [dbo].[Parameters]
+		If @DisPto>0 and (@DocID=0 OR @DocID>@DisOrd)
+			Begin
+				Select a.DocTyp,b.OrdID,DisOrd=@DisOrd,
+					ErrMsg='ESTE REMITO YA FUE REGISTRADO '
+					From [sal].[DispatchNotes] a
+					Left Outer Join [sal].[DispatchNotesDetail] b On a.DocID=b.DocID
+					Where a.DocPto=@DisPto and a.DocNum=@DisNum
+						and b.OrdID<>@DocID
+					Group By a.DocTyp,a.DocPto,a.DocNum,b.OrdID
+				Union
+				Select a.DocTyp,OrdID=a.DocID,DisOrd=@DisOrd,
+					ErrMsg='ESTE REMITO YA FUE REGISTRADO'
+					From [sal].[Orders] a
+					Where a.DisNum=@DisNum and a.DocID<>@DocID
+				If @@ROWCOUNT=0
+					Begin
+						If @DisNum<@DisIni or @DisNum>@DisEnd
+							Select Doc='XX',OrdID=@DocID,DisOrd=@DisOrd,
+								ErrMsg='LA NUMERACION ES INCORRECTA'
+						Else
+							Select Doc='XX',OrdID=@DocID,DisOrd=@DisOrd,
+								ErrMsg=''
+					End
+			End
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -266,53 +313,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Or Alter Procedure [sal].[uspGeOrdersDisNum]
-(
-	@DocID int,@DisNum int,@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @DisPto int,@DisIni int,@DisEnd int,@DisOrd int
-		Select Top 1 @DisPto=DisPto,@DisIni=DisIni,
-			@DisEnd=DisEnd,@DisOrd=DisOrd
-			From [dbo].[Parameters]
-		If @DisPto>0 and (@DocID=0 OR @DocID>@DisOrd)
-			Begin
-				Select a.DocTyp,b.OrdID,DisOrd=@DisOrd,
-					ErrMsg='ESTE REMITO YA FUE REGISTRADO '
-					From [sal].[DispatchNotes] a
-					Left Outer Join [sal].[DispatchNotesDetail] b On a.DocID=b.DocID
-					Where a.DocPto=@DisPto and a.DocNum=@DisNum
-						and b.OrdID<>@DocID
-					Group By a.DocTyp,a.DocPto,a.DocNum,b.OrdID
-				Union
-				Select a.DocTyp,OrdID=a.DocID,DisOrd=@DisOrd,
-					ErrMsg='ESTE REMITO YA FUE REGISTRADO'
-					From [sal].[Orders] a
-					Where a.DisNum=@DisNum and a.DocID<>@DocID
-				If @@ROWCOUNT=0
-					Begin
-						If @DisNum<@DisIni or @DisNum>@DisEnd
-							Select Doc='XX',OrdID=@DocID,DisOrd=@DisOrd,
-								ErrMsg='LA NUMERACION ES INCORRECTA'
-						Else
-							Select Doc='XX',OrdID=@DocID,DisOrd=@DisOrd,
-								ErrMsg=''
-					End
-			End
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
 GO
 
 Create Or Alter Procedure [sal].[uspAddDocsOrders]

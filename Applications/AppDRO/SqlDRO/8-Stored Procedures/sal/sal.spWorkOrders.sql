@@ -425,7 +425,7 @@ Begin
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 
-			Update [sal].[DispatchNotes] set workid=@WorkID
+			Update [sal].[DispatchNotes] set Workid=@WorkID
 				Where DocPto=@DocPto and DocNum=@DocNum
 
 			Update [sal].[DispatchNotes] Set AgentID=z.AgentID
@@ -437,6 +437,10 @@ Begin
 						and a.WorkID>0 and b.WorkID is not null
 						and a.AgentID<>b.AgentID) z
 				Where y.DocID=z.DocID
+
+			Update [sal].[WorkOrders]
+				Set UpdDate=getdate(),UpdUser=@UserLog
+				Where WorkID=@WorkID and UpdUser=''
 
 			Select a.DocID,a.DocDate,a.DocNum,a.Cai,a.CaiExp
 				From [sal].[DispatchNotes] a

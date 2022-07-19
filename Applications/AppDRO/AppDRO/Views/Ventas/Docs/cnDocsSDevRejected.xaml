@@ -101,6 +101,7 @@
                     Key="Transporte:" cntTabOrder="1" lblWidth="80"
                     valBinding="true" valWidth="270" 
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
+                    cboMaxItemsCollection="200"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
                     Key="Nº de Guia:" lblWidth="80"

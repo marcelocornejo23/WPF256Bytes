@@ -154,7 +154,7 @@ namespace DalDRO.Ventas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGeOrdersStages]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetOrdersStages]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@DocID", SqlDbType.Int).Value = DocID;
@@ -192,7 +192,7 @@ namespace DalDRO.Ventas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGeOrdersDisNum]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetOrdersDisNum]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@DocID", SqlDbType.Int).Value = DocID;
@@ -230,7 +230,7 @@ namespace DalDRO.Ventas
     {
         public daOrdersSisCauses()
         {
-            spGetList = "[sal].[uspGeOrdersSisCauses]";
+            spGetList = "[sal].[uspGetOrdersSisCauses]";
         }
     }
     #endregion

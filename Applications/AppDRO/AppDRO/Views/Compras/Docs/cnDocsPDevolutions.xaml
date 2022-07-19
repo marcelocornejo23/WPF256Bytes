@@ -100,6 +100,7 @@
                 <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
                     Key="Transporte:" cntTabOrder="1" lblWidth="80"
                     valBinding="true" valWidth="270" 
+                    cboMaxItemsCollection="200"
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 

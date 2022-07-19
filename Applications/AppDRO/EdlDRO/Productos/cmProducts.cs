@@ -1564,12 +1564,30 @@ namespace EdlDRO
         public bool Serialized
         {
             get { return _serialized; }
-            set { _serialized = value; RaisePropertyChanged("Serialized"); }
+            set { _serialized = value; RaisePropertyChanged("Serialized");
+                RaisePropertyChanged("SerLet");
+            }
+        }
+        public string SerLet
+        {
+            get
+            {
+                return _serialized ? "X" : " ";
+            }
         }
         public bool Labelled
         {
             get { return _labelled; }
-            set { _labelled = value; RaisePropertyChanged("Labelled"); }
+            set { _labelled = value; RaisePropertyChanged("Labelled");
+                RaisePropertyChanged("LabLet");
+            }
+        }
+        public string LabLet
+        {
+            get
+            {
+                return _labelled ? "X" : " ";
+            }
         }
         public int STypeID
         {

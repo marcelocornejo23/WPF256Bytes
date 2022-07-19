@@ -80,7 +80,8 @@ AS
 Begin
 	Declare @RetVal char(11)
 	Set @RetVal=(Select Top 1 Cuit From [snt].[Agents]
-		Where Cuit=@Cuit and GLN=@GLN and AgentID<>@AgentID)
+		Where Cuit=@Cuit and GLN<>'' 
+			and GLN=@GLN and AgentID<>@AgentID)
 	Return isnull(@RetVal,'           ')
 End
 GO

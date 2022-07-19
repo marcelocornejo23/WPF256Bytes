@@ -103,6 +103,7 @@
                         valBinding="true" valWidth="270" 
                         cntIsEnabled="False" cntMargin="0,0,0,0"
                         RaiseValueChanged="CarrierID_RaiseValueChanged"
+                        cboMaxItemsCollection="200"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
                 <Grid Grid.Column="1" HorizontalAlignment="Left" Width="14"/>

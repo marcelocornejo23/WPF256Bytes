@@ -184,8 +184,9 @@
                     FontSize="7" FontWeight="Bold"/>
             </Grid>
             <dro:ccCboCarriersDest Grid.Row="1" x:Name="CarrierID" 
-                Key="Transporte:" lblWidth="60"
+                Key="Transporte:" lblWidth="60" 
                 valBinding="true" cntIsRequired="true"
+                cboMaxItemsCollection="200"
                 valWidth="185" cntMargin="10,5,10,0" 
                 RaiseValueChanged="CarrierID_RaiseValueChanged"
                 Style="{DynamicResource LbvComboBoxStyle}"/>

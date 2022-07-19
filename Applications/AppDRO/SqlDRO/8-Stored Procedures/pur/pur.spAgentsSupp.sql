@@ -48,7 +48,7 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [pur].[uspGetAgentsSupp] 
+Create or Alter Procedure [pur].[uspGetAgentsSupp] 
 (
 	@EntityID int,@AgentID int,@UserLog varchar(20)
 )
@@ -85,6 +85,7 @@ Begin
 			Left Outer Join [pur].[vAgents] b On a.AgentID=b.AgentID
 			Where a.SupplierID=@EntityID
 				and a.AgentID<>@AgentID
+				and b.AgentID is not null
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -97,7 +98,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspGetCrudAgentsSupp] 
+Create or Alter  Procedure [pur].[uspGetCrudAgentsSupp] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -111,7 +112,7 @@ Begin
 				else b.ProvCode+' '+rtrim(b.CityName) end,
 			Gln=isnull(b.Gln,''),a.Active,a.OrdNum
 			From [pur].[AgentsSupp] a
-			Left Outer Join [pur].[vAgents] b On a.AgentID=b.AgentID
+			Left Outer Join [snt].[vAgents] b On a.AgentID=b.AgentID
 			Where a.SupplierID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try

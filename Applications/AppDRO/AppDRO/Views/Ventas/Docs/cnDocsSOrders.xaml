@@ -125,6 +125,7 @@
                     Key="Transporte:" lblWidth="55"
                     valBinding="true" cntMargin="0,5,0,0" 
                     valWidth="295" cntIsRequired="true"
+                    cboMaxItemsCollection="200"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
                     Key="Nº Guia:" lblWidth="55"

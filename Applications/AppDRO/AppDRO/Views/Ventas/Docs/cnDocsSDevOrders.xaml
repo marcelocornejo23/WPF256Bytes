@@ -223,6 +223,7 @@
                     Key="Transporte:" lblWidth="55" 
                     valBinding="true" cntMargin="0,5,0,0" 
                     valWidth="295" cntIsRequired="true"
+                    cboMaxItemsCollection="200"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>

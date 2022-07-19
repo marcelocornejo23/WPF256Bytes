@@ -100,6 +100,20 @@ namespace AppDRO
         }
         #endregion
 
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            if(objDat.ATypeID!=99)
+            {
+                if(String.IsNullOrEmpty(objDat.Gln)|| String.IsNullOrEmpty(objDat.Cuit)|| objDat.IvaID==0)
+                {
+                    RetVal = "DEBEN ESTAR COMPLETOS LOS SIGUIENTES DATOS" + Environment.NewLine + "(GLN,CUIT,CONDICION DE IVA)";
+                }
+            }
+            return RetVal;
+        }
+        #endregion
         public override void Debug()
         {
         }
