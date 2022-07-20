@@ -120,6 +120,14 @@ Returns Table
 As
 Return
 (
+	select workid,factypeid,facitemid,creuser,credate,
+		customerid,customername,invtypeid,invtypename,carrierid,carriername,
+		agentid,agentname,agentgln,agentaddress,agentprovcode,agentcityname,
+		stockid,stockname,cuspriority,prnnum,prnuser,prndate,preuser,predate,
+		preptype,coldtype,priority,coldord,scheduleid,flag,
+		productid,automated,expdate,location,
+		productname,detail,cold,laboratoryname,quantity
+	from (
 	Select a.WorkID,a.FacTypeID,a.FacItemID,a.CreUser,a.CreDate,
 		a.CustomerID,CustomerName=isnull(b.Name,''),
 		a.InvTypeID,InvTypeName=isnull(c.Name,''),
@@ -166,8 +174,18 @@ Return
 			y.PrnNum,y.PrnUser,y.PrnDate,y.PreUser,y.PreDate,
 			y.PrepType,y.ColdType,y.Priority,y.ColdType,
 			z.ScheduleID,z.Flag,
-			g.ProductID,g.Automated,g.ExpDate,h.Name,h.Detail,h.CTempID,i.Name
+			z.CustomerID,
+			g.ProductID,g.Automated,g.ExpDate,h.Name,h.Detail,h.CTempID,i.Name) z
+		group by workid,factypeid,facitemid,creuser,credate,
+		customerid,customername,invtypeid,invtypename,carrierid,carriername,
+		agentid,agentname,agentgln,agentaddress,agentprovcode,agentcityname,
+		stockid,stockname,cuspriority,prnnum,prnuser,prndate,preuser,predate,
+		preptype,coldtype,priority,coldord,scheduleid,flag,
+		productid,automated,expdate,location,
+		productname,detail,cold,laboratoryname,quantity
 )
 GO
+
+
 
 

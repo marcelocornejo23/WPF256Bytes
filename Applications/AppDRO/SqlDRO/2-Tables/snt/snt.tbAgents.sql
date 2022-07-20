@@ -82,7 +82,7 @@ Begin
 	Set @RetVal=(Select Top 1 Cuit From [snt].[Agents]
 		Where Cuit=@Cuit and GLN<>'' 
 			and GLN=@GLN and AgentID<>@AgentID)
-	Return isnull(@RetVal,'           ')
+	Return isnull(@RetVal,'abcdefghijk')
 End
 GO
 Alter Table [snt].[Agents]

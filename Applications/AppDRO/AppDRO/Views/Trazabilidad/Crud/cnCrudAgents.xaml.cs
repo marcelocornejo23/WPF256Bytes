@@ -53,7 +53,10 @@ namespace AppDRO
                 BrlDRO.brCrudAgents oBrl = new BrlDRO.brCrudAgents();
                 try
                 {
-                    oBrl.GetAdmDocs(objDat.AdmDocs, objDat.AgentID, objDat.ATypeID, Wpf256.bcApplication._UserLog);
+                    if (objDat.AdmDocs.Count == 0)
+                    {
+                        oBrl.GetAdmDocs(objDat.AdmDocs, objDat.AgentID, objDat.ATypeID, Wpf256.bcApplication._UserLog);
+                    }
                 }
                 catch (Exception exCmd)
                 {

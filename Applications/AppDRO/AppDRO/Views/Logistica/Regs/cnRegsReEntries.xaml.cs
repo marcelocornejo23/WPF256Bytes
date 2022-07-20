@@ -20,6 +20,7 @@ namespace AppDRO
 {
     public partial class cnRegsReEntries : Wpf256.cnRegs
     {
+        EdlDRO.cmReEntries objReg;
         public cnRegsReEntries()
         {
             _oEntContext = new EdlDRO.cmReEntries();
@@ -29,9 +30,9 @@ namespace AppDRO
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.cmReEntries obj = (EdlDRO.cmReEntries)_oEntContext;
-            dtgPackagesDetail.ItemsSource = obj.PackagesDetail;
-            dtgPackagesBoxCod.ItemsSource = obj.PackagesBoxCod;
+            objReg = (EdlDRO.cmReEntries)_oEntContext;
+            dtgPackagesDetail.ItemsSource = objReg.PackagesDetail;
+            dtgPackagesBoxCod.ItemsSource = objReg.PackagesBoxCod;
         }
 
         #region OnLoaded
@@ -67,11 +68,10 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            EdlDRO.cmReEntries obj = (EdlDRO.cmReEntries)_oEntContext;
-            for (int i = 0; i < obj.PackagesDetail.Count; i++)
+            for (int i = 0; i < objReg.PackagesDetail.Count; i++)
             {
-                if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                    RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].AgentName + Environment.NewLine;
+                if (objReg.PackagesDetail[i].BoxDes > 0 & objReg.PackagesDetail[i].BoxFal > 0)
+                    RetVal = RetVal + objReg.PackagesDetail[i].PackCode + " " + objReg.PackagesDetail[i].AgentName + Environment.NewLine;
             }
             if (RetVal != "")
                 RetVal = "LOS SIGUIENTES ENVIOS TIENEN REINGRESOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
@@ -86,11 +86,10 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.cmReEntries obj = (EdlDRO.cmReEntries)_oEntContext;
                 pgbUpdate(5);
                 BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
-                RetVal = oBrl.UpdReEntries(obj, Wpf256.bcApplication._UserLog);
-                obj.REntID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
+                RetVal = oBrl.UpdReEntries(objReg, Wpf256.bcApplication._UserLog);
+                objReg.REntID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -104,78 +103,86 @@ namespace AppDRO
         #region dtgPackagesBoxCod
         private void dtgPackagesBoxCod_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmReEntries obj = (EdlDRO.cmReEntries)_oEntContext;
-            if (obj != null)
+            string PackCode = objReg.PackagesBoxCod[objReg.PackagesBoxCod.Count - 1].PackCode.ToString();
+            if (!String.IsNullOrEmpty(PackCode))
             {
-                string PackCode = obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].PackCode.ToString();
-                EdlDRO.dgPackage PackBox = new EdlDRO.dgPackage();
-                try
+                if (PackCode.ToString().Trim().Length != 13)
                 {
-                    BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
-                    oBrl.GetPackageBox(PackBox, PackCode);
-                    dtgPackagesBoxCod.ValidErrorMsg = "";
-                    if (PackBox.PackID==0)
+                    dtgPackagesBoxCod.ValidErrorMsg = "EL CODIGO DE LA ETIQUETA ES INVALIDO";
+                }
+                else
+                {
+                    EdlDRO.dgPackage PackBox = new EdlDRO.dgPackage();
+                    try
                     {
-                        dtgPackagesBoxCod.ValidErrorMsg = "NO EXISTE NINGUN ENVIO CON ESTE CODIGO DE BARRAS";
-                    }
-                    else
-                    {
-                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].AgentName = PackBox.AgentName;
-                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].IsLocked = true;
-                        if (PackBox.ShipID==0)
+                        BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
+                        oBrl.GetPackageBox(PackBox, PackCode);
+                        dtgPackagesBoxCod.ValidErrorMsg = "";
+                        if (PackBox.PackID == 0)
                         {
-                            dtgPackagesBoxCod.ValidErrorMsg = "ESTE ENVIO NO HA SIDO DESPACHADO";
+                            dtgPackagesBoxCod.ValidErrorMsg = "NO EXISTE NINGUN ENVIO CON ESTE CODIGO DE BARRAS";
                         }
                         else
                         {
-                            bool IsExist = false;
-                            for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                            objReg.PackagesBoxCod[objReg.PackagesBoxCod.Count - 1].AgentName = PackBox.AgentName;
+                            objReg.PackagesBoxCod[objReg.PackagesBoxCod.Count - 1].IsLocked = true;
+                            if (PackBox.ShipID == 0)
                             {
-                                if (obj.PackagesDetail[i].PackID==PackBox.PackID)
-                                {
-                                    obj.PackagesDetail[i].BoxDes = obj.PackagesDetail[i].BoxDes + 1;
-                                    IsExist = true;
-                                    break;
-                                }
-                            }
-                            if (IsExist)
-                            {
-                                obj.UpdateSum();
+                                dtgPackagesBoxCod.ValidErrorMsg = "ESTE ENVIO NO HA SIDO DESPACHADO";
                             }
                             else
                             {
-                                obj.PackagesDetail.Add(new EdlDRO.dgPackage()
+                                objReg.PackagesBoxCod[objReg.PackagesBoxCod.Count - 1].ShipID = PackBox.ShipID;
+                                bool IsExist = false;
+                                for (int i = 0; i < objReg.PackagesDetail.Count; i++)
                                 {
-                                    ShipTypeID = PackBox.ShipTypeID,
-                                    PackID = PackBox.PackID,
-                                    Boxes = PackBox.Boxes,
-                                    BoxDes = PackBox.BoxDes,
-                                    ColdType = PackBox.ColdType,
-                                    EntityName = PackBox.EntityName,
-                                    AgentName = PackBox.AgentName,
-                                    ProvCode = PackBox.ProvCode,
-                                    CityName = PackBox.CityName,
-                                    Priority = PackBox.Priority,
-                                    DeliveryPayment = PackBox.DeliveryPayment,
-                                    ReEntry = PackBox.ReEntry
-                                });
+                                    if (objReg.PackagesDetail[i].PackID == PackBox.PackID)
+                                    {
+                                        objReg.PackagesDetail[i].BoxDes = objReg.PackagesDetail[i].BoxDes + 1;
+                                        IsExist = true;
+                                        break;
+                                    }
+                                }
+                                if (IsExist)
+                                {
+                                    objReg.UpdateSum();
+                                }
+                                else
+                                {
+                                    objReg.PackagesDetail.Add(new EdlDRO.dgPackage()
+                                    {
+                                        ShipTypeID = PackBox.ShipTypeID,
+                                        PackID = PackBox.PackID,
+                                        Boxes = PackBox.Boxes,
+                                        BoxDes = PackBox.BoxDes,
+                                        ColdType = PackBox.ColdType,
+                                        EntityName = PackBox.EntityName,
+                                        AgentName = PackBox.AgentName,
+                                        ProvCode = PackBox.ProvCode,
+                                        CityName = PackBox.CityName,
+                                        Priority = PackBox.Priority,
+                                        DeliveryPayment = PackBox.DeliveryPayment,
+                                        ReEntry = PackBox.ReEntry,
+                                        ShipID = PackBox.ShipID
+                                    });
+                                }
                             }
                         }
-                    }
-                    if (dtgPackagesBoxCod.ValidErrorMsg != "")
-                    {
-                        EdlDRO.dgPackRen PackRen = new EdlDRO.dgPackRen();
-                        obj.PackagesReEnt.Add(new EdlDRO.dgPackRen()
+                        if (dtgPackagesBoxCod.ValidErrorMsg != "")
                         {
-                            PackCode = PackCode,
-                            AgentName = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
-                            Note = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, "")
-                        });
+                            EdlDRO.dgPackRen PackRen = new EdlDRO.dgPackRen();
+                            objReg.PackagesReEnt.Add(new EdlDRO.dgPackRen()
+                            {
+                                PackCode = PackCode,
+                                AgentName = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
+                                Note = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, "")
+                            });
+                        }
                     }
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                    catch (Exception exCmd)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                    }
                 }
             }
         }
@@ -202,5 +209,9 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }

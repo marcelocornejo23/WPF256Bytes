@@ -144,7 +144,7 @@
                         panBorderBrush="Transparent" panHeightAdjust="0"
                         HorizontalAlignment="Right" VerticalAlignment="Top"/>
                     <cc:ceDataGrid x:Name="dtgPackagesBoxCod" 
-                        Width="330" Height="500" CanUserDeleteRows="False" 
+                        Width="330" Height="500" 
                         UniqueErrorMsg="ESTA ETIQUETA YA HA SIDO LEIDA"  
                         DataGridCellValue="dtgPackagesBoxCod_DataGridCellValue"
                         cntIsRequired="true" 

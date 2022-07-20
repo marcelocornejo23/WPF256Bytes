@@ -43,7 +43,8 @@ namespace BrlDRO
                     oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
                     oEntity.DevOrders = Bdl256.fnHelper.ConvertToBool(dr["DevOrders"]);
                     oEntity.Documents = Bdl256.fnHelper.ConvertToBool(dr["Documents"]);
-                    oEntity.NotDispatch = oEntity.CarrierID == 999 ? (NotDispatch ? 0 : 2) : 1;
+                    //oEntity.NotDispatch = oEntity.CarrierID == 999 ? (NotDispatch ? 0 : 2) : 1;
+                    oEntity.NotDispatch = oEntity.CarrierID == 999 ?  0 : 1;
                     oEntities.Add(oEntity);
                 }
             }

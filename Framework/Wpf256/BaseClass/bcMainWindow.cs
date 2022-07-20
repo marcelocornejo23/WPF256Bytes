@@ -54,20 +54,7 @@ namespace Wpf256
             System.Reflection.Assembly assembly = System.Reflection.Assembly.GetExecutingAssembly();
             System.IO.FileInfo fileInfo = new System.IO.FileInfo(assembly.Location);
             DateTime lastModified = fileInfo.LastWriteTime;
-            string AppVersion = "";
-            try
-            {
-                if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
-                {
-                    AppVersion = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString();
-                    //AppVersion = AppVersion + " " + lastModified.ToString("yyMMddHHmm");
-                }
-            }
-            catch { }
-            Title = System.Configuration.ConfigurationManager.AppSettings["appname"] +
-                (String.IsNullOrEmpty(AppVersion) ? "" : " (Version: " + AppVersion.Replace("1.1.1.", "") + ")");
-            if (bcApplication.AppTesting)
-                Title += " (M O D O  D E  P R U E B A)";
+            SetTitle();
             Tag = System.Configuration.ConfigurationManager.AppSettings["companyname"];
             GetThemeByUser(bcApplication.GetEnviromentUser());
             SetService(Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("ServiceID")));
@@ -209,6 +196,7 @@ namespace Wpf256
             try
             {
                 bcApplication._oUserLog = oBrl.GetData(UserLog);
+                SetTitle();
                 themeXamlFileName = bcApplication._oUserLog.ThemeSkin;
                 if (themeXamlFileName.Length == 0 || System.Configuration.ConfigurationManager.AppSettings["apptesting"] == "true")
                     themeXamlFileName = System.Configuration.ConfigurationManager.AppSettings["apptheme"];
@@ -425,6 +413,27 @@ namespace Wpf256
             {
                 throw ex;
             }
+        }
+        #endregion
+
+        #region SetTitle
+        private void SetTitle()
+        {
+            string AppVersion = "";
+            try
+            {
+                if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
+                {
+                    AppVersion = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString();
+                    //AppVersion = AppVersion + " " + lastModified.ToString("yyMMddHHmm");
+                }
+            }
+            catch { }
+            Title = System.Configuration.ConfigurationManager.AppSettings["appname"] +
+                (String.IsNullOrEmpty(AppVersion) ? "" : " (Version: " + AppVersion.Replace("1.1.1.", "") + ")") +
+                (String.IsNullOrEmpty(bcApplication._UserLog) ? "" : " Usuario: " + bcApplication._UserLog);
+            if (bcApplication.AppTesting)
+                Title += " (M O D O  D E  P R U E B A)";
         }
         #endregion
     }

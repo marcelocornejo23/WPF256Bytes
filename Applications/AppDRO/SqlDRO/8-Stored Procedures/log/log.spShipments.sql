@@ -180,8 +180,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [log].[ReEntries]
-				(UpdUser) Select @UserLog
-					From OpenXml (@iDoc,@XmlPath,2) 
+				(UpdUser) Values (@UserLog)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(20),@EntityID)
 
