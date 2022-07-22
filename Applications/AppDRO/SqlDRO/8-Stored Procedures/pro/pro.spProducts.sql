@@ -16,7 +16,7 @@ Begin
 			Select a.ProductID,a.Name,a.Detail,a.UnitName,
 				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
-				a.BarCode,a.Troquel,a.Gtin,
+				a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.Power,
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
 				From [pro].[Products] a
@@ -33,7 +33,7 @@ Begin
 					Select a.ProductID,a.Name,a.Detail,a.UnitName,
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
-						a.BarCode,a.Troquel,a.Gtin,
+						a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.Power,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
 						From [pro].[Products] a
@@ -47,7 +47,7 @@ Begin
 					Select a.ProductID,a.Name,a.Detail,a.UnitName,
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
-						a.BarCode,a.Troquel,a.Gtin,
+						a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.Power,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
 						From [pro].[Products] a

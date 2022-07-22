@@ -39,7 +39,7 @@ namespace EdlDRO
                 switch (HTypeID)
                 {
                     case 1:
-                        RetVal = "E";
+                        RetVal = " ";
                         break;
                     case 2:
                         RetVal = "H";
@@ -55,6 +55,26 @@ namespace EdlDRO
         public int CTempID { get; set; }
         public string CTempName { get; set; }
         public string CTempNote { get; set; }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (CTempID)
+                {
+                    case 1:
+                        RetVal = " ";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                }
+                return RetVal;
+            }
+        }
         public int ExpMinMonth { get; set; }
         public int UnitItem { get; set; }
         public int UnitPack { get; set; }

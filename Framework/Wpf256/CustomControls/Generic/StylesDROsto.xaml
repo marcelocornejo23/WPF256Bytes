@@ -62,7 +62,7 @@
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="valWidth" Value="235"/>
         <Setter Property="Key1" Value="Lab:"/>
-        <Setter Property="val1Path" Value="ValStr2"/>
+        <Setter Property="val1Path" Value="ValStr4"/>
         <Setter Property="lbl1Width" Value="95"/>
         <Setter Property="val1Width" Value="140"/>
         <Setter Property="Key2" Value="ID:"/>
@@ -71,17 +71,23 @@
         <Setter Property="val2Width" Value="45"/>
         <Setter Property="val2HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="codigo"/>
-        <Setter Property="col1Header" Value="description"/>
-        <Setter Property="col2Header" Value="laboratorio"/>
-        <Setter Property="col3Header" Value="droga"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="presentacion"/>        
+        <Setter Property="col3Header" Value="tip"/>
+        <Setter Property="col4Header" Value="laboratorio"/>
+        <Setter Property="col5Header" Value="droga"/>
         <Setter Property="col0Width" Value="45"/>
-        <Setter Property="col1Width" Value="180"/>
-        <Setter Property="col2Width" Value="120"/>
-        <Setter Property="col3Width" Value="155"/>
+        <Setter Property="col1Width" Value="240"/>
+        <Setter Property="col2Width" Value="180"/>        
+        <Setter Property="col3Width" Value="30"/>        
+        <Setter Property="col4Width" Value="120"/>
+        <Setter Property="col5Width" Value="155"/>
         <Setter Property="value0Path" Value="productid"/>
-        <Setter Property="value1Path" Value="description"/>
-        <Setter Property="value2Path" Value="laboratoryname"/>
-        <Setter Property="value3Path" Value="drugname"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="detail"/>        
+        <Setter Property="value3Path" Value="saletype"/>        
+        <Setter Property="value4Path" Value="laboratoryname"/>
+        <Setter Property="value5Path" Value="drugname"/>
     </Style>
 
     <Style x:Key="proProductRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
@@ -98,14 +104,20 @@
         <Setter Property="valWidth" Value="250"/>
         <Setter Property="val2HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="codigo"/>
-        <Setter Property="col1Header" Value="description"/>
-        <Setter Property="col2Header" Value="laboratorio"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="presentacion"/>        
+        <Setter Property="col3Header" Value="tip"/>        
+        <Setter Property="col4Header" Value="laboratorio"/>
         <Setter Property="col0Width" Value="45"/>
-        <Setter Property="col1Width" Value="230"/>
-        <Setter Property="col2Width" Value="120"/>
+        <Setter Property="col1Width" Value="240"/>
+        <Setter Property="col2Width" Value="180"/>        
+        <Setter Property="col3Width" Value="30"/>        
+        <Setter Property="col4Width" Value="120"/>
         <Setter Property="value0Path" Value="productid"/>
-        <Setter Property="value1Path" Value="description"/>
-        <Setter Property="value2Path" Value="laboratoryname"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="detail"/>        
+        <Setter Property="value3Path" Value="saletype"/>        
+        <Setter Property="value4Path" Value="laboratoryname"/>
     </Style>
 
     <Style x:Key="proProdSerialRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 

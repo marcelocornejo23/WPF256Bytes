@@ -60,9 +60,11 @@ namespace AppDRO
                                 Name = oEntity.Description.ToString(),
                                 Active = oEntity.Active,
                                 ValStr0 = oEntity.ProductID.ToString(),
-                                ValStr1 = oEntity.Description.ToString(),
-                                ValStr2 = oEntity.LaboratoryName.ToString(),
-                                ValStr3 = oEntity.DrugName.ToString(),
+                                ValStr1 = oEntity.Name.ToString(),
+                                ValStr2 = oEntity.Detail.ToString(),
+                                ValStr3 = oEntity.HType.ToString(),
+                                ValStr4 = oEntity.LaboratoryName.ToString(),
+                                ValStr5 = oEntity.DrugName.ToString()
                             });
                         }
                     }
@@ -114,17 +116,21 @@ namespace AppDRO
                         ValStr1 = oEntity.Name.ToString(),
                         ValStr2 = oEntity.Detail.ToString(),
                         ValStrh = oEntity.Detail,
-                        ValInt3 = oEntity.LaboratoryID,
-                        ValStr3 = oEntity.LaboratoryName.ToString(),
-                        ValInt4 = oEntity.DrugID,
-                        ValStr4 = oEntity.DrugName.ToString(),
-                        ValInt5 = oEntity.CTempID,
-                        ValStr5 = oEntity.CTempName.ToString(),
-                        ValStr6 = oEntity.CTempNote.ToString(),
-                        ValInt6 = oEntity.HTypeID,
-                        ValStr7 = oEntity.Gtin.ToString(),
-                        ValStr8 = oEntity.BarCode.ToString(),
-                        ValStr9 = oEntity.Troquel.ToString(),
+
+                        ValInt3 = oEntity.HTypeID,
+                        ValStr3 = oEntity.HType.ToString(),
+
+                        ValInt4 = oEntity.LaboratoryID,
+                        ValStr4 = oEntity.LaboratoryName.ToString(),
+                        ValInt5 = oEntity.DrugID,
+                        ValStr5 = oEntity.DrugName.ToString(),
+                        ValInt6 = oEntity.CTempID,
+                        ValStr6 = oEntity.CTempName.ToString(),
+                        ValStr7 = oEntity.CTempNote.ToString(),
+
+                        ValStr8 = oEntity.Gtin.ToString(),
+                        ValStr9 = oEntity.BarCode.ToString(),
+                        ValStra = oEntity.Troquel.ToString(),
                         ValLog0 = (bool)oEntity.SNTInf,
                         ValLog1 = (bool)oEntity.Serialized,
                         ValLog2 = (bool)oEntity.Labelled
@@ -156,17 +162,17 @@ namespace AppDRO
                 obj.ProductName = oEntity.ValStr1;
                 // mostraba el titulo presentacion y despues detail
                 obj.Detail = oEntity.ValStrh;
-                obj.LaboratoryID = oEntity.ValInt3;
-                obj.LaboratoryName = oEntity.ValStr3;
-                obj.DrugID = oEntity.ValInt4;
-                obj.DrugName = oEntity.ValStr4;
-                obj.CTempID = oEntity.ValInt5;
-                obj.CTempName = oEntity.ValStr5;
-                obj.CTempNote = oEntity.ValStr6;
-                obj.HTypeID = oEntity.ValInt6;
-                obj.Gtin = oEntity.ValStr7;
-                obj.BarCode = oEntity.ValStr8;
-                obj.Troquel = oEntity.ValStr9;
+                obj.HTypeID = oEntity.ValInt3;
+                obj.LaboratoryID = oEntity.ValInt4;
+                obj.LaboratoryName = oEntity.ValStr4;
+                obj.DrugID = oEntity.ValInt5;
+                obj.DrugName = oEntity.ValStr5;
+                obj.CTempID = oEntity.ValInt6;
+                obj.CTempName = oEntity.ValStr6;
+                obj.CTempNote = oEntity.ValStr7;
+                obj.Gtin = oEntity.ValStr8;
+                obj.BarCode = oEntity.ValStr9;
+                obj.Troquel = oEntity.ValStra;
                 obj.SNTInf = oEntity.ValLog0;
                 obj.Serialized = oEntity.ValLog1;
                 obj.Labelled = oEntity.ValLog2;

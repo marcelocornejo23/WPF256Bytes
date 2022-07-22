@@ -38,7 +38,7 @@ Begin
 		If Len(@Search)<12
 			Begin
 				If IsNumeric(@Search)=1
-					Select * From [pro].[vProductsLabel]
+					Select Top 1 * From [pro].[vProductsLabel]
 						Where productid=convert(int,@Search)
 				Else
 					Select Top 1 * From [pro].[vProductsLabel]

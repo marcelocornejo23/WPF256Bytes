@@ -32,6 +32,9 @@ namespace BrlDRO
                     oEntity.BarCode = dr["BarCode"].ToString().Trim();
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.Certificate = dr["Certificate"].ToString().Trim();
+                    oEntity.UnitName = dr["UnitName"].ToString().Trim();
+                    oEntity.Power = dr["Power"].ToString().Trim();
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
