@@ -250,6 +250,7 @@
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
+                        RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged"                                    
                         Width="710" Height="300" HorizontalScrollBarVisibility="Visible"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         Style="{DynamicResource DataGridEditErrorStyle}">

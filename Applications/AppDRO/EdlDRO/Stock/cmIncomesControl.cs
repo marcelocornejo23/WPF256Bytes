@@ -41,6 +41,8 @@ namespace EdlDRO
         private int _qtying;
         private int _qtyret;
         private bool? _incidence;
+        private int _doccauseid;
+        private string _doccausename;
         public int WarehID
         {
             get { return _warehid; }
@@ -153,6 +155,16 @@ namespace EdlDRO
             get { return _incidence; }
             set { _incidence = value; RaisePropertyChanged("Incidence"); }
         }
+        public int DocCauseID
+        {
+            get { return _doccauseid; }
+            set { _doccauseid = value; RaisePropertyChanged("CauseID"); }
+        }
+        public string DocCauseName
+        {
+            get { return _doccausename; }
+            set { _doccausename = value; RaisePropertyChanged("DocCauseName"); }
+        }
     }
     #endregion
 
@@ -232,6 +244,83 @@ namespace EdlDRO
             if (Series.Where(x => x.IsLocked).ToList().Count > 0)
                 RetVal += "Existen Series con Movimientos Posteriores";
             return RetVal;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgIncomeControl
+    public class dgIncomeControl : Edl256.dgRow
+    {
+        #region Fields
+        private int _docid;
+        private string _creuser;
+        private DateTime _credate;
+        private int _qtying;
+        private int _qtyret;
+        private bool _incidence;
+        private int _doccauseid;
+        private string _doccausename;
+        private string _note;
+        #endregion
+
+        #region Properties
+        public int DocID
+        {
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID"); }
+        }
+        public string CreUser
+        {
+            get { return _creuser; }
+            set { _creuser = value; RaisePropertyChanged("CreUser"); }
+        }
+        public DateTime CreDate
+        {
+            get { return _credate; }
+            set { _credate = value; RaisePropertyChanged("CreDate"); }
+        }
+        public int QtyIng
+        {
+            get { return _qtying; }
+            set { _qtying = value; RaisePropertyChanged("QtyIng"); }
+        }
+        public int QtyRet
+        {
+            get { return _qtyret; }
+            set { _qtyret = value; RaisePropertyChanged("QtyRet"); }
+        }
+        public int DocCauseID
+        {
+            get { return _doccauseid; }
+            set { _doccauseid = value; RaisePropertyChanged("DocCauseID"); }
+        }
+        public string DocCauseName
+        {
+            get { return _doccausename; }
+            set { _doccausename = value; RaisePropertyChanged("DocCauseName"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public bool Incidence
+        {
+            get { return _incidence; }
+            set
+            {
+                _incidence = value; RaisePropertyChanged("Incidence");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = Incidence ? "red" : "";
+                return retval;
+            }
         }
         #endregion
     }

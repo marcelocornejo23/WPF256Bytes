@@ -22,9 +22,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Or Alter Procedure [sto].[uspGetDocsInventoriesDetail]
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -36,10 +36,12 @@ Begin
 			a.QtyInv,a.QtyIng,a.QtyRet,
 			a.Controlled,a.ConUser,a.ConDate,
 			a.SNTInf,a.Serialized,a.Labelled,
-			b.Gtin,b.Troquel,b.Certificate,b.CTempID,b.CTypeID
+			b.Gtin,b.Troquel,b.Certificate,b.CTempID,b.CTypeID,
+			b.HTypeID,b.Units,DrugName=isnull(d.Name,'')
 			From [sto].[InventoriesDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
+			Left Outer Join [alf].[Drugs] d On b.DrugID=d.DrugID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try

@@ -551,6 +551,7 @@ namespace EdlDRO.Compras
 
         #region Detail
         public Edl256.FullObservableCollection<dgReceivingDetail> Detail = new Edl256.FullObservableCollection<dgReceivingDetail>();
+        public Edl256.FullObservableCollection<dgIncomeControl> IncomesControl = new Edl256.FullObservableCollection<dgIncomeControl>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyRem");
@@ -752,6 +753,7 @@ namespace EdlDRO.Compras
             if (Pgroup != null) Pgroup.Clear();
             if (Series != null) Series.Clear();
             if (Orders != null) Orders.Clear();
+            if (IncomesControl != null) IncomesControl.Clear();
         }
         #endregion
 

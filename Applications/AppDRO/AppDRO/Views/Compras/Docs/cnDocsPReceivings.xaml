@@ -481,6 +481,7 @@
                                 Width="760" Height="300" 
                                 DataGridColumnEdit="dtgDetail_Edit_DataGridColumnEdit"
                                 RowStyle="{StaticResource DataGridRowBaseStyle}"
+                                RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 
                                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                                 Style="{DynamicResource DataGridEditErrorStyle}">
                             <DataGrid.RowDetailsTemplate>

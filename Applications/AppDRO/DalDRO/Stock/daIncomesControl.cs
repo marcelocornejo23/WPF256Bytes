@@ -58,5 +58,47 @@ namespace DalDRO
             return Flag;
         }
         #endregion
+
+        #region GetIncomeControl
+        public DataTable GetIncomeControl(string Ing, int IngID, 
+            int ProductID, int BatchID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sto].[uspGetIncomeControl]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("Ing", SqlDbType.Char, 2).Value = Ing;
+                oCmd.Parameters.Add("IngID", SqlDbType.Int).Value = IngID;
+                oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("BatchID", SqlDbType.Int).Value = BatchID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
     }
 }

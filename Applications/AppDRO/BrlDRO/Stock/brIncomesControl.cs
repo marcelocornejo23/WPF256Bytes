@@ -41,6 +41,8 @@ namespace BrlDRO
                     oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
                     oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
                     oEntity.Incidence = Bdl256.fnHelper.ConvertToBoolean(dr["Incidence"]);
+                    oEntity.DocCauseID = Bdl256.fnHelper.ConvertToInt32(dr["DocCauseID"]);
+                    oEntity.DocCauseName = dr["DocCauseName"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
                     oEntity.StdNote = dr["StdNote"].ToString().Trim();
@@ -90,6 +92,38 @@ namespace BrlDRO
                 oDal = null;
             }
             return Flag;
+        }
+        #endregion
+
+        #region GetIncomeControl
+        public void GetIncomeControl(Edl256.FullObservableCollection<EdlDRO.dgIncomeControl> oCollection, 
+            string Ing, int IngID, int ProductID, int BatchID, string UserLog)
+        {
+            DalDRO.daIncomesControl oDal = new DalDRO.daIncomesControl();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgIncomeControl> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgIncomeControl>();
+                DataTable dt = oDal.GetIncomeControl(Ing, IngID, ProductID, BatchID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgIncomeControl oEntity = new EdlDRO.dgIncomeControl();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
+                    oEntity.DocCauseID = Bdl256.fnHelper.ConvertToInt32(dr["DocCauseID"]);
+                    oEntity.DocCauseName = dr["DocCauseName"].ToString().Trim();
+                    oEntity.Incidence = Bdl256.fnHelper.ConvertToBool(dr["Incidence"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.CreDate));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
         #endregion
     }

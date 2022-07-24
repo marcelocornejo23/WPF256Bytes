@@ -276,9 +276,9 @@
         <Setter Property="Text" Value="{Binding RevDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
     </Style>
 
-    <Style x:Key="TextBlockConDateStyle" TargetType="{x:Type TextBlock}">
+    <Style x:Key="TextBlockCreDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding ConDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
+        <Setter Property="Text" Value="{Binding CreDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
     </Style>
 
     <Style x:Key="dgTextDateStyle"  TargetType="{x:Type TextBox}">

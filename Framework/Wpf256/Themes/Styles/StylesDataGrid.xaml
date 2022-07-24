@@ -238,6 +238,15 @@
         <Setter Property="RowStyle" Value="{DynamicResource DataGridRowAlternatingRowPathStyle}"/>
     </Style>
 
+    <Style x:Key="DataGridRectangularStyle" TargetType="{x:Type DataGrid}"
+           BasedOn="{StaticResource DataGridBaseStyle}">
+        <Setter Property="MinRowHeight" Value="20"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Background" Value="{DynamicResource GridAlternatingRowBackground}"/>
+        <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderStyle}"/>
+        <Setter Property="RowStyle" Value="{DynamicResource DataGridRowBaseStyle}"/>
+    </Style>
+
     <Style x:Key="DataGridTemplateBaseStyle" TargetType="{x:Type DataGrid}">
         <Setter Property="MinRowHeight" Value="20"/>
         <Setter Property="VerticalAlignment" Value="Top"/>

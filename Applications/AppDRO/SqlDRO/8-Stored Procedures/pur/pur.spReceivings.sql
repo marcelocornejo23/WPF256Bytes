@@ -10,10 +10,12 @@ Begin
 		Select a.*,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
-			b.Gtin,b.Troquel,b.Certificate,b.CTempID,b.CTypeID
+			b.Gtin,b.Troquel,b.Certificate,b.CTempID,b.CTypeID,
+			b.HTypeID,b.Units,DrugName=isnull(d.Name,'')
 			From [pur].[vReceivingsDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
+			Left Outer Join [alf].[Drugs] d On b.DrugID=d.DrugID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try

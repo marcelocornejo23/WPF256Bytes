@@ -430,10 +430,8 @@ Begin
 						QtyApt int,QtyRet int) x
 					Where x.QtyApt>0 or x.QtyRet>0
 			Update [pur].[ReceivingsDetail]
-				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
-					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
-					ConUser=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then @UserLog else '' end,
-					ConDate=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
+				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,ConUser=@UserLog,ConDate=getdate(),
+					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end
 				From [pur].[ReceivingsDetail] y,
 				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
 					QtyIng=x.QtyApt,QtyRet=x.QtyRet
@@ -493,10 +491,8 @@ Begin
 						QtyApt int,QtyRet int) x
 					Where x.QtyApt>0 or x.QtyRet>0
 			Update [sto].[InventoriesDetail]
-				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
-					Controlled=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
-					ConUser=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then @UserLog else '' end,
-					ConDate=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
+				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,ConUser=@UserLog,ConDate=getdate(),
+					Controlled=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end
 				From [sto].[InventoriesDetail] y,
 				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
 					QtyIng=x.QtyApt,QtyRet=x.QtyRet

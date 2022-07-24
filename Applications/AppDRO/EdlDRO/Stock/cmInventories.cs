@@ -206,6 +206,7 @@ namespace EdlDRO
 
         #region Detail
         public Edl256.FullObservableCollection<dgInventoriesDetail> Detail = new Edl256.FullObservableCollection<dgInventoriesDetail>();
+        public Edl256.FullObservableCollection<dgIncomeControl> IncomesControl = new Edl256.FullObservableCollection<dgIncomeControl>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyInv");
@@ -330,6 +331,7 @@ namespace EdlDRO
             if (Detail != null) Detail.Clear();
             if (Pgroup != null) Pgroup.Clear();
             if (Series != null) Series.Clear();
+            if (IncomesControl != null) IncomesControl.Clear();
         }
         #endregion
 

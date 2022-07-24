@@ -240,6 +240,32 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgDetail_RowDetailsVisibilityChanged
+        private void dtgDetail_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
+            if (dgp.RowDetailVisible)
+            {
+                try
+                {
+                    objDoc.IncomesControl.Clear();
+                    int ProductID = objDoc.Detail[dtgDetail.SelectedIndex].ProductID;
+                    int BatchID = objDoc.Detail[dtgDetail.SelectedIndex].BatchID;
+                    BrlDRO.brDocsIncomesControl oBrl = new BrlDRO.brDocsIncomesControl();
+                    oBrl.GetIncomeControl(objDoc.IncomesControl, objDoc.DocTyp, objDoc.DocID, ProductID, BatchID, Wpf256.bcApplication._UserLog);
+                    foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+                    {
+                        dtg.ItemsSource = objDoc.IncomesControl;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        #endregion
+
         #region ValidFormSave
         public override string ValidFormSave()
         {

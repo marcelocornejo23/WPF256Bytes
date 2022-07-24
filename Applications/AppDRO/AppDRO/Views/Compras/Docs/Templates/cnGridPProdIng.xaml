@@ -15,6 +15,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <cc:ccLblTextBlock x:Name="ProductID" 
@@ -48,15 +49,20 @@
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                 </Grid>
                 <Grid Grid.Row="1">
-                    <cc:ccLblTextBlock x:Name="ConUser" 
-                        Key="CONTROL USUARIO" cntMargin="0,0,0,0"
-                        valBinding="true" valWidth="240" 
-                        txtTextAlignment="Left"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="ConDate" 
-                        Key="CONTROL FECHA" cntMargin="240,0,0,0" 
+                    <cc:ccLblTextBlock x:Name="SaleType" 
+                        Key="TIP" cntMargin="0,0,0,0" 
                         txtTextAlignment="Center"
-                        valBinding="true" valWidth="120"
+                        valBinding="true" valWidth="30"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="Units" 
+                        Key="UNIDADES" cntMargin="30,0,0,0"
+                        valBinding="true" valWidth="60" 
+                        txtTextAlignment="Center"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>                    
+                    <cc:ccLblTextBlock x:Name="DrugName" 
+                        Key="DROGA" cntMargin="90,0,0,0"
+                        valBinding="true" valWidth="270" 
+                        txtTextAlignment="Left"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                     <cc:ccLblTextBlock x:Name="Gtin" 
                         Key="GTIN" cntMargin="360,0,0,0" 
@@ -86,7 +92,59 @@
                         txtTextAlignment="Center"
                         valBinding="true" valWidth="30"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
-                </Grid>                
+                </Grid>
+                <cc:bcDataGrid x:Name="dtgIncomesControl" Grid.Row="2"
+                    Width="743" Height="80" IsReadOnly="True"
+                    RowDetailsVisibilityMode="Visible"
+                    Margin="0,0,0,0" HorizontalAlignment="Left"
+                    Style="{DynamicResource DataGridRectangularStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding DocID, StringFormat={}{0:00000000}}" 
+                            Header="NUMERO" Width="60" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding CreUser}"
+                            Header="CONTROL USUARIO" Width="150" 
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgDatePickerColumn Header="CONTROL FECHA" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Style="{DynamicResource TextBlockCreDateStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgDatePickerColumn>
+                        <cc:dgTemplateColumn Header="CAN.ING" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyIng, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="CAN.RET" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyRet, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding DocCauseName}"
+                            Header="CAUSA" Width="315" 
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding Flag}" 
+                            Header=" " Width="7" IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                    <DataGrid.RowDetailsTemplate>
+                        <DataTemplate>
+                            <cc:ccLblTextBlock x:Name="Note" 
+                                Key="OBSERVACIONES" cntMargin="0,0,0,0"
+                                valBinding="true" valWidth="723" 
+                                txtTextAlignment="Left" txtHeight="40"
+                                Style="{DynamicResource GrdTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGrid.RowDetailsTemplate>
+                </cc:bcDataGrid>
             </Grid>
         </Border>
     </Grid>

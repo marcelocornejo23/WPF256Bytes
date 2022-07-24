@@ -161,3 +161,32 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sto].[uspGetIncomeControl] 
+(
+	@Ing char(2),@IngID int,
+	@ProductID int,@BatchID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select DocID,CreUser,CreDate,DocCauseID,DocCauseName,
+			QtyIng,QtyRet,Note,Incidence
+			From [sto].[vIncomesControl]
+			Where Ing=@Ing and IngID=@IngID
+				and ProductID=@ProductID 
+				and BatchID=@BatchID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
