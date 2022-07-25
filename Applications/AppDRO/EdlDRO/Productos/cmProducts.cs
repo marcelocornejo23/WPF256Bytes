@@ -14,8 +14,29 @@ namespace EdlDRO
         public string UnitName { get; set; }
         public bool Active { get; set; }
         public bool SNTInf { get; set; }
+        public string SNTLet
+        {
+            get
+            {
+                return SNTInf ? "T" : " ";
+            }
+        }
         public bool Serialized { get; set; }
+        public string SerLet
+        {
+            get
+            {
+                return Serialized ? "X" : " ";
+            }
+        }
         public bool Labelled { get; set; }
+        public string LabLet
+        {
+            get
+            {
+                return Labelled ? "X" : " ";
+            }
+        }
         public int LaboratoryID { get; set; }
         public string LaboratoryName { get; set; }
         public int DrugID { get; set; }
@@ -29,6 +50,46 @@ namespace EdlDRO
         public string Gtin { get; set; }
         public string Certificate { get; set; }
         public int CTypeID { get; set; }
+        public string PscLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (CTypeID)
+                {
+                    case 2:
+                        RetVal = "II";
+                        break;
+                    case 3:
+                        RetVal = "III";
+                        break;
+                    case 4:
+                        RetVal = "IV";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string EstLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (CTypeID)
+                {
+                    case 5:
+                        RetVal = "I";
+                        break;
+                    case 6:
+                        RetVal = "II";
+                        break;
+                    case 7:
+                        RetVal = "III";
+                        break;
+                }
+                return RetVal;
+            }
+        }
         public int STypeID { get; set; }
         public int HTypeID { get; set; }
         public string HType

@@ -280,6 +280,7 @@ namespace EdlDRO
     {
         #region Fields
         private bool _retained;
+        private int _doccauseid;
         private string _note;
         private int _stockid;
         private int _warehid;
@@ -312,6 +313,11 @@ namespace EdlDRO
         {
             get { return _retained; }
             set { _retained = value; RaisePropertyChanged("Retained"); }
+        }
+        public int DocCauseID
+        {
+            get { return _doccauseid; }
+            set { _doccauseid = value; RaisePropertyChanged("DocCauseID"); }
         }
         public string Note
         {

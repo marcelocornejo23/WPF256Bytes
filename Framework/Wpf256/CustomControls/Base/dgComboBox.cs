@@ -1426,6 +1426,89 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region colAlignment
+        public static DependencyProperty col0TextAlignmentProperty =
+            DependencyProperty.Register("col0TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col0TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col0TextAlignmentProperty); }
+            set { SetValue(col0TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col1TextAlignmentProperty =
+            DependencyProperty.Register("col1TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col1TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col1TextAlignmentProperty); }
+            set { SetValue(col1TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col2TextAlignmentProperty =
+            DependencyProperty.Register("col2TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col2TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col2TextAlignmentProperty); }
+            set { SetValue(col2TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col3TextAlignmentProperty =
+            DependencyProperty.Register("col3TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col3TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col3TextAlignmentProperty); }
+            set { SetValue(col3TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col4TextAlignmentProperty =
+            DependencyProperty.Register("col4TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col4TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col4TextAlignmentProperty); }
+            set { SetValue(col4TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col5TextAlignmentProperty =
+            DependencyProperty.Register("col5TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col5TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col5TextAlignmentProperty); }
+            set { SetValue(col5TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col6TextAlignmentProperty =
+            DependencyProperty.Register("col6TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col6TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col6TextAlignmentProperty); }
+            set { SetValue(col6TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col7TextAlignmentProperty =
+            DependencyProperty.Register("col7TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col7TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col7TextAlignmentProperty); }
+            set { SetValue(col7TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col8TextAlignmentProperty =
+            DependencyProperty.Register("col8TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col8TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col8TextAlignmentProperty); }
+            set { SetValue(col8TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col9TextAlignmentProperty =
+            DependencyProperty.Register("col9TextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col9TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col9TextAlignmentProperty); }
+            set { SetValue(col9TextAlignmentProperty, value); }
+        }
+        #endregion
+
         #region AddHeader
         public override void AddHeader()
         {
@@ -1614,6 +1697,16 @@ namespace Wpf256.CustomControls
             col7Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col17Width : col27Width;
             col8Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col18Width : col28Width;
             col9Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col19Width : col29Width;
+            col0TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col10TextAlignment : col20TextAlignment;
+            col1TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col11TextAlignment : col21TextAlignment;
+            col2TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col12TextAlignment : col22TextAlignment;
+            col3TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col13TextAlignment : col23TextAlignment;
+            col4TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col14TextAlignment : col24TextAlignment;
+            col5TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col15TextAlignment : col25TextAlignment;
+            col6TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col16TextAlignment : col26TextAlignment;
+            col7TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col17TextAlignment : col27TextAlignment;
+            col8TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col18TextAlignment : col28TextAlignment;
+            col9TextAlignment = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col19TextAlignment : col29TextAlignment;
         }
         #endregion
 
@@ -1857,6 +1950,255 @@ namespace Wpf256.CustomControls
         {
             get { return (double)base.GetValue(col29WidthProperty); }
             set { SetValue(col29WidthProperty, value); }
+        }
+        #endregion
+
+        #region colAlignment
+        public static DependencyProperty col0TextAlignmentProperty =
+            DependencyProperty.Register("col0TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col0TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col0TextAlignmentProperty); }
+            set { SetValue(col0TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col1TextAlignmentProperty =
+            DependencyProperty.Register("col1TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col1TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col1TextAlignmentProperty); }
+            set { SetValue(col1TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col2TextAlignmentProperty =
+            DependencyProperty.Register("col2TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col2TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col2TextAlignmentProperty); }
+            set { SetValue(col2TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col3TextAlignmentProperty =
+            DependencyProperty.Register("col3TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col3TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col3TextAlignmentProperty); }
+            set { SetValue(col3TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col4TextAlignmentProperty =
+            DependencyProperty.Register("col4TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col4TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col4TextAlignmentProperty); }
+            set { SetValue(col4TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col5TextAlignmentProperty =
+            DependencyProperty.Register("col5TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col5TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col5TextAlignmentProperty); }
+            set { SetValue(col5TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col6TextAlignmentProperty =
+            DependencyProperty.Register("col6TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col6TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col6TextAlignmentProperty); }
+            set { SetValue(col6TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col7TextAlignmentProperty =
+            DependencyProperty.Register("col7TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col7TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col7TextAlignmentProperty); }
+            set { SetValue(col7TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col8TextAlignmentProperty =
+            DependencyProperty.Register("col8TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col8TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col8TextAlignmentProperty); }
+            set { SetValue(col8TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col9TextAlignmentProperty =
+            DependencyProperty.Register("col9TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Right));
+        public TextAlignment col9TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col9TextAlignmentProperty); }
+            set { SetValue(col9TextAlignmentProperty, value); }
+        }
+        #endregion
+
+        #region col1Alignment
+        public static DependencyProperty col10TextAlignmentProperty =
+            DependencyProperty.Register("col10TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col10TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col10TextAlignmentProperty); }
+            set { SetValue(col10TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col11TextAlignmentProperty =
+            DependencyProperty.Register("col11TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col11TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col11TextAlignmentProperty); }
+            set { SetValue(col11TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col12TextAlignmentProperty =
+            DependencyProperty.Register("col12TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col12TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col12TextAlignmentProperty); }
+            set { SetValue(col12TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col13TextAlignmentProperty =
+            DependencyProperty.Register("col13TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col13TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col13TextAlignmentProperty); }
+            set { SetValue(col13TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col14TextAlignmentProperty =
+            DependencyProperty.Register("col14TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col14TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col14TextAlignmentProperty); }
+            set { SetValue(col14TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col15TextAlignmentProperty =
+            DependencyProperty.Register("col15TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col15TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col15TextAlignmentProperty); }
+            set { SetValue(col15TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col16TextAlignmentProperty =
+            DependencyProperty.Register("col16TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col16TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col16TextAlignmentProperty); }
+            set { SetValue(col16TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col17TextAlignmentProperty =
+            DependencyProperty.Register("col17TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col17TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col17TextAlignmentProperty); }
+            set { SetValue(col17TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col18TextAlignmentProperty =
+            DependencyProperty.Register("col18TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col18TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col18TextAlignmentProperty); }
+            set { SetValue(col18TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col19TextAlignmentProperty =
+            DependencyProperty.Register("col19TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Right));
+        public TextAlignment col19TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col19TextAlignmentProperty); }
+            set { SetValue(col19TextAlignmentProperty, value); }
+        }
+        #endregion
+
+        #region col2Alignment
+        public static DependencyProperty col20TextAlignmentProperty =
+            DependencyProperty.Register("col20TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col20TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col20TextAlignmentProperty); }
+            set { SetValue(col20TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col21TextAlignmentProperty =
+            DependencyProperty.Register("col21TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col21TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col21TextAlignmentProperty); }
+            set { SetValue(col21TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col22TextAlignmentProperty =
+            DependencyProperty.Register("col22TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col22TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col22TextAlignmentProperty); }
+            set { SetValue(col22TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col23TextAlignmentProperty =
+            DependencyProperty.Register("col23TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col23TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col23TextAlignmentProperty); }
+            set { SetValue(col23TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col24TextAlignmentProperty =
+            DependencyProperty.Register("col24TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col24TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col24TextAlignmentProperty); }
+            set { SetValue(col24TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col25TextAlignmentProperty =
+            DependencyProperty.Register("col25TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col25TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col25TextAlignmentProperty); }
+            set { SetValue(col25TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col26TextAlignmentProperty =
+            DependencyProperty.Register("col26TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col26TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col26TextAlignmentProperty); }
+            set { SetValue(col26TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col27TextAlignmentProperty =
+            DependencyProperty.Register("col27TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col27TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col27TextAlignmentProperty); }
+            set { SetValue(col27TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col28TextAlignmentProperty =
+            DependencyProperty.Register("col28TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment col28TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col28TextAlignmentProperty); }
+            set { SetValue(col28TextAlignmentProperty, value); }
+        }
+        public static DependencyProperty col29TextAlignmentProperty =
+            DependencyProperty.Register("col29TextAlignment", typeof(TextAlignment), typeof(dgComboVar),
+            new PropertyMetadata(TextAlignment.Right));
+        public TextAlignment col29TextAlignment
+        {
+            get { return (TextAlignment)GetValue(col29TextAlignmentProperty); }
+            set { SetValue(col29TextAlignmentProperty, value); }
         }
         #endregion
     }

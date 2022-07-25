@@ -116,21 +116,22 @@ namespace AppDRO
                         ValStr1 = oEntity.Name.ToString(),
                         ValStr2 = oEntity.Detail.ToString(),
                         ValStrh = oEntity.Detail,
-
                         ValInt3 = oEntity.HTypeID,
                         ValStr3 = oEntity.HType.ToString(),
-
+                        ValStr4 = oEntity.CTempLet.ToString(),
+                        ValStr5 = oEntity.SNTLet.ToString(),
+                        ValStr6 = oEntity.PscLet.ToString(),
+                        ValStr7 = oEntity.EstLet.ToString(),
                         ValInt4 = oEntity.LaboratoryID,
-                        ValStr4 = oEntity.LaboratoryName.ToString(),
+                        ValStr8 = oEntity.LaboratoryName.ToString(),
                         ValInt5 = oEntity.DrugID,
-                        ValStr5 = oEntity.DrugName.ToString(),
+                        ValStr9 = oEntity.DrugName.ToString(),
                         ValInt6 = oEntity.CTempID,
-                        ValStr6 = oEntity.CTempName.ToString(),
-                        ValStr7 = oEntity.CTempNote.ToString(),
-
-                        ValStr8 = oEntity.Gtin.ToString(),
-                        ValStr9 = oEntity.BarCode.ToString(),
-                        ValStra = oEntity.Troquel.ToString(),
+                        ValStra = oEntity.CTempName.ToString(),
+                        ValStrb = oEntity.CTempNote.ToString(),
+                        ValStrc = oEntity.Gtin.ToString(),
+                        ValStrd = oEntity.BarCode.ToString(),
+                        ValStre = oEntity.Troquel.ToString(),
                         ValLog0 = (bool)oEntity.SNTInf,
                         ValLog1 = (bool)oEntity.Serialized,
                         ValLog2 = (bool)oEntity.Labelled
@@ -164,15 +165,15 @@ namespace AppDRO
                 obj.Detail = oEntity.ValStrh;
                 obj.HTypeID = oEntity.ValInt3;
                 obj.LaboratoryID = oEntity.ValInt4;
-                obj.LaboratoryName = oEntity.ValStr4;
+                obj.LaboratoryName = oEntity.ValStr8;
                 obj.DrugID = oEntity.ValInt5;
-                obj.DrugName = oEntity.ValStr5;
+                obj.DrugName = oEntity.ValStr9;
                 obj.CTempID = oEntity.ValInt6;
-                obj.CTempName = oEntity.ValStr6;
-                obj.CTempNote = oEntity.ValStr7;
-                obj.Gtin = oEntity.ValStr8;
-                obj.BarCode = oEntity.ValStr9;
-                obj.Troquel = oEntity.ValStra;
+                obj.CTempName = oEntity.ValStra;
+                obj.CTempNote = oEntity.ValStrb;
+                obj.Gtin = oEntity.ValStrc;
+                obj.BarCode = oEntity.ValStrd;
+                obj.Troquel = oEntity.ValStre;
                 obj.SNTInf = oEntity.ValLog0;
                 obj.Serialized = oEntity.ValLog1;
                 obj.Labelled = oEntity.ValLog2;

@@ -60,7 +60,7 @@ namespace AppDRO
                 Ing.IsEnabled = true;
                 IngID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
-                Retained.IsEnabled = false;
+                DocCauseID.IsEnabled = false;
                 Note.IsEnabled = false;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -224,7 +224,7 @@ namespace AppDRO
                 GenPack.IsEnabled = objReg.Serialized;
                 UnitPack.IsEnabled = objReg.Serialized;
                 objReg.WarehID = objReg.Serialized & objReg.SNTInf ? WarehIDSnt : WarehIDDis;
-                Retained.IsEnabled = true;
+                DocCauseID.IsEnabled = true;
                 Note.IsEnabled = true;
             }
             else
@@ -361,7 +361,7 @@ namespace AppDRO
                             {
                                 objReg.AddIngreso = true;
                                 objReg.Retained = true;
-                                Retained.IsEnabled = false;
+                                DocCauseID.IsEnabled = false;
                             }
                         }
                     }
@@ -621,7 +621,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet > 0 & string.IsNullOrEmpty(objReg.Note))
+            if (string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet > 0 & objReg.DocCauseID==0)
             {
                 RetVal = "EXISTEN UNIDADES RETENIDAS, DEBE DESCRIBIR LA CAUSA";
             }

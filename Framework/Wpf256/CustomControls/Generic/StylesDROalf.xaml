@@ -69,13 +69,27 @@
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="producto"/>
         <Setter Property="col2Header" Value="presentacion"/>
-        <Setter Property="col3Header" Value="tip"/>        
-        <Setter Property="col4Header" Value="laboratorio"/>
+        <Setter Property="col3Header" Value="tip"/>
+        <Setter Property="col4Header" Value="tem"/>
+        <Setter Property="col5Header" Value="snt"/>
+        <Setter Property="col6Header" Value="psc"/>
+        <Setter Property="col7Header" Value="est"/>
+        <Setter Property="col8Header" Value="laboratorio"/>
         <Setter Property="col0Width" Value="45"/>
         <Setter Property="col1Width" Value="250"/>
         <Setter Property="col2Width" Value="180"/>
         <Setter Property="col3Width" Value="30"/>
-        <Setter Property="col4Width" Value="120"/>        
+        <Setter Property="col4Width" Value="30"/>
+        <Setter Property="col5Width" Value="30"/>
+        <Setter Property="col6Width" Value="30"/>
+        <Setter Property="col7Width" Value="30"/>        
+        <Setter Property="col8Width" Value="120"/>
+        <Setter Property="col0TextAlignment" Value="Center"/>
+        <Setter Property="col3TextAlignment" Value="Center"/>
+        <Setter Property="col4TextAlignment" Value="Center"/>
+        <Setter Property="col5TextAlignment" Value="Center"/>
+        <Setter Property="col6TextAlignment" Value="Center"/>
+        <Setter Property="col7TextAlignment" Value="Center"/>
     </Style>
 
     <Style x:Key="ComboProdInfItemStyle" TargetType="{x:Type ComboBoxItem}">

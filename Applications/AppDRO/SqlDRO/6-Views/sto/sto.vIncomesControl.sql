@@ -1,6 +1,7 @@
 ﻿Create Or Alter View [sto].[vIncomesControl]
 As
-	Select a.docid,a.doctyp,a.docdate,a.ing,a.ingid,a.stockid,a.WarehID,a.ProductID,
+	Select a.docid,a.doctyp,a.docdate,a.ing,a.ingid,
+		a.stockid,a.WarehID,a.ProductID,
 		ProductName=isnull(b.name,''),Detail=isnull(b.detail,''),
 		a.BatchID,BatchName=isnull(c.Batch,''),c.VtoDate,
 		a.Serialized,a.QtyIng,a.QtyRet,a.Incidence,a.DocCauseID,

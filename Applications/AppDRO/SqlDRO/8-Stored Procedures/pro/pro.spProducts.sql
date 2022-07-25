@@ -18,7 +18,8 @@ Begin
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
 				a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.Power,
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+				a.SNTInf,a.Serialized,a.Labelled,
+				a.HTypeID,a.CTypeID,a.ExpMinMonth
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -35,7 +36,8 @@ Begin
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.Power,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						a.SNTInf,a.Serialized,a.Labelled,
+						a.HTypeID,a.CTypeID,a.ExpMinMonth
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -49,7 +51,8 @@ Begin
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.Power,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						a.SNTInf,a.Serialized,a.Labelled,
+						a.HTypeID,a.CTypeID,a.ExpMinMonth
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

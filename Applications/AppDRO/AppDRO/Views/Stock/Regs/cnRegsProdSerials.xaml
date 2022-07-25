@@ -112,6 +112,12 @@
                 valBinding="true" valWidth="200"
                 cntMargin="10,0,0,0" IsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="5" x:Name="x_ProductID" 
+                valWidth="45" txtMaxLength="5" 
+                Key="ID:" lblWidth="20" 
+                IsEnabled="False" cntMargin="315,0,0,0"
+                txtStringFormatDisabled="00000;;#####"     
+                Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
             <cc:ccLblCheckBox Grid.Row="5" x:Name="SNTInf" 
                 Key="SNT:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
@@ -127,6 +133,12 @@
                 valBinding="true" valWidth="200"
                 cntMargin="10,0,0,0" IsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="6" x:Name="PscLet" 
+                Key="PSC:" HorizontalAlignment="Left"
+                cntMargin="320,0,10,0" 
+                lblWidth="30" valWidth="30"
+                valBinding="True" IsEnabled="False"
+                Style="{DynamicResource LbvTextBlockNumericStyle}"/>
             <cc:ccLblCheckBox Grid.Row="6" x:Name="GenBatch" 
                 Key="Lote:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
@@ -141,7 +153,13 @@
                 Key="Deposito:" lblWidth="70"
                 valBinding="true" valWidth="200" 
                 cntMargin="10,0,5,0" IsEnabled="False"
-                Style="{DynamicResource LbvComboBoxStyle}"/>            
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="7" x:Name="EstLet" 
+                Key="EST:" HorizontalAlignment="Left"
+                cntMargin="320,0,10,0" 
+                lblWidth="30" valWidth="30"
+                valBinding="True" IsEnabled="False"
+                Style="{DynamicResource LbvTextBlockNumericStyle}"/>
             <cc:ccLblCheckBox Grid.Row="7" x:Name="GenPack" 
                 Key="Pack:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
@@ -252,11 +270,11 @@
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
-            <cc:ccLblCheckBox Grid.Row="1" x:Name="Retained" 
-                Key="Describa la Causa de la Retencion" 
-                cntMargin="10,0,10,0" lblWidth="170"
-                valBinding="True" IsEnabled="False"
-                Style="{DynamicResource LbrCheckBoxStyle}"/>            
+            <erp:ccCboRegCauses Grid.Row="1" x:Name="DocCauseID" 
+                Key="Causa:" lblWidth="37"
+                valBinding="true" valWidth="210" 
+                cntMargin="10,5,0,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRem" 
                 valWidth="50" cntMargin="280,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
