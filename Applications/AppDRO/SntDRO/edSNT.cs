@@ -817,4 +817,27 @@ namespace SntDRO
         public string serie { get; set; }
     }
     #endregion
+
+    #region TransacNoConfirmada
+    public class TransacNoConfirmada 
+    {
+        public string d_evento { get; set; }
+        public string f_evento { get; set; }
+        public string f_transaccion { get; set; }
+        public string gln_destino { get; set; }
+        public string gln_origen { get; set; }
+        public string gtin { get; set; }
+        public string id_evento { get; set; }
+        public string id_transaccion { get; set; }
+        public string id_transaccion_global { get; set; }
+        public string lote { get; set; }
+        public string n_factura { get; set; }
+        public string n_remito { get; set; }
+        public string nombre { get; set; }
+        public string numero_serial { get; set; }
+        public string razon_social_destino { get; set; }
+        public string razon_social_origen { get; set; }
+        public string vencimiento { get; set; }
+    }
+    #endregion
 }

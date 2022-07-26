@@ -39,9 +39,20 @@ namespace Bdl256
             string sqlconstr = "";
             if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
                                 || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
-                sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLtesting"];
+            {
+                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"] == "true")
+                {
+                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"];
+                }
+                else
+                {
+                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLtesting"];
+                }
+            }
             else
+            {
                 sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconstring"];
+            }
             return sqlconstr;
         }
         public static int GetBDCommandTimeout()

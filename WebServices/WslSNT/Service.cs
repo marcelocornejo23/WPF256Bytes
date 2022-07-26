@@ -192,7 +192,7 @@ namespace WslSNT
             string FechaOpeDesde, string FechaOpeHasta, string FechaTranDesde, string FechaTranHasta,
             string FechaVencimientoDesde, string FechaVencimientoHasta, string nroRemito, string nroFactura,
             long estadoTransaccion, string lote, string Serie, 
-            long NumeroPagina = -1, long RenglonesPorPagina = -1)
+            long NumeroPagina = 1, long RenglonesPorPagina = 80)
         {
             try
             {

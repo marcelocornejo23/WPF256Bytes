@@ -155,6 +155,12 @@ namespace SntDRO
             string RetVal = "";
             try
             {
+                bool Confirmaciones = false;
+                int id_evento = Convert.ToInt32(objTrans[0].id_evento);
+                if (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44)
+                {
+                    Confirmaciones = true;
+                }
                 medicamentosDTO[] medicamentos = new medicamentosDTO[objTrans.Count];
                 int index = 0;
                 foreach (dgTransmission obj in objTrans)
@@ -175,12 +181,24 @@ namespace SntDRO
                     medicamento.id_evento = obj.id_evento;
                     medicamentos[index] = medicamento;
                     index += 1;
+                    if(Confirmaciones)
+                    {
+                        Result = WsSNTHelper.SendConfTransc(medicamento, Testing);
+                        foreach (dgTransmission obc in objTrans)
+                        {
+                            obc.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
+                            obc.InfErrMsg = Result[1];
+                        }
+                    }
                 }
-                Result = WsSNTHelper.SendTransc(medicamentos, Testing);
-                foreach (dgTransmission obj in objTrans)
+                if (!Confirmaciones)
                 {
-                    obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
-                    obj.InfErrMsg = Result[1];
+                    Result = WsSNTHelper.SendTransc(medicamentos, Testing);
+                    foreach (dgTransmission obj in objTrans)
+                    {
+                        obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
+                        obj.InfErrMsg = Result[1];
+                    }
                 }
                 RetVal = UpdData(ProcType, objTrans, UserLog);
                 if (RetVal != "")
@@ -250,7 +268,7 @@ namespace SntDRO
             return RetVal;
         }
         #endregion
-
+        
         #region LocData
         public void LocData(DateTime LocDate, string LocUser, string Doc, string UserLog)
         {

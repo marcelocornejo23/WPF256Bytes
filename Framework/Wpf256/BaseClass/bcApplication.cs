@@ -191,7 +191,11 @@ namespace Wpf256
                     AfipTesting = false;
                 else
                     AfipTesting = AppTesting;
-
+                if(System.Configuration.ConfigurationManager.AppSettings["appprodvpn"] =="true")
+                {
+                    AppTesting = false;
+                    AfipTesting = false;
+                }
                 //if(System.Configuration.ConfigurationManager.AppSettings["appsplash"] != "")
                 //{
                 //    string EntryAssembly = Assembly.GetEntryAssembly().GetName().Name;

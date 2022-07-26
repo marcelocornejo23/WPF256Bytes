@@ -117,7 +117,7 @@
                     Header="FACTURA" Width="100" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding _nombre}" 
-                    Header="PRODUCTO" Width="208" IsReadOnly="True"
+                    Header="PRODUCTO" Width="202" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding _gtin}" 
                     Header="GTIN" Width="90" IsReadOnly="True"

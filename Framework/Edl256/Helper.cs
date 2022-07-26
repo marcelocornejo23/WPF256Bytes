@@ -143,6 +143,38 @@ namespace Edl256
                 return zeros + result;
             }
         }
+        public static string StrZero(long i, int Lenght)
+        {
+            string result = i.ToString();
+            result = result.Trim();
+            if (result.Length >= Lenght)
+                return result.Substring(0, Lenght);
+            else
+            {
+                string zeros = "";
+                for (int j = 1; j <= Lenght - result.Length; j++)
+                {
+                    zeros = zeros + "0";
+                }
+                return zeros + result;
+            }
+        }
+        #endregion
+
+        #region OnlyLettersAndNumbers
+        public static string OnlyLettersAndNumbers(string Char)
+        {
+            string Result = "";
+            Char = Char.Trim();
+            for (int j = 1; j <= Char.Length; j++)
+            {
+                string s = Char.Substring(j - 1, 1).ToUpper();
+                if ((Encoding.ASCII.GetBytes(s)[0] >= 48 & Encoding.ASCII.GetBytes(s)[0] <= 57) ||
+                    (Encoding.ASCII.GetBytes(s)[0] >= 65 & Encoding.ASCII.GetBytes(s)[0] <= 90))
+                    Result = Result + Char.Substring(j - 1, 1);
+            }
+            return Result.ToUpper();
+        }
         #endregion
 
         #region GetMes
@@ -771,6 +803,18 @@ namespace Edl256
                 }
             }
             return RetVal;
+        }
+        #endregion
+
+        #region TypeHelper
+        public static class TypeHelper
+        {
+            public static object GetPropertyValue(object obj, string name)
+            {
+                return obj == null ? null : obj.GetType()
+                                               .GetProperty(name)
+                                               .GetValue(obj, null);
+            }
         }
         #endregion
     }
