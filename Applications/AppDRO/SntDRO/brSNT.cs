@@ -67,10 +67,10 @@ namespace SntDRO
             {
                 daBaseHelper oDal = new daBaseHelper();
                 DataTable dt = oDal.GetParameters();
-                DataRow dr=dt.Rows[0];
+                DataRow dr = dt.Rows[0];
                 oEntity.SNTDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["SNTDateIni"]);
-                oEntity.SNTPassword= dr["SNTPassword"].ToString().Trim();
-                oEntity.SNTMaxTransmits= Bdl256.fnHelper.ConvertToInt32(dr["SNTMaxTransmits"]);
+                oEntity.SNTPassword = dr["SNTPassword"].ToString().Trim();
+                oEntity.SNTMaxTransmits = Bdl256.fnHelper.ConvertToInt32(dr["SNTMaxTransmits"]);
             }
             catch (Exception ex)
             {
@@ -89,7 +89,7 @@ namespace SntDRO
                 foreach (DataRow dr in dt.Rows)
                 {
                     dgTransmission oEntity = new dgTransmission();
-                    oEntity.Doc =  dr["DocTyp"].ToString().Trim();
+                    oEntity.Doc = dr["DocTyp"].ToString().Trim();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
@@ -155,52 +155,107 @@ namespace SntDRO
             string RetVal = "";
             try
             {
-                bool Confirmaciones = false;
-                int id_evento = Convert.ToInt32(objTrans[0].id_evento);
-                if (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44)
+                if (objTrans[0].Confirmaciones)
                 {
-                    Confirmaciones = true;
-                }
-                medicamentosDTO[] medicamentos = new medicamentosDTO[objTrans.Count];
-                int index = 0;
-                foreach (dgTransmission obj in objTrans)
-                {
-                    medicamentosDTO medicamento = new medicamentosDTO();
-                    medicamento.f_evento = obj.f_evento;
-                    medicamento.h_evento = obj.h_evento;
-                    medicamento.gln_origen = obj.gln_origen;
-                    medicamento.cuit_origen = obj.cuit_origen;
-                    medicamento.gln_destino = obj.gln_destino;
-                    medicamento.cuit_destino = obj.cuit_destino;
-                    medicamento.n_remito = obj.n_remito;
-                    medicamento.n_factura = obj.n_factura;
-                    medicamento.vencimiento = obj.vencimiento;
-                    medicamento.gtin = obj.gtin;
-                    medicamento.lote = obj.lote;
-                    medicamento.numero_serial = obj.numero_serial;
-                    medicamento.id_evento = obj.id_evento;
-                    medicamentos[index] = medicamento;
-                    index += 1;
-                    if(Confirmaciones)
+                    #region ChkTransaccionNoConfirmada
+                    WsSNTHelper.ChkTransaccionNoConfirmadaPorProducto(objTrans);
+                    foreach (dgTransmission item in objTrans.Where(x=>x.ConfTransNum==0 || (!String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(1,4)=="9997")))
                     {
-                        Result = WsSNTHelper.SendConfTransc(medicamento, Testing);
-                        foreach (dgTransmission obc in objTrans)
+                       WsSNTHelper.ChkTransaccionNoConfirmadaPorSerie(item, Testing);
+                    }
+                    #endregion
+                    #region SendConfTransac
+                    int Confs = objTrans.Where(x => x.ConfTransNum > 0 & String.IsNullOrEmpty(x.InfErrMsg)).ToList().Count;
+                    if (Confs > 0)
+                    {
+                        int index = 0;
+                        confirmacionTransaccionDTO[] confirmaciones = new confirmacionTransaccionDTO[Confs];
+                        foreach (dgTransmission obj in objTrans.Where(x => x.ConfTransNum > 0 & String.IsNullOrEmpty(x.InfErrMsg)))
                         {
-                            obc.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
-                            obc.InfErrMsg = Result[1];
+                            confirmacionTransaccionDTO confirmacion = new confirmacionTransaccionDTO();
+                            confirmacion.p_ids_transac = Convert.ToInt64(obj.ConfTransNum);
+                            confirmacion.f_operacion = obj.f_evento;
+                            confirmacion.p_ids_transacSpecified = true;
+                            confirmaciones[index] = confirmacion;
+                            index += 1;
+                        }
+                        Result = WsSNTHelper.SendConfTransc(confirmaciones, Testing);
+                        foreach (dgTransmission obj in objTrans.Where(x => x.ConfTransNum > 0))
+                        {
+                            obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
+                            obj.InfErrMsg = Result[1];
                         }
                     }
+                    #endregion
+                    if (ProcType == "R")
+                    {
+                        //La IDEA ES BUSCAR LA TRANSACCION CONFIRMADA Y ACTUALIZAR LA INFORMACION
+                        //SE USA EN LOS CASOS QUE EL SISTEMA CONFIRMO EL INGRESO EN EL ANMAT
+                        //PERO AL CORTARSE EL PROCESE NO SE GRABO EN LA BASE DE DATOS
+                        //NO LO PUEDO APLICAR PORQUE NO ME FUNCIONA GETTRANSACCIONESWS
+                        //foreach (dgTransmission obj in objTrans.Where(x => x.ConfTransNum == 0))
+                        //{
+                        //    int IdEvento = Edl256.Helper.ConvertToInt32(obj.id_evento);
+                        //    int IdEstado = 1;
+                        //    DateTime FechaOperacionDesde = new DateTime(2001, 01, 01);
+                        //    DateTime FechaOperacionHasta = new DateTime(2001, 01, 01);
+                        //    DateTime FechaTransaccionDesde = new DateTime(2001, 01, 01);
+                        //    DateTime FechaTransaccionHasta = new DateTime(2001, 01, 01);
+                        //    DateTime FechaVencimientoDesde = new DateTime(2001, 01, 01);
+                        //    DateTime FechaVencimientoHasta = new DateTime(2001, 01, 01);
+                        //    List<SntDRO.transacinformada> oTransInf = new List<transacinformada>();
+                        //    oTransInf = WsSNTHelper.GetTransaccionesInformadas(obj.TransNum,
+                        //        obj.gln_origen, obj.gln_destino, obj.gtin, IdEvento, IdEstado, 
+                        //        obj.n_remito, obj.n_factura,
+                        //        FechaOperacionDesde, FechaOperacionHasta,
+                        //        FechaTransaccionDesde, FechaTransaccionHasta,
+                        //        FechaVencimientoDesde, FechaVencimientoHasta,
+                        //        UserLog);
+                        //    foreach (SntDRO.transacinformada item in oTransInf.Where(x=>x._gtin==obj.gtin & x._numero_serial==obj.numero_serial & x._id_evento==obj.id_evento))
+                        //    {
+                        //        obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(item._id_transaccion);
+                        //        obj.InfErrMsg = "";
+                        //    }
+                        //}
+                    }
                 }
-                if (!Confirmaciones)
+                else
                 {
+                    #region Medicamentos
+                    medicamentosDTO[] medicamentos = new medicamentosDTO[objTrans.Count];
+                    int index = 0;
+                    foreach (dgTransmission obj in objTrans)
+                    {
+                        medicamentosDTO medicamento = new medicamentosDTO();
+                        medicamento.f_evento = obj.f_evento;
+                        medicamento.h_evento = obj.h_evento;
+                        medicamento.gln_origen = obj.gln_origen;
+                        medicamento.cuit_origen = obj.cuit_origen;
+                        medicamento.gln_destino = obj.gln_destino;
+                        medicamento.cuit_destino = obj.cuit_destino;
+                        medicamento.n_remito = obj.n_remito;
+                        medicamento.n_factura = obj.n_factura;
+                        medicamento.vencimiento = obj.vencimiento;
+                        medicamento.gtin = obj.gtin;
+                        medicamento.lote = obj.lote;
+                        medicamento.numero_serial = obj.numero_serial;
+                        medicamento.id_evento = obj.id_evento;
+                        medicamentos[index] = medicamento;
+                        index += 1;
+                    }
+                    #endregion
+                    #region SendTransac
                     Result = WsSNTHelper.SendTransc(medicamentos, Testing);
                     foreach (dgTransmission obj in objTrans)
                     {
                         obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
                         obj.InfErrMsg = Result[1];
                     }
+                    #endregion
                 }
-                RetVal = UpdData(ProcType, objTrans, UserLog);
+
+                #region UpdData
+                //RetVal = UpdData(ProcType, objTrans, UserLog);
                 if (RetVal != "")
                 {
                     foreach (dgTransmission obj in objTrans)
@@ -208,6 +263,7 @@ namespace SntDRO
                         obj.InfErrMsg = obj.InfErrMsg != "" ? obj.InfErrMsg + Environment.NewLine + RetVal : RetVal;
                     }
                 }
+                #endregion
             }
             catch (Exception exCmd)
             {
@@ -268,7 +324,7 @@ namespace SntDRO
             return RetVal;
         }
         #endregion
-        
+
         #region LocData
         public void LocData(DateTime LocDate, string LocUser, string Doc, string UserLog)
         {

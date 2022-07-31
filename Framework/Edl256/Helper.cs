@@ -403,8 +403,11 @@ namespace Edl256
             Int32 Result = 0;
             try
             {
-                if (!String.IsNullOrEmpty(Value.ToString()))
-                    Result = Convert.ToInt32(Value);
+                if (Value != null)
+                {
+                    if (!String.IsNullOrEmpty(Value.ToString()))
+                        Result = Convert.ToInt32(Value);
+                }
             }
             catch { }
             return Result;
@@ -415,8 +418,11 @@ namespace Edl256
             Int16 Result = 0;
             try
             {
-                if (!String.IsNullOrEmpty(Value.ToString()))
-                    Result = Convert.ToInt16(Value);
+                if (Value != null)
+                {
+                    if (!String.IsNullOrEmpty(Value.ToString()))
+                        Result = Convert.ToInt16(Value);
+                }
             }
             catch { }
             return Result;
@@ -427,8 +433,11 @@ namespace Edl256
             Int64 Result = 0;
             try
             {
-                if (!String.IsNullOrEmpty(Value.ToString()))
-                    Result = Convert.ToInt64(Value);
+                if (Value != null)
+                {
+                    if (!String.IsNullOrEmpty(Value.ToString()))
+                        Result = Convert.ToInt64(Value);
+                }
             }
             catch { }
             return Result;
@@ -803,18 +812,6 @@ namespace Edl256
                 }
             }
             return RetVal;
-        }
-        #endregion
-
-        #region TypeHelper
-        public static class TypeHelper
-        {
-            public static object GetPropertyValue(object obj, string name)
-            {
-                return obj == null ? null : obj.GetType()
-                                               .GetProperty(name)
-                                               .GetValue(obj, null);
-            }
         }
         #endregion
     }
@@ -1350,6 +1347,18 @@ namespace Edl256
     public class HelpAttribute : Attribute
     {
         public string HelpText { get; set; }
+    }
+    #endregion
+
+    #region TypeHelper
+    public static class TypeHelper
+    {
+        public static object GetPropertyValue(object obj, string name)
+        {
+            return obj == null ? null : obj.GetType()
+                                           .GetProperty(name)
+                                           .GetValue(obj, null);
+        }
     }
     #endregion
 }

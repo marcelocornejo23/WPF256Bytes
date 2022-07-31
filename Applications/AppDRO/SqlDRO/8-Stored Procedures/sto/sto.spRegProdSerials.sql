@@ -21,7 +21,8 @@ Begin
 			Left Outer Join [pro].[Batchs] c On b.BatchID=c.BatchID
 			Where a.StdID<>'A' and b.Controlled=0
 				and a.StockID=@StockID and b.ProductID=@ProductID
-				and c.Batch=@Batch and c.ExpDate=@ExpDate
+				and dbo.CleanToText(c.Batch)=dbo.CleanToText(@Batch) 
+				and c.ExpDate=@ExpDate
 				and (@IngID=0 or (@Ing='IC' and a.DocID=@IngID))
 		Union
 		Select a.CreDate,a.DocTyp,a.DocID,
@@ -33,6 +34,7 @@ Begin
 			Where a.StdID<>'A' and b.Controlled=0
 				and a.StockID=@StockID and b.ProductID=@ProductID
 				and c.Batch=@Batch and c.ExpDate=@ExpDate
+				and dbo.CleanToText(c.Batch)=dbo.CleanToText(@Batch) 
 				and (@IngID=0 or (@Ing='IN' and a.DocID=@IngID))
 		Set @Flag=@@Rowcount
 	End Try
@@ -317,11 +319,11 @@ Begin
 				@BatchID int,@UnitItem int,@UnitPack int,
 				@SNTInf bit,@Labelled bit,@SerieLength int,
 				@SetPack bit,@VtoDate date,@Gtin char(14),
-				@Note varchar(250),@Incidence bit
+				@DocCauseID int,@Note varchar(250),@Incidence bit
 			Select @StockID=StockID,@WarehID=WarehID,
 				@ProductID=ProductID,@BatchID=BatchID,
 				@VtoDate=VtoDate,@Gtin=Gtin,
-				@Note=Note,@Incidence=Incidence,
+				@DocCauseID=DocCauseID,@Note=Note,@Incidence=Incidence,
 				@UnitItem=UnitItem,@UnitPack=UnitPack,
 				@SNTInf=SNTInf,@Labelled=Labelled,
 				@SerieLength=len(Serie),@SetPack=SetPack
@@ -330,7 +332,7 @@ Begin
 					BatchID int,UnitItem int,UnitPack int,
 					SNTInf bit,Labelled bit,Serie varchar(20),
 					SetPack bit,VtoDate date,Gtin char(14),
-					Note varchar(250),Incidence bit)
+					DocCauseID int,Note varchar(250),Incidence bit)
 
 			Update [pro].[Batchs] Set VtoDate=@VtoDate
 				Where BatchID=@BatchID and VtoDate<>@VtoDate
@@ -361,7 +363,7 @@ Begin
 						DocTyp char(2),DocID int,Retained bit)
 
 			Update [sto].[IncomesControl] 
-				Set Incidence=@Incidence,Note=@Note
+				Set Incidence=@Incidence,Note=@Note,DocCauseID=@DocCauseID
 				From [sto].[IncomesControl]
 				Where DocID=(Select Top 1 z.DocID
 					From OpenXml (@iDoc,@XmlPathSeries,2)
@@ -414,15 +416,15 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @StockID int,@WarehID int,@Note varchar(250),
-				@DocDate datetime=getdate(),@Serialized bit
+				@DocCauseID int,@DocDate datetime=getdate(),@Serialized bit
 			Select @StockID=StockID,@WarehID=WarehID,
-				@Serialized=Serialized,@Note=Note
+				@Serialized=Serialized,@DocCauseID=DocCauseID,@Note=Note
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (StockID int,WarehID int,Serialized bit,Note varchar(250))
+				With (StockID int,WarehID int,Serialized bit,DocCauseID int,Note varchar(250))
 			Insert Into [sto].[IncomesControl]
-				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
+				(StockID,WarehID,DocCauseID,Note,DocDate,ProductID,BatchID,Ing,IngID,
 					QtyIng,QtyRet,CreUser,Incidence,Serialized)
-				Select @StockID,@WarehID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
+				Select @StockID,@WarehID,@DocCauseID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
 					x.QtyApt,x.QtyRet,@UserLog,
 					Incidence=case when x.QtyRet>0 then 1 else 0 end,@Serialized
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 
@@ -475,15 +477,15 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @StockID int,@WarehID int,@Note varchar(250),
-				@DocDate datetime=getdate(),@Serialized bit
+				@DocCauseID int,@DocDate datetime=getdate(),@Serialized bit
 			Select @StockID=StockID,@WarehID=WarehID,
-				@Serialized=Serialized,@Note=Note
+				@Serialized=Serialized,@DocCauseID=DocCauseID,@Note=Note
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (StockID int,WarehID int,Serialized bit,Note varchar(250))
+				With (StockID int,WarehID int,Serialized bit,DocCauseID int,Note varchar(250))
 			Insert Into [sto].[IncomesControl]
-				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
+				(StockID,WarehID,DocCauseID,Note,DocDate,ProductID,BatchID,Ing,IngID,
 					QtyIng,QtyRet,CreUser,Incidence,Serialized)
-				Select @StockID,@WarehID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
+				Select @StockID,@WarehID,@DocCauseID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
 					x.QtyApt,x.QtyRet,@UserLog,
 					Incidence=case when x.QtyRet>0 then 1 else 0 end,@Serialized
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 

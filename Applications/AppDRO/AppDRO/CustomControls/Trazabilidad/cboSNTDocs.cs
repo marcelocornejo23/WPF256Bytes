@@ -126,7 +126,8 @@ namespace AppDRO
                 {
                     val._oItems.Add(new Edl256.edComboBox() { IdStr = "R", Name = "REINFORMAR" });
                     val._oItems.Add(new Edl256.edComboBox() { IdStr = "G", Name = "GESTIONAR" });
-                    val._oItems.Add(new Edl256.edComboBox() { IdStr = "C", Name = "CANCELAR" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdStr = "F", Name = "FINALIZAR" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdStr = "C", Name = "CORREGIR" });
                     val.SelectedValuePath = "IdStr";
                     val.DisplayMemberPath = "Name";
                 }

@@ -21,21 +21,16 @@ namespace AppDRO
 {
     public partial class cnRegsWebSntStockControl : Wpf256.cnRegs
     {
-        private EdlDRO.rgAnmatStockControl obj;
+        private EdlDRO.rgAnmatStockControl objReg;
         public cnRegsWebSntStockControl()
         {
             _oEntContext = new EdlDRO.rgAnmatStockControl();
+            EdlDRO.rgAnmatStockControl def = new EdlDRO.rgAnmatStockControl();
+            Edl256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
             InitializeComponent();
-            Loaded += OnLoaded;
+            objReg = (EdlDRO.rgAnmatStockControl)_oEntContext;
         }
-
-        #region Loaded
-        private void OnLoaded(object sender, RoutedEventArgs e)
-        {
-            obj = (EdlDRO.rgAnmatStockControl)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
-        }
-        #endregion
 
         #region Init
         public override void Init()
@@ -64,13 +59,15 @@ namespace AppDRO
         {
             try
             {
-                pgbBegin(2);
+                dtgDetail.ItemsSource = "";
+                pgbBegin(10);
                 Gtin.IsEnabled = false;
                 EstadoID.IsEnabled = false;
                 btnSearch.IsEnabled = false;
-                pgbUpdate(1);
+                pgbUpdate(5);
                 BrlDRO.brAnmatStockControl oBrl = new BrlDRO.brAnmatStockControl();
-                oBrl.GetList(obj, Wpf256.bcApplication._UserLog);
+                oBrl.GetList(objReg, Wpf256.bcApplication._UserLog);
+                dtgDetail.ItemsSource = objReg.Detail;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -78,7 +75,7 @@ namespace AppDRO
                     ucr.btnEnabled(true, true);
                 }
                 pgbEnd();
-                if (obj.Detail.Count == 0)
+                if (objReg.Detail.Count == 0)
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON DATOS");
             }
             catch (Exception exCmd)
@@ -94,7 +91,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (obj.Detail.Count == 0)
+            if (objReg.Detail.Count == 0)
                 RetVal = "NO SE OBTUVIERON DATOS";
             return RetVal;
         }
@@ -106,7 +103,7 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                pgbBegin(obj.Detail.Count);
+                pgbBegin(objReg.Detail.Count);
                 //string XmlCols = Brl256.brHelper.SerializeObjectToXML(obj.Detail);
                 //string XmlPath = "ArrayOfMedicamento/medicamento";
                 //int ProcTypeID = 1;
@@ -122,7 +119,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.rgAnmatStockControl obj = (EdlDRO.rgAnmatStockControl)_oEntContext;
         }
     }
 }

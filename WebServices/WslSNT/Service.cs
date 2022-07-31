@@ -276,7 +276,7 @@ namespace WslSNT
             string GLNOrigen, string GLNDestino, string GTIN, long idEvento,
             string FechaOpeDesde, string FechaOpeHasta, string FechaTranDesde, string FechaTranHasta,
             string FechaVencimientoDesde, string FechaVencimientoHasta, string nroRemito, string nroFactura,
-            long estadoTransaccion, long NumeroPagina = -1, long idPrograma = -1)
+            long estadoTransaccion, long NumeroPagina = 1, long idPrograma = -1)
         {
             try
             {

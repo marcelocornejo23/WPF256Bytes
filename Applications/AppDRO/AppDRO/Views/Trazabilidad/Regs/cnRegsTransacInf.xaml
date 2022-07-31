@@ -69,7 +69,7 @@
             lblBackground="Red" lblForeground="White"
             txtStringFormatDisabled="00000000;;########"  
             cntMargin="960,0,0,0" valBinding="True"
-            Style="{DynamicResource LbtTextBlockStyle}"/>        
+            Style="{DynamicResource LbtTextBlockStyle}"/>
 
 
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  

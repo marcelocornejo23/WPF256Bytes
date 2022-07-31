@@ -65,29 +65,34 @@ Begin
 		Select Top 1 @DisPto=DisPto,@DisIni=DisIni,
 			@DisEnd=DisEnd,@DisOrd=DisOrd
 			From [dbo].[Parameters]
+		Declare @Doc char(2),@OrdID int,@Errmsg varchar(30)
 		If @DisPto>0 and (@DocID=0 OR @DocID>@DisOrd)
 			Begin
-				Select a.DocTyp,b.OrdID,DisOrd=@DisOrd,
-					ErrMsg='ESTE REMITO YA FUE REGISTRADO '
+				Select @Doc=a.DocTyp,@OrdID=isnull(b.OrdID,0),
+					@ErrMsg='ESTE REMITO YA FUE REGISTRADO '
 					From [sal].[DispatchNotes] a
 					Left Outer Join [sal].[DispatchNotesDetail] b On a.DocID=b.DocID
 					Where a.DocPto=@DisPto and a.DocNum=@DisNum
-						and b.OrdID<>@DocID
+						and (b.OrdID<>@DocID or @DocID=0)
+						and a.WorkID<>0
 					Group By a.DocTyp,a.DocPto,a.DocNum,b.OrdID
-				Union
-				Select a.DocTyp,OrdID=a.DocID,DisOrd=@DisOrd,
-					ErrMsg='ESTE REMITO YA FUE REGISTRADO'
-					From [sal].[Orders] a
-					Where a.DisNum=@DisNum and a.DocID<>@DocID
-				If @@ROWCOUNT=0
+				If @Doc is null
 					Begin
-						If @DisNum<@DisIni or @DisNum>@DisEnd
-							Select Doc='XX',OrdID=@DocID,DisOrd=@DisOrd,
-								ErrMsg='LA NUMERACION ES INCORRECTA'
-						Else
-							Select Doc='XX',OrdID=@DocID,DisOrd=@DisOrd,
-								ErrMsg=''
+						Select @Doc=a.DocTyp,@OrdID=a.DocID,
+							@ErrMsg='ESTE REMITO YA FUE REGISTRADO'
+							From [sal].[Orders] a
+							Where a.DisNum=@DisNum and a.DocID<>@DocID
+						If @Doc is null
+							Begin
+								If @DisNum<@DisIni or @DisNum>@DisEnd
+									Select @Doc='XX',@OrdID=@DocID,
+										@ErrMsg='LA NUMERACION ES INCORRECTA'
+								Else
+									Select @Doc='XX',@OrdID=@DocID,
+										@ErrMsg=''								
+							End
 					End
+				Select Doc=@Doc,OrdID=@OrdID,DisOrd=@DisOrd,ErrMsg=@ErrMsg
 			End
 	End Try
 	Begin Catch

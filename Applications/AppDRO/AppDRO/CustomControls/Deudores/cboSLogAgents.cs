@@ -188,7 +188,7 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.enAgent oEntity in oEntities.OrderBy(x => x.AgentName))
+                    foreach (EdlDRO.enAgent oEntity in oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.AgentName))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

@@ -19,11 +19,11 @@
                     <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgErrorDetail1" Grid.Row="0" HorizontalAlignment="Left"
-                    Width="760" Height="40" Margin="15,0,15,0" IsReadOnly="True"
+                    Width="779" Height="40" Margin="-1,0,0,0" IsReadOnly="True"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding gtin}" Header="GTIN" Width="100"
-                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding ProductID, StringFormat={}{0:00000}}" 
                             Header="ID" Width="55"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -35,12 +35,12 @@
                             Header="ID" Width="30" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding EventName}" 
-                            Header="EVENTO" Width="365" IsReadOnly="True"
+                            Header="EVENTO" Width="384" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
                 <cc:ccDataGrid x:Name="dtgErrorDetail2" Grid.Row="1" HorizontalAlignment="Left"
-                    Width="760" Height="40" Margin="15,0,15,0" IsReadOnly="True"
+                    Width="779" Height="40" Margin="-1,0,0,0" IsReadOnly="True"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding TransNum, StringFormat={}{0:N0}}" 
@@ -71,12 +71,12 @@
                             Header="ID" Width="40"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding AgentName}" 
-                            Header="AGENTE LOGISTICO" Width="215" IsReadOnly="True"
+                            Header="AGENTE LOGISTICO" Width="234" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
                 <cc:ccDataGrid x:Name="dtgErrorDetail3" Grid.Row="2" HorizontalAlignment="Left"
-                    Width="760" Height="40" Margin="15,0,15,0" IsReadOnly="True" 
+                    Width="779" Height="40" Margin="-1,0,0,0" IsReadOnly="True" 
                     Visibility="Collapsed"
                     ColumnHeaderStyle="{DynamicResource DatagridTemplateHeaderErrorStyle}"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
@@ -85,7 +85,7 @@
                             Header="Nº TRANSACCION" Width="100" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding InfErrMsg}" 
-                            Header="MENSAJE DE ERROR" Width="660" IsReadOnly="True"
+                            Header="MENSAJE DE ERROR" Width="679" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>                
@@ -136,7 +136,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>                    
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <dro:ccCboSNTFilt Grid.Row="0" x:Name="FiltType" 
                     Key="Filtrar por:" valBinding="True"
@@ -190,23 +190,76 @@
             </Grid>
         </Grid>
 
-        <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
-            valBinding="True" lblWidth="75"
-            valWidth="325" txtHeight="20"
-            cntMargin="10,0,10,0"
-            Style="{DynamicResource genNoteStyle}"/>
-
-        <dro:ccCboErrorTypes Grid.Row="1" x:Name="ErrorID" 
-            Key="Tipo de Error:" valWidth="313" valBinding="True"
-            cboMaxItemsCollection="500" cntMargin="405,0,0,0"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <Grid Grid.Row="1" Margin="10,0,10,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Margin="0,0,0,0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
+                    valBinding="True" lblWidth="70"
+                    valWidth="340" txtHeight="20"
+                    cntMargin="0,0,0,0"
+                    Style="{DynamicResource genNoteStyle}"/>
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="ErrTransDate" 
+                    Key="Corrección Fecha:" valBinding="True"
+                    lblWidth="100" cntMargin="60,0,0,0"
+                    Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccLblTextBox Grid.Row="1" x:Name="ErrTransNum" 
+                    valBinding="True" valWidth="80" 
+                    Key="Nº Transaccion:" lblWidth="80"
+                    txtStringFormatDisabled="#############" 
+                    txtStringFormatEnabled="#############"
+                    txtMaxLength="12" cntMargin="250,0,0,0"
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                
+            </Grid>            
+            <Grid Grid.Column="1" Margin="10,0,0,0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <dro:ccCboErrorTypes Grid.Row="0" x:Name="ErrorID" 
+                    Key="Errores:" lblWidth="60"
+                    valBinding="True" valWidth="313" 
+                    cboMaxItemsCollection="500" cntMargin="10,0,0,0"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblTotBlock Grid.Row="1" x:Name="SumQtyReg" 
+                    Key="REGISTROS" valWidth="70"
+                    lblBackground="Black" lblForeground="White"
+                    txtStringFormatDisabled="########"  
+                    cntMargin="75,0,0,0" valBinding="True"
+                    Style="{DynamicResource LbtTextBlockStyle}"/>
+                <cc:ccLblTotBlock Grid.Row="1" x:Name="SumQtyPro" 
+                    Key="PROCESADOS" valWidth="70"
+                    lblBackground="DimGray" lblForeground="White"
+                    txtStringFormatDisabled="00000000;;########"  
+                    cntMargin="160,0,0,0" valBinding="True"
+                    Style="{DynamicResource LbtTextBlockStyle}"/>
+                <cc:ccLblTotBlock Grid.Row="1" x:Name="SumQtyFal" 
+                    Key="PENDIENTES" valWidth="70"
+                    lblBackground="DimGray" lblForeground="White"
+                    txtStringFormatDisabled="00000000;;########"  
+                    cntMargin="235,0,0,0" valBinding="True"
+                    Style="{DynamicResource LbtTextBlockStyle}"/>
+                <cc:ccLblTotBlock Grid.Row="1" x:Name="SumQtyErr" 
+                    Key="ERRORES" valWidth="70"
+                    lblBackground="Red" lblForeground="White"
+                    txtStringFormatDisabled="00000000;;########"  
+                    cntMargin="320,0,0,0" valBinding="True"
+                    Style="{DynamicResource LbtTextBlockStyle}"/>
+            </Grid>
+        </Grid>
 
         <Grid Grid.Row="2" Margin="10,5,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="810" Height="300" 
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="815" Height="300" 
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"   
                 RowDetailsTemplate="{StaticResource ErrorDetailTemplate}"                            
@@ -221,7 +274,7 @@
                             Header="SERIE" Width="140" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ErrMsg}" 
-                            Header="MENSAJE DE ERROR" Width="325" IsReadOnly="True"
+                            Header="MENSAJE DE ERROR" Width="330" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
                             Header="SEL" Width="30" IsReadOnly="False"/>

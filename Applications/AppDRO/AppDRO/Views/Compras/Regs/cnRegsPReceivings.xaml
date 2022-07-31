@@ -154,31 +154,31 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyRem" 
-            valWidth="50" cntMargin="782,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="812,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyIng" 
-            valWidth="50" cntMargin="832,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="862,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyRet" 
-            valWidth="50" cntMargin="882,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="912,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyDev" 
-            valWidth="50" cntMargin="932,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="962,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubSntPen" 
-            valWidth="50" cntMargin="982,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="1012,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubSntErr" 
-            valWidth="50" cntMargin="1032,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="1062,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyDis" 
-            valWidth="50" cntMargin="1082,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="1112,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>        
     </Grid>

@@ -621,7 +621,11 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet > 0 & objReg.DocCauseID==0)
+            //if (string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet > 0 & objReg.DocCauseID==0)
+            //{
+            //    RetVal = "EXISTEN UNIDADES RETENIDAS, DEBE DESCRIBIR LA CAUSA";
+            //}
+            if (string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet > 0 & string.IsNullOrEmpty(objReg.Note))
             {
                 RetVal = "EXISTEN UNIDADES RETENIDAS, DEBE DESCRIBIR LA CAUSA";
             }

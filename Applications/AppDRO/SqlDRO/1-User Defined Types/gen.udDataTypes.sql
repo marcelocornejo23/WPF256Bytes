@@ -9,3 +9,21 @@ CREATE TYPE [gen].[PrepType] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[FileName] FROM [varchar](50) NOT NULL
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[gen].[FileName]' , @futureonly='futureonly'
 GO
+
+Create or Alter Function [dbo].[CleanToText](@Data VarChar(500))
+Returns VarChar(500)AS 
+Begin
+	Declare @Letter Int      
+	Set @Letter =PATINDEX('%[^0-Z]%',@Data)      
+	Begin      
+		While @Letter>0      
+			Begin      
+				Set @Data =STUFF(@Data,@Letter,1,'')      
+				Set @Letter =PATINDEX('%[^0-Z]%',@Data)      
+			End      
+	End      
+	Return @Data
+End
+GO
+
+SELECT dbo.CleanToText('in12/1 22fo@claytabase.co.uk')

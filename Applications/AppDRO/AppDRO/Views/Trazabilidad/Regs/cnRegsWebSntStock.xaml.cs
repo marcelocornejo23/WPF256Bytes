@@ -21,20 +21,16 @@ namespace AppDRO
 {
     public partial class cnRegsWebSntStock : Wpf256.cnRegs
     {
-        private EdlDRO.rgAnmatStock obj;
+        private EdlDRO.rgAnmatStock objReg;
         public cnRegsWebSntStock()
         {
             _oEntContext = new EdlDRO.rgAnmatStock();
+            EdlDRO.rgAnmatStock def = new EdlDRO.rgAnmatStock();
+            Edl256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
             InitializeComponent();
-            Loaded += OnLoaded;
+            objReg = (EdlDRO.rgAnmatStock)_oEntContext;
         }
-
-        #region Loaded
-        private void OnLoaded(object sender, RoutedEventArgs e)
-        {
-            obj = (EdlDRO.rgAnmatStock)_oEntContext;
-        }
-        #endregion
 
         #region Init
         public override void Init()
@@ -42,9 +38,8 @@ namespace AppDRO
             try
             {
                 dtgDetail.ItemsSource = "";
-                obj.SumQtyReg = 0;
-                obj.Detail.Clear();
-                dtgDetail.ItemsSource = obj.Detail;
+                objReg.Detail.Clear();
+                dtgDetail.ItemsSource = objReg.Detail;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -67,10 +62,10 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(obj.Gtin) & string.IsNullOrEmpty(obj.Gln) &
-                string.IsNullOrEmpty(obj.NombreMedicamento) &
-                string.IsNullOrEmpty(obj.PresentacionMedicamento) & 
-                obj.CantidadMedicamento == 0)
+            if (string.IsNullOrEmpty(objReg.Gtin) & string.IsNullOrEmpty(objReg.Gln) &
+                string.IsNullOrEmpty(objReg.NombreMedicamento) &
+                string.IsNullOrEmpty(objReg.PresentacionMedicamento) & 
+                objReg.CantidadMedicamento == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
             }
@@ -78,19 +73,19 @@ namespace AppDRO
             {
                 try
                 {
-                    pgbBegin(2);
+                    pgbBegin(10);
                     dtgDetail.ItemsSource = "";
                     Gtin.IsEnabled = false;
                     NombreMedicamento.IsEnabled = false;
                     PresentacionMedicamento.IsEnabled = false;
                     Gln.IsEnabled = false;
                     btnSearch.IsEnabled = false;
-                    pgbUpdate(1);
-                    obj.Detail = SntDRO.WsSNTHelper.GetConsultaStock(obj.Gtin, obj.Gln, 
-                        obj.NombreMedicamento, obj.PresentacionMedicamento, 
-                        obj.CantidadMedicamento, Wpf256.bcApplication._UserLog);
-                    dtgDetail.ItemsSource = obj.Detail;
-                    obj.SumQtyReg = obj.Detail.Count();
+                    pgbUpdate(5);
+                    objReg.Detail = SntDRO.WsSNTHelper.GetConsultaStock(objReg.Gtin, objReg.Gln, 
+                        objReg.NombreMedicamento, objReg.PresentacionMedicamento, 
+                        objReg.CantidadMedicamento, Wpf256.bcApplication._UserLog);
+                    dtgDetail.ItemsSource = objReg.Detail;
+                    objReg.SumQtyReg = objReg.Detail.Count();
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
@@ -98,7 +93,7 @@ namespace AppDRO
                         ucr.btnEnabled(true, true);
                     }
                     pgbEnd();
-                    if (obj.Detail.Count == 0)
+                    if (objReg.Detail.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON DATOS");
                 }
                 catch (Exception exCmd)
@@ -115,7 +110,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (obj.Detail.Count == 0)
+            if (objReg.Detail.Count == 0)
                 RetVal = "NO SE OBTUVIERON DATOS";
             return RetVal;
         }
@@ -127,8 +122,8 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                pgbBegin(obj.Detail.Count);
-                string XmlCols = Brl256.brHelper.SerializeObjectToXML(obj.Detail);
+                pgbBegin(objReg.Detail.Count);
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(objReg.Detail);
                 string XmlPath = "ArrayOfStock/stock";
                 int ProcTypeID = 2;
                 ErrMsg = SntDRO.WsSNTHelper.UpdWebService(ProcTypeID, XmlPath, XmlCols, Wpf256.bcApplication._UserLog);
@@ -143,7 +138,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.rgAnmatStock obj = (EdlDRO.rgAnmatStock)_oEntContext;
         }
     }
 }

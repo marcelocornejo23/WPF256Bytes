@@ -21,20 +21,18 @@ namespace AppDRO
 {
     public partial class cnRegsWebSntNoConfirmadas : Wpf256.cnRegs
     {
-        private EdlDRO.rgAnmatTransacNoConfirmadas obj;
+        private EdlDRO.rgAnmatTransacNoConfirmadas objReg;
         public cnRegsWebSntNoConfirmadas()
         {
             _oEntContext = new EdlDRO.rgAnmatTransacNoConfirmadas();
+            EdlDRO.rgAnmatTransacNoConfirmadas def = new EdlDRO.rgAnmatTransacNoConfirmadas();
+            Edl256.InpcHelper.ResetProperties(def);
+            def.FechaOperacionDesde = DateTime.Now;
+            def.FechaOperacionHasta = DateTime.Now;
+            _oDefContext = def;
             InitializeComponent();
-            Loaded += OnLoaded;
+            objReg = (EdlDRO.rgAnmatTransacNoConfirmadas)_oEntContext;
         }
-
-        #region Loaded
-        private void OnLoaded(object sender, RoutedEventArgs e)
-        {
-            obj = (EdlDRO.rgAnmatTransacNoConfirmadas)_oEntContext;
-        }
-        #endregion
 
         #region Init
         public override void Init()
@@ -42,9 +40,8 @@ namespace AppDRO
             try
             {
                 dtgDetail.ItemsSource = "";
-                obj.SumQtyReg = 0;
-                obj.Detail.Clear();
-                dtgDetail.ItemsSource = obj.Detail;
+                objReg.Detail.Clear();
+                dtgDetail.ItemsSource = objReg.Detail;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -79,17 +76,17 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(obj.Gtin) & string.IsNullOrEmpty(obj.GlnInformador) &
-                string.IsNullOrEmpty(obj.GlnOrigen) & obj.TransNum==0 &
-                string.IsNullOrEmpty(obj.Remito) & string.IsNullOrEmpty(obj.Factura) &
-                string.IsNullOrEmpty(obj.Lote) & string.IsNullOrEmpty(obj.Serie) &
-                obj.FechaOperacionDesde == new DateTime(2001, 01, 01) &
-                obj.FechaOperacionHasta == new DateTime(2001, 01, 01) &
-                obj.FechaTransaccionDesde == new DateTime(2001, 01, 01) &
-                obj.FechaTransaccionHasta == new DateTime(2001, 01, 01) &
-                obj.FechaVencimientoDesde == new DateTime(2001, 01, 01) &
-                obj.FechaVencimientoHasta == new DateTime(2001, 01, 01) &
-                obj.IdEvento == 0 & obj.IdEstado == 0)
+            if (string.IsNullOrEmpty(objReg.Gtin) & string.IsNullOrEmpty(objReg.GlnInformador) &
+                string.IsNullOrEmpty(objReg.GlnOrigen) & objReg.TransNum==0 &
+                string.IsNullOrEmpty(objReg.Remito) & string.IsNullOrEmpty(objReg.Factura) &
+                string.IsNullOrEmpty(objReg.Lote) & string.IsNullOrEmpty(objReg.Serie) &
+                objReg.FechaOperacionDesde == new DateTime(2001, 01, 01) &
+                objReg.FechaOperacionHasta == new DateTime(2001, 01, 01) &
+                objReg.FechaTransaccionDesde == new DateTime(2001, 01, 01) &
+                objReg.FechaTransaccionHasta == new DateTime(2001, 01, 01) &
+                objReg.FechaVencimientoDesde == new DateTime(2001, 01, 01) &
+                objReg.FechaVencimientoHasta == new DateTime(2001, 01, 01) &
+                objReg.IdEvento == 0 & objReg.IdEstado == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
             }
@@ -97,7 +94,7 @@ namespace AppDRO
             {
                 try
                 {
-                    pgbBegin(2);
+                    pgbBegin(10);
                     dtgDetail.ItemsSource = "";
                     GlnInformador.IsEnabled = false;
                     GlnOrigen.IsEnabled = false;
@@ -116,16 +113,16 @@ namespace AppDRO
                     FechaVencimientoDesde.IsEnabled = false;
                     FechaVencimientoHasta.IsEnabled = false;
                     btnSearch.IsEnabled = false;
-                    pgbUpdate(1);
-                    obj.Detail = SntDRO.WsSNTHelper.GetTransaccionesNoConfirmadas(obj.TransNum,
-                        obj.GlnInformador, obj.GlnOrigen, obj.Gtin, obj.IdEvento, obj.IdEstado,
-                        obj.Remito, obj.Factura, obj.Lote, obj.Serie,
-                        obj.FechaOperacionDesde, obj.FechaOperacionHasta,
-                        obj.FechaTransaccionDesde, obj.FechaTransaccionHasta,
-                        obj.FechaVencimientoDesde, obj.FechaVencimientoHasta,
+                    pgbUpdate(5);
+                    objReg.Detail = SntDRO.WsSNTHelper.GetTransaccionesNoConfirmadas(objReg.TransNum,
+                        objReg.GlnInformador, objReg.GlnOrigen, objReg.Gtin, objReg.IdEvento, objReg.IdEstado,
+                        objReg.Remito, objReg.Factura, objReg.Lote, objReg.Serie,
+                        objReg.FechaOperacionDesde, objReg.FechaOperacionHasta,
+                        objReg.FechaTransaccionDesde, objReg.FechaTransaccionHasta,
+                        objReg.FechaVencimientoDesde, objReg.FechaVencimientoHasta,
                         Wpf256.bcApplication._UserLog);
-                    dtgDetail.ItemsSource = obj.Detail;
-                    obj.SumQtyReg = obj.Detail.Count();
+                    dtgDetail.ItemsSource = objReg.Detail;
+                    objReg.SumQtyReg = objReg.Detail.Count();
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
@@ -133,7 +130,7 @@ namespace AppDRO
                         ucr.btnEnabled(true, true);
                     }
                     pgbEnd();
-                    if (obj.Detail.Count == 0)
+                    if (objReg.Detail.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON DATOS");
                 }
                 catch (Exception exCmd)
@@ -150,7 +147,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (obj.Detail.Count == 0)
+            if (objReg.Detail.Count == 0)
                 RetVal = "NO SE OBTUVIERON DATOS";
             return RetVal;
         }
@@ -162,8 +159,8 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                pgbBegin(obj.Detail.Count);
-                string XmlCols = Brl256.brHelper.SerializeObjectToXML(obj.Detail);
+                pgbBegin(objReg.Detail.Count);
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(objReg.Detail);
                 string XmlPath = "ArrayOfTransacnoconfirmada/transacnoconfirmada";
                 int ProcTypeID = 4;
                 ErrMsg = SntDRO.WsSNTHelper.UpdWebService(ProcTypeID, XmlPath, XmlCols, Wpf256.bcApplication._UserLog);
@@ -192,7 +189,7 @@ namespace AppDRO
                 int IndexCol = columnHeader.DisplayIndex;
                 if(IndexCol==9)
                 {
-                    obj.Detail.Update(x => x.Alertar = !x.Alertar);
+                    objReg.Detail.Update(x => x.Alertar = !x.Alertar);
                 }
             }
         }
@@ -201,13 +198,13 @@ namespace AppDRO
             int i = dtgDetail.SelectedIndex;
             if (i > -1)
             {
-                obj.Detail[i].Alertar = !obj.Detail[i].Alertar;
+                objReg.Detail[i].Alertar = !objReg.Detail[i].Alertar;
             }
         }
         #endregion
         public override void Debug()
         {
-            EdlDRO.rgAnmatTransacNoConfirmadas obj = (EdlDRO.rgAnmatTransacNoConfirmadas)_oEntContext;
+
         }
     }
 }

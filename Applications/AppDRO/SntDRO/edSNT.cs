@@ -61,6 +61,7 @@ namespace SntDRO
         private bool _process;
         private long _inftransnum;
         private string _inferrmsg;
+        private long _conftransnum;
         #endregion
 
         #region Properties
@@ -177,7 +178,27 @@ namespace SntDRO
         public string id_evento
         {
             get { return _idevento; }
-            set { _idevento = value; RaisePropertyChanged("id_evento"); }
+            set { _idevento = value; RaisePropertyChanged("id_evento");
+                RaisePropertyChanged("Confirmaciones");
+            }
+        }
+        public bool Confirmaciones
+        {
+            get
+            {
+                bool retval = false;
+                int idevento = Convert.ToInt32(id_evento);
+                if (idevento == 41 || idevento == 42 || idevento == 43 || idevento == 44)
+                {
+                    retval = true;
+                }
+                return retval;
+            }
+        }
+        public long ConfTransNum
+        {
+            get { return _conftransnum; }
+            set { _conftransnum = value; RaisePropertyChanged("ConfTransNum"); }
         }
         public string gln_origen
         {

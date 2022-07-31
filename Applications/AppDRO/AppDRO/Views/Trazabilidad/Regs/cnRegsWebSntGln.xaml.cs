@@ -21,20 +21,16 @@ namespace AppDRO
 {
     public partial class cnRegsWebSntGln : Wpf256.cnRegs
     {
-        private EdlDRO.rgAnmatAgentes obj;
+        private EdlDRO.rgAnmatAgentes objReg;
         public cnRegsWebSntGln()
         {
             _oEntContext = new EdlDRO.rgAnmatAgentes();
+            EdlDRO.rgAnmatAgentes def = new EdlDRO.rgAnmatAgentes();
+            Edl256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
             InitializeComponent();
-            Loaded += OnLoaded;
+            objReg = (EdlDRO.rgAnmatAgentes)_oEntContext;
         }
-
-        #region Loaded
-        private void OnLoaded(object sender, RoutedEventArgs e)
-        {
-            obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
-        }
-        #endregion
 
         #region Init
         public override void Init()
@@ -42,9 +38,9 @@ namespace AppDRO
             try
             {
                 dtgDetail.ItemsSource = "";
-                obj.SumQtyReg = 0;
-                obj.Detail.Clear();
-                dtgDetail.ItemsSource = obj.Detail;
+                objReg.SumQtyReg = 0;
+                objReg.Detail.Clear();
+                dtgDetail.ItemsSource = objReg.Detail;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -69,8 +65,8 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(obj.Gln) & string.IsNullOrEmpty(obj.Cuit) & obj.ATypeID == 0 &
-                string.IsNullOrEmpty(obj.Descripcion) & obj.ProvinciaID == 0 & obj.LocalidadID == 0)
+            if (string.IsNullOrEmpty(objReg.Gln) & string.IsNullOrEmpty(objReg.Cuit) & objReg.ATypeID == 0 &
+                string.IsNullOrEmpty(objReg.Descripcion) & objReg.ProvinciaID == 0 & objReg.LocalidadID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
             }
@@ -78,7 +74,7 @@ namespace AppDRO
             {
                 try
                 {
-                    pgbBegin(3);
+                    pgbBegin(10);
                     dtgDetail.ItemsSource = "";
                     Gln.IsEnabled = false;
                     Cuit.IsEnabled = false;
@@ -87,22 +83,22 @@ namespace AppDRO
                     ProvinciaID.IsEnabled = false;
                     LocalidadID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
-                    pgbUpdate(1);
+                    pgbUpdate(5);
                     SntDRO.brWebService oBrl = new SntDRO.brWebService();
-                    List<SntDRO.agente> Agentes = oBrl.GetAnmatAgentes(obj.Gln, obj.Cuit, Wpf256.bcApplication._UserLog);
+                    List<SntDRO.agente> Agentes = oBrl.GetAnmatAgentes(objReg.Gln, objReg.Cuit, Wpf256.bcApplication._UserLog);
                     if (Agentes.Count == 1)
                     {
-                        obj.Gln = Agentes[0].gln;
-                        obj.Cuit = Agentes[0].cuit;
-                        obj.LocalidadID = Edl256.Helper.ConvertToInt32(Agentes[0].id_localidad);
-                        obj.ProvinciaID = Edl256.Helper.ConvertToInt32(Agentes[0].id_provincia);
-                        obj.ATypeID = Edl256.Helper.ConvertToInt32(Agentes[0].id_tipo_agente);
+                        objReg.Gln = Agentes[0].gln;
+                        objReg.Cuit = Agentes[0].cuit;
+                        objReg.LocalidadID = Edl256.Helper.ConvertToInt32(Agentes[0].id_localidad);
+                        objReg.ProvinciaID = Edl256.Helper.ConvertToInt32(Agentes[0].id_provincia);
+                        objReg.ATypeID = Edl256.Helper.ConvertToInt32(Agentes[0].id_tipo_agente);
                     }
-                    pgbUpdate(2);
-                    obj.Detail = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(obj.Gln, obj.Cuit, obj.Descripcion,
-                        obj.ATypeID, obj.ProvinciaID, obj.LocalidadID, Wpf256.bcApplication._UserLog);
-                    dtgDetail.ItemsSource = obj.Detail;
-                    obj.SumQtyReg = obj.Detail.Count();
+                    pgbUpdate(7);
+                    objReg.Detail = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(objReg.Gln, objReg.Cuit, objReg.Descripcion,
+                        objReg.ATypeID, objReg.ProvinciaID, objReg.LocalidadID, Wpf256.bcApplication._UserLog);
+                    dtgDetail.ItemsSource = objReg.Detail;
+                    objReg.SumQtyReg = objReg.Detail.Count();
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
@@ -110,7 +106,7 @@ namespace AppDRO
                         ucr.btnEnabled(true, true);
                     }
                     pgbEnd();
-                    if (obj.Detail.Count == 0)
+                    if (objReg.Detail.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON DATOS");
                 }
                 catch (Exception exCmd)
@@ -127,7 +123,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (obj.Detail.Count == 0)
+            if (objReg.Detail.Count == 0)
                 RetVal = "NO SE OBTUVIERON DATOS";
             return RetVal;
         }
@@ -139,8 +135,8 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                pgbBegin(obj.Detail.Count);
-                string XmlCols = Brl256.brHelper.SerializeObjectToXML(obj.Detail);
+                pgbBegin(objReg.Detail.Count);
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(objReg.Detail);
                 string XmlPath = "ArrayOfAgente/agente";
                 int ProcTypeID = 0;
                 ErrMsg = SntDRO.WsSNTHelper.UpdWebService(ProcTypeID, XmlPath, XmlCols, Wpf256.bcApplication._UserLog);
@@ -155,7 +151,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
         }
     }
 }

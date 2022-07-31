@@ -102,7 +102,7 @@ namespace SntDRO
         }
         #endregion
 
-        #region GetTransaccionNoConfirmada
+        #region GetTransaccionNoConfirmadaPorSerie
         public static TransacNoConfirmada GetTransaccionNoConfirmada(string GTIN, string Serie, bool Testing)
         {
             TransacNoConfirmada oTransac = new TransacNoConfirmada();
@@ -177,30 +177,29 @@ namespace SntDRO
         }
         #endregion
 
-        #region SendConfTransc
-        public static string[] SendConfTransc(medicamentosDTO parametros, bool Testing)
+        #region ChkTransaccionNoConfirmadaPorSerie
+        public static void ChkTransaccionNoConfirmadaPorSerie(dgTransmission objTran, bool Testing)
         {
-            string[] Result = new string[2];
             string TransNum = "";
             string ErrMsg = "";
             try
             {
-
                 edParameter oParameter = brTransHelper.GetParameters();
                 if (!Testing)
                 {
                     #region Control
-                    int id_evento = Convert.ToInt32(parametros.id_evento);
-                    TransacNoConfirmada oTransac = GetTransaccionNoConfirmada(parametros.gtin, parametros.numero_serial, Testing);
+                    int id_evento = Convert.ToInt32(objTran.id_evento);
+                    TransacNoConfirmada oTransac = GetTransaccionNoConfirmada(objTran.gtin, objTran.numero_serial, Testing);
+                    TransNum = oTransac.id_transaccion;
                     if (String.IsNullOrEmpty(oTransac.numero_serial))
                         ErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
                     else
                     {
-                        if (oTransac.gln_origen.Trim() != parametros.gln_origen)
+                        if (oTransac.gln_origen.Trim() != objTran.gln_origen)
                             ErrMsg = "9994 - Pendiente de Confirmacion Diferencia (GLN Origen) " + oTransac.gln_origen;
                         else
                         {
-                            if (oTransac.gln_destino.Trim() != parametros.gln_destino)
+                            if (oTransac.gln_destino.Trim() != objTran.gln_destino)
                             {
                                 if (String.IsNullOrEmpty(ErrMsg))
                                     ErrMsg = "9993 - Pendiente de Confirmacion Diferencia (GLN Destino) " + oTransac.gln_destino;
@@ -209,7 +208,7 @@ namespace SntDRO
                             }
                             else
                             {
-                                if (Edl256.Helper.OnlyLettersAndNumbers(oTransac.lote) != Edl256.Helper.OnlyLettersAndNumbers(parametros.lote))
+                                if (Edl256.Helper.OnlyLettersAndNumbers(oTransac.lote) != Edl256.Helper.OnlyLettersAndNumbers(objTran.lote))
                                 {
                                     if (String.IsNullOrEmpty(ErrMsg))
                                         ErrMsg = "9992 - Pendiente de Confirmacion Diferencia (Lote) " + oTransac.lote;
@@ -218,7 +217,7 @@ namespace SntDRO
                                 }
                                 else
                                 {
-                                    if (oTransac.vencimiento.Substring(3, 7) != parametros.vencimiento.Substring(3, 7))
+                                    if (oTransac.vencimiento.Substring(3, 7) != objTran.vencimiento.Substring(3, 7))
                                     {
                                         if (String.IsNullOrEmpty(ErrMsg))
                                             ErrMsg = "9991 - Pendiente de Confirmacion Diferencia (Vencimiento) " + oTransac.vencimiento.Trim();
@@ -227,7 +226,7 @@ namespace SntDRO
                                     }
                                     else
                                     {
-                                        if (parametros.n_remito.Length != 0 & (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44))
+                                        if (objTran.n_remito.Length != 0 & (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44))
                                         {
                                             int infDocPto = 99999;
                                             int infDocNum = 99999999;
@@ -241,14 +240,14 @@ namespace SntDRO
                                             int iniRemNum = lenRemito - 8;
                                             infDocPto = Edl256.Helper.ConvertToInt32(infRemito.Substring(0, lenRemPto));
                                             infDocNum = Edl256.Helper.ConvertToInt32(infRemito.Substring(iniRemNum, 8));
-                                            int parDocPto = Edl256.Helper.ConvertToInt32(parametros.n_remito.Substring(1, 5));
-                                            int parDocNum = Edl256.Helper.ConvertToInt32(parametros.n_remito.Substring(6, 8));
+                                            int parDocPto = Edl256.Helper.ConvertToInt32(objTran.n_remito.Substring(1, 5));
+                                            int parDocNum = Edl256.Helper.ConvertToInt32(objTran.n_remito.Substring(6, 8));
                                             if (infDocPto != parDocPto || infDocNum != parDocNum)
                                             {
                                                 if (String.IsNullOrEmpty(ErrMsg))
-                                                    ErrMsg = "9996 - Pendiente de Confirmacion Diferencia (Remito) " + oTransac.n_remito.Substring(1, 12);
+                                                    ErrMsg = "9996 - Pendiente de Confirmacion Diferencia (Remito) " + infRemito;
                                                 else
-                                                    ErrMsg = ErrMsg + " (Remito) " + oTransac.n_remito.Substring(1, 12);
+                                                    ErrMsg = ErrMsg + " (Remito) " + infRemito;
                                             }
                                         }
                                     }
@@ -256,38 +255,231 @@ namespace SntDRO
                             }
                         }
                     }
-                    #endregion
-                    #region Confirmacion
                     if (String.IsNullOrEmpty(ErrMsg))
                     {
-                        confirmacionTransaccionDTO[] confs = new confirmacionTransaccionDTO[1];
-                        confirmacionTransaccionDTO confirmacionTransaccion = new confirmacionTransaccionDTO();
-                        confirmacionTransaccion.p_ids_transac = Convert.ToInt64(oTransac.id_transaccion);
-                        confirmacionTransaccion.f_operacion = parametros.f_evento;
-                        confirmacionTransaccion.p_ids_transacSpecified = true;
-                        confs[0] = confirmacionTransaccion;
-                        WslSNT.Service client = new WslSNT.Service(
-                            System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
-                            System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
-                            System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
-                            System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                            oParameter.SNTPassword);
-                        sendConfirmaTransaccResponse respuesta = client.SendConfirmaTransac(confs);
-                        webServiceResult wsResult = respuesta.@return;
-                        string Resultado = wsResult.resultado.ToString();
-                        if (wsResult.codigoTransaccion != null)
-                            TransNum = wsResult.codigoTransaccion.ToString();
-                        else
-                        {
-                            TransNum=(string)Edl256.Helper.TypeHelper.GetPropertyValue(wsResult, "id_transac_asociada");
-                        }
-                        if (wsResult.errores != null)
-                        {
-                            foreach (var error in wsResult.errores)
-                                ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
-                        }
+                        TransNum = oTransac.id_transaccion;
                     }
                     #endregion
+                }
+                else
+                {
+                    TransNum = "111222333444";
+                }
+            }
+            catch (Exception exCon)
+            {
+                throw (exCon);
+            }
+            finally
+            {
+                objTran.ConfTransNum = Edl256.Helper.ConvertToInt64(TransNum);
+                objTran.InfErrMsg = ErrMsg;
+            }
+        }
+        #endregion
+
+        #region GetTransaccionNoConfirmadaPorProducto
+        public static List<TransacNoConfirmada> GetTransaccionNoConfirmada(string GLNInformador, string GLNOrigen,
+            string GLNDestino, string GTIN, DateTime DocDate, int Series)
+        {
+            List<TransacNoConfirmada> oTransacs = new List<TransacNoConfirmada>();
+            try
+            {
+                edParameter oParameter = brTransHelper.GetParameters();
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    oParameter.SNTPassword);
+
+                long idEvento = -1;
+                long idTransaccion = -1;
+                string usr = System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser");
+                string pass = oParameter.SNTPassword;
+                string FechaOpeDesde = DocDate == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(DocDate);
+                string FechaOpeHasta = "";
+                string FechaTranDesde = "";
+                string FechaTranHasta = "";
+                string FechaVencimientoDesde = "";
+                string FechaVencimientoHasta = "";
+                string nroRemito = "";
+                string nroFactura = "";
+                long estadoTransaccion = -1;
+                string Lote = "";
+                string Serie = "";
+                int Pagina = 0;
+                while (true)
+                {
+                    Pagina++;
+                    getTransaccionesNoConfirmadasResponse respuesta = client.GetTransaccionesNoConfirmadas(idTransaccion,
+                        GLNInformador, GLNOrigen, GLNDestino, GTIN, idEvento,
+                        FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta,
+                        FechaVencimientoDesde, FechaVencimientoHasta, nroRemito, nroFactura,
+                        estadoTransaccion, Lote, Serie, Pagina);
+                    if (respuesta.@return.list != null)
+                    {
+                        transaccionPlainWS[] WsPlan = respuesta.@return.list;
+                        for (int i = 0; i < WsPlan.Length; i++)
+                        {
+                            TransacNoConfirmada oTransac = new TransacNoConfirmada();
+                            oTransac.f_evento = WsPlan[i]._f_evento;
+                            oTransac.f_transaccion = WsPlan[i]._f_transaccion;
+                            oTransac.gln_destino = WsPlan[i]._gln_destino;
+                            oTransac.gln_origen = WsPlan[i]._gln_origen;
+                            oTransac.gtin = WsPlan[i]._gtin;
+                            oTransac.nombre = WsPlan[i]._nombre;
+                            oTransac.id_transaccion = WsPlan[i]._id_transaccion;
+                            oTransac.id_transaccion_global = WsPlan[i]._id_transaccion_global;
+                            oTransac.lote = WsPlan[i]._lote;
+                            oTransac.vencimiento = WsPlan[i]._vencimiento;
+                            oTransac.numero_serial = WsPlan[i]._numero_serial;
+                            oTransac.n_factura = String.IsNullOrEmpty(WsPlan[i]._n_factura) ? "             " : WsPlan[0]._n_factura;
+                            oTransac.n_remito = String.IsNullOrEmpty(WsPlan[i]._n_remito) ? "             " : WsPlan[0]._n_remito;
+                            oTransac.razon_social_destino = WsPlan[i]._razon_social_destino;
+                            oTransac.razon_social_origen = WsPlan[i]._razon_social_origen;
+                            oTransac.numero_serial = WsPlan[i]._numero_serial;
+                            oTransacs.Add(oTransac);
+                        }
+                    }
+                    else
+                        break;
+                }
+            }
+            catch (Exception exCon)
+            {
+                throw (exCon);
+            }
+            return oTransacs;
+        }
+        #endregion
+
+        #region ChkTransaccionNoConfirmadaPorProducto
+        public static void ChkTransaccionNoConfirmadaPorProducto(List<dgTransmission> objTrans)
+        {
+            List<TransacNoConfirmada> oTransacs = new List<TransacNoConfirmada>();
+            try
+            {
+                int Days = 0;
+                while (true)
+                {
+                    oTransacs = GetTransaccionNoConfirmada(objTrans[0].gln_origen, objTrans[0].gln_origen,
+                        objTrans[0].gln_destino, objTrans[0].gtin, objTrans[0].DocDate.AddDays(-Days), objTrans.Count);
+                    if (oTransacs.Count > 0 || Days > 3)
+                        break;
+                    Days++;
+                }
+                if (oTransacs.Count > 0)
+                {
+                    foreach (dgTransmission item in objTrans)
+                    {
+                        int id_evento = Convert.ToInt32(item.id_evento);
+                        item.InfErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
+                        foreach (TransacNoConfirmada itet in oTransacs.Where(x => x.numero_serial.Trim() == item.numero_serial.Trim()))
+                        {
+                            item.InfErrMsg = "";
+                            item.ConfTransNum = Edl256.Helper.ConvertToInt64(itet.id_transaccion);
+                            if (item.gln_origen.Trim() != itet.gln_origen.Trim())
+                                item.InfErrMsg = "9994 - Pendiente de Confirmacion Diferencia (GLN Origen) " + itet.gln_origen;
+                            else
+                            {
+                                if (item.gln_destino.Trim() != itet.gln_destino.Trim())
+                                {
+                                    if (String.IsNullOrEmpty(item.InfErrMsg))
+                                        item.InfErrMsg = "9993 - Pendiente de Confirmacion Diferencia (GLN Destino) " + itet.gln_destino;
+                                    else
+                                        item.InfErrMsg = item.InfErrMsg + " (GLN Destino) " + itet.gln_destino;
+                                }
+                                else
+                                {
+                                    if (Edl256.Helper.OnlyLettersAndNumbers(item.lote) != Edl256.Helper.OnlyLettersAndNumbers(itet.lote))
+                                    {
+                                        if (String.IsNullOrEmpty(item.InfErrMsg))
+                                            item.InfErrMsg = "9992 - Pendiente de Confirmacion Diferencia (Lote) " + itet.lote;
+                                        else
+                                            item.InfErrMsg = item.InfErrMsg + " (Lote) " + itet.lote;
+                                    }
+                                    else
+                                    {
+                                        if (item.vencimiento.Substring(3, 7) != itet.vencimiento.Substring(3, 7))
+                                        {
+                                            if (String.IsNullOrEmpty(item.ErrMsg))
+                                                item.ErrMsg = "9991 - Pendiente de Confirmacion Diferencia (Vencimiento) " + itet.vencimiento.Trim();
+                                            else
+                                                item.ErrMsg = item.ErrMsg + " (Vencimiento) " + itet.vencimiento.Trim();
+                                        }
+                                        else
+                                        {
+                                            if (itet.n_remito.Length != 0 & (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44))
+                                            {
+                                                int infDocPto = 99999;
+                                                int infDocNum = 99999999;
+                                                string infRemito = itet.n_remito.Trim();
+                                                if (infRemito.Substring(0, 1) == "R")
+                                                {
+                                                    infRemito = infRemito.Substring(1, infRemito.Length - 1);
+                                                }
+                                                int lenRemito = infRemito.Length;
+                                                int lenRemPto = lenRemito == 13 ? 5 : 4;
+                                                int iniRemNum = lenRemito - 8;
+                                                infDocPto = Edl256.Helper.ConvertToInt32(infRemito.Substring(0, lenRemPto));
+                                                infDocNum = Edl256.Helper.ConvertToInt32(infRemito.Substring(iniRemNum, 8));
+                                                int parDocPto = Edl256.Helper.ConvertToInt32(item.n_remito.Substring(1, 5));
+                                                int parDocNum = Edl256.Helper.ConvertToInt32(item.n_remito.Substring(6, 8));
+                                                if (infDocPto != parDocPto || infDocNum != parDocNum)
+                                                {
+                                                    if (String.IsNullOrEmpty(item.InfErrMsg))
+                                                        item.InfErrMsg = "9996 - Pendiente de Confirmacion Diferencia (Remito) " + infRemito;
+                                                    else
+                                                        item.InfErrMsg = item.InfErrMsg + " (Remito) " + infRemito;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception exCon)
+            {
+                throw (exCon);
+            }
+        }
+        #endregion
+
+        #region SendConfTransc
+        public static string[] SendConfTransc(confirmacionTransaccionDTO[] parametros, bool Testing)
+        {
+            string[] Result = new string[2];
+            string TransNum = "";
+            string ErrMsg = "";
+            try
+            {
+                edParameter oParameter = brTransHelper.GetParameters();
+                if (!Testing)
+                {
+                    WslSNT.Service client = new WslSNT.Service(
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                        oParameter.SNTPassword);
+                    sendConfirmaTransaccResponse respuesta = client.SendConfirmaTransac(parametros);
+                    webServiceResult wsResult = respuesta.@return;
+                    string Resultado = wsResult.resultado.ToString();
+                    if (wsResult.codigoTransaccion != null)
+                        TransNum = wsResult.codigoTransaccion.ToString();
+                    else
+                    {
+                        TransNum = (string)Edl256.TypeHelper.GetPropertyValue(wsResult, "id_transac_asociada");
+                    }
+                    if (wsResult.errores != null)
+                    {
+                        foreach (var error in wsResult.errores)
+                            ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
+                    }
                 }
                 else
                 {
@@ -680,7 +872,6 @@ namespace SntDRO
             DateTime FechaTransaccionDesde, DateTime FechaTransaccionHasta,
             DateTime FechaVencimientoDesde, DateTime FechaVencimientoHasta, string UserLog)
         {
-            string ErrMsg = "";
             List<transacalertada> TransacAlertadas = new List<transacalertada>();
             try
             {
@@ -693,7 +884,7 @@ namespace SntDRO
                     oParameter.SNTPassword);
 
                 int paginas = 1000;
-                int maxrenglones = 80;
+                int renglones = 50;
                 long idtransaccion = TransNum == 0 ? -1 : TransNum;
                 string glninformador = System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser");
                 string glnorigen = GlnOrigen;
@@ -707,68 +898,25 @@ namespace SntDRO
                 string fechavencimientohasta = FechaVencimientoHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaVencimientoHasta);
                 string remito = Remito;
                 string factura = Factura;
-                int totaleventos = 30;
-                for (int i = 1; i <= totaleventos; i++)
+                int idevento = IdEvento == 0 ? -1 : IdEvento;
+                for (int z = 1; z <= paginas; z++)
                 {
-                    int idevento = i;
-                    int renglones = maxrenglones;
-                    bool processpag = true;
-                    for (int z = 1; z <= paginas; z++)
+                    int pagina = z;
+                    getEnviosPropiosAlertadosResponse response = client.GetEnviosPropiosAlertados(idtransaccion,
+                        glninformador, glnorigen, glndestino, gtin, idevento,
+                        fechaoperaciondesde, fechaoperacionhasta,
+                        fechatransacciondesde, fechatranasaccionhasta,
+                        fechavencimientodesde, fechavencimientohasta,
+                        remito, factura, pagina, renglones);
+                    if (response.@return.list != null)
                     {
-                        int intentos = 1;
-                        bool process = true;
-                        while (process)
-                        {
-                            try
-                            {
-                                int pagina = z;
-                                getEnviosPropiosAlertadosResponse response = client.GetEnviosPropiosAlertados(idtransaccion,
-                                    glninformador, glnorigen, glndestino, gtin, idevento,
-                                    fechaoperaciondesde, fechaoperacionhasta,
-                                    fechatransacciondesde, fechatranasaccionhasta,
-                                    fechavencimientodesde, fechavencimientohasta,
-                                    remito, factura, pagina, renglones);
-                                if (response.@return.errores != null)
-                                {
-                                    foreach (var error in response.@return.errores)
-                                        ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
-                                }
-                                else
-                                {
-                                    if (response.@return.list != null)
-                                    {
-                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
-                                        TransacAlertadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacAlertadas>(XmlCollection);
-                                        TransacAlertadas.AddRange(Catalogo.transacalertadas);
-                                    }
-                                    else
-                                    {
-                                        processpag = false;
-                                        break;
-                                    }
-                                }
-                                process = false;
-                            }
-                            catch (Exception ex)
-                            {
-                                if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
-                                {
-                                    renglones -= 10;
-                                    if (renglones <= 0)
-                                        break;
-                                }
-                                else
-                                {
-                                    if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
-                                    {
-                                        intentos++;
-                                        if (intentos > 5) throw ex;
-                                    }
-                                    else throw ex;
-                                }
-                            }
-                        }
-                        if (!processpag) break;
+                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                        TransacAlertadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacAlertadas>(XmlCollection);
+                        TransacAlertadas.AddRange(Catalogo.transacalertadas);
+                    }
+                    else
+                    {
+                        break;
                     }
                 }
             }
@@ -818,7 +966,6 @@ namespace SntDRO
             DateTime FechaTransaccionDesde, DateTime FechaTransaccionHasta,
             DateTime FechaVencimientoDesde, DateTime FechaVencimientoHasta, string UserLog)
         {
-            string ErrMsg = "";
             List<transacnoconfirmada> TransacNoConfirmadas = new List<transacnoconfirmada>();
             try
             {
@@ -831,7 +978,7 @@ namespace SntDRO
                     oParameter.SNTPassword);
 
                 int paginas = 1000;
-                int maxrenglones = 80;
+                int renglones = 50;
                 long idtransaccion = TransNum == 0 ? -1 : TransNum;
                 string glninformador = GlnInformador;
                 string glnorigen = GlnOrigen;
@@ -848,69 +995,26 @@ namespace SntDRO
                 long idestado = IdEstado == 0 ? -1 : IdEstado;
                 string lote = Lote;
                 string serie = Serie;
-                int totaleventos = 30;
-                for (int i = 1; i <= totaleventos; i++)
+                int idevento = IdEvento == 0 ? -1 : IdEvento;
+                for (int z = 1; z <= paginas; z++)
                 {
-                    int idevento = i;
-                    int renglones = maxrenglones;
-                    bool processpag = true;
-                    for (int z = 1; z <= paginas; z++)
+                    int pagina = z;
+                    getTransaccionesNoConfirmadasResponse response = client.GetTransaccionesNoConfirmadas(idtransaccion,
+                    glninformador, glnorigen, glndestino, gtin, idevento,
+                    fechaoperaciondesde, fechaoperacionhasta,
+                    fechatransacciondesde, fechatranasaccionhasta,
+                    fechavencimientodesde, fechavencimientohasta,
+                    remito, factura, idestado, lote, serie,
+                    pagina, renglones);
+                    if (response.@return.list != null)
                     {
-                        int intentos = 1;
-                        bool process = true;
-                        while (process)
-                        {
-                            try
-                            {
-                                int pagina = z;
-                                getTransaccionesNoConfirmadasResponse response = client.GetTransaccionesNoConfirmadas(idtransaccion,
-                                    glninformador, glnorigen, glndestino, gtin, idevento,
-                                    fechaoperaciondesde, fechaoperacionhasta,
-                                    fechatransacciondesde, fechatranasaccionhasta,
-                                    fechavencimientodesde, fechavencimientohasta,
-                                    remito, factura, idestado, lote, serie,
-                                    pagina, renglones);
-                                if (response.@return.errores != null)
-                                {
-                                    foreach (var error in response.@return.errores)
-                                        ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
-                                }
-                                else
-                                {
-                                    if (response.@return.list != null)
-                                    {
-                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
-                                        TransacNoConfirmadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacNoConfirmadas>(XmlCollection);
-                                        TransacNoConfirmadas.AddRange(Catalogo.transacnoconfirmadas);
-                                    }
-                                    else
-                                    {
-                                        processpag = false;
-                                        break;
-                                    }
-                                }
-                                process = false;
-                            }
-                            catch (Exception ex)
-                            {
-                                if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
-                                {
-                                    renglones -= 10;
-                                    if (renglones <= 0)
-                                        break;
-                                }
-                                else
-                                {
-                                    if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
-                                    {
-                                        intentos++;
-                                        if (intentos > 5) throw ex;
-                                    }
-                                    else throw ex;
-                                }
-                            }
-                        }
-                        if (!processpag) break;
+                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                        TransacNoConfirmadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacNoConfirmadas>(XmlCollection);
+                        TransacNoConfirmadas.AddRange(Catalogo.transacnoconfirmadas);
+                    }
+                    else
+                    {
+                        break;
                     }
                 }
             }
@@ -960,7 +1064,6 @@ namespace SntDRO
             DateTime FechaTransaccionDesde, DateTime FechaTransaccionHasta,
             DateTime FechaVencimientoDesde, DateTime FechaVencimientoHasta, string UserLog)
         {
-            string ErrMsg = "";
             List<transacinformada> TransacInformadas = new List<transacinformada>();
             try
             {
@@ -973,7 +1076,7 @@ namespace SntDRO
                     oParameter.SNTPassword);
 
                 int paginas = 1000;
-                int maxrenglones = 80;
+                int renglones = 50;
                 long idtransaccion = TransNum == 0 ? -1 : TransNum;
                 string glnorigen = GlnOrigen;
                 string glndestino = GlnDestino;
@@ -988,68 +1091,25 @@ namespace SntDRO
                 string factura = Factura;
                 long idestado = IdEstado == 0 ? -1 : IdEstado;
                 long idprograma = 0;
-                int totaleventos = 30;
-                for (int i = 1; i <= totaleventos; i++)
+                int idevento = IdEvento == 0 ? -1 : IdEvento;
+                for (int z = 1; z <= paginas; z++)
                 {
-                    int idevento = i;
-                    int renglones = maxrenglones;
-                    bool processpag = true;
-                    for (int z = 1; z <= paginas; z++)
+                    int pagina = z;
+                    getTransaccionesWSResponse response = client.GetTransaccionesWS(idtransaccion,
+                        glnorigen, glndestino, gtin, idevento,
+                        fechaoperaciondesde, fechaoperacionhasta,
+                        fechatransacciondesde, fechatranasaccionhasta,
+                        fechavencimientodesde, fechavencimientohasta,
+                        remito, factura, idestado, pagina, idprograma);
+                    if (response.@return.list != null)
                     {
-                        int intentos = 1;
-                        bool process = true;
-                        while (process)
-                        {
-                            try
-                            {
-                                int pagina = z;
-                                getTransaccionesWSResponse response = client.GetTransaccionesWS(idtransaccion,
-                                    glnorigen, glndestino, gtin, idevento,
-                                    fechaoperaciondesde, fechaoperacionhasta,
-                                    fechatransacciondesde, fechatranasaccionhasta,
-                                    fechavencimientodesde, fechavencimientohasta,
-                                    remito, factura, idestado, pagina, idprograma);
-                                if (response.@return.errores != null)
-                                {
-                                    foreach (var error in response.@return.errores)
-                                        ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
-                                }
-                                else
-                                {
-                                    if (response.@return.list != null)
-                                    {
-                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
-                                        TransacInformadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacInformadas>(XmlCollection);
-                                        TransacInformadas.AddRange(Catalogo.transacinformadas);
-                                    }
-                                    else
-                                    {
-                                        processpag = false;
-                                        break;
-                                    }
-                                }
-                                process = false;
-                            }
-                            catch (Exception ex)
-                            {
-                                if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
-                                {
-                                    renglones -= 10;
-                                    if (renglones <= 0)
-                                        break;
-                                }
-                                else
-                                {
-                                    if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
-                                    {
-                                        intentos++;
-                                        if (intentos > 5) throw ex;
-                                    }
-                                    else throw ex;
-                                }
-                            }
-                        }
-                        if (!processpag) break;
+                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                        TransacInformadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacInformadas>(XmlCollection);
+                        TransacInformadas.AddRange(Catalogo.transacinformadas);
+                    }
+                    else
+                    {
+                        break;
                     }
                 }
             }

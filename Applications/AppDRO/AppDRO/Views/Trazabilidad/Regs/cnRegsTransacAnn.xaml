@@ -158,7 +158,7 @@
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"   
                 RowDetailsTemplate="{StaticResource ErrorDetailTemplate}"                           
-                CanUserAddRows="False" IsReadOnly="True"
+                CanUserAddRows="False" cntIsRequired="False"
                 RowStyle="{StaticResource DataGridRowInfoStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
