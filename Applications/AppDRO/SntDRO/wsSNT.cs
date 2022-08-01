@@ -280,7 +280,7 @@ namespace SntDRO
 
         #region GetTransaccionNoConfirmadaPorProducto
         public static List<TransacNoConfirmada> GetTransaccionNoConfirmada(string GLNInformador, string GLNOrigen,
-            string GLNDestino, string GTIN, DateTime DocDate, int Series)
+            string GLNDestino, string GTIN, DateTime DocDate)
         {
             List<TransacNoConfirmada> oTransacs = new List<TransacNoConfirmada>();
             try
@@ -364,7 +364,7 @@ namespace SntDRO
                 while (true)
                 {
                     oTransacs = GetTransaccionNoConfirmada(objTrans[0].gln_origen, objTrans[0].gln_origen,
-                        objTrans[0].gln_destino, objTrans[0].gtin, objTrans[0].DocDate.AddDays(-Days), objTrans.Count);
+                        objTrans[0].gln_destino, objTrans[0].gtin, objTrans[0].DocDate.AddDays(-Days));
                     if (oTransacs.Count > 0 || Days > 3)
                         break;
                     Days++;
@@ -1075,8 +1075,6 @@ namespace SntDRO
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     oParameter.SNTPassword);
 
-                int paginas = 1000;
-                int renglones = 50;
                 long idtransaccion = TransNum == 0 ? -1 : TransNum;
                 string glnorigen = GlnOrigen;
                 string glndestino = GlnDestino;
@@ -1090,17 +1088,18 @@ namespace SntDRO
                 string remito = Remito;
                 string factura = Factura;
                 long idestado = IdEstado == 0 ? -1 : IdEstado;
-                long idprograma = 0;
+                long idprograma = 50;
                 int idevento = IdEvento == 0 ? -1 : IdEvento;
-                for (int z = 1; z <= paginas; z++)
+                int Pagina = 0;
+                while (true)
                 {
-                    int pagina = z;
+                    Pagina++;
                     getTransaccionesWSResponse response = client.GetTransaccionesWS(idtransaccion,
                         glnorigen, glndestino, gtin, idevento,
                         fechaoperaciondesde, fechaoperacionhasta,
                         fechatransacciondesde, fechatranasaccionhasta,
                         fechavencimientodesde, fechavencimientohasta,
-                        remito, factura, idestado, pagina, idprograma);
+                        remito, factura, idestado, Pagina, idprograma);
                     if (response.@return.list != null)
                     {
                         string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
@@ -1118,6 +1117,117 @@ namespace SntDRO
                 throw (ex);
             }
             return TransacInformadas;
+        }
+        #endregion
+
+        #region GetTransaccionInformadaPorProducto
+        public static List<TransacNoConfirmada> GetTransaccionInformada(string GLNInformador, string GLNOrigen,
+            string GLNDestino, string GTIN, DateTime DocDate, string nroRemito, string nroFactura,
+            int IdEvento, int IdEstado)
+        {
+            List<TransacNoConfirmada> oTransacs = new List<TransacNoConfirmada>();
+            try
+            {
+                edParameter oParameter = brTransHelper.GetParameters();
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    oParameter.SNTPassword);
+
+                long idTransaccion = -1;
+                string usr = System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser");
+                string pass = oParameter.SNTPassword;
+                string FechaOpeDesde = DocDate == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(DocDate);
+                string FechaOpeHasta = "";
+                string FechaTranDesde = "";
+                string FechaTranHasta = "";
+                string FechaVencimientoDesde = "";
+                string FechaVencimientoHasta = "";
+                long idestado = IdEstado == 0 ? -1 : IdEstado;
+                long idprograma = -1;
+                int idevento = IdEvento == 0 ? -1 : IdEvento;
+                int Pagina = 0;
+                while (true)
+                {
+                    Pagina++;
+                    getTransaccionesWSResponse response = client.GetTransaccionesWS(idTransaccion,
+                        GLNOrigen, GLNDestino, GTIN, idevento,
+                        FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta,
+                        FechaVencimientoDesde, FechaVencimientoHasta, nroRemito, nroFactura,
+                        idestado, Pagina, idprograma);
+                    if (response.@return.list != null)
+                    {
+                        transaccionPlainWS[] WsPlan = response.@return.list;
+                        for (int i = 0; i < WsPlan.Length; i++)
+                        {
+                            TransacNoConfirmada oTransac = new TransacNoConfirmada();
+                            oTransac.f_evento = WsPlan[i]._f_evento;
+                            oTransac.f_transaccion = WsPlan[i]._f_transaccion;
+                            oTransac.gln_destino = WsPlan[i]._gln_destino;
+                            oTransac.gln_origen = WsPlan[i]._gln_origen;
+                            oTransac.gtin = WsPlan[i]._gtin;
+                            oTransac.nombre = WsPlan[i]._nombre;
+                            oTransac.id_transaccion = WsPlan[i]._id_transaccion;
+                            oTransac.id_transaccion_global = WsPlan[i]._id_transaccion_global;
+                            oTransac.lote = WsPlan[i]._lote;
+                            oTransac.vencimiento = WsPlan[i]._vencimiento;
+                            oTransac.numero_serial = WsPlan[i]._numero_serial;
+                            oTransac.n_factura = String.IsNullOrEmpty(WsPlan[i]._n_factura) ? "             " : WsPlan[0]._n_factura;
+                            oTransac.n_remito = String.IsNullOrEmpty(WsPlan[i]._n_remito) ? "             " : WsPlan[0]._n_remito;
+                            oTransac.razon_social_destino = WsPlan[i]._razon_social_destino;
+                            oTransac.razon_social_origen = WsPlan[i]._razon_social_origen;
+                            oTransac.numero_serial = WsPlan[i]._numero_serial;
+                            oTransacs.Add(oTransac);
+                        }
+                    }
+                    else
+                        break;
+                }
+            }
+            catch (Exception exCon)
+            {
+                throw (exCon);
+            }
+            return oTransacs;
+        }
+        #endregion
+
+        #region ChkTransaccionInformadaPorProducto
+        public static void ChkTransaccionInformadaPorProducto(List<dgTransmission> objTrans)
+        {
+            List<TransacNoConfirmada> oTransacs = new List<TransacNoConfirmada>();
+            try
+            {
+                int Days = 0;
+                while (true)
+                {
+                    string NroRemito = objTrans[0].Confirmaciones ? "" : objTrans[0].n_remito;
+                    string NroFactura = objTrans[0].Confirmaciones ? "" : objTrans[0].n_factura;
+                    oTransacs = GetTransaccionInformada(objTrans[0].gln_origen, objTrans[0].gln_origen,
+                        objTrans[0].gln_destino, objTrans[0].gtin, objTrans[0].DocDate.AddDays(-Days), 
+                        NroRemito,NroFactura,Edl256.Helper.ConvertToInt32(objTrans[0].id_evento),0);
+                    if (oTransacs.Count > 0 || (Days > 3 & objTrans[0].Confirmaciones))
+                        break;
+                    Days++;
+                }
+                if (oTransacs.Count > 0)
+                {
+                    foreach (dgTransmission item in objTrans)
+                    {
+                        foreach (TransacNoConfirmada itet in oTransacs.Where(x => x.numero_serial.Trim() == item.numero_serial.Trim()))
+                        {
+                            item.InfErrMsg = "";
+                            item.InfTransNum = Edl256.Helper.ConvertToInt64(itet.id_transaccion_global);
+                        }
+                    }
+                }
+            }
+            catch (Exception exCon)
+            {
+                throw (exCon);
+            }
         }
         #endregion
 

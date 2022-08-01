@@ -31,6 +31,8 @@ namespace AppDRO
             EdlDRO.Trazabilidad.rgTransacErr def = new EdlDRO.Trazabilidad.rgTransacErr();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            def.TransTypeID = 2;
+            def.MaxTransmits = 1000;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
@@ -104,11 +106,34 @@ namespace AppDRO
                 BrlDRO.Trazabilidad.brRegTransacErr oBrl = new BrlDRO.Trazabilidad.brRegTransacErr();
                 if (objReg.ProcType == "R")
                 {
+                    objTrans.Clear();
+                    string idprev = "";
+                    string idcurr = "";
+                    int series = 0;
                     foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process).ToList())
                     {
-                        objTrans.Clear();
+                        idcurr = item.Doc + item.DocID.ToString().Trim();
+                        if (objReg.TransTypeID < 3)
+                        {
+                            idcurr = idcurr + item.ProductID.ToString().Trim() +
+                                item.BatchID.ToString().Trim();
+                            if (objReg.TransTypeID == 1)
+                                idcurr = idcurr + item.SerialID.ToString().Trim();
+                        }
+                        if (objTrans.Count > 0 & (idprev != idcurr || series > objReg.MaxTransmits))
+                        {
+                            series = 0;
+                            Transmission(objReg.ProcType);
+                            objTrans.Clear();
+                        }
+                        idprev = idcurr;
                         objTrans.Add(item);
+                        series++;
+                    }
+                    if(objTrans.Count>0)
+                    {
                         Transmission(objReg.ProcType);
+                        objTrans.Clear();
                     }
                 }
                 else

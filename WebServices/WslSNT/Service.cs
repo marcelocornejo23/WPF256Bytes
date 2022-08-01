@@ -60,6 +60,7 @@ namespace WslSNT
         private static Binding CreateMultiFactorAuthenticationBinding()
         {
             HttpsTransportBindingElement httpTransport = new HttpsTransportBindingElement();
+            httpTransport.MaxReceivedMessageSize= int.MaxValue;
             CustomBinding binding = new CustomBinding();
             binding.Name = "myCustomBinding";
             TransportSecurityBindingElement messageSecurity = TransportSecurityBindingElement.CreateUserNameOverTransportBindingElement();
@@ -70,8 +71,8 @@ namespace WslSNT
             TextMessageEncodingBindingElement Quota = new TextMessageEncodingBindingElement(MessageVersion.Soap11, System.Text.Encoding.UTF8);
             Quota.ReaderQuotas.MaxDepth = 32;
             Quota.ReaderQuotas.MaxStringContentLength = Int32.MaxValue;
-            Quota.ReaderQuotas.MaxArrayLength = 16384;
-            Quota.ReaderQuotas.MaxBytesPerRead = 4096;
+            Quota.ReaderQuotas.MaxBytesPerRead = Int32.MaxValue;
+            Quota.ReaderQuotas.MaxArrayLength = Int32.MaxValue;
             Quota.ReaderQuotas.MaxNameTableCharCount = 16384;
             binding.Elements.Add(Quota);
             binding.Elements.Add(messageSecurity);

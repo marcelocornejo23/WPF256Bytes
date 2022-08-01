@@ -27,6 +27,8 @@ namespace EdlDRO.Trazabilidad
         private int _serialid;
         private string _note;
         private int _errorid;
+        private int _transtypeid;
+        private int _maxtransmits;
 
         #region Properties
         public int FiltType
@@ -134,6 +136,16 @@ namespace EdlDRO.Trazabilidad
         {
             get { return _errorid; }
             set { _errorid = value; RaisePropertyChanged("ErrorID"); }
+        }
+        public int TransTypeID
+        {
+            get { return _transtypeid; }
+            set { _transtypeid = value; RaisePropertyChanged("TransTypeID"); }
+        }
+        public int MaxTransmits
+        {
+            get { return _maxtransmits; }
+            set { _maxtransmits = value; RaisePropertyChanged("MaxTransmits"); }
         }
         #endregion
     }

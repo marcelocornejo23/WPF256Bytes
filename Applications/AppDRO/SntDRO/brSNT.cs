@@ -189,34 +189,7 @@ namespace SntDRO
                     #endregion
                     if (ProcType == "R")
                     {
-                        //La IDEA ES BUSCAR LA TRANSACCION CONFIRMADA Y ACTUALIZAR LA INFORMACION
-                        //SE USA EN LOS CASOS QUE EL SISTEMA CONFIRMO EL INGRESO EN EL ANMAT
-                        //PERO AL CORTARSE EL PROCESE NO SE GRABO EN LA BASE DE DATOS
-                        //NO LO PUEDO APLICAR PORQUE NO ME FUNCIONA GETTRANSACCIONESWS
-                        //foreach (dgTransmission obj in objTrans.Where(x => x.ConfTransNum == 0))
-                        //{
-                        //    int IdEvento = Edl256.Helper.ConvertToInt32(obj.id_evento);
-                        //    int IdEstado = 1;
-                        //    DateTime FechaOperacionDesde = new DateTime(2001, 01, 01);
-                        //    DateTime FechaOperacionHasta = new DateTime(2001, 01, 01);
-                        //    DateTime FechaTransaccionDesde = new DateTime(2001, 01, 01);
-                        //    DateTime FechaTransaccionHasta = new DateTime(2001, 01, 01);
-                        //    DateTime FechaVencimientoDesde = new DateTime(2001, 01, 01);
-                        //    DateTime FechaVencimientoHasta = new DateTime(2001, 01, 01);
-                        //    List<SntDRO.transacinformada> oTransInf = new List<transacinformada>();
-                        //    oTransInf = WsSNTHelper.GetTransaccionesInformadas(obj.TransNum,
-                        //        obj.gln_origen, obj.gln_destino, obj.gtin, IdEvento, IdEstado, 
-                        //        obj.n_remito, obj.n_factura,
-                        //        FechaOperacionDesde, FechaOperacionHasta,
-                        //        FechaTransaccionDesde, FechaTransaccionHasta,
-                        //        FechaVencimientoDesde, FechaVencimientoHasta,
-                        //        UserLog);
-                        //    foreach (SntDRO.transacinformada item in oTransInf.Where(x=>x._gtin==obj.gtin & x._numero_serial==obj.numero_serial & x._id_evento==obj.id_evento))
-                        //    {
-                        //        obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(item._id_transaccion);
-                        //        obj.InfErrMsg = "";
-                        //    }
-                        //}
+                        WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
                     }
                 }
                 else
@@ -255,7 +228,7 @@ namespace SntDRO
                 }
 
                 #region UpdData
-                //RetVal = UpdData(ProcType, objTrans, UserLog);
+                RetVal = UpdData(ProcType, objTrans, UserLog);
                 if (RetVal != "")
                 {
                     foreach (dgTransmission obj in objTrans)
