@@ -24,7 +24,6 @@ namespace AppDRO
         private bool eventgroupinit = false;
         private int eventgroupid;
         private int transtypeid;
-
         EdlDRO.Trazabilidad.rgTransmission objReg;
         List<SntDRO.dgTransmission> objTrans = new List<SntDRO.dgTransmission>();
         public cnRegsTransacInf()
@@ -39,7 +38,7 @@ namespace AppDRO
             def.DateEnd = DateTime.Now;
             def.CreDate = DateTime.Now;
             _oDefContext = def;
-
+            ShowErrPassword = true;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;

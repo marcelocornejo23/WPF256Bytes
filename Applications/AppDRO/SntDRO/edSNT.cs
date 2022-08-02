@@ -178,7 +178,9 @@ namespace SntDRO
         public string id_evento
         {
             get { return _idevento; }
-            set { _idevento = value; RaisePropertyChanged("id_evento");
+            set
+            {
+                _idevento = value; RaisePropertyChanged("id_evento");
                 RaisePropertyChanged("Confirmaciones");
             }
         }
@@ -305,9 +307,12 @@ namespace SntDRO
             get
             {
                 string retval = "";
-                if (_inftransnum > 0)
+                if (!String.IsNullOrEmpty(_inferrmsg))
+                    retval = "red";
+                else
                 {
-                    if (String.IsNullOrEmpty(_inferrmsg)) retval = "green"; else retval = "red";
+                    if (InfTransNum > 0)
+                        retval = "green";
                 }
                 return retval;
             }
@@ -840,7 +845,7 @@ namespace SntDRO
     #endregion
 
     #region TransacNoConfirmada
-    public class TransacNoConfirmada 
+    public class TransacNoConfirmada
     {
         public string d_evento { get; set; }
         public string f_evento { get; set; }

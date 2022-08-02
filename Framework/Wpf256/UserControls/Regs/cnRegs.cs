@@ -28,6 +28,7 @@ namespace Wpf256
         public string ErrMsg = "";
         public bool OkMsg = false;
         public bool ShowErr = false;
+        public bool ShowErrPassword = false;
         public bool InitAfterProcess = true;
         public Edl256.cmBaseINPC _oDefContext;
         public virtual void GetEntity(Edl256.cmBaseINPC oEntity) { }
@@ -166,7 +167,14 @@ namespace Wpf256
                     if (!ShowErr)
                     {
                         pgbEnd();
-                        CustomControls.TaskDialog.ShowWarning("PROCESO FINALIZADO CON ERRORES", ErrMsg);
+                        if (ShowErrPassword)
+                        {
+                            CustomControls.TaskDialog.ShowPassword(this, "PROCESO FINALIZADO CON ERRORES", ErrMsg);
+                        }
+                        else
+                        {
+                            CustomControls.TaskDialog.ShowWarning("PROCESO FINALIZADO CON ERRORES", ErrMsg);
+                        }
                     }
                     ucr.btnEnabled(true, true, ErrMsg);
                 }

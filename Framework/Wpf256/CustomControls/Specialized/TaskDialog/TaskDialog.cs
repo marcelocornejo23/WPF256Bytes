@@ -458,29 +458,33 @@ namespace Wpf256.CustomControls
         }
         public static void ShowWarning(string header, string content, string detail)
         {
-            TaskDialog td = new TaskDialog
+            try
             {
-                TaskDialogButton = TaskDialogButton.Ok,
-                DefaultResult = TaskDialogResult.None,
-                HeaderIcon = TaskDialogIcon.Warning,
-                Header = header == null ? "ALERTA DEL SISTEMA" : header,
-                Content = content,
-                Detail = detail,
-                SystemSound = TaskDialogSound.Exclamation,
-                ToggleButtonTexts = new TaskDialogToggleButtonTexts { ExpandText = "Ver Detalle de la Alerta", CollapseText = "Ocultar Detalle de la Alerta" }
-            };
-            TaskDialogWindow window = td.TaskDialogWindow;
-            td.DialogType = TaskDialogType.Warning;
-            window.IsCloseButtonEnabled = false;
-            window.ParentWindow = Application.Current.MainWindow;
-            window.Title = System.Configuration.ConfigurationManager.AppSettings["appname"];
-            //string EntryAssembly = Assembly.GetEntryAssembly().GetName().Name;
-            //string ExecutingAssembly = Assembly.GetExecutingAssembly().GetName().Name;
-            //if (System.Configuration.ConfigurationManager.AppSettings["appicon"] == "")
-            //    window.Icon = BaseHelper.GetImageSourceFromResource(ExecutingAssembly, "/Resources/Icon256Bytes.png");
-            //else
-            //    window.Icon = BaseHelper.GetImageSourceFromResource(EntryAssembly, "/Resources/" + System.Configuration.ConfigurationManager.AppSettings["appicon"]);
-            window.ShowDialog();
+                TaskDialog td = new TaskDialog
+                {
+                    TaskDialogButton = TaskDialogButton.Ok,
+                    DefaultResult = TaskDialogResult.None,
+                    HeaderIcon = TaskDialogIcon.Warning,
+                    Header = header == null ? "ALERTA DEL SISTEMA" : header,
+                    Content = content,
+                    Detail = detail,
+                    SystemSound = TaskDialogSound.Exclamation,
+                    ToggleButtonTexts = new TaskDialogToggleButtonTexts { ExpandText = "Ver Detalle de la Alerta", CollapseText = "Ocultar Detalle de la Alerta" }
+                };
+                TaskDialogWindow window = td.TaskDialogWindow;
+                td.DialogType = TaskDialogType.Warning;
+                window.IsCloseButtonEnabled = false;
+                window.ParentWindow = Application.Current.MainWindow;
+                window.Title = System.Configuration.ConfigurationManager.AppSettings["appname"];
+                //string EntryAssembly = Assembly.GetEntryAssembly().GetName().Name;
+                //string ExecutingAssembly = Assembly.GetExecutingAssembly().GetName().Name;
+                //if (System.Configuration.ConfigurationManager.AppSettings["appicon"] == "")
+                //    window.Icon = BaseHelper.GetImageSourceFromResource(ExecutingAssembly, "/Resources/Icon256Bytes.png");
+                //else
+                //    window.Icon = BaseHelper.GetImageSourceFromResource(EntryAssembly, "/Resources/" + System.Configuration.ConfigurationManager.AppSettings["appicon"]);
+                window.ShowDialog();
+            }
+            catch { }
         }
         #endregion
 

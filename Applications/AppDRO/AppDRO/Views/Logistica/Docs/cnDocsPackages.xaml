@@ -25,7 +25,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="UpdDate" 
+            Key="Fecha:" valBinding="True"
+            cntTabOrder="0" Visibility="Collapsed" 
+            cntIsGridQuery="true" cntIsReadOnly="True"
+            Style="{DynamicResource wpfDateHourMinStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="AgentName" 
             Key="Destino:" cntTabOrder="8" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 

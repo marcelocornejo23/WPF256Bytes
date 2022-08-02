@@ -35,7 +35,7 @@ Begin
 				Declare @WStoSntID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoSnt') -- INGRESOS SNT PENDIENTE
 				Declare @WRetSnvID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetSnv') -- DEV.VTA SNT PENDIENTE
 				Update [sto].[Transactions]	
-					Set TransNum=case when z.ErrMsg<>'' then 0 else z.TransNum end,
+					Set TransNum=case when z.ErrMsg<>'' or z.State='A' then 0 else z.TransNum end,
 						WarehID=case 
 							when z.State='' and (z.Doc='IC' or z.Doc='IN') then @WStoManID
 							when z.State='' and z.Doc='ID' then @WRetDevID

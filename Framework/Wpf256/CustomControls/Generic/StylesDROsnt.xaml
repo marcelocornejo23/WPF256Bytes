@@ -150,7 +150,7 @@
         <Setter Property="Key3" Value="Domicilio:"/>
         <Setter Property="val3Path" Value="ValStr4"/>
         <Setter Property="lbl3Width" Value="70"/>
-        <Setter Property="val3Width" Value="205"/>
+        <Setter Property="val3Width" Value="405"/>
         <Setter Property="Key4" Value=""/>
         <Setter Property="val4Path" Value="ValStr5"/>
         <Setter Property="lbl4Width" Value="1"/>

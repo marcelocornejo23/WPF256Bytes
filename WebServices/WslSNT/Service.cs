@@ -14,6 +14,8 @@ namespace WslSNT
 {
     public class Service
     {
+        private long renglonesporpagina = 100;
+
         #region Constructor
         private IWebServicePortTypeChannel client;
         private string WsUrl = "";
@@ -63,6 +65,7 @@ namespace WslSNT
             httpTransport.MaxReceivedMessageSize= int.MaxValue;
             CustomBinding binding = new CustomBinding();
             binding.Name = "myCustomBinding";
+            binding.SendTimeout = new TimeSpan(0, 5, 0);
             TransportSecurityBindingElement messageSecurity = TransportSecurityBindingElement.CreateUserNameOverTransportBindingElement();
             messageSecurity.IncludeTimestamp = false;
             messageSecurity.MessageSecurityVersion = MessageSecurityVersion.WSSecurity11WSTrust13WSSecureConversation13WSSecurityPolicy12;
@@ -193,10 +196,11 @@ namespace WslSNT
             string FechaOpeDesde, string FechaOpeHasta, string FechaTranDesde, string FechaTranHasta,
             string FechaVencimientoDesde, string FechaVencimientoHasta, string nroRemito, string nroFactura,
             long estadoTransaccion, string lote, string Serie, 
-            long NumeroPagina = 1, long RenglonesPorPagina = 80)
+            long NumeroPagina = 1, long RenglonesPorPagina = -1)
         {
             try
             {
+                RenglonesPorPagina = RenglonesPorPagina == -1 ? renglonesporpagina : RenglonesPorPagina;
                 getTransaccionesNoConfirmadas request = new getTransaccionesNoConfirmadas(this.User, this.Pass, idTransaccion,
                     GLNInformador, GLNOrigen, GLNDestino, GTIN, idEvento,
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
@@ -219,6 +223,7 @@ namespace WslSNT
         {
             try
             {
+                RenglonesPorPagina = RenglonesPorPagina == -1 ? renglonesporpagina : RenglonesPorPagina;
                 getConsultaStock request = new getConsultaStock(this.User, this.Pass, GTIN, GLN, NombreMedicamento,
                     CantidadUnidadesMedicamnto, PresentacionMedicamento, Lote, Serie,
                     NumeroPagina, RenglonesPorPagina);
@@ -254,10 +259,11 @@ namespace WslSNT
             string GLNInformador, string GLNOrigen, string GLNDestino, string GTIN, long idEvento,
             string FechaOpeDesde, string FechaOpeHasta, string FechaTranDesde, string FechaTranHasta,
             string FechaVencimientoDesde, string FechaVencimientoHasta, string nroRemito, string nroFactura,
-            long NumeroPagina = 1, long RenglonesPorPagina = 100)
+            long NumeroPagina = 1, long RenglonesPorPagina = -1)
         {
             try
             {
+                RenglonesPorPagina = RenglonesPorPagina == -1 ? renglonesporpagina : RenglonesPorPagina;
                 getEnviosPropiosAlertados request = new getEnviosPropiosAlertados(this.User, this.Pass, idTransaccion,
                     GLNInformador, GLNOrigen, GLNDestino, GTIN, idEvento,
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta, 
@@ -298,10 +304,12 @@ namespace WslSNT
         #region 12-GetCatalogoElectronicoByGLN
         public getCatalogoElectronicoByGLNResponse GetCatalogoElectronicoByGLN(string GLN, string CUIT, 
             string Descripcion, long idProvincia, long idTipoAgente,
-            long NumeroPagina = 1, long RenglonesPorPagina = 100, string arg9="")
+            long NumeroPagina = 1, long RenglonesPorPagina = -1)
         {
-            try//(string arg0, string arg1, string arg2, string arg3, string arg4, long arg5, long arg6, long arg7, long arg8, string arg9)
+            try
             {
+                string arg9 = "";
+                RenglonesPorPagina = RenglonesPorPagina == -1 ? renglonesporpagina : RenglonesPorPagina;
                 getCatalogoElectronicoByGLN request = new getCatalogoElectronicoByGLN(this.User, this.Pass, 
                     GLN, CUIT, Descripcion, idProvincia, idTipoAgente,
                     NumeroPagina, RenglonesPorPagina, arg9);
@@ -318,10 +326,11 @@ namespace WslSNT
         #region 13-GetCatalogoElectronicoByGTIN
         public getCatalogoElectronicoByGTINResponse GetCatalogoElectronicoByGTIN(string CUIT, string GTIN, 
             string Descripcion, string idMonodroga,
-            long NumeroPagina = 1, long RenglonesPorPagina = 100)
+            long NumeroPagina = 1, long RenglonesPorPagina = -1)
         {
             try
             {
+                RenglonesPorPagina = RenglonesPorPagina == -1 ? renglonesporpagina : RenglonesPorPagina;
                 getCatalogoElectronicoByGTIN request = new getCatalogoElectronicoByGTIN(this.User, this.Pass,
                     CUIT, GTIN, Descripcion, idMonodroga,
                     NumeroPagina, RenglonesPorPagina);

@@ -21,7 +21,7 @@ namespace AppDRO
     public partial class cnRegsTransacAnn : Wpf256.cnRegs
     {
         private bool _clickprocess;
-
+        EdlDRO.Trazabilidad.rgTransacErr objReg;
         List<SntDRO.dgTransmission> objTrans = new List<SntDRO.dgTransmission>();
         public cnRegsTransacAnn()
         {
@@ -31,8 +31,8 @@ namespace AppDRO
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            dtgParent.ItemsSource = obj.Detail;
+            objReg = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
+            dtgParent.ItemsSource = objReg.Detail;
         }
 
         #region OnLoaded
@@ -48,10 +48,9 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-                obj.Doc = "  ";
-                obj.FindType = " ";
-                obj.ProcType = "R";
+                objReg.Doc = "  ";
+                objReg.FindType = " ";
+                objReg.ProcType = "R";
                 _clickprocess = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -76,8 +75,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            var Query = obj.Detail.Where(x => x.Process).ToList();
+            var Query = objReg.Detail.Where(x => x.Process).ToList();
             if (Query == null || Query.Count == 0)
                 RetVal = "NO HA SELECCIONADO NINGUNA SERIE PARA PROCESAR";
             return RetVal;
@@ -91,19 +89,31 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
                 pgbUpdate(5);
                 BrlDRO.Trazabilidad.brRegTransacAnn oBrl = new BrlDRO.Trazabilidad.brRegTransacAnn();
-                foreach (SntDRO.dgTransmission item in obj.Detail.Where(x => x.Process).ToList())
+                objTrans.Clear();
+                string idprev = "";
+                string idcurr = "";
+                foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process).ToList())
                 {
+                    idcurr = item.Doc + item.DocID.ToString().Trim() + item.TransNum.ToString().Trim();
+                    if (objTrans.Count > 0 & (idprev != idcurr))
+                    {
+                        Transmission();
+                        objTrans.Clear();
+                    }
+                    idprev = idcurr;
                     item.State = "A";
-                    item.Note = obj.Note;
-                    objTrans.Clear();
+                    item.Note = objReg.Note;
                     objTrans.Add(item);
+                }
+                if (objTrans.Count > 0)
+                {
                     Transmission();
+                    objTrans.Clear();
                 }
                 pgbEnd();
-                ErrMsg = obj.SumQtyErr > 0 ? "ERRORES" : "";
+                ErrMsg = objReg.SumQtyErr > 0 ? "ERRORES" : "";
             }
             catch (Exception exCmd)
             {
@@ -143,8 +153,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            if ((obj.Doc=="  " || obj.DocNum==0) & obj.TransNum==0)
+            if ((objReg.Doc=="  " || objReg.DocNum==0) & objReg.TransNum==0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICARSE EL COMPROBANTE O NUMERO DE TRANSACCION");
             }
@@ -155,9 +164,9 @@ namespace AppDRO
                 {
                     pgbBegin(3);
                     pgbUpdate(1);
-                    oBrl.GetData(obj, Wpf256.bcApplication._UserLog);
+                    oBrl.GetData(objReg, Wpf256.bcApplication._UserLog);
                     pgbUpdate(2);
-                    if (obj.Detail.Count == 0)
+                    if (objReg.Detail.Count == 0)
                     {
                         pgbEnd();
                         Wpf256.CustomControls.TaskDialog.Show("NO SE HA ENCONTRADO NINGUN REGISTRO");
@@ -191,7 +200,6 @@ namespace AppDRO
         #region dtgParent_MouseDoubleClick
         private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
             #region control
             //solo permite el doble click sobre las filas del grid principal
             //impide que se consideren los dobleclik sobre las filas de las
@@ -216,9 +224,9 @@ namespace AppDRO
             {
                 // selecciono o deselecciono toda la columna numero tres
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                if (columnHeader.DisplayIndex == 3)
+                if (columnHeader.DisplayIndex == 6)
                 {
-                    obj.Detail.Update(x => x.Process = _clickprocess).ToList();
+                    objReg.Detail.Update(x => x.Process = _clickprocess).ToList();
                     _clickprocess = !_clickprocess;
                 }
             }
@@ -238,13 +246,12 @@ namespace AppDRO
         #region dtgParent_RowDetailsVisibilityChanged
         private void dtgParent_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
             if (dtgParent.SelectedIndex != -1)
             {
-                int DocID = obj.Detail[dtgParent.SelectedIndex].DocID;
-                int SerialID = obj.Detail[dtgParent.SelectedIndex].SerialID;
-                string Flag = obj.Detail[dtgParent.SelectedIndex].Flag;
-                var Query = obj.Detail.Where(x => x.DocID == DocID & x.SerialID == SerialID).ToList();
+                int DocID = objReg.Detail[dtgParent.SelectedIndex].DocID;
+                int SerialID = objReg.Detail[dtgParent.SelectedIndex].SerialID;
+                string Flag = objReg.Detail[dtgParent.SelectedIndex].Flag;
+                var Query = objReg.Detail.Where(x => x.DocID == DocID & x.SerialID == SerialID).ToList();
                 foreach (DataGrid dtg in Wpf256.ControlsHelper.FindLogicalChildren<DataGrid>(e.DetailsElement))
                 {
                     dtg.ItemsSource = Query;
@@ -259,7 +266,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
         }
     }
 }

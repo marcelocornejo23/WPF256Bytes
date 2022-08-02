@@ -976,9 +976,6 @@ namespace SntDRO
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     oParameter.SNTPassword);
-
-                int paginas = 1000;
-                int renglones = 50;
                 long idtransaccion = TransNum == 0 ? -1 : TransNum;
                 string glninformador = GlnInformador;
                 string glnorigen = GlnOrigen;
@@ -996,16 +993,17 @@ namespace SntDRO
                 string lote = Lote;
                 string serie = Serie;
                 int idevento = IdEvento == 0 ? -1 : IdEvento;
-                for (int z = 1; z <= paginas; z++)
+                int Pagina = 0;
+                while (true)
                 {
-                    int pagina = z;
+                    Pagina++;
                     getTransaccionesNoConfirmadasResponse response = client.GetTransaccionesNoConfirmadas(idtransaccion,
                     glninformador, glnorigen, glndestino, gtin, idevento,
                     fechaoperaciondesde, fechaoperacionhasta,
                     fechatransacciondesde, fechatranasaccionhasta,
                     fechavencimientodesde, fechavencimientohasta,
                     remito, factura, idestado, lote, serie,
-                    pagina, renglones);
+                    Pagina);
                     if (response.@return.list != null)
                     {
                         string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
@@ -1122,7 +1120,7 @@ namespace SntDRO
 
         #region GetTransaccionInformadaPorProducto
         public static List<TransacNoConfirmada> GetTransaccionInformada(string GLNInformador, string GLNOrigen,
-            string GLNDestino, string GTIN, DateTime DocDate, string nroRemito, string nroFactura,
+            string GLNDestino, string GTIN, DateTime IniDate, DateTime EndDate, string nroRemito, string nroFactura,
             int IdEvento, int IdEstado)
         {
             List<TransacNoConfirmada> oTransacs = new List<TransacNoConfirmada>();
@@ -1139,8 +1137,8 @@ namespace SntDRO
                 long idTransaccion = -1;
                 string usr = System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser");
                 string pass = oParameter.SNTPassword;
-                string FechaOpeDesde = DocDate == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(DocDate);
-                string FechaOpeHasta = "";
+                string FechaOpeDesde = IniDate == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(IniDate);
+                string FechaOpeHasta = EndDate == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(EndDate);
                 string FechaTranDesde = "";
                 string FechaTranHasta = "";
                 string FechaVencimientoDesde = "";
@@ -1205,8 +1203,10 @@ namespace SntDRO
                 {
                     string NroRemito = objTrans[0].Confirmaciones ? "" : objTrans[0].n_remito;
                     string NroFactura = objTrans[0].Confirmaciones ? "" : objTrans[0].n_factura;
+                    DateTime IniDate = objTrans[0].DocDate.AddDays(-Days);
+                    DateTime EndDate = objTrans[0].Confirmaciones ? new DateTime(2001, 01, 01) : objTrans[0].DocDate;
                     oTransacs = GetTransaccionInformada(objTrans[0].gln_origen, objTrans[0].gln_origen,
-                        objTrans[0].gln_destino, objTrans[0].gtin, objTrans[0].DocDate.AddDays(-Days), 
+                        objTrans[0].gln_destino, objTrans[0].gtin, IniDate, EndDate, 
                         NroRemito,NroFactura,Edl256.Helper.ConvertToInt32(objTrans[0].id_evento),0);
                     if (oTransacs.Count > 0 || (Days > 3 & objTrans[0].Confirmaciones))
                         break;

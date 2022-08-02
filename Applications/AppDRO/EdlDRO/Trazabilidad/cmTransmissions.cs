@@ -92,11 +92,11 @@ namespace EdlDRO.Trazabilidad
         }
         public int SumQtyErr
         {
-            get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.ErrMsg)).Count(); }
+            get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.InfErrMsg)).Count(); }
         }
         public int SumQtyEok
         {
-            get { return Detail.Where(x => String.IsNullOrWhiteSpace(x.ErrMsg)).Count(); }
+            get { return Detail.Where(x => String.IsNullOrWhiteSpace(x.InfErrMsg)).Count(); }
         }
         public int SumQtyFal
         {

@@ -17,7 +17,7 @@ Begin
 	Begin Try
 		Select *
 			From [snt].[vTransacInfDet]
-			Where State=' ' 
+			Where State=' ' and ErrMsg=''
 				and (@Doc='  ' or Doc=@Doc)
 				and (@DocPto=0 or DocPto=@DocPto)
 				and (@DocNum=0 or DocNum=@DocNum)
@@ -55,10 +55,12 @@ Begin
 			Update [snt].[TransacInf]
 				Set State=@ProcType,UpdDate=getdate(),UpdUser=@UserLog
 				From [snt].[TransacInf] y,
-				(Select Doc,DocID,SerialID,TransNum,InfTransNum,InfErrMsg
+				(Select Doc=x.Doc,DocID=x.DocID,SerialID=x.SerialID,
+					TransNum=x.TransNum,InfTransNum=x.InfTransNum,
+					InfErrMsg=x.InfErrMsg
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (Doc char(2),DocID int,SerialID int,TransNum bigint,
-						InfTransNum bigint,InfErrMsg varchar(8000))) z
+						InfTransNum bigint,InfErrMsg varchar(8000)) x) z
 				Where y.Doc=z.Doc and y.DocID=z.DocID 
 					and y.SerialID=z.SerialID 
 					and y.TransNum=z.TransNum

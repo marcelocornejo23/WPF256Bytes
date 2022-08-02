@@ -68,6 +68,15 @@
         <Setter Property="txtStringFormatEnabled" Value="dd/MM/yy"/>
     </Style>
 
+    <Style x:Key="wpfDateHourMinStyle" TargetType="{x:Type cc:ccLblDatePicker}" 
+        BasedOn="{StaticResource LbvDatePickerStyle}">
+        <Setter Property="Key" Value="Fecha:"/>
+        <Setter Property="lblWidth" Value="40"/>
+        <Setter Property="valWidth" Value="85"/>
+        <Setter Property="txtStringFormatDisabled" Value="dd/MM/yy HH:mm"/>
+        <Setter Property="txtStringFormatEnabled" Value="dd/MM/yy HH:mm"/>
+    </Style>
+
     <Style x:Key="wpfDateNowStyle" TargetType="{x:Type cc:ccLblDatePicker}" 
         BasedOn="{StaticResource wpfDateStyle}">
         <Setter Property="dtpDateNow" Value="True"/>

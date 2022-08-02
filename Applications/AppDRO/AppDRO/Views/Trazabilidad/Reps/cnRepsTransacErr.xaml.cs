@@ -27,6 +27,7 @@ namespace AppDRO
             _oDefContext = def;
             _oEntContext = new EdlDRO.Trazabilidad.rfTransacInf();
             EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;
+            obj.DateIni = new DateTime(2022, 07, 15);
             obj.ErrState = " ";
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSACCIONES RECHAZADAS DETALLE" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSACCIONES RECHAZADAS RESUMEN" });

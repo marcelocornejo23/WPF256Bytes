@@ -159,9 +159,9 @@ namespace SntDRO
                 {
                     #region ChkTransaccionNoConfirmada
                     WsSNTHelper.ChkTransaccionNoConfirmadaPorProducto(objTrans);
-                    foreach (dgTransmission item in objTrans.Where(x=>x.ConfTransNum==0 || (!String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(1,4)=="9997")))
+                    foreach (dgTransmission item in objTrans.Where(x => x.ConfTransNum == 0 || (!String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(1, 4) == "9997")))
                     {
-                       WsSNTHelper.ChkTransaccionNoConfirmadaPorSerie(item, Testing);
+                        WsSNTHelper.ChkTransaccionNoConfirmadaPorSerie(item, Testing);
                     }
                     #endregion
                     #region SendConfTransac
@@ -187,10 +187,6 @@ namespace SntDRO
                         }
                     }
                     #endregion
-                    if (ProcType == "R")
-                    {
-                        WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
-                    }
                 }
                 else
                 {
@@ -226,7 +222,14 @@ namespace SntDRO
                     }
                     #endregion
                 }
-
+                if (ProcType == "R" & objTrans[0].Confirmaciones)
+                {
+                    int Errors = objTrans.Where(x => x.InfTransNum == 0 || !String.IsNullOrEmpty(x.InfErrMsg)).ToList().Count;
+                    if (Errors > 0)
+                    {
+                        WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
+                    }
+                }
                 #region UpdData
                 RetVal = UpdData(ProcType, objTrans, UserLog);
                 if (RetVal != "")
@@ -253,11 +256,17 @@ namespace SntDRO
             string RetVal = "";
             try
             {
-                foreach (dgTransmission obj in objTrans)
+                List<dgTransmission> objGroup = new List<dgTransmission>();
+                objGroup.AddRange(objTrans.GroupBy(x => new { x.TransNum }).
+                    Select(y => new dgTransmission { TransNum = y.First().TransNum }).ToList());
+                foreach (dgTransmission obj in objGroup)
                 {
                     Result = WsSNTHelper.CancTransc(Convert.ToInt64(obj.TransNum), Testing);
-                    obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
-                    obj.InfErrMsg = Result[1];
+                    foreach (dgTransmission obt in objTrans.Where(x => x.TransNum == obj.TransNum))
+                    {
+                        obt.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
+                        obt.InfErrMsg = Result[1];
+                    }
                 }
                 RetVal = UpdData("A", objTrans, UserLog);
                 if (RetVal != "")
