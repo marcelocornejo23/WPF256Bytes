@@ -59,8 +59,8 @@
                         valBinding="true" valWidth="60" 
                         txtTextAlignment="Center"
                         Style="{DynamicResource GrdTextBlockStyle}"/>                    
-                    <cc:ccLblTextBlock x:Name="DrugName" 
-                        Key="DROGA" cntMargin="90,0,0,0"
+                    <cc:ccLblTextBlock x:Name="LaboratoryName" 
+                        Key="LABORATORIO" cntMargin="90,0,0,0"
                         valBinding="true" valWidth="270" 
                         txtTextAlignment="Left"
                         Style="{DynamicResource GrdTextBlockStyle}"/>

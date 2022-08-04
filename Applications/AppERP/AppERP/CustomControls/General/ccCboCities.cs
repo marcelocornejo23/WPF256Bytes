@@ -34,7 +34,7 @@ namespace AppERP
             else
             {
                 if (oEntities != null)
-                    oEntity = oEntities.Where(x => x.CityID == EntityID).Single();
+                    oEntity = oEntities.Where(x => x.CityID == EntityID).First();  //Single();
             }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }

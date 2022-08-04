@@ -93,6 +93,7 @@ namespace BrlDRO
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item));

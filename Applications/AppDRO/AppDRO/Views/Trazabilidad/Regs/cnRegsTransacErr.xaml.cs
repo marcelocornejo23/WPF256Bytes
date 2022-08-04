@@ -33,6 +33,7 @@ namespace AppDRO
             _oDefContext = def;
             def.TransTypeID = 2;
             def.MaxTransmits = 1000;
+            EnabledErrProcess = false;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;

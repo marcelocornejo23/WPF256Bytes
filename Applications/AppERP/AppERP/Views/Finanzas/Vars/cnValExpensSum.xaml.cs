@@ -57,9 +57,9 @@ namespace AppERP
             //        {
             //            if (obj.Detail[i].IvaTasaID == 0)
             //                obj.Detail[i].IvaTasaID = par.IvaTasaID;
-            //            obj.Detail[i].IvaTasa = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
-            //            obj.Detail[i].IvaTypeID = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
-            //            obj.Detail[i].IvaTasaName = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
+            //            obj.Detail[i].IvaTasa = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).First();  //.Single();
+            //            obj.Detail[i].IvaTypeID = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).First();  //.Single();
+            //            obj.Detail[i].IvaTasaName = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).First();  //.Single();
             //        }
             //    }
             //}

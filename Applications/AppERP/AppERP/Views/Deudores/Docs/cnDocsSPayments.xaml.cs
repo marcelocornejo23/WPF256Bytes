@@ -676,7 +676,7 @@ namespace AppERP
                 {
                     if (objNC.Taxes[i].TaxTypeID == 3)
                     {
-                        decimal tasa = oPerIBCust.Where(x => x.TaxID == objNC.Taxes[i].TaxID).Select(x => x.Tasa).Single();
+                        decimal tasa = oPerIBCust.Where(x => x.TaxID == objNC.Taxes[i].TaxID).Select(x => x.Tasa).First();  //.Single();
                         objNC.Taxes[i].Tasa = tasa;
                     }
                 }

@@ -39,6 +39,7 @@ namespace AppDRO
             def.CreDate = DateTime.Now;
             _oDefContext = def;
             ShowErrPassword = true;
+            EnabledErrProcess = false;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;

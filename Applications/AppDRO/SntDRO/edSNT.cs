@@ -620,6 +620,8 @@ namespace SntDRO
         public string _lote { get; set; }
         [XmlElement("_n_remito")]
         public string _n_remito { get; set; }
+        [XmlElement("_n_factura")]
+        public string _n_factura { get; set; }
         [XmlElement("_nombre")]
         public string _nombre { get; set; }
         [XmlElement("_numero_serial")]

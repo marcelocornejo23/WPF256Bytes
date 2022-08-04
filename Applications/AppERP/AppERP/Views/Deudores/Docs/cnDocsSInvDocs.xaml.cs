@@ -461,7 +461,7 @@ namespace AppERP
             for (int i = 0; i < _Taxes.Count; i++)
             {
                 if (_Taxes[i].TaxTypeID == 3)
-                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).First();  //.Single();
             }
 
             if (FormAction == Wpf256.Forms.Action.Insert)

@@ -29,6 +29,7 @@ namespace AppDRO
             EdlDRO.Trazabilidad.rgTransacErr def = new EdlDRO.Trazabilidad.rgTransacErr();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            EnabledErrProcess = false;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;

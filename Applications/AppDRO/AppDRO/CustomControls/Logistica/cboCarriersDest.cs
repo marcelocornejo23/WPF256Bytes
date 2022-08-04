@@ -25,10 +25,12 @@ namespace AppDRO
         {
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
-            if (EntityID == 0)
-                oEntity = new EdlDRO.enCarrierDest();
-            else
-                oEntity = oEntities.Where(x => x.CarrierID == EntityID).Single();
+            oEntity = new EdlDRO.enCarrierDest();
+            foreach (var item in oEntities.Where(x => x.CarrierID == EntityID))
+            {
+                oEntity = item;
+                break;
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

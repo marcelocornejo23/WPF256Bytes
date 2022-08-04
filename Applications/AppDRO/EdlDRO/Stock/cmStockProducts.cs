@@ -558,14 +558,17 @@ namespace EdlDRO
             get
             {
                 string retval = "";
-                if (!string.IsNullOrEmpty(_doctip))
-                    retval = _doctip.Trim() + "-";
-                if (!string.IsNullOrEmpty(_doclet))
-                    retval = retval + _doclet.Trim() + "-";
-                if (_docpto != 0)
-                    retval = retval + Edl256.Helper.StrZero(_docpto, 5) + "-";
-                if (_docnum != 0)
-                    retval = retval + Edl256.Helper.StrZero(_docnum, 8);
+                if (_docnum > 0)
+                {
+                    if (!string.IsNullOrEmpty(_doctip))
+                        retval = _doctip.Trim() + "-";
+                    if (!string.IsNullOrEmpty(_doclet))
+                        retval = retval + _doclet.Trim() + "-";
+                    if (_docpto != 0)
+                        retval = retval + Edl256.Helper.StrZero(_docpto, 5) + "-";
+                    if (_docnum != 0)
+                        retval = retval + Edl256.Helper.StrZero(_docnum, 8);
+                }
                 return retval;
             }
         }

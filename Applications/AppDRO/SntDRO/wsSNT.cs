@@ -187,79 +187,8 @@ namespace SntDRO
                 edParameter oParameter = brTransHelper.GetParameters();
                 if (!Testing)
                 {
-                    #region Control
-                    int id_evento = Convert.ToInt32(objTran.id_evento);
                     TransacNoConfirmada oTransac = GetTransaccionNoConfirmada(objTran.gtin, objTran.numero_serial, Testing);
-                    TransNum = oTransac.id_transaccion;
-                    if (String.IsNullOrEmpty(oTransac.numero_serial))
-                        ErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
-                    else
-                    {
-                        if (oTransac.gln_origen.Trim() != objTran.gln_origen)
-                            ErrMsg = "9994 - Pendiente de Confirmacion Diferencia (GLN Origen) " + oTransac.gln_origen;
-                        else
-                        {
-                            if (oTransac.gln_destino.Trim() != objTran.gln_destino)
-                            {
-                                if (String.IsNullOrEmpty(ErrMsg))
-                                    ErrMsg = "9993 - Pendiente de Confirmacion Diferencia (GLN Destino) " + oTransac.gln_destino;
-                                else
-                                    ErrMsg = ErrMsg + " (GLN Destino) " + oTransac.gln_destino;
-                            }
-                            else
-                            {
-                                if (Edl256.Helper.OnlyLettersAndNumbers(oTransac.lote) != Edl256.Helper.OnlyLettersAndNumbers(objTran.lote))
-                                {
-                                    if (String.IsNullOrEmpty(ErrMsg))
-                                        ErrMsg = "9992 - Pendiente de Confirmacion Diferencia (Lote) " + oTransac.lote;
-                                    else
-                                        ErrMsg = ErrMsg + " (Lote) " + oTransac.lote;
-                                }
-                                else
-                                {
-                                    if (oTransac.vencimiento.Substring(3, 7) != objTran.vencimiento.Substring(3, 7))
-                                    {
-                                        if (String.IsNullOrEmpty(ErrMsg))
-                                            ErrMsg = "9991 - Pendiente de Confirmacion Diferencia (Vencimiento) " + oTransac.vencimiento.Trim();
-                                        else
-                                            ErrMsg = ErrMsg + " (Vencimiento) " + oTransac.vencimiento.Trim();
-                                    }
-                                    else
-                                    {
-                                        if (objTran.n_remito.Length != 0 & (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44))
-                                        {
-                                            int infDocPto = 99999;
-                                            int infDocNum = 99999999;
-                                            string infRemito = oTransac.n_remito.Trim();
-                                            if (infRemito.Substring(0, 1) == "R")
-                                            {
-                                                infRemito = infRemito.Substring(1, infRemito.Length - 1);
-                                            }
-                                            int lenRemito = infRemito.Length;
-                                            int lenRemPto = lenRemito == 13 ? 5 : 4;
-                                            int iniRemNum = lenRemito - 8;
-                                            infDocPto = Edl256.Helper.ConvertToInt32(infRemito.Substring(0, lenRemPto));
-                                            infDocNum = Edl256.Helper.ConvertToInt32(infRemito.Substring(iniRemNum, 8));
-                                            int parDocPto = Edl256.Helper.ConvertToInt32(objTran.n_remito.Substring(1, 5));
-                                            int parDocNum = Edl256.Helper.ConvertToInt32(objTran.n_remito.Substring(6, 8));
-                                            if (infDocPto != parDocPto || infDocNum != parDocNum)
-                                            {
-                                                if (String.IsNullOrEmpty(ErrMsg))
-                                                    ErrMsg = "9996 - Pendiente de Confirmacion Diferencia (Remito) " + infRemito;
-                                                else
-                                                    ErrMsg = ErrMsg + " (Remito) " + infRemito;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    if (String.IsNullOrEmpty(ErrMsg))
-                    {
-                        TransNum = oTransac.id_transaccion;
-                    }
-                    #endregion
+                    CtrTransaccionNoConfirmada(objTran, oTransac);
                 }
                 else
                 {
@@ -371,50 +300,74 @@ namespace SntDRO
                 }
                 if (oTransacs.Count > 0)
                 {
-                    foreach (dgTransmission item in objTrans)
+                    foreach (dgTransmission objTran in objTrans)
                     {
-                        int id_evento = Convert.ToInt32(item.id_evento);
-                        item.InfErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
-                        foreach (TransacNoConfirmada itet in oTransacs.Where(x => x.numero_serial.Trim() == item.numero_serial.Trim()))
+                        objTran.InfErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
+                        foreach (TransacNoConfirmada oTransac in oTransacs.Where(x => x.numero_serial.Trim() == objTran.numero_serial.Trim()))
                         {
-                            item.InfErrMsg = "";
-                            item.ConfTransNum = Edl256.Helper.ConvertToInt64(itet.id_transaccion);
-                            if (item.gln_origen.Trim() != itet.gln_origen.Trim())
-                                item.InfErrMsg = "9994 - Pendiente de Confirmacion Diferencia (GLN Origen) " + itet.gln_origen;
+                            CtrTransaccionNoConfirmada(objTran, oTransac);
+                        }
+                    }
+                }
+            }
+            catch (Exception exCon)
+            {
+                throw (exCon);
+            }
+        }
+        #endregion
+
+        #region CtrTransaccionNoConfirmada
+        private static void CtrTransaccionNoConfirmada(dgTransmission objTran, TransacNoConfirmada oTransac)
+        {
+            string ErrMsg = "";
+            try
+            {
+                int id_evento = Convert.ToInt32(objTran.id_evento);
+                if (String.IsNullOrEmpty(oTransac.numero_serial))
+                    ErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
+                else
+                {
+                    if (oTransac.gln_origen.Trim() != objTran.gln_origen)
+                        ErrMsg = "9994 - Pendiente de Confirmacion Diferencia (GLN Origen) " + oTransac.gln_origen;
+                    else
+                    {
+                        if (oTransac.gln_destino.Trim() != objTran.gln_destino)
+                        {
+                            if (String.IsNullOrEmpty(ErrMsg))
+                                ErrMsg = "9993 - Pendiente de Confirmacion Diferencia (GLN Destino) " + oTransac.gln_destino;
+                            else
+                                ErrMsg = ErrMsg + " (GLN Destino) " + oTransac.gln_destino;
+                        }
+                        else
+                        {
+                            if (Edl256.Helper.OnlyLettersAndNumbers(oTransac.lote) != Edl256.Helper.OnlyLettersAndNumbers(objTran.lote))
+                            {
+                                if (String.IsNullOrEmpty(ErrMsg))
+                                    ErrMsg = "9992 - Pendiente de Confirmacion Diferencia (Lote) " + oTransac.lote;
+                                else
+                                    ErrMsg = ErrMsg + " (Lote) " + oTransac.lote;
+                            }
                             else
                             {
-                                if (item.gln_destino.Trim() != itet.gln_destino.Trim())
+                                if (oTransac.vencimiento.Substring(3, 7) != objTran.vencimiento.Substring(3, 7))
                                 {
-                                    if (String.IsNullOrEmpty(item.InfErrMsg))
-                                        item.InfErrMsg = "9993 - Pendiente de Confirmacion Diferencia (GLN Destino) " + itet.gln_destino;
+                                    if (String.IsNullOrEmpty(ErrMsg))
+                                        ErrMsg = "9991 - Pendiente de Confirmacion Diferencia (Vencimiento) " + oTransac.vencimiento.Trim();
                                     else
-                                        item.InfErrMsg = item.InfErrMsg + " (GLN Destino) " + itet.gln_destino;
+                                        ErrMsg = ErrMsg + " (Vencimiento) " + oTransac.vencimiento.Trim();
                                 }
                                 else
                                 {
-                                    if (Edl256.Helper.OnlyLettersAndNumbers(item.lote) != Edl256.Helper.OnlyLettersAndNumbers(itet.lote))
+                                    if(id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44)
                                     {
-                                        if (String.IsNullOrEmpty(item.InfErrMsg))
-                                            item.InfErrMsg = "9992 - Pendiente de Confirmacion Diferencia (Lote) " + itet.lote;
-                                        else
-                                            item.InfErrMsg = item.InfErrMsg + " (Lote) " + itet.lote;
-                                    }
-                                    else
-                                    {
-                                        if (item.vencimiento.Substring(3, 7) != itet.vencimiento.Substring(3, 7))
+                                        bool ErrRemitoFactura = false;
+                                        bool ControlarFactura = false;
+                                        if (objTran.n_remito.Length != 0)
                                         {
-                                            if (String.IsNullOrEmpty(item.ErrMsg))
-                                                item.ErrMsg = "9991 - Pendiente de Confirmacion Diferencia (Vencimiento) " + itet.vencimiento.Trim();
-                                            else
-                                                item.ErrMsg = item.ErrMsg + " (Vencimiento) " + itet.vencimiento.Trim();
-                                        }
-                                        else
-                                        {
-                                            if (itet.n_remito.Length != 0 & (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44))
+                                            string infRemito = oTransac.n_remito.Trim();
+                                            if (infRemito.Length != 0)
                                             {
-                                                int infDocPto = 99999;
-                                                int infDocNum = 99999999;
-                                                string infRemito = itet.n_remito.Trim();
                                                 if (infRemito.Substring(0, 1) == "R")
                                                 {
                                                     infRemito = infRemito.Substring(1, infRemito.Length - 1);
@@ -422,17 +375,64 @@ namespace SntDRO
                                                 int lenRemito = infRemito.Length;
                                                 int lenRemPto = lenRemito == 13 ? 5 : 4;
                                                 int iniRemNum = lenRemito - 8;
-                                                infDocPto = Edl256.Helper.ConvertToInt32(infRemito.Substring(0, lenRemPto));
-                                                infDocNum = Edl256.Helper.ConvertToInt32(infRemito.Substring(iniRemNum, 8));
-                                                int parDocPto = Edl256.Helper.ConvertToInt32(item.n_remito.Substring(1, 5));
-                                                int parDocNum = Edl256.Helper.ConvertToInt32(item.n_remito.Substring(6, 8));
+                                                int infDocPto = Edl256.Helper.ConvertToInt32(infRemito.Substring(0, lenRemPto));
+                                                int infDocNum = Edl256.Helper.ConvertToInt32(infRemito.Substring(iniRemNum, 8));
+                                                int parDocPto = Edl256.Helper.ConvertToInt32(objTran.n_remito.Substring(1, 5));
+                                                int parDocNum = Edl256.Helper.ConvertToInt32(objTran.n_remito.Substring(6, 8));
                                                 if (infDocPto != parDocPto || infDocNum != parDocNum)
                                                 {
-                                                    if (String.IsNullOrEmpty(item.InfErrMsg))
-                                                        item.InfErrMsg = "9996 - Pendiente de Confirmacion Diferencia (Remito) " + infRemito;
+                                                    if (String.IsNullOrEmpty(ErrMsg))
+                                                        ErrMsg = "9996 - Pendiente de Confirmacion Diferencia (Remito) " + infRemito;
                                                     else
-                                                        item.InfErrMsg = item.InfErrMsg + " (Remito) " + infRemito;
+                                                        ErrMsg = ErrMsg + " (Remito) " + infRemito;
                                                 }
+                                            }
+                                            else
+                                            {
+                                                ControlarFactura = true;
+                                            }
+                                        }
+                                        if(ControlarFactura)
+                                        {
+                                            if (objTran.n_factura.Length != 0)
+                                            {
+                                                string infFactura = oTransac.n_factura.Trim();
+                                                if (infFactura.Length != 0)
+                                                {
+                                                    if (infFactura.Substring(0, 1) == "A" || infFactura.Substring(0, 1) == "B" || infFactura.Substring(0, 1) == "C")
+                                                    {
+                                                        infFactura = infFactura.Substring(1, infFactura.Length - 1);
+                                                    }
+                                                    int lenFactura = infFactura.Length;
+                                                    int lenFacPto = lenFactura == 13 ? 5 : 4;
+                                                    int iniFacNum = lenFactura - 8;
+                                                    int infDocPto = Edl256.Helper.ConvertToInt32(infFactura.Substring(0, lenFacPto));
+                                                    int infDocNum = Edl256.Helper.ConvertToInt32(infFactura.Substring(iniFacNum, 8));
+                                                    int parDocPto = Edl256.Helper.ConvertToInt32(objTran.n_factura.Substring(1, 5));
+                                                    int parDocNum = Edl256.Helper.ConvertToInt32(objTran.n_factura.Substring(6, 8));
+                                                    if (infDocPto != parDocPto || infDocNum != parDocNum)
+                                                    {
+                                                        if (String.IsNullOrEmpty(ErrMsg))
+                                                            ErrMsg = "9996 - Pendiente de Confirmacion Diferencia (Factura) " + infFactura;
+                                                        else
+                                                            ErrMsg = ErrMsg + " (Factura) " + infFactura;
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    ErrRemitoFactura = true;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                ErrRemitoFactura = true;
+                                            }
+                                            if(ErrRemitoFactura)
+                                            {
+                                                if (String.IsNullOrEmpty(ErrMsg))
+                                                    ErrMsg = "9996 - Pendiente de Confirmacion No Coincide ni Remito ni Factura";
+                                                else
+                                                    ErrMsg = objTran.InfErrMsg + " (No Coincide ni Remito ni Factura)";
                                             }
                                         }
                                     }
@@ -442,9 +442,17 @@ namespace SntDRO
                     }
                 }
             }
-            catch (Exception exCon)
+            catch (Exception ex)
             {
-                throw (exCon);
+                ErrMsg = ex.Message;
+            }
+            finally
+            {
+                if (String.IsNullOrEmpty(ErrMsg))
+                {
+                    objTran.ConfTransNum = Edl256.Helper.ConvertToInt64(oTransac.id_transaccion);
+                }
+                objTran.InfErrMsg = ErrMsg;
             }
         }
         #endregion
@@ -1206,8 +1214,8 @@ namespace SntDRO
                     DateTime IniDate = objTrans[0].DocDate.AddDays(-Days);
                     DateTime EndDate = objTrans[0].Confirmaciones ? new DateTime(2001, 01, 01) : objTrans[0].DocDate;
                     oTransacs = GetTransaccionInformada(objTrans[0].gln_origen, objTrans[0].gln_origen,
-                        objTrans[0].gln_destino, objTrans[0].gtin, IniDate, EndDate, 
-                        NroRemito,NroFactura,Edl256.Helper.ConvertToInt32(objTrans[0].id_evento),0);
+                        objTrans[0].gln_destino, objTrans[0].gtin, IniDate, EndDate,
+                        NroRemito, NroFactura, Edl256.Helper.ConvertToInt32(objTrans[0].id_evento), 0);
                     if (oTransacs.Count > 0 || (Days > 3 & objTrans[0].Confirmaciones))
                         break;
                     Days++;

@@ -164,12 +164,11 @@ namespace AppDRO
         {
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
-            if (EntityID == 0)
-                oEntity = new EdlDRO.enAgent();
-            else
+            oEntity = new EdlDRO.enAgent();
+            foreach (var item in oEntities.Where(x => x.AgentID == EntityID))
             {
-                if (oEntities != null)
-                    oEntity = oEntities.Where(x => x.AgentID == EntityID).Single();
+                oEntity = item;
+                break;
             }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }

@@ -30,10 +30,12 @@ namespace Wpf256.CustomControls
         {
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
-            if (EntityID == 0)
-                oEntity = new Edl256.edFileType();
-            else
-                oEntity = oFileTypes.Where(x => x.FileTypeID == EntityID).Single();
+            oEntity = new Edl256.edFileType();
+            foreach (var item in oFileTypes.Where(x => x.FileTypeID == EntityID))
+            {
+                oEntity = item;
+                break;
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

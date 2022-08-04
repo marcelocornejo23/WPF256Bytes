@@ -159,7 +159,7 @@ namespace SntDRO
                 {
                     #region ChkTransaccionNoConfirmada
                     WsSNTHelper.ChkTransaccionNoConfirmadaPorProducto(objTrans);
-                    foreach (dgTransmission item in objTrans.Where(x => x.ConfTransNum == 0 || (!String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(1, 4) == "9997")))
+                    foreach (dgTransmission item in objTrans.Where(x => !String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(1, 4) == "9997"))
                     {
                         WsSNTHelper.ChkTransaccionNoConfirmadaPorSerie(item, Testing);
                     }
@@ -227,7 +227,11 @@ namespace SntDRO
                     int Errors = objTrans.Where(x => x.InfTransNum == 0 || !String.IsNullOrEmpty(x.InfErrMsg)).ToList().Count;
                     if (Errors > 0)
                     {
-                        WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
+                        try
+                        {
+                            WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
+                        }
+                        catch { }
                     }
                 }
                 #region UpdData

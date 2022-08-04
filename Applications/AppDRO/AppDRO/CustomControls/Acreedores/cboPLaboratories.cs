@@ -29,10 +29,12 @@ namespace AppDRO
         {
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
-            if (EntityID == 0)
-                oEntity = new EdlDRO.AlfaBeta.enLaboratory();
-            else
-                oEntity = oEntities.Where(x => x.LaboratoryID == EntityID).Single();
+            oEntity = new EdlDRO.AlfaBeta.enLaboratory();
+            foreach (var item in oEntities.Where(x => x.LaboratoryID == EntityID))
+            {
+                oEntity = item;
+                break;
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
