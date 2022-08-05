@@ -159,7 +159,7 @@ namespace SntDRO
                 {
                     #region ChkTransaccionNoConfirmada
                     WsSNTHelper.ChkTransaccionNoConfirmadaPorProducto(objTrans);
-                    foreach (dgTransmission item in objTrans.Where(x => !String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(1, 4) == "9997"))
+                    foreach (dgTransmission item in objTrans.Where(x => !String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(0, 4) == "9997"))
                     {
                         WsSNTHelper.ChkTransaccionNoConfirmadaPorSerie(item, Testing);
                     }
@@ -222,18 +222,18 @@ namespace SntDRO
                     }
                     #endregion
                 }
-                if (ProcType == "R" & objTrans[0].Confirmaciones)
-                {
-                    int Errors = objTrans.Where(x => x.InfTransNum == 0 || !String.IsNullOrEmpty(x.InfErrMsg)).ToList().Count;
-                    if (Errors > 0)
-                    {
-                        try
-                        {
-                            WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
-                        }
-                        catch { }
-                    }
-                }
+                //if (ProcType == "R" & objTrans[0].Confirmaciones)
+                //{
+                //    int Errors = objTrans.Where(x => !String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(0, 4) == "9997").ToList().Count;
+                //    if (Errors > 0)
+                //    {
+                //        try
+                //        {
+                //            WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
+                //        }
+                //        catch { }
+                //    }
+                //}
                 #region UpdData
                 RetVal = UpdData(ProcType, objTrans, UserLog);
                 if (RetVal != "")

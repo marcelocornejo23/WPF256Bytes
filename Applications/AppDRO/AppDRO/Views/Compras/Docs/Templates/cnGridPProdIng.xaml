@@ -64,14 +64,10 @@
                         valBinding="true" valWidth="270" 
                         txtTextAlignment="Left"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="Gtin" 
-                        Key="GTIN" cntMargin="360,0,0,0" 
+                    <cc:ccLblTextBlock x:Name="Batch" 
+                        Key="LOTE" cntMargin="360,0,0,0" 
                         txtTextAlignment="Center"
-                        valBinding="true" valWidth="118"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="Troquel" 
-                        Key="TROQUEL" cntMargin="478,0,0,0"
-                        valBinding="true" valWidth="75" txtTextAlignment="Center"
+                        valBinding="true" valWidth="193"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                     <cc:ccLblTextBox x:Name="Certificate" 
                         Key="CERTIFICADO" cntMargin="553,0,0,0"

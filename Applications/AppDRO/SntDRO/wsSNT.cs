@@ -180,8 +180,6 @@ namespace SntDRO
         #region ChkTransaccionNoConfirmadaPorSerie
         public static void ChkTransaccionNoConfirmadaPorSerie(dgTransmission objTran, bool Testing)
         {
-            string TransNum = "";
-            string ErrMsg = "";
             try
             {
                 edParameter oParameter = brTransHelper.GetParameters();
@@ -192,18 +190,11 @@ namespace SntDRO
                 }
                 else
                 {
-                    TransNum = "111222333444";
+                    objTran.ConfTransNum = Edl256.Helper.ConvertToInt64("111222333444");
+                    objTran.InfErrMsg = "";
                 }
             }
-            catch (Exception exCon)
-            {
-                throw (exCon);
-            }
-            finally
-            {
-                objTran.ConfTransNum = Edl256.Helper.ConvertToInt64(TransNum);
-                objTran.InfErrMsg = ErrMsg;
-            }
+            catch { }
         }
         #endregion
 
@@ -298,11 +289,14 @@ namespace SntDRO
                         break;
                     Days++;
                 }
+                foreach (dgTransmission objTran in objTrans)
+                {
+                    objTran.InfErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
+                }
                 if (oTransacs.Count > 0)
                 {
                     foreach (dgTransmission objTran in objTrans)
                     {
-                        objTran.InfErrMsg = "9997 - Este Ingreso No esta Pendiente de Confirmacion";
                         foreach (TransacNoConfirmada oTransac in oTransacs.Where(x => x.numero_serial.Trim() == objTran.numero_serial.Trim()))
                         {
                             CtrTransaccionNoConfirmada(objTran, oTransac);
