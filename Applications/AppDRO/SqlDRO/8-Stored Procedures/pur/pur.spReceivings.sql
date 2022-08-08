@@ -356,7 +356,8 @@ Begin
 		Left Outer Join [pro].[ConservationTemps] e On c.CTempID=e.CTempID
 		Left Outer Join [pur].[InvTypes] y On b.InvTypeID=y.InvTypeID
 		Left Outer Join [sto].[Stocks] z On b.StockID=z.StockID
-		Where a.Controlled=0 and b.StdID<>'A'
+		Where a.Controlled=0 
+			and b.StdID<>'A'
 			and (b.InvTypeID=@InvTypeID or @InvTypeID=0)
 			and (@Cold=0 or case when c.CTempID>1 then 1 else 0 end=1)
 		Set @Flag=@@Rowcount

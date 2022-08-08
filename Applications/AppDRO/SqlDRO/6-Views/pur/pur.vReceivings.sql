@@ -52,7 +52,7 @@ Create Or Alter View [pur].[vReceivingsDetail]
 As
 	Select a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,
 		a.Labelled,a.Serialized,a.SNTInf,
-		a.Controlled,a.ConUser,a.ConDate,
+		a.Controlled,a.ConUser,a.ConDate,a.Incidence,
 		a.QtyRem,a.QtyIng,a.QtyRet,a.QtyDev,
 		a.SntApp,a.SntErr,
 		SntPen=case when a.SntInf=0 then 0 else a.QtyIng-a.QtyDev-a.SntErr-a.SntApp end

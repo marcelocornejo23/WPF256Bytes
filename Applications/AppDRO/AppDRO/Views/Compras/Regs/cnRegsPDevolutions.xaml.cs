@@ -267,7 +267,7 @@ namespace AppDRO
                     ApprovedBat = true,
                     ApprovedSer = true,
                     ApprovedQty = true,
-                    WarehID = 11,
+                    WarehID = 9,
                     WarehName = "DEV.COMPRAS",
                     IsLocked = true,
                     PackID = y.First().PackID,

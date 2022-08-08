@@ -145,7 +145,7 @@ GO
 Create Or Alter View [snt].[vReceivingsDetail]
 As
 	Select y.DocID,y.WarehID,y.Item,y.ProductID,y.BatchID,y.Labelled,y.Serialized,y.SNTInf,
-		y.QtyRem,y.QtyIng,y.QtyDev,y.QtyRet,y.Controlled,y.ConUser,y.ConDate,y.SntApp,
+		y.QtyRem,y.QtyIng,y.QtyDev,y.QtyRet,y.Controlled,y.ConUser,y.ConDate,y.Incidence,y.SntApp,
 		SntErr=isnull(sum(z.UnitItem),0)
 	From (
 		Select a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
@@ -159,7 +159,7 @@ As
 			Left Outer Join [snt].[vTransacInfErr] z On z.Doc='IC'	
 				and y.DocID=z.DocID and y.ProductID=z.ProductID  and y.BatchID=z.BatchID
 	Group By y.DocID,y.WarehID,y.Item,y.ProductID,y.BatchID,y.Labelled,y.Serialized,y.SNTInf,
-			y.QtyRem,y.QtyIng,y.QtyDev,y.QtyRet,y.Controlled,y.ConUser,y.ConDate,y.SntApp
+			y.QtyRem,y.QtyIng,y.QtyDev,y.QtyRet,y.Controlled,y.ConUser,y.ConDate,y.Incidence,y.SntApp
 GO
 
 Create Or Alter Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As

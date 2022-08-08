@@ -165,6 +165,7 @@
         <Setter Property="CanUserDeleteRows" Value="True"/>
         <Setter Property="CanUserAddRows" Value="True"/>
         <Setter Property="CanUserReorderColumns" Value="False"/>
+        <Setter Property="CanUserResizeColumns" Value="True"/>
         <Setter Property="CanUserSortColumns" Value="False"/>
         <Setter Property="GridLinesVisibility" Value="All"/>
         <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
@@ -184,6 +185,7 @@
         <Setter Property="CanUserAddRows" Value="True"/>
         <Setter Property="CanUserReorderColumns" Value="False"/>
         <Setter Property="CanUserSortColumns" Value="False"/>
+        <Setter Property="CanUserResizeColumns" Value="True"/>
         <Setter Property="GridLinesVisibility" Value="All"/>
         <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
         <Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderEditStyle}"/>

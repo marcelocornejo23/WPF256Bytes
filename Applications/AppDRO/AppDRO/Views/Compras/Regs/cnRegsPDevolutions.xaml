@@ -230,7 +230,7 @@
                     panBorderBrush="Transparent" panHeightAdjust="0"
                     HorizontalAlignment="Right" VerticalAlignment="Top"/>
                 <cc:ceDataGrid x:Name="dtgProducts"
-                    Width="745" Height="480"
+                    Width="745" Height="480" 
                     UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS, LOTES O SERIES"  
                     DataGridCellValue="dtgProducts_DataGridCellValue"
                     DataGridCellValid="dtgProducts_DataGridCellValid"  

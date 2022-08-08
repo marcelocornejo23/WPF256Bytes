@@ -431,18 +431,6 @@ Begin
 					With (DocTyp char(2),DocID int,ProductID int,BatchID int,
 						QtyApt int,QtyRet int) x
 					Where x.QtyApt>0 or x.QtyRet>0
-			Update [pur].[ReceivingsDetail]
-				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,ConUser=@UserLog,ConDate=getdate(),
-					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end
-				From [pur].[ReceivingsDetail] y,
-				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
-					QtyIng=x.QtyApt,QtyRet=x.QtyRet
-					From OpenXml (@iDoc,@XmlPathReceivings,2) 
-					With (DocID int,ProductID int,BatchID int,
-						QtyApt int,QtyRet int) x
-						Where x.QtyApt>0 or x.QtyRet>0) z
-				Where y.DocID=z.DocID and y.ProductID=z.ProductID
-					and y.BatchID=z.BatchID
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Commit Transaction
 	End Try
@@ -492,18 +480,6 @@ Begin
 					With (DocTyp char(2),DocID int,ProductID int,BatchID int,
 						QtyApt int,QtyRet int) x
 					Where x.QtyApt>0 or x.QtyRet>0
-			Update [sto].[InventoriesDetail]
-				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,ConUser=@UserLog,ConDate=getdate(),
-					Controlled=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end
-				From [sto].[InventoriesDetail] y,
-				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
-					QtyIng=x.QtyApt,QtyRet=x.QtyRet
-					From OpenXml (@iDoc,@XmlPathReceivings,2) 
-					With (DocID int,ProductID int,BatchID int,
-						QtyApt int,QtyRet int) x
-						Where x.QtyApt>0 or x.QtyRet>0) z
-				Where y.DocID=z.DocID and y.ProductID=z.ProductID
-					and y.BatchID=z.BatchID
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Commit Transaction
 	End Try

@@ -22,6 +22,31 @@ Begin
 				i.BatchID,SerialID=0,i.DocTyp,i.DocID,i.Ing,i.IngID,i.QtyRet
 				From Inserted i
 				Where i.Serialized=0 and i.QtyRet>0
+
+		Update [pur].[ReceivingsDetail]
+			Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,ConUser=z.ConUser,ConDate=z.ConDate,
+				Controlled=case when QtyRem>0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>=QtyRem then 1
+					when QtyRem=0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>0 then 1 else 0 end,
+				Incidence=z.Incidence
+			From [pur].[ReceivingsDetail] y,
+			(Select DocID=i.DocID,ProductID=i.ProductID,BatchID=i.BatchID,
+				QtyIng=i.QtyIng,QtyRet=i.QtyRet,Incidence=i.Incidence,
+				ConUser=i.CreUser,ConDate=i.CreDate
+				From Inserted i Where i.Ing='IC') z
+			Where y.DocID=z.DocID and y.ProductID=z.ProductID
+				and y.BatchID=z.BatchID
+		Update [sto].[InventoriesDetail]
+			Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,ConUser=z.ConUser,ConDate=z.ConDate,
+				Controlled=case when QtyInv>0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>=QtyInv then 1
+					when QtyInv=0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>0 then 1 else 0 end,
+				Incidence=z.Incidence
+			From [sto].[InventoriesDetail] y,
+			(Select DocID=i.DocID,ProductID=i.ProductID,BatchID=i.BatchID,
+				QtyIng=i.QtyIng,QtyRet=i.QtyRet,Incidence=i.Incidence,
+				ConUser=i.CreUser,ConDate=i.CreDate
+				From Inserted i Where i.Ing='IN') z
+			Where y.DocID=z.DocID and y.ProductID=z.ProductID
+				and y.BatchID=z.BatchID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -31,6 +56,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Or Alter Trigger [sto].[fdIncomesControl] On [sto].[IncomesControl] For Delete As
 Begin
@@ -42,7 +68,7 @@ Begin
 
 		Update [sto].[InventoriesDetail] 
 			Set QtyIng=y.QtyIng-z.QtyIng,QtyRet=y.QtyRet-z.QtyRet,
-				Controlled=0,ConUser=0,ConDate=null
+				Controlled=0,ConUser='',ConDate=null
 			From [sto].[InventoriesDetail] y,
 			(Select a.IngID,a.ProductID,a.BatchID,
 				QtyIng=Sum(a.QtyIng),QtyRet=Sum(a.QtyRet)
@@ -53,7 +79,7 @@ Begin
 				and y.BatchID=z.BatchID
 		Update [pur].[ReceivingsDetail] 
 			Set QtyIng=y.QtyIng-z.QtyIng,QtyRet=y.QtyRet-z.QtyRet,
-				Controlled=0,ConUser=0,ConDate=null
+				Controlled=0,ConUser='',ConDate=null
 			From [pur].[ReceivingsDetail] y,
 			(Select a.IngID,a.ProductID,a.BatchID,
 				QtyIng=Sum(a.QtyIng),QtyRet=Sum(a.QtyRet)

@@ -748,8 +748,8 @@ namespace EdlDRO
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "WarehID":
-                    if (WarehID > 0 & WarehID != 11)
-                        ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DEV.COMPRAS";
+                    if (WarehID > 0 & WarehID != 10)
+                        ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DESTRUCCION";
                     break;
                 case "Quantity":
                     if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & (Quantity > QtyDisp || Quantity < 1))

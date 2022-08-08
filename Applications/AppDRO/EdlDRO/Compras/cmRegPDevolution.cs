@@ -696,7 +696,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "WarehID":
-                    if (WarehID > 0 & WarehID != 11)
+                    if (WarehID > 0 & WarehID != 9)
                         ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DEV.COMPRAS";
                     break;
                 case "Quantity":

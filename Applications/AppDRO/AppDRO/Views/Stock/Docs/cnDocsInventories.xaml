@@ -113,7 +113,7 @@
                             <DataGridTextColumn Binding="{Binding Detail}"
                                 Header="PRESENTACION" Width="190" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Width="0">
+                            <cc:dgTemplateColumn Width="0" CanUserResize="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Batch}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
