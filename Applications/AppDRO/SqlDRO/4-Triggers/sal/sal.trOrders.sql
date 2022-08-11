@@ -1,7 +1,10 @@
-﻿Create Or Alter Trigger [sal].[fdOrders] On [sal].[Orders] For Delete As
+﻿Create or Alter Trigger [sal].[fdOrders] On [sal].[Orders] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		--si bien esto mismo se hace en el trigger por delete de ordersdetail
+		--no funcionara al estar eliminado sal.Orders por eso debo repetirlo
+		--en este trigger
 		Update [sto].[ProductStock] 
 			Set QtySOrd=y.QtySOrd-z.QtySOrd
 			From [sto].[ProductStock]  y,
@@ -10,7 +13,68 @@ Begin
 				Left Outer Join [sal].[OrdersDetail] p On d.DocID=p.DocID
 				Where d.StdID<>'A') z
 			Where y.StockID=z.StockID and y.ProductID=z.ProductID
+		------------------------------------------------------------------------
+
+		--si bien esto mismo se hace en el trigger por delete de ordersreserve
+		--no funcionara al estar eliminado sal.Orders por eso debo repetirlo
+		--en este trigger
+		Update [sto].[ProdExpBatchs]
+			Set QtySRes=y.QtySRes-z.QtySRes
+			From [sto].[ProdExpBatchs] y,
+			(Select d.StockID,p.ProductID,p.ExpDate,QtySRes=sum(p.Quantity)
+				From Deleted d
+				Left Outer Join [sal].[OrdersReserve] p On d.DocID=p.DocID
+				Where d.StdID<>'A' and p.ExpDate<>''
+				Group By d.StockID,p.ProductID,p.ExpDate) z
+			Where y.StockID=z.StockID and y.ProductID=z.ProductID	
+				and y.ExpDate=z.ExpDate
+		Update [sto].[ProductStock]
+			Set QtySRes=y.QtySRes-z.QtySRes
+			From [sto].[ProductStock] y,
+			(Select d.StockID,p.ProductID,QtySRes=sum(p.Quantity)
+				From Deleted d
+				Left Outer Join [sal].[OrdersReserve] p On d.DocID=p.DocID
+				Where d.StdID<>'A' and p.ExpDate=''
+				Group By d.StockID,p.ProductID) z
+			Where y.StockID=z.StockID and y.ProductID=z.ProductID
+		------------------------------------------------------------------------
+
+		--si bien esto mismo se hace en el trigger por delete de ordersprocess
+		--no funcionara al estar eliminado sal.Orders por eso debo repetirlo
+		--en este trigger
+		Delete [sal].[WorkOrders] Where WorkID In
+			(Select a.WorkID From Deleted a
+				Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID
+					and b.DocID Not In (Select DocID From Deleted)
+				Where a.StdID<>'X' and b.WorkID is null
+				Group By a.WorkID)
+		Update [sto].[ProdExpBatchs]
+			Set QtyPMan=y.QtyPMan-z.QtyPMan,QtyPAut=y.QtyPAut-z.QtyPAut
+			From [sto].[ProdExpBatchs] y,
+			(Select d.StockID,p.ProductID,p.ExpDate,
+				QtyPMan=case when p.Automated=0 then sum(p.Quantity) else 0 end,
+				QtyPAut=case when p.Automated=1 then sum(p.Quantity) else 0 end
+				From Deleted d
+				Left Outer Join [sal].[OrdersProcess] p On d.DocID=p.DocID
+				Where d.StdID<>'A' and p.ExpDate<>''
+				Group By d.StockID,p.ProductID,p.Automated,p.ExpDate) z
+			Where y.StockID=z.StockID and y.ProductID=z.ProductID	
+				and y.ExpDate=z.ExpDate
+		Update [sto].[ProductStock]
+			Set QtyPMan=y.QtyPMan-z.QtyPMan,QtyPAut=y.QtyPAut-z.QtyPAut
+			From [sto].[ProductStock] y,
+			(Select d.StockID,p.ProductID,
+				QtyPMan=case when p.Automated=0 then sum(p.Quantity) else 0 end,
+				QtyPAut=case when p.Automated=1 then sum(p.Quantity) else 0 end
+				From Deleted d
+				Left Outer Join [sal].[OrdersProcess] p On d.DocID=p.DocID
+				Where d.StdID<>'A' and p.ExpDate=''
+				Group By d.StockID,p.ProductID,p.Automated) z
+			Where y.StockID=z.StockID and y.ProductID=z.ProductID
+		------------------------------------------------------------------------
+
 		-- borrar recetas si el pedido borrado es el unico vinculado a la misma
+
 		Delete From [sal].[OrdersProcess] Where DocID In 
 			(Select docid From Deleted)
 		Delete From [sal].[OrdersReserve] Where DocID In 

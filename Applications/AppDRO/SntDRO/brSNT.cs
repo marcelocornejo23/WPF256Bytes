@@ -147,9 +147,14 @@ namespace SntDRO
 
     public class brTransUpd
     {
+        public void zzzInfData(string ProcType, List<dgTransmission> objTrans, bool Testing, string UserLog)
+        {
+            WsSNTHelper.ChkTransaccionInformadaPorProducto(objTrans);
+        }
+
         #region InfData
         public void InfData(string ProcType, List<dgTransmission> objTrans,
-            bool Testing, string UserLog)
+        bool Testing, string UserLog)
         {
             string[] Result = new string[2];
             string RetVal = "";

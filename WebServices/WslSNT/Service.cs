@@ -83,6 +83,7 @@ namespace WslSNT
             return binding;
         }
 
+
         private static bool customXertificateValidation(object sender, X509Certificate cert, X509Chain chain, System.Net.Security.SslPolicyErrors error)
         {
             if (true)

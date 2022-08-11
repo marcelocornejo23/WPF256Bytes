@@ -10,7 +10,7 @@ As
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),	
 		AgentName=isnull(g.name,''),
-		AgentAddress=isnull(g.AddressStreet,''),
+		AgentAddress=isnull(g.Address,''),
 		AgentAddressNote=isnull(g.AddressNote,''),
 		AgentProvinceID=isnull(g.ProvinceID,0),
 		AgentProvCode=isnull(g.ProvCode,''),

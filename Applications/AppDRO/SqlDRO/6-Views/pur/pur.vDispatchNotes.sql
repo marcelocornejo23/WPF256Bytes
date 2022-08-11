@@ -7,7 +7,7 @@ As
 		b.InvLet,b.InvPto,b.InvNum,
 		b.upduser,b.upddate,b.creuser,b.credate,
 		AgentName=isnull(e.name,''),
-		AgentAddress=isnull(e.AddressStreet,''),
+		AgentAddress=isnull(e.Address,''),
 		AgentAddressNote=isnull(e.AddressNote,''),
 		AgentProvCode=isnull(e.ProvCode,''),
 		AgentCityName=isnull(e.CityName,''),

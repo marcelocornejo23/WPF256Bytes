@@ -9,7 +9,7 @@ As
 		CityName=isnull(c.name,''),
 		LaboratoryName=isnull(d.name,''),
 		AgentName=isnull(e.name,''),
-		AgentAddress=isnull(e.AddressStreet,''),
+		AgentAddress=isnull(e.Address,''),
 		AgentAddressNote=isnull(e.AddressNote,''),
 		AgentProvCode=isnull(e.ProvCode,''),
 		AgentCityName=isnull(e.CityName,''),

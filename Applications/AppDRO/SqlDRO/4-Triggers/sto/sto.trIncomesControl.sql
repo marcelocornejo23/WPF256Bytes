@@ -25,11 +25,13 @@ Begin
 
 		Update [pur].[ReceivingsDetail]
 			Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,ConUser=z.ConUser,ConDate=z.ConDate,
-				Controlled=case when QtyRem>0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>=QtyRem then 1
-					when QtyRem=0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>0 then 1 else 0 end,
+				Controlled=case 
+					when y.QtyRem>0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>=QtyRem then 1
+					when y.QtyRem=0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>0 then 1 
+					else 0 end,
 				Incidence=z.Incidence
 			From [pur].[ReceivingsDetail] y,
-			(Select DocID=i.DocID,ProductID=i.ProductID,BatchID=i.BatchID,
+			(Select DocID=i.IngID,ProductID=i.ProductID,BatchID=i.BatchID,
 				QtyIng=i.QtyIng,QtyRet=i.QtyRet,Incidence=i.Incidence,
 				ConUser=i.CreUser,ConDate=i.CreDate
 				From Inserted i Where i.Ing='IC') z
@@ -41,7 +43,7 @@ Begin
 					when QtyInv=0 and y.QtyIng+z.QtyIng+y.QtyRet+z.QtyRet>0 then 1 else 0 end,
 				Incidence=z.Incidence
 			From [sto].[InventoriesDetail] y,
-			(Select DocID=i.DocID,ProductID=i.ProductID,BatchID=i.BatchID,
+			(Select DocID=i.IngID,ProductID=i.ProductID,BatchID=i.BatchID,
 				QtyIng=i.QtyIng,QtyRet=i.QtyRet,Incidence=i.Incidence,
 				ConUser=i.CreUser,ConDate=i.CreDate
 				From Inserted i Where i.Ing='IN') z

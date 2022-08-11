@@ -1,4 +1,5 @@
-﻿Create Or Alter Trigger [pro].[fuBatchs] On [pro].[Batchs] For Update
+﻿
+Create Or Alter Trigger [pro].[fuBatchs] On [pro].[Batchs] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On

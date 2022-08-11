@@ -39,7 +39,7 @@ Begin
 			Select a.DocID,a.DocLet,a.DocPto,a.DocNum,DocFCE=0,a.StockID,
 				a.CustomerID,CustomerName=isnull(b.Name,''),Cuit=isnull(b.Cuit,''),
 				a.AgentID,AgentName=isnull(c.Name,''),
-				AgentAddress=isnull(c.AddressStreet,''),
+				AgentAddress=isnull(c.Address,''),
 				AgentAddressNote=isnull(c.AddressNote,''),
 				AgentProvCode=isnull(c.ProvCode,''),
 				AgentCityName=isnull(c.CityName,''),
@@ -77,7 +77,7 @@ Begin
 				DocFCE=case when a.CbteTipo<200 then 0 else 1 end,a.StockID,
 				a.CustomerID,CustomerName=isnull(b.Name,''),Cuit=isnull(b.Cuit,''),
 				a.AgentID,AgentName=isnull(c.Name,''),
-				AgentAddress=isnull(c.AddressStreet,''),
+				AgentAddress=isnull(c.Address,''),
 				AgentAddressNote=isnull(c.AddressNote,''),
 				AgentProvCode=isnull(c.ProvCode,''),
 				AgentCityName=isnull(c.CityName,''),
@@ -148,8 +148,6 @@ Begin
 	End Catch
 End	
 GO
-
-
 
 Create Or Alter Procedure [sal].[uspGetDocsDevOrdersDetail]
 (

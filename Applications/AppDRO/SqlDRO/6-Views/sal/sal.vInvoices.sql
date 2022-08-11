@@ -44,7 +44,7 @@ As
 		a.AgentID,a.EventTypeID,Gln=isnull(h.Gln,''),a.purchaseorder,
 		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum,a.AmountCost,
 		AgentName=isnull(h.name,''),
-		AgentAddress=isnull(h.AddressStreet,''),
+		AgentAddress=isnull(h.Address,''),
 		AgentAddressNote=isnull(h.AddressNote,''),
 		AgentProvCode=isnull(h.ProvCode,''),
 		AgentCityName=isnull(h.CityName,''),

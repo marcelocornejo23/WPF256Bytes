@@ -20,7 +20,7 @@ As
 		PayTypeName=isnull(e.Name,''),
 		PayMethName=isnull(f.name,''),
 		AgentName=isnull(c.name,''),
-		AgentAddress=isnull(c.AddressStreet,''),
+		AgentAddress=isnull(c.Address,''),
 		AgentAddressNote=isnull(c.AddressNote,''),
 		AgentProvinceID=isnull(c.ProvinceID,0),
 		AgentProvCode=isnull(c.ProvCode,''),
