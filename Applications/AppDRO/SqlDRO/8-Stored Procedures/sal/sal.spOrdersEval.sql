@@ -323,7 +323,10 @@ Begin
 		If @SisCauseID=0 or @Global=1 Select @SisCauseID=case when StopFacturas=1 then 40 else 0 end
 			From [dbo].[Parameters] Where ParameterID=1
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacAge] @Keys,@ShipDate,@UserLog,@SisCauseID Output
-		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCar] @Keys,@ShipDate,@UserLog,@SisCauseID Output
+		--*REVISAR* LO SACO PORQUE EN SAN LUIS AL CARGAR EL PEDIDO ELIGE CORREO ARGENTINO PERO EN ACA LO CAMBIA 
+		--POR RETIRO EN DROGUERIA, CREO QUE LO HACE PORQUE NO TENGO TRANSPORTE DEFINIDO EN SAN LUIS
+		--PROBAR CON PEDIDO EN EL CLIENTE 2286 Y AGENTE 999131510008
+		--If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCar] @Keys,@ShipDate,@UserLog,@SisCauseID Output
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCon] @Keys,@UserLog,@SisCauseID Output
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacSnt] @Keys,@UserLog,@SisCauseID Output
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacRep] @Keys,@UserLog,@SisCauseID Output

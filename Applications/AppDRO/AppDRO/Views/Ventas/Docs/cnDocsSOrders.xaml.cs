@@ -417,10 +417,77 @@ namespace AppDRO
             try
             {
                 RetVal = oBrl.GetDisNum(objDoc.DocID, objDoc.DisNum, objDoc.DisDate, Wpf256.bcApplication._UserLog);
+                if(String.IsNullOrEmpty(RetVal))
+                {
+                    string ValidGln = ValidGLN();
+                    if(!string.IsNullOrEmpty(ValidGln))
+                    {
+                        if(Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln) == MessageBoxResult.Yes)
+                        {
+
+                        }
+                        else
+                        {
+
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {
                 RetVal = ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region ValidGLN
+        private string ValidGLN()
+        {
+            string RetVal = "";
+            try
+            {
+                DateTime FechaBaja = new DateTime(2001, 01, 01);
+                SntDRO.brWebService oBrl = new SntDRO.brWebService();
+                if(string.IsNullOrEmpty(objDoc.AgentGln))
+                {
+                    if(AgentID.oEntity!=null)
+                    {
+                        objDoc.AgentGln = AgentID.oEntity.AgentGln;
+                        objDoc.AgentCuit = AgentID.oEntity.AgentCuit;
+                    }
+                }
+                string Gln = objDoc.AgentGln;
+                string Cuit = objDoc.AgentCuit;
+                string Descripcion = "";
+                int LocalidadID = 0;
+                int ProvinciaID = 0;
+                int ATypeID = 0;
+                if (!String.IsNullOrEmpty(Gln))
+                {
+                    List<SntDRO.agente> Agentes = oBrl.GetAnmatAgentes(Gln, Cuit, Wpf256.bcApplication._UserLog);
+                    if (Agentes.Count == 1)
+                    {
+                        LocalidadID = Edl256.Helper.ConvertToInt32(Agentes[0].id_localidad);
+                        ProvinciaID = Edl256.Helper.ConvertToInt32(Agentes[0].id_provincia);
+                        ATypeID = Edl256.Helper.ConvertToInt32(Agentes[0].id_tipo_agente);
+                    }
+                    List<SntDRO.agente> Agents =SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(Gln, Cuit, Descripcion,
+                        ATypeID, ProvinciaID, LocalidadID, Wpf256.bcApplication._UserLog);
+                    if(Agents.Count==1)
+                    {
+                        FechaBaja = Edl256.Helper.ConvertToDateTime(Agents[0].fechabaja);
+                    }
+                }
+                if(FechaBaja<DateTime.Now)
+                {
+                    RetVal = "EL GLN SE ENCUENTRA DADO DE BAJA DESDE EL " + Edl256.Helper.DateToDD_MM_YY(FechaBaja);
+                }
+            }
+            catch (Exception)
+            {
+
+                throw;
             }
             return RetVal;
         }
