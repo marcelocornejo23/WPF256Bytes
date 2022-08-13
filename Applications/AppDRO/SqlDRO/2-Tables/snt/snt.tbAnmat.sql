@@ -303,10 +303,17 @@ Begin
 				Where i.Agente=1 and z.AgentID is null
 		Update [snt].[Agents]
 			Set ATypeID=z.ATypeID,SNTDateAlta=z.FechaAlta,
-				SNTDateModi=z.FechaModi,SNTDateBaja=z.FechaBaja
+				SNTDateModi=z.FechaModi,SNTDateBaja=z.FechaBaja,
+				Active=z.Active,UpdUser=z.UpdUser,UpdDate=z.UpdDate
 			From [snt].[Agents] y,
-			(Select Gln,ATypeID,FechaAlta,FechaModi,FechaBaja From Inserted) z
-			Where y.Gln=z.Gln
+			(Select Gln,ATypeID,FechaAlta,FechaModi,FechaBaja,Active,
+				UpdUser,UpdDate
+				From Inserted) z
+			Where y.Gln=z.Gln and
+				(y.ATypeID<>z.ATypeID or y.Active<>z.Active
+					or y.SNTDateAlta<>z.FechaAlta
+					or y.SNTDateModi<>z.FechaModi
+					or y.SNTDateBaja<>z.FechaBaja)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

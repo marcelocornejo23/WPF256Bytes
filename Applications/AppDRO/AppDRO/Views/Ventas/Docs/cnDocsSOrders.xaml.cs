@@ -422,13 +422,13 @@ namespace AppDRO
                     string ValidGln = ValidGLN();
                     if(!string.IsNullOrEmpty(ValidGln))
                     {
-                        if(Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln) == MessageBoxResult.Yes)
+                        if(Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln,"DESEA GRABAR EL PEDIDO QUEDANDO RETENIDO") == MessageBoxResult.Yes)
                         {
-
+                            objDoc.SisCauseID = 13;
                         }
                         else
                         {
-
+                            RetVal = "NODIALOG";
                         }
                     }
                 }

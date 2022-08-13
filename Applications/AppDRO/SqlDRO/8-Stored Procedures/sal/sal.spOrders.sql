@@ -386,6 +386,7 @@ Begin
 
 			If @Reservar=1
 				Begin
+					Declare @PrevSisCauseID int=@SisCauseID
 					Declare @Keys KeyTable
 					Insert @Keys Values (@DocID)
 					Declare @ResNum int=100000000+@DocID,@Global bit=0,@Reservado bit=0
@@ -395,6 +396,8 @@ Begin
 							Declare	@ResDate datetime=getdate()
 							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
 								@Reservado output,@SisCauseID output
+							If @SisCauseID=0 and @PrevSisCauseID=13	--GLN INVALIDO
+								Set @SisCauseID=@PrevSisCauseID
 							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
 								Begin
 									Declare @ShipDate date=getdate()
@@ -484,6 +487,7 @@ Begin
 
 			If @Reservar=1
 				Begin
+					Declare @PrevSisCauseID int=@SisCauseID
 					Declare @Keys KeyTable
 					Insert @Keys Values (@DocID)
 					Declare @ResNum int=100000000+@DocID,@Global bit=0,@Reservado bit=0
@@ -493,6 +497,8 @@ Begin
 							Declare	@ResDate datetime=getdate()
 							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
 								@Reservado output,@SisCauseID output
+							If @SisCauseID=0 and @PrevSisCauseID=13	--GLN INVALIDO
+								Set @SisCauseID=@PrevSisCauseID
 							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
 								Begin
 									Declare @ShipDate date=getdate()

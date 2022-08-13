@@ -70,7 +70,8 @@ Begin
 				Set Nombre=z.Nombre,ATypeID=z.ATypeID,Cuit=z.Cuit,LocalidadID=z.LocalidadID,
 					Direccion=z.Direccion,Numero=z.Numero,EntreCalle1=z.EntreCalle1,
 					EntreCalle2=z.EntreCalle2,CodigoPostal=z.CodigoPostal,ProvinciaID=z.ProvinciaID,
-					Telefono=z.Telefono,Email=z.Email,Active=z.Active,
+					Telefono=z.Telefono,Email=z.Email,
+					Active=case when z.FechaBaja<getdate() and z.FechaBaja>'20010101' then 0 else 1 end,
 					FechaAlta=z.FechaAlta,FechaModi=z.FechaModi,FechaBaja=z.FechaBaja,
 					UpdUser=@UserLog,UpdDate=getdate()
 				From [snt].[AnmatAgentes] y,
@@ -79,13 +80,13 @@ Begin
 					Direccion=isnull(direccion,''),
 					EntreCalle1=isnull(entre_calle_1,''),EntreCalle2=isnull(entre_calle_2,''),
 					Numero=isnull(numero,''),CodigoPostal=isnull(codigo_postal,''),
-					Telefono=isnull(telefono,''),Email=isnull(email,''),Active=active,
+					Telefono=isnull(telefono,''),Email=isnull(email,''),
 					FechaAlta=fechaalta,FechaBaja=fechabaja,FechaModi=fechamodi
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (codigo_postal nvarchar(250),cuit nvarchar(250),id_tipo_agente int,
 						direccion nvarchar(250),email nvarchar(250),id_provincia int,
 						entre_calle_1 nvarchar(250),entre_calle_2 nvarchar(250),
-						fechaalta datetime,fechamodi datetime,fechabaja datetime,active bit,
+						fechaalta datetime,fechamodi datetime,fechabaja datetime,
 						gln nvarchar(250),id_localidad int,nombre_tipo_agente nvarchar(250),
 						numero nvarchar(250),razon_social nvarchar(250),telefono nvarchar(250))) z
 				Where y.GLN=z.GLN
@@ -96,13 +97,14 @@ Begin
 					Cuit=x.cuit,LocalidadID=x.id_localidad,x.id_provincia,Direccion=isnull(x.direccion,''),
 					EntreCalle1=isnull(x.entre_calle_1,''),EntreCalle2=isnull(x.entre_calle_2,''),
 					Numero=isnull(x.numero,''),CodigoPostal=isnull(x.codigo_postal,''),
-					Telefono=isnull(x.telefono,''),Email=isnull(x.email,''),Active=x.active,
+					Telefono=isnull(x.telefono,''),Email=isnull(x.email,''),
+					Active=case when x.FechaBaja<getdate() and x.FechaBaja>'20010101' then 0 else 1 end,
 					FechaAlta=x.fechaalta,FechaBaja=x.fechabaja,FechaModi=x.fechamodi,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (codigo_postal nvarchar(250),cuit nvarchar(250),id_tipo_agente int,
 						direccion nvarchar(250),email nvarchar(250),id_provincia int,
 						entre_calle_1 nvarchar(250),entre_calle_2 nvarchar(250),
-						fechaalta datetime,fechamodi datetime,fechabaja datetime,active bit,
+						fechaalta datetime,fechamodi datetime,fechabaja datetime,
 						gln nvarchar(250),id_localidad int,nombre_tipo_agente nvarchar(250),
 						numero nvarchar(250),razon_social nvarchar(250),telefono nvarchar(250)) x
 					Left Outer Join [snt].[AnmatAgentes] z On x.gln=z.GLN
@@ -122,6 +124,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [snt].[uspGetAnmatGtinPropios]
 (
