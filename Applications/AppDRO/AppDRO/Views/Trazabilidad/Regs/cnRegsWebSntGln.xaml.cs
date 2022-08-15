@@ -65,12 +65,14 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
+            bool Search = true;
             if (string.IsNullOrEmpty(objReg.Gln) & string.IsNullOrEmpty(objReg.Cuit) & objReg.ATypeID == 0 &
                 string.IsNullOrEmpty(objReg.Descripcion) & objReg.ProvinciaID == 0 & objReg.LocalidadID == 0)
             {
-                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA ACTUALIZAR TODO EL CATALOGO") == MessageBoxResult.No)
+                    Search = false;
             }
-            else
+            if(Search)
             {
                 try
                 {

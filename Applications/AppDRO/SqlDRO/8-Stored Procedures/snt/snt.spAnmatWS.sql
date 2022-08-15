@@ -335,4 +335,45 @@ Return @Flag
 GO
 
 
+Create Or Alter Procedure [snt].[uspUpdAnmatAgente]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [snt].[AnmatAgentes]
+				Set Active=case when z.FechaBaja<getdate() and z.FechaBaja>'20010101' then 0 else 1 end,
+					FechaAlta=z.FechaAlta,FechaModi=z.FechaModi,FechaBaja=z.FechaBaja,
+					UpdUser=@UserLog,UpdDate=getdate()
+				From [snt].[AnmatAgentes] y,
+				(Select Distinct GLN=gln,
+					FechaAlta=fechaalta,FechaBaja=fechabaja,FechaModi=fechamodi
+					From OpenXml (@iDoc,@XmlPath,2)
+					With (gln nvarchar(250),
+						fechaalta datetime,fechamodi datetime,fechabaja datetime)) z
+				Where y.GLN=z.GLN
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
 

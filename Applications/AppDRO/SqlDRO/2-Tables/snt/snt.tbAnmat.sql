@@ -304,7 +304,7 @@ Begin
 		Update [snt].[Agents]
 			Set ATypeID=z.ATypeID,SNTDateAlta=z.FechaAlta,
 				SNTDateModi=z.FechaModi,SNTDateBaja=z.FechaBaja,
-				Active=z.Active,UpdUser=z.UpdUser,UpdDate=z.UpdDate
+				Active=z.Active,UpdUser=z.UpdUser,UpdDate=getdate()
 			From [snt].[Agents] y,
 			(Select Gln,ATypeID,FechaAlta,FechaModi,FechaBaja,Active,
 				UpdUser,UpdDate

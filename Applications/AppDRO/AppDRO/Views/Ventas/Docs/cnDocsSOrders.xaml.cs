@@ -417,12 +417,12 @@ namespace AppDRO
             try
             {
                 RetVal = oBrl.GetDisNum(objDoc.DocID, objDoc.DisNum, objDoc.DisDate, Wpf256.bcApplication._UserLog);
-                if(String.IsNullOrEmpty(RetVal))
+                if (String.IsNullOrEmpty(RetVal))
                 {
                     string ValidGln = ValidGLN();
-                    if(!string.IsNullOrEmpty(ValidGln))
+                    if (!string.IsNullOrEmpty(ValidGln))
                     {
-                        if(Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln,"DESEA GRABAR EL PEDIDO QUEDANDO RETENIDO") == MessageBoxResult.Yes)
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln, "DESEA GRABAR EL PEDIDO QUEDANDO RETENIDO") == MessageBoxResult.Yes)
                         {
                             objDoc.SisCauseID = 13;
                         }
@@ -447,14 +447,16 @@ namespace AppDRO
             string RetVal = "";
             try
             {
+                bool ExcepVentas = false;
                 DateTime FechaBaja = new DateTime(2001, 01, 01);
                 SntDRO.brWebService oBrl = new SntDRO.brWebService();
-                if(string.IsNullOrEmpty(objDoc.AgentGln))
+                if (string.IsNullOrEmpty(objDoc.AgentGln))
                 {
-                    if(AgentID.oEntity!=null)
+                    if (AgentID.oEntity != null)
                     {
                         objDoc.AgentGln = AgentID.oEntity.AgentGln;
                         objDoc.AgentCuit = AgentID.oEntity.AgentCuit;
+                        ExcepVentas = AgentID.oEntity.ExcepVentas;
                     }
                 }
                 string Gln = objDoc.AgentGln;
@@ -472,22 +474,22 @@ namespace AppDRO
                         ProvinciaID = Edl256.Helper.ConvertToInt32(Agentes[0].id_provincia);
                         ATypeID = Edl256.Helper.ConvertToInt32(Agentes[0].id_tipo_agente);
                     }
-                    List<SntDRO.agente> Agents =SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(Gln, Cuit, Descripcion,
+                    List<SntDRO.agente> Agents = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(Gln, Cuit, Descripcion,
                         ATypeID, ProvinciaID, LocalidadID, Wpf256.bcApplication._UserLog);
-                    if(Agents.Count==1)
+                    if (Agents.Count == 1)
                     {
                         FechaBaja = Edl256.Helper.ConvertToDateTime(Agents[0].fechabaja);
+                        oBrl.UpdAnmatAgente(Agents, Wpf256.bcApplication._UserLog);
                     }
                 }
-                if(FechaBaja<DateTime.Now)
+                if (FechaBaja > new DateTime(2001, 01, 01) & FechaBaja < DateTime.Now & !ExcepVentas)
                 {
                     RetVal = "EL GLN SE ENCUENTRA DADO DE BAJA DESDE EL " + Edl256.Helper.DateToDD_MM_YY(FechaBaja);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
-                throw;
+                RetVal = ex.Message;
             }
             return RetVal;
         }

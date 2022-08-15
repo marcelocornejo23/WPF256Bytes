@@ -33,7 +33,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="AgentID" 
                         cntTabOrder="1"
@@ -135,10 +136,22 @@
                         Key="Hasta:" lblWidth="50" cntMargin="250,0,0,0"
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="14" x:Name="Note" 
+                    <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateAlta" 
+                        Key="Fecha de Alta:" lblWidth="100"
+                        valBinding="True" 
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateModi" 
+                        Key="Modificacion:" lblWidth="80" cntMargin="170,0,0,0"
+                        cntTabOrder="17" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateBaja" 
+                        Key="Baja:" lblWidth="40" cntMargin="320,0,0,0"
+                        cntTabOrder="17" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="15" x:Name="Note" 
                         cntTabOrder="18" 
                         valBinding="true" 
-                        Style="{DynamicResource genNoteStyle}"/>
+                        Style="{DynamicResource genNoteStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab1" Header="Documentacion"
@@ -178,18 +191,6 @@
                         cntTabOrder="3" valWidth="210"
                         valBinding="true" 
                         Style="{DynamicResource accIvaStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateAlta" 
-                        Key="Fecha de Alta:" lblWidth="100"
-                        valBinding="True" 
-                        Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateModi" 
-                        Key="Modificacion:" lblWidth="80" cntMargin="170,0,0,0"
-                        cntTabOrder="17" valBinding="True"
-                        Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateBaja" 
-                        Key="Baja:" lblWidth="40" cntMargin="320,0,0,0"
-                        cntTabOrder="17" valBinding="True"
-                        Style="{DynamicResource wpfDateStyle}"/>                    
                     <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="5" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="440" Height="80" cntIsRequired="False"

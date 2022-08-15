@@ -25,6 +25,8 @@ namespace EdlDRO
         public int OrdNum { get; set; }
         public string Schedule { get; set; }
         public bool Vacations { get; set; }
+        public bool ExcepCompras { get; set; }
+        public bool ExcepVentas { get; set; }
     }
     #endregion
 

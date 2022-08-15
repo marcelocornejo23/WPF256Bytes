@@ -353,7 +353,7 @@ namespace SntDRO
                                 }
                                 else
                                 {
-                                    if(id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44)
+                                    if (id_evento == 41 || id_evento == 42 || id_evento == 43 || id_evento == 44)
                                     {
                                         bool ErrRemitoFactura = false;
                                         bool ControlarFactura = false;
@@ -386,7 +386,7 @@ namespace SntDRO
                                                 ControlarFactura = true;
                                             }
                                         }
-                                        if(ControlarFactura)
+                                        if (ControlarFactura)
                                         {
                                             if (objTran.n_factura.Length != 0)
                                             {
@@ -421,7 +421,7 @@ namespace SntDRO
                                             {
                                                 ErrRemitoFactura = true;
                                             }
-                                            if(ErrRemitoFactura)
+                                            if (ErrRemitoFactura)
                                             {
                                                 if (String.IsNullOrEmpty(ErrMsg))
                                                     ErrMsg = "9996 - Pendiente de Confirmacion No Coincide ni Remito ni Factura";

@@ -433,5 +433,28 @@ namespace SntDRO
             return oEntities;
         }
         #endregion
+
+        #region UpdAnmatAgente
+        public int UpdAnmatAgente(List<agente> Agentes, string UserLog)
+        {
+            daWebService oDal = new daWebService();
+            int Flag = -1;
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(Agentes);
+                string XmlPath = "ArrayOfAgente/agente";
+                Flag = oDal.UpdAnmatAgente(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
     }
 }

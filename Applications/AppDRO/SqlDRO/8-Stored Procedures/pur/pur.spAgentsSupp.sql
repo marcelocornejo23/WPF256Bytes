@@ -65,7 +65,8 @@ Begin
 			CityName=isnull(a.CityName,''),
 			ProvCode=isnull(a.ProvCode,''),
 			ProvinceName=isnull(a.ProvinceName,''),
-			CityPostalCode=isnull(a.CityPostalCode,''),a.Vacations
+			CityPostalCode=isnull(a.CityPostalCode,''),
+			a.Vacations,a.ExcepCompras
 			From [pur].[vAgents] a
 			Where a.AgentID=@AgentID
 		Union
@@ -80,7 +81,8 @@ Begin
 			CityName=isnull(b.CityName,''),
 			ProvCode=isnull(b.ProvCode,''),
 			ProvinceName=isnull(b.ProvinceName,''),
-			CityPostalCode=isnull(b.CityPostalCode,''),b.Vacations
+			CityPostalCode=isnull(b.CityPostalCode,''),
+			b.Vacations,b.ExcepCompras
 			From [pur].[AgentsSupp] a
 			Left Outer Join [pur].[vAgents] b On a.AgentID=b.AgentID
 			Where a.SupplierID=@EntityID
