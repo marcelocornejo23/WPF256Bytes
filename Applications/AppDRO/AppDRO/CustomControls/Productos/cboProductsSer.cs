@@ -41,9 +41,13 @@ namespace AppDRO
                 List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, StockProdID, Wpf256.bcApplication._UserLog);
                 if (objParent.DocTyp == "ID")
                 {
-                    //oEntities.ToList().ForEach(x => x.WarehID = 9);
-                    oEntities.Update(x => x.WarehID = 9).ToList();
-                    oEntities.Update(x => x.WarehName = "DEV.VENTAS").ToList();
+                    if (oEntities.Count == 0)
+                        ValidMsg = "ESTE PRODUCTO NO SE ENCUENTRA REGISTRADO";
+                    else
+                    {
+                        oEntities.Update(x => x.WarehID = 9).ToList();
+                        oEntities.Update(x => x.WarehName = "DEV.VENTAS").ToList();
+                    }
                 }
                 if ((dgParent._Action == Wpf256.Forms.Action.Insert || dgParent._Action == Wpf256.Forms.Action.Update) & !SearchByID)
                 {

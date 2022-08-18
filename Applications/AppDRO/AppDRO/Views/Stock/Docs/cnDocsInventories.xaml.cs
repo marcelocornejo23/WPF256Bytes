@@ -113,9 +113,12 @@ namespace AppDRO
             dtgDetail.Columns[5].IsReadOnly = objDet.BatchID == 0 ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
-            cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
-            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+            if (cell != null)
+            {
+                cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+                cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
+                cell.IsTabStop = objDet.BatchID != 0 ? false : true;
+            }
         }
         #endregion
 

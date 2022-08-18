@@ -36,7 +36,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Left Outer Join [sto].[Stocks] e On b.StockID=e.StockID
 	Left Outer Join [pro].[ProdSerials] h On a.SerialID=h.SerialID
 	Left Outer Join [pro].[Products] i On h.ProductID=i.ProductID
-	Where a.Doc='DC'  and a.State=' ' and a.ErrMsg<>''
+	Where a.Doc='DC'
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	DocPto=b.RemPto,DocNum=b.RemNum,b.DocDate as DocDate,

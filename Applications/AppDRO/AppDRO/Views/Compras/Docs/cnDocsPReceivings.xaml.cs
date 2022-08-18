@@ -222,9 +222,12 @@ namespace AppDRO
             dtgDetail.Columns[5].IsReadOnly = SinLote ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            cell.IsTabStop = SinLote ? true : false;
-            cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
-            cell.IsTabStop = SinLote ? true : false;
+            if (cell != null)
+            {
+                cell.IsTabStop = SinLote ? true : false;
+                cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
+                cell.IsTabStop = SinLote ? true : false;
+            }
         }
         private void dtgDetail_Edit_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
@@ -234,9 +237,12 @@ namespace AppDRO
             dtgDetail.Columns[4].IsReadOnly = SinLote ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 3);
-            cell.IsTabStop = SinLote ? true : false;
-            cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            cell.IsTabStop = SinLote ? true : false;
+            if (cell != null)
+            {
+                cell.IsTabStop = SinLote ? true : false;
+                cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
+                cell.IsTabStop = SinLote ? true : false;
+            }
         }
         #endregion
 
@@ -331,9 +337,9 @@ namespace AppDRO
                 case "A":
                     RetVal = "El Comprobante se encuentra Anulado";
                     break;
-                //case "X":
-                //    RetVal = "El Comprobante no se encuentra Pendiente";
-                //    break;
+                    //case "X":
+                    //    RetVal = "El Comprobante no se encuentra Pendiente";
+                    //    break;
             }
             return RetVal;
         }

@@ -42,7 +42,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Left Outer Join [snt].[EventTypes] g On f.EventTypeID=g.EventTypeID
 	Left Outer Join [pro].[ProdSerials] h On a.SerialID=h.SerialID
 	Left Outer Join [pro].[Products] i On h.ProductID=i.ProductID
-	Where a.Doc='DC'  and a.State=' ' and a.ErrMsg<>''
+	Where a.Doc='DC' 
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	DocPto=b.DocPto,DocNum=b.DocNum,b.DocDate as DocDate,

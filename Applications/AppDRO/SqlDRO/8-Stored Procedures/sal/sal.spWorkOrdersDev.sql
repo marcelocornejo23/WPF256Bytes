@@ -147,6 +147,8 @@ Begin
 						WarehID int,SerialID int,Quantity int,SNTInf bit,
 						EventTypeID int,AlertMsg varchar(250),Note varchar(250)) x
 					Left Outer Join [sal].[DevReceivings] y On x.EventTypeID=y.EventTypeID
+						and y.WorkID=@WorkID
+					Where y.DocID is not null
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -164,4 +166,5 @@ Begin
 End
 Return @Flag
 GO
+
 

@@ -232,7 +232,10 @@ namespace AppDRO
         {
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewL, dtgViewL.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewL, row, 2);
-            cell.IsTabStop = dtgViewL.cboAlternativeSearch ? false : true;
+            if (cell != null)
+            {
+                cell.IsTabStop = dtgViewL.cboAlternativeSearch ? false : true;
+            }
         }
         #endregion
 
@@ -257,9 +260,12 @@ namespace AppDRO
             dtgViewD.Columns[5].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewD, dtgViewD.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 2);
-            cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
-            cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 5);
-            cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
+            if (cell != null)
+            {
+                cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
+                cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 5);
+                cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
+            }
         }
         #endregion
 
@@ -591,11 +597,14 @@ namespace AppDRO
                 dtgViewD.Columns[4].IsReadOnly = true;
                 DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewD, dtgViewD.SelectedIndex);
                 DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 1);
-                cell.IsTabStop = false;
-                cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 2);
-                cell.IsTabStop = false;
-                cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 4);
-                cell.IsTabStop = false;
+                if (cell != null)
+                {
+                    cell.IsTabStop = false;
+                    cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 2);
+                    cell.IsTabStop = false;
+                    cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 4);
+                    cell.IsTabStop = false;
+                }
             }
         }
 
