@@ -88,7 +88,7 @@ namespace AppDRO
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             objDoc.Entity = oCustomer;
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
-            if (FormAction != Wpf256.Forms.Action.Update)
+            if (FormAction != Wpf256.Forms.Action.Insert & FormAction != Wpf256.Forms.Action.Update)
             {
                 objDoc.AgentID = 0;
             }

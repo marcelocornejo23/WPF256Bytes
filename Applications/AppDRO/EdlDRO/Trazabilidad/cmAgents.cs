@@ -39,6 +39,7 @@ namespace EdlDRO
         private int _atypeid;
         private string _atypename;
         private string _gln;
+        private bool? _glnactive;
         private bool? _active;
         private bool? _enabled;
         private bool? _admdoc;
@@ -101,6 +102,11 @@ namespace EdlDRO
         {
             get { return _gln; }
             set { _gln = value; RaisePropertyChanged("Gln"); }
+        }
+        public bool? GlnActive
+        {
+            get { return _glnactive; }
+            set { _glnactive = value; RaisePropertyChanged("GlnActive"); }
         }
         public bool? Active
         {

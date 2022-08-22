@@ -70,7 +70,7 @@ GO
 
 Create Or Alter View [snt].[vSDevolutions]
 As
-	Select a.DocID,a.DocDate,a.StockID,a.WorkID,
+	Select a.DocID,a.DocDate,a.StockID,a.WorkID,b.SerialID,
 		RemLet=case when f.DevLet='R' then f.DevLet else '' end,
 		RemPto=case when f.DevLet='R' then f.DevPto else 0 end,
 		RemNum=case when f.DevLet='R' then f.DevNum else 0 end,

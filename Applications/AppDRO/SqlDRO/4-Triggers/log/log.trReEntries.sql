@@ -9,6 +9,11 @@ Begin
 				From Inserted) z
 			Where y.PackID=z.PackID and y.BoxNum=z.BoxNum
 
+		Update [log].[Packages]
+			Set ReEntry=1
+			From [log].[Packages]
+			Where PackID In (Select PackID From Inserted Group By PackID)
+
 		Declare @ShipTypeID tinyint=1
 		Update [sal].[WorkOrders] Set ShipID=0,ShipDate=null
 			From [sal].[WorkOrders] y,
@@ -114,6 +119,11 @@ Begin
 			(Select ShipID,PackID,BoxNum
 				From Deleted) z
 			Where y.PackID=z.PackID and y.BoxNum=z.BoxNum
+
+		Update [log].[Packages]
+			Set ReEntry=0
+			From [log].[Packages]
+			Where PackID In (Select PackID From Deleted Group By PackID)
 
 		Declare @ShipTypeID tinyint=1
 		Update [sal].[WorkOrders] Set ShipID=z.ShipID,ShipDate=z.ShipDate

@@ -272,7 +272,7 @@ Begin
 End
 GO
 
-Create Or Alter Trigger [snt].[fuAnmatAgentes] On [snt].[AnmatAgentes] For Update As
+Create or Alter Trigger [snt].[fuAnmatAgentes] On [snt].[AnmatAgentes] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -304,7 +304,8 @@ Begin
 		Update [snt].[Agents]
 			Set ATypeID=z.ATypeID,SNTDateAlta=z.FechaAlta,
 				SNTDateModi=z.FechaModi,SNTDateBaja=z.FechaBaja,
-				Active=z.Active,UpdUser=z.UpdUser,UpdDate=getdate()
+				Active=case when y.ExcepVentas=1 or y.ExcepCompras=1 then y.Active else z.Active end,
+				UpdUser=z.UpdUser,UpdDate=getdate()
 			From [snt].[Agents] y,
 			(Select Gln,ATypeID,FechaAlta,FechaModi,FechaBaja,Active,
 				UpdUser,UpdDate
@@ -323,6 +324,8 @@ Begin
 	End Catch
 End
 GO
+
+
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatTransaccionesAlertadas' AND TABLE_SCHEMA = 'snt')

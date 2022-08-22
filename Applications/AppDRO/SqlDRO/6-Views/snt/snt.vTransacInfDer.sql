@@ -87,6 +87,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	h.ProductID,ProductName=i.Name,i.Detail,a.lote,a.vencimiento
 	From [snt].[TransacInf] a
 	Left Outer Join [snt].[vSDevolutions] b On a.DocID=b.DocID
+		and a.SerialID=b.SerialID
 	Left Outer Join [sal].[WorkOrdersDev] x On b.WorkID=x.WorkID
 	Left Outer Join [sto].[Stocks] e On b.StockID=e.StockID
 	Left Outer Join [pro].[ProdSerials] h On a.SerialID=h.SerialID

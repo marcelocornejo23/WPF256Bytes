@@ -90,7 +90,7 @@
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                 </Grid>
                 <cc:bcDataGrid x:Name="dtgIncomesControl" Grid.Row="2"
-                    Width="743" Height="80" IsReadOnly="True"
+                    Width="743" Height="90" IsReadOnly="True"
                     RowDetailsVisibilityMode="Visible"
                     Margin="0,0,0,0" HorizontalAlignment="Left"
                     Style="{DynamicResource DataGridRectangularStyle}">
@@ -136,7 +136,7 @@
                             <cc:ccLblTextBlock x:Name="Note" 
                                 Key="OBSERVACIONES" cntMargin="0,0,0,0"
                                 valBinding="true" valWidth="723" 
-                                txtTextAlignment="Left" txtHeight="40"
+                                txtTextAlignment="Left" txtHeight="50"
                                 Style="{DynamicResource GrdTextBlockStyle}"/>
                         </DataTemplate>
                     </DataGrid.RowDetailsTemplate>

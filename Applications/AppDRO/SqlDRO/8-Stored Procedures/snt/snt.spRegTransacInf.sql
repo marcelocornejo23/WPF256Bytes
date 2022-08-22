@@ -339,6 +339,7 @@ Begin
 			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
 				and b.DocID=z.DocID and a.SerialID=z.SerialID
 			Where z.SerialID is null
+			Group By a.DocTyp,a.DocTypID,a.SerialID
 
 		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
@@ -349,6 +350,7 @@ Begin
 			LocDate=@CreDate,LocUser=@UserLog
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
 			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
+				and a.SerialID=b.SerialID
 			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
 				and b.DocID=z.DocID and a.SerialID=z.SerialID
 				and z.CreDate=@CreDate and z.CreUser=@UserLog

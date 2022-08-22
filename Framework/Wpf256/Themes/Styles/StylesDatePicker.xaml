@@ -281,6 +281,11 @@
         <Setter Property="Text" Value="{Binding CreDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
     </Style>
 
+    <Style x:Key="TextBlockUpdDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding UpdDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
+    </Style>
+
     <Style x:Key="dgTextDateStyle"  TargetType="{x:Type TextBox}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>

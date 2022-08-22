@@ -36,6 +36,7 @@ namespace BrlDRO
                     oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
                     oEntity.RouteOrd = Bdl256.fnHelper.ConvertToInt32(dr["RouteOrd"]);
                     oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
                     oEntities.Add(oEntity);
                 }
                 //oCollection.AddRange(oEntities.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).ThenBy(x => x.CityName).ThenBy(x => x.AgentName));

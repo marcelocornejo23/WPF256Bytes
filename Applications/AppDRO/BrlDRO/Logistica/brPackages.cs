@@ -150,6 +150,9 @@ namespace BrlDRO
                     oEntity.AgentPostalCode = oEntity.PostalCode;
                     oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
                     oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
+                    oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
+                    oEntity.AgentExcepVentas = Bdl256.fnHelper.ConvertToBool(dr["AgentExcepVentas"]);
+                    oEntity.AgentExcepCompras = Bdl256.fnHelper.ConvertToBool(dr["AgentExcepCompras"]);
                     oEntities.Add(oEntity);
                 }
             }

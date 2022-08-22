@@ -33,6 +33,9 @@ As
 		CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
 		CarrierZoneName=isnull(c.Name,isnull(d.name,'')),
 		AgentGln=isnull(e.Gln,''),AgentTypeName=isnull(f.Name,''),
+		AgentCuit=isnull(e.Cuit,''),
+		AgentExcepVentas=isnull(e.ExcepVentas,0),
+		AgentExcepCompras=isnull(e.ExcepCompras,0),
 		CustomerID=case when a.ShipTypeID in (1,4) then a.EntityID else 0 end,
 		SupplierID=case when a.ShipTypeID in (2,3) then a.EntityID else 0 end
 		From [log].[vPackages] a

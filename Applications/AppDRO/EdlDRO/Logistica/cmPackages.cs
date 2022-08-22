@@ -484,7 +484,10 @@ namespace EdlDRO
         public string AgentAddress { get; set; }
         public string AgentPostalCode { get; set; }
         public string AgentGln { get; set; }
+        public string AgentCuit { get; set; }
         public string AgentTypeName { get; set; }
+        public bool? AgentExcepVentas { get; set; }
+        public bool? AgentExcepCompras { get; set; }
         #endregion
 
         public override void Init()

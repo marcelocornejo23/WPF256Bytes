@@ -45,6 +45,10 @@ namespace AppDRO
                     objDoc.CityName = AgentID.oEntity.AgentCityName;
                     objDoc.PostalCode = AgentID.oEntity.AgentPostalCode;
                     objDoc.ProvCode = AgentID.oEntity.AgentProvCode;
+                    objDoc.AgentGln = AgentID.oEntity.AgentGln;
+                    objDoc.AgentCuit = AgentID.oEntity.AgentCuit;
+                    objDoc.AgentExcepVentas = AgentID.oEntity.ExcepVentas;
+                    objDoc.AgentExcepCompras = AgentID.oEntity.ExcepCompras;
                 }
                 if (objDoc.AgentID != 0)
                 {

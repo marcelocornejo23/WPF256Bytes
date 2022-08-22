@@ -399,16 +399,23 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
-                EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(objDoc.AgentID, objDoc.CityID,
-                    objDoc.CarrierID, Wpf256.bcApplication._UserLog);
-                objDoc.CarrierZoneID = oZon.CarrierZoneID;
-                objDoc.CarrierZoneName = oZon.Name;
-                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objDoc.CarrierID, objDoc.ShipTypeID,
-                    objDoc.ColdType, objDoc.Urgent, Wpf256.bcApplication._UserLog);
-                objDoc.ServiceTypeID = oCod.ServiceTypeID;
-                objDoc.ServiceTypeName = oCod.Name;
-                objDoc.ServiceCode = oCod.ServiceCode;
+                if (objDoc.ShipTypeID == 1)
+                {
+                    RetVal = ValidGLN();
+                }
+                if (!string.IsNullOrEmpty(RetVal))
+                {
+                    BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                    EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(objDoc.AgentID, objDoc.CityID,
+                        objDoc.CarrierID, Wpf256.bcApplication._UserLog);
+                    objDoc.CarrierZoneID = oZon.CarrierZoneID;
+                    objDoc.CarrierZoneName = oZon.Name;
+                    EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objDoc.CarrierID, objDoc.ShipTypeID,
+                        objDoc.ColdType, objDoc.Urgent, Wpf256.bcApplication._UserLog);
+                    objDoc.ServiceTypeID = oCod.ServiceTypeID;
+                    objDoc.ServiceTypeName = oCod.Name;
+                    objDoc.ServiceCode = oCod.ServiceCode;
+                }
             }
             catch (Exception exCmd)
             {
@@ -429,6 +436,60 @@ namespace AppDRO
                 case "A":
                     RetVal = "El Comprobante se encuentra Anulado";
                     break;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region ValidGLN
+        private string ValidGLN()
+        {
+            string RetVal = "";
+            try
+            {
+                DateTime FechaBaja = new DateTime(2001, 01, 01);
+                SntDRO.brWebService oBrl = new SntDRO.brWebService();
+                string Gln = objDoc.AgentGln;
+                string Cuit = objDoc.AgentCuit;
+                bool Excep = false;
+                switch(objDoc.ShipTypeID)
+                {
+                    case 1:
+                        Excep = (bool)objDoc.AgentExcepVentas;
+                        break;
+                    case 2:
+                        Excep = (bool)objDoc.AgentExcepCompras;
+                        break;
+                }
+                string Descripcion = "";
+                int LocalidadID = 0;
+                int ProvinciaID = 0;
+                int ATypeID = 0;
+                if (!String.IsNullOrEmpty(Gln))
+                {
+                    List<SntDRO.agente> Agentes = oBrl.GetAnmatAgentes(Gln, Cuit, Wpf256.bcApplication._UserLog);
+                    if (Agentes.Count == 1)
+                    {
+                        LocalidadID = Edl256.Helper.ConvertToInt32(Agentes[0].id_localidad);
+                        ProvinciaID = Edl256.Helper.ConvertToInt32(Agentes[0].id_provincia);
+                        ATypeID = Edl256.Helper.ConvertToInt32(Agentes[0].id_tipo_agente);
+                    }
+                    List<SntDRO.agente> Agents = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(Gln, Cuit, Descripcion,
+                        ATypeID, ProvinciaID, LocalidadID, Wpf256.bcApplication._UserLog);
+                    if (Agents.Count == 1)
+                    {
+                        FechaBaja = Edl256.Helper.ConvertToDateTime(Agents[0].fechabaja);
+                        oBrl.UpdAnmatAgente(Agents, Wpf256.bcApplication._UserLog);
+                    }
+                }
+                if (FechaBaja > new DateTime(2001, 01, 01) & FechaBaja < DateTime.Now & !Excep)
+                {
+                    RetVal = "EL GLN SE ENCUENTRA DADO DE BAJA DESDE EL " + Edl256.Helper.DateToDD_MM_YY(FechaBaja);
+                }
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
             }
             return RetVal;
         }
