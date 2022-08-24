@@ -342,6 +342,8 @@ namespace AppDRO.Reports.Ventas {
             
             private global::System.Data.DataColumn columnTransporte;
             
+            private global::System.Data.DataColumn columnComprobanteCopia;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public dtComprobanteDataTable() {
@@ -489,6 +491,14 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteCopiaColumn {
+                get {
+                    return this.columnComprobanteCopia;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -524,7 +534,7 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public dtComprobanteRow AdddtComprobanteRow(int OrdenNumero, int ImpresionNumero, System.DateTime ImpresionFecha, int TipoVentaCodigo, string TipoVentaNombre, string Stock, int ClienteCodigo, string ClienteNombre, string AgenteNombre, string AgenteGLN, string AgenteDireccion, string AgenteProvincia, string AgenteLocalidad, string Transporte) {
+            public dtComprobanteRow AdddtComprobanteRow(int OrdenNumero, int ImpresionNumero, System.DateTime ImpresionFecha, int TipoVentaCodigo, string TipoVentaNombre, string Stock, int ClienteCodigo, string ClienteNombre, string AgenteNombre, string AgenteGLN, string AgenteDireccion, string AgenteProvincia, string AgenteLocalidad, string Transporte, int ComprobanteCopia) {
                 dtComprobanteRow rowdtComprobanteRow = ((dtComprobanteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         OrdenNumero,
@@ -540,7 +550,8 @@ namespace AppDRO.Reports.Ventas {
                         AgenteDireccion,
                         AgenteProvincia,
                         AgenteLocalidad,
-                        Transporte};
+                        Transporte,
+                        ComprobanteCopia};
                 rowdtComprobanteRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtComprobanteRow);
                 return rowdtComprobanteRow;
@@ -577,6 +588,7 @@ namespace AppDRO.Reports.Ventas {
                 this.columnAgenteProvincia = base.Columns["AgenteProvincia"];
                 this.columnAgenteLocalidad = base.Columns["AgenteLocalidad"];
                 this.columnTransporte = base.Columns["Transporte"];
+                this.columnComprobanteCopia = base.Columns["ComprobanteCopia"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -610,6 +622,8 @@ namespace AppDRO.Reports.Ventas {
                 base.Columns.Add(this.columnAgenteLocalidad);
                 this.columnTransporte = new global::System.Data.DataColumn("Transporte", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTransporte);
+                this.columnComprobanteCopia = new global::System.Data.DataColumn("ComprobanteCopia", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteCopia);
                 this.columnAgenteGLN.MaxLength = 13;
                 this.columnAgenteDireccion.MaxLength = 200;
             }
@@ -1337,6 +1351,22 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteCopia {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtComprobante.ComprobanteCopiaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteCopia\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.ComprobanteCopiaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public bool IsOrdenNumeroNull() {
                 return this.IsNull(this.tabledtComprobante.OrdenNumeroColumn);
             }
@@ -1501,6 +1531,18 @@ namespace AppDRO.Reports.Ventas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public void SetTransporteNull() {
                 this[this.tabledtComprobante.TransporteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteCopiaNull() {
+                return this.IsNull(this.tabledtComprobante.ComprobanteCopiaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteCopiaNull() {
+                this[this.tabledtComprobante.ComprobanteCopiaColumn] = global::System.Convert.DBNull;
             }
         }
         

@@ -177,5 +177,84 @@ namespace DalDRO.Ventas
             return Flag.ToString();
         }
         #endregion
+
+        #region GetWorkOrdersPen
+        public DataTable GetWorkOrdersPen(int WorkID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetWorkOrdersPen]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("WorkID", SqlDbType.Int).Value = WorkID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region UpdWorkOrdersPen
+        public int UpdWorkOrdersPen(int WorkID, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sal].[uspUpdWorkOrdersPen]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("WorkID", SqlDbType.Int).Value = WorkID; ;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
     }
 }

@@ -19,11 +19,48 @@ namespace BrlDRO.Ventas
             DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
             try
             {
+                DataTable dt = oDal.GetWorkOrdersPrn(objReg.CarrierID, objReg.InvTypeID, objReg.ScheduleID,
+                    objReg.PrnNum, objReg.PrnQty, UserLog);
+                GetWorkOrders(objReg, dt);
+            }
+            catch (Exception ex)
+            {
+                if (ErrorEvent != null)
+                    ErrorEvent(this, new Brl256.ErrorEventArgs(ex));
+                else
+                    throw ex;
+            }
+        }
+        #endregion
+
+        #region GetWorkOrdersPen
+        public void GetWorkOrdersPen(int WorkID, EdlDRO.Ventas.cmRegWorkOrderPrn objReg, string UserLog)
+        {
+            DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
+            try
+            {
+                DataTable dt = oDal.GetWorkOrdersPen(WorkID, UserLog);
+                GetWorkOrders(objReg, dt);
+            }
+            catch (Exception ex)
+            {
+                if (ErrorEvent != null)
+                    ErrorEvent(this, new Brl256.ErrorEventArgs(ex));
+                else
+                    throw ex;
+            }
+        }
+        #endregion
+
+        #region GetWorkOrders
+        public void GetWorkOrders(EdlDRO.Ventas.cmRegWorkOrderPrn objReg, DataTable dt)
+        {
+            DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
+            try
+            {
                 List<EdlDRO.Ventas.dgWorkOrderPrn> oWorkOrders = new List<EdlDRO.Ventas.dgWorkOrderPrn>();
                 List<EdlDRO.Ventas.enWorkOrderPrn> oProducts = new List<EdlDRO.Ventas.enWorkOrderPrn>();
                 int WorkID = 0;
-                DataTable dt = oDal.GetWorkOrdersPrn(objReg.CarrierID, objReg.InvTypeID, objReg.ScheduleID,
-                    objReg.PrnNum, objReg.PrnQty, UserLog);
                 dt = Bdl256.bdHelper.SortDataTable(dt, "WorkID ASC");
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -96,6 +133,30 @@ namespace BrlDRO.Ventas
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
                 string XmlPath = "ArrayOfEnWorkOrder/enWorkOrder";
                 RetVal = oDal.UpdWorkOrdersPrn(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                if (ErrorEvent != null)
+                    ErrorEvent(this, new Brl256.ErrorEventArgs(ex));
+                else
+                    throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdWorkOrdersPen
+        public int UpdWorkOrdersPen(int WorkID, string UserLog)
+        {
+            DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
+            int RetVal = 0;
+            try
+            {
+                RetVal = oDal.UpdWorkOrdersPen(WorkID, UserLog);
             }
             catch (Exception ex)
             {

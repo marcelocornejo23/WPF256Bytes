@@ -163,6 +163,14 @@ namespace Wpf256
             set { SetValue(cntAllowBtnWithHoldProperty, value); }
         }
 
+        public static DependencyProperty cntToolTipBtnSpecProcessProperty =
+            DependencyProperty.Register("cntToolTipBtnSpecProcess", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
+        public string cntToolTipBtnSpecProcess
+        {
+            get { return (string)base.GetValue(cntToolTipBtnSpecProcessProperty); }
+            set { SetValue(cntToolTipBtnSpecProcessProperty, value); }
+        }
+
         public static DependencyProperty cntPrimaryKeyProperty =
             DependencyProperty.Register("cntPrimaryKey", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
         public string cntPrimaryKey
@@ -280,6 +288,8 @@ namespace Wpf256
         public virtual Boolean ItemCancel(int Index) { return false; }
         public virtual Boolean ItemUndo(int Index) { return false; }
         public virtual Boolean ItemSave(int Index) { return false; }
+
+        public virtual void SpecProcess() { }
         public virtual string ValidFormSave() { return ""; }
         public virtual string ValidDelete() { return ""; }
         public virtual string ValidFinalize() { return ""; }

@@ -65,6 +65,9 @@
                 <!--<my:ccBtnToolBar x:Name="tbRefresh"
                     ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
                     Style="{DynamicResource btnToolBarStyle}"/>-->
+                <my:ccBtnToolBar x:Name="tbSpecProcess" 
+                    IconName="iconBulb" 
+                    Style="{DynamicResource btnToolBarStyle}"/>                
                 <Separator Margin="3,0,3,0" x:Name="SepPrn"/>
                 
                 <cc:ccCboPrinterTrays x:Name="PrnTrayName" 

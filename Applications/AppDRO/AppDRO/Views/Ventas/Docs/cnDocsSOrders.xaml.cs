@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,6 +14,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using CrystalDecisions.CrystalReports.Engine;
+using Edl256;
 using Wpf256;
 
 namespace AppDRO
@@ -394,7 +398,49 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.cnDocs FormRep)
         {
-            Wpf256.CustomControls.TaskDialog.Show("NO ESTA IMPLEMENTADA LA IMPRESION");
+            if (objDoc.WorkID != 0)
+            {
+                EdlDRO.Ventas.cmRegWorkOrderPrn objReg = new EdlDRO.Ventas.cmRegWorkOrderPrn();
+                BrlDRO.Ventas.brSWorkOrders oBrl = new BrlDRO.Ventas.brSWorkOrders();
+                oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
+                oBrl.GetWorkOrdersPen(objDoc.WorkID, objReg, Wpf256.bcApplication._UserLog);
+                if (objReg.Detail.Count == 0)
+                    Wpf256.CustomControls.TaskDialog.Show("NO SE ENCUENTRA PENDIENTE LA ORDEN DE TRABAJO " + Edl256.Helper.StrZero(objDoc.WorkID, 10));
+                else
+                {
+                    int ComprobanteCopia = 1;
+                    Reports.Ventas.dsWorkOrders.dtComprobanteDataTable dtc = new Reports.Ventas.dsWorkOrders.dtComprobanteDataTable();
+                    var SortedListC = objReg.Detail.OrderBy(x => x.WorkID);
+                    foreach (EdlDRO.Ventas.dgWorkOrderPrn item in SortedListC)
+                    {
+                        item.PrnNum = objDoc.WorkID;
+                        item.PrnDate = DateTime.Now;
+                        dtc.AdddtComprobanteRow(item.WorkID, item.PrnNum, item.PrnDate,
+                            item.InvTypeID, item.InvTypeName, item.StockName,
+                            item.CustomerID, item.CustomerName, item.AgentName,
+                            item.AgentGln, item.AgentAddress,
+                            item.AgentProvCode, item.AgentCityName, item.CarrierName, ComprobanteCopia);
+                    }
+
+                    Reports.Ventas.dsWorkOrders.dtProductoDataTable dtp = new Reports.Ventas.dsWorkOrders.dtProductoDataTable();
+                    var SortedListP = objReg.Products.OrderByDescending(x => x.Cold).ThenBy(x => x.Location)
+                        .ThenBy(x => x.ProductName).ThenBy(x => x.Detail)
+                        .ThenBy(x => x.ProductID).ThenBy(x => x.ExpDate);
+                    foreach (EdlDRO.Ventas.enWorkOrderPrn item in SortedListP)
+                    {
+                        dtp.AdddtProductoRow(item.WorkID, item.Location, item.ProductID,
+                            item.ProductName, item.Detail, item.LaboratoryName,
+                            item.Cold ? "(F)" : "", item.ExpDate, item.Quantity);
+                    }
+                    DataSet dsSource = new DataSet();
+                    dsSource.Tables.Add(dtc);
+                    dsSource.Tables.Add(dtp);
+                    string dsSort = "OrdenNumero ASC";
+                    FormRep.BuildReport(new Reports.Ventas.rpWorkOrders(), objDoc.WorkID, dsSource,
+                        dsSort, objDoc.PrnDocCopie, true);
+                    oBrl.UpdWorkOrdersPen(objDoc.WorkID, Wpf256.bcApplication._UserLog);
+                }
+            }
         }
         #endregion
 

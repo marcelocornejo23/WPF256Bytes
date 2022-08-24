@@ -164,7 +164,7 @@ namespace SntDRO
                 {
                     #region ChkTransaccionNoConfirmada
                     WsSNTHelper.ChkTransaccionNoConfirmadaPorProducto(objTrans);
-                    foreach (dgTransmission item in objTrans.Where(x => !String.IsNullOrEmpty(x.InfErrMsg) && x.InfErrMsg.Substring(0, 4) == "9997"))
+                    foreach (dgTransmission item in objTrans.Where(x => !String.IsNullOrEmpty(x.InfErrMsg) && (x.InfErrMsg.Substring(0, 4) == "9997" || ProcType=="R")))
                     {
                         WsSNTHelper.ChkTransaccionNoConfirmadaPorSerie(item, Testing);
                     }

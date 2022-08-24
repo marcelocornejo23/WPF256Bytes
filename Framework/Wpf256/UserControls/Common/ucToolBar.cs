@@ -99,6 +99,8 @@ namespace Wpf256
             Visibility btnVisibilityQueryAll = Visibility.Visible;
             Visibility sepVisibilitySave = Visibility.Visible;
             Visibility sepVisibilityState = Visibility.Visible;
+            Visibility btnVisibilitySpecProcess = Visibility.Collapsed;
+            string btnSpecProcessToolTip = "";
             UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
             if (ucParentToolBar != null)
             {
@@ -145,6 +147,11 @@ namespace Wpf256
                             btnVisibilityApprove = Visibility.Collapsed;
                         if (String.IsNullOrEmpty(cnChild.cntEmptyCondition))
                             btnVisibilityQueryAll = Visibility.Collapsed;
+                        if (!String.IsNullOrEmpty(cnChild.cntToolTipBtnSpecProcess))
+                        {
+                            btnVisibilitySpecProcess = Visibility.Visible;
+                            btnSpecProcessToolTip = cnChild.cntToolTipBtnSpecProcess;
+                        }
                     }
                 }
             }
@@ -239,6 +246,10 @@ namespace Wpf256
                         break;
                     case "tbQueryAll":
                         tbBtn.Visibility = btnVisibilityQueryAll;
+                        break;
+                    case "tbSpecProcess":
+                        tbBtn.Visibility = btnVisibilitySpecProcess;
+                        tbBtn.ToolTip = btnSpecProcessToolTip;
                         break;
                     default:
                         tbBtn.Visibility = Visibility.Visible;
@@ -382,6 +393,10 @@ namespace Wpf256
                                 }
                             }
                         }
+                        break;
+                    case "tbSpecProcess":
+                        if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
+                            btnEnabled = true;
                         break;
                     case "tbContact":
                     case "tbEmail":
@@ -735,6 +750,9 @@ namespace Wpf256
                         }
                         SetCtrEnabled(cnChild.FormAction, false);
                         SetBtnEnabled(cnChild.FormAction);
+                        break;
+                    case "tbSpecProcess":
+                        cnChild.SpecProcess();
                         break;
                     case "tbSave":
                         Flag = cnChild.ItemSave(_ItemIndex);

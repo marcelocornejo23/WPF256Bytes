@@ -33,7 +33,7 @@ namespace AppDRO
             _oDefContext = def;
             EdlDRO.cmDocPackage nef = new EdlDRO.cmDocPackage();
             Edl256.InpcHelper.ResetProperties(nef);
-            nef.ShipTypeID = 5;
+            nef.ShipTypeID = 1;
             nef.Priority = 3;
             nef.DeliveryPayment = false;
             _oNewContext = nef;

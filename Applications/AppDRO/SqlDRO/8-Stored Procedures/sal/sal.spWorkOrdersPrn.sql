@@ -151,3 +151,100 @@ End
 Return @Flag
 GO
 
+Create or Alter Procedure [sal].[uspGetWorkOrdersPen]
+(
+	@WorkID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select workid,factypeid,facitemid,creuser,credate,
+			customerid,customername,invtypeid,invtypename,carrierid,carriername,
+			agentid,agentname,agentgln,agentaddress,agentprovcode,agentcityname,
+			stockid,stockname,cuspriority,prnnum,prnuser,prndate,preuser,predate,
+			preptype,coldtype,priority,coldord,scheduleid,flag,
+			productid,automated,expdate,location,
+			productname,detail,cold,laboratoryname,quantity
+		from (
+		Select a.WorkID,a.FacTypeID,a.FacItemID,a.CreUser,a.CreDate,
+			a.CustomerID,CustomerName=isnull(b.Name,''),
+			a.InvTypeID,InvTypeName=isnull(c.Name,''),
+			a.CarrierID,CarrierName=isnull(d.Name,''),
+			a.AgentID,AgentName=isnull(e.Name,''),
+			AgentGln=isnull(e.Gln,''),AgentAddress=isnull(e.Address,''),
+			AgentProvCode=isnull(e.ProvCode,''),AgentCityName=isnull(e.CityName,''),
+			a.StockID,StockName=isnull(f.Name,''),
+			CusPriority=y.Priority,
+			y.PrnNum,y.PrnUser,y.PrnDate,y.PreUser,y.PreDate,
+			y.PrepType,y.ColdType,y.Priority,
+			ColdOrd=case when y.ColdType>1 then 1 else 0 end,
+			ScheduleID=99,Flag=0,
+			g.ProductID,g.Automated,g.ExpDate,Location='',
+			ProductName=isnull(h.Name,''),Detail=isnull(h.Detail,''),
+			Cold=case when h.CTempID=1 then 0 else 1 end,
+			LaboratoryName=isnull(i.Name,''),Quantity=sum(g.Quantity)
+			From [sal].[Orders] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Left Outer Join [sal].[InvTypes] c On a.InvTypeID=c.InvTypeID
+			Left Outer Join [log].[Carriers] d On a.CarrierID=d.CarrierID
+			Left Outer Join [snt].[vAgents] e On a.AgentID=e.AgentID
+			Left Outer Join [sto].[Stocks] f On a.StockID=f.StockID
+			Left Outer Join [sal].[OrdersProcess] g On a.DocID=g.DocID
+			Left Outer Join [pro].[Products] h On g.ProductID=h.ProductID
+			Left Outer Join [alf].[Laboratories] i On h.LaboratoryID=i.LaboratoryID
+			Left Outer Join [sal].[WorkOrders] y On a.WorkID=y.WorkID
+			Where a.WorkID=@WorkID and a.StdID=''
+			Group By a.WorkID,a.CustomerID,b.Name,a.InvTypeID,c.Name,
+				a.CarrierID,d.Name,a.AgentID,e.Name,e.Gln,e.Address,e.ProvCode,e.CityName,
+				a.StockID,f.Name,y.Priority,
+				a.FacTypeID,a.FacItemID,a.CreUser,a.CreDate,
+				y.PrnNum,y.PrnUser,y.PrnDate,y.PreUser,y.PreDate,
+				y.PrepType,y.ColdType,y.Priority,y.ColdType,
+				g.ProductID,g.Automated,g.ExpDate,h.Name,h.Detail,h.CTempID,i.Name) z
+			group by workid,factypeid,facitemid,creuser,credate,
+			customerid,customername,invtypeid,invtypename,carrierid,carriername,
+			agentid,agentname,agentgln,agentaddress,agentprovcode,agentcityname,
+			stockid,stockname,cuspriority,prnnum,prnuser,prndate,preuser,predate,
+			preptype,coldtype,priority,coldord,scheduleid,flag,
+			productid,automated,expdate,location,
+			productname,detail,cold,laboratoryname,quantity
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspUpdWorkOrdersPen]
+(
+	@WorkID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Update [sal].[WorkOrders] Set PrnNum=@WorkID,
+				PrnUser=@UserLog,PrnDate=getdate()
+				Where WorkID=@WorkID
+			Set @Flag=@@Rowcount
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

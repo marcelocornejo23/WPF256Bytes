@@ -202,6 +202,7 @@ namespace AppDRO
         {
             try
             {
+                int ComprobanteCopia = 1;
                 Reports.Ventas.dsWorkOrders.dtComprobanteDataTable dtc = new Reports.Ventas.dsWorkOrders.dtComprobanteDataTable();
                 var SortedListC = objReg.Detail.OrderBy(x => x.WorkID);
                 foreach (EdlDRO.Ventas.dgWorkOrderPrn item in SortedListC)
@@ -210,7 +211,7 @@ namespace AppDRO
                         item.InvTypeID, item.InvTypeName, item.StockName,
                         item.CustomerID, item.CustomerName, item.AgentName, 
                         item.AgentGln, item.AgentAddress,
-                        item.AgentProvCode, item.AgentCityName, item.CarrierName);
+                        item.AgentProvCode, item.AgentCityName, item.CarrierName, ComprobanteCopia);
                 }
 
                 Reports.Ventas.dsWorkOrders.dtProductoDataTable dtp = new Reports.Ventas.dsWorkOrders.dtProductoDataTable();
