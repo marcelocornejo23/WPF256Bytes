@@ -72,6 +72,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
+		Delete [sal].[OrdersProcess] Where DocID=@DocID
 		Declare @CustomerID int,@StockID int,@PrepMan bit,
 			@InvTypeID int,@FacTypeID int,@FacItemID int,
 			@AgentID int,@CarrierID int,

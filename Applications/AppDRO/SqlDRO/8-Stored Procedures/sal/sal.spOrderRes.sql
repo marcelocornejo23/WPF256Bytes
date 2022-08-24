@@ -9,6 +9,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
+		Delete [sal].[OrdersReserve] Where DocID=@DocID
 		Set @Reservado=0
 		Declare @StockID int
 		Select @StockID=a.StockID

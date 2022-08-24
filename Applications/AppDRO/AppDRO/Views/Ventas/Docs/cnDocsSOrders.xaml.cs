@@ -398,6 +398,7 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.cnDocs FormRep)
         {
+            oDT = null;
             if (objDoc.WorkID != 0)
             {
                 EdlDRO.Ventas.cmRegWorkOrderPrn objReg = new EdlDRO.Ventas.cmRegWorkOrderPrn();
