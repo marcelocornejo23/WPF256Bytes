@@ -1411,9 +1411,21 @@ namespace AppDRO.Reports.Trazabilidad {
             
             private global::System.Data.DataColumn columnGln;
             
+            private global::System.Data.DataColumn columnGlnActivo;
+            
             private global::System.Data.DataColumn columnTipoAgente;
             
             private global::System.Data.DataColumn columnDocumentacion;
+            
+            private global::System.Data.DataColumn columnExcepCompras;
+            
+            private global::System.Data.DataColumn columnExcepVentas;
+            
+            private global::System.Data.DataColumn columnFechaAlta;
+            
+            private global::System.Data.DataColumn columnFechaModi;
+            
+            private global::System.Data.DataColumn columnFechaBaja;
             
             private global::System.Data.DataColumn columnGrupo;
             
@@ -1516,6 +1528,14 @@ namespace AppDRO.Reports.Trazabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn GlnActivoColumn {
+                get {
+                    return this.columnGlnActivo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public global::System.Data.DataColumn TipoAgenteColumn {
                 get {
                     return this.columnTipoAgente;
@@ -1527,6 +1547,46 @@ namespace AppDRO.Reports.Trazabilidad {
             public global::System.Data.DataColumn DocumentacionColumn {
                 get {
                     return this.columnDocumentacion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ExcepComprasColumn {
+                get {
+                    return this.columnExcepCompras;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ExcepVentasColumn {
+                get {
+                    return this.columnExcepVentas;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn FechaAltaColumn {
+                get {
+                    return this.columnFechaAlta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn FechaModiColumn {
+                get {
+                    return this.columnFechaModi;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn FechaBajaColumn {
+                get {
+                    return this.columnFechaBaja;
                 }
             }
             
@@ -1575,7 +1635,24 @@ namespace AppDRO.Reports.Trazabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public dtAgentsRow AdddtAgentsRow(string Codigo, string Nombre, string Activo, string Provincia, string Localidad, string Cuit, string CondicionIva, string Gln, string TipoAgente, string Documentacion, string Grupo) {
+            public dtAgentsRow AdddtAgentsRow(
+                        string Codigo, 
+                        string Nombre, 
+                        string Activo, 
+                        string Provincia, 
+                        string Localidad, 
+                        string Cuit, 
+                        string CondicionIva, 
+                        string Gln, 
+                        string GlnActivo, 
+                        string TipoAgente, 
+                        string Documentacion, 
+                        string ExcepCompras, 
+                        string ExcepVentas, 
+                        System.DateTime FechaAlta, 
+                        System.DateTime FechaModi, 
+                        System.DateTime FechaBaja, 
+                        string Grupo) {
                 dtAgentsRow rowdtAgentsRow = ((dtAgentsRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -1586,8 +1663,14 @@ namespace AppDRO.Reports.Trazabilidad {
                         Cuit,
                         CondicionIva,
                         Gln,
+                        GlnActivo,
                         TipoAgente,
                         Documentacion,
+                        ExcepCompras,
+                        ExcepVentas,
+                        FechaAlta,
+                        FechaModi,
+                        FechaBaja,
                         Grupo};
                 rowdtAgentsRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtAgentsRow);
@@ -1619,8 +1702,14 @@ namespace AppDRO.Reports.Trazabilidad {
                 this.columnCuit = base.Columns["Cuit"];
                 this.columnCondicionIva = base.Columns["CondicionIva"];
                 this.columnGln = base.Columns["Gln"];
+                this.columnGlnActivo = base.Columns["GlnActivo"];
                 this.columnTipoAgente = base.Columns["TipoAgente"];
                 this.columnDocumentacion = base.Columns["Documentacion"];
+                this.columnExcepCompras = base.Columns["ExcepCompras"];
+                this.columnExcepVentas = base.Columns["ExcepVentas"];
+                this.columnFechaAlta = base.Columns["FechaAlta"];
+                this.columnFechaModi = base.Columns["FechaModi"];
+                this.columnFechaBaja = base.Columns["FechaBaja"];
                 this.columnGrupo = base.Columns["Grupo"];
             }
             
@@ -1643,10 +1732,22 @@ namespace AppDRO.Reports.Trazabilidad {
                 base.Columns.Add(this.columnCondicionIva);
                 this.columnGln = new global::System.Data.DataColumn("Gln", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGln);
+                this.columnGlnActivo = new global::System.Data.DataColumn("GlnActivo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnGlnActivo);
                 this.columnTipoAgente = new global::System.Data.DataColumn("TipoAgente", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnTipoAgente);
                 this.columnDocumentacion = new global::System.Data.DataColumn("Documentacion", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocumentacion);
+                this.columnExcepCompras = new global::System.Data.DataColumn("ExcepCompras", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnExcepCompras);
+                this.columnExcepVentas = new global::System.Data.DataColumn("ExcepVentas", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnExcepVentas);
+                this.columnFechaAlta = new global::System.Data.DataColumn("FechaAlta", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaAlta);
+                this.columnFechaModi = new global::System.Data.DataColumn("FechaModi", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaModi);
+                this.columnFechaBaja = new global::System.Data.DataColumn("FechaBaja", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaBaja);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
                 this.columnCodigo.MaxLength = 5;
@@ -1657,8 +1758,11 @@ namespace AppDRO.Reports.Trazabilidad {
                 this.columnCuit.MaxLength = 11;
                 this.columnCondicionIva.MaxLength = 30;
                 this.columnGln.MaxLength = 13;
+                this.columnGlnActivo.MaxLength = 1;
                 this.columnTipoAgente.MaxLength = 30;
                 this.columnDocumentacion.MaxLength = 1;
+                this.columnExcepCompras.MaxLength = 1;
+                this.columnExcepVentas.MaxLength = 1;
                 this.columnGrupo.MaxLength = 50;
             }
             
@@ -2996,6 +3100,22 @@ namespace AppDRO.Reports.Trazabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string GlnActivo {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtAgents.GlnActivoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'GlnActivo\' in table \'dtAgents\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAgents.GlnActivoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public string TipoAgente {
                 get {
                     try {
@@ -3023,6 +3143,86 @@ namespace AppDRO.Reports.Trazabilidad {
                 }
                 set {
                     this[this.tabledtAgents.DocumentacionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string ExcepCompras {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtAgents.ExcepComprasColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ExcepCompras\' in table \'dtAgents\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAgents.ExcepComprasColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string ExcepVentas {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtAgents.ExcepVentasColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ExcepVentas\' in table \'dtAgents\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAgents.ExcepVentasColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public System.DateTime FechaAlta {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtAgents.FechaAltaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaAlta\' in table \'dtAgents\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAgents.FechaAltaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public System.DateTime FechaModi {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtAgents.FechaModiColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaModi\' in table \'dtAgents\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAgents.FechaModiColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public System.DateTime FechaBaja {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtAgents.FechaBajaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaBaja\' in table \'dtAgents\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAgents.FechaBajaColumn] = value;
                 }
             }
             
@@ -3140,6 +3340,18 @@ namespace AppDRO.Reports.Trazabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsGlnActivoNull() {
+                return this.IsNull(this.tabledtAgents.GlnActivoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetGlnActivoNull() {
+                this[this.tabledtAgents.GlnActivoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public bool IsTipoAgenteNull() {
                 return this.IsNull(this.tabledtAgents.TipoAgenteColumn);
             }
@@ -3160,6 +3372,66 @@ namespace AppDRO.Reports.Trazabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public void SetDocumentacionNull() {
                 this[this.tabledtAgents.DocumentacionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsExcepComprasNull() {
+                return this.IsNull(this.tabledtAgents.ExcepComprasColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetExcepComprasNull() {
+                this[this.tabledtAgents.ExcepComprasColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsExcepVentasNull() {
+                return this.IsNull(this.tabledtAgents.ExcepVentasColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetExcepVentasNull() {
+                this[this.tabledtAgents.ExcepVentasColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsFechaAltaNull() {
+                return this.IsNull(this.tabledtAgents.FechaAltaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetFechaAltaNull() {
+                this[this.tabledtAgents.FechaAltaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsFechaModiNull() {
+                return this.IsNull(this.tabledtAgents.FechaModiColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetFechaModiNull() {
+                this[this.tabledtAgents.FechaModiColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsFechaBajaNull() {
+                return this.IsNull(this.tabledtAgents.FechaBajaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetFechaBajaNull() {
+                this[this.tabledtAgents.FechaBajaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

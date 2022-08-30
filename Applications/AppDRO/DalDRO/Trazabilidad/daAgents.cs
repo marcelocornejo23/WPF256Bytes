@@ -194,7 +194,9 @@ namespace DalDRO
 
         #region RepData
         public DataTable RepData(int Filter, int ATypeID, 
-            int ProvinceID, int CityID, string UserLog)
+            int ProvinceID, int CityID,
+            string DateIni, string DateEnd, 
+            string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -207,6 +209,8 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ATypeID", SqlDbType.Int).Value = ATypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
+                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
+                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

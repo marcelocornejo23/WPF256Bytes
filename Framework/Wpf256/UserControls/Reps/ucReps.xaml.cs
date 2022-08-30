@@ -86,11 +86,14 @@ namespace Wpf256
                 pgbProcess.Update(2);
                 TabIndex++;
                 bool ErrRep = false;
+                string MsgRep = "";
                 foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
                 {
                     try
                     {
+                        rep.MsgRep = "";
                         rep.SetReport(this);
+                        MsgRep = rep.MsgRep;
                     }
                     catch (Exception ex)
                     {
@@ -100,27 +103,92 @@ namespace Wpf256
                 }
                 if (!ErrRep)
                 {
-                    if (oDT != null && oDT.Rows.Count == 0)
+                    if (!String.IsNullOrEmpty(MsgRep))
                     {
-                        CustomControls.TaskDialog.Show(ReportName, "NO EXISTEN DATOS PARA ESTE REPORTE");
+                        CustomControls.TaskDialog.Show(ReportName, MsgRep);
                     }
                     else
                     {
-                        if (oCR == null)
+                        if (oDT != null && oDT.Rows.Count == 0)
                         {
-                            throw new Exception("NO SE PUDO GENERAR EL REPORTE");
+                            CustomControls.TaskDialog.Show(ReportName, "NO EXISTEN DATOS PARA ESTE REPORTE");
                         }
-                        pgbProcess.Update(4);
-                        CustomControls.bcComboBox val = PrnTrays.Template.FindName("cbo", PrnTrays) as CustomControls.bcComboBox;
-                        switch (RepTarget.SelectedIndex)
+                        else
                         {
-                            case 0:
-                                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                                //oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
-                                #region OpenReportForm
-                                if ((ReportTypes[Report.SelectedIndex].Orientation == "VERTICAL" & !_ReportFormVerticalVisible) ||
-                                    (ReportTypes[Report.SelectedIndex].Orientation == "HORIZONTAL" & !_ReportFormHorizontalVisible))
-                                {
+                            if (oCR == null)
+                            {
+                                throw new Exception("NO SE PUDO GENERAR EL REPORTE");
+                            }
+                            pgbProcess.Update(4);
+                            CustomControls.bcComboBox val = PrnTrays.Template.FindName("cbo", PrnTrays) as CustomControls.bcComboBox;
+                            switch (RepTarget.SelectedIndex)
+                            {
+                                case 0:
+                                    bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                                    //oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
+                                    #region OpenReportForm
+                                    if ((ReportTypes[Report.SelectedIndex].Orientation == "VERTICAL" & !_ReportFormVerticalVisible) ||
+                                        (ReportTypes[Report.SelectedIndex].Orientation == "HORIZONTAL" & !_ReportFormHorizontalVisible))
+                                    {
+                                        if (Win != null)
+                                        {
+                                            var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                                            if (Men != null)
+                                            {
+                                                var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                                                if (Con != null)
+                                                {
+                                                    for (int i = 0; i < Con.Children.Count; i++)
+                                                    {
+                                                        Wpf256.MdiChild mdiChild = Con.Children[i];
+                                                        if (mdiChild is MdiForm)
+                                                        {
+                                                            if (mdiChild.FormID == this.FormID)
+                                                            {
+                                                                mdiChild.QueryFormVisible = true;
+                                                                break;
+                                                            }
+                                                        }
+                                                    }
+                                                    int ReportZoomFactor = 100;
+                                                    double ReportWinWidth = 0;
+                                                    double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
+                                                    if (ReportTypes[Report.SelectedIndex].Orientation == "VERTICAL")
+                                                    {
+                                                        ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVWidth;
+                                                        ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVZoomFactor;
+                                                        _ReportFormVerticalVisible = true;
+                                                    }
+                                                    else
+                                                    {
+                                                        ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
+                                                        ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
+                                                        _ReportFormHorizontalVisible = true;
+                                                    }
+                                                    ucReportForm oReportWin = new ucReportForm();
+                                                    oReportWin.Report = true;
+                                                    oReportWin.WinWidth = ReportWinWidth;
+                                                    oReportWin.WinHeight = ReportWinHeight;
+                                                    oReportWin.ZoomFactor = ReportZoomFactor;
+                                                    oReportWin.ParentFormID = this.FormID;
+                                                    Con.Children.Add(new Wpf256.MdiReport
+                                                    {
+                                                        Orientation = ReportTypes[Report.SelectedIndex].Orientation,
+                                                        ParentFormID = this.FormID,
+                                                        FormID = "Report" + ReportTypes[Report.SelectedIndex].Orientation + this.FormID,
+                                                        Title = "Reporte",
+                                                        Content = oReportWin,
+                                                        Width = oReportWin.Width,
+                                                        Height = oReportWin.Height,
+                                                        Resizable = false,
+                                                        MaximizeBox = false,
+                                                    });
+                                                }
+                                            }
+                                        }
+                                    }
+                                    #endregion
+                                    #region SetReportForm
                                     if (Win != null)
                                     {
                                         var Men = (ucMenuTop)Win.FindName("ucMainMenu");
@@ -132,130 +200,72 @@ namespace Wpf256
                                                 for (int i = 0; i < Con.Children.Count; i++)
                                                 {
                                                     Wpf256.MdiChild mdiChild = Con.Children[i];
-                                                    if (mdiChild is MdiForm)
+                                                    if (mdiChild is MdiReport)
                                                     {
-                                                        if (mdiChild.FormID == this.FormID)
+                                                        if (mdiChild.FormID == "Report" + ReportTypes[Report.SelectedIndex].Orientation + FormID)
                                                         {
-                                                            mdiChild.QueryFormVisible = true;
+                                                            foreach (ucReportForm rep in ControlsHelper.FindVisualChildren<ucReportForm>(mdiChild))
+                                                            {
+                                                                PreviewReport(rep);
+                                                            }
                                                             break;
                                                         }
                                                     }
                                                 }
-                                                int ReportZoomFactor = 100;
-                                                double ReportWinWidth = 0;
-                                                double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
-                                                if (ReportTypes[Report.SelectedIndex].Orientation == "VERTICAL")
-                                                {
-                                                    ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVWidth;
-                                                    ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewVZoomFactor;
-                                                    _ReportFormVerticalVisible = true;
-                                                }
-                                                else
-                                                {
-                                                    ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
-                                                    ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
-                                                    _ReportFormHorizontalVisible = true;
-                                                }
-                                                ucReportForm oReportWin = new ucReportForm();
-                                                oReportWin.Report = true;
-                                                oReportWin.WinWidth = ReportWinWidth;
-                                                oReportWin.WinHeight = ReportWinHeight;
-                                                oReportWin.ZoomFactor = ReportZoomFactor;
-                                                oReportWin.ParentFormID = this.FormID;
-                                                Con.Children.Add(new Wpf256.MdiReport
-                                                {
-                                                    Orientation = ReportTypes[Report.SelectedIndex].Orientation,
-                                                    ParentFormID = this.FormID,
-                                                    FormID = "Report" + ReportTypes[Report.SelectedIndex].Orientation + this.FormID,
-                                                    Title = "Reporte",
-                                                    Content = oReportWin,
-                                                    Width = oReportWin.Width,
-                                                    Height = oReportWin.Height,
-                                                    Resizable = false,
-                                                    MaximizeBox = false,
-                                                });
                                             }
                                         }
                                     }
-                                }
-                                #endregion
-                                #region SetReportForm
-                                if (Win != null)
-                                {
-                                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                                    if (Men != null)
+                                    #endregion
+                                    break;
+                                case 1:
+                                    if (ReportTypes[Report.SelectedIndex].VerticalOrientation)
+                                        oCR.PrintOptions.PaperOrientation = PaperOrientation.Portrait;
+                                    else
+                                        oCR.PrintOptions.PaperOrientation = PaperOrientation.Landscape;
+                                    oCR.PrintOptions.NoPrinter = false;
+                                    oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
+                                    oCR.PrintToPrinter(obj.PrnCopies, false, obj.PrnParcial ? obj.PrnPageIni : 0, obj.PrnParcial ? obj.PrnPageEnd : 0);
+                                    break;
+                                case 2:
+                                    #region Files
+                                    obj.Folder = Folder.Text + (obj.FileZIP ? "\\ZIP" : "");
+                                    string DateFolderType = "";
+                                    string DateFileType = "T";
+                                    List<string> Attachments = new List<string>();
+                                    if (obj.FileTXT)
                                     {
-                                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                                        if (Con != null)
-                                        {
-                                            for (int i = 0; i < Con.Children.Count; i++)
-                                            {
-                                                Wpf256.MdiChild mdiChild = Con.Children[i];
-                                                if (mdiChild is MdiReport)
-                                                {
-                                                    if (mdiChild.FormID == "Report" + ReportTypes[Report.SelectedIndex].Orientation + FormID)
-                                                    {
-                                                        foreach (ucReportForm rep in ControlsHelper.FindVisualChildren<ucReportForm>(mdiChild))
-                                                        {
-                                                            PreviewReport(rep);
-                                                        }
-                                                        break;
-                                                    }
-                                                }
-                                            }
-                                        }
+                                        string[] TxtFile = TxtFileHelper.WriteDataTableToTXT(oDT, oCF, obj.Folder, obj.FileName, "TXT",
+                                            DateFolderType, DateFileType, obj.TxtHeader, obj.TxtSchema, obj.TxtFixed, obj.TxtSeparator);
+                                        Attachments.Add(TxtFile[0]);
+                                        if (TxtFile.Length == 2)
+                                            Attachments.Add(TxtFile[1]);
                                     }
-                                }
-                                #endregion
-                                break;
-                            case 1:
-                                if (ReportTypes[Report.SelectedIndex].VerticalOrientation)
-                                    oCR.PrintOptions.PaperOrientation = PaperOrientation.Portrait;
-                                else
-                                    oCR.PrintOptions.PaperOrientation = PaperOrientation.Landscape;
-                                oCR.PrintOptions.NoPrinter = false;
-                                oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
-                                oCR.PrintToPrinter(obj.PrnCopies, false, obj.PrnParcial ? obj.PrnPageIni : 0, obj.PrnParcial ? obj.PrnPageEnd : 0);
-                                break;
-                            case 2:
-                                #region Files
-                                obj.Folder = Folder.Text + (obj.FileZIP ? "\\ZIP" : "");
-                                string DateFolderType = "";
-                                string DateFileType = "T";
-                                List<string> Attachments = new List<string>();
-                                if (obj.FileTXT)
-                                {
-                                    string[] TxtFile = TxtFileHelper.WriteDataTableToTXT(oDT, oCF, obj.Folder, obj.FileName, "TXT",
-                                        DateFolderType, DateFileType, obj.TxtHeader, obj.TxtSchema, obj.TxtFixed, obj.TxtSeparator);
-                                    Attachments.Add(TxtFile[0]);
-                                    if (TxtFile.Length == 2)
-                                        Attachments.Add(TxtFile[1]);
-                                }
-                                if (obj.FileXLS)
-                                {
-                                    string XlsFile = XlsFileHelper.WriteDataTableToXLS(oDT, obj.Folder, obj.FileName, "XLS",
-                                        DateFolderType, DateFileType);
-                                    Attachments.Add(XlsFile);
-                                }
-                                if (obj.FilePDF)
-                                {
-                                    string PdfFile = PdfFileHelper.WriteReportToPDF(oCR, obj.Folder, obj.FileName, "PDF",
-                                        DateFolderType, DateFileType);
-                                    Attachments.Add(PdfFile);
-                                }
-                                if (obj.FileZIP)
-                                {
-                                    string ZipFile = FilesHelper.ZipFolder(obj.Folder, Folder.Text, obj.FileName, "ZIP",
-                                        DateFolderType, DateFileType, true);
-                                    Attachments.Clear();
-                                    Attachments.Add(ZipFile);
-                                }
-                                if (obj.Email)
-                                {
-                                    EmailHelper.Send(obj.EmailToAddress, obj.EmailSubject, obj.EmailBody, Attachments);
-                                }
-                                break;
-                                #endregion
+                                    if (obj.FileXLS)
+                                    {
+                                        string XlsFile = XlsFileHelper.WriteDataTableToXLS(oDT, obj.Folder, obj.FileName, "XLS",
+                                            DateFolderType, DateFileType);
+                                        Attachments.Add(XlsFile);
+                                    }
+                                    if (obj.FilePDF)
+                                    {
+                                        string PdfFile = PdfFileHelper.WriteReportToPDF(oCR, obj.Folder, obj.FileName, "PDF",
+                                            DateFolderType, DateFileType);
+                                        Attachments.Add(PdfFile);
+                                    }
+                                    if (obj.FileZIP)
+                                    {
+                                        string ZipFile = FilesHelper.ZipFolder(obj.Folder, Folder.Text, obj.FileName, "ZIP",
+                                            DateFolderType, DateFileType, true);
+                                        Attachments.Clear();
+                                        Attachments.Add(ZipFile);
+                                    }
+                                    if (obj.Email)
+                                    {
+                                        EmailHelper.Send(obj.EmailToAddress, obj.EmailSubject, obj.EmailBody, Attachments);
+                                    }
+                                    break;
+                                    #endregion
+                            }
                         }
                     }
                 }

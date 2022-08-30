@@ -26,9 +26,9 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfAgent();
-            ReportTypes.Add(new Edl256.edReportType { Name = "AGENTES SANITARIOS"});
+            ReportTypes.Add(new Edl256.edReportType { Name = "AGENTES SANITARIOS", VerticalOrientation = false });
             ReportOrders = "NOMBRE,TIPO DE AGENTE,CUIT,PROVINCIA";
-            ReportFilter = "ACTIVOS,INACTIVOS,TODOS";
+            ReportFilter = "ACTIVOS,INACTIVOS,EXCEPCION COMPRAS,EXCEPCION VENTAS,FECHA DE BAJA,TODOS";
             InitializeComponent();
         }
 
@@ -66,6 +66,7 @@ namespace AppDRO
             BrlDRO.brAgents oBiz = new BrlDRO.brAgents();
             List<EdlDRO.rpAgent> oCol1 = oBiz.RepData(obj.Filter,
                 obj.ATypeID, obj.ProvinceID, obj.CityID,
+                obj.DateIni, obj.DateEnd,
                 Wpf256.bcApplication._UserLog);
 
             #region Orders
@@ -103,12 +104,17 @@ namespace AppDRO
                     Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
                     oEnt.ProvCode, oEnt.CityName,
                     oEnt.Cuit, oEnt.IvaName,
-                    oEnt.Gln, oEnt.ATypeName,
-                    Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), Grupo);
+                    oEnt.Gln, Wpf256.BaseHelper.BoolToString((bool)oEnt.GlnActive),
+                    oEnt.ATypeName,
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc),
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.ExcepCompras),
+                    Wpf256.BaseHelper.BoolToString((bool)oEnt.ExcepVentas),
+                    oEnt.SNTDateAlta,oEnt.SNTDateModi,oEnt.SNTDateBaja,
+                    Grupo);
             }
             #endregion
 
-            FormRep.BuildReport(new Reports.Trazabilidad.rpAgents(), dt1, oCF);
+            FormRep.BuildReport(new Reports.Trazabilidad.rpAgentes(), dt1, oCF);
         }
         #endregion
 

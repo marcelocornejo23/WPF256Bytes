@@ -353,6 +353,31 @@ namespace AppDRO
             return "";
         }
         #endregion
+
+        #region ValidDelete
+        //para borrar el registro de un remito de compra que ya tiene productos ingresados
+        //el sistema podria notificar esta situacion y eliminar tambien todos los registros
+        //sto.IncomesControl, pero si fuesen productos seriados se eliminarian las series
+        //que pueden estar transmitidas a SNT
+        //FALTARIA AGREGAR EN EL TRIGGER dReceivings que borre sto.IncomesControl
+        //POR AHORA NO LO VOY A PERMITIR y la unica solucion es ir previamente a eliminar
+        //los ingresos de productos registrados, luego al quedar sin ingresos se puede borrar
+        //public override string ValidDelete()
+        //{
+        //    string RetVal = "";
+        //    Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+        //    if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+        //    //if (obj.StdID == "X" || obj.StdID == "F")
+        //    //    return "El Comprobante no se encuentra Pendiente";
+        //    //RetVal = obj.ValidLocked();
+        //    if(String.IsNullOrEmpty(RetVal) & objDoc.SumQtyIng>0)
+        //    {
+        //        RetVal = "*Existen Productos con unidades ya Ingresadas" +
+        //            Environment.NewLine + "Se eliminaran todos los productos ingresados";
+        //    }
+        //    return RetVal;
+        //}
+        #endregion
         public override void Debug()
         {
         }

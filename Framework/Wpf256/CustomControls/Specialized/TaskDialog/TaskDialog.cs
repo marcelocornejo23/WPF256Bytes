@@ -456,6 +456,11 @@ namespace Wpf256.CustomControls
         {
             ShowWarning(exception.Message, exception.Source, exception.StackTrace);
         }
+
+        public static void ShowWarning(string Header, Exception exception)
+        {
+            ShowWarning(Header, exception.Message, exception.StackTrace);
+        }
         public static void ShowWarning(string header, string content, string detail)
         {
             try

@@ -536,7 +536,7 @@ namespace AppDRO
             }
             catch (Exception ex)
             {
-                RetVal = ex.Message;
+                Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE PUDO CONTROLAR EL GLN", ex);
             }
             return RetVal;
         }

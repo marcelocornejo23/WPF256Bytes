@@ -21,7 +21,7 @@ As
 			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
 		a.Cuit,a.ivaid,IvaName=isnull(d.Name,''),
 		a.ATypeID,a.Gln,ATypeName=isnull(c.Name,''),
-		GlnActive=case when a.active=0 or a.Enabled=0 then 0 
+		GlnActive=case when a.active=0 or a.Enabled=0 or a.Gln='' then 0 
 			when isnull(a.SNTDateBaja,'20010101')>'20010101' and a.SNTDateBaja<=getdate() 
 			then 0 else 1 end,
 		a.ExcepCompras,a.ExcepVentas,a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja,

@@ -51,7 +51,7 @@ namespace BrlDRO
         #region RepData
         public List<EdlDRO.rpAgent> RepData(int Filter,
              int ATypeID, int ProvinceID, int CityID,
-             string UserLog)
+             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.rpAgent> oEntities = new List<EdlDRO.rpAgent>();
             try
@@ -59,6 +59,8 @@ namespace BrlDRO
                 DalDRO.daAgents oDal = new DalDRO.daAgents();
                 DataTable dt = oDal.RepData(Filter, 
                     ATypeID, ProvinceID, CityID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd),
                     UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -69,6 +71,7 @@ namespace BrlDRO
                     oEntity.AdmDoc = Bdl256.fnHelper.ConvertToBoolean(dr["AdmDoc"]);
                     oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
                     oEntity.Gln = dr["Gln"].ToString().Trim();
+                    oEntity.GlnActive = Bdl256.fnHelper.ConvertToBoolean(dr["GlnActive"]);
                     oEntity.TaxName = dr["TaxName"].ToString().Trim();
                     oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();

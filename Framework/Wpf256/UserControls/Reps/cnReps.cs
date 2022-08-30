@@ -34,6 +34,7 @@ namespace Wpf256
         public bool DetailEnabled = true;
         public bool GroupsEnabled = true;
         public bool FilterEnabled = true;
+        public string MsgRep = "";
         public cnReps()
         {
             Loaded += OnLoaded;

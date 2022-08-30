@@ -52,31 +52,51 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [snt].[uspRepAgents]
+Create or Alter Procedure [snt].[uspRepAgents]
 (
 	@Filter int,@ATypeID tinyint,
 	@ProvinceID tinyint,@CityID int,
+	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
-		Select a.AgentID,a.Name,a.Active,a.AdmDoc,a.TaxName,
-			a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.Schedule,
-			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
-			a.ATypeID,ATypeName,a.Gln,a.PostalCode,a.CityID,a.CityName,a.CityPostalCode,
-			a.ProvCode,a.ProvinceName,a.IvaID,a.IvaName,a.Cuit,
-			a.Vacations,a.VacationsDateIni,a.VacationsDateEnd,
-			a.ExcepCompras,a.ExcepVentas,a.Compras,a.Ventas,
-			a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja
-			From [snt].[vAgents] a
-			Where case when @Filter=0 and a.Active=1 then 1
-				when @Filter=1 and a.Active=0 then 1
-				when @Filter=2 then 1 else 0 end=1
-				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and a.ATypeName=''))
-				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
-				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
-				and a.Enabled=1
+		If @Filter=4 and @DateIni>'20010101'
+			Select a.AgentID,a.Name,a.Active,a.AdmDoc,a.TaxName,
+				a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.Schedule,
+				a.AddressStreet,a.AddressNumber,a.AddressNumber,
+				a.AddressFloor,a.AddressNote,
+				a.ATypeID,ATypeName,a.Gln,a.GlnActive,
+				a.PostalCode,a.CityID,a.CityName,a.CityPostalCode,
+				a.ProvCode,a.ProvinceName,a.IvaID,a.IvaName,a.Cuit,
+				a.Vacations,a.VacationsDateIni,a.VacationsDateEnd,
+				a.ExcepCompras,a.ExcepVentas,a.Compras,a.Ventas,
+				a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja
+				From [snt].[vAgents] a
+				Where a.SNTDateBaja>=@DateIni and a.SNTDateBaja<dateadd(dd,1,@DateEnd)
+					and a.Enabled=1
+		Else
+			Select a.AgentID,a.Name,a.Active,a.AdmDoc,a.TaxName,
+				a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.Schedule,
+				a.AddressStreet,a.AddressNumber,a.AddressNumber,
+				a.AddressFloor,a.AddressNote,
+				a.ATypeID,ATypeName,a.Gln,a.GlnActive,
+				a.PostalCode,a.CityID,a.CityName,a.CityPostalCode,
+				a.ProvCode,a.ProvinceName,a.IvaID,a.IvaName,a.Cuit,
+				a.Vacations,a.VacationsDateIni,a.VacationsDateEnd,
+				a.ExcepCompras,a.ExcepVentas,a.Compras,a.Ventas,
+				a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja
+				From [snt].[vAgents] a
+				Where case when @Filter=0 and a.Active=1 then 1
+					when @Filter=1 and a.Active=0 then 1
+					when @Filter=2 and a.ExcepCompras=1 then 1
+					when @Filter=3 and a.ExcepVentas=1 then 1
+					when @Filter>3 then 1 else 0 end=1
+					and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and a.ATypeName=''))
+					and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
+					and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
+					and a.Enabled=1
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -85,6 +105,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 Create Or Alter Procedure [snt].[uspGetAgents]
 	(

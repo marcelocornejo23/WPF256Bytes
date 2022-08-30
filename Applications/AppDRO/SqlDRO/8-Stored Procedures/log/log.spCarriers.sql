@@ -54,10 +54,15 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [log].[CarrierZones]
-				Where CarrierID=@EntityID and rtrim(Name) Not In 
-				(Select rtrim(Name) From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50)))
+			Declare @Zonas int=(Select count(CarrierZoneID) 
+				From OpenXml (@iDoc,@XmlPath,2) With (CarrierZoneID int))
+			If isnull(@Zonas,0)>0
+				Begin
+					Delete From [log].[CarrierZones]
+						Where CarrierID=@EntityID and rtrim(Name) Not In 
+						(Select rtrim(Name) From OpenXml (@iDoc,@XmlPath,2) 
+							With (Name varchar(50)))
+				End
 			Update [log].[CarrierZones]
 				Set Name=x.Name,Active=x.Active,OrdNum=x.OrdNum,
 					DeliveryHour=x.DeliveryHour,

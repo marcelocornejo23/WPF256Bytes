@@ -154,22 +154,22 @@ namespace AppDRO
                             objDat.SNTDateAlta = Edl256.Helper.ConvertToDateTime(Agents[0].fechaalta);
                             objDat.SNTDateModi = Edl256.Helper.ConvertToDateTime(Agents[0].fechamodi);
                             objDat.SNTDateBaja = Edl256.Helper.ConvertToDateTime(Agents[0].fechabaja);
-                            objDat.Active = (bool)objDat.ExcepCompras || (bool)objDat.ExcepVentas ? objDat.Active :
+                            objDat.Active = Edl256.Helper.ConvertToBool(objDat.ExcepCompras) || Edl256.Helper.ConvertToBool(objDat.ExcepVentas) ? objDat.Active :
                                 (objDat.SNTDateBaja > new DateTime(2001, 01, 01) & objDat.SNTDateBaja < DateTime.Now) ? false : true;
                             if (FormAction == Wpf256.Forms.Action.Insert)
                             {
-                                objDat.Name = Agents[0].razon_social;
+                                objDat.Name = Agents[0].razon_social.ToUpper();
                                 objDat.Cuit = Agents[0].cuit;
-                                objDat.TaxName = Agents[0].razon_social;
-                                objDat.AddressStreet = Agents[0].direccion;
+                                objDat.TaxName = Agents[0].razon_social.ToUpper();
+                                objDat.AddressStreet = Agents[0].direccion.ToUpper();
                                 objDat.AddressNumber = Agents[0].numero;
                                 objDat.PostalCode = Agents[0].codigo_postal;
                                 objDat.AddressNote = (Agents[0].entre_calle_1 + " " + Agents[0].entre_calle_2).Trim();
                                 objDat.Email = Agents[0].email;
                                 objDat.Phone = Agents[0].telefono;
-                                Msg = Agents[0].razon_social + Environment.NewLine +
+                                Msg = Agents[0].razon_social.ToUpper() + Environment.NewLine +
                                     Agents[0].nombre_tipo_agente + Environment.NewLine +
-                                    Agents[0].nombre_localidad + Environment.NewLine + Environment.NewLine;
+                                    Agents[0].nombre_localidad.ToUpper() + Environment.NewLine + Environment.NewLine;
                             }
                             oBrl.UpdAnmatAgente(Agents, Wpf256.bcApplication._UserLog);
                         }
@@ -185,7 +185,7 @@ namespace AppDRO
                 }
                 catch (Exception ex)
                 {
-                    Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE PUDO CONTROLAR EL GLN", ex);
                 }
             }
         }

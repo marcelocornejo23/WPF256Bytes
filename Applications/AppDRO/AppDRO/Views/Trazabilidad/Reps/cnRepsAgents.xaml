@@ -35,5 +35,12 @@
         <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
+        <cc:ccLblDatePicker Grid.Row="7" x:Name="DateIni" 
+            Key="Desde:" valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="7" x:Name="DateEnd" 
+            Key="Hasta:" valBinding="True"
+            cntMargin="235,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>        
     </Grid>
 </ui:cnReps>

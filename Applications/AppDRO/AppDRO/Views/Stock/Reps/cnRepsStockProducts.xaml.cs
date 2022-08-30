@@ -141,24 +141,29 @@ namespace AppDRO
             {
                 case 1:
                     #region StockMovPro
-                    List<EdlDRO.rpStockMovPro> oCol10 = oBiz.RepStockMovProdB(objRep.ProductID,
+                    if (objRep.ProductID == 0)
+                        MsgRep = "NO HA SELECCIONADO EL PRODUCTO";
+                    else
+                    {
+                        List<EdlDRO.rpStockMovPro> oCol10 = oBiz.RepStockMovProdB(objRep.ProductID,
                         objRep.BatchID, objRep.StockID, objRep.DateIni, objRep.DateEnd,
                         Wpf256.bcApplication._UserLog);
-                    var SortedList10 = oCol10.OrderBy(x => x.StockID).ThenBy(x => x.UpdDate);
+                        var SortedList10 = oCol10.OrderBy(x => x.StockID).ThenBy(x => x.UpdDate);
 
-                    Reports.Stock.dsRepStocks.dtStockProductsMovDataTable dt10 = new Reports.Stock.dsRepStocks.dtStockProductsMovDataTable();
-                    foreach (EdlDRO.rpStockMovPro oEnt in SortedList10)
-                    {
-                        dt10.AdddtStockProductsMovRow(oEnt.UpdDate, oEnt.Doc,
-                            Wpf256.BaseHelper.StrZero(oEnt.DocID, 8),
-                            Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
-                            oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate,
-                            oEnt.StockName, oEnt.WarehName, oEnt.Document,
-                            Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5, true), oEnt.EntityName,
-                            Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5, true), oEnt.AgentName,
-                            oEnt.UpdUser, oEnt.Quantity);
+                        Reports.Stock.dsRepStocks.dtStockProductsMovDataTable dt10 = new Reports.Stock.dsRepStocks.dtStockProductsMovDataTable();
+                        foreach (EdlDRO.rpStockMovPro oEnt in SortedList10)
+                        {
+                            dt10.AdddtStockProductsMovRow(oEnt.UpdDate, oEnt.Doc,
+                                Wpf256.BaseHelper.StrZero(oEnt.DocID, 8),
+                                Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
+                                oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate,
+                                oEnt.StockName, oEnt.WarehName, oEnt.Document,
+                                Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5, true), oEnt.EntityName,
+                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5, true), oEnt.AgentName,
+                                oEnt.UpdUser, oEnt.Quantity);
+                        }
+                        FormRep.BuildReport(new Reports.Stock.rpStockTrazaPro(), dt10, oCF);
                     }
-                    FormRep.BuildReport(new Reports.Stock.rpStockTrazaPro(), dt10, oCF);
                     break;
                 #endregion
                 case 0:

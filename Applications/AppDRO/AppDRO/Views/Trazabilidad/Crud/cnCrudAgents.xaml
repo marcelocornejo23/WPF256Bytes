@@ -141,11 +141,11 @@
                         valBinding="True" 
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateModi" 
-                        Key="Modificacion:" lblWidth="80" cntMargin="170,0,0,0"
+                        Key="Modi:" lblWidth="40" cntMargin="190,0,0,0"
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateBaja" 
-                        Key="Baja:" lblWidth="40" cntMargin="320,0,0,0"
+                        Key="Baja:" lblWidth="40" cntMargin="305,0,0,0"
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblTextBox Grid.Row="15" x:Name="Note" 

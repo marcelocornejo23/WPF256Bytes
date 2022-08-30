@@ -94,7 +94,7 @@ Begin
 			Union
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,AgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				LevNum=0,OrdNum=isnull(v.OrdNum,isnull(t.OrdNum,99)),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
@@ -115,6 +115,8 @@ Begin
 					On a.CityID=w.CityID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
 					and v.EntityType='C' and a.CityID=v.EntityID
+				Left Outer Join [log].[CarrierDelivery] t On z.CarrierID=t.CarrierID
+					and t.EntityType='P' and a.ProvinceID=t.EntityID
 				Where a.Active=1 and z.CarrierID is not null
 					and (a.ProvinceID=@ProvinceID or @ProvinceID=0)
 					and (a.CityID=@CityID or @CityID=0)

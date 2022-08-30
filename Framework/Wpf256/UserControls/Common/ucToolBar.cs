@@ -549,26 +549,43 @@ namespace Wpf256
                         }
                         break;
                     case "tbDelete":
+                        bool IsValid = true;
                         string ValidDel = cnChild.ValidDelete();
                         if (ValidDel != "")
                         {
-                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE ELIMINARSE", ValidDel);
+                            if (ValidDel.Substring(0, 1) == "*")
+                            {
+                                ValidDel = ValidDel.Substring(1, ValidDel.Length - 1);
+                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE REGISTRO",ValidDel) == MessageBoxResult.No)
+                                {
+                                    IsValid = false;
+                                }
+                            }
+                            else
+                            {
+                                IsValid = false;
+                                Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE ELIMINARSE", ValidDel);
+                            }
                         }
                         else
                         {
                             cnChild.FormAction = Wpf256.Forms.Action.Init;
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("Desea Eliminar este Registro") == MessageBoxResult.Yes)
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESET REGISTRO") == MessageBoxResult.No)
                             {
-                                Flag = cnChild.ItemDelete(_ItemIndex);
-                                if (Flag)
-                                {
-                                    cnChild.QueryClose();
-                                    cnChild.FormAction = Wpf256.Forms.Action.Init;
-                                    _ItemCount = 0;
-                                    _ItemIndex = 0;
-                                    SetCtrEnabled(cnChild.FormAction, false);
-                                    SetBtnEnabled(cnChild.FormAction);
-                                }
+                                IsValid = false;
+                            }
+                        }
+                        if(IsValid)
+                        {
+                            Flag = cnChild.ItemDelete(_ItemIndex);
+                            if (Flag)
+                            {
+                                cnChild.QueryClose();
+                                cnChild.FormAction = Wpf256.Forms.Action.Init;
+                                _ItemCount = 0;
+                                _ItemIndex = 0;
+                                SetCtrEnabled(cnChild.FormAction, false);
+                                SetBtnEnabled(cnChild.FormAction);
                             }
                         }
                         break;
