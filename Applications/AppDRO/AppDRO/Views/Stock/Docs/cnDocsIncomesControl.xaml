@@ -64,6 +64,12 @@
                     cboIsTargetUpdateEnabled="True"
                     cboEntityName="Producto" cntIsReadOnly="True"
                     Style="{DynamicResource proProductRepStyle}"/>
+                <!--<dro:ccCboBatchs Grid.Row="2" x:Name="BatchID" 
+                    valBinding="True" valWidth="250" 
+                    cntMargin="-30,0,0,0" lblWidth="100"      
+                    cboIsTargetUpdateEnabled="True"
+                    cboEntityName="Lote" cntIsReadOnly="True"
+                    Style="{DynamicResource proBatchRepStyle}"/>-->
                 <dro:ccCboStocks Grid.Row="2" x:Name="StockID" 
                     Key="Stock:" cntIsReadOnly="True"
                     valBinding="true" valWidth="250" 

@@ -20,6 +20,7 @@ namespace AppDRO
 {
     public partial class cnRepsAgents : Wpf256.cnReps
     {
+        EdlDRO.rfAgent objRep;
         public cnRepsAgents()
         {
             EdlDRO.rfAgent def = new EdlDRO.rfAgent();
@@ -29,13 +30,14 @@ namespace AppDRO
             ReportTypes.Add(new Edl256.edReportType { Name = "AGENTES SANITARIOS", VerticalOrientation = false });
             ReportOrders = "NOMBRE,TIPO DE AGENTE,CUIT,PROVINCIA";
             ReportFilter = "ACTIVOS,INACTIVOS,EXCEPCION COMPRAS,EXCEPCION VENTAS,FECHA DE BAJA,TODOS";
+            objRep = (EdlDRO.rfAgent)_oEntContext;
+            objRep.DateIni = DateTime.ParseExact("20111215", "yyyyMMdd", null);
             InitializeComponent();
         }
 
         #region SelReport
         public override void SelReport(Wpf256.ucReps FormRep)
         {
-            EdlDRO.rfAgent obj = (EdlDRO.rfAgent)_oEntContext;
             DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
             if (dpParent != null)
             {
@@ -62,16 +64,15 @@ namespace AppDRO
         #region SetReport
         public override void SetReport(Wpf256.ucReps FormRep)
         {
-            EdlDRO.rfAgent obj = (EdlDRO.rfAgent)_oEntContext;
             BrlDRO.brAgents oBiz = new BrlDRO.brAgents();
-            List<EdlDRO.rpAgent> oCol1 = oBiz.RepData(obj.Filter,
-                obj.ATypeID, obj.ProvinceID, obj.CityID,
-                obj.DateIni, obj.DateEnd,
+            List<EdlDRO.rpAgent> oCol1 = oBiz.RepData(objRep.Filter,
+                objRep.ATypeID, objRep.ProvinceID, objRep.CityID,
+                objRep.DateIni, objRep.DateEnd,
                 Wpf256.bcApplication._UserLog);
 
             #region Orders
             var SortedList1 = oCol1.OrderBy(x => x.Name);
-            switch (obj.Orders)
+            switch (objRep.Orders)
             {
                 case 1:
                     SortedList1 = oCol1.OrderBy(x => x.AgentID);
@@ -90,7 +91,7 @@ namespace AppDRO
             foreach (EdlDRO.rpAgent oEnt in SortedList1)
             {
                 string Grupo = "";
-                switch (obj.Orders)
+                switch (objRep.Orders)
                 {
                     case 1:
                         Grupo = oEnt.ATypeName;
@@ -120,7 +121,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.rfAgent obj = (EdlDRO.rfAgent)_oEntContext;
         }
     }
 }

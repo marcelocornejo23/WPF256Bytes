@@ -128,7 +128,7 @@ namespace EdlERP.Acreedores
                     bool GciaAutoRetencion = (bool)oSupplier.GciaAutoRetencion;
                     DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
                     DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcEnd);
-                    decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.GciaExcPer : 0;
+                    decimal ExcPer = DocDate >= ExcIni & DocDate < ExcEnd.AddDays(1) ? oSupplier.GciaExcPer : 0;
                     if (ExcPer != 100 || GciaAutoRetencion)
                     {
                         decimal AmountPayInv = 0;
@@ -256,7 +256,7 @@ namespace EdlERP.Acreedores
                                 int TaxID = item.TaxID;
                                 DateTime ExcIni = Edl256.Helper.ConvertToDateTime(ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.ExcIniDate).First());
                                 DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.ExcEndDate).First());
-                                decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.ExcPercent).First() : 0;
+                                decimal ExcPer = DocDate >= ExcIni & DocDate < ExcEnd.AddDays(1) ? ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.ExcPercent).First() : 0;
                                 if (ExcPer != 100)
                                 {
                                     decimal AmountGrav = AmountPayInv;

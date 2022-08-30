@@ -113,6 +113,9 @@
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <cc:dgTextBoxInteger MaxLength="3"   
+                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
+                                Text="{Binding Path=Boxes, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>                            
+                            <!--<cc:dgTextBoxInteger MaxLength="3"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
                                 <Binding Path="Boxes" 
                                     StringFormat="{}{0:0;;#}" Mode="TwoWay"
@@ -123,7 +126,7 @@
                                             ErrorMessage="LA CANTIDAD DE BULTOS DEBE SER MAYOR QUE CERO"/>
                                     </Binding.ValidationRules>
                                 </Binding>
-                            </cc:dgTextBoxInteger>
+                            </cc:dgTextBoxInteger>-->
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
