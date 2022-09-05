@@ -56,6 +56,8 @@ namespace Wpf256
         #region Init
         public void Init()
         {
+            btnCancel.Content = "CANCELAR";
+            btnCancel.ToolTip = "Cancelar";
             dkpContainer.IsEnabled = true;
             btnEnabled(false, false);
             foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
@@ -190,6 +192,11 @@ namespace Wpf256
         {
             btnCancel.IsEnabled = canEnabled;
             btnProcess.IsEnabled = proEnabled;
+            if(canEnabled & !proEnabled)
+            {
+                btnCancel.Content = "FINALIZAR";
+                btnCancel.ToolTip = "Finalizar";
+            }
         }
         #endregion
     }

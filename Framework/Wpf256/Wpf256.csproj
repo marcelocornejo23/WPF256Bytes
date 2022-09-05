@@ -124,6 +124,7 @@
     <Compile Include="CustomControls\Base\dgComboBox.cs" />
     <Compile Include="CustomControls\Base\bcComboBox.cs" />
     <Compile Include="CustomControls\Base\dgTemplates.cs" />
+    <Compile Include="CustomControls\ccCboHour.cs" />
     <Compile Include="CustomControls\ccCboLocations.cs" />
     <Compile Include="CustomControls\ccCboPrinterCops.cs" />
     <Compile Include="CustomControls\ccCboColors.cs" />

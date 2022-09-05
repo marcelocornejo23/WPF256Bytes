@@ -41,19 +41,11 @@ CREATE TABLE [snt].[TransacInf](
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[State] [gen].[State] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_snt.TransacInf] PRIMARY KEY CLUSTERED 
 	([Doc] ASC, [DocID] ASC, [SerialID] ASC, [CreDate] ASC)
 		WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_snt.TransacInf] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-		WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-ALTER TABLE [snt].[TransacInf] ADD CONSTRAINT [DF_TransacInf_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [snt].[TransacInf]

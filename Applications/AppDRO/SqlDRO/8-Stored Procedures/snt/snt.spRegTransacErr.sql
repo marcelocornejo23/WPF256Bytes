@@ -62,16 +62,33 @@ Begin
 			If @ProcType='R'
 				Exec [snt].[uspUpdTransacInf] @XmlPath,@XmlCollection,@UserLog
 			Else
-				Insert Into [snt].[TransacErr]
-					(Doc,DocID,SerialID,TransNum,ErrDate,ErrMsg,
-						ErrState,Note,CreDate,CreUser)
-					Select Doc,DocID,SerialID,TransNum,CreDate,ErrMsg,
-						ErrState=case when @ProcType='G' then 'GESTIONADO'
-							when @ProcType='F' then 'FINALIZADO' end,
-						Note,getdate(),@UserLog
-						From OpenXml (@iDoc,@XmlPath,2)
-						With (Doc char(2),DocID int,SerialID int,TransNum bigint,
-							CreDate datetime,ErrMsg varchar(8000),Note varchar(250))
+				Begin
+					If @ProcType='C'
+						Update [snt].[TransacInf]
+							Set TransNum=ErrTransNum,ErrMsg='',
+								CreDate=ErrTransDate,CreUser=@UserLog
+							From [snt].[TransacInf] y,
+							(Select Doc=x.Doc,DocID=x.DocID,
+								SerialID=x.SerialID,CreDate=x.CreDate,
+								ErrTransNum=x.ErrTransNum,ErrTransDate=x.ErrTransDate
+								From OpenXml (@iDoc,@XmlPath,2)
+								With (Doc char(2),DocID int,
+									SerialID int,CreDate datetime,
+									ErrTransDate datetime,ErrTransNum bigint) x) z
+							Where y.Doc=z.Doc and y.DocID=z.DocID and 
+								y.SerialID=z.SerialID and y.CreDate=z.CreDate
+					Else
+						Insert Into [snt].[TransacErr]
+							(Doc,DocID,SerialID,TransNum,ErrDate,ErrMsg,
+								ErrState,Note,CreDate,CreUser)
+							Select Doc,DocID,SerialID,TransNum,CreDate,ErrMsg,
+								ErrState=case when @ProcType='G' then 'GESTIONADO'
+									when @ProcType='F' then 'FINALIZADO' end,
+								Note,getdate(),@UserLog
+								From OpenXml (@iDoc,@XmlPath,2)
+								With (Doc char(2),DocID int,SerialID int,TransNum bigint,
+									CreDate datetime,ErrMsg varchar(8000),Note varchar(250))
+				End
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

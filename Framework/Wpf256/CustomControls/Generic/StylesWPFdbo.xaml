@@ -220,6 +220,19 @@
         <Setter Property="txtHeight" Value="68"/>
     </Style>
 
+    <Style x:Key="wpfHourStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="lblWidth" Value="0"/>
+        <Setter Property="valWidth" Value="45"/>
+    </Style>
+    <Style x:Key="wpfMinuteStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value=":"/>
+        <Setter Property="lblWidth" Value="10"/>
+        <Setter Property="valWidth" Value="45"/>
+        <Setter Property="cboMaxItemsCollection" Value="60"/>
+    </Style>    
+
 </ResourceDictionary>
 
   

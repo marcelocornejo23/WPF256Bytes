@@ -33,6 +33,7 @@ namespace AppDRO
             _oDefContext = def;
             def.TransTypeID = 2;
             def.MaxTransmits = 1000;
+            def.ErrTransDate = DateTime.Now;
             EnabledErrProcess = false;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -87,6 +88,13 @@ namespace AppDRO
             var Query = objReg.Detail.Where(x => x.Process).ToList();
             if (Query == null || Query.Count == 0)
                 RetVal = "NO HA SELECCIONADO NINGUNA SERIE PARA PROCESAR";
+            if(String.IsNullOrEmpty(RetVal) & objReg.ProcType=="C")
+            {
+                if(objReg.ErrTransDate <= new DateTime(2011, 12, 14) || objReg.ErrTransNum==0)
+                {
+                    RetVal = "DEBE INGRESAR LA FECHA Y NUMERO DE TRANSACCION APROBADA";
+                }
+            }
             return RetVal;
         }
         #endregion
@@ -103,6 +111,11 @@ namespace AppDRO
                 {
                     item.State = objReg.ProcType;
                     item.Note = objReg.Note;
+                    if(objReg.ProcType=="C")
+                    {
+                        item.ErrTransDate = objReg.ErrTransDateTime;
+                        item.ErrTransNum=objReg.ErrTransNum;
+                    }
                 }
                 BrlDRO.Trazabilidad.brRegTransacErr oBrl = new BrlDRO.Trazabilidad.brRegTransacErr();
                 if (objReg.ProcType == "R")
@@ -142,7 +155,7 @@ namespace AppDRO
                     oBrl.UpdData(objReg.Detail, Wpf256.bcApplication._UserLog);
                 }
                 pgbEnd();
-                ErrMsg = objReg.SumQtyErr > 0 ? "ERRORES" : "";
+                ErrMsg = objReg.SumQtyErr > 0 ? objReg.SumMsgErr : "";
             }
             catch (Exception exCmd)
             {
@@ -205,7 +218,18 @@ namespace AppDRO
                         pgbEnd();
                         foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
                         {
-                            ctrl.IsEnabled = false;
+                            switch(ctrl.Name)
+                            {
+                                case "ErrTransDate":
+                                    ctrl.IsEnabled = objReg.ProcType == "C" ? true : false;
+                                    break;
+                                case "ErrTransNum":
+                                    ctrl.IsEnabled = objReg.ProcType == "C" ? true : false;
+                                    break;
+                                default:
+                                    ctrl.IsEnabled = false;
+                                    break;
+                            }
                         }
                         ProcType.IsEnabled = true;
                         Note.IsEnabled = true;
@@ -285,7 +309,7 @@ namespace AppDRO
                 foreach (DataGrid dtg in Wpf256.ControlsHelper.FindLogicalChildren<DataGrid>(e.DetailsElement))
                 {
                     dtg.ItemsSource = Query;
-                    if (dtg.Name == "dtgErrorDetail3")
+                    if (dtg.Name == "dtgErrorDetail2")
                     {
                         dtg.Visibility = Flag == "red" ? Visibility.Visible : Visibility.Collapsed;
                     }
@@ -375,6 +399,15 @@ namespace AppDRO
         }
         #endregion
 
+        #region ProcType_HandlerValueChanged
+        private void ProcType_HandlerValueChanged(object sender, RoutedEventArgs e)
+        {
+            ErrTransDate.IsEnabled = objReg.ProcType == "C" ? true : false;
+            ErrTransHour.IsEnabled = objReg.ProcType == "C" ? true : false;
+            ErrTransMinute.IsEnabled = objReg.ProcType == "C" ? true : false;
+            ErrTransNum.IsEnabled = objReg.ProcType == "C" ? true : false;
+        }
+        #endregion
         public override void Debug()
         {
         }

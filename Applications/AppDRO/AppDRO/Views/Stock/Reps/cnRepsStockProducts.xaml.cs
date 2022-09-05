@@ -38,6 +38,7 @@ namespace AppDRO
             ReportFilter = "PRODUCTOS CON STOCK,TODOS LOS PRODUCTOS";
             InitializeComponent();
             objRep = (EdlDRO.rfStockProduct)_oEntContext;
+            objRep.WarehID = 5;
             objRep.StockID = 1;
         }
 

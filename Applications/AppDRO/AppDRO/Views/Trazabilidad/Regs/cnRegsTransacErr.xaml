@@ -18,7 +18,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
-                <cc:ccDataGrid x:Name="dtgErrorDetail1" Grid.Row="0" HorizontalAlignment="Left"
+                <cc:ccDataGrid x:Name="dtgErrorDetail0" Grid.Row="0" HorizontalAlignment="Left"
                     Width="779" Height="40" Margin="-1,0,0,0" IsReadOnly="True"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
@@ -39,7 +39,7 @@
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
-                <cc:ccDataGrid x:Name="dtgErrorDetail2" Grid.Row="1" HorizontalAlignment="Left"
+                <cc:ccDataGrid x:Name="dtgErrorDetail1" Grid.Row="1" HorizontalAlignment="Left"
                     Width="779" Height="40" Margin="-1,0,0,0" IsReadOnly="True"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
@@ -71,22 +71,22 @@
                             Header="ID" Width="40"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding AgentName}" 
-                            Header="AGENTE LOGISTICO" Width="234" IsReadOnly="True"
+                            Header="AGENTE SANITARIO" Width="234" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
-                <cc:ccDataGrid x:Name="dtgErrorDetail3" Grid.Row="2" HorizontalAlignment="Left"
+                <cc:ccDataGrid x:Name="dtgErrorDetail2" Grid.Row="2" HorizontalAlignment="Left"
                     Width="779" Height="40" Margin="-1,0,0,0" IsReadOnly="True" 
                     Visibility="Collapsed"
                     ColumnHeaderStyle="{DynamicResource DatagridTemplateHeaderErrorStyle}"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding InfTransNum, StringFormat={}{0:N0}}" 
+                        <DataGridTextColumn Binding="{Binding InfTransNum, StringFormat={}{0:0;;#}}" 
                             Header="Nº TRANSACCION" Width="100" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding InfErrMsg}" 
                             Header="MENSAJE DE ERROR" Width="679" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            CellStyle="{DynamicResource DataGridAlignToLeftErrCellStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>                
             </Grid>
@@ -186,6 +186,7 @@
                 <dro:ccCboSNTProc Grid.Row="2" x:Name="ProcType" 
                     Key="" valBinding="True"
                     lblWidth="0" valWidth="100" cntMargin="-3,0,0,0"
+                    HandlerValueChanged="ProcType_HandlerValueChanged"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
             </Grid>
         </Grid>
@@ -207,8 +208,15 @@
                     Style="{DynamicResource genNoteStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="1" x:Name="ErrTransDate" 
                     Key="Corrección Fecha:" valBinding="True"
-                    lblWidth="100" cntMargin="60,0,0,0"
+                    lblWidth="90" cntMargin="-20,0,0,0"
                     Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccCboHour Grid.Row="1" x:Name="ErrTransHour" 
+                    valBinding="true" cntMargin="150,0,0,0" 
+                    Style="{DynamicResource wpfHourStyle}"/>
+                <cc:ccCboMinute Grid.Row="1" x:Name="ErrTransMinute" 
+                    valBinding="true" cntMargin="200,0,0,0" 
+                    cboMaxItemsCollection="60"
+                    Style="{DynamicResource wpfHourStyle}"/>                
                 <cc:ccLblTextBox Grid.Row="1" x:Name="ErrTransNum" 
                     valBinding="True" valWidth="80" 
                     Key="Nº Transaccion:" lblWidth="80"
@@ -275,7 +283,7 @@
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ErrMsg}" 
                             Header="MENSAJE DE ERROR" Width="330" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            CellStyle="{DynamicResource DataGridAlignToLeftIrrCellStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
                             Header="SEL" Width="30" IsReadOnly="False"/>
                     <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"

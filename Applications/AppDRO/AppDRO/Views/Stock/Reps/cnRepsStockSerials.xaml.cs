@@ -33,6 +33,7 @@ namespace AppDRO
             ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,TEMPERATURA";
             InitializeComponent();
             objRep = (EdlDRO.rfStockSerial)_oEntContext;
+            objRep.WarehID = 5;
             objRep.StockID = 1;
         }
 

@@ -114,7 +114,7 @@ namespace AppDRO
                     objTrans.Clear();
                 }
                 pgbEnd();
-                ErrMsg = objReg.SumQtyErr > 0 ? "ERRORES" : "";
+                ErrMsg = objReg.SumQtyErr > 0 ? objReg.SumMsgErr : "";
             }
             catch (Exception exCmd)
             {
@@ -256,7 +256,7 @@ namespace AppDRO
                 foreach (DataGrid dtg in Wpf256.ControlsHelper.FindLogicalChildren<DataGrid>(e.DetailsElement))
                 {
                     dtg.ItemsSource = Query;
-                    if (dtg.Name == "dtgErrorDetail3")
+                    if (dtg.Name == "dtgErrorDetail2")
                     {
                         dtg.Visibility = Flag == "red" ? Visibility.Visible : Visibility.Collapsed;
                     }

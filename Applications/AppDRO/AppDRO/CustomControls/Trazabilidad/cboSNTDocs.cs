@@ -116,6 +116,29 @@ namespace AppDRO
     }
     public class ccCboSNTProc : Wpf256.CustomControls.ccLblComboBox
     {
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val != null)
+            {
+                val.ValueChanged += Val_ValueChanged;
+            }
+        }
+        #endregion
+
+        #region val_ValueChanged
+        private void Val_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val.SelectedIndex != -1)
+            {
+                RaiseEvent(new RoutedEventArgs(HandlerValueChangedEvent));
+            }
+        }
+        #endregion
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {

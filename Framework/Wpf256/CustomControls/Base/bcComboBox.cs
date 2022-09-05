@@ -240,6 +240,10 @@ namespace Wpf256.CustomControls
                             //MODIFICADO
                             if (id == "0" || id == "") id = null;
                         }
+                        if (ctrlName != "ErrTransMinute")
+                        {
+                            int toto = 1;
+                        }
                     }
                 }
                 else

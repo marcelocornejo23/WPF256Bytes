@@ -71,7 +71,7 @@
     <Style x:Key="sntAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
-        <Setter Property="Key" Value="Agente Logistico:"/>
+        <Setter Property="Key" Value="AGENTE SANITARIO:"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
         <Setter Property="lblWidth" Value="80"/>
         <Setter Property="valWidth" Value="270"/>

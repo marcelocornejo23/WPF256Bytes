@@ -28,19 +28,11 @@ CREATE TABLE [snt].[TransacErr](
 	[ErrState] [varchar](15) NOT NULL,
 	[CreUser] [varchar](20) NOT NULL,
 	[CreDate] [datetime] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_snt.TransacErr] PRIMARY KEY CLUSTERED 
 	([Doc] ASC, [DocID] ASC, [SerialID] ASC, [TransNum] ASC, [ErrDate] ASC)
 		WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_snt.TransacErr] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-		WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-ALTER TABLE [snt].[TransacErr] ADD CONSTRAINT [DF_TransacErr_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [snt].[TransacErr]

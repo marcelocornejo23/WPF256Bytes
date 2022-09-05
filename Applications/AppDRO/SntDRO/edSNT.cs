@@ -326,6 +326,21 @@ namespace SntDRO
 
         public string LocUser { get; set; }
         public DateTime LocDate { get; set; }
+
+        #region ErrTrans
+        private DateTime _errtransdate;
+        private long _errtransnum;
+        public DateTime ErrTransDate
+        {
+            get { return _errtransdate; }
+            set { _errtransdate = value; RaisePropertyChanged("ErrTransDate"); }
+        }
+        public long ErrTransNum
+        {
+            get { return _errtransnum; }
+            set { _errtransnum = value; RaisePropertyChanged("ErrTransNum"); }
+        }
+        #endregion
     }
     #endregion
 

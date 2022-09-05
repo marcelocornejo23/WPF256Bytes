@@ -11,15 +11,16 @@
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
-        <DataTemplate x:Key="ErrorDetailTemplate">
+        <DataTemplate x:Key="QErrorDetailTemplate">
             <Grid Background="LightGray" HorizontalAlignment="Stretch">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>                    
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccDataGrid x:Name="dtgErrorDetail1" Grid.Row="0" HorizontalAlignment="Left"
-                    Width="670" Height="40" Margin="15,0,15,0" IsReadOnly="True"
+                <cc:ccDataGrid x:Name="dtgErrorDetail0" Grid.Row="0" HorizontalAlignment="Left"
+                    Width="684" Height="40" Margin="-1,0,0,0" IsReadOnly="True"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding gtin}" Header="GTIN" Width="120"
@@ -35,12 +36,12 @@
                             Header="ID" Width="40"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding AgentName}" 
-                            Header="AGENTE LOGISTICO" Width="245" IsReadOnly="True"
+                            Header="AGENTE SANITARIO" Width="259" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
-                <cc:ccDataGrid x:Name="dtgErrorDetail2" Grid.Row="1" HorizontalAlignment="Left"
-                    Width="670" Height="40" Margin="15,0,15,0" IsReadOnly="True"
+                <cc:ccDataGrid x:Name="dtgErrorDetail1" Grid.Row="1" HorizontalAlignment="Left"
+                    Width="684" Height="40" Margin="-1,0,0,0" IsReadOnly="True"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding f_evento}" 
@@ -59,22 +60,20 @@
                             Header="ID" Width="30" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding EventName}" 
-                            Header="EVENTO" Width="380" IsReadOnly="True"
+                            Header="EVENTO" Width="393" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                       
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
-                <cc:ccDataGrid x:Name="dtgErrorDetail3" Grid.Row="2" HorizontalAlignment="Left"
-                    Width="760" Height="40" Margin="15,0,15,0" IsReadOnly="True" 
-                    Visibility="Collapsed"
-                    ColumnHeaderStyle="{DynamicResource DatagridTemplateHeaderErrorStyle}"
+                <cc:ccDataGrid x:Name="dtgErrorDetail2" Grid.Row="2" HorizontalAlignment="Left"
+                    Width="684" Height="40" Margin="-1,0,0,0" IsReadOnly="True"
                     Style="{DynamicResource DataGridTemplateBaseStyle}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding InfTransNum, StringFormat={}{0:N0}}" 
+                        <DataGridTextColumn Binding="{Binding InfTransNum, StringFormat={}{0:0;;#}}" 
                             Header="Nº TRANSACCION" Width="100" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding InfErrMsg}" 
-                            Header="MENSAJE DE ERROR" Width="660" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            Header="MENSAJE DE ERROR" Width="583" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftErrCellStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
             </Grid>
@@ -157,9 +156,9 @@
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="720" Height="300" 
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"   
-                RowDetailsTemplate="{StaticResource ErrorDetailTemplate}"                           
+                RowDetailsTemplate="{StaticResource QErrorDetailTemplate}"                           
                 CanUserAddRows="False" cntIsRequired="False"
-                RowStyle="{StaticResource DataGridRowInfoStyle}"
+                RowStyle="{StaticResource DataGridRowBaseStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding TransNum, StringFormat={}{0:N0}}" 

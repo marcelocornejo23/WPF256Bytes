@@ -65,7 +65,7 @@ namespace EdlDRO
             {
                 case "AgentID":
                     if (AgentID == 0)
-                        ErrorMsg = "DEBE SELECCIONAR EL AGENTE LOGISTICO";
+                        ErrorMsg = "DEBE SELECCIONAR EL AGENTE SANITARIO";
                     break;
             }
             return ErrorMsg;

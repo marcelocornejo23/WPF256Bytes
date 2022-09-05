@@ -56,6 +56,15 @@
         BasedOn="{StaticResource DatagridCellStyle}">
         <Setter Property="TextBlock.TextAlignment" Value="Left" />
     </Style>
+    <Style x:Key="DataGridAlignToLeftErrCellStyle" TargetType="{x:Type DataGridCell}">
+        <Setter Property="TextBlock.TextAlignment" Value="Left" />
+        <Setter Property="TextBlock.Background" Value="White"/>
+        <Setter Property="TextBlock.Foreground" Value="Red"/>        
+    </Style>
+    <Style x:Key="DataGridAlignToLeftIrrCellStyle" TargetType="{x:Type DataGridCell}">
+        <Setter Property="TextBlock.TextAlignment" Value="Left" />
+        <Setter Property="TextBlock.Height" Value="20"/>
+    </Style>
     <Style x:Key="DataGridAlignToCenterCellStyle" TargetType="{x:Type DataGridCell}" 
         BasedOn="{StaticResource DatagridCellStyle}">
         <Setter Property="TextBlock.TextAlignment" Value="Center"/>

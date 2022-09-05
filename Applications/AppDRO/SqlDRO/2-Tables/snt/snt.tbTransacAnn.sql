@@ -27,19 +27,11 @@ CREATE TABLE [snt].[TransacAnn](
 	[Note] [varchar](250) NOT NULL Default(''),
 	[CreUser] [varchar](20) NOT NULL,
 	[CreDate] [datetime] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_snt.TransacAnn] PRIMARY KEY CLUSTERED 
-	([Doc] ASC, [DocID] ASC, [SerialID] ASC, [TransNum] ASC)
-		WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_snt.TransacAnn] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
+	([Doc] ASC, [DocID] ASC, [SerialID] ASC, [TransNum] ASC, [CreDate] ASC)
 		WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-ALTER TABLE [snt].[TransacAnn] ADD CONSTRAINT [DF_TransacAnn_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [snt].[TransacAnn]

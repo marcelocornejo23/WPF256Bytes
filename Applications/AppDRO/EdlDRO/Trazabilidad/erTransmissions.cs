@@ -9,6 +9,7 @@ namespace EdlDRO.Trazabilidad
     #region erTransmission
     public class erTransmission : Edl256.cmRegs
     {
+        #region Fields
         private int _filttype;
         private string _findtype;
         private string _proctype;
@@ -29,6 +30,7 @@ namespace EdlDRO.Trazabilidad
         private int _errorid;
         private int _transtypeid;
         private int _maxtransmits;
+        #endregion
 
         #region Properties
         public int FiltType
@@ -148,6 +150,51 @@ namespace EdlDRO.Trazabilidad
             set { _maxtransmits = value; RaisePropertyChanged("MaxTransmits"); }
         }
         #endregion
+
+        #region ErrDate
+        private DateTime _errtransdate;
+        private int _errtranshour;
+        private int _errtransminute;
+        private long _errtransnum;
+        public DateTime ErrTransDate
+        {
+            get { return _errtransdate; }
+            set { _errtransdate = value; RaisePropertyChanged("ErrTransDate");
+                RaisePropertyChanged("ErrTransDateTime");
+            }
+        }
+        public int ErrTransHour
+        {
+            get { return _errtranshour; }
+            set { _errtranshour = value; RaisePropertyChanged("ErrTransHour");
+                RaisePropertyChanged("ErrTransDateTime");
+            }
+        }
+        public int ErrTransMinute
+        {
+            get { return _errtransminute; }
+            set
+            {
+                _errtransminute = value; RaisePropertyChanged("ErrTransMinute");
+                RaisePropertyChanged("ErrTransDateTime");
+            }
+        }
+
+        public DateTime ErrTransDateTime
+        {
+            get
+            {
+                DateTime RetVal = _errtransdate;
+                RetVal = _errtransdate.Date.AddHours(_errtranshour).AddMinutes(_errtransminute);
+                return RetVal;
+            }
+        }
+        public long ErrTransNum
+        {
+            get { return _errtransnum; }
+            set { _errtransnum = value; RaisePropertyChanged("ErrTransNum"); }
+        }
+        #endregion
     }
     #endregion
     public class rgTransacErr : erTransmission
@@ -180,6 +227,18 @@ namespace EdlDRO.Trazabilidad
         public int SumQtyErr
         {
             get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.InfErrMsg)).Count(); }
+        }
+        public string SumMsgErr
+        {
+            get 
+            {
+                string RetVal = "";
+                foreach (var item in Detail.Where(x => !String.IsNullOrWhiteSpace(x.InfErrMsg)).ToList())
+                {
+                    RetVal = item.InfErrMsg;
+                }
+                return RetVal; 
+            }
         }
         public int SumQtyEok
         {
