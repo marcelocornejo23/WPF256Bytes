@@ -201,7 +201,7 @@ namespace AppDRO
                             ValStr4 = oEntity.AgentAddress.ToString(),
                             ValStr5 = oEntity.AgentPostalCode.ToString(),
                             ValStr6 = oEntity.AgentTypeName.ToString()
-                        }); ;
+                        });
                     }
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";

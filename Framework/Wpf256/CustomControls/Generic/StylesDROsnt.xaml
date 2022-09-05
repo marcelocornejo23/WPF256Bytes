@@ -70,10 +70,10 @@
 
     <Style x:Key="sntAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC4Style}">
-        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
-        <Setter Property="Key" Value="AGENTE SANITARIO:"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
+        <Setter Property="Key" Value="Agente Sanitario:"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
-        <Setter Property="lblWidth" Value="80"/>
+        <Setter Property="lblWidth" Value="90"/>
         <Setter Property="valWidth" Value="270"/>
         <Setter Property="Key1" Value="Gln:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
@@ -101,7 +101,7 @@
         <Setter Property="col1Width" Value="95"/>
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="25"/>
-        <Setter Property="col4Width" Value="200"/>
+        <Setter Property="col4Width" Value="500"/>
         <Setter Property="value0Path" Value="agentname"/>
         <Setter Property="value1Path" Value="agentgln"/>
         <Setter Property="value2Path" Value="agentcityname"/>
@@ -150,7 +150,7 @@
         <Setter Property="Key3" Value="Domicilio:"/>
         <Setter Property="val3Path" Value="ValStr4"/>
         <Setter Property="lbl3Width" Value="70"/>
-        <Setter Property="val3Width" Value="405"/>
+        <Setter Property="val3Width" Value="500"/>
         <Setter Property="Key4" Value=""/>
         <Setter Property="val4Path" Value="ValStr5"/>
         <Setter Property="lbl4Width" Value="1"/>
@@ -173,7 +173,7 @@
         <Setter Property="col1Width" Value="95"/>
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="25"/>
-        <Setter Property="col4Width" Value="200"/>
+        <Setter Property="col4Width" Value="500"/>
         <Setter Property="value0Path" Value="name"/>
         <Setter Property="value1Path" Value="gln"/>
         <Setter Property="value2Path" Value="cityname"/>
@@ -207,7 +207,7 @@
         <Setter Property="Key5" Value="Direccion:"/>
         <Setter Property="val5Path" Value="ValStr4"/>
         <Setter Property="lbl5Width" Value="55"/>
-        <Setter Property="val5Width" Value="295"/>
+        <Setter Property="val5Width" Value="500"/>
         <Setter Property="col0Header" Value="agente"/>
         <Setter Property="col1Header" Value="gln"/>
         <Setter Property="col2Header" Value="localidad"/>
@@ -217,7 +217,7 @@
         <Setter Property="col1Width" Value="95"/>
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="25"/>
-        <Setter Property="col4Width" Value="200"/>
+        <Setter Property="col4Width" Value="500"/>
         <Setter Property="value0Path" Value="agentname"/>
         <Setter Property="value1Path" Value="agentgln"/>
         <Setter Property="value2Path" Value="agentcityname"/>
