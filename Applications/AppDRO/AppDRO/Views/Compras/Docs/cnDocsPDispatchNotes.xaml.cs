@@ -69,7 +69,6 @@ namespace AppDRO
             if (objDoc.DocID != 0)
             {
                 AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
-                objDoc.MinExpDate = objDoc.CreDate;
                 BrlDRO.Compras.brDocsDispatchNotes oBrl = new BrlDRO.Compras.brDocsDispatchNotes();
                 try
                 {

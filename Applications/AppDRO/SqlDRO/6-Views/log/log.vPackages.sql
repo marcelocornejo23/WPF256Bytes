@@ -27,7 +27,7 @@ As
 		Left Outer Join [log].[Carriers] h On g.CarrierID=h.CarrierID
 GO
 
-Create Or Alter View [log].[vDocPackages]
+Create Or Alter View [log].[vDogPackages]
 As
 	Select a.*,
 		CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
@@ -49,6 +49,39 @@ As
 			and d.Name='GENERAL'
 		Left Outer Join [snt].[Agents] e On a.AgentID=e.AgentID
 		Left Outer Join [snt].[AgentTypes] f On e.ATypeID=f.ATypeID
+GO
+
+Create Or Alter View [log].[vDocPackages]
+As
+	Select a.PackID,a.Boxes,a.BoxGeneric,a.Note,a.StdID,a.ReEntry,
+		a.ColdType,a.Priority,a.Urgent,
+		a.CarrierID,a.CarrierName,
+		a.ServiceTypeID,a.ServiceTypeName,a.ServiceCode,
+		a.ShipTypeID,a.ShipTypeName,
+		a.DCarrierZoneID,a.DCarrierName,
+		a.EntityID,a.EntityName,a.AgentID,a.AgentName,a.CityID,
+		a.ProvinceID,a.ProvCode,a.ProvinceName,a.CityName,
+		a.Address,a.PostalCode,a.AddressNote,
+		a.DeliveryPayment,a.UpdUser,a.UpdDate,
+		a.CarrierZoneID,a.CarrierZoneName,
+		a.AgentGln,a.AgentTypeName,a.AgentCuit,
+		a.AgentExcepVentas,a.AgentExcepCompras,
+		a.CustomerID,a.SupplierID
+		From [log].[vDogPackages] a
+		Group By a.PackID,a.Boxes,a.BoxGeneric,a.Note,a.StdID,a.ReEntry,
+			a.ColdType,a.Priority,a.Urgent,
+			a.CarrierID,a.CarrierName,
+			a.ServiceTypeID,a.ServiceTypeName,a.ServiceCode,
+			a.ShipTypeID,a.ShipTypeName,
+			a.DCarrierZoneID,a.DCarrierName,
+			a.EntityID,a.EntityName,a.AgentID,a.AgentName,a.CityID,
+			a.ProvinceID,a.ProvCode,a.ProvinceName,a.CityName,
+			a.Address,a.PostalCode,a.AddressNote,
+			a.DeliveryPayment,a.UpdUser,a.UpdDate,
+			a.CarrierZoneID,a.CarrierZoneName,
+			a.AgentGln,a.AgentTypeName,a.AgentCuit,
+			a.AgentExcepVentas,a.AgentExcepCompras,
+			a.CustomerID,a.SupplierID
 GO
 
 Create Or Alter View [log].[vPackagesDetail]

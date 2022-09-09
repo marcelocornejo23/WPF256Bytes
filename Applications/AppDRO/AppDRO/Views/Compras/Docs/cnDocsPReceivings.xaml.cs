@@ -33,7 +33,8 @@ namespace AppDRO
             ndf.Priority = 3;
             ndf.RemLet = "R";
             ndf.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
-            ndf.MinExpDate = DateTime.Now;
+            ndf.MinExpMonth = 3;
+            ndf.MaxExpMonth = 12;
             _oNewContext = ndf;
             EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
             Edl256.InpcHelper.ResetProperties(def);
@@ -128,7 +129,6 @@ namespace AppDRO
             if (objDoc.DocID != 0)
             {
                 AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
-                objDoc.MinExpDate = objDoc.CreDate;
                 BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
                 try
                 {
@@ -279,41 +279,61 @@ namespace AppDRO
             BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
             try
             {
-                objDoc.MinExpDate = objDoc.DocDate;
-                string MinExpDate = Edl256.Helper.DateToYYMM(objDoc.MinExpDate);
+                string DocExpDate = Edl256.Helper.DateToYYMM(objDoc.DocDate);
                 foreach (EdlDRO.Compras.dgReceivingDetail item in objDoc.Detail)
                 {
-                    if (Convert.ToInt32(item.ExpDate) < Convert.ToInt32(MinExpDate))
+                    if (Convert.ToInt32(item.ExpDate) < Convert.ToInt32(DocExpDate))
                     {
-                        RetVal += item.ProdDesc.Trim() + " " + item.Batch.Trim() + " " + item.ExpDate + Environment.NewLine;
+                        RetVal += item.ProdDesc.Trim() + " LOTE: " + item.Batch.Trim() + " VTO: " + item.ExpDate + Environment.NewLine;
                     }
                 }
                 if (!String.IsNullOrEmpty(RetVal))
                 {
-                    RetVal = "PRODUCTOS CON VENCIMIENTOS NO PERMITIDOS - VECIMIENTO MINIMO " + MinExpDate + Environment.NewLine + Environment.NewLine + RetVal;
+                    RetVal = "PRODUCTOS VENCIDOS (VTO MINIMO: " + DocExpDate + ")" + Environment.NewLine + Environment.NewLine + RetVal;
                 }
-                if (String.IsNullOrEmpty(RetVal))
+                else
                 {
-                    if (objDoc.RemNum == 0 & objDoc.InvNum == 0)
+                    string MinExpDate = Edl256.Helper.DateToYYMM(objDoc.DocDate.AddMonths(objDoc.MinExpMonth));
+                    string MaxExpDate = Edl256.Helper.DateToYYMM(objDoc.DocDate.AddMonths(objDoc.MaxExpMonth));
+                    string MsgAlert = "";
+                    foreach (EdlDRO.Compras.dgReceivingDetail item in objDoc.Detail)
                     {
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("NO HA REGISTRADO EL NUMERO DE REMITO O FACTURA", "DESEA CONTINUAR") == MessageBoxResult.No)
+                        if (Convert.ToInt32(item.ExpDate) < Convert.ToInt32(MinExpDate) || Convert.ToInt32(item.ExpDate) < Convert.ToInt32(MaxExpDate))
+                        {
+                            MsgAlert += item.ProdDesc.Trim() + " LOTE: " + item.Batch.Trim() + " VTO: " + item.ExpDate + Environment.NewLine;
+                        }
+                    }
+                    if (!String.IsNullOrEmpty(MsgAlert))
+                    {
+                        MsgAlert = "PRODUCTOS CON PROXIMOS VENCIMIENTOS" + Environment.NewLine +
+                            "(VTO MINIMO: " + MinExpDate + " VTO ACEPTABLE " + MaxExpDate + ")" +
+                            Environment.NewLine + Environment.NewLine + MsgAlert;
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(MsgAlert, "DESEA CONTINUAR") == MessageBoxResult.No)
                             RetVal = "NODIALOG";
                     }
-                    else
+                    if (String.IsNullOrEmpty(RetVal))
                     {
-                        EdlDRO.Compras.enDocReg oEntity = oBrl.GetDocReg(objDoc, Wpf256.bcApplication._UserLog);
-                        if (oEntity.DocID != 0)
+                        if (objDoc.RemNum == 0 & objDoc.InvNum == 0)
                         {
-                            string Msg = "YA SE HA REGISTRADO ESTE COMPROBANTE, INGRESO: " + Edl256.Helper.StrZero(oEntity.DocID, 8) +
-                                Environment.NewLine +
-                                (oEntity.RemNum > 0 ? "REMITO: " + Edl256.Helper.StrZero(oEntity.RemPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.RemNum, 8) : "") +
-                                (oEntity.InvNum > 0 ? " FACTURA: " + Edl256.Helper.StrZero(oEntity.InvPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.InvNum, 8) : "") +
-                                Environment.NewLine +
-                                oEntity.CreDate.ToString() + " " + oEntity.CreUser.Trim() +
-                                Environment.NewLine + Environment.NewLine +
-                                "DESEA AGREGAR MAS PRODUCTOS";
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.No)
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("NO HA REGISTRADO EL NUMERO DE REMITO O FACTURA", "DESEA CONTINUAR") == MessageBoxResult.No)
                                 RetVal = "NODIALOG";
+                        }
+                        else
+                        {
+                            EdlDRO.Compras.enDocReg oEntity = oBrl.GetDocReg(objDoc, Wpf256.bcApplication._UserLog);
+                            if (oEntity.DocID != 0)
+                            {
+                                string Msg = "YA SE HA REGISTRADO ESTE COMPROBANTE, INGRESO: " + Edl256.Helper.StrZero(oEntity.DocID, 8) +
+                                    Environment.NewLine +
+                                    (oEntity.RemNum > 0 ? "REMITO: " + Edl256.Helper.StrZero(oEntity.RemPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.RemNum, 8) : "") +
+                                    (oEntity.InvNum > 0 ? " FACTURA: " + Edl256.Helper.StrZero(oEntity.InvPto, 4) + "-" + Edl256.Helper.StrZero(oEntity.InvNum, 8) : "") +
+                                    Environment.NewLine +
+                                    oEntity.CreDate.ToString() + " " + oEntity.CreUser.Trim() +
+                                    Environment.NewLine + Environment.NewLine +
+                                    "DESEA AGREGAR MAS PRODUCTOS";
+                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.No)
+                                    RetVal = "NODIALOG";
+                            }
                         }
                     }
                 }

@@ -21,7 +21,8 @@ namespace EdlDRO
     {
         private int _stockid;
         private int _laboratoryid;
-        private DateTime _minexpdate = DateTime.ParseExact("20010101", "yyyyMMdd", null);
+        private int _minexpmonth = 3;
+        private int _maxexpmonth = 12;
         private bool _priceunit;
         public int StockID
         {
@@ -33,10 +34,15 @@ namespace EdlDRO
             get { return _laboratoryid; }
             set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
         }
-        public DateTime MinExpDate
+        public int MinExpMonth
         {
-            get { return _minexpdate; }
-            set { _minexpdate = value; RaisePropertyChanged("MinExpDate"); }
+            get { return _minexpmonth; }
+            set { _minexpmonth = value; RaisePropertyChanged("MinExpMonth"); }
+        }
+        public int MaxExpMonth
+        {
+            get { return _maxexpmonth; }
+            set { _maxexpmonth = value; RaisePropertyChanged("MaxExpMonth"); }
         }
 
         [Edl256.Help(HelpText = "NotQuery")]

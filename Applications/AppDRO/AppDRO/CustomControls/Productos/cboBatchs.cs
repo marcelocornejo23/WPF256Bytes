@@ -90,7 +90,7 @@ namespace AppDRO
                     StockID = 99;   //fuerza que falle la busqueda sino especifico stock
                 }
                 int BatchID = Edl256.Helper.ConvertToInt32(SearchText);
-                string ExpDate = Edl256.Helper.DateToYYMM(objParent.MinExpDate);
+                string ExpDate = "0101";
                 if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC")
                 {
                     AllowAddNew = true;

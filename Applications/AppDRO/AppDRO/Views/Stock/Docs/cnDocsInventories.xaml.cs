@@ -27,7 +27,6 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(ndf);
             ndf.StockID = 1;
             ndf.DocDate = DateTime.Now;
-            ndf.MinExpDate = DateTime.Now;
             _oNewContext = ndf;
             EdlDRO.cmDocInventories def = new EdlDRO.cmDocInventories();
             Edl256.InpcHelper.ResetProperties(def);
@@ -57,7 +56,6 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                objDoc.MinExpDate = objDoc.CreDate;
                 BrlDRO.brDocsInventories oBrl = new BrlDRO.brDocsInventories();
                 try
                 {

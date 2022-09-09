@@ -23,7 +23,7 @@ namespace AppDRO
     {
         private EdlDRO.cmDocPackage objDoc;
         int DocPtoRV = 2;
-        int DocPtoRX = 4;
+        int DocPtoRX = 2;
         public cnDocsPackages()
         {
             _UpdateTabDetail = true;
@@ -247,6 +247,7 @@ namespace AppDRO
                         DocLet = "R";
                         DocPto = DocPtoRX;
                         dtgDetail.Columns[0].IsReadOnly = true;
+                        dtgDetail.Columns[2].IsReadOnly = true;
                         dtgDetail.Columns[4].IsReadOnly = true;
                         break;
                     case 3:
@@ -254,6 +255,7 @@ namespace AppDRO
                         DocLet = "R";
                         DocPto = DocPtoRX;
                         dtgDetail.Columns[0].IsReadOnly = true;
+                        dtgDetail.Columns[2].IsReadOnly = true;
                         dtgDetail.Columns[4].IsReadOnly = true;
                         break;
                     case 4:
@@ -289,17 +291,20 @@ namespace AppDRO
                 try
                 {
                     int Index = objDoc.Detail.Count - 1;
-                    EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[Index];
-                    if (objDet.SendID != 0 || objDet.DocNum > 0)
+                    if (Index >= 0)
                     {
-                        BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
-                        int PackID = oBrl.GetPackagePack(objDoc.ShipTypeID, objDet.SendID,
-                            objDet.DocLet, objDet.DocPto, objDet.DocNum, Wpf256.bcApplication._UserLog);
-                        if (PackID != 0)
+                        EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[Index];
+                        if (objDet.SendID != 0 || objDet.DocNum > 0)
                         {
-                            string MsgErr = "ESTE COMPROBANTE ESTA INCLUIDO EN EL ENVIO " + PackID.ToString();
-                            objDoc.Detail[Index].MsgErr = MsgErr;
-                            Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", MsgErr);
+                            BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
+                            int PackID = oBrl.GetPackagePack(objDoc.ShipTypeID, objDet.SendID,
+                                objDet.DocLet, objDet.DocPto, objDet.DocNum, Wpf256.bcApplication._UserLog);
+                            if (PackID != 0)
+                            {
+                                string MsgErr = "ESTE COMPROBANTE ESTA INCLUIDO EN EL ENVIO " + PackID.ToString();
+                                objDoc.Detail[Index].MsgErr = MsgErr;
+                                Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", MsgErr);
+                            }
                         }
                     }
                 }
