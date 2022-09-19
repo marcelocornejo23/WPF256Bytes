@@ -374,7 +374,7 @@ Begin
 				From [sal].[Orders] a
 				Left Outer Join [gen].[DocNums] b On b.DocTyp='RV' 
 					and b.DocPto=@DocPto
-				Where a.WorkID=(Select WorkID 
+				Where a.WorkID=(Select Top 1 WorkID 
 					From OpenXml (@iDoc,@XmlPath,2) With (WorkID int))
 			--------------------------------------------------------------
 

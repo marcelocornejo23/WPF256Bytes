@@ -1,0 +1,75 @@
+﻿<ui:ucDocExp x:Class="AppDRO.cnStockControlSeriesVtos"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:dro="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccDataGrid x:Name="dtgProducts" Grid.Row="0"
+                    Width="345" Height="440"
+                    Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding ProdDesc}"
+                    Header="PRODUCTO" Width="157" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="VTO" Width="35"
+                        CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ExpDate}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="STO" Width="40" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtySto, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="CON" Width="40" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyCon, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="FAL" Width="40" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Binding="{Binding Flag}" 
+                    Header=" "  IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
+            </DataGrid.Columns>
+        </cc:ccDataGrid>
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtySto" 
+            valWidth="40" cntMargin="192,0,0,0" 
+            txtStringFormatDisabled="0;;#" valBinding="True"
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyCon" 
+            valWidth="40" cntMargin="232,0,0,0" 
+            txtStringFormatDisabled="0;;#" valBinding="True"
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyFal" 
+            valWidth="40" cntMargin="272,0,0,0" 
+            txtStringFormatDisabled="0;;#" valBinding="True"
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+    </Grid>
+</ui:ucDocExp>

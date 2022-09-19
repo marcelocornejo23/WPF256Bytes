@@ -23,7 +23,7 @@ namespace AppDRO
     {
         private EdlDRO.cmDocPackage objDoc;
         int DocPtoRV = 2;
-        int DocPtoRX = 2;
+        int DocPtoRX = 4;
         public cnDocsPackages()
         {
             _UpdateTabDetail = true;
@@ -247,7 +247,6 @@ namespace AppDRO
                         DocLet = "R";
                         DocPto = DocPtoRX;
                         dtgDetail.Columns[0].IsReadOnly = true;
-                        dtgDetail.Columns[2].IsReadOnly = true;
                         dtgDetail.Columns[4].IsReadOnly = true;
                         break;
                     case 3:
@@ -255,7 +254,6 @@ namespace AppDRO
                         DocLet = "R";
                         DocPto = DocPtoRX;
                         dtgDetail.Columns[0].IsReadOnly = true;
-                        dtgDetail.Columns[2].IsReadOnly = true;
                         dtgDetail.Columns[4].IsReadOnly = true;
                         break;
                     case 4:

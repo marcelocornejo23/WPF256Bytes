@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>541</ApplicationRevision>
+    <ApplicationRevision>542</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -652,6 +652,9 @@
     <Compile Include="Views\Stock\cnProductSto.xaml.cs">
       <DependentUpon>cnProductSto.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Stock\Docs\cnDocsStockControl.xaml.cs">
+      <DependentUpon>cnDocsStockControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Stock\Regs\cnRegsSerLabels.xaml.cs">
       <DependentUpon>cnRegsSerLabels.xaml</DependentUpon>
     </Compile>
@@ -669,6 +672,15 @@
     </Compile>
     <Compile Include="Views\Stock\Regs\wiWorkDestructions.xaml.cs">
       <DependentUpon>wiWorkDestructions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Stock\Vars\cnStockControlSeriesResu.xaml.cs">
+      <DependentUpon>cnStockControlSeriesResu.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Stock\Vars\cnStockControlSeriesVtos.xaml.cs">
+      <DependentUpon>cnStockControlSeriesVtos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Stock\Vars\cnStockControlSeriesCont.xaml.cs">
+      <DependentUpon>cnStockControlSeriesCont.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Trazabilidad\Crud\cnCrudAnmatMedicamentos.xaml.cs">
       <DependentUpon>cnCrudAnmatMedicamentos.xaml</DependentUpon>
@@ -1394,6 +1406,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Stock\Docs\cnDocsStockControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Stock\Regs\cnRegsSerLabels.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1415,6 +1431,18 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Stock\Regs\wiWorkDestructions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Vars\cnStockControlSeriesResu.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Vars\cnStockControlSeriesVtos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Vars\cnStockControlSeriesCont.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

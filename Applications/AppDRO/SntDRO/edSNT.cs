@@ -190,7 +190,10 @@ namespace SntDRO
             {
                 bool retval = false;
                 int idevento = Convert.ToInt32(id_evento);
-                if (idevento == 41 || idevento == 42 || idevento == 43 || idevento == 44)
+                if (idevento == 41 || idevento == 42 || idevento == 43 || idevento == 44 ||
+                    idevento == 49 || idevento == 50 || idevento == 51 || idevento == 52 ||
+                    idevento == 59 || idevento == 60 || idevento == 61 || idevento == 62 ||
+                    idevento == 67 || idevento == 68 || idevento == 69 || idevento == 70)
                 {
                     retval = true;
                 }
