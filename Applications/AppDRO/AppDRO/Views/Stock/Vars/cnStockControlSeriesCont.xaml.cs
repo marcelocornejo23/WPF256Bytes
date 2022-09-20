@@ -29,8 +29,8 @@ namespace AppDRO
             {
                 try
                 {
-                    EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)this.DataContext;
-                    dtgProducts.ItemsSource = obj.ExpenSumm;
+                    EdlDRO.cmDocStockControl objDoc = (EdlDRO.cmDocStockControl)this.DataContext;
+                    dtgProducts.ItemsSource = objDoc.StockCont;
                 }
                 catch { }
             }

@@ -19,8 +19,8 @@
                     Width="345" Height="80"
                     Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding ProdDesc}"
-                    Header="DESCRIPCION" Width="280" IsReadOnly="True"
+                <DataGridTextColumn Binding="{Binding Description}"
+                    Header="DESCRIPCION" Width="269" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="CAN" Width="40" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
@@ -33,7 +33,7 @@
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRes" 
-            valWidth="40" cntMargin="280,0,0,0" 
+            valWidth="40" cntMargin="285,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>

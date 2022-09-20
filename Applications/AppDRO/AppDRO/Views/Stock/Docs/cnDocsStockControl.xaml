@@ -73,7 +73,7 @@
                 <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
                     valBinding="True" 
                     Key="Obs:" lblWidth="40"
-                    valWidth="380" txtHeight="40" 
+                    valWidth="460" txtHeight="40" 
                     cntMargin="0,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
@@ -87,7 +87,7 @@
                     cntTabOrder="1" valBinding="True" 
                     cntMargin="10,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="DocDate" 
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="CreDate" 
                     Key="Fecha:" valBinding="True"
                     cntTabOrder="2" cntIsRequired="True" 
                     cntMargin="0,0,0,0" lblWidth="45"
@@ -124,8 +124,8 @@
                     IsEntity="False" Height="120"
                     Param1="80" Param2="300"
                     BarTitle="    S E R I E S  F A L T A N T E S"   
-                    CntMain="AppDRO.cnStockControlSeriesCont,AppDRO"     
-                    CntChild="AppDRO.cnStockControlSeriesCont,AppDRO"
+                    CntMain="AppDRO.cnStockControlSeriesFalt,AppDRO"     
+                    CntChild="AppDRO.cnStockControlSeriesFalt,AppDRO"
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="1" Margin="10,0,10,0">

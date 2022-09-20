@@ -20,7 +20,7 @@
                     Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                    Header="PRODUCTO" Width="157" IsReadOnly="True"
+                    Header="PRODUCTO" Width="145" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="VTO" Width="35"
                         CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
@@ -60,15 +60,15 @@
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtySto" 
-            valWidth="40" cntMargin="192,0,0,0" 
+            valWidth="40" cntMargin="197,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyCon" 
-            valWidth="40" cntMargin="232,0,0,0" 
+            valWidth="40" cntMargin="237,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyFal" 
-            valWidth="40" cntMargin="272,0,0,0" 
+            valWidth="40" cntMargin="277,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>

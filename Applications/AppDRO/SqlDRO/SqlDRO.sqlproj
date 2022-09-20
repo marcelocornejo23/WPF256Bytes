@@ -302,6 +302,7 @@
     <None Include="0-Data Base\256DRO.Encrypt.sql" />
     <None Include="2-Tables\snt\snt.tbTransacLoc.sql" />
     <None Include="6-Views\snt\snt.vTransacInfDer.sql" />
+    <None Include="8-Stored Procedures\sto\sto.spStockControl.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

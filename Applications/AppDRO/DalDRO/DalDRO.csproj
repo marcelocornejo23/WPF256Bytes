@@ -122,6 +122,7 @@
     <Compile Include="Stock\daAdjustmentsNeg.cs" />
     <Compile Include="Stock\daAdjustmentsPos.cs" />
     <Compile Include="Stock\daDesOrders.cs" />
+    <Compile Include="Stock\daStockControl.cs" />
     <Compile Include="Stock\daDestrutions.cs" />
     <Compile Include="Stock\daDocSeries.cs" />
     <Compile Include="Stock\daLosses.cs" />

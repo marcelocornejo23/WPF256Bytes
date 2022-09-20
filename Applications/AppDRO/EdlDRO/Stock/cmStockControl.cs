@@ -1,0 +1,291 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace EdlDRO
+{
+    #region cmStockControl
+    public class cmStockControl : Edl256.cmDocs
+    {
+        public override void Init()
+        {
+            DocTyp = "SC";
+        }
+        private int _stockid;
+        private int _warehid;
+        private int _productid;
+        private string _productname;
+        private string _detail;
+        private int _ctempid;
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public int WarehID
+        {
+            get { return _warehid; }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string ProductName
+        {
+            get { return _productname; }
+            set
+            {
+                _productname = value;
+                RaisePropertyChanged("ProductName");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string ProdDesc
+        {
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(_productname))
+                    RetVal = _productname.Trim() + (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
+                return RetVal;
+            }
+        }
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set { _ctempid = value; RaisePropertyChanged("CTempID"); }
+        }
+    }
+    #endregion
+
+    #region dgStockControlVtos
+    public class dgStockControlVtos : Edl256.dgRow
+    {
+        #region Fields
+        private int _productid;
+        private string _proddesc;
+        private int _qtysto;
+        private int _qtycon;
+        private int _qtyfal;
+        #endregion
+
+        #region Properties
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string ProdDesc
+        {
+            get { return _proddesc; }
+            set { _proddesc = value; RaisePropertyChanged("ProdDesc"); }
+        }
+        public int QtySto
+        {
+            get { return _qtysto; }
+            set { _qtysto = value; RaisePropertyChanged("QtySto");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyCon
+        {
+            get { return _qtycon; }
+            set
+            {
+                _qtycon = value; RaisePropertyChanged("QtyCon");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyFal
+        {
+            get { return _qtysto - QtyCon; }
+        }
+        public string Flag
+        {
+            get { return _qtysto > _qtycon ? "red" : ""; }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgStockControlResu
+    public class dgStockControlResu : Edl256.dgRow
+    {
+        #region Fields
+        private int _entityid;
+        private string _description;
+        private int _qtyres;
+        #endregion
+
+        #region Properties
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
+        }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        public int QtyRes
+        {
+            get { return _qtyres; }
+            set { _qtyres = value; RaisePropertyChanged("QtyRes"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgStockControlProd
+    public class dgStockControlProd : EdlDRO.dgProdSerDetail
+    {
+        private int _quantity;
+
+        #region Properties
+        public int Quantity
+        {
+            get { return _quantity; }
+            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "ProductID":
+                    if (ProductID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
+                case "BatchID":
+                    if (BatchID == 0)
+                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region cmDocStockControl
+    public class cmDocStockControl : cmStockControl
+    {
+        public cmDocStockControl()
+        {
+            StockCont.CollectionChanged += StockCont_CollectionChanged;
+            StockInci.CollectionChanged += StockInci_CollectionChanged;
+            StockFalt.CollectionChanged += StockFalt_CollectionChanged;
+            StockVtos.CollectionChanged += StockVtos_CollectionChanged;
+            StockResu.CollectionChanged += StockResu_CollectionChanged;
+        }
+
+        #region Colecciones
+        public Edl256.FullObservableCollection<dgStockControlProd> StockCont = new Edl256.FullObservableCollection<dgStockControlProd>();
+        public Edl256.FullObservableCollection<dgStockControlProd> StockInci = new Edl256.FullObservableCollection<dgStockControlProd>();
+        public Edl256.FullObservableCollection<dgStockControlProd> StockFalt = new Edl256.FullObservableCollection<dgStockControlProd>();
+        public Edl256.FullObservableCollection<dgStockControlVtos> StockVtos = new Edl256.FullObservableCollection<dgStockControlVtos>();
+        public Edl256.FullObservableCollection<dgStockControlResu> StockResu = new Edl256.FullObservableCollection<dgStockControlResu>();
+        private void StockCont_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SubQtyCon");
+        }
+        public int SubQtyCon
+        {
+            get { return StockCont.Select(x => x.Quantity).Sum(); }
+        }
+        private void StockInci_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SubQtyInc");
+        }
+        public int SubQtyInc
+        {
+            get { return StockCont.Select(x => x.Quantity).Sum(); }
+        }
+        private void StockFalt_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SubQtyFal");
+        }
+        public int SubQtyFal
+        {
+            get { return StockCont.Select(x => x.Quantity).Sum(); }
+        }
+        private void StockVtos_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtySto");
+            RaisePropertyChanged("SumQtyCon");
+            RaisePropertyChanged("SumQtyFal");
+        }
+        public int SumQtySto
+        {
+            get { return StockVtos.Where(x => x.ProductID != 0).Select(x => x.QtySto).Sum(); }
+        }
+        public int SumQtyCon
+        {
+            get { return StockVtos.Where(x => x.ProductID != 0).Select(x => x.QtyCon).Sum(); }
+        }
+        public int SumQtyFal
+        {
+            get { return StockVtos.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
+        }
+        private void StockResu_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyRes");
+        }
+        public int SumQtyRes
+        {
+            get { return StockResu.Select(x => x.QtyRes).Sum(); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (StockCont != null) StockCont.Clear();
+            if (StockInci != null) StockInci.Clear();
+            if (StockFalt != null) StockFalt.Clear();
+            if (StockVtos != null) StockVtos.Clear();
+            if (StockResu != null)
+            {
+                StockResu.Add(new dgStockControlResu { EntityID = 1, Description = "SERIES CORRECTAS" });
+                StockResu.Add(new dgStockControlResu { EntityID = 2, Description = "SERIES CON INCIDENCIAS" });
+                StockResu.Add(new dgStockControlResu { EntityID = 3, Description = "SERIES FALTANTES" });
+                foreach (dgStockControlResu item in StockResu)
+                {
+                    item.QtyRes = 0;
+                }
+            }
+        }
+        #endregion
+    }
+    #endregion
+}

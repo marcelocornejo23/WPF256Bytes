@@ -1,0 +1,59 @@
+﻿<ui:ucDocExp x:Class="AppDRO.cnStockControlSeriesFalt"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:dro="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
+            Width="855" Height="300" IsReadOnly="True"
+            Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding ProdDesc}"
+                    Header="PRODUCTO" Width="220" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                <DataGridTextColumn Binding="{Binding TraceGS1}"
+                    Header="CODIGO DE BARRAS / SERIE" Width="279"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding Batch}"
+                    Header="LOTE" Width="110" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                <DataGridTextColumn Binding="{Binding ExpDate}"
+                    Header="VTO" Width="40" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridCheckBoxColumn Header="SER" Width="20"
+                     Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridCheckBoxColumn Header="ACT" Width="20"
+                     Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>                
+                <DataGridTextColumn Binding="{Binding StockName}"
+                    Header="STOCK" Width="40" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding WarehName}"
+                    Header="DEPOSITO" Width="50" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="CANT" Width="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
+            valWidth="40" cntMargin="795,0,0,0" 
+            txtStringFormatDisabled="0;;#" valBinding="True"
+            Style="{DynamicResource LbvDGTotRightStyle}"/>        
+    </Grid>
+</ui:ucDocExp>

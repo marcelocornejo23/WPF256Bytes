@@ -123,6 +123,7 @@
     <Compile Include="Stock\cmDesOrders.cs" />
     <Compile Include="Stock\cmDestructions.cs" />
     <Compile Include="Stock\cmDocsStock.cs" />
+    <Compile Include="Stock\cmStockControl.cs" />
     <Compile Include="Stock\cmLosses.cs" />
     <Compile Include="Stock\cmProductBatchs.cs" />
     <Compile Include="Stock\cmRegDestructions.cs" />

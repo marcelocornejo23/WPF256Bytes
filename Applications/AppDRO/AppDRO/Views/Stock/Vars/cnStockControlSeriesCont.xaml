@@ -83,14 +83,14 @@
                         <DataTemplate>
                             <cc:dgTextBoxInteger MaxLength="6"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                Text="{Binding Path=QtyCon, StringFormat={}{0:0;;#}, 
+                                Text="{Binding Path=Quantity, StringFormat={}{0:0;;#}, 
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyCon" 
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyCon" 
             valWidth="40" cntMargin="685,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>        

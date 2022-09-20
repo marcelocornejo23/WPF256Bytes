@@ -86,6 +86,7 @@
     <Compile Include="Productos\brRegProductsData.cs" />
     <Compile Include="Productos\brRegProductsHosp.cs" />
     <Compile Include="Stock\brDocDestruccion.cs" />
+    <Compile Include="Stock\brStockControl.cs" />
     <Compile Include="Stock\brRegProdPacks.cs" />
     <Compile Include="Stock\brRegProdSerials.cs" />
     <Compile Include="Trazabilidad\brParameters.cs" />

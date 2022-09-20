@@ -1,0 +1,124 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+
+namespace BrlDRO
+{
+    public class brDocsStockControl : Brl256.brINPC
+    {
+        public brDocsStockControl()
+        {
+            _oDal = new DalDRO.daStockControl();
+        }
+
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.cmStockControl oEntity = new EdlDRO.cmStockControl();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
+                    oEntity.StdNote = dr["StdNote"].ToString().Trim();
+                    oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);
+                    oEntity.Detour = dr["Detour"].ToString().Trim();
+                    oEntity.DetourID = Bdl256.fnHelper.ConvertToInt32(dr["DetourID"]);
+                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
+                    oEntity.ComplaintID = Bdl256.fnHelper.ConvertToInt32(dr["ComplaintID"]);
+                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
+                    oEntity.TicketID = Bdl256.fnHelper.ConvertToInt32(dr["TicketID"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+
+        #region UpdData
+        public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalDRO.daStockControl oDal = new DalDRO.daStockControl();
+            int Flag = -1;
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathDetail = XmlPath + "/Series/dgDocSerie";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region GetStockControl
+        public void GetStockControl(EdlDRO.cmDocStockControl objDoc, string UserLog)
+        {
+            DalDRO.daStockControl oDal = new DalDRO.daStockControl();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgStockControlProd> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgStockControlProd>();
+                DataTable dt = oDal.GetStockControl(objDoc.StockID, objDoc.WarehID, objDoc.ProductID, objDoc.CTempID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgStockControlProd oEntity = new EdlDRO.dgStockControlProd();
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.StockName = dr["StockName"].ToString().Trim();
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Batch = dr["BatchName"].ToString().Trim();
+                    oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
+                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oEntities.Add(oEntity);
+                }
+                objDoc.StockFalt.AddRange(oEntities.OrderBy(x => x.ProdDesc).ThenBy(x => x.ProductID).
+                    ThenBy(x => x.ExpDate).ThenBy(x => x.Batch).ThenBy(x => x.LabelCode));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+    }
+}

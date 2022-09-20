@@ -20,33 +20,30 @@ namespace AppDRO
 {
     public partial class cnDocsStockControl : Wpf256.cnDocs
     {
-        private EdlDRO.cmDocDestruction objDoc;
-        private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
+        private EdlDRO.cmDocStockControl objDoc;
         public cnDocsStockControl()
         {
             _IsCnDocs = true;
-            EdlDRO.cmDocDestruction ndf = new EdlDRO.cmDocDestruction();
+            EdlDRO.cmDocStockControl ndf = new EdlDRO.cmDocStockControl();
             Edl256.InpcHelper.ResetProperties(ndf);
             ndf.StockID = 1;
-            ndf.DocDate = DateTime.Now;
+            ndf.WarehID = 5;
+            ndf.ProductID = 37370;
             _oNewContext = ndf;
-            EdlDRO.cmDocDestruction def = new EdlDRO.cmDocDestruction();
+            EdlDRO.cmDocStockControl def = new EdlDRO.cmDocStockControl();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlDRO.cmDocDestruction();
+            _oEntContext = new EdlDRO.cmDocStockControl();
             _oBrl = new BrlDRO.brDocsDestructions();
             InitializeComponent();
-            objDoc = (EdlDRO.cmDocDestruction)_oEntContext;
-            //dtgDetail.ItemsSource = objDoc.Detail;
-            //dtgDViewP.ItemsSource = objDoc.Pgroup;
-            //dtgDViewL.ItemsSource = objDoc.Lgroup;
+            objDoc = (EdlDRO.cmDocStockControl)_oEntContext;
         }
 
         #region GetParameters
         public override void GetParameters()
         {
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("DE");
+            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("SC");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Insert ? true : false;
         }
@@ -55,7 +52,26 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-
+            if (objDoc.StockID == 0)
+                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL STOCK");
+            else
+            {
+                if(objDoc.WarehID==0)
+                    Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL DEPOSITO");
+                else
+                {
+                    btnSearch.IsEnabled = false;
+                    BrlDRO.brDocsStockControl oBrl = new BrlDRO.brDocsStockControl();
+                    try
+                    {
+                        oBrl.GetStockControl(objDoc, Wpf256.bcApplication._UserLog);
+                    }
+                    catch (Exception ex)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                    }
+                }
+            }
         }
         #endregion
 
@@ -67,7 +83,7 @@ namespace AppDRO
                 BrlDRO.brDocsDestructions oBrl = new BrlDRO.brDocsDestructions();
                 try
                 {
-                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
