@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnStockControlSeriesFalt : Wpf256.ucDocExp
+    public partial class cnStockControlSeriesInci : Wpf256.ucDocExp
     {
-        public cnStockControlSeriesFalt()
+        public cnStockControlSeriesInci()
         {
             InitializeComponent();
             Loaded += OnLoaded;
@@ -30,7 +30,7 @@ namespace AppDRO
                 try
                 {
                     EdlDRO.cmDocStockControl objDoc = (EdlDRO.cmDocStockControl)this.DataContext;
-                    dtgProducts.ItemsSource = objDoc.StockFalt;
+                    dtgProducts.ItemsSource = objDoc.StockInci;
                 }
                 catch { }
             }

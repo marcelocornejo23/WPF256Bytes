@@ -73,7 +73,7 @@
                 <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
                     valBinding="True" 
                     Key="Obs:" lblWidth="40"
-                    valWidth="460" txtHeight="40" 
+                    valWidth="470" txtHeight="40" 
                     cntMargin="0,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
@@ -117,8 +117,8 @@
                     IsEntity="False" Height="120"
                     Param1="80" Param2="400"
                     BarTitle="    S E R I E S  C O N  I N C I D E N C I A S"   
-                    CntMain="AppDRO.cnStockControlSeriesCont,AppDRO"     
-                    CntChild="AppDRO.cnStockControlSeriesCont,AppDRO"
+                    CntMain="AppDRO.cnStockControlSeriesInci,AppDRO"     
+                    CntChild="AppDRO.cnStockControlSeriesInci,AppDRO"
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2"
                     IsEntity="False" Height="120"
@@ -128,7 +128,7 @@
                     CntChild="AppDRO.cnStockControlSeriesFalt,AppDRO"
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
-            <Grid Grid.Column="1" Margin="10,0,10,0">
+            <Grid Grid.Column="1" Margin="10,0,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>

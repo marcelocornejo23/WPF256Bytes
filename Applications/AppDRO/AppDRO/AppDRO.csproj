@@ -673,6 +673,9 @@
     <Compile Include="Views\Stock\Regs\wiWorkDestructions.xaml.cs">
       <DependentUpon>wiWorkDestructions.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Stock\Vars\cnStockControlSeriesInci.xaml.cs">
+      <DependentUpon>cnStockControlSeriesInci.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Stock\Vars\cnStockControlSeriesFalt.xaml.cs">
       <DependentUpon>cnStockControlSeriesFalt.xaml</DependentUpon>
     </Compile>
@@ -1434,6 +1437,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Stock\Regs\wiWorkDestructions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Vars\cnStockControlSeriesInci.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

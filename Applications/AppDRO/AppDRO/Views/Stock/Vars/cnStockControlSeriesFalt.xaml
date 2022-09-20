@@ -16,14 +16,14 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
-            Width="855" Height="300" IsReadOnly="True"
+            Width="860" Height="300" IsReadOnly="True"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
                     Header="PRODUCTO" Width="220" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding TraceGS1}"
-                    Header="CODIGO DE BARRAS / SERIE" Width="279"
+                    Header="CODIGO DE BARRAS / SERIE" Width="284"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Batch}"
                     Header="LOTE" Width="110" 
@@ -52,7 +52,7 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
-            valWidth="40" cntMargin="795,0,0,0" 
+            valWidth="40" cntMargin="800,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>        
     </Grid>
