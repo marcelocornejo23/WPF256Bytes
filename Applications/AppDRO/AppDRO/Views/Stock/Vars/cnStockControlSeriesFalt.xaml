@@ -15,15 +15,16 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
-            Width="860" Height="300" IsReadOnly="True"
-            Style="{DynamicResource DataGridEditErrorStyle}">
+        <cc:ccDataGrid x:Name="dtgProducts" Grid.Row="0"
+            Width="860" Height="300" 
+            IsReadOnly="True" CanUserAddRows="False"
+            Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
                     Header="PRODUCTO" Width="220" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding TraceGS1}"
-                    Header="CODIGO DE BARRAS / SERIE" Width="284"
+                    Header="CODIGO DE BARRAS / SERIE" Width="299"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Batch}"
                     Header="LOTE" Width="110" 
@@ -34,7 +35,7 @@
                 <DataGridCheckBoxColumn Header="SER" Width="20"
                      Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridCheckBoxColumn Header="ACT" Width="20"
-                     Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>                
+                     Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Binding="{Binding StockName}"
                     Header="STOCK" Width="40" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -50,7 +51,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
-        </cc:ceDataGrid>
+        </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
             valWidth="40" cntMargin="800,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"

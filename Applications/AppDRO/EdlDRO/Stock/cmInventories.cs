@@ -116,11 +116,11 @@ namespace EdlDRO
             switch (ColumnName)
             {
                 case "ProductID":
-                    if (ProductID == 0)
+                    if (ProductID == 0 & QtyInv > 0)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "Batch":
-                    if (String.IsNullOrWhiteSpace(Batch))
+                    if (String.IsNullOrWhiteSpace(Batch) & QtyInv > 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "ExpDate":

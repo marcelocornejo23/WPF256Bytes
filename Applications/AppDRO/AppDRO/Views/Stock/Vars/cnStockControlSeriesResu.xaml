@@ -16,11 +16,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgProducts" Grid.Row="0"
-                    Width="345" Height="80"
-                    Style="{DynamicResource DataGridEditErrorStyle}">
+            Width="345" Height="80" 
+            IsReadOnly="True" CanUserAddRows="False"
+            Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Description}"
-                    Header="DESCRIPCION" Width="269" IsReadOnly="True"
+                    Header="DESCRIPCION" Width="284" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="CAN" Width="40" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>

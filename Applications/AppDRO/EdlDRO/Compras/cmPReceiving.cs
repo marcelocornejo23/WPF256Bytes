@@ -324,7 +324,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "Batch":
-                    if (String.IsNullOrWhiteSpace(Batch) & ProductID > 0)
+                    if (String.IsNullOrWhiteSpace(Batch) & QtyRem > 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "ExpDate":

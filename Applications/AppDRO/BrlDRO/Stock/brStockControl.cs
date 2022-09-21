@@ -113,6 +113,14 @@ namespace BrlDRO
                 }
                 objDoc.StockFalt.AddRange(oEntities.OrderBy(x => x.ProdDesc).ThenBy(x => x.ProductID).
                     ThenBy(x => x.ExpDate).ThenBy(x => x.Batch).ThenBy(x => x.LabelCode));
+                objDoc.StockVtos.AddRange(oEntities.GroupBy(x => new { x.ProductID, x.ProdDesc, x.ExpDate })
+                    .Select(y => new EdlDRO.dgStockControlVtos
+                    {
+                        ProductID = y.First().ProductID,
+                        ProdDesc = y.First().ProdDesc,
+                        ExpDate = y.First().ExpDate,
+                        QtySto = oEntities.Where(x => x.ProductID == y.First().ProductID & x.ExpDate == y.First().ExpDate).Sum(x => x.Quantity)
+                    }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.ExpDate));
             }
             catch (Exception ex)
             {

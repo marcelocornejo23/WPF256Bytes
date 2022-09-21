@@ -16,12 +16,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
-                    Width="745" Height="300"
-                    UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
-                    DataGridCellValue="dtgProducts_DataGridCellValue"
-                    DataGridCellValid="dtgProducts_DataGridCellValid"  
-                    DataGridColumnEdit="dtgProducts_DataGridColumnEdit"                               
-                    Style="{DynamicResource DataGridEditErrorStyle}">
+            Width="860" Height="300"
+            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
+            DataGridCellValue="dtgProducts_DataGridCellValue"
+            DataGridCellValid="dtgProducts_DataGridCellValid"  
+            DataGridColumnEdit="dtgProducts_DataGridColumnEdit"                               
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="PRODUCTO" Width="220" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
@@ -38,7 +38,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding TraceGS1}"
-                    Header="CODIGO DE BARRAS / SERIE" Width="218" IsReadOnly="True"
+                    Header="CODIGO DE BARRAS / SERIE" Width="284" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="LOTE" Width="110" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
@@ -58,7 +58,14 @@
                 <DataGridTextColumn Binding="{Binding ExpDate}"
                     Header="VTO" Width="40" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="DEPOSITO" Width="70" IsReadOnly="True">
+                <DataGridCheckBoxColumn Header="SER" Width="20"
+                     Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridCheckBoxColumn Header="ACT" Width="20"
+                     Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
+                <DataGridTextColumn Binding="{Binding StockName}"
+                    Header="STOCK" Width="40" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                <cc:dgTemplateColumn Header="DEPOSITO" Width="50" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding WarehName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -91,7 +98,7 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyCon" 
-            valWidth="40" cntMargin="685,0,0,0" 
+            valWidth="40" cntMargin="800,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>        
     </Grid>

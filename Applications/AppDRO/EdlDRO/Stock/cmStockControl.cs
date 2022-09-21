@@ -77,9 +77,9 @@ namespace EdlDRO
         #region Fields
         private int _productid;
         private string _proddesc;
+        private string _expdate;
         private int _qtysto;
         private int _qtycon;
-        private int _qtyfal;
         #endregion
 
         #region Properties
@@ -92,6 +92,11 @@ namespace EdlDRO
         {
             get { return _proddesc; }
             set { _proddesc = value; RaisePropertyChanged("ProdDesc"); }
+        }
+        public string ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
         }
         public int QtySto
         {
@@ -217,6 +222,7 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgStockControlResu> StockResu = new Edl256.FullObservableCollection<dgStockControlResu>();
         private void StockCont_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            StockResu.Where(x => x.EntityID == 1).Update(x => x.QtyRes = StockCont.Select(y => y.Quantity).Sum());
             RaisePropertyChanged("SubQtyCon");
         }
         public int SubQtyCon
@@ -225,19 +231,21 @@ namespace EdlDRO
         }
         private void StockInci_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            StockResu.Where(x => x.EntityID == 2).Update(x => x.QtyRes = StockInci.Select(y => y.Quantity).Sum());
             RaisePropertyChanged("SubQtyInc");
         }
         public int SubQtyInc
         {
-            get { return StockCont.Select(x => x.Quantity).Sum(); }
+            get { return StockInci.Select(x => x.Quantity).Sum(); }
         }
         private void StockFalt_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            StockResu.Where(x => x.EntityID == 3).Update(x => x.QtyRes = StockFalt.Select(y => y.Quantity).Sum());
             RaisePropertyChanged("SubQtyFal");
         }
         public int SubQtyFal
         {
-            get { return StockCont.Select(x => x.Quantity).Sum(); }
+            get { return StockFalt.Select(x => x.Quantity).Sum(); }
         }
         private void StockVtos_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
