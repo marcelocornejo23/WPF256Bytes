@@ -17,6 +17,7 @@ namespace AppDRO
 {
     public partial class cnStockControlSeriesCont : Wpf256.ucDocExp
     {
+        private EdlDRO.cmDocStockControl objDoc;
         public cnStockControlSeriesCont()
         {
             InitializeComponent();
@@ -29,7 +30,7 @@ namespace AppDRO
             {
                 try
                 {
-                    EdlDRO.cmDocStockControl objDoc = (EdlDRO.cmDocStockControl)this.DataContext;
+                    objDoc = (EdlDRO.cmDocStockControl)this.DataContext;
                     dtgProducts.ItemsSource = objDoc.StockCont;
                 }
                 catch { }
@@ -42,79 +43,73 @@ namespace AppDRO
             dtgProducts.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
         }
 
-        #region dtgProducts_DataGridCellValue
-        private void dtgProducts_DataGridCellValue(object sender, RoutedEventArgs e)
+
+        #region dtgProducts_RaiseValueChanged
+        private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            //EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            //if (obj.Quantity != 0)
-            //{
-            //    if (obj.PackID == 0 & obj.SerialID == 0)
-            //    {
-            //        obj.QtyFocus = true;
-            //        obj.QtyDes = CheckQty(obj.ProductID, obj.ExpDate, obj.Quantity);
-            //        obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
-            //        obj.IsLocked = obj.IsValid;
-            //    }
-            //}
+            EdlDRO.dgStockControlProd objDet = (EdlDRO.dgStockControlProd)dtgProducts.Items[dtgProducts.SelectedIndex];
+            objDet.StockID = objDoc.StockID;
+            objDet.Quantity = objDet.UnitItem;
         }
 
-        private int CheckQty(int ProductID, string ExpDate, int Quantity)
+        private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            int RetVal = 0;
-            //for (int j = 0; j < objReg.dgProdOrders.Count; j++)
-            //{
-            //    if (objReg.dgProdOrders[j].ProductID == ProductID &
-            //        Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) ==
-            //        Edl256.Helper.ConvertToInt32(ExpDate) &
-            //        objReg.dgProdOrders[j].QtyOrd > objReg.dgProdOrders[j].QtyDes)
-            //    {
-            //        int QtyDes = objReg.dgProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.dgProdOrders[j].QtyFal;
-            //        objReg.dgProdOrders[j].QtyDes = objReg.dgProdOrders[j].QtyDes + QtyDes;
-            //        Quantity = Quantity - QtyDes;
-            //        RetVal = RetVal + QtyDes;
-            //        if (Quantity == 0)
-            //            break;
-            //    }
-            //}
-            return RetVal;
+            EdlDRO.dgStockControlProd objDet = (EdlDRO.dgStockControlProd)dtgProducts.Items[dtgProducts.SelectedIndex];
+            if (objDet.BatchID == 0)
+            {
+                objDet.WarehID = 0;
+                objDet.WarehName = "";
+                objDet.Quantity = 0;
+            }
+        }
+        private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.dgStockControlProd objDet = (EdlDRO.dgStockControlProd)dtgProducts.Items[dtgProducts.SelectedIndex];
+            if (objDet.WarehID == 0)
+            {
+                objDet.Quantity = 0;
+            }
         }
         #endregion
 
         #region dtgProducts_DataGridCellValid
         private void dtgProducts_DataGridCellValid(object sender, RoutedEventArgs e)
         {
-            //if (dtgProducts.CurrentColumn != null & objReg.Products.Count > dtgProducts.SelectedIndex)
-            //    objReg.Products[dtgProducts.SelectedIndex].Validate = dtgProducts.CurrentColumn.DisplayIndex == 0 || dtgProducts.CurrentColumn.DisplayIndex == 5 ? true : false;
+            if (dtgProducts.CurrentColumn != null & objDoc.StockCont.Count > dtgProducts.SelectedIndex)
+                objDoc.StockCont[dtgProducts.SelectedIndex].Validate = dtgProducts.CurrentColumn.DisplayIndex == 0 || dtgProducts.CurrentColumn.DisplayIndex == 5 ? true : false;
         }
         #endregion
 
         #region dtgProducts_DataGridColumnEdit
         private void dtgProducts_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            //EdlDRO.Ventas.dgWorkOrderProduct obj;
-            //Edl256.edComboBox cbo = dtgProducts.cboEntity;
-            //if (cbo != null)
-            //    obj = new EdlDRO.Ventas.dgWorkOrderProduct() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
-            //else
-            //    obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            //SetDataGridColumnEdit(obj);
+            EdlDRO.dgStockControlProd obj;
+            Edl256.edComboBox cbo = dtgProducts.cboEntity;
+            if (cbo != null)
+                obj = new EdlDRO.dgStockControlProd() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
+            else
+                obj = (EdlDRO.dgStockControlProd)dtgProducts.Items[dtgProducts.SelectedIndex];
+            SetDataGridColumnEdit(obj);
         }
 
-        private void SetDataGridColumnEdit(EdlDRO.Ventas.dgWorkOrderProduct obj)
+        private void SetDataGridColumnEdit(EdlDRO.dgStockControlProd obj)
         {
-            //dtgProducts.Columns[2].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            //dtgProducts.Columns[4].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            //dtgProducts.Columns[5].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            //DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgProducts, dtgProducts.SelectedIndex);
-            //DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, 2);
-            //if (cell != null)
-            //{
-            //    cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
-            //    cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, 4);
-            //    cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
-            //    cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, 5);
-            //    cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
-            //}
+            int ColLot = 2;
+            int ColDep = 7;
+            int ColCan = 8;
+            dtgProducts.Columns[ColLot].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            dtgProducts.Columns[ColDep].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            dtgProducts.Columns[ColCan].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgProducts, dtgProducts.SelectedIndex);
+            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, ColLot);
+            if (cell != null)
+            {
+                cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+                cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, ColDep);
+                cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+                cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, ColCan);
+                cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+            }
         }
         #endregion
     }

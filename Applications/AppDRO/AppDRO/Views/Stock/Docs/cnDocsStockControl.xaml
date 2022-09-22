@@ -54,7 +54,7 @@
                     <dro:ccCboProducts Grid.Row="0" x:Name="ProductID" 
                         cntMargin="0,0,0,0" lblWidth="80"
                         Style="{DynamicResource proProductRepStyle}"/>
-                    <dro:ccCboColdTypes Grid.Row="1" x:Name="ColdType" 
+                    <dro:ccCboColdTypes Grid.Row="1" x:Name="CTempID" 
                         Key="Temperatura:" lblWidth="80" 
                         cntMargin="0,0,0,0"
                         valBinding="true" valWidth="100"

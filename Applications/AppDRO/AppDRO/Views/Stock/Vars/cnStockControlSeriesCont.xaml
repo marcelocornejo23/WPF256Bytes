@@ -18,9 +18,8 @@
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
             Width="860" Height="300"
             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
-            DataGridCellValue="dtgProducts_DataGridCellValue"
             DataGridCellValid="dtgProducts_DataGridCellValid"  
-            DataGridColumnEdit="dtgProducts_DataGridColumnEdit"                               
+            DataGridColumnEdit="dtgProducts_DataGridColumnEdit"                              
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="PRODUCTO" Width="220" IsReadOnly="False">
@@ -58,12 +57,12 @@
                 <DataGridTextColumn Binding="{Binding ExpDate}"
                     Header="VTO" Width="40" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridCheckBoxColumn Header="SER" Width="20"
+                <DataGridCheckBoxColumn Header="SER" Width="20" IsReadOnly="True"
                      Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}"/>
-                <DataGridCheckBoxColumn Header="ACT" Width="20"
+                <DataGridCheckBoxColumn Header="ACT" Width="20" IsReadOnly="True"
                      Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Binding="{Binding StockName}"
-                    Header="STOCK" Width="40" 
+                    Header="STOCK" Width="40" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
                 <cc:dgTemplateColumn Header="DEPOSITO" Width="50" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>

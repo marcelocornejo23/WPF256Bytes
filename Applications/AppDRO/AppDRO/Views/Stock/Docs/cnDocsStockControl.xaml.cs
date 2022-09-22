@@ -60,10 +60,16 @@ namespace AppDRO
                 else
                 {
                     btnSearch.IsEnabled = false;
+                    StockID.IsEnabled = false;
+                    WarehID.IsEnabled = false;
+                    CTempID.IsEnabled = false;
+                    ProductID.IsEnabled = false;
                     BrlDRO.brDocsStockControl oBrl = new BrlDRO.brDocsStockControl();
                     try
                     {
                         oBrl.GetStockControl(objDoc, Wpf256.bcApplication._UserLog);
+                        if (objDoc.StockFalt.Count == 0)
+                            Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRARON PRODUCTOS");
                     }
                     catch (Exception ex)
                     {

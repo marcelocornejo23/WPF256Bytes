@@ -6,23 +6,17 @@ using System.Text;
 namespace EdlDRO
 {
     #region cmStockControl
-    public class cmStockControl : Edl256.cmDocs
+    public class cmStockControl : EdlDRO.cmDocsStock
     {
         public override void Init()
         {
             DocTyp = "SC";
         }
-        private int _stockid;
         private int _warehid;
         private int _productid;
         private string _productname;
         private string _detail;
         private int _ctempid;
-        public int StockID
-        {
-            get { return _stockid; }
-            set { _stockid = value; RaisePropertyChanged("StockID"); }
-        }
         public int WarehID
         {
             get { return _warehid; }
@@ -101,7 +95,9 @@ namespace EdlDRO
         public int QtySto
         {
             get { return _qtysto; }
-            set { _qtysto = value; RaisePropertyChanged("QtySto");
+            set
+            {
+                _qtysto = value; RaisePropertyChanged("QtySto");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
             }
@@ -177,12 +173,20 @@ namespace EdlDRO
             switch (ColumnName)
             {
                 case "ProductID":
-                    if (ProductID == 0)
+                    if (ProductID == 0 & Validate)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "BatchID":
-                    if (BatchID == 0)
+                    if (BatchID == 0 & (ProductID != 0 || Quantity != 0))
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "WarehID":
+                    if (WarehID == 0 & (ProductID != 0 || BatchID != 0))
+                        ErrorMsg = "DEBE ESPECIFICAR EL DEPOSITO";
+                    break;
+                case "Quantity":
+                    if ((Quantity > QtyDisp || Quantity < 1) & ProductID != 0 & Validate)
+                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL AL STOCK DISPONIBLE";
                     break;
             }
             return ErrorMsg;
@@ -222,7 +226,40 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgStockControlResu> StockResu = new Edl256.FullObservableCollection<dgStockControlResu>();
         private void StockCont_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            StockResu.Where(x => x.EntityID == 1).Update(x => x.QtyRes = StockCont.Select(y => y.Quantity).Sum());
+            foreach (dgStockControlProd item in StockCont.Where(x => x.SerialID > 0 & x.Quantity > 0 & !x.IsLocked))
+            {
+                bool IsFoundVto = false;
+                foreach (dgStockControlVtos itev in StockVtos.Where(x => x.ProductID == item.ProductID & x.ExpDate == item.ExpDate))
+                {
+                    IsFoundVto = true;
+                    itev.QtyCon += item.Quantity;
+                }
+                if (!IsFoundVto)
+                {
+                    StockVtos.Add(new dgStockControlVtos
+                    {
+                        ProductID = item.ProductID,
+                        ProdDesc = item.ProdDesc,
+                        ExpDate = item.ExpDate,
+                        QtyCon = item.Quantity
+                    });
+                }
+                bool Incidende = true;
+                dgStockControlProd falt = new dgStockControlProd();
+                foreach (dgStockControlProd itef in StockFalt.Where(x => x.SerialID == item.SerialID))
+                {
+                    Incidende = false;
+                    falt = itef;
+                }
+                if (Incidende)
+                    StockInci.Add(item);
+                else
+                {
+                    StockFalt.Remove(falt);
+                    StockResu.Where(x => x.EntityID == 1).First().QtyRes += item.Quantity;
+                }
+                item.IsLocked = true;
+            }
             RaisePropertyChanged("SubQtyCon");
         }
         public int SubQtyCon

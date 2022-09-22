@@ -17,7 +17,7 @@
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgProducts" Grid.Row="0"
             Width="860" Height="300" 
-            IsReadOnly="True" CanUserAddRows="False"
+            CanUserAddRows="False" cntIsReadOnly="True"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"

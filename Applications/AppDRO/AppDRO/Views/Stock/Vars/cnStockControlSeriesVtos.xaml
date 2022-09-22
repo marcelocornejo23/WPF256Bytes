@@ -22,7 +22,6 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
                     Header="PRODUCTO" Width="162" 
-                    IsReadOnly="True" CanUserAddRows="False"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="VTO" Width="35"
                         CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
