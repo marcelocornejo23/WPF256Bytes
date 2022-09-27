@@ -26,6 +26,7 @@ Begin
 			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 			Left Outer Join [sto].[Transactions] s On s.DocTyp='RV'
+				and a.DocID=s.DocID
 				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
 				and a.SerialID=s.SerialID
 			Where a.DocID=@DocID and a.PackID=0 and a.SerialID=0
@@ -48,6 +49,7 @@ Begin
 			Left Outer Join [pro].[vProdSerials] b On a.SerialID=b.SerialID
 			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
 			Left Outer Join [sto].[Transactions] s On s.DocTyp='RV'
+				and a.DocID=s.DocID
 				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
 				and a.SerialID=s.SerialID
 			Where a.DocID=@DocID and a.SerialID<>0
@@ -70,6 +72,7 @@ Begin
 			Left Outer Join [pro].[vProdPacks] b On a.PackID=b.PackID
 			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
 			Left Outer Join [sto].[Transactions] s On s.DocTyp='RV'
+				and a.DocID=s.DocID
 				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
 				and a.SerialID=s.SerialID
 			Where a.DocID=@DocID and a.PackID<>0

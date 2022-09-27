@@ -12,15 +12,34 @@ namespace EdlDRO
         {
             DocTyp = "SC";
         }
+        private DateTime _docdate;
         private int _warehid;
+        private string _warehname;
         private int _productid;
         private string _productname;
         private string _detail;
         private int _ctempid;
+        private string _ctempname;
+        private string _producto;
+        public string Producto
+        {
+            get { return _producto; }
+            set { _producto = value; RaisePropertyChanged("Producto"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
         public int WarehID
         {
             get { return _warehid; }
             set { _warehid = value; RaisePropertyChanged("WarehID"); }
+        }
+        public string WarehName
+        {
+            get { return _warehname; }
+            set { _warehname = value; RaisePropertyChanged("WarehName"); }
         }
         public int ProductID
         {
@@ -61,6 +80,11 @@ namespace EdlDRO
         {
             get { return _ctempid; }
             set { _ctempid = value; RaisePropertyChanged("CTempID"); }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set { _ctempname = value; RaisePropertyChanged("CTempName"); }
         }
     }
     #endregion
@@ -157,12 +181,24 @@ namespace EdlDRO
     public class dgStockControlProd : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
+        private bool _incidence;
+        private bool _loss;
 
         #region Properties
         public int Quantity
         {
             get { return _quantity; }
             set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        public bool Incidence
+        {
+            get { return _incidence; }
+            set { _incidence = value; RaisePropertyChanged("Incidence"); }
+        }
+        public bool Loss
+        {
+            get { return _loss; }
+            set { _loss = value; RaisePropertyChanged("Loss"); }
         }
         #endregion
 
@@ -321,6 +357,7 @@ namespace EdlDRO
             if (StockVtos != null) StockVtos.Clear();
             if (StockResu != null)
             {
+                StockResu.Clear();
                 StockResu.Add(new dgStockControlResu { EntityID = 1, Description = "SERIES CORRECTAS" });
                 StockResu.Add(new dgStockControlResu { EntityID = 2, Description = "SERIES CON INCIDENCIAS" });
                 StockResu.Add(new dgStockControlResu { EntityID = 3, Description = "SERIES FALTANTES" });

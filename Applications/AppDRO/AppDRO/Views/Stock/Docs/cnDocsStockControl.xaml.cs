@@ -33,7 +33,7 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocStockControl();
-            _oBrl = new BrlDRO.brDocsDestructions();
+            _oBrl = new BrlDRO.brDocsStockControl();
             InitializeComponent();
             objDoc = (EdlDRO.cmDocStockControl)_oEntContext;
         }
@@ -85,10 +85,10 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                BrlDRO.brDocsDestructions oBrl = new BrlDRO.brDocsDestructions();
+                BrlDRO.brDocsStockControl oBrl = new BrlDRO.brDocsStockControl();
                 try
                 {
-                    //oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetail(objDoc, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

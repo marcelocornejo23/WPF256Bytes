@@ -64,11 +64,11 @@
             valWidth="40" cntMargin="197,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyCon" 
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyCon" 
             valWidth="40" cntMargin="237,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyFal" 
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
             valWidth="40" cntMargin="277,0,0,0" 
             txtStringFormatDisabled="0;;#" valBinding="True"
             Style="{DynamicResource LbvDGTotRightStyle}"/>

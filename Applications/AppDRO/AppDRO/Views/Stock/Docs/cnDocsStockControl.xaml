@@ -20,6 +20,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProdDesc" 
+            Key="Producto:" cntTabOrder="4" Visibility="Collapsed" 
+            valWidth="160" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
         <Grid Grid.Row="0" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -51,10 +55,13 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>                    
-                    <dro:ccCboProducts Grid.Row="0" x:Name="ProductID" 
-                        cntMargin="0,0,0,0" lblWidth="80"
-                        Style="{DynamicResource proProductRepStyle}"/>
-                    <dro:ccCboColdTypes Grid.Row="1" x:Name="CTempID" 
+                <dro:ccCboProducts Grid.Row="0" x:Name="ProductID" 
+                    valBinding="True" valWidth="250" 
+                    cntMargin="0,0,0,0" lblWidth="80"
+                    cboIsTargetUpdateEnabled="True"
+                    cboEntityName="Producto" 
+                    Style="{DynamicResource proProductRepStyle}"/>
+                <dro:ccCboColdTypes Grid.Row="1" x:Name="CTempID" 
                         Key="Temperatura:" lblWidth="80" 
                         cntMargin="0,0,0,0"
                         valBinding="true" valWidth="100"
