@@ -174,11 +174,11 @@ Begin
 
 			Insert Into [256DRO].[sal].[DispatchNotes]
 				(InvTypeID,FacTypeID,DocTypeID,DocPto,DocNum,Trans,DocDate,CustomerID,
-					CustInvID,CustPayID,PayTypeID,DaysDue,DaysFin,
+					CustInvID,CustPayID,PayTypeID,DaysDue,
 					CreUser,CreDate,WorkID,AgentID)
 				Select y.InvTypeID,FacTypeID=0,DocTypeID=0,RemPto=2,x.RemNum,Trans=0,
 					x.RemDate,x.LogAgentID,x.LogAgentID,x.LogAgentID,
-					y.PayTypeID,DaysDue=0,DaysFin=0,x.RemUser,x.RemDate,WorkID=0,
+					y.PayTypeID,DaysDue=0,x.RemUser,x.RemDate,WorkID=0,
 					AgentID=isnull((Select Top 1 AgentID From [256DRO].[sal].[AgentsCust]
 						Where CustomerID=x.LogAgentID),0)
 					From OpenXml (@iDoc,@XmlPathProdFav,2) 
@@ -191,6 +191,7 @@ Begin
 					Left Outer Join [256DRO].[sal].[Invoices] y On x.CustomerID=y.CustomerID 
 						and y.TmpNum=x.DocNum
 					Left Outer Join [256DRO].[sal].[DispatchNotes] z On x.RemNum=z.DocNum
+						and z.docpto=2
 					Where x.Doc='FC' and x.RemNum>0 and y.DocID Is Not Null and z.DocID Is Null
 					Group By y.InvTypeID,x.RemPto,x.RemNum,
 						x.RemDate,x.LogAgentID,y.PayTypeID,x.RemUser
@@ -213,7 +214,7 @@ Begin
 						DecPrice int,DiscFinc bit) x
 					Left Outer Join [256DRO].[sal].[Invoices] y On x.CustomerID=y.CustomerID 
 						and y.TmpNum=x.DocNum
-					Left Outer Join [256DRO].[sal].[DispatchNotes] z On x.RemNum=z.DocNum
+					Left Outer Join [256DRO].[sal].[DispatchNotes] z On x.RemNum=z.DocNum and z.DocPto=2
 					Left Outer Join [256DRO].[sal].[InvDesProds] w On y.DocID=w.DocID
 					Where y.DocID Is Not Null and w.DocID Is Null 
 
@@ -280,7 +281,7 @@ Begin
 				(Select a.DisID,b.DocTypeID,b.FacTypeID
 					From [256DRO].[sal].[InvDesProds] a
 					Left Outer Join [256DRO].[sal].[Invoices] b On a.DocID=b.DocID
-					Where a.DisID>0
+					Where a.DisID>0 and b.DocTypeID iS not nulL
 					Group By a.DisID,b.DocTypeID,b.FacTypeID) z
 				Where y.DocID=z.DisID
 
@@ -314,8 +315,7 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
+gO
 
 
 
