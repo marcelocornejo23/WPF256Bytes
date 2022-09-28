@@ -221,8 +221,8 @@ namespace EdlDRO
                         ErrorMsg = "DEBE ESPECIFICAR EL DEPOSITO";
                     break;
                 case "Quantity":
-                    if ((Quantity > QtyDisp || Quantity < 1) & ProductID != 0 & Validate)
-                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL AL STOCK DISPONIBLE";
+                    if (Quantity < 1 & ProductID != 0 & Validate)
+                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO";
                     break;
             }
             return ErrorMsg;

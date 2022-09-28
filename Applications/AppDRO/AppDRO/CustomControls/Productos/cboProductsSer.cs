@@ -31,7 +31,7 @@ namespace AppDRO
             {
                 int SearchSource = 0;
                 EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
-                bool ChkActive = objParent.DocTyp == "PD" || objParent.DocTyp == "ID" ? false : true;
+                bool ChkActive = objParent.DocTyp == "PD" || objParent.DocTyp == "ID" || objParent.DocTyp == "SC" ? false : true;
                 int StockProdID = objParent.StockID;
                 if (objParent.DocTyp == "TR")
                 {
