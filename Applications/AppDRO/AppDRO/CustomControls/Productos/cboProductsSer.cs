@@ -355,4 +355,162 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class dgCboProductsCon : Wpf256.CustomControls.dgComboMul
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboProductsSer));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            ValidPassword = true;
+            BrlDRO.brProductsSer oBrl = new BrlDRO.brProductsSer();
+            try
+            {
+                int SearchSource = 0;
+                EdlDRO.cmDocStockControl objParent = (EdlDRO.cmDocStockControl)ucParent._oEntContext;
+                List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, objParent.StockID, Wpf256.bcApplication._UserLog);
+                if (oEntities.Count == 0)
+                {
+                    EdlDRO.dgProdSerDetail oEntity = new EdlDRO.dgProdSerDetail();
+                    Edl256.InpcHelper.ResetProperties(oEntity);
+                    oEntity.ProductName = "NO REGISTRADO";
+                    oEntity.LabelCode = SearchText;
+                    oEntity.BarCode = SearchText;
+                    oEntity.UnitItem = 1;
+                    AlertMsg = "ESTE PRODUCTO NO SE ENCUENTRA REGISTRADO EN EL SISTEMA";
+                    oEntities.Add(oEntity);
+                }
+                else
+                {
+                    if (oEntities.Count == 1)
+                    {
+                        if (oEntities[0].PackID != 0 || oEntities[0].SerialID != 0)
+                        {
+                            if (objParent.ProductID != 0 & objParent.ProductID != oEntities[0].ProductID)
+                                AlertMsg = oEntities[0].PackID != 0 ? "ESTA PACK" : "ESTA SERIE" +
+                                    " NO COINCIDE CON EL PRODUCTO QUE SE ESTA CONTROLANDO" +
+                                    Environment.NewLine + oEntities[0].LabelGS1;
+                            else
+                            {
+                                if (objParent.StockID != oEntities[0].StockID)
+                                    AlertMsg = oEntities[0].PackID != 0 ? "ESTA PACK" : "ESTA SERIE" +
+                                        " NO COINCIDE CON EL STOCK QUE SE ESTA CONTROLANDO" +
+                                        Environment.NewLine + oEntities[0].LabelGS1;
+                                else
+                                {
+                                    if (objParent.WarehID != oEntities[0].WarehID)
+                                        AlertMsg = oEntities[0].PackID != 0 ? "ESTA PACK" : "ESTA SERIE" +
+                                            " NO COINCIDE CON EL DEPOSITO QUE SE ESTA CONTROLANDO" +
+                                            Environment.NewLine + oEntities[0].LabelGS1;
+                                    else
+                                    {
+                                        if (objParent.CTempID != 0 & objParent.CTempID != oEntities[0].CTempID)
+                                            AlertMsg = oEntities[0].PackID != 0 ? "ESTA PACK" : "ESTA SERIE" +
+                                                " NO COINCIDE CON LA TEMPERATURA QUE SE ESTA CONTROLANDO" +
+                                                Environment.NewLine + oEntities[0].LabelGS1;
+                                        else
+                                        {
+                                            if (!oEntities[0].Active)
+                                                AlertMsg = oEntities[0].PackID != 0 ? "ESTA PACK NO SE ENCUENTRA ACTIVO" : "ESTA SERIE NO SE ENCUENTRA ACTIVA" +
+                                                    Environment.NewLine + oEntities[0].LabelGS1;
+                                        }
+                                    }
+                                }
+                            }
+
+                        }
+                    }
+                }
+                var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.ProductName).ToList();
+                foreach (EdlDRO.dgProdSerDetail oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.ProductID,
+                        IdStr = oEntity.ProductID.ToString(),
+                        Name = oEntity.ProdDesc.ToString(),
+                        Active = oEntity.Active,
+                        ValStr0 = oEntity.ProductID.ToString(),
+                        ValStr1 = oEntity.ProductName.ToString(),
+                        ValStr2 = oEntity.Detail.ToString(),
+                        ValStr3 = oEntity.Batch.ToString(),
+                        ValStr4 = Wpf256.BaseHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
+                        ValStr5 = oEntity.BarCode.ToString(),
+                        ValStr6 = oEntity.Troquel.ToString(),
+                        ValStr7 = oEntity.Gtin.ToString(),
+                        ValStr8 = oEntity.StockName.ToString(),
+                        ValStr9 = oEntity.WarehName.ToString(),
+                        ValStrc = oEntity.TraceCode.ToString(),
+                        ValStrd = oEntity.LabelCode.ToString(),
+                        ValStre = oEntity.LabelPack.ToString(),
+                        ValStrf = oEntity.LabelGS1.ToString(),
+                        ValInt0 = oEntity.PackID,
+                        ValInt1 = oEntity.SerialID,
+                        ValInt2 = oEntity.BatchID,
+                        ValInt3 = oEntity.SerieLength,
+                        ValInt4 = oEntity.StockID,
+                        ValInt5 = oEntity.WarehID,
+                        ValInt6 = oEntity.UnitItem,
+                        ValInt9 = oEntity.QtyDisp,
+                        ValLog0 = oEntity.SNTInf,
+                        ValLog1 = oEntity.Serialized,
+                        ValLog2 = oEntity.Labelled,
+                        ValDte0 = oEntity.VtoDate
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlDRO.dgProdSerDetail obj = (EdlDRO.dgProdSerDetail)dgParent.Items[dgParent.SelectedIndex];
+            obj.ProductID = (int)oEntity.IdInt;
+            obj.ProductName = oEntity.ValStr1;
+            obj.Detail = oEntity.ValStr2;
+            obj.BarCode = oEntity.ValStr5;
+            obj.Troquel = oEntity.ValStr6;
+            obj.Gtin = oEntity.ValStr7;
+            obj.Active = (bool)oEntity.Active;
+            obj.StockName = oEntity.ValStr8;
+            obj.WarehName = oEntity.ValStr9;
+            obj.TraceCode = oEntity.ValStrc;
+            obj.LabelCode = oEntity.ValStrd;
+            obj.LabelPack = oEntity.ValStre;
+            obj.PackID = oEntity.ValInt0;
+            obj.SerialID = oEntity.ValInt1;
+            obj.SerieLength = oEntity.ValInt3;
+            obj.StockID = oEntity.ValInt4;
+            obj.WarehID = oEntity.ValInt5;
+            obj.SNTInf = oEntity.ValLog0;
+            obj.Serialized = oEntity.ValLog1;
+            obj.Labelled = oEntity.ValLog2;
+            obj.QtyDisp = oEntity.ValInt9;
+            obj.UnitItem = oEntity.ValInt6;
+            obj.Batch = oEntity.ValStr3;
+            obj.BatchID = oEntity.ValInt2;
+            obj.VtoDate = oEntity.ValDte0;
+            obj.ExpDate = Wpf256.BaseHelper.ConvertToYYMM(oEntity.ValDte0);
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+    }
 }

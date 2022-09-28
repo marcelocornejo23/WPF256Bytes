@@ -206,24 +206,29 @@ namespace EdlDRO
         public override string CheckColumns(string ColumnName)
         {
             string ErrorMsg = "";
-            switch (ColumnName)
+            if (!string.IsNullOrEmpty(ProductName) && ProductName == "NO REGISTRADO")
+            { }
+            else
             {
-                case "ProductID":
-                    if (ProductID == 0 & Validate)
-                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
-                    break;
-                case "BatchID":
-                    if (BatchID == 0 & (ProductID != 0 || Quantity != 0))
-                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
-                    break;
-                case "WarehID":
-                    if (WarehID == 0 & (ProductID != 0 || BatchID != 0))
-                        ErrorMsg = "DEBE ESPECIFICAR EL DEPOSITO";
-                    break;
-                case "Quantity":
-                    if (Quantity < 1 & ProductID != 0 & Validate)
-                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO";
-                    break;
+                switch (ColumnName)
+                {
+                    case "ProductID":
+                        if (ProductID == 0 & Validate)
+                            ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                        break;
+                    case "BatchID":
+                        if (BatchID == 0 & (ProductID != 0 || Quantity != 0))
+                            ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                        break;
+                    case "WarehID":
+                        if (WarehID == 0 & (ProductID != 0 || BatchID != 0))
+                            ErrorMsg = "DEBE ESPECIFICAR EL DEPOSITO";
+                        break;
+                    case "Quantity":
+                        if (Quantity < 1 & ProductID != 0 & Validate)
+                            ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO";
+                        break;
+                }
             }
             return ErrorMsg;
         }
@@ -235,7 +240,8 @@ namespace EdlDRO
             get
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" +
+                    SerialID.ToString() + "*" + LabelCode.ToString();
             }
         }
         #endregion
@@ -262,13 +268,14 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgStockControlResu> StockResu = new Edl256.FullObservableCollection<dgStockControlResu>();
         private void StockCont_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            foreach (dgStockControlProd item in StockCont.Where(x => x.SerialID > 0 & x.Quantity > 0 & !x.IsLocked))
+            foreach (dgStockControlProd item in StockCont.Where(x => ((x.SerialID > 0 & x.Quantity > 0) || 
+                (!string.IsNullOrEmpty(x.ProductName) && x.ProductName == "NO REGISTRADO")) & !x.IsLocked))
             {
                 bool IsFoundVto = false;
                 foreach (dgStockControlVtos itev in StockVtos.Where(x => x.ProductID == item.ProductID & x.ExpDate == item.ExpDate))
                 {
                     IsFoundVto = true;
-                    itev.QtyCon += item.Quantity;
+                    itev.QtyCon += item.ProductName == "NO REGISTRADO" ? 1 : item.Quantity;
                 }
                 if (!IsFoundVto)
                 {
@@ -277,8 +284,8 @@ namespace EdlDRO
                         ProductID = item.ProductID,
                         ProdDesc = item.ProdDesc,
                         ExpDate = item.ExpDate,
-                        QtyCon = item.Quantity
-                    });
+                        QtyCon = item.ProductName == "NO REGISTRADO" ? 1 : item.Quantity
+                    }); ;
                 }
                 bool Incidende = true;
                 dgStockControlProd falt = new dgStockControlProd();
@@ -295,6 +302,7 @@ namespace EdlDRO
                     StockResu.Where(x => x.EntityID == 1).First().QtyRes += item.Quantity;
                 }
                 item.IsLocked = true;
+                item.Incidence = Incidende;
             }
             RaisePropertyChanged("SubQtyCon");
         }

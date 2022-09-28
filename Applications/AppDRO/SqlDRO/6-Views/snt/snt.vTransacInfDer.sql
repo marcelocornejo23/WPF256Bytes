@@ -9,7 +9,10 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	OperadorID=b.AgentID,Operador=b.AgentName,GLN=b.Gln,CUIT=b.Cuit,
 	EntidadID=b.EntityID,Entidad=b.EntityName,
 	b.RemLet,b.RemPto,b.RemNum,b.InvLet,b.InvPto,b.InvNum,
-	a.SerialID,a.GTIN,a.numero_serial,
+	a.SerialID,a.GTIN,
+	numero_serial=case when substring(tracecode,1,3)='414' then 
+		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) 
+		else SUBSTRING(TraceCode,19,20) end,
 	i.ProductID,ProductName=i.Name,i.Detail,a.lote,a.vencimiento
 	From [snt].[TransacInf] a
 	Left Outer Join [snt].[vReceivings] b On a.DocID=b.DocID

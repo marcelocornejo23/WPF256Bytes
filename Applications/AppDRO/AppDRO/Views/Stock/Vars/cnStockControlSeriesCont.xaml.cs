@@ -76,7 +76,7 @@ namespace AppDRO
         private void dtgProducts_DataGridCellValid(object sender, RoutedEventArgs e)
         {
             if (dtgProducts.CurrentColumn != null & objDoc.StockCont.Count > dtgProducts.SelectedIndex)
-                objDoc.StockCont[dtgProducts.SelectedIndex].Validate = dtgProducts.CurrentColumn.DisplayIndex == 0 || dtgProducts.CurrentColumn.DisplayIndex == 5 ? true : false;
+                objDoc.StockCont[dtgProducts.SelectedIndex].Validate = true;
         }
         #endregion
 

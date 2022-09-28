@@ -237,6 +237,7 @@ namespace Wpf256.CustomControls
 
         private bool IsValueChanged = true;
         public string ValidMsg = "";
+        public string AlertMsg = "";
         private int Index;
         private string SelectedId;
         #endregion
@@ -330,7 +331,13 @@ namespace Wpf256.CustomControls
                 ExecGetList();
                 if (ValidMsg != "")
                 {
-                    CustomControls.TaskDialog.Show("NO SE OBTUVO UN ELEMENTO VALIDO", ValidMsg);
+                    if (ValidPassword)
+                    {
+                        ucParent = ControlsHelper.FindParentcnChildForm(this);
+                        CustomControls.TaskDialog.ShowPassword(ucParent, ValidMsg);
+                    }
+                    else
+                        CustomControls.TaskDialog.Show("NO SE OBTUVO UN ELEMENTO VALIDO", ValidMsg);
                     ValidMsg = "";
                 }
                 GetValueDisplayPath();
@@ -358,9 +365,9 @@ namespace Wpf256.CustomControls
         private void LoadItems(List<Edl256.edComboBox> oItems, bool ctrMaxItemsCollection)
         {
             Items.Clear();
-            if (oItems.Count > 0) 
+            if (oItems.Count > 0)
             {
-                AddHeader(); 
+                AddHeader();
             }
             Index = -1;
             int i = FirstItem;
@@ -593,7 +600,7 @@ namespace Wpf256.CustomControls
             //    txt.CharacterCasing = CharacterCasing.Upper;
             //}
 
-                InSearching = false;
+            InSearching = false;
             GetValueDisplayPath();
             IsDropDownOpen = false;
             if (ucParent == null)
@@ -793,7 +800,7 @@ namespace Wpf256.CustomControls
             if (e.Key == Key.Multiply || e.Key == Key.Subtract)
             {
                 KeyPostSearch = e.Key;
-                AlternativeSearch = e.Key == Key.Multiply ? true: false;
+                AlternativeSearch = e.Key == Key.Multiply ? true : false;
                 AlternativePostSearch = e.Key == Key.Subtract ? true : false;
                 Text = "";
             }
@@ -820,8 +827,8 @@ namespace Wpf256.CustomControls
                                 if (e.Key != System.Windows.Input.Key.Down & e.Key != System.Windows.Input.Key.Up)
                                     IsDropDownOpen = false;
                             }
-                            if ((e.Key == System.Windows.Input.Key.Enter & SearchByNumeric) || 
-                                (((!InSearching & Text.ToString().Trim().Length >= cboMinLengthToSearch) || 
+                            if ((e.Key == System.Windows.Input.Key.Enter & SearchByNumeric) ||
+                                (((!InSearching & Text.ToString().Trim().Length >= cboMinLengthToSearch) ||
                                 Text.ToString().Trim().Length == cboMinLengthToSearch) & HumanKeyPress & !SearchByNumeric))
                             {
                                 int lengthText = Text.ToString().Trim().Length;
@@ -1052,7 +1059,7 @@ namespace Wpf256.CustomControls
         #region OnLostFocus
         private void OnLostFocus(object sender, RoutedEventArgs e)
         {
-            if (SelectedIndex==-1 && cboSelectFirsItem)
+            if (SelectedIndex == -1 && cboSelectFirsItem)
             {
                 SelectedIndex = FirstItem;
             }
@@ -1067,6 +1074,17 @@ namespace Wpf256.CustomControls
             }
             IsDropDownOpened = false;
             dgParent.IsEnabledKeyEnterMoveFocus = true;
+            if (AlertMsg != "")
+            {
+                if (ValidPassword)
+                {
+                    ucParent = ControlsHelper.FindParentcnChildForm(this);
+                    CustomControls.TaskDialog.ShowPassword(ucParent, AlertMsg);
+                }
+                else
+                    CustomControls.TaskDialog.Show("NO SE OBTUVO UN ELEMENTO VALIDO", AlertMsg);
+                AlertMsg = "";
+            }
         }
         #endregion
 
@@ -1132,8 +1150,8 @@ namespace Wpf256.CustomControls
                     if (!cboIsEnabledDoubleClickClearText)
                     {
                         if (SelectedIndex != -1)
-                            {
-                                Edl256.edComboBox oEntity = (Edl256.edComboBox)Items[SelectedIndex];
+                        {
+                            Edl256.edComboBox oEntity = (Edl256.edComboBox)Items[SelectedIndex];
                             Text = oEntity.Name;
                         }
                     }
@@ -1164,9 +1182,9 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region ExecGetList
+        public bool ValidPassword = false;
         private void ExecGetList()
         {
-            string toto = SearchText;
             IsDoubleClickEnabled = true;
             GetList();
             //LO AGREGE PARA CBOWAREHOUSES Y CBOBATCHS

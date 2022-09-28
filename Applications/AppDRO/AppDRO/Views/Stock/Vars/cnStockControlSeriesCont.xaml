@@ -30,7 +30,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <dro:dgCboProductsSer x:Name="cbo" 
+                            <dro:dgCboProductsCon x:Name="cbo" 
                                 Style="{DynamicResource prodgProductSerStyle}"
                                 RaiseValueChanged="ProductID_RaiseValueChanged"/>
                         </DataTemplate>
