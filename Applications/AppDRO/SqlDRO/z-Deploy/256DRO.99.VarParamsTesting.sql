@@ -96,3 +96,32 @@ Select ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncri
 	From srv.ServiceParams
 	Where ParamName='CertificatePath'
 GO
+
+
+--------------------------CERTIFICADO SE CAMBIA EN 256SRV
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Select ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncriptacion,ParamValue))
+	From srv.ServiceParams
+	Where ParamName='CertificatePath'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Update srv.ServiceParams
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'Z:\WSRV\Certificado\DrogBosch2022.pfx')
+	From srv.ServiceParams
+	Where ParamName='CertificatePath'
+GO
+
+--------------------------CERTIFICADO SE CAMBIA EN 256DRO
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Select ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncriptacion,ParamValue))
+	From [gen].[VarParams]
+	Where ParamName='CertificatePath'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Update [gen].[VarParams]
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'Z:\WSRV\Certificado\DrogBosch2022.pfx')
+	From [gen].[VarParams]
+	Where ParamName='CertificatePath'
+GO

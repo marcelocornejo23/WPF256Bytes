@@ -31,7 +31,7 @@ namespace AppDRO
             {
                 int SearchSource = 0;
                 EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
-                bool ChkActive = objParent.DocTyp == "PD" || objParent.DocTyp == "ID" || objParent.DocTyp == "SC" ? false : true;
+                bool ChkActive = objParent.DocTyp == "PD" || objParent.DocTyp == "ID" ? false : true;
                 int StockProdID = objParent.StockID;
                 if (objParent.DocTyp == "TR")
                 {
@@ -360,7 +360,7 @@ namespace AppDRO
     {
         #region RaiseValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(dgCboProductsSer));
+            typeof(RoutedEventHandler), typeof(dgCboProductsCon));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -382,7 +382,20 @@ namespace AppDRO
                 {
                     EdlDRO.dgProdSerDetail oEntity = new EdlDRO.dgProdSerDetail();
                     Edl256.InpcHelper.ResetProperties(oEntity);
-                    oEntity.ProductName = "NO REGISTRADO";
+                    if (SearchText.Length >= 16)
+                    {
+                        //busca el producto por gtin
+                        BrlDRO.brProducts oBiz = new BrlDRO.brProducts();
+                        List<EdlDRO.enProduct> oProducts = oBiz.GetList(0, SearchText.Substring(2, 14), Wpf256.bcApplication._UserLog);
+                        if (oProducts.Count == 1)
+                        {
+                            oEntity.ProductID = oProducts[0].ProductID;
+                            oEntity.ProductName = oProducts[0].Name;
+                            oEntity.Detail = oProducts[0].Detail;
+                        }
+                        else oEntity.ProductName = "NO IDENTIFICADO";
+                    }
+                    else oEntity.ProductName = "NO IDENTIFICADO";
                     oEntity.LabelCode = SearchText;
                     oEntity.BarCode = SearchText;
                     oEntity.UnitItem = 1;

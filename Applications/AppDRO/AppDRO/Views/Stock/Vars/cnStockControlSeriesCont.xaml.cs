@@ -97,18 +97,18 @@ namespace AppDRO
             int ColLot = 2;
             int ColDep = 7;
             int ColCan = 8;
-            dtgProducts.Columns[ColLot].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            dtgProducts.Columns[ColDep].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            dtgProducts.Columns[ColCan].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            dtgProducts.Columns[ColLot].IsReadOnly = true;
+            dtgProducts.Columns[ColDep].IsReadOnly = true;
+            dtgProducts.Columns[ColCan].IsReadOnly = true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgProducts, dtgProducts.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, ColLot);
             if (cell != null)
             {
-                cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+                cell.IsTabStop = dtgProducts.Columns[ColLot].IsReadOnly;
                 cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, ColDep);
-                cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+                cell.IsTabStop = dtgProducts.Columns[ColDep].IsReadOnly;
                 cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, ColCan);
-                cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+                cell.IsTabStop = dtgProducts.Columns[ColCan].IsReadOnly;
             }
         }
         #endregion

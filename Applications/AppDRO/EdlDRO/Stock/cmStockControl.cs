@@ -206,7 +206,7 @@ namespace EdlDRO
         public override string CheckColumns(string ColumnName)
         {
             string ErrorMsg = "";
-            if (!string.IsNullOrEmpty(ProductName) && ProductName == "NO REGISTRADO")
+            if (!Serialized & !String.IsNullOrEmpty(ProductName))
             { }
             else
             {
@@ -268,14 +268,13 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgStockControlResu> StockResu = new Edl256.FullObservableCollection<dgStockControlResu>();
         private void StockCont_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            foreach (dgStockControlProd item in StockCont.Where(x => ((x.SerialID > 0 & x.Quantity > 0) || 
-                (!string.IsNullOrEmpty(x.ProductName) && x.ProductName == "NO REGISTRADO")) & !x.IsLocked))
+            foreach (dgStockControlProd item in StockCont.Where(x => x.Quantity>0 & !x.IsLocked))
             {
                 bool IsFoundVto = false;
                 foreach (dgStockControlVtos itev in StockVtos.Where(x => x.ProductID == item.ProductID & x.ExpDate == item.ExpDate))
                 {
                     IsFoundVto = true;
-                    itev.QtyCon += item.ProductName == "NO REGISTRADO" ? 1 : item.Quantity;
+                    itev.QtyCon += item.Quantity == 0 ? 1 : item.Quantity;
                 }
                 if (!IsFoundVto)
                 {
@@ -284,7 +283,7 @@ namespace EdlDRO
                         ProductID = item.ProductID,
                         ProdDesc = item.ProdDesc,
                         ExpDate = item.ExpDate,
-                        QtyCon = item.ProductName == "NO REGISTRADO" ? 1 : item.Quantity
+                        QtyCon = item.Quantity==0 ? 1 : item.Quantity
                     }); ;
                 }
                 bool Incidende = true;

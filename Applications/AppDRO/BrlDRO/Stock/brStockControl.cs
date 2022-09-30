@@ -150,6 +150,8 @@ namespace BrlDRO
                 }
                 objDoc.StockCont.AddRange(oEntities.Where(x => x.Loss == false).OrderBy(x => x.ProdDesc).ThenBy(x => x.ProductID).
                     ThenBy(x => x.ExpDate).ThenBy(x => x.Batch).ThenBy(x => x.LabelCode));
+                objDoc.StockInci.AddRange(oEntities.Where(x => x.Incidence == true).OrderBy(x => x.ProdDesc).ThenBy(x => x.ProductID).
+                    ThenBy(x => x.ExpDate).ThenBy(x => x.Batch).ThenBy(x => x.LabelCode));
                 objDoc.StockFalt.AddRange(oEntities.Where(x => x.Loss == true).OrderBy(x => x.ProdDesc).ThenBy(x => x.ProductID).
                     ThenBy(x => x.ExpDate).ThenBy(x => x.Batch).ThenBy(x => x.LabelCode));
                 objDoc.StockVtos.AddRange(oEntities.GroupBy(x => new { x.ProductID, x.ProdDesc, x.ExpDate })
@@ -166,8 +168,8 @@ namespace BrlDRO
                     {
                         itev.QtyCon += item.Quantity;
                     }
-                    objDoc.StockResu.Where(x => x.EntityID == 1).First().QtyRes += item.Quantity;
                 }
+                objDoc.StockResu.Where(x => x.EntityID == 1).First().QtyRes += objDoc.StockCont.Where(x=>!x.Incidence).Sum(x=>x.Quantity);
             }
             catch (Exception ex)
             {
