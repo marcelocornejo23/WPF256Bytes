@@ -72,3 +72,18 @@ Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)                                      
 	Values ('WsAfip','FCECBUAlias',EncryptByPassPhrase(@ClaveEncriptacion,'CORNEJO0150506101000'))
 GO
+
+
+--------------------------CERTIFICADO SE CAMBIA EN 256ERP
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Select ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncriptacion,ParamValue))
+	From [gen].[VarParams]
+	Where ParamName='CertificatePath'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Update [gen].[VarParams]
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256Bytes2020\256bytes2022.pfx')
+	From [gen].[VarParams]
+	Where ParamName='CertificatePath'
+GO
