@@ -83,7 +83,7 @@ GO
 
 Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
 Update [gen].[VarParams]
-	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256Bytes2020\256bytes2022.pfx')
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256Bytes2022\256bytes2022.pfx')
 	From [gen].[VarParams]
 	Where ParamName='CertificatePath'
 GO
