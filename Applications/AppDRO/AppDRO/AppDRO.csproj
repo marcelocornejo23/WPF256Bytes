@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>542</ApplicationRevision>
+    <ApplicationRevision>543</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -192,6 +192,12 @@
     </Compile>
     <Compile Include="Reports\Productos\rpProducts.cs">
       <DependentUpon>rpProducts.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Stock\rpStockControl.cs">
+      <DependentUpon>rpStockControl.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -672,6 +678,9 @@
     </Compile>
     <Compile Include="Views\Stock\Regs\wiWorkDestructions.xaml.cs">
       <DependentUpon>wiWorkDestructions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Stock\Reps\cnRepsStockControl.xaml.cs">
+      <DependentUpon>cnRepsStockControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Stock\Vars\cnStockControlSeriesInci.xaml.cs">
       <DependentUpon>cnStockControlSeriesInci.xaml</DependentUpon>
@@ -1437,6 +1446,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Stock\Regs\wiWorkDestructions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Reps\cnRepsStockControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2246,6 +2259,10 @@
     <EmbeddedResource Include="Reports\Stock\rpStockValWgExp.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpStockValWgExp.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Stock\rpStockControl.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockControl.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="Reports\Ventas\dsComRemito.xsc">
       <DependentUpon>dsComRemito.xsd</DependentUpon>

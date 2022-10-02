@@ -377,4 +377,41 @@ namespace EdlDRO
         #endregion
     }
     #endregion
+
+    #region rpStockControl
+    public class rpStockControl : Edl256.cmReps
+    {
+        public int StockID { get; set; }
+        public int WarehID { get; set; }
+        public int LaboratoryID { get; set; }
+        public int ProductID { get; set; }
+        public int CTempID { get; set; }
+    }
+    #endregion
+
+    #region enStockControl
+    public class enStockControl 
+    {
+        public DateTime DocDate { get; set; }
+        public int DocID { get; set; }
+        public int StockID { get; set; }
+        public string StockName { get; set; }
+        public int WarehID { get; set; }
+        public string WarehName { get; set; }
+        public int LaboratoryID { get; set; }
+        public string LaboratoryName { get; set; }
+        public int ProductID { get; set; }
+        public string ProductName { get; set; }
+        public string Detail { get; set; }
+        public int CTempID { get; set; }
+        public string CTempName { get; set; }
+        public int QtySer { get; set; }
+        public int QtyInc { get; set; }
+        public int QtyLos { get; set; }
+        public int QtyCon { get; set; }
+        public int QtyTot { get; set; }
+        public DateTime CreDate { get; set; }
+        public string CreUser { get; set; }
+    }
+    #endregion
 }

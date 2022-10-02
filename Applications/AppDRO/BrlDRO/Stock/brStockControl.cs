@@ -224,5 +224,50 @@ namespace BrlDRO
             }
         }
         #endregion
+
+        #region Report
+        public List<EdlDRO.enStockControl> Report(int Report, int StockID, int WarehID, int CTempID,
+                int ProductID, int LaboratoryID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlDRO.enStockControl> oEntities = new List<EdlDRO.enStockControl>();
+            try
+            {
+                DalDRO.daStockControl oDal = new DalDRO.daStockControl();
+                DataTable dt = oDal.Report(Report, StockID, WarehID, CTempID, ProductID, LaboratoryID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enStockControl oEntity = new EdlDRO.enStockControl();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.StockName = dr["StockName"].ToString().Trim();
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
+                    oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.QtySer = Bdl256.fnHelper.ConvertToInt32(dr["QtySer"]);
+                    oEntity.QtyInc = Bdl256.fnHelper.ConvertToInt32(dr["QtyInc"]);
+                    oEntity.QtyLos = Bdl256.fnHelper.ConvertToInt32(dr["QtyLos"]);
+                    oEntity.QtyCon = Bdl256.fnHelper.ConvertToInt32(dr["QtyCon"]);
+                    oEntity.QtyTot = Bdl256.fnHelper.ConvertToInt32(dr["QtyTot"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }

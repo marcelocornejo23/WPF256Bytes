@@ -268,3 +268,57 @@ Begin
 End
 Return @Flag
 GO
+
+Create Or Alter Procedure [sto].[uspRepStockControl]
+(
+	@Report tinyint,
+	@StockID tinyint,@WarehID tinyint,
+	@CTempID tinyint,@ProductID int,
+	@LaboratoryID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocID,a.DocDate,a.CreUser,a.CreDate,
+			a.StockID,StockName=isnull(c.Name,''),
+			a.WarehID,WarehName=isnull(d.Name,''),
+			CTempID=case when a.CTempID<>0 then a.CTempID else isnull(e.CTempID,0) end,
+			CTempName=isnull(g.Name,''),a.ProductID,
+			ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
+			LaboratoryID=isnull(e.LaboratoryID,0),LaboratoryName=isnull(f.Name,''),
+			QtySer=sum(case when b.SerialID=0 then b.Quantity else 0 end),
+			QtyInc=sum(case when b.SerialID>0 and b.Incidence=1 then b.Quantity else 0 end),
+			QtyLos=sum(case when b.Loss=1 then b.Quantity else 0 end),
+			QtyCon=sum(case when b.SerialID>0 and b.Incidence=0 and b.Loss=0 then b.Quantity else 0 end),
+			QtyTot=sum(b.Quantity)
+		From [sto].[StockControl] a
+		Left Outer Join [sto].[StockControlDetail] b On a.DocID=b.DocID
+		Left Outer Join [sto].[Stocks] c On case when b.StockID=0 then a.StockID else b.StockID end=c.StockID
+		Left Outer Join [sto].[WareHouses] d On case when b.WarehID=0 then a.WarehID else b.WarehID end=d.WareHID
+		Left Outer Join [pro].[Products] e On a.ProductID=e.ProductID
+		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID
+		Left Outer Join [pro].[ConservationTemps] g On g.CTempID=
+			case when a.CTempID<>0 then a.CTempID else isnull(e.CTempID,0) end
+		Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+			and (@StockID=0 or @StockID=a.StockID)
+			and (@WarehID=0 or @WarehID=a.WarehID)
+			and (@CTempID=0 or @CTempID=a.CTempID)
+			and (@ProductID=0 or @ProductID=a.ProductID)
+			and (@LaboratoryID=0 or @LaboratoryID=a.CTempID)
+		Group By a.DocID,a.DocDate,a.CreUser,a.CreDate,
+			a.StockID,a.WarehID,a.CTempID,a.ProductID,
+			c.Name,d.Name,e.Name,e.Detail,e.CTempID,e.LaboratoryID,f.Name,g.Name
+		Having (@Report=0 or sum(case when b.Incidence=1 then b.Quantity else 0 end)+
+			sum(case when b.Loss=1 then b.Quantity else 0 end)>0)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+
