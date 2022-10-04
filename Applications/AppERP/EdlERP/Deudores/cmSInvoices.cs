@@ -455,6 +455,8 @@ namespace EdlERP.Deudores
                 return _amount - Math.Round(_amount * _discfinc / 100, 2);
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string Cai
         {
             get { return _cai; }

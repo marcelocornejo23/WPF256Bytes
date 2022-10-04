@@ -118,63 +118,58 @@ namespace AppDRO
             {
                 #region Series Activas
                 case 0:
-                    if (objRep.ProductID == 0)
-                        MsgRep = "NO HA SELECCIONADO EL PRODUCTO";
-                    else
+                    List<EdlDRO.rpStockSerialAct> oCol0 = oBiz.RepStockSerialsAct(objRep.ProductID, objRep.BatchID,
+                    objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID, objRep.PTypeID,
+                    objRep.CTempID, objRep.GroupID, Wpf256.bcApplication._UserLog);
+                    var SortedList0 = oCol0.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
+                        ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                    switch (objRep.Orders)
                     {
-                        List<EdlDRO.rpStockSerialAct> oCol0 = oBiz.RepStockSerialsAct(objRep.ProductID, objRep.BatchID,
-                        objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID, objRep.PTypeID,
-                        objRep.CTempID, objRep.GroupID, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
-                            ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                        case 1:
+                            SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.LaboratoryName).
+                                ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
+                                ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                            break;
+                        case 2:
+                            SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.DrugName).
+                                ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
+                                ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                            break;
+                        case 3:
+                            SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.PTypeName).
+                                ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
+                                ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                            break;
+                        case 4:
+                            SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.CTempName).
+                                ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
+                                ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                            break;
+                    }
+                    Reports.Stock.dsRepStocks.dtStockSerialsActDataTable dt0 = new Reports.Stock.dsRepStocks.dtStockSerialsActDataTable();
+                    foreach (EdlDRO.rpStockSerialAct oEnt in SortedList0)
+                    {
+                        string Grupo = oEnt.StockName.Trim() + " ";
                         switch (objRep.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.LaboratoryName).
-                                    ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
-                                    ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                                Grupo += oEnt.LaboratoryName;
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.DrugName).
-                                    ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
-                                    ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                                Grupo += oEnt.DrugName;
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.PTypeName).
-                                    ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
-                                    ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                                Grupo += oEnt.PTypeName;
                                 break;
                             case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.CTempName).
-                                    ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
-                                    ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
+                                Grupo += oEnt.CTempName;
                                 break;
                         }
-                        Reports.Stock.dsRepStocks.dtStockSerialsActDataTable dt0 = new Reports.Stock.dsRepStocks.dtStockSerialsActDataTable();
-                        foreach (EdlDRO.rpStockSerialAct oEnt in SortedList0)
-                        {
-                            string Grupo = oEnt.StockName.Trim() + " ";
-                            switch (objRep.Orders)
-                            {
-                                case 1:
-                                    Grupo += oEnt.LaboratoryName;
-                                    break;
-                                case 2:
-                                    Grupo += oEnt.DrugName;
-                                    break;
-                                case 3:
-                                    Grupo += oEnt.PTypeName;
-                                    break;
-                                case 4:
-                                    Grupo += oEnt.CTempName;
-                                    break;
-                            }
-                            dt0.AdddtStockSerialsActRow(oEnt.StockName, Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
-                                oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.VtoDate,
-                                oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, oEnt.UnitItem, Grupo);
-                        }
-                        FormRep.BuildReport(new Reports.Stock.rpStockSerialsAct(), dt0, oCF);
+                        dt0.AdddtStockSerialsActRow(oEnt.StockName, Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
+                            oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.VtoDate,
+                            oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, oEnt.UnitItem, Grupo);
                     }
+                    FormRep.BuildReport(new Reports.Stock.rpStockSerialsAct(), dt0, oCF);
                     break;
                 #endregion
                 #region Trazabiliad por Serie

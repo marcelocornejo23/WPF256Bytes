@@ -95,6 +95,7 @@ namespace BrlDRO
                     oEntity.VacationsDateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateEnd"]);
                     oEntity.ExcepCompras = Bdl256.fnHelper.ConvertToBoolean(dr["ExcepCompras"]);
                     oEntity.ExcepVentas = Bdl256.fnHelper.ConvertToBoolean(dr["ExcepVentas"]);
+                    oEntity.ExcepDevVtas = Bdl256.fnHelper.ConvertToBoolean(dr["ExcepDevVtas"]);
                     oEntity.Compras = Bdl256.fnHelper.ConvertToBoolean(dr["Compras"]);
                     oEntity.Ventas = Bdl256.fnHelper.ConvertToBoolean(dr["Ventas"]);
                     oEntity.SNTDateAlta = Bdl256.fnHelper.ConvertToDateTime(dr["SNTDateAlta"]);
@@ -161,6 +162,7 @@ namespace BrlDRO
                     oEntity.VacationsDateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateEnd"]);
                     oEntity.ExcepCompras = Bdl256.fnHelper.ConvertToBoolean(dr["ExcepCompras"]);
                     oEntity.ExcepVentas = Bdl256.fnHelper.ConvertToBoolean(dr["ExcepVentas"]);
+                    oEntity.ExcepDevVtas = Bdl256.fnHelper.ConvertToBoolean(dr["ExcepDevVtas"]);
                     oEntity.Compras = Bdl256.fnHelper.ConvertToBoolean(dr["Compras"]);
                     oEntity.Ventas = Bdl256.fnHelper.ConvertToBoolean(dr["Ventas"]);
                     oEntity.SNTDateAlta = Bdl256.fnHelper.ConvertToDateTime(dr["SNTDateAlta"]);
@@ -306,6 +308,7 @@ namespace BrlDRO
                     oEntity.Vacations = Bdl256.fnHelper.ConvertToBoolean(dr["Vacations"]);
                     oEntity.VacationsDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateIni"]);
                     oEntity.VacationsDateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateEnd"]);
+                    oEntity.ExcepDevVtas = Bdl256.fnHelper.ConvertToBoolean(dr["ExcepDevVtas"]);
                 }
             }
             catch (Exception ex)

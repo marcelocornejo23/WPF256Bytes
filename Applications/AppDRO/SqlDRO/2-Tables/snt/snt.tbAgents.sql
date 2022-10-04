@@ -28,6 +28,7 @@ CREATE TABLE [snt].[Agents](
 	[Note] [gen].[Note] NOT NULL,
 	[ExcepVentas] [bit] NOT NULL Default(0),
 	[ExcepCompras] [bit] NOT NULL Default(0),
+	[ExcepDevVtas] [bit] NOT NULL Default(0),
 	[SNTDateAlta] [date] NULL,
 	[SNTDateModi] [date] NULL,
 	[SNTDateBaja] [date] NULL,

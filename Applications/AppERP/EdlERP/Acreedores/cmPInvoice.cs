@@ -455,6 +455,8 @@ namespace EdlERP.Acreedores
             get { return _purchaseorder; }
             set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string Cai
         {
             get { return _cai; }

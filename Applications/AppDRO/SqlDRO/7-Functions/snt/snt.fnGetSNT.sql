@@ -24,12 +24,16 @@ Return
 		Left Outer Join [snt].[TransacInf] x On a.DocTyp=x.Doc
 			and a.DocTypID=x.DocID and a.SerialID=x.SerialID
 			and x.State<>'A'
+		Left Outer Join [snt].[TransacAnn] y On a.DocTyp=y.Doc
+			and a.DocTypID=y.DocID and a.SerialID=y.SerialID
+			and y.AnnTransNum>0 and y.ErrMsg=''
 		Where a.UpdDate>=@DateIni and a.UpdDate<DATEADD(dd,1,@DateEnd)
 			and a.DocTyp=@Doc
 			and a.SerialID>0
 			and a.SNTInf=1
 			and a.TransNum=0 
 			and x.DocID is null
+			and y.DocID is null -- NUNCA TRANSMITE SERIES ANULADAS
 )
 GO
 

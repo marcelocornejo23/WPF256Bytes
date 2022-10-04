@@ -67,7 +67,6 @@ As
 			and f.ATypeSID=4 and f.ATypeTID=e.ATypeID
 GO
 
-
 Create Or Alter View [snt].[vSDevolutions]
 As
 	Select a.DocID,a.DocDate,a.StockID,a.WorkID,b.SerialID,
@@ -90,11 +89,9 @@ As
 		Left Outer Join [sal].[vDevOrders] f On b.OrdID=f.DocID
 		Left Outer Join [snt].[vEvents] z On a.EventTypeID=z.EventTypeID
 			and z.ATypeTID=4 and z.ATypeSID=e.ATypeID
-		Group By a.DocID,a.DocDate,a.StockID,a.WorkID,
-			f.DevLet,f.DevPto,f.DevNum,
-			c.CustomerID,d.Name,c.AgentID,e.Name,e.ATypeID,
-			e.Gln,e.Cuit,z.EventID,z.EventName,z.EventType
+		Where f.SNTCancel=0
 GO
+
 
 Create Or Alter View [snt].[vDestructions]
 As

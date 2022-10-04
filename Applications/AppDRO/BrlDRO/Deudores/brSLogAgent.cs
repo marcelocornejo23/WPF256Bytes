@@ -75,6 +75,7 @@ namespace BrlDRO
                     oEntity.AgentPostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.ExcepVentas = Bdl256.fnHelper.ConvertToBool(dr["ExcepVentas"]);
+                    oEntity.ExcepDevVtas = Bdl256.fnHelper.ConvertToBool(dr["ExcepDevVtas"]);
                     oEntities.Add(oEntity);
                 }
             }

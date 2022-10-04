@@ -124,6 +124,9 @@ Begin
 							Left Outer Join [pro].[Batchs] z On x.ProductID=z.ProductID
 								and x.Batch=z.Batch and x.ExpDate=z.ExpDate
 								and z.Active=1
+							Left Outer Join [pur].[ReceivingsDetail] y On x.IngID=y.DocID
+								and x.ProductID=y.ProductID and z.BatchID=y.BatchID
+							Where y.DocID is null
 				End
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Select a.CreDate,a.DocTyp,a.DocID,
@@ -207,6 +210,9 @@ Begin
 							Left Outer Join [pro].[Batchs] z On x.ProductID=z.ProductID
 								and x.Batch=z.Batch and x.ExpDate=z.ExpDate
 								and z.Active=1
+							Left Outer Join [sto].[InventoriesDetail] y On x.IngID=y.DocID
+								and x.ProductID=y.ProductID and z.BatchID=y.BatchID
+							Where y.DocID is null
 				End
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Select a.CreDate,a.DocTyp,a.DocID,
@@ -250,6 +256,7 @@ Begin
 		Begin Transaction
 			Delete [pur].[ReceivingsDetail]
 				Where DocID=@DocID and ProductID=@ProductID and BatchID=@BatchID
+					and QtyIng+QtyRet=0 and Controlled=0
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -282,6 +289,7 @@ Begin
 		Begin Transaction
 			Delete [sto].[InventoriesDetail]
 				Where DocID=@DocID and ProductID=@ProductID and BatchID=@BatchID
+					and QtyIng+QtyRet=0 and Controlled=0
 		Commit Transaction
 	End Try
 	Begin Catch

@@ -99,6 +99,7 @@ namespace AppDRO
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            objDoc.SNTCancel = AgentID.oEntity.ExcepDevVtas;
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
         }
         #endregion
@@ -204,15 +205,16 @@ namespace AppDRO
                             break;
                         }
                     }
+                    if (objDoc.InTransit != null && (bool)objDoc.InTransit)
+                    {
+                        objDoc.SNTCancel = true;
+                        Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
+                            "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT DEBIDO A QUE LOS PRODUCTOS SE ENCUENTRAN EN EL TRANSPORTE";
+                    }
                     if (objDoc.SNTCancel!=null && (bool)objDoc.SNTCancel)
                     {
                         Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") + 
                             "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT";
-                    }
-                    if (objDoc.InTransit != null && (bool)objDoc.InTransit)
-                    {
-                        Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
-                            "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT DEBIDO A QUE LOS PRODUCTOS SE ENCUENTRAN EN EL TRANSPORTE";
                     }
                     if (!String.IsNullOrEmpty(Msg))
                     {

@@ -338,7 +338,7 @@ Begin
 			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
 			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
 				and b.DocID=z.DocID and a.SerialID=z.SerialID
-			Where z.SerialID is null
+			Where z.SerialID is null and b.DocID is not null
 			Group By a.DocTyp,a.DocTypID,a.SerialID
 
 		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
@@ -354,7 +354,7 @@ Begin
 			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
 				and b.DocID=z.DocID and a.SerialID=z.SerialID
 				and z.CreDate=@CreDate and z.CreUser=@UserLog
-			Where z.SerialID is not null
+			Where z.SerialID is not null and b.DocID is not null
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

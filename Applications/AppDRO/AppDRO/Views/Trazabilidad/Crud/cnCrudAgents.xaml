@@ -35,6 +35,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="AgentID" 
                         cntTabOrder="1"
@@ -72,83 +73,87 @@
                     <cc:ccLblCheckBox Grid.Row="5" x:Name="ExcepVentas" 
                         Key="Excepcion Ventas:" lblWidth="100"
                         cntMargin="305,0,0,0" valBinding="True"
-                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="ExcepDevVtas" 
+                        Key="No Traza Devoluciones de Venta:" lblWidth="200"
+                        cntMargin="205,0,0,0" valBinding="True"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
 
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressStreet" 
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="AddressStreet" 
                         cntTabOrder="5"
                         valBinding="true" cntIsRequired="True"
                         Style="{DynamicResource genAddressStreetStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressNumber" 
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="AddressNumber" 
                         cntMargin="280,0,10,0"
                         cntTabOrder="6"
                         valBinding="true" 
                         Style="{DynamicResource genAddressNumberStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressFloor" 
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="AddressFloor" 
                         cntMargin="375,0,10,0"
                         cntTabOrder="7"
                         valBinding="true" 
                         Style="{DynamicResource genAddressFloorStyle}"/>
-                    <erp:ccCboCities Grid.Row="7" x:Name="CityID" 
+                    <erp:ccCboCities Grid.Row="8" x:Name="CityID" 
                         cntTabOrder="9"
                         valBinding="true" 
                         cntIsRequired="true"
                         cntIsGridQuery="true"       
                         Style="{DynamicResource genCities1Style}"/>
-                    <cc:ccLblMaskedTextBox Grid.Row="7" x:Name="AddressPostalCode" 
+                    <cc:ccLblMaskedTextBox Grid.Row="8" x:Name="AddressPostalCode" 
                         cntMargin="345,0,10,0"
                         cntTabOrder="8"
                         valBinding="true" 
                         Style="{DynamicResource genPostalCode2Style}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="Email" 
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="Email" 
                         cntTabOrder="10"
                         valBinding="true" 
                         Style="{DynamicResource genEmailStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="Phone" 
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="Phone" 
                         cntTabOrder="11"
                         valBinding="true" 
                         Style="{DynamicResource genPhoneStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="Fax" 
+                    <cc:ccLblTextBox Grid.Row="11" x:Name="Fax" 
                         Key="Fax:"
                         cntTabOrder="12"
                         valBinding="true" 
                         Style="{DynamicResource genPhoneStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="11" x:Name="Contact" 
+                    <cc:ccLblTextBox Grid.Row="12" x:Name="Contact" 
                         Key="Contacto:" 
                         cntTabOrder="13"
                         valWidth="320" 
                         valBinding="True"   
                         txtMaxLength="200"
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="12" x:Name="Schedule" 
+                    <cc:ccLblTextBox Grid.Row="13" x:Name="Schedule" 
                         Key="Horario Comercial:" cntTabOrder="14"
                         valWidth="320" valBinding="True"
                         txtMaxLength="200" 
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="13" x:Name="Vacations" 
+                    <cc:ccLblCheckBox Grid.Row="14" x:Name="Vacations" 
                         cntTabOrder="15" Key="Vacaciones:" 
                         valBinding="True"     
                         Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="13" x:Name="VacationsDateIni" 
+                    <cc:ccLblDatePicker Grid.Row="14" x:Name="VacationsDateIni" 
                         Key="Desde:" lblWidth="50" cntMargin="120,0,0,0"
                         cntTabOrder="16" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="13" x:Name="VacationsDateEnd" 
+                    <cc:ccLblDatePicker Grid.Row="14" x:Name="VacationsDateEnd" 
                         Key="Hasta:" lblWidth="50" cntMargin="250,0,0,0"
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateAlta" 
+                    <cc:ccLblDatePicker Grid.Row="15" x:Name="SNTDateAlta" 
                         Key="Fecha de Alta:" lblWidth="100"
                         valBinding="True" 
                         Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateModi" 
+                    <cc:ccLblDatePicker Grid.Row="15" x:Name="SNTDateModi" 
                         Key="Modi:" lblWidth="40" cntMargin="190,0,0,0"
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="14" x:Name="SNTDateBaja" 
+                    <cc:ccLblDatePicker Grid.Row="15" x:Name="SNTDateBaja" 
                         Key="Baja:" lblWidth="40" cntMargin="305,0,0,0"
                         cntTabOrder="17" valBinding="True"
                         Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="15" x:Name="Note" 
+                    <cc:ccLblTextBox Grid.Row="16" x:Name="Note" 
                         cntTabOrder="18" 
                         valBinding="true" 
                         Style="{DynamicResource genNoteStyle}"/>                    

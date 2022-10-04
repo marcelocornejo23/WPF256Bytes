@@ -27,6 +27,7 @@ namespace EdlDRO
         public bool Vacations { get; set; }
         public bool ExcepCompras { get; set; }
         public bool ExcepVentas { get; set; }
+        public bool ExcepDevVtas { get; set; }
     }
     #endregion
 
@@ -71,6 +72,7 @@ namespace EdlDRO
         private DateTime _sntdatebaja;
         private bool? _excepcompras;
         private bool? _excepventas;
+        private bool? _excepdevvtas;
         private bool? _compras;
         private bool? _ventas;
         #endregion
@@ -333,6 +335,11 @@ namespace EdlDRO
         {
             get { return _excepventas; }
             set { _excepventas = value; RaisePropertyChanged("ExcepVentas"); }
+        }
+        public bool? ExcepDevVtas
+        {
+            get { return _excepdevvtas; }
+            set { _excepdevvtas = value; RaisePropertyChanged("ExcepDevVtas"); }
         }
         public bool? Compras
         {

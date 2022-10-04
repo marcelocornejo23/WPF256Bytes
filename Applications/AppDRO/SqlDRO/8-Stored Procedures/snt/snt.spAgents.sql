@@ -71,7 +71,8 @@ Begin
 				a.PostalCode,a.CityID,a.CityName,a.CityPostalCode,
 				a.ProvCode,a.ProvinceName,a.IvaID,a.IvaName,a.Cuit,
 				a.Vacations,a.VacationsDateIni,a.VacationsDateEnd,
-				a.ExcepCompras,a.ExcepVentas,a.Compras,a.Ventas,
+				a.ExcepCompras,a.ExcepVentas,a.ExcepDevVtas,
+				a.Compras,a.Ventas,
 				a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja
 				From [snt].[vAgents] a
 				Where a.SNTDateBaja>=@DateIni and a.SNTDateBaja<dateadd(dd,1,@DateEnd)
@@ -85,7 +86,8 @@ Begin
 				a.PostalCode,a.CityID,a.CityName,a.CityPostalCode,
 				a.ProvCode,a.ProvinceName,a.IvaID,a.IvaName,a.Cuit,
 				a.Vacations,a.VacationsDateIni,a.VacationsDateEnd,
-				a.ExcepCompras,a.ExcepVentas,a.Compras,a.Ventas,
+				a.ExcepCompras,a.ExcepVentas,a.ExcepDevVtas,
+				a.Compras,a.Ventas,
 				a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja
 				From [snt].[vAgents] a
 				Where case when @Filter=0 and a.Active=1 then 1
@@ -122,7 +124,7 @@ Begin
 		Set @SearchByID=IsNumeric(@SearchText)
 		If @SearchByID=0
 			Select a.AgentID,a.Name,a.Active,a.Address,a.AddressNote,
-				a.ProvCode,a.CityName,a.ATypeName,a.Vacations,
+				a.ProvCode,a.CityName,a.ATypeName,a.Vacations,a.ExcepDevVtas,
 				PostalCode=case when a.PostalCode='' then a.CityPostalCode
 					else a.PostalCode end,a.Cuit,a.GLN,a.Phone,a.Schedule
 				From [snt].[vAgents] a
@@ -132,7 +134,7 @@ Begin
 			Begin
 				If Len(@SearchText)<6
 					Select a.AgentID,a.Name,a.Active,a.Address,a.AddressNote,
-						a.ProvCode,a.CityName,a.ATypeName,a.Vacations,
+						a.ProvCode,a.CityName,a.ATypeName,a.Vacations,a.ExcepDevVtas,
 						PostalCode=case when a.PostalCode='' then a.CityPostalCode
 							else a.PostalCode end,a.Cuit,a.GLN,a.Phone,a.Schedule
 						From [snt].[vAgents] a
@@ -140,7 +142,7 @@ Begin
 							and a.Enabled=1
 				Else
 					Select a.AgentID,a.Name,a.Active,a.Address,a.AddressNote,
-						a.ProvCode,a.CityName,a.ATypeName,a.Vacations,
+						a.ProvCode,a.CityName,a.ATypeName,a.Vacations,a.ExcepDevVtas,
 						PostalCode=case when a.PostalCode='' then a.CityPostalCode
 							else a.PostalCode end,a.Cuit,a.GLN,a.Phone,a.Schedule
 						From [snt].[vAgents] a
@@ -173,7 +175,7 @@ Begin
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			glnactive,vacations,vacationsdateini,vacationsdateend,
-			excepcompras,excepventas,compras,ventas,
+			excepcompras,excepventas,excepdevvtas,compras,ventas,
 			sntdatealta,sntdatemodi,sntdatebaja,atypename,ivaname,
 			note,upduser,upddate,creuser,credate'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -211,14 +213,14 @@ Begin
 					AddressStreet,AddressNumber,AddressFloor,AddressNote,
 					CityID,PostalCode,Email,Phone,Fax,Contact,Schedule,
 					Note,VacationsDateIni,VacationsDateEnd,
-					ExcepCompras,ExcepVentas,SNTDateAlta,
-					SNTDateBaja,SNTDateModi,CreUser)
+					ExcepCompras,ExcepVentas,ExcepDevVtas,
+					SNTDateAlta,SNTDateBaja,SNTDateModi,CreUser)
 				Select Name,Active,AdmDoc,ATypeID,Gln,TaxName,Cuit,IvaID,
 					AddressStreet,AddressNumber,AddressFloor,AddressNote,
 					CityID,PostalCode,Email,Phone,Fax,Contact,Schedule,
 					Note,VacationsDateIni,VacationsDateEnd,
-					ExcepCompras,ExcepVentas,SNTDateAlta,
-					SNTDateBaja,SNTDateModi,@UserLog
+					ExcepCompras,ExcepVentas,ExcepDevVtas,
+					SNTDateAlta,SNTDateBaja,SNTDateModi,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						ATypeID tinyint,Gln char(13),
@@ -229,7 +231,7 @@ Begin
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
-						ExcepCompras bit,ExcepVentas bit,
+						ExcepCompras bit,ExcepVentas bit,ExcepDevVtas bit,
 						VacationsDateIni date,VacationsDateEnd date,
 						SNTDateAlta date,SNTDateModi date,SNTDateBaja date)
 			Declare @EntityID int=(Select Scope_Identity())
@@ -280,6 +282,7 @@ Begin
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
 					Note=x.Note,Schedule=x.Schedule,
 					ExcepCompras=x.ExcepCompras,ExcepVentas=x.ExcepVentas,
+					ExcepDevVtas=x.ExcepDevVtas,
 					SNTDateAlta=x.SNTDateAlta,SNTDateModi=x.SNTDateModi,
 					SNTDateBaja=x.SNTDateBaja,VacationsDateIni=x.VacationsDateIni,
 					VacationsDateEnd=x.VacationsDateEnd,
@@ -295,7 +298,7 @@ Begin
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
-						ExcepCompras bit,ExcepVentas bit,
+						ExcepCompras bit,ExcepVentas bit,ExcepDevVtas bit,
 						VacationsDateIni date,VacationsDateEnd date,
 						SNTDateAlta date,SNTDateModi date,SNTDateBaja date) x
 				Where a.AgentID=x.AgentID	

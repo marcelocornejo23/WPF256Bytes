@@ -59,6 +59,7 @@ Begin
 				Where y.Doc=z.Doc and y.DocID=z.DocID 
 					and y.SerialID=z.SerialID 
 					and y.CreDate=z.CreDate
+					and @ProcType<>'C'
 			If @ProcType='R'
 				Exec [snt].[uspUpdTransacInf] @XmlPath,@XmlCollection,@UserLog
 			Else
@@ -66,7 +67,8 @@ Begin
 					If @ProcType='C'
 						Update [snt].[TransacInf]
 							Set TransNum=ErrTransNum,ErrMsg='',
-								CreDate=ErrTransDate,CreUser=@UserLog
+								CreDate=ErrTransDate,CreUser=@UserLog,
+								UpdDate=getdate(),UpdUser=@UserLog
 							From [snt].[TransacInf] y,
 							(Select Doc=x.Doc,DocID=x.DocID,
 								SerialID=x.SerialID,CreDate=x.CreDate,

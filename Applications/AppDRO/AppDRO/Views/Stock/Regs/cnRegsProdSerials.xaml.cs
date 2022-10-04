@@ -539,6 +539,17 @@ namespace AppDRO
                                 }
                             }
                         }
+                        if (!Flag)
+                        {
+                            //SE AGREGA LA SERIE AL UNICO INGRESO QUE SE CARGO
+                            //Y QUE YA ESTABA COMPLETO
+                            EdlDRO.dgSerReceiving item=objReg.Receivings[0];
+                            obj.DocTyp = item.DocTyp;
+                            obj.DocID = item.DocID;
+                            obj.Retained = true;
+                            item.QtyRet += obj.Quantity;
+                            Flag = true;
+                        }
                         objReg.PackCount++;
                     }
                     obj.IsInvalid = String.IsNullOrEmpty(MsgValid) ? false : true;
@@ -564,7 +575,7 @@ namespace AppDRO
                     ProcPack();
                     setpack = true;
                 }
-                if (objReg.SumQtyRem > 0 & objReg.SumQtyFal == 0)
+                if (objReg.SumQtyRem > 0 & objReg.SumQtyFal == 0 & !objReg.AddIngreso)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
                     if (setpack)
