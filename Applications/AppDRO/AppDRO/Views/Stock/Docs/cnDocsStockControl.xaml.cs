@@ -28,6 +28,7 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(ndf);
             ndf.StockID = 1;
             ndf.WarehID = 5;
+            ndf.DocDate = DateTime.Now;
             _oNewContext = ndf;
             EdlDRO.cmDocStockControl def = new EdlDRO.cmDocStockControl();
             Edl256.InpcHelper.ResetProperties(def);

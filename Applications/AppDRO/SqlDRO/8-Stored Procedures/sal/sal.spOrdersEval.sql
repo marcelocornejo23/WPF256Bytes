@@ -329,7 +329,7 @@ Begin
 		--If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCar] @Keys,@ShipDate,@UserLog,@SisCauseID Output
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCon] @Keys,@UserLog,@SisCauseID Output
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacSnt] @Keys,@UserLog,@SisCauseID Output
-		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacRep] @Keys,@UserLog,@SisCauseID Output
+		--If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacRep] @Keys,@UserLog,@SisCauseID Output
 	End Try
 	Begin Catch
 		Set @SisCauseID=0
