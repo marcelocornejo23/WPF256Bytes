@@ -40,7 +40,7 @@ namespace Bdl256
             if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
                                 || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
             {
-                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"] == "true")
+                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true")
                 {
                     sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"];
                 }
@@ -67,9 +67,20 @@ namespace Bdl256
             string sqlconstr = "";
             if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
                                 || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
-                sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVtesting"];
+            {
+                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true")
+                {
+                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVconnvpn"];
+                }
+                else
+                {
+                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVtesting"];
+                }
+            }
             else
+            {
                 sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVconstring"];
+            }
             return sqlconstr;
         }
         #endregion
