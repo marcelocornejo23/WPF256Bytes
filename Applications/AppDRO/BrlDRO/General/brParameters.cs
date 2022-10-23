@@ -36,6 +36,10 @@ namespace BrlDRO
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dp["PrintPreview"]);
                     oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dp["SendEMail"]);
+                    oEntity.RevLet = dp["RevLet"].ToString().Trim();
+                    oEntity.RevPto = Bdl256.fnHelper.ConvertToInt32(dp["RevPto"]);
+                    oEntity.FavLet = dp["FavLet"].ToString().Trim();
+                    oEntity.FavPto = Bdl256.fnHelper.ConvertToInt32(dp["FavPto"]);
                 }
             }
             catch (Exception ex)

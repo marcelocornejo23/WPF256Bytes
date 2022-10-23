@@ -8,6 +8,7 @@ Create Or Alter Procedure [sto].[uspGetParameters]
 	@Condition varchar(200)
 )
 As
+--EXEC [sto].[uspGetParameters] 'PD'
 Begin
 	Select a.SRVFileName,a.SRVFilePath,a.SntDateIni,
 		PrintFormName=isnull(z.PrintFormName,'GENERAL'),
@@ -19,8 +20,14 @@ Begin
 		PrintAfterInsert=isnull(z.PrintAfterInsert,0),
 		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),
 		PrintPreview=isnull(z.PrintPreview,0),
-		SendEMail=isnull(z.SendEMail,0)
+		SendEMail=isnull(z.SendEMail,0),
+		RevLet=x.DocLet,RevPto=x.DocPto,
+		FavLet=y.DocLet,FavPto=y.DocPto
 		From [dbo].[Parameters] a
+		Left Outer Join [gen].[DocNums] x On x.DocTyp='RV'
+			and x.DocPto=2
+		Left Outer Join [gen].[DocNums] y On y.DocTyp='FV'
+			and y.DocLet='C' and y.DocPto=3 and y.Doc='FC'
 		Left Outer Join [gen].[AppDocs] z On z.DocTyp=@Condition
 		Where a.ParameterID=1
 End	

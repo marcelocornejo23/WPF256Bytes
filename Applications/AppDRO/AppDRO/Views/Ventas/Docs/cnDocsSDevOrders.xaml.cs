@@ -22,6 +22,10 @@ namespace AppDRO
         private int _rowheightmin = 20;
         private int _rowheightmax = 200;
         private EdlDRO.Ventas.cmDocDevOrder objDoc;
+        private string _revlet = "R";
+        private int _revpto = 0;
+        private string _favlet = "C";
+        private int _favpto = 0;
         public cnDocsSDevOrders()
         {
             _IsCnDocs = true;
@@ -31,10 +35,16 @@ namespace AppDRO
             ndf.DocDate = DateTime.Now;
             ndf.Priority = 3;
             ndf.StockID = 1;
+            ndf.DevLet = "R";
+            ndf.DevPto = 2;
+            ndf.DevDoc = "RV";
             _oNewContext = ndf;
             EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            def.DevLet = "R";
+            def.DevPto = 2;
+            def.DevDoc = "RV";
             _oEntContext = new EdlDRO.Ventas.cmDocDevOrder();
             _oBrl = new BrlDRO.Ventas.brDocsDevOrders();
             InitializeComponent();
@@ -50,6 +60,12 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("PD");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
+            _revlet = par.RevLet;
+            _revpto = par.RevPto;
+            _favlet = par.FavLet;
+            _favpto = par.FavPto;
+            objDoc.DevLet = _revlet;
+            objDoc.DevPto = _revpto;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 dtgPGroup.CanUserAddRows = true;
@@ -82,6 +98,25 @@ namespace AppDRO
         }
         #endregion
 
+        #region SetSearch   /*por defecto busca pendiente*/
+        public override void SetSearch()
+        {
+            objDoc.StdID = " ";
+        }
+        #endregion
+
+        #region SetQuery    /*si la busqueda tiene id resetea el estado*/
+        public override void SetQuery()
+        {
+            objDoc.DevLet = objDoc.DocID != 0 || objDoc.DevNum == 0 ? "" : objDoc.DevLet;
+            objDoc.DevPto = objDoc.DocID != 0 || objDoc.DevNum == 0 ? 0 : objDoc.DevPto;
+            objDoc.StdID = objDoc.DocID != 0 || 
+                objDoc.CreDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
+                objDoc.DevNum != 0 ? objDoc.StdID = "" : objDoc.StdID;
+            objDoc.DevDoc = "";
+        }
+        #endregion
+
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
@@ -101,6 +136,14 @@ namespace AppDRO
         {
             objDoc.SNTCancel = AgentID.oEntity.ExcepDevVtas;
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
+        }
+        #endregion
+
+        #region DevDoc_HandlerValueChanged
+        private void DevDoc_HandlerValueChanged(object sender, RoutedEventArgs e)
+        {
+            objDoc.DevLet = objDoc.DevDoc == "AN" ? "X" : objDoc.DevDoc == "RV" ? _revlet : _favlet;
+            objDoc.DevPto = objDoc.DevDoc == "AN" ? 0 : objDoc.DevDoc == "RV" ? _revpto : _favpto;
         }
         #endregion
 
@@ -211,9 +254,9 @@ namespace AppDRO
                         Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
                             "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT DEBIDO A QUE LOS PRODUCTOS SE ENCUENTRAN EN EL TRANSPORTE";
                     }
-                    if (objDoc.SNTCancel!=null && (bool)objDoc.SNTCancel)
+                    if (objDoc.SNTCancel != null && (bool)objDoc.SNTCancel)
                     {
-                        Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") + 
+                        Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
                             "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT";
                     }
                     if (!String.IsNullOrEmpty(Msg))

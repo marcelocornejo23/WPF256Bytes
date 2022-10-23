@@ -109,6 +109,8 @@ namespace AppDRO
             }
             else
             {
+                objDoc.AgentID = objDoc.CustomerID == 0 ? 0 : objDoc.AgentID;
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
             UpdStages();
@@ -135,6 +137,7 @@ namespace AppDRO
                 objDoc.SPersonID = 0;
             }
             FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
+            objDoc.AgentID = objDoc.CustomerID == 0 ? 0 : objDoc.AgentID;
             AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
             UpdateTaxes();
         }

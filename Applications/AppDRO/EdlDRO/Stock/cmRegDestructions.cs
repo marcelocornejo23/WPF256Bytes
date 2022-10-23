@@ -992,15 +992,15 @@ namespace EdlDRO
             {
                 switch (item.EventTypeID)
                 {
-                    case 5:
+                    case 7:
                         if (PriDev == 0 || item.Priority < PriDev)
                             PriDev = item.Priority;
                         break;
-                    case 18:
+                    case 22:
                         if (PriVto == 0 || item.Priority < PriVto)
                             PriVto = item.Priority;
                         break;
-                    case 20:
+                    case 23:
                         if (PriPro == 0 || item.Priority < PriPro)
                             PriPro = item.Priority;
                         break;

@@ -26,38 +26,7 @@ namespace EdlDRO.Ventas
         }
 
         #region Properties
-        private int _workid;
-        private int _disid;
-        private int _eventtypeid;
-        private string _eventtypename;
-        private int _warehid;
         private DateTime _docdate;
-
-        public int WorkID
-        {
-            get { return _workid; }
-            set { _workid = value; RaisePropertyChanged("WorkID"); }
-        }
-        public int DisID
-        {
-            get { return _disid; }
-            set { _disid = value; RaisePropertyChanged("DisID"); }
-        }
-        public int EventTypeID
-        {
-            get { return _eventtypeid; }
-            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
-        }
-        public string EventTypeName
-        {
-            get { return _eventtypename; }
-            set { _eventtypename = value; RaisePropertyChanged("EventTypeName"); }
-        }
-        public int WarehID
-        {
-            get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WarehID"); }
-        }
         public DateTime DocDate
         {
             get { return _docdate; }
@@ -137,62 +106,84 @@ namespace EdlDRO.Ventas
             get { return _agentname; }
             set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
-        private string _agentcuit;
-        public string AgentCuit
-        {
-            get { return _agentcuit; }
-            set { _agentcuit = value; RaisePropertyChanged("AgentCuit"); }
-        }
+        #endregion
 
-        private string _agentgln;
-        public string AgentGln
+        #region DevDoc
+        private int _ordid;
+        private string _devlet;
+        private string _devdoc;
+        private bool? _devfce;
+        private int _devpto;
+        private int _devnum;
+        public int OrdID
         {
-            get { return _agentgln; }
-            set { _agentgln = value; RaisePropertyChanged("AgentGln"); }
+            get { return _ordid; }
+            set { _ordid = value; RaisePropertyChanged("OrdID"); }
         }
-        private string _agenttypename;
-        public string AgentTypeName
+        public string DevLet
         {
-            get { return _agenttypename; }
-            set { _agenttypename = value; RaisePropertyChanged("AgentTypeName"); }
+            get { return _devlet; }
+            set
+            {
+                _devlet = value;
+                if (String.IsNullOrEmpty(_devdoc) & !String.IsNullOrEmpty(_devlet))
+                {
+                    switch (_devlet)
+                    {
+                        case "R":
+                            _devdoc = "RV";
+                            break;
+                        case "X":
+                            _devdoc = "AN";
+                            break;
+                        default:
+                            _devdoc = "FC";
+                            break;
+                    }
+                }
+                RaisePropertyChanged("DevLet");
+                RaisePropertyChanged("DevDoc");
+            }
         }
-        private string _agentaddress;
-        public string AgentAddress
+        public string DevDoc
         {
-            get { return _agentaddress; }
-            set { _agentaddress = value; RaisePropertyChanged("AgentAddress"); }
+            get { return _devdoc; }
+            set
+            {
+                _devdoc = value;
+                if (String.IsNullOrEmpty(_devlet) & !String.IsNullOrEmpty(_devdoc))
+                {
+                    switch (_devdoc)
+                    {
+                        case "RV":
+                            _devlet = "R";
+                            break;
+                        case "AN":
+                            _devlet = "X";
+                            break;
+                        default:
+                            _devlet = "C";
+                            break;
+                    }
+                }
+                RaisePropertyChanged("DevDoc");
+                RaisePropertyChanged("DevLet");
+            }
         }
-        private string _agentaddressnote;
-        public string AgentAddressNote
+        public bool? DevFCE
         {
-            get { return _agentaddressnote; }
-            set { _agentaddressnote = value; RaisePropertyChanged("AgentAddressNote"); }
+            get { return _devfce; }
+            set { _devfce = value; RaisePropertyChanged("DevFCE"); }
         }
-        private string _agentcityname;
-        public string AgentCityName
+        public int DevPto
         {
-            get { return _agentcityname; }
-            set { _agentcityname = value; RaisePropertyChanged("AgentCityName"); }
+            get { return _devpto; }
+            set { _devpto = value; RaisePropertyChanged("DevPto"); }
         }
-
-        private string _agentprovcode;
-        public string AgentProvCode
+        public int DevNum
         {
-            get { return _agentprovcode; }
-            set { _agentprovcode = value; RaisePropertyChanged("AgentProvCode"); }
-        }
-
-        private string _agentpostalcode;
-        public string AgentPostalCode
-        {
-            get { return _agentpostalcode; }
-            set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
-        }
-        private int _carrierid;
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+            get { return _devnum; }
+            set { _devnum = value; RaisePropertyChanged("DevNum"); }
         }
         #endregion
     }
@@ -201,20 +192,76 @@ namespace EdlDRO.Ventas
     #region dgDevolutionDetail
     public class dgDevolutionDetail : EdlDRO.dgProdSerDetail
     {
-        public int EventTypeID;
-        private int _quantity;
-        private int _ordid;
+        private int _qtying;
+        private int _qtyrev;
+        private int _qtydes;
+        private int _qtyrdv;
 
         #region Properties
-        public int Quantity
+        public int QtyIng
         {
-            get { return _quantity; }
-            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+            get { return _qtying; }
+            set
+            {
+                _qtying = value;
+                RaisePropertyChanged("QtyIng");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
+            }
         }
-        public int OrdID
+        public int QtyRev
         {
-            get { return _ordid; }
-            set { _ordid = value; RaisePropertyChanged("OrdID"); }
+            get { return _qtyrev; }
+            set
+            {
+                _qtyrev = value;
+                RaisePropertyChanged("QtyRev");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyDes
+        {
+            get { return _qtydes; }
+            set
+            {
+                _qtydes = value;
+                RaisePropertyChanged("QtyDes");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyRdv
+        {
+            get { return _qtyrdv; }
+            set
+            {
+                _qtyrdv = value;
+                RaisePropertyChanged("QtyRdv");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyDis
+        {
+            get
+            {
+                int RetVal = QtyIng - QtyRev - QtyDes - QtyRdv;
+                return RetVal;
+            }
+        }
+
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (QtyIng > 0 & QtyDis < QtyIng)
+                {
+                    if (QtyIng > 0 & QtyDis == 0) retval = "red"; else retval = "yellow";
+                }
+                return retval;
+            }
         }
         #endregion
 
@@ -232,9 +279,17 @@ namespace EdlDRO.Ventas
                     if (BatchID == 0 & ProductID != 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
-                case "Quantity":
-                    if ((Quantity > QtyDisp || Quantity < 1) & ProductID != 0)
-                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL AL STOCK DISPONIBLE";
+                case "QtyRev":
+                    if ((QtyDis < 0 || QtyRev < 0) & ProductID != 0)
+                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL A LAS UNIDADES DISPONIBLE";
+                    break;
+                case "QtyDes":
+                    if ((QtyDis < 0 || QtyDes < 0) & ProductID != 0)
+                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL A LAS UNIDADES DISPONIBLE";
+                    break;
+                case "QtyRdv":
+                    if ((QtyDis < 0 || QtyRdv < 0) & ProductID != 0)
+                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL A LAS UNIDADES DISPONIBLE";
                     break;
             }
             return ErrorMsg;
@@ -246,7 +301,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return OrdID.ToString() + "*" + PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
                     BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
@@ -266,88 +321,31 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevolutionDetail> Detail = new Edl256.FullObservableCollection<dgDevolutionDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            if (DocID != 0)
-            {
-                Pgroup.Clear();
-                Pgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode })
-                        .Select(y => new dgDevolutionDetail
-                        {
-                            DocID = y.First().DocID,
-                            ProductID = y.First().ProductID,
-                            ProductName = y.First().ProductName,
-                            Detail = y.First().Detail,
-                            BarCode = y.First().BarCode,
-                            Quantity = y.Sum(z => z.Quantity)
-                        }).ToList());
-                for (int i = 0; i < Pgroup.Count; i++)
-                {
-                    Pgroup[i].Item = i + 1;
-                }
-                Lgroup.Clear();
-                Lgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode, x.Batch, x.VtoDate })
-                        .Select(y => new dgDevolutionDetail
-                        {
-                            DocID = y.First().DocID,
-                            ProductID = y.First().ProductID,
-                            ProductName = y.First().ProductName,
-                            Detail = y.First().Detail,
-                            BarCode = y.First().BarCode,
-                            Batch = y.First().Batch,
-                            VtoDate = y.First().VtoDate,
-                            Quantity = y.Sum(z => z.Quantity)
-                        }).ToList());
-                for (int i = 0; i < Lgroup.Count; i++)
-                {
-                    Lgroup[i].Item = i + 1;
-                }
-            }
-            RaisePropertyChanged("SumQuantity");
-            RaisePropertyChanged("SupQuantity");
-            RaisePropertyChanged("SulQuantity");
-            RaisePropertyChanged("FlagSnt");
+            RaisePropertyChanged("SumQtyIng");
+            RaisePropertyChanged("SumQtyDis");
+            RaisePropertyChanged("SumQtyRev");
+            RaisePropertyChanged("SumQtyDes");
+            RaisePropertyChanged("SumQtyRdv");
         }
-        public int SumQuantity
+        public int SumQtyIng
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+            get { return Detail.Select(x => x.QtyIng).Sum(); }
         }
-        public string FlagSnt
+        public int SumQtyDis
         {
-            get
-            {
-                string retval = "";
-                int totser = Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum();
-                int totinf = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.SNTInf).Select(x => x.Quantity).Sum();
-                int tottra = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.TransNum > 0).Select(x => x.Quantity).Sum();
-                if (totser > 0)
-                {
-                    if (totinf == 0)
-                        retval = "l";
-                    else
-                    {
-                        if (tottra == 0)
-                            retval = "r";
-                        else
-                            retval = totinf > tottra ? "y" : "g";
-                    }
-                }
-                return retval;
-            }
+            get { return Detail.Select(x => x.QtyDis).Sum(); }
         }
-        #endregion
-
-        #region Pgroup
-        public Edl256.FullObservableCollection<dgDevolutionDetail> Pgroup = new Edl256.FullObservableCollection<dgDevolutionDetail>();
-        public int SupQuantity
+        public int SumQtyRev
         {
-            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+            get { return Detail.Select(x => x.QtyRev).Sum(); }
         }
-        #endregion
-
-        #region Lgroup
-        public Edl256.FullObservableCollection<dgDevolutionDetail> Lgroup = new Edl256.FullObservableCollection<dgDevolutionDetail>();
-        public int SulQuantity
+        public int SumQtyDes
         {
-            get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+            get { return Detail.Select(x => x.QtyDes).Sum(); }
+        }
+        public int SumQtyRdv
+        {
+            get { return Detail.Select(x => x.QtyRdv).Sum(); }
         }
         #endregion
 
@@ -355,8 +353,6 @@ namespace EdlDRO.Ventas
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
-            if (Pgroup != null) Pgroup.Clear();
-            if (Lgroup != null) Lgroup.Clear();
         }
         #endregion
 

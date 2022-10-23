@@ -1102,15 +1102,15 @@ namespace EdlDRO.Ventas
             {
                 switch (item.EventTypeID)
                 {
-                    case 5:
+                    case 6:
                         if (PriDev == 0 || item.Priority < PriDev)
                             PriDev = item.Priority;
                         break;
-                    case 18:
+                    case 19:
                         if (PriVto == 0 || item.Priority < PriVto)
                             PriVto = item.Priority;
                         break;
-                    case 20:
+                    case 21:
                         if (PriPro == 0 || item.Priority < PriPro)
                             PriPro = item.Priority;
                         break;

@@ -195,6 +195,7 @@ namespace BrlDRO
                 objReg.WorkOrders.AddRange(oEntities.OrderBy(x => x.WorkID == WorkID ? 0 : 1).ThenBy(x => x.WorkID).ToList());
                 if (oEntities.Count > 0)
                 {
+                    objReg.Package.PackID = 0;
                     objReg.StopFacturas = StopFacturas;
                     objReg.WorkID = objReg.WorkOrders[0].WorkID;
                     objReg.InvTypeID = objReg.WorkOrders[0].InvTypeID;

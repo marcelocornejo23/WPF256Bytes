@@ -146,6 +146,7 @@
                     cntTabOrder="4" valBinding="True"
                     cntMargin="125,0,0,0" valWidth="120"
                     cntIsRequired="True" cntIsGridQuery="True"
+                    HandlerValueChanged="DevDoc_HandlerValueChanged"
                     Style="{DynamicResource genDocsStyle}"/>
                 <cc:ccLblCheckBox Grid.Row="1" x:Name="DevFCE" 
                     Key="FacCred:" valBinding="True"  

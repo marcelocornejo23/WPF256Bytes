@@ -28,7 +28,7 @@ Create Or Alter Trigger [snt].[fuTransacInf] On [snt].[TransacInf] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		If Update(State)
+		If Update(State) or Update(ErrMsg)
 			Begin	
 				Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 				Declare @WRetDevID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev') -- DEV.VTA
