@@ -360,7 +360,7 @@ namespace Wpf256
         #endregion
 
         #region QueryShow
-        private void QueryShow(int ItemCount)
+        public void QueryShow(int ItemCount)
         {
             if (_oGrdCollection.Count > 0)
             {

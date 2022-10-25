@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -51,6 +52,13 @@ namespace AppDRO
             dtgDetail.ItemsSource = objDoc.Detail;
         }
 
+        #region InitCtrls
+        public override void InitCtrls()
+        {
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Insert ? true : false;
+        }
+        #endregion
+
         #region GetParameters
         public override void GetParameters()
         {
@@ -91,11 +99,6 @@ namespace AppDRO
             SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             objDoc.Entity = oCustomer;
-            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
-            if ((FormAction != Wpf256.Forms.Action.Insert & FormAction != Wpf256.Forms.Action.Update) || objDoc.CustomerID == 0)
-            {
-                objDoc.AgentID = 0;
-            }
             AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
         }
         #endregion
@@ -103,37 +106,33 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            BrlDRO.Ventas.brDocsDevOrders oBrl = new BrlDRO.Ventas.brDocsDevOrders();
+            BrlDRO.Ventas.brDocsDevolutions oBrl = new BrlDRO.Ventas.brDocsDevolutions();
             try
             {
-                //oBrl.GetDevOrdersDoc(objDoc, SerialID, Wpf256.bcApplication._UserLog);
-                //if (objDoc.DevID == 0)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN COMPROBANTE");
-                //}
-                //else
-                //{
-                //    foreach (AppERP.ccCboDocCustomers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboDocCustomers>(EntityID))
-                //    {
-                //        ctrl.UpdList(objDoc.CustomerID);
-                //    }
-                //    AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
-                //    CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
-                //    EntityID.SetCtrEnabled(objDoc.DevLet == "X" ? true : false);
-                //    AgentID.IsEnabled = objDoc.DevLet == "X" ? true : false;
-                //    CarrierID.IsEnabled = objDoc.DevLet == "X" ? true : false;
-                //    StockID.IsEnabled = false;
-                //    DevLet.IsEnabled = false;
-                //    DevDoc.IsEnabled = false;
-                //    DevFCE.IsEnabled = false;
-                //    DevPto.IsEnabled = false;
-                //    DevNum.IsEnabled = false;
-                //    dtgPGroup.CanUserAddRows = false;
-                //    dtgPGroup.CanUserDeleteRows = false;
-                //    dtgPGroup.Columns[0].IsReadOnly = true;
-                //    dtgPGroup.Columns[7].IsReadOnly = false;
-                //    btnSearch.IsEnabled = false;
-                //}
+                int ItemCount = oBrl.GetDevolutionsDoc(objDoc, _oEntCollection, Wpf256.bcApplication._UserLog);
+                if (ItemCount == 0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUNA DEVOLUCION PENDIENTE DE CONTROL");
+                }
+                else
+                {
+                    foreach (AppERP.ccCboDocCustomers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboDocCustomers>(EntityID))
+                    {
+                        ctrl.UpdList(objDoc.CustomerID);
+                    }
+                    AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+                    EntityID.IsEnabled = false;
+                    AgentID.IsEnabled = false;
+                    StockID.IsEnabled = false;
+                    DevLet.IsEnabled = false;
+                    DevDoc.IsEnabled = false;
+                    DevFCE.IsEnabled = false;
+                    DevPto.IsEnabled = false;
+                    DevNum.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                    _oEntCollection = Wpf256.InpcHelper.SortObj(_oEntCollection, cntQueryOrder);
+                    QueryShow(ItemCount);
+                }
             }
             catch (Exception exCmd)
             {
@@ -166,72 +165,114 @@ namespace AppDRO
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }
-        }
-        #endregion
-
-        #region dtgDetail_RaiseValueChanged
-        private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Ventas.dgDevolutionDetail objDet = (EdlDRO.Ventas.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            objDet.StockID = objDoc.StockID;
-            //objDet.Quantity = objDet.UnitItem;
-        }
-
-        private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Ventas.dgDevolutionDetail objDet = (EdlDRO.Ventas.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            if (objDet.BatchID == 0)
-            {
-                objDet.WarehID = 0;
-                objDet.WarehName = "";
-                //objDet.Quantity = 0;
-            }
-        }
-        private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Ventas.dgDevolutionDetail objDet = (EdlDRO.Ventas.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            if (objDet.WarehID == 0)
-            {
-                //objDet.Quantity = 0;
-            }
-        }
-        #endregion
-
-        #region dtgDetail_DataGridCellValid
-        private void dtgDetail_DataGridCellValid(object sender, RoutedEventArgs e)
-        {
-            if (dtgDetail.CurrentColumn != null & objDoc.Detail.Count > dtgDetail.SelectedIndex)
-                objDoc.Detail[dtgDetail.SelectedIndex].Validate = dtgDetail.CurrentColumn.DisplayIndex == 1 || dtgDetail.CurrentColumn.DisplayIndex == 7 ? true : false;
-        }
-        #endregion
-
-        #region dtgDetail_DataGridColumnEdit
-        private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Ventas.dgDevolutionDetail objDet;
-            Edl256.edComboBox cbo = dtgDetail.cboEntity;
-            if (cbo != null)
-                objDet = new EdlDRO.Ventas.dgDevolutionDetail() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
             else
-                objDet = (EdlDRO.Ventas.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            SetDataGridColumnEdit(objDet);
-        }
-
-        private void SetDataGridColumnEdit(EdlDRO.Ventas.dgDevolutionDetail objDet)
-        {
-            dtgDetail.Columns[4].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
-            dtgDetail.Columns[6].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
-            dtgDetail.Columns[7].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
-            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
-            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            if (cell != null)
             {
-                cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
-                cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 6);
-                cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
-                cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 7);
-                cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
+                if (objDoc.IngID != 0 & objDoc.OrdID != 0)
+                {
+                    BrlDRO.Ventas.brDocsDevolutions oBrl = new BrlDRO.Ventas.brDocsDevolutions();
+                    try
+                    {
+                        oBrl.GetDetailDoc(objDoc.Detail, objDoc.IngID, objDoc.OrdID, Wpf256.bcApplication._UserLog);
+                    }
+                    catch (Exception exCmd)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                    }
+                }
             }
+        }
+        #endregion
+
+        #region dtgDetail_Click
+        private bool IsDetailClick = false;
+        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgDetail_Click(true, e);
+        }
+        private void dtgDetail_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgDetail_Click(false, e);
+        }
+        private void dtgDetail_Click(bool IsLeftClick, MouseButtonEventArgs e)
+        {
+            IsDetailClick = true;
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridCell)
+            {
+                DataGridCell cell = dep as DataGridCell;
+                int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
+                switch (cell.Column.Header.ToString())
+                {
+                    case "CAN.REV":
+                        objDoc.Detail[IndexRow].QtyRev = IsLeftClick ? 0 : objDoc.Detail[IndexRow].QtyIng;
+                        break;
+                    case "CAN.DES":
+                        objDoc.Detail[IndexRow].QtyDes = IsLeftClick ? 0 : objDoc.Detail[IndexRow].QtyIng;
+                        break;
+                    case "CAN.REC":
+                        objDoc.Detail[IndexRow].QtyRdv = IsLeftClick ? 0 : objDoc.Detail[IndexRow].QtyIng;
+                        break;
+                }
+                objDoc.SetSum();
+            }
+        }
+        #endregion
+
+        #region ItemSave
+        public override bool ItemSave(int Index)
+        {
+            Boolean Flag = false;
+            if (ValidSave())
+            {
+                try
+                {
+                    Edl256.enDocParams oPar = (Edl256.enDocParams)_oParameters;
+                    if (FormAction == Wpf256.Forms.Action.Insert)
+                    {
+                        _AddRetVal = _oBrl.AddData(_oEntContext, bcApplication._UserLog);
+                        if (_AddRetVal != null)
+                        {
+                            AfterAddItem();
+                        }
+                        Type type = _oEntContext.GetType();
+                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        _oEntCollection.Add(obj);
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterInsert)
+                        {
+                            ItemPrint(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
+                                ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                    }
+                    else
+                    {
+                        int Result = _oBrl.UpdData(_oEntContext, bcApplication._UserLog);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        AfterUpdItem();
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterUpdate)
+                        {
+                            ItemPrint(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
+                                ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                    }
+                    Flag = true;
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE GRABACION", exCmd);
+                }
+            }
+            return Flag;
         }
         #endregion
         public override void Debug()

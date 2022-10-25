@@ -55,6 +55,7 @@ namespace Wpf256
                         foreach (cnChildToolBar cnc in ControlsHelper.FindLogicalChildren<cnChildToolBar>(dpParent))
                         {
                             cnChild = cnc;
+                            cnChild.FormAction = Wpf256.Forms.Action.Init;
                             break;
                         }
                     }
@@ -76,8 +77,6 @@ namespace Wpf256
             SetBtnVisible();
             SetBtnEnabled(Forms.Action.Init);
             SetCtrEnabled(Forms.Action.Init, false);
-
-
         }
         #endregion
 
@@ -453,9 +452,16 @@ namespace Wpf256
                 switch (tbBtnName)
                 {
                     case "tbQueryForm":
-                        cnChild.FormAction = Wpf256.Forms.Action.Init;
-                        Flag = cnChild.ItemShow(_ItemIndex);
-                        SetBtnEnabled(cnChild.FormAction);
+                        if (cnChild.FormAction != Wpf256.Forms.Action.Insert)
+                        {
+                            cnChild.FormAction = Wpf256.Forms.Action.Init;
+                            Flag = cnChild.ItemShow(_ItemIndex);
+                            SetBtnEnabled(cnChild.FormAction);
+                        }
+                        else
+                        {
+                            Flag = cnChild.ItemShow(_ItemIndex);
+                        }
                         break;
                     case "tbFirst":
                         cnChild.FormAction = Wpf256.Forms.Action.Init;

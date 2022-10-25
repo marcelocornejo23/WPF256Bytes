@@ -66,6 +66,7 @@ CREATE TABLE [sal].[DevReceivingsDetail](
 	[SNTInf] [bit] NOT NULL default(0),
 	[AlertMsg] [gen].[Note],
 	[Note] [gen].[Note],
+	[StdID] [gen].[StdID],
  CONSTRAINT [PK_sal.DevReceivingsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [OrdID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

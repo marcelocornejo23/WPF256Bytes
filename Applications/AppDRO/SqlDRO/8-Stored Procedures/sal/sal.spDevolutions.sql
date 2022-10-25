@@ -63,21 +63,22 @@ Begin
 				From [sal].[DevolutionsDetail] y,
 				(Select PackID=x.PackID,ProductID=x.ProductID,
 					BatchID=x.BatchID,SerialID=x.SerialID,
-					QtyDis=x.QtyDis,QtyRev=x.QtyRev,
-					QtyDes=x.QtyDes,QtyRdv=x.QtyRdv
+					QtyDis=x.QtyIng-x.QtyRev-x.QtyDes-x.QtyRdv,
+					QtyRev=x.QtyRev,QtyDes=x.QtyDes,QtyRdv=x.QtyRdv
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (PackID int,ProductID int,BatchID int,SerialID int,
-						QtyDis int,QtyRev int,QtyDes int,QtyRdv int) x) z
+						QtyIng int,QtyRev int,QtyDes int,QtyRdv int) x) z
 				Where y.DocID=@DocID 
 					and y.PackID=z.PackID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID and y.SerialID=z.SerialID
 			Insert Into [sal].[DevolutionsDetail]
 				(DocID,PackID,ProductID,BatchID,SerialID,QtyDis,QtyRev,QtyDes,QtyRdv)
 				Select @DocID,x.PackID,x.ProductID,x.BatchID,x.SerialID,
-					x.QtyDis,x.QtyRev,x.QtyDes,x.QtyRdv
+					QtyDis=x.QtyIng-x.QtyRev-x.QtyDes-x.QtyRdv,
+					x.QtyRev,x.QtyDes,x.QtyRdv
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (PackID int,ProductID int,BatchID int,SerialID int,
-						QtyDis int,QtyRev int,QtyDes int,QtyRdv int) x
+						QtyIng int,QtyRev int,QtyDes int,QtyRdv int) x
 					Left Outer Join [sal].[DevolutionsDetail] y On @DocID=y.DocID
 						and x.PackID=y.PackID
 						and x.ProductID=y.ProductID 
@@ -118,10 +119,10 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sal].[Devolutions]
-				(OrdID,DocDate,StockID,CustomerID,Note,CreUser)
-				Select OrdID,DocDate,StockID,CustomerID,Note,@UserLog
+				(IngID,OrdID,DocDate,StockID,CustomerID,Note,CreUser)
+				Select IngID,OrdID,DocDate,StockID,CustomerID,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (OrdID int,DocDate datetime,StockID int,
+					With (IngID int,OrdID int,DocDate datetime,StockID int,
 						CustomerID int,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())	
 			Set @RetVal=Convert(char(12),@DocID)
@@ -160,13 +161,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[Devolutions]
-				Set OrdID=x.OrdID,DocDate=x.DocDate,StockID=x.StockID,
+				Set IngID=x.IngID,OrdID=x.OrdID,DocDate=x.DocDate,StockID=x.StockID,
 					CustomerID=x.CustomerID,
 					StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Devolutions] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,OrdID int,DocDate datetime,
+					With (DocID int,IngID int,OrdID int,DocDate datetime,
 						StockID int,CustomerID int,
 						Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
@@ -288,3 +289,84 @@ End
 Return @Flag
 GO
 
+Create or Alter View [sal].[vDocDevReceivings]
+As
+	Select IngID=a.DocID,a.DocDate,a.StockID,b.StdID,b.OrdID,
+		c.CustomerID,c.CustomerName,c.CityName,c.ProvCode,
+		c.AgentID,c.AgentName,a.Note,
+		c.DevLet,c.DevFCE,c.DevPto,c.DevNum
+		From [sal].[DevReceivings] a
+		Left Outer Join [sal].[DevReceivingsDetail] b On a.DocID=b.DocID
+		Left Outer Join [sal].[vDevOrders] c On b.OrdID=c.DocID
+		Group By a.DocID,a.DocDate,a.StockID,b.StdID,b.OrdID,
+			c.CustomerID,c.CustomerName,c.CityName,c.ProvCode,
+			c.AgentID,c.AgentName,a.Note,
+			c.DevLet,c.DevFCE,c.DevPto,c.DevNum
+GO
+
+Create or Alter Procedure [sal].[uspGetDevolutionsDoc]
+(
+	@CustomerID int,@AgentID int,
+	@DevLet char(1),@DevPto int,@DevNum int,
+	@DevFCE bit,@UserLog varchar(20)
+)
+As
+--Exec [sal].[uspGetDevolutionsDoc] 0,0,'',0,0,0,'MC'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.IngID,a.DocDate,a.StockID,a.OrdID,
+			a.CustomerID,a.CustomerName,a.CityName,a.ProvCode,
+			a.AgentID,a.AgentName,a.Note,
+			a.DevLet,a.DevFce,a.DevPto,a.DevNum
+			From [sal].[vDocDevReceivings] a
+			Where a.StdID='' and a.DevNum>0 and
+				((@CustomerID=0 or @CustomerID=a.CustomerID)
+				or (@AgentID=0 or @AgentID=a.AgentID)
+				or (@DevNum=0 or (a.DevLet=@DevLet and a.DevFce=@DevFce and a.DevPto=@DevPto and a.DevNum=@DevNum)))
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [sal].[uspGetDocsDevolutionsDetailDoc]
+(
+	@IngID int,@OrdID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PackID,a.ProductID,a.BatchID,a.SerialID,a.Quantity,
+			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
+			Batch=isnull(c.Batch,''),VtoDate=c.VtoDate,
+			BarCode=isnull(c.BarCode,''),LabelPack=isnull(e.LabelCode,''),
+			CTempID=isnull(b.CTempID,0),CTempName=isnull(t.Name,''),
+			CTempNote=isnull(b.CTempNote,''),
+			TraceCode=isnull(d.TraceCode,''),LabelCode=isnull(d.LabelCode,''),
+			SerieLength=isnull(d.SerieLength,0),UnitItem=isnull(d.UnitItem,0)
+			From [sal].[DevReceivingsDetail] a
+			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
+			Left Outer Join [pro].[ProdSerials] d On a.SerialID=d.SerialID
+			Left Outer Join [pro].[ProdPacks] e On a.PackID=e.PackID
+			Left Outer Join [pro].[ConservationTemps] t On b.CTempID=t.CTempID
+			Where a.DocID=@IngID and a.OrdID=@OrdID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

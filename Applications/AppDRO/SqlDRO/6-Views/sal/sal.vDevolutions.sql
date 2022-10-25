@@ -1,7 +1,8 @@
 ﻿Create Or Alter View [sal].[vDevolutions]
 As
 	Select a.DocID,a.DocTyp,a.StockID,a.DocDate,a.CustomerID,
-		a.OrdID,a.Note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
+		a.IngID,a.OrdID,a.Note,a.StdID,
+		a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
 		CustomerName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),

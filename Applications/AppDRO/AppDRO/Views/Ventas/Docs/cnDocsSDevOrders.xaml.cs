@@ -53,6 +53,13 @@ namespace AppDRO
             dtgPGroup.NotReSizeRow = true;
         }
 
+        #region InitCtrls
+        public override void InitCtrls()
+        {
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Insert ? true : false;
+        }
+        #endregion
+
         #region GetParameters
         public override void GetParameters()
         {
@@ -122,7 +129,6 @@ namespace AppDRO
         {
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             objDoc.Entity = oCustomer;
-            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (FormAction != Wpf256.Forms.Action.Insert & FormAction != Wpf256.Forms.Action.Update)
             {
                 objDoc.AgentID = 0;

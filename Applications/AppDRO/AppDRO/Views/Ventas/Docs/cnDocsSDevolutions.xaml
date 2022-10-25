@@ -53,7 +53,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
-                    IsEntity="True" Height="75"               
+                    IsEntity="True" Height="75"  x:Name="EntityID"              
                     BarTitle="    C L I E N T E"   
                     CntMain="AppERP.cnEntCustomerDoc,AppERP"     
                     CntChild="AppERP.cnEntCustomerDet,AppERP"           
@@ -150,6 +150,9 @@
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
                 Width="1060" Height="300" 
+                CanUserAddRows="False" CanUserDeleteRows="False"
+                MouseDoubleClick="dtgDetail_MouseDoubleClick"
+                MouseRightButtonUp="dtgDetail_MouseRightButtonUp"                           
                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                 RowStyle="{StaticResource DataGridRowBaseStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
@@ -176,26 +179,47 @@
                     <DataGridTextColumn Binding="{Binding CTempLet}"
                         Header="TEM" Width="25" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <cc:dgTemplateColumn Header="CAN.REV" Width="45" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="CAN.REV" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding QtyRev, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="6"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=QtyRev, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="CAN.DES" Width="45" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="CAN.DES" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding QtyDes, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="6"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=QtyDes, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>                        
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="CAN.REC" Width="45" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="CAN.REC" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding QtyRdv, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="6"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=QtyRdv, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>                        
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="CAN.DIS" Width="45">
                         <DataGridTemplateColumn.CellTemplate>

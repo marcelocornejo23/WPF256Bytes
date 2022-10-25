@@ -34,6 +34,7 @@ GO
 CREATE TABLE [sal].[Devolutions](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('DV'),
+	[IngID] [gen].[DocID] NOT NULL,
 	[OrdID] [gen].[DocID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
@@ -49,22 +50,12 @@ CREATE TABLE [sal].[Devolutions](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.Devolutions] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.Devolutions] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-
-ALTER TABLE [sal].[Devolutions] ADD CONSTRAINT [DF_Devolutions_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 
 CREATE TABLE [sal].[DevolutionsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -80,18 +71,9 @@ CREATE TABLE [sal].[DevolutionsDetail](
  CONSTRAINT [PK_sal.DevolutionsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.DevolutionsDetail] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-
-Alter TABLE [sal].[DevolutionsDetail] ADD CONSTRAINT [DF_DevolutionsDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 
 --HISTORY
 ALTER TABLE [sal].[Devolutions]

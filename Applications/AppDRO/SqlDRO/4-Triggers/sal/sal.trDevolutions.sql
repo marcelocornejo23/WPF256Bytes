@@ -2,6 +2,15 @@
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		Update [sal].[DevReceivingsDetail]
+			Set StdID=''
+			From [sal].[DevReceivingsDetail] y,
+			(Select a.IngID,a.OrdID,i.PackID,i.ProductID,i.BatchID,i.SerialID
+				From Deleted a
+				Left Outer Join [sal].[DevolutionsDetail] i On i.DocID=a.DocID) z
+			Where y.DocID=z.IngID and y.OrdID=z.OrdID
+				and y.PackID=z.PackID and y.ProductID=z.ProductID
+				and y.BatchID=z.BatchID and y.SerialID=z.SerialID
 		Delete From [sal].[DevolutionsDetail] Where DocID In 
 			(Select docid From Deleted)
 	End Try
@@ -39,6 +48,15 @@ Create Or Alter Trigger [sal].[fiDevolutionsDetail] On [sal].[DevolutionsDetail]
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		Update [sal].[DevReceivingsDetail]
+			Set StdID='X'
+			From [sal].[DevReceivingsDetail] y,
+			(Select a.IngID,a.OrdID,i.PackID,i.ProductID,i.BatchID,i.SerialID
+				From Inserted i
+				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID) z
+			Where y.DocID=z.IngID and y.OrdID=z.OrdID
+				and y.PackID=z.PackID and y.ProductID=z.ProductID
+				and y.BatchID=z.BatchID and y.SerialID=z.SerialID
 		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')	--DEV.VTAS
 		Declare @WStoManID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan')	--DISTRIBUCION
 		Declare @WStoRevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoRev')	--REVISION
@@ -84,6 +102,15 @@ Create Or Alter Trigger [sal].[fdDevolutionsDetail] On [sal].[DevolutionsDetail]
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		Update [sal].[DevReceivingsDetail]
+			Set StdID=''
+			From [sal].[DevReceivingsDetail] y,
+			(Select a.IngID,a.OrdID,i.PackID,i.ProductID,i.BatchID,i.SerialID
+				From Deleted i
+				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID) z
+			Where y.DocID=z.IngID and y.OrdID=z.OrdID
+				and y.PackID=z.PackID and y.ProductID=z.ProductID
+				and y.BatchID=z.BatchID and y.SerialID=z.SerialID
 		Delete From [sto].[Transactions] 
 			From [sto].[Transactions] y,
 			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialID

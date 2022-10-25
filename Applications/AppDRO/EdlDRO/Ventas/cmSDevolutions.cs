@@ -109,12 +109,18 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region DevDoc
+        private int _ingid;
         private int _ordid;
         private string _devlet;
         private string _devdoc;
         private bool? _devfce;
         private int _devpto;
         private int _devnum;
+        public int IngID
+        {
+            get { return _ingid; }
+            set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
         public int OrdID
         {
             get { return _ordid; }
@@ -215,7 +221,14 @@ namespace EdlDRO.Ventas
             set
             {
                 _qtyrev = value;
+                if (_qtyrev > 0)
+                {
+                    _qtydes = _qtydes > 0 ? _qtying - _qtyrev : _qtydes;
+                    _qtyrdv = _qtyrdv > 0 ? _qtying - _qtyrev : _qtyrdv;
+                }
                 RaisePropertyChanged("QtyRev");
+                RaisePropertyChanged("QtyDes");
+                RaisePropertyChanged("QtyRdv");
                 RaisePropertyChanged("QtyDis");
                 RaisePropertyChanged("Flag");
             }
@@ -226,7 +239,14 @@ namespace EdlDRO.Ventas
             set
             {
                 _qtydes = value;
+                if (_qtydes > 0)
+                {
+                    _qtyrev = _qtyrev > 0 ? _qtying - _qtydes : _qtyrev;
+                    _qtyrdv = _qtyrdv > 0 ? _qtying - _qtydes : _qtyrdv;
+                }
                 RaisePropertyChanged("QtyDes");
+                RaisePropertyChanged("QtyRev");
+                RaisePropertyChanged("QtyRdv");
                 RaisePropertyChanged("QtyDis");
                 RaisePropertyChanged("Flag");
             }
@@ -237,7 +257,14 @@ namespace EdlDRO.Ventas
             set
             {
                 _qtyrdv = value;
+                if (_qtyrdv > 0)
+                {
+                    _qtyrev = _qtyrev > 0 ? _qtying - _qtyrdv : _qtyrev;
+                    _qtydes = _qtydes > 0 ? _qtying - _qtyrdv : _qtydes;
+                }
                 RaisePropertyChanged("QtyRdv");
+                RaisePropertyChanged("QtyRev");
+                RaisePropertyChanged("QtyDes");
                 RaisePropertyChanged("QtyDis");
                 RaisePropertyChanged("Flag");
             }
@@ -320,6 +347,11 @@ namespace EdlDRO.Ventas
         #region Detail
         public Edl256.FullObservableCollection<dgDevolutionDetail> Detail = new Edl256.FullObservableCollection<dgDevolutionDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            SetSum();
+        }
+
+        public void SetSum()
         {
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyDis");

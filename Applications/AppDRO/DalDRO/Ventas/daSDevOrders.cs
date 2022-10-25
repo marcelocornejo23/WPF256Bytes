@@ -148,14 +148,14 @@ namespace DalDRO.Ventas
         #endregion
 
         #region GetDevOrdersDoc
-        public DataTable GetDevOrdersDoc(string DocLet, int DocPto, int DocNum, 
+        public DataTable GetDevOrdersDoc(string DocLet, int DocPto, int DocNum,
             bool DocFCE, int SerialID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDevOrdersDoc]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDevolutionsDoc]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@DocLet", SqlDbType.Char, 1).Value = DocLet;
