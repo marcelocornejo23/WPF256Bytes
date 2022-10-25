@@ -24,7 +24,7 @@ Begin
 End
 GO
 
-Create Or Alter Trigger [snt].[fuTransacInf] On [snt].[TransacInf] For Update As
+Create or Alter Trigger [snt].[fuTransacInf] On [snt].[TransacInf] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -48,7 +48,7 @@ Begin
 						Left Outer Join Deleted d On i.Doc=d.Doc
 							and i.DocID=d.DocID and i.SerialID=d.SerialID
 						Where i.TransNum>0
-							and i.State<>d.State) z
+							and i.ErrMsg<>d.ErrMsg) z
 					Where y.DocTyp=z.Doc and y.DocTypID=z.DocID
 						and y.SerialID=z.SerialID
 			End

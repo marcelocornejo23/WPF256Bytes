@@ -258,12 +258,12 @@ namespace AppDRO
                     {
                         objDoc.SNTCancel = true;
                         Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
-                            "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT DEBIDO A QUE LOS PRODUCTOS SE ENCUENTRAN EN EL TRANSPORTE";
+                            "SE DEBERAN ANULAR LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT DEBIDO A QUE LOS PRODUCTOS SE ENCUENTRAN EN EL TRANSPORTE";
                     }
                     if (objDoc.SNTCancel != null && (bool)objDoc.SNTCancel)
                     {
                         Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
-                            "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT";
+                            "SE DEBERAN ANULAR LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT";
                     }
                     if (!String.IsNullOrEmpty(Msg))
                     {

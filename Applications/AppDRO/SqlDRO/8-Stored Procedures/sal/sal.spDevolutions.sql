@@ -140,6 +140,8 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Select @DocID=DocID
+				From OpenXml (@iDoc,@XmlPath,2) With (DocID int)
 			Update [sal].[Devolutions]
 				Set IngID=x.IngID,OrdID=x.OrdID,DocDate=x.DocDate,StockID=x.StockID,
 					CustomerID=x.CustomerID,
@@ -292,6 +294,7 @@ Create or Alter Procedure [sal].[uspGetDevolutionsDoc]
 )
 As
 --Exec [sal].[uspGetDevolutionsDoc] 0,0,'',0,0,0,'MC'
+--Exec [sal].[uspGetDevolutionsDoc] 0,0,'R',2,146625,0,'MC'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -302,9 +305,9 @@ Begin
 			a.DevLet,a.DevFce,a.DevPto,a.DevNum
 			From [sal].[vDocDevReceivings] a
 			Where a.StdID='' and a.DevNum>0 and
-				((@CustomerID=0 or @CustomerID=a.CustomerID)
-				or (@AgentID=0 or @AgentID=a.AgentID)
-				or (@DevNum=0 or (a.DevLet=@DevLet and a.DevFce=@DevFce and a.DevPto=@DevPto and a.DevNum=@DevNum)))
+				case when @DevNum=0 
+					then case when (@CustomerID=0 or @CustomerID=a.CustomerID) and (@AgentID=0 or @AgentID=a.AgentID) then 1 else 0 end
+					else case when a.DevLet=@DevLet and a.DevFce=@DevFce and a.DevPto=@DevPto and a.DevNum=@DevNum then 1 else 0 end end=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -314,6 +317,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 Create Or Alter Procedure [sal].[uspGetDocsDevolutionsDetailDoc]
 (

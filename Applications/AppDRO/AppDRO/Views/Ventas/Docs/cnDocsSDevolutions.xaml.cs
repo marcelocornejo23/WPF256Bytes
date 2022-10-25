@@ -130,8 +130,16 @@ namespace AppDRO
                     DevPto.IsEnabled = false;
                     DevNum.IsEnabled = false;
                     btnSearch.IsEnabled = false;
-                    _oEntCollection = Wpf256.InpcHelper.SortObj(_oEntCollection, cntQueryOrder);
-                    QueryShow(ItemCount);
+                    if (ItemCount > 1)
+                    {
+                        _oEntCollection = Wpf256.InpcHelper.SortObj(_oEntCollection, "DevLet,DevPto Desc,DevNum Desc");
+                        QueryShow(ItemCount);
+                    }
+                    else
+                    {
+                        Edl256.InpcHelper.CopyObject(_oEntCollection[0], _oEntContext);
+                        ItemDetailShow();
+                    }
                 }
             }
             catch (Exception exCmd)

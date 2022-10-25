@@ -79,6 +79,20 @@ namespace AppDRO
             var Query = objReg.Detail.Where(x => x.Process).ToList();
             if (Query == null || Query.Count == 0)
                 RetVal = "NO HA SELECCIONADO NINGUNA SERIE PARA PROCESAR";
+            else
+            {
+                foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process))
+                {
+                    foreach (SntDRO.dgTransmission itex in objReg.Detail.Where(x => !x.Process))
+                    {
+                        if(item.TransNum==itex.TransNum)
+                        {
+                            RetVal = "EXISTEN OTRAS SERIES CON EL MISMO NUMERO DE TRANSACCION"+Environment.NewLine+"DEBERAN ANULARSE MANUALMENTE EN LA PAGINA DE ANMAT";
+                            break;
+                        }
+                    }
+                }
+            }
             return RetVal;
         }
         #endregion

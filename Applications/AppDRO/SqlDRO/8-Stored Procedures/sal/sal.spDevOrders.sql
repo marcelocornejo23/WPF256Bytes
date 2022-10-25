@@ -335,6 +335,8 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Select @DocID=DocID
+				From OpenXml (@iDoc,@XmlPath,2) With (DocID int)
 			Update [sal].[DevOrders]
 				Set DevLet=x.DevLet,DevID=x.DevID,DocDate=x.DocDate,
 					StockID=x.StockID,CustomerID=x.CustomerID,
