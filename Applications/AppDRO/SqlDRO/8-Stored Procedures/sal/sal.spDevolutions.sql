@@ -50,27 +50,7 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete y From [sal].[DevolutionsDetail] y
-				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
-					With (PackID int,ProductID int,BatchID int,SerialID int) z
-					On y.DocID=@DocID 
-						and y.PackID=z.PackID and y.ProductID=z.ProductID
-						and y.BatchID=z.BatchID and y.SerialID=z.SerialID
-				Where DocID=@DocID and z.ProductID is null
-			Update [sal].[DevolutionsDetail]
-				Set QtyDis=z.QtyDis,QtyRev=z.QtyRev,
-					QtyDes=z.QtyDes,QtyRdv=z.QtyRdv
-				From [sal].[DevolutionsDetail] y,
-				(Select PackID=x.PackID,ProductID=x.ProductID,
-					BatchID=x.BatchID,SerialID=x.SerialID,
-					QtyDis=x.QtyIng-x.QtyRev-x.QtyDes-x.QtyRdv,
-					QtyRev=x.QtyRev,QtyDes=x.QtyDes,QtyRdv=x.QtyRdv
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (PackID int,ProductID int,BatchID int,SerialID int,
-						QtyIng int,QtyRev int,QtyDes int,QtyRdv int) x) z
-				Where y.DocID=@DocID 
-					and y.PackID=z.PackID and y.ProductID=z.ProductID
-					and y.BatchID=z.BatchID and y.SerialID=z.SerialID
+			Delete [sal].[DevolutionsDetail] Where DocID=@DocID
 			Insert Into [sal].[DevolutionsDetail]
 				(DocID,PackID,ProductID,BatchID,SerialID,QtyDis,QtyRev,QtyDes,QtyRdv)
 				Select @DocID,x.PackID,x.ProductID,x.BatchID,x.SerialID,
