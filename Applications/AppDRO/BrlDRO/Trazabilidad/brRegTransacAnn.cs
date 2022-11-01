@@ -71,7 +71,7 @@ namespace BrlDRO.Trazabilidad
             DalDRO.Trazabilidad.daRegTransacAnn oDal = new DalDRO.Trazabilidad.daRegTransacAnn();
             try
             {
-                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection.Where(x => x.Process).ToList());
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection.Where(x => x.InfTransNum > 0).ToList());
                 string XmlPath = "ArrayOfDgTransmission/dgTransmission";
                 int Flag = oDal.UpdData(XmlPath, XmlCollection, UserLog);
             }

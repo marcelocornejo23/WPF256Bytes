@@ -152,6 +152,13 @@ Begin
 						Where SerialID in (Select SerialID From Deleted)
 						Group By SerialID)) z
 			Where y.SerialID=z.SerialID
+		Update [snt].[TransacInf] 
+			Set State='A'
+			From [snt].[TransacInf] y,
+			(Select Doc=DocTyp,DocID=a.DocTypID,SerialID=a.SerialID
+				From Deleted a) z
+			Where y.Doc=z.Doc and y.DocID=z.DocID and y.SerialID=z.SerialID
+				and y.State=''
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

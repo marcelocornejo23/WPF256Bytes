@@ -163,6 +163,52 @@ namespace AppDRO
         #endregion
     }
 
+    public class ccCboSNTAnnul : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val != null)
+            {
+                val.ValueChanged += Val_ValueChanged;
+            }
+        }
+        #endregion
+
+        #region val_ValueChanged
+        private void Val_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val.SelectedIndex != -1)
+            {
+                RaiseEvent(new RoutedEventArgs(HandlerValueChangedEvent));
+            }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Add(new Edl256.edComboBox() { IdStr = "T", Name = "TRANSMITIR" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdStr = "C", Name = "CORREGIR" });
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+    }
     public class ccCboSNTError : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
@@ -187,4 +233,5 @@ namespace AppDRO
         }
         #endregion
     }
+
 }

@@ -51,7 +51,7 @@ namespace AppDRO
             {
                 objReg.Doc = "  ";
                 objReg.FindType = " ";
-                objReg.ProcType = "R";
+                objReg.ProcType = "T";
                 _clickprocess = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -76,7 +76,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            var Query = objReg.Detail.Where(x => x.Process).ToList();
+            var Query = objReg.Detail.Where(x => x.Process || x.InfTransNum > 0).ToList();
             if (Query == null || Query.Count == 0)
                 RetVal = "NO HA SELECCIONADO NINGUNA SERIE PARA PROCESAR";
             else
@@ -85,9 +85,9 @@ namespace AppDRO
                 {
                     foreach (SntDRO.dgTransmission itex in objReg.Detail.Where(x => !x.Process))
                     {
-                        if(item.TransNum==itex.TransNum)
+                        if (item.TransNum == itex.TransNum)
                         {
-                            RetVal = "EXISTEN OTRAS SERIES CON EL MISMO NUMERO DE TRANSACCION"+Environment.NewLine+"DEBERAN ANULARSE MANUALMENTE EN LA PAGINA DE ANMAT";
+                            RetVal = "EXISTEN OTRAS SERIES CON EL MISMO NUMERO DE TRANSACCION" + Environment.NewLine + "DEBERAN ANULARSE MANUALMENTE EN LA PAGINA DE ANMAT";
                             break;
                         }
                     }
@@ -106,26 +106,39 @@ namespace AppDRO
                 pgbBegin(10);
                 pgbUpdate(5);
                 BrlDRO.Trazabilidad.brRegTransacAnn oBrl = new BrlDRO.Trazabilidad.brRegTransacAnn();
-                objTrans.Clear();
-                string idprev = "";
-                string idcurr = "";
-                foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process).ToList())
+                if (objReg.ProcType == "T")
                 {
-                    idcurr = item.Doc + item.DocID.ToString().Trim() + item.TransNum.ToString().Trim();
-                    if (objTrans.Count > 0 & (idprev != idcurr))
+                    objTrans.Clear();
+                    string idprev = "";
+                    string idcurr = "";
+                    foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process).ToList())
+                    {
+                        idcurr = item.Doc + item.DocID.ToString().Trim() + item.TransNum.ToString().Trim();
+                        if (objTrans.Count > 0 & (idprev != idcurr))
+                        {
+                            Transmission();
+                            objTrans.Clear();
+                        }
+                        idprev = idcurr;
+                        item.State = "A";
+                        item.Note = objReg.Note;
+                        objTrans.Add(item);
+                    }
+                    if (objTrans.Count > 0)
                     {
                         Transmission();
                         objTrans.Clear();
                     }
-                    idprev = idcurr;
-                    item.State = "A";
-                    item.Note = objReg.Note;
-                    objTrans.Add(item);
                 }
-                if (objTrans.Count > 0)
+                else
                 {
-                    Transmission();
-                    objTrans.Clear();
+                    foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.InfTransNum>0).ToList())
+                    {
+                        item.State = "A";
+                        item.Note = objReg.Note;
+                        item.InfErrMsg = "";
+                    }
+                    oBrl.UpdData(objReg.Detail, Wpf256.bcApplication._UserLog);
                 }
                 pgbEnd();
                 ErrMsg = objReg.SumQtyErr > 0 ? objReg.SumMsgErr : "";
@@ -154,7 +167,7 @@ namespace AppDRO
                             x.DocID == objTrans[i].DocID &
                             x.SerialID == objTrans[i].SerialID)
                             .Update(x => x.InfTransNum = objTrans[i].InfTransNum)
-                            .Update(x => x.InfErrMsg = objTrans[i].InfErrMsg); 
+                            .Update(x => x.InfErrMsg = objTrans[i].InfErrMsg);
                     }
                 }
             }
@@ -168,7 +181,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if ((objReg.Doc=="  " || objReg.DocNum==0) & objReg.TransNum==0)
+            if ((objReg.Doc == "  " || objReg.DocNum == 0) & objReg.TransNum == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICARSE EL COMPROBANTE O NUMERO DE TRANSACCION");
             }
@@ -201,6 +214,8 @@ namespace AppDRO
                             Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                             ucr.btnEnabled(true, true);
                         }
+                        ProcType.IsEnabled = true;
+                        dtgParent.IsReadOnly = false;
                     }
                 }
                 catch (Exception exCmd)
@@ -215,6 +230,7 @@ namespace AppDRO
         #region dtgParent_MouseDoubleClick
         private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            dtgParent.Columns[8].IsReadOnly = objReg.ProcType == "T" ? true : false;
             #region control
             //solo permite el doble click sobre las filas del grid principal
             //impide que se consideren los dobleclik sobre las filas de las
@@ -225,7 +241,7 @@ namespace AppDRO
                 deg = VisualTreeHelper.GetParent(deg);
             }
             DataGrid dtg = deg as DataGrid;
-            if (dtg.Name != "dtgParent")
+            if (dtg == null || dtg.Name != "dtgParent")
                 return;
             #endregion
             DependencyObject dep = (DependencyObject)e.OriginalSource;
@@ -279,6 +295,19 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgParent_DataGridBeginEdit
+        private void dtgParent_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        {
+            dtgParent.Columns[8].IsReadOnly = objReg.ProcType == "T" ? true : false;
+        }
+        #endregion
+
+        #region ProcType_HandlerValueChanged
+        private void ProcType_HandlerValueChanged(object sender, RoutedEventArgs e)
+        {
+
+        }
+        #endregion
         public override void Debug()
         {
         }

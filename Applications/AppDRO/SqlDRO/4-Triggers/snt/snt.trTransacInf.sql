@@ -48,7 +48,7 @@ Begin
 						Left Outer Join Deleted d On i.Doc=d.Doc
 							and i.DocID=d.DocID and i.SerialID=d.SerialID
 						Where i.TransNum>0
-							and i.ErrMsg<>d.ErrMsg) z
+							and (i.ErrMsg<>d.ErrMsg or i.State<>d.State)) z
 					Where y.DocTyp=z.Doc and y.DocTypID=z.DocID
 						and y.SerialID=z.SerialID
 			End

@@ -117,7 +117,7 @@
                 <cc:ccButton Grid.Row="0" x:Name="btnSearch" 
                     Content="BUSCAR" ToolTip="Buscar"  
                     Click="btnSearch_Click" VerticalAlignment="Top"
-                    Width="63" Margin="280,-2,0,2" Height="23"
+                    Width="103" Margin="330,-2,0,2" Height="23"
                     Style="{DynamicResource ButtonStyle}"/>                
                 
                 <cc:ccLblTextBox Grid.Row="1" x:Name="DocPto" 
@@ -140,10 +140,15 @@
                     txtStringFormatEnabled="#############"
                     txtMaxLength="12" cntMargin="180,0,0,0"
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                <dro:ccCboSNTAnnul Grid.Row="1" x:Name="ProcType" 
+                    Key="" valBinding="True"
+                    lblWidth="0" valWidth="103" cntMargin="327,0,0,0"
+                    HandlerValueChanged="ProcType_HandlerValueChanged"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>                
 
                 <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
                     valBinding="True" lblWidth="70"
-                    valWidth="270" txtHeight="45"
+                    valWidth="360" txtHeight="45"
                     cntMargin="0,0,0,0"
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
@@ -153,11 +158,12 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="720" Height="300" 
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="815" Height="300" 
+                DataGridBeginEdit="dtgParent_DataGridBeginEdit"
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"   
                 RowDetailsTemplate="{StaticResource QErrorDetailTemplate}"                           
-                CanUserAddRows="False" cntIsRequired="False"
+                CanUserAddRows="False" cntIsRequired="False" 
                 RowStyle="{StaticResource DataGridRowBaseStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
@@ -184,6 +190,20 @@
                     <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"
                         Binding="{Binding Flag}" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    <cc:dgTemplateColumn Header="TRANS.ANUL" Width="94">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding InfTransNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="12"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=InfTransNum, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
