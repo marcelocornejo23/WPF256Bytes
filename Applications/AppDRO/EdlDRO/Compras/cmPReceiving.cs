@@ -203,8 +203,14 @@ namespace EdlDRO.Compras
         private bool _controlled;
         private string _conuser;
         private DateTime _condate;
+        private bool _incidence;
 
         #region Properties
+        public bool Incidence
+        {
+            get { return _incidence; }
+            set { _incidence = value; RaisePropertyChanged("Incidence"); }
+        }
         public bool Controlled
         {
             get { return _controlled; }

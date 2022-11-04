@@ -77,7 +77,6 @@ namespace EdlDRO
         private string _descrip;
         private int _colnro;
         private int _colord;
-
         public int ColID
         {
             get { return _colid; }
@@ -91,7 +90,9 @@ namespace EdlDRO
         public string Descrip
         {
             get { return _descrip; }
-            set { _descrip = value; RaisePropertyChanged("Descrip"); }
+            set { _descrip = value; RaisePropertyChanged("Descrip");
+                RaisePropertyChanged("ColSort");
+            }
         }
         public int ColNro
         {
@@ -107,7 +108,14 @@ namespace EdlDRO
         public int ColOrd
         {
             get { return _colord; }
-            set { _colord = value; RaisePropertyChanged("ColOrd"); }
+            set { _colord = value; RaisePropertyChanged("ColOrd");
+                RaisePropertyChanged("ColSort");
+            }
+        }
+
+        public string ColSort
+        {
+            get { return Edl256.Helper.StrZero(_colord, 3) + _descrip; }
         }
 
         #region Validation Unique

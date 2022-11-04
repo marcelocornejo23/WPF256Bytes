@@ -89,7 +89,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
-                <DataGridTextColumn Binding="{Binding ColOrd}" Visibility="Hidden"/>
+                <DataGridTextColumn Binding="{Binding ColSort}" Visibility="Hidden"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
     </Grid>
