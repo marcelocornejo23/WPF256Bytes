@@ -121,6 +121,58 @@ namespace AppDRO
         }
         #endregion
 
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            int SerialID = 0;
+            //if (objDoc.PGroup.Count > 0)
+            //    SerialID = objDoc.PGroup[0].SerialID;
+            //if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
+            //{
+            //    Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
+            //}
+            //else
+            //{
+            //    BrlDRO.Ventas.brDocsDevOrders oBrl = new BrlDRO.Ventas.brDocsDevOrders();
+            //    try
+            //    {
+            //        oBrl.GetDevOrdersDoc(objDoc, SerialID, Wpf256.bcApplication._UserLog);
+            //        if (objDoc.DevID == 0)
+            //        {
+            //            Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN COMPROBANTE");
+            //        }
+            //        else
+            //        {
+            //            foreach (AppERP.ccCboDocCustomers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboDocCustomers>(EntityID))
+            //            {
+            //                ctrl.UpdList(objDoc.CustomerID);
+            //            }
+            //            AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+            //            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
+            //            EntityID.SetCtrEnabled(objDoc.DevLet == "X" ? true : false);
+            //            AgentID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+            //            CarrierID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+            //            StockID.IsEnabled = false;
+            //            DevLet.IsEnabled = false;
+            //            DevDoc.IsEnabled = false;
+            //            DevFCE.IsEnabled = false;
+            //            DevPto.IsEnabled = false;
+            //            DevNum.IsEnabled = false;
+            //            dtgPGroup.CanUserAddRows = false;
+            //            dtgPGroup.CanUserDeleteRows = false;
+            //            dtgPGroup.Columns[0].IsReadOnly = true;
+            //            dtgPGroup.Columns[7].IsReadOnly = false;
+            //            btnSearch.IsEnabled = false;
+            //        }
+            //    }
+            //    catch (Exception exCmd)
+            //    {
+            //        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            //    }
+            //}
+        }
+        #endregion
+
         #region ItemDetail
         public override void ItemDetailShow()
         {
@@ -240,10 +292,36 @@ namespace AppDRO
                     if (dep is DataGridColumnHeader)
                     {
                         DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                        if (columnHeader.Content.ToString() == "CAN.PED")
+                        switch (columnHeader.Content.ToString())
                         {
-                            objDoc.PGroup.Update(x => x.QtyIng = IsLeftClick ? 0 : x.QtyDis);
-                            objDoc.Detail.Update(x => x.QtyIng = IsLeftClick ? 0 : x.QtyDis);
+                            case "CAN.ANL":
+                                objDoc.PGroup.Update(x => x.QtyAnn = IsLeftClick ? 0 : x.QtyRem - x.QtyIng);
+                                objDoc.Detail.Update(x => x.QtyAnn = IsLeftClick ? 0 : x.QtyRem - x.QtyIng);
+                                break;
+                            case "CAN.DEV":
+                                objDoc.PGroup.Update(x => x.QtyDev = IsLeftClick ? 0 : x.QtyRet);
+                                objDoc.Detail.Update(x => x.QtyDev = IsLeftClick ? 0 : x.QtyRet);
+                                objDoc.PGroup.Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                                objDoc.Detail.Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                                objDoc.PGroup.Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                                objDoc.Detail.Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                                break;
+                            case "CAN.DES":
+                                objDoc.PGroup.Update(x => x.QtyDes = IsLeftClick ? 0 : x.QtyRet);
+                                objDoc.Detail.Update(x => x.QtyDes = IsLeftClick ? 0 : x.QtyRet);
+                                objDoc.PGroup.Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                                objDoc.Detail.Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                                objDoc.PGroup.Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                                objDoc.Detail.Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                                break;
+                            case "CAN.STO":
+                                objDoc.PGroup.Update(x => x.QtySto = IsLeftClick ? 0 : x.QtyRet);
+                                objDoc.Detail.Update(x => x.QtySto = IsLeftClick ? 0 : x.QtyRet);
+                                objDoc.PGroup.Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                                objDoc.Detail.Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                                objDoc.PGroup.Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                                objDoc.Detail.Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                                break;
                         }
                     }
                     else
@@ -254,12 +332,38 @@ namespace AppDRO
                             if (cell != null)
                             {
                                 int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
-                                if (cell.Column.Header.ToString() == "CAN.ING")
+                                int ProductID = objDoc.PGroup[IndexRow].ProductID;
+                                int BatchID = objDoc.PGroup[IndexRow].BatchID;
+                                switch (cell.Column.Header.ToString())
                                 {
-                                    objDoc.PGroup[IndexRow].QtyIng = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
-                                    int ProductID = objDoc.PGroup[IndexRow].ProductID;
-                                    int BatchID = objDoc.PGroup[IndexRow].BatchID;
-                                    objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyIng = IsLeftClick ? 0 : x.QtyDis);
+                                    case "CAN.ANL":
+                                        objDoc.PGroup[IndexRow].QtyAnn = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyRem- objDoc.PGroup[IndexRow].QtyIng;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyAnn = IsLeftClick ? 0 : x.QtyRem-x.QtyIng);
+                                        break;
+                                    case "CAN.DEV":
+                                        objDoc.PGroup[IndexRow].QtyDev = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyRet;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyDev = IsLeftClick ? 0 : x.QtyRet);
+                                        objDoc.PGroup[IndexRow].QtyDes = IsLeftClick ? objDoc.PGroup[IndexRow].QtyDes : 0;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                                        objDoc.PGroup[IndexRow].QtySto = IsLeftClick ? objDoc.PGroup[IndexRow].QtySto : 0;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                                        break;
+                                    case "CAN.DES":
+                                        objDoc.PGroup[IndexRow].QtyDes = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyRet;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyDes = IsLeftClick ? 0 : x.QtyRet);
+                                        objDoc.PGroup[IndexRow].QtyDev = IsLeftClick ? objDoc.PGroup[IndexRow].QtyDev : 0;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                                        objDoc.PGroup[IndexRow].QtySto = IsLeftClick ? objDoc.PGroup[IndexRow].QtySto : 0;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                                        break;
+                                    case "CAN.STO":
+                                        objDoc.PGroup[IndexRow].QtySto = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyRet;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtySto = IsLeftClick ? 0 : x.QtyRet);
+                                        objDoc.PGroup[IndexRow].QtyDes = IsLeftClick ? objDoc.PGroup[IndexRow].QtyDes : 0;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                                        objDoc.PGroup[IndexRow].QtyDev = IsLeftClick ? objDoc.PGroup[IndexRow].QtyDev : 0;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                                        break;
                                 }
                             }
                         }
@@ -294,19 +398,59 @@ namespace AppDRO
                 if (cell != null && !dtgPGroup.IsReadOnly)
                 {
                     int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
-                    if (cell.Column.Header.ToString() == "CAN.PED")
+                    int ProductID = objDoc.Series[IndexRow].ProductID;
+                    int BatchID = objDoc.Series[IndexRow].BatchID;
+                    int SerialID = objDoc.Series[IndexRow].SerialID;
+                    switch (cell.Column.Header.ToString())
                     {
-                        objDoc.Series[IndexRow].QtyIng = IsLeftClick ? 0 : objDoc.Series[IndexRow].QtyDis;
-                        int ProductID = objDoc.Series[IndexRow].ProductID;
-                        int BatchID = objDoc.Series[IndexRow].BatchID;
-                        int SerialID = objDoc.Series[IndexRow].SerialID;
-                        int QtyOrd = objDoc.Series[IndexRow].QtyIng;
-                        objDoc.Detail.Where(x => x.SerialID == SerialID).Update(x => x.QtyIng = QtyOrd);
-                        objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).
-                            Update(x => x.QtyIng = objDoc.Detail.Where(y => y.ProductID == ProductID & y.BatchID == BatchID).Sum(y => y.QtyIng));
+                        case "CAN.ANL":
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtyAnn = IsLeftClick ? 0 : x.QtyRem - x.QtyIng);
+                            break;
+                        case "CAN.DEV":
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtyDev = IsLeftClick ? 0 : x.QtyRet);
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                            break;
+                        case "CAN.DES":
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtyDes = IsLeftClick ? 0 : x.QtyRet);
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtySto = IsLeftClick ? x.QtySto : 0);
+                            break;
+                        case "CAN.STO":
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtySto = IsLeftClick ? 0 : x.QtyRet);
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtyDes = IsLeftClick ? x.QtyDes : 0);
+                            objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID == SerialID).Update(x => x.QtyDev = IsLeftClick ? x.QtyDev : 0);
+                            break;
                     }
+                    objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).
+                        Update(x => x.QtyAnn = objDoc.Detail.Where(y => y.ProductID == ProductID & y.BatchID == BatchID).Sum(y => y.QtyAnn));
+                    objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).
+                        Update(x => x.QtyDev = objDoc.Detail.Where(y => y.ProductID == ProductID & y.BatchID == BatchID).Sum(y => y.QtyDev));
+                    objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).
+                        Update(x => x.QtyDes = objDoc.Detail.Where(y => y.ProductID == ProductID & y.BatchID == BatchID).Sum(y => y.QtyDes));
+                    objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).
+                        Update(x => x.QtySto = objDoc.Detail.Where(y => y.ProductID == ProductID & y.BatchID == BatchID).Sum(y => y.QtySto));
                 }
             }
+        }
+        #endregion
+
+        #region ValidEdit
+        public override string ValidEdit()
+        {
+            string RetVal = "";
+            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+            if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+            switch (obj.StdID)
+            {
+                case "A":
+                    RetVal = "El Comprobante se encuentra Anulado";
+                    break;
+                    //case "X":
+                    //    RetVal = "El Comprobante no se encuentra Pendiente";
+                    //    break;
+            }
+            return RetVal;
         }
         #endregion
         public override void Debug()

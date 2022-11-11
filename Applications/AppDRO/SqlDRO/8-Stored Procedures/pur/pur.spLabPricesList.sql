@@ -532,5 +532,45 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [pur].[uspGetLaboratoriesList]
+(
+	@SearchText varchar(100),@SearchByID bit,
+	@UserLog varchar(20)
+)
+As
+--exec [pur].[uspGetLaboratoriesList] 'LIS',1,'MC'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		If @SearchText='LIS'
+			Select LaboratoryID,Name,Active
+				From [alf].[Laboratories]
+				Where Active=1
+					and LaboratoryID In (Select LaboratoryID From [pur].[LabPriceList] Group By LaboratoryID)
+		Else
+			Begin
+				Set @SearchByID=IsNumeric(@SearchText)
+				If @SearchByID=0
+					Select LaboratoryID,Name,Active
+						From [alf].[Laboratories]
+						Where Substring(Name,1,len(@SearchText))=@SearchText
+							and Enabled=1
+				Else
+					Select LaboratoryID,Name,Active
+						From [alf].[Laboratories]
+						Where LaboratoryID=Convert(int,@SearchText)
+			End
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+
 
 

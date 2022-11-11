@@ -108,16 +108,6 @@ namespace BrlDRO.Compras
                     oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oEntity.Batch = dr["Batch"].ToString().Trim();
                     oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
-                    oEntity.QtyRem = Bdl256.fnHelper.ConvertToInt32(dr["QtyRem"]);
-                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
-                    oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
-                    oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
-                    oEntity.SntApp = Bdl256.fnHelper.ConvertToInt32(dr["SntApp"]);
-                    oEntity.SntPen = Bdl256.fnHelper.ConvertToInt32(dr["SntPen"]);
-                    oEntity.SntErr = Bdl256.fnHelper.ConvertToInt32(dr["SntErr"]);
-                    oEntity.Controlled = Bdl256.fnHelper.ConvertToBool(dr["Controlled"]);
-                    oEntity.ConUser = dr["ConUser"].ToString().Trim();
-                    oEntity.ConDate = Bdl256.fnHelper.ConvertToDateTime(dr["ConDate"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
@@ -130,7 +120,22 @@ namespace BrlDRO.Compras
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+
+                    oEntity.QtyRem = Bdl256.fnHelper.ConvertToInt32(dr["QtyRem"]);
+                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
+                    oEntity.SntApp = Bdl256.fnHelper.ConvertToInt32(dr["SntApp"]);
+                    oEntity.SntPen = Bdl256.fnHelper.ConvertToInt32(dr["SntPen"]);
+                    oEntity.SntErr = Bdl256.fnHelper.ConvertToInt32(dr["SntErr"]);
+                    oEntity.Controlled = Bdl256.fnHelper.ConvertToBool(dr["Controlled"]);
+                    oEntity.ConUser = dr["ConUser"].ToString().Trim();
+                    oEntity.ConDate = Bdl256.fnHelper.ConvertToDateTime(dr["ConDate"]);
                     oEntity.Incidence = Bdl256.fnHelper.ConvertToBool(dr["Incidence"]);
+
+                    oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
+
+                    oEntity.IsLocked = oEntity.QtyRet > 0 || oEntity.QtyRem > oEntity.QtyIng + oEntity.QtyRet + oEntity.SntPen + oEntity.SntErr ? false : true;
+
                     bool IsFound = false;
                     foreach (EdlDRO.Compras.drReceivingDetail item in oCollection.Where(x => x.ProductID == oEntity.ProductID & x.BatchID == oEntity.BatchID))
                     {
@@ -141,13 +146,9 @@ namespace BrlDRO.Compras
                         oCollection.Add(new EdlDRO.Compras.drReceivingDetail()
                         {
                             ProductID = oEntity.ProductID,
-                            BatchID = oEntity.BatchID,
-                            //QtyRem= QtpRem,
-                            //QtyIng = QtpIng,
-                            //QtyDev = QtpDev
-                        });
+                            BatchID = oEntity.BatchID                        });
                     }
-                    //oEntity.NotExpand = oEntity.SerialID == 0 ? true : false;
+                    oEntity.NotExpand = oEntity.SerialID == 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 objDoc.Detail.AddRange(oEntities.OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
@@ -162,9 +163,10 @@ namespace BrlDRO.Compras
                         item.SntPen += itep.SntPen;
                         item.SntApp += itep.SntApp;
                         item.SntErr += itep.SntErr;
-                        item.QtyAnn += itep.QtyDev;
-                        item.QtyDev += itep.QtyDes;
-                        item.QtyDes += itep.QtyAnn;
+                        item.QtyAnn += itep.QtyAnn;
+                        item.QtyDev += itep.QtyDev;
+                        item.QtyDes += itep.QtyDes;
+                        item.QtySto += itep.QtySto;
                     }
                 }
             }

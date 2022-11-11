@@ -33,7 +33,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <dro:ccCboLaboratories Grid.Row="0" x:Name="LaboratoryID" 
+                <dro:ccCboLaboratoriesList Grid.Row="0" x:Name="LaboratoryID" 
                     Key="Laboratorio:" cntTabOrder="1" cntIsGridQuery="true" 
                     valBinding="true" cntIsRequired="true"
                     valWidth="200" lblWidth="60" cntMargin="0,0,0,0"

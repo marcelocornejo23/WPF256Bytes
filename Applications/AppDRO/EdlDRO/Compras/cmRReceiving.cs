@@ -23,6 +23,7 @@ namespace EdlDRO.Compras
         private int _qtyann;
         private int _qtydev;
         private int _qtydes;
+        private int _qtysto;
         #endregion
 
         #region Properties
@@ -138,16 +139,29 @@ namespace EdlDRO.Compras
             get { return _qtydes; }
             set
             {
-                _qtydev = value;
+                _qtydes = value;
                 RaisePropertyChanged("QtyDes");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
+            }
+        }
+
+        public int QtySto
+        {
+            get { return _qtysto; }
+            set
+            {
+                _qtysto = value;
+                RaisePropertyChanged("QtySto");
                 RaisePropertyChanged("QtyDis");
                 RaisePropertyChanged("Flag");
             }
         }
         public int QtyDis
         {
-            get { return QtyIng - QtyDev - SntPen - SntErr - QtyAnn - QtyDes; }
+            get { return QtyIng - QtyRet - SntPen - SntErr > 0 ? QtyIng - QtyRet - SntPen - SntErr : 0; }
         }
+
         public string Flag
         {
             get
@@ -168,50 +182,40 @@ namespace EdlDRO.Compras
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "ProductID":
-                    if (ProductID == 0 & (QtyRem > 0 || QtyIng > 0))
-                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
-                    break;
-                case "Batch":
-                    if (String.IsNullOrWhiteSpace(Batch) & QtyRem > 0)
-                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
-                    break;
-                case "ExpDate":
-                    if (!String.IsNullOrEmpty(Batch))
-                    {
-                        if (String.IsNullOrWhiteSpace(ExpDate))
-                            ErrorMsg = "DEBE ESPECIFICAR EL VENCIMIENTO (AA/MM)";
-                        else
-                        {
-                            if (ExpDate.Length != 4)
-                                ErrorMsg = "VENCIMIENTO INVALIDO";
-                            else
-                            {
-                                try
-                                {
-                                    DateTime expdate = DateTime.ParseExact("20" + ExpDate + "01", "yyyyMMdd", null);
-                                }
-                                catch
-                                {
-                                    ErrorMsg = "VENCIMIENTO INVALIDO";
-                                }
-
-                            }
-                        }
-                    }
-                    break;
-                case "QtyRem":
-                    if (QtyRem < 0)
+                case "QtyAnn":
+                    if (QtyAnn < 0)
                         ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
                     else
                     {
-                        if (QtyRem > 0)
-                        {
-                            if (ProductID == 0 || String.IsNullOrWhiteSpace(Batch))
-                            {
-                                ErrorMsg = "DEBE ESPECIFICAR PRODUCTO Y LOTE";
-                            }
-                        }
+                        if (QtyAnn > QtyRem-QtyIng)
+                            ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR A LA DEL REMITO SIN INGRESAR";
+                    }
+                    break;
+                case "QtyDev":
+                    if (QtyDev < 0)
+                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
+                    else
+                    {
+                        if (QtyDev > QtyRet - QtyDes -QtySto)
+                            ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR LA CANTIDAD RETENIDA";
+                    }
+                    break;
+                case "QtyDes":
+                    if (QtyDes < 0)
+                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
+                    else
+                    {
+                        if (QtyDes > QtyRet - QtyDev - QtySto)
+                            ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR LA CANTIDAD RETENIDA";
+                    }
+                    break;
+                case "QtySto":
+                    if (QtySto < 0)
+                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
+                    else
+                    {
+                        if (QtySto > QtyRet - QtyDev - QtyDes)
+                            ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR LA CANTIDAD RETENIDA";
                     }
                     break;
             }
@@ -260,11 +264,14 @@ namespace EdlDRO.Compras
             RaisePropertyChanged("SumQtyRem");
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyRet");
-            RaisePropertyChanged("SumQtyDev");
             RaisePropertyChanged("SumSntApp");
             RaisePropertyChanged("SumSntPen");
             RaisePropertyChanged("SumSntErr");
             RaisePropertyChanged("SumQtyDis");
+            RaisePropertyChanged("SumQtyAnn");
+            RaisePropertyChanged("SumQtyDev");
+            RaisePropertyChanged("SumQtyDes");
+            RaisePropertyChanged("SumQtySto");
         }
         public int SumQtyRem
         {
@@ -277,10 +284,6 @@ namespace EdlDRO.Compras
         public int SumQtyRet
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRet).Sum(); }
-        }
-        public int SumQtyDev
-        {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
         public int SumSntApp
         {
@@ -297,6 +300,22 @@ namespace EdlDRO.Compras
         public int SumQtyDis
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDis).Sum(); }
+        }
+        public int SumQtyAnn
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyAnn).Sum(); }
+        }
+        public int SumQtyDev
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
+        }
+        public int SumQtyDes
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDes).Sum(); }
+        }
+        public int SumQtySto
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtySto).Sum(); }
         }
         #endregion
 

@@ -1142,7 +1142,7 @@ namespace EdlDRO.Compras
             {
                 if (Devolutions[i].ColdType > 1 || Devolutions[i].QtyFal == 0)
                 {
-                    Boxes = 2;
+                    Boxes = 1;
                 }
             }
             dgBoxLabel.Clear();

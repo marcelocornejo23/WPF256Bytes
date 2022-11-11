@@ -617,5 +617,30 @@ namespace BrlDRO.Compras
             }
         }
         #endregion        
+
+        #region GetLaboratoriesList
+        public List<EdlDRO.AlfaBeta.enLaboratory> GetLaboratoriesList(string SearchText, bool SearchByID, string UserLog)
+        {
+            List<EdlDRO.AlfaBeta.enLaboratory> oEntities = new List<EdlDRO.AlfaBeta.enLaboratory>();
+            try
+            {
+                DalDRO.daPLabPricesList oDal = new DalDRO.daPLabPricesList();
+                DataTable dt = oDal.GetLaboratoriesList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.AlfaBeta.enLaboratory oEntity = new EdlDRO.AlfaBeta.enLaboratory();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }
