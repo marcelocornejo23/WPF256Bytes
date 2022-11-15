@@ -94,7 +94,8 @@ namespace BrlDRO.Ventas
                         ProductID = y.First().ProductID,
                         CTempID = y.First().CTempID,
                         BatchID = y.First().BatchID,
-                        QtpOrd = y.First().QtpOrd
+                        QtpOrd = y.First().QtpOrd,
+                        VtoDate=y.First().VtoDate
                     }).ToList());
                 oEntity.Orders.Clear();
                 oEntity.Orders.AddRange(oEntity.DevOrders.GroupBy(x => new { x.DocID })

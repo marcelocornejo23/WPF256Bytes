@@ -513,6 +513,7 @@ namespace Edl256
                 retval = StrZero(Date.Year, 4) + StrZero(Date.Month, 2) + StrZero(Date.Day, 2);
             return retval;
         }
+
         public static DateTime ConvertToDateTime(object Value)
         {
             DateTime Result = new DateTime(2001, 01, 01);
