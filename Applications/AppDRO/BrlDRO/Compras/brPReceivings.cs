@@ -111,7 +111,6 @@ namespace BrlDRO.Compras
                     oEntity.QtyRem = Bdl256.fnHelper.ConvertToInt32(dr["QtyRem"]);
                     oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
                     oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
-                    oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
                     oEntity.SntApp = Bdl256.fnHelper.ConvertToInt32(dr["SntApp"]);
                     oEntity.SntPen = Bdl256.fnHelper.ConvertToInt32(dr["SntPen"]);
                     oEntity.SntErr = Bdl256.fnHelper.ConvertToInt32(dr["SntErr"]);

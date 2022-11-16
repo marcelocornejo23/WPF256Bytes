@@ -79,7 +79,7 @@
     <Compile Include="Compras\brRegPDevolutions.cs" />
     <Compile Include="Compras\brPInvoices.cs" />
     <Compile Include="Compras\brRegPReceivings.cs" />
-    <Compile Include="Compras\brRReceivings.cs" />
+    <Compile Include="Compras\brPReceivingsRev.cs" />
     <Compile Include="Deudores\brAccountsManagers.cs" />
     <Compile Include="Deudores\brCustomers.cs" />
     <Compile Include="Planificacion\brOrdProcess.cs" />

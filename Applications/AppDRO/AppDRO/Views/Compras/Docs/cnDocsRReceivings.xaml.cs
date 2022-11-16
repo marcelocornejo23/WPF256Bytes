@@ -22,14 +22,14 @@ namespace AppDRO
         private int _rowheightmin = 20;
         private int _rowheightmax = 200;
         private bool IsDetailClick = false;
-        private EdlDRO.Compras.cmDorReceiving objDoc;
+        private EdlDRO.Compras.cmDocReceivingRev objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
         private int WarehID = 1;
         private bool SelItem;
         public cnDocsRReceivings()
         {
             _IsCnDocs = true;
-            EdlDRO.Compras.cmDorReceiving ndf = new EdlDRO.Compras.cmDorReceiving();
+            EdlDRO.Compras.cmDocReceivingRev ndf = new EdlDRO.Compras.cmDocReceivingRev();
             Edl256.InpcHelper.ResetProperties(ndf);
             ndf.EventTypeID = 2;
             ndf.StockID = 1;
@@ -40,13 +40,13 @@ namespace AppDRO
             ndf.MinExpMonth = 3;
             ndf.MaxExpMonth = 12;
             _oNewContext = ndf;
-            EdlDRO.Compras.cmDorReceiving def = new EdlDRO.Compras.cmDorReceiving();
+            EdlDRO.Compras.cmDocReceivingRev def = new EdlDRO.Compras.cmDocReceivingRev();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlDRO.Compras.cmDorReceiving();
-            _oBrl = new BrlDRO.Compras.brDocrReceivings();
+            _oEntContext = new EdlDRO.Compras.cmDocReceivingRev();
+            _oBrl = new BrlDRO.Compras.brDocsReceivingsRev();
             InitializeComponent();
-            objDoc = (EdlDRO.Compras.cmDorReceiving)_oEntContext;
+            objDoc = (EdlDRO.Compras.cmDocReceivingRev)_oEntContext;
             dtgPGroup.ItemsSource = objDoc.Detail;
         }
 
@@ -179,11 +179,10 @@ namespace AppDRO
             if (objDoc.DocID != 0)
             {
                 AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
-                BrlDRO.Compras.brDocrReceivings oBrl = new BrlDRO.Compras.brDocrReceivings();
+                BrlDRO.Compras.brDocsReceivingsRev oBrl = new BrlDRO.Compras.brDocsReceivingsRev();
                 try
                 {
-                    oBrl.GetDetail(objDoc, Wpf256.bcApplication._UserLog);
-                    objDoc.ItemsList();
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

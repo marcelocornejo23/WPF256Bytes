@@ -6,20 +6,10 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Compras
 {
-    #region drReceivingDetail
-    public class drReceivingDetail : EdlDRO.dgProdSerDetail
+    #region dgReceivingRevDetail
+    public class dgReceivingRevDetail : EdlDRO.Compras.dgReceivingDetail
     {
         #region Fields
-        private int _qtyrem;
-        private int _qtying;
-        private int _qtyret;
-        private int _sntpen;
-        private int _sntapp;
-        private int _snterr;
-        private bool _controlled;
-        private string _conuser;
-        private DateTime _condate;
-        private bool _incidence;
         private int _qtyann;
         private int _qtydev;
         private int _qtydes;
@@ -27,90 +17,6 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Properties
-        public bool Incidence
-        {
-            get { return _incidence; }
-            set { _incidence = value; RaisePropertyChanged("Incidence"); }
-        }
-        public bool Controlled
-        {
-            get { return _controlled; }
-            set { _controlled = value; RaisePropertyChanged("Controlled"); }
-        }
-        public string ConUser
-        {
-            get { return _conuser; }
-            set { _conuser = value; RaisePropertyChanged("ConUser"); }
-        }
-        public DateTime ConDate
-        {
-            get { return _condate; }
-            set { _condate = value; RaisePropertyChanged("ConDate"); }
-        }
-        public int QtyRem
-        {
-            get { return _qtyrem; }
-            set
-            {
-                _qtyrem = value;
-                RaisePropertyChanged("QtyRem");
-                RaisePropertyChanged("Flag");
-            }
-        }
-        public int QtyIng
-        {
-            get { return _qtying; }
-            set
-            {
-                _qtying = value;
-                RaisePropertyChanged("QtyIng");
-                RaisePropertyChanged("QtyDis");
-                RaisePropertyChanged("Flag");
-            }
-        }
-        public int QtyRet
-        {
-            get { return _qtyret; }
-            set
-            {
-                _qtyret = value;
-                RaisePropertyChanged("QtyRet");
-                RaisePropertyChanged("Flag");
-            }
-        }
-        public int SntPen
-        {
-            get { return _sntpen; }
-            set
-            {
-                _sntpen = value;
-                RaisePropertyChanged("SntPen");
-                RaisePropertyChanged("QtyDis");
-                RaisePropertyChanged("Flag");
-            }
-        }
-        public int SntApp
-        {
-            get { return _sntapp; }
-            set
-            {
-                _sntapp = value;
-                RaisePropertyChanged("SntApp");
-                RaisePropertyChanged("Flag");
-            }
-        }
-        public int SntErr
-        {
-            get { return _snterr; }
-            set
-            {
-                _snterr = value;
-                RaisePropertyChanged("SntErr");
-                RaisePropertyChanged("QtyDis");
-                RaisePropertyChanged("Flag");
-            }
-        }
-
         public int QtyAnn
         {
             get { return _qtyann; }
@@ -172,6 +78,73 @@ namespace EdlDRO.Compras
                     if (QtyIng > 0) retval = "yellow"; else retval = "red";
                 }
                 return retval;
+            }
+        }
+        #endregion
+
+        #region Serie
+        private int _serialid;
+        private string _tracecode;
+        private string _labelcode;
+        public int SerialID
+        {
+            get { return _serialid; }
+            set
+            {
+                _serialid = value;
+                RaisePropertyChanged("SerialID");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("LabelGS1");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("FlagLabel");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+
+        public string TraceCode
+        {
+            get { return _tracecode; }
+            set
+            {
+                _tracecode = value;
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set
+            {
+                _labelcode = value;
+                RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("Label");
+            }
+        }
+
+        public string Label
+        {
+            get
+            {
+                string RetVal = "";
+                    if (SerialID != 0)
+                        RetVal = _labelcode;
+                    else
+                        RetVal = BarCode;
+                return RetVal;
+            }
+        }
+
+        public string TraceGS1
+        {
+            get
+            {
+                string RetVal = "";
+                    if (SerialID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_tracecode);
+                    else
+                        RetVal = BarCode;
+                return RetVal;
             }
         }
         #endregion
@@ -246,19 +219,18 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region cmDorReceiving
-    public class cmDorReceiving : cmReceiving
+    #region cmDocReceivingRev
+    public class cmDocReceivingRev : cmReceiving
     {
-        public cmDorReceiving()
+        public cmDocReceivingRev()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
         }
 
         #region Detail
-        public Edl256.FullObservableCollection<drReceivingDetail> Detail = new Edl256.FullObservableCollection<drReceivingDetail>();
-        public Edl256.FullObservableCollection<drReceivingDetail> PGroup = new Edl256.FullObservableCollection<drReceivingDetail>();
-        public Edl256.FullObservableCollection<drReceivingDetail> Series = new Edl256.FullObservableCollection<drReceivingDetail>();
-        public Edl256.FullObservableCollection<dgIncomeControl> IncomesControl = new Edl256.FullObservableCollection<dgIncomeControl>();
+        public Edl256.FullObservableCollection<dgReceivingRevDetail> Detail = new Edl256.FullObservableCollection<dgReceivingRevDetail>();
+        public Edl256.FullObservableCollection<dgReceivingRevDetail> PGroup = new Edl256.FullObservableCollection<dgReceivingRevDetail>();
+        public Edl256.FullObservableCollection<dgReceivingRevDetail> Series = new Edl256.FullObservableCollection<dgReceivingRevDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyRem");
@@ -322,9 +294,9 @@ namespace EdlDRO.Compras
         #region SetPGroup
         public void SetPGroup()
         {
-            List<drReceivingDetail> oCollection = new List<drReceivingDetail>();
+            List<dgReceivingRevDetail> oCollection = new List<dgReceivingRevDetail>();
             oCollection.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate, x.NotExpand })
-                    .Select(y => new drReceivingDetail
+                    .Select(y => new dgReceivingRevDetail
                     {
                         DocID = y.First().DocID,
                         Item = y.First().Item,
@@ -345,9 +317,9 @@ namespace EdlDRO.Compras
                         QtyDev = y.Sum(z => z.QtyDev),
                         QtyDes = y.Sum(z => z.QtyDes),
                     }));
-            foreach (drReceivingDetail item in oCollection)
+            foreach (dgReceivingRevDetail item in oCollection)
             {
-                PGroup.Add(new drReceivingDetail()
+                PGroup.Add(new dgReceivingRevDetail()
                 {
                     DocID = item.DocID,
                     Item = item.Item,
@@ -377,7 +349,6 @@ namespace EdlDRO.Compras
         {
             if (Detail != null) Detail.Clear();
             if (PGroup != null) PGroup.Clear();
-            if (IncomesControl != null) IncomesControl.Clear();
         }
         #endregion
     }

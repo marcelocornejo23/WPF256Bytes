@@ -196,7 +196,6 @@ namespace EdlDRO.Compras
         private int _qtyrem;
         private int _qtying;
         private int _qtyret;
-        private int _qtydev;
         private int _sntpen;
         private int _sntapp;
         private int _snterr;
@@ -257,17 +256,6 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("Flag");
             }
         }
-        public int QtyDev
-        {
-            get { return _qtydev; }
-            set
-            {
-                _qtydev = value;
-                RaisePropertyChanged("QtyDev");
-                RaisePropertyChanged("QtyDis");
-                RaisePropertyChanged("Flag");
-            }
-        }
         public int SntPen
         {
             get { return _sntpen; }
@@ -303,7 +291,7 @@ namespace EdlDRO.Compras
 
         public int QtyDis
         {
-            get { return QtyIng - QtyDev - SntPen - SntErr; }
+            get { return QtyIng - SntPen - SntErr; }
         }
         public string Flag
         {
@@ -563,7 +551,6 @@ namespace EdlDRO.Compras
             RaisePropertyChanged("SumQtyRem");
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyRet");
-            RaisePropertyChanged("SumQtyDev");
             RaisePropertyChanged("SumSntApp");
             RaisePropertyChanged("SumSntPen");
             RaisePropertyChanged("SumSntErr");
@@ -580,7 +567,6 @@ namespace EdlDRO.Compras
                             QtyRem = y.Sum(z => z.QtyRem),
                             QtyIng = y.Sum(z => z.QtyIng),
                             QtyRet = y.Sum(z => z.QtyRet),
-                            QtyDev = y.Sum(z => z.QtyDev),
                             SntApp = y.Sum(z => z.SntApp),
                             SntPen = y.Sum(z => z.SntPen),
                             SntErr = y.Sum(z => z.SntErr)
@@ -602,10 +588,6 @@ namespace EdlDRO.Compras
         public int SumQtyRet
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRet).Sum(); }
-        }
-        public int SumQtyDev
-        {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
         public int SumSntApp
         {
@@ -632,7 +614,6 @@ namespace EdlDRO.Compras
             RaisePropertyChanged("SupQtyRem");
             RaisePropertyChanged("SupQtyIng");
             RaisePropertyChanged("SupQtyRet");
-            RaisePropertyChanged("SupQtyDev");
             RaisePropertyChanged("SupSntApp");
             RaisePropertyChanged("SupSntPen");
             RaisePropertyChanged("SupSntErr");
@@ -649,10 +630,6 @@ namespace EdlDRO.Compras
         public int SupQtyRet
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyRet).Sum(); }
-        }
-        public int SupQtyDev
-        {
-            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
         public int SupSntApp
         {
@@ -773,7 +750,6 @@ namespace EdlDRO.Compras
             {
                 x.QtyIng = 0;
                 x.QtyRet = 0;
-                x.QtyDev = 0;
                 x.SntApp = 0;
                 x.SntPen = 0;
                 x.SntErr = 0;
