@@ -50,6 +50,13 @@ namespace AppDRO
             dtgPGroup.ItemsSource = objDoc.Detail;
         }
 
+        #region InitCtrls
+        public override void InitCtrls()
+        {
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Insert ? true : false;
+        }
+        #endregion
+
         #region GetParameters
         public override void GetParameters()
         {
@@ -124,52 +131,38 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            int SerialID = 0;
-            //if (objDoc.PGroup.Count > 0)
-            //    SerialID = objDoc.PGroup[0].SerialID;
-            //if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
-            //{
-            //    Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
-            //}
-            //else
-            //{
-            //    BrlDRO.Ventas.brDocsDevOrders oBrl = new BrlDRO.Ventas.brDocsDevOrders();
-            //    try
-            //    {
-            //        oBrl.GetDevOrdersDoc(objDoc, SerialID, Wpf256.bcApplication._UserLog);
-            //        if (objDoc.DevID == 0)
-            //        {
-            //            Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN COMPROBANTE");
-            //        }
-            //        else
-            //        {
-            //            foreach (AppERP.ccCboDocCustomers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboDocCustomers>(EntityID))
-            //            {
-            //                ctrl.UpdList(objDoc.CustomerID);
-            //            }
-            //            AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
-            //            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
-            //            EntityID.SetCtrEnabled(objDoc.DevLet == "X" ? true : false);
-            //            AgentID.IsEnabled = objDoc.DevLet == "X" ? true : false;
-            //            CarrierID.IsEnabled = objDoc.DevLet == "X" ? true : false;
-            //            StockID.IsEnabled = false;
-            //            DevLet.IsEnabled = false;
-            //            DevDoc.IsEnabled = false;
-            //            DevFCE.IsEnabled = false;
-            //            DevPto.IsEnabled = false;
-            //            DevNum.IsEnabled = false;
-            //            dtgPGroup.CanUserAddRows = false;
-            //            dtgPGroup.CanUserDeleteRows = false;
-            //            dtgPGroup.Columns[0].IsReadOnly = true;
-            //            dtgPGroup.Columns[7].IsReadOnly = false;
-            //            btnSearch.IsEnabled = false;
-            //        }
-            //    }
-            //    catch (Exception exCmd)
-            //    {
-            //        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            //    }
-            //}
+            BrlDRO.Compras.brDocsReceivingsRev oBrl = new BrlDRO.Compras.brDocsReceivingsRev();
+            try
+            {
+                int ItemCount = oBrl.GetReceivingsRev(objDoc.IngID, _oEntCollection, Wpf256.bcApplication._UserLog);
+                if (ItemCount == 0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUNA DEVOLUCION PENDIENTE DE CONTROL");
+                }
+                else
+                {
+                    foreach (AppERP.ccCboDocSuppliers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboDocSuppliers>(EntityID))
+                    {
+                        ctrl.UpdList(objDoc.SupplierID);
+                    }
+                    AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, true);
+                    btnSearch.IsEnabled = false;
+                    if (ItemCount > 1)
+                    {
+                        _oEntCollection = Wpf256.InpcHelper.SortObj(_oEntCollection, "IngID");
+                        QueryShow(ItemCount);
+                    }
+                    else
+                    {
+                        Edl256.InpcHelper.CopyObject(_oEntCollection[0], _oEntContext);
+                        ItemDetailShow();
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 
@@ -187,6 +180,21 @@ namespace AppDRO
                 catch (Exception exCmd)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+            else
+            {
+                if (objDoc.IngID != 0)
+                {
+                    BrlDRO.Compras.brDocsReceivingsRev oBrl = new BrlDRO.Compras.brDocsReceivingsRev();
+                    try
+                    {
+                        oBrl.GetDetailDoc(objDoc.Detail, objDoc.IngID, Wpf256.bcApplication._UserLog);
+                    }
+                    catch (Exception exCmd)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                    }
                 }
             }
         }

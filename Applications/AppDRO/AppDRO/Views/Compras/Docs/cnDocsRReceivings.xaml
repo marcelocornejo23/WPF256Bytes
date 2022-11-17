@@ -132,8 +132,8 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
-                    IsEntity="True" Height="75"              
-                    BarTitle="    P R O V E E D O R"   
+                    IsEntity="True" Height="75" x:Name="EntityID"              
+                    BarTitle="    P R O V E E D O R" IsEnabled="False"
                     CntMain="AppDRO.cnEntSupplierDoc,AppDRO"     
                     CntChild="AppERP.cnEntSupplierDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -142,18 +142,18 @@
                 <dro:ccCboPFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
                     Key="Tipo de Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="200" cntMargin="70,0,0,0" 
+                    valWidth="200" cntMargin="70,0,0,0" cntIsEnabled="False"
                     RaiseValueChanged="FacTipoID_RaiseValueChanged"                     
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
                     Key="Tipo de Compra:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true" 
-                    cntIsReadOnly="True"
+                    cntIsReadOnly="True" cntIsEnabled="False"
                     valWidth="200" cntMargin="70,0,0,0"  
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboLaboratoriesSupp Grid.Row="3" x:Name="LaboratoryID" 
                     Key="Laboratorio:" cntTabOrder="1" 
-                    valBinding="true" 
+                    valBinding="true" cntIsEnabled="False"
                     valWidth="200"  cntMargin="70,0,0,0"
                     RaiseValueChanged="LaboratoryID_RaiseValueChanged"   
                     Style="{DynamicResource LbvComboBoxStyle}"/>                
@@ -176,7 +176,7 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <dro:ccCboPAgentSupp Grid.Row="0" x:Name="AgentID" 
-                            cntTabOrder="4"  valBinding="true" 
+                            cntTabOrder="4"  valBinding="true" cntIsEnabled="False"
                             cntIsRequired="true" cntMargin="10,0,0,0" 
                             Style="{DynamicResource sntAgentStyle}"/>
                         <erp:ccCboSuppPay Grid.Row="1" x:Name="SuppPayID" 
@@ -208,7 +208,6 @@
                             Style="{DynamicResource wpfDateStyle}"/>
                         <cc:ccLblTextBox Grid.Row="0" x:Name="IngID" 
                             cntTabOrder="3" valBinding="True"
-                            cntIsReadOnly="True"
                             cntMargin="190,0,0,0" Key="Ingreso:"
                             cntIsGridQuery="true" lblWidth="60"             
                             Style="{DynamicResource genDocNumStyle}"/>
@@ -224,31 +223,30 @@
                             Style="{DynamicResource genDocLetStyle}"/>
                         <cc:ccLblTextBox Grid.Row="1" x:Name="RemPto" 
                             cntTabOrder="7" valBinding="True"
-                            cntMargin="115,0,0,0"
+                            cntMargin="115,0,0,0" cntIsEnabled="False"
                             Style="{DynamicResource genDocPtoStyle}"/>
                         <cc:ccLblTextBox Grid.Row="1" x:Name="RemNum" 
                             cntTabOrder="8" valBinding="True"
                             cntMargin="160,0,0,0" cntKeyQuery="Remito"
-                            cntIsGridQuery="True"    
+                            cntIsGridQuery="True" cntIsEnabled="False"   
                             Style="{DynamicResource genDocNumStyle}"/>
                         <erp:ccCboPriority Grid.Row="1" x:Name="Priority" 
-                            valBinding="true" 
-                            cntIsRequired="True"
+                            valBinding="true" cntIsEnabled="False"
                             cntMargin="290,0,0,0" Key="Prioridad:"  
                             Style="{DynamicResource genPriorityStyle}"/>                        
                         <erp:ccCboDocLet Grid.Row="2" x:Name="InvLet" 
                             cntTabOrder="9" valBinding="True"
-                            Key="Factura:"
+                            Key="Factura:" cntIsEnabled="False"
                             cntMargin="0,0,0,0" lblWidth="60"       
                             Style="{DynamicResource genDocLetStyle}"/>
                         <cc:ccLblTextBox Grid.Row="2" x:Name="InvPto" 
                             cntTabOrder="10" valBinding="True"
-                            cntMargin="115,0,0,0"
+                            cntMargin="115,0,0,0" cntIsEnabled="False"
                             Style="{DynamicResource genDocPtoStyle}"/>
                         <cc:ccLblTextBox Grid.Row="2" x:Name="InvNum" 
                             cntTabOrder="11" valBinding="True"
                             cntMargin="160,0,0,0" cntKeyQuery="Factura"
-                            cntIsGridQuery="true"            
+                            cntIsGridQuery="true" cntIsEnabled="False"           
                             Style="{DynamicResource genDocNumStyle}"/>
                         <cc:ccLblTextBox Grid.Row="2" x:Name="DocID" 
                             Key="Número:" 

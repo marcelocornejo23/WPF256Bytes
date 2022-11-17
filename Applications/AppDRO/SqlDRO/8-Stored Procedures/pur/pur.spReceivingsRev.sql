@@ -8,7 +8,12 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select *
+		Select IngID=DocID,InvTypeID,FacTypeID,FacItemID,EventTypeID,StockID,
+			DocDate,SupplierID,SupplierName,SuppPayID,CityName,ProvCode,
+			AgentID,AgentName,AgentCityName,AgentProvCode,AgentAddress,
+			AgentAddressNote,AgentPostalCode,AgentCuit,AgentGln,AgentTypeName,
+			LaboratoryID,LaboratoryName,CarrierID,CarrierName,
+			RemLet,RemPto,RemNum,InvLet,InvPto,InvNum
 			From [pur].[vDocReceivings]
 			Where DocID in 
 				(Select a.DocID 
@@ -31,6 +36,39 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
+GO
+
+Create Or Alter Procedure [pur].[uspGetDocsReceivingsRevDetailDoc]
+(
+	@IngID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.*,
+			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
+			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
+			b.Gtin,b.Troquel,b.Certificate,b.CTempID,b.CTypeID,
+			b.HTypeID,b.Units,DrugName=isnull(d.Name,''),
+			LaboratoryName=isnull(e.Name,'')
+			From [pur].[vReceivingsDetail] a
+			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
+			Left Outer Join [alf].[Drugs] d On b.DrugID=d.DrugID
+			Left Outer Join [alf].[Laboratories] e On b.LaboratoryID=e.LaboratoryID
+			Where a.DocID=@IngID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
 GO
 
 Create Or Alter Procedure [pur].[uspGetDocsReceivingsRevDetail]

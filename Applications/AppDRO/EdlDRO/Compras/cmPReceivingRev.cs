@@ -6,6 +6,19 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Compras
 {
+    #region cmReceivingRev
+    public class cmReceivingRev: cmReceiving
+    {
+        private int _ingid;
+
+        public int IngID
+        {
+            get { return _ingid; }
+            set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
+    }
+    #endregion
+
     #region dgReceivingRevDetail
     public class dgReceivingRevDetail : EdlDRO.Compras.dgReceivingDetail
     {
@@ -220,7 +233,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region cmDocReceivingRev
-    public class cmDocReceivingRev : cmReceiving
+    public class cmDocReceivingRev : cmReceivingRev
     {
         public cmDocReceivingRev()
         {
