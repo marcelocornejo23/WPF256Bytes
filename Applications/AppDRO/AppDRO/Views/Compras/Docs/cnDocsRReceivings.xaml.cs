@@ -24,7 +24,6 @@ namespace AppDRO
         private bool IsDetailClick = false;
         private EdlDRO.Compras.cmDocReceivingRev objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private int WarehID = 1;
         private bool SelItem;
         public cnDocsRReceivings()
         {
@@ -176,6 +175,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.SetPGroup();
                 }
                 catch (Exception exCmd)
                 {
@@ -190,6 +190,7 @@ namespace AppDRO
                     try
                     {
                         oBrl.GetDetailDoc(objDoc.Detail, objDoc.IngID, Wpf256.bcApplication._UserLog);
+                        objDoc.SetPGroup();
                     }
                     catch (Exception exCmd)
                     {
@@ -458,6 +459,58 @@ namespace AppDRO
                     //    break;
             }
             return RetVal;
+        }
+        #endregion
+
+        #region ItemSave
+        public override bool ItemSave(int Index)
+        {
+            Boolean Flag = false;
+            if (ValidSave())
+            {
+                try
+                {
+                    Edl256.enDocParams oPar = (Edl256.enDocParams)_oParameters;
+                    if (FormAction == Wpf256.Forms.Action.Insert)
+                    {
+                        _AddRetVal = _oBrl.AddData(_oEntContext, bcApplication._UserLog);
+                        if (_AddRetVal != null)
+                        {
+                            AfterAddItem();
+                        }
+                        Type type = _oEntContext.GetType();
+                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        _oEntCollection.Add(obj);
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterInsert)
+                        {
+                            ItemPrint(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
+                                ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                    }
+                    else
+                    {
+                        int Result = _oBrl.UpdData(_oEntContext, bcApplication._UserLog);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        AfterUpdItem();
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterUpdate)
+                        {
+                            ItemPrint(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
+                                ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                    }
+                    Flag = true;
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE GRABACION", exCmd);
+                }
+            }
+            return Flag;
         }
         #endregion
         public override void Debug()

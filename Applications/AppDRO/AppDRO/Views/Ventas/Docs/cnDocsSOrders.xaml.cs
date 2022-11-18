@@ -70,8 +70,8 @@ namespace AppDRO
             {
                 UpdatePrices();
             }
-            Reservar.Visibility = FormAction == Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
-            Facturar.Visibility = FormAction == Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
+            Reservar.Visibility = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
+            Facturar.Visibility = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
         }
         #endregion
 

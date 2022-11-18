@@ -52,7 +52,9 @@ namespace AppDRO
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
+                    chw._oPermission.IsEnabledI = false;
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                    ucr.SetButtons();
                     ucr.btnEnabled(false, false);
                 }
             }
@@ -139,8 +141,8 @@ namespace AppDRO
             {
                 InitAfterProcess = true;
                 pgbBegin(10);
-                BrlDRO.Compras.brRegReceivings oBrl = new BrlDRO.Compras.brRegReceivings();
-                RetVal = oBrl.UpdRegReceivings(objReg, Wpf256.bcApplication._UserLog);
+                //BrlDRO.Compras.brRegReceivings oBrl = new BrlDRO.Compras.brRegReceivings();
+                //RetVal = oBrl.UpdRegReceivings(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }

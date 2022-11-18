@@ -252,7 +252,7 @@
                             Key="Número:" 
                             cntTabOrder="2" valBinding="True" 
                             cntMargin="280,0,0,0" lblWidth="50" 
-                            cntIsGridQuery="true"
+                            cntIsGridQuery="False"
                             Style="{DynamicResource genDocIDStyle}"/>                        
                         <dro:ccCboEventTypes Grid.Row="3" x:Name="EventTypeID" 
                             Key="Evento:" cntTabOrder="4"
@@ -272,7 +272,7 @@
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <cc:ccLblTextBox Grid.Row="0" x:Name="OrderID" 
-                                    Key="Pedido:" 
+                                    Key="Pedido:" cntIsEnabled="False"
                                     cntTabOrder="4" valBinding="True" 
                                     lblWidth="50" cntMargin="10,0,0,0"
                                     Style="{DynamicResource genDocNumStyle}"/>

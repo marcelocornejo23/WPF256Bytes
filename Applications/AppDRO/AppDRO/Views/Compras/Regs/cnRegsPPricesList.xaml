@@ -90,7 +90,7 @@
                         Header="PRODUCTO" Width="270" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding LaboratoryName}" 
-                        Header="LABORATORIO" Width="125" IsReadOnly="True"
+                        Header="LABORATORIO" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DrugName}" 
                         Header="DROGA" Width="186" IsReadOnly="True"
@@ -106,6 +106,21 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
+
+
+                    <DataGridTextColumn Binding="{Binding SNTLet}"
+                        Header="SNT" Width="25" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding CTempLet}"
+                        Header="TEM" Width="25" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding PscLet}"
+                        Header="PSC" Width="25" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding EstLet}"
+                        Header="EST" Width="25" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+
                     <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -227,7 +242,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="CRI" Width="30">
+                    <!--<cc:dgTemplateColumn Header="CRI" Width="30">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding StockCri, StringFormat={}{0:0;;#}}" 
@@ -242,7 +257,7 @@
                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>
+                    </cc:dgTemplateColumn>-->
                     <cc:dgTemplateColumn Header="STODIS" Width="50" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -250,14 +265,24 @@
                                     Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>   
-                    
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="STOSEG" Width="50" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding StockSeg, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>
+
                     <DataGridCheckBoxColumn Binding="{Binding Discontinued, UpdateSourceTrigger=PropertyChanged}" 
                        Header="DIS" Width="30" IsReadOnly="False"/>
                     <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
                         Header="FAL" Width="30" IsReadOnly="False"/>
                     <DataGridCheckBoxColumn Binding="{Binding AllowChg, UpdateSourceTrigger=PropertyChanged}" 
                         Header="CJE" Width="30" IsReadOnly="False"/>
+                    <DataGridCheckBoxColumn Binding="{Binding AllowDev, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="DEV" Width="30" IsReadOnly="False"/>                    
                     <DataGridCheckBoxColumn Binding="{Binding QuoteReq, UpdateSourceTrigger=PropertyChanged}" 
                         Header="COT" Width="30" IsReadOnly="False"/>
                     

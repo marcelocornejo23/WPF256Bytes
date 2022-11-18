@@ -38,6 +38,12 @@ namespace BrlDRO.Compras
                     oEntity.PriceUnq = Bdl256.fnHelper.ConvertToBool(dr["PriceUnq"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     if (oEntity.Units < 1) oEntity.Units = 1;
+                    oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
+                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+
                     oEntity.PriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["PriceDate"]);
                     oEntity.PriceList = Bdl256.fnHelper.ConvertToDecimal(dr["PriceList"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);

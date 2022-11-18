@@ -61,7 +61,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspUpdOrdersPro] 
+Create or Alter Procedure [sal].[uspUpdOrdersPro] 
 (
 	@DocID int,@ProDate datetime,
 	@Global bit,@UserLog varchar(20),
@@ -88,32 +88,34 @@ Begin
 
 			Declare @Pendiente bit=0,@Facturar bit=0,@PreMan int=0,@PreAut int=0
 
+			--MODIFIQUE RESTANDO QTYSADJ
+
 			Declare @ProductID int,@ExpOrd char(4),@QtyFal int
 			Declare @ExpDate char(4),@QtyDis int,@QtyPro int,@Automated bit
 			IF @PrepMan=1
 				Begin
 					Declare C_ORDERDETAIL Cursor Static For
 						Select a.productid,a.expdate,Automated=0,
-							qtyfal=case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan)
-								then c.WStoMan-c.QtyPMan else a.qtyord-a.qtypro-a.qtyinv end
+							qtyfal=case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan-c.QtySAdj)
+								then c.WStoMan-c.QtyPMan-c.QtySAdj else a.qtyord-a.qtypro-a.qtyinv end
 							From [sal].[OrdersDetail]	a
 							Left Outer Join [sal].[Orders] b On a.docid=b.docid 	
 							Left Outer Join [sto].[ProductStock] c 
 								On b.stockid=c.stockid and a.productid=c.productid 							
 							Where a.docid=@DocID and 
-								case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan)
-								then c.WStoMan-c.QtyPMan else a.qtyord-a.qtypro-a.qtyinv end>0
+								case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan-c.QtySAdj)
+								then c.WStoMan-c.QtyPMan-c.QtySAdj else a.qtyord-a.qtypro-a.qtyinv end>0
 						Union
 						Select a.productid,a.expdate,Automated=1,
-							qtyfal=case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan)
-								then (a.qtyord-a.qtypro-a.qtyinv)-(c.WStoMan-c.QtyPMan) end
+							qtyfal=case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan-c.QtySAdj)
+								then (a.qtyord-a.qtypro-a.qtyinv)-(c.WStoMan-c.QtyPMan-c.QtySAdj) end
 							From [sal].[OrdersDetail]	a
 							Left Outer Join [sal].[Orders] b On a.docid=b.docid 	
 							Left Outer Join [sto].[ProductStock] c 
 								On b.stockid=c.stockid and a.productid=c.productid
 							Where a.docid=@DocID and 
-								case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan)
-								then (a.qtyord-a.qtypro-a.qtyinv)-(c.WStoMan-c.QtyPMan) end>0
+								case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan-c.QtySAdj)
+								then (a.qtyord-a.qtypro-a.qtyinv)-(c.WStoMan-c.QtyPMan-c.QtySAdj) end>0
 					Open C_ORDERDETAIL
 					Fetch Next From C_ORDERDETAIL 
 						Into @ProductID,@ExpOrd,@Automated,@QtyFal		
@@ -138,17 +140,17 @@ Begin
 					Set @Pendiente=1
 					If @Automated=0
 						Declare C_PRODEXPBATCHS Cursor Static For
-							Select expdate,qtydisp=WStoMan-QtyPMan+QtySRes	--modifique agregando qtysres
+							Select expdate,qtydisp=WStoMan-QtyPMan-QtySAdj+QtySRes	--modifique agregando qtysres
 								From [sto].[ProdExpBatchs]
 								Where stockid=@StockID and productid=@ProductID
-									and WStoMan-QtyPMan+QtySRes>0 and ExpDate>=@ExpOrd
+									and WStoMan-QtyPMan-QtySAdj+QtySRes>0 and ExpDate>=@ExpOrd
 								Order By stockid,productid,expdate
 					Else
 						Declare C_PRODEXPBATCHS Cursor Static For
-							Select expdate='',qtydisp=WStoAut-QtyPAut+QtySRes	--modifique agregando qtysres
+							Select expdate='',qtydisp=WStoAut-QtyPAut-QtySAdj+QtySRes	--modifique agregando qtysres
 								From [sto].[ProductStock]
 								Where stockid=@StockID and productid=@ProductID
-									and WStoAut-QtyPAut+QtySRes>0
+									and WStoAut-QtyPAut-QtySAdj+QtySRes>0
 					Open C_PRODEXPBATCHS
 					Fetch Next From C_PRODEXPBATCHS Into @ExpDate,@QtyDis
 					While @@Fetch_Status<>-1 and @QtyFal>0
@@ -219,4 +221,3 @@ Begin
 End
 Return @Flag
 GO
-

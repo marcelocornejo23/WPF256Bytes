@@ -23,8 +23,9 @@ namespace BrlDRO.Compras
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Compras.cmReceiving oEntity = new EdlDRO.Compras.cmReceiving();
+                    EdlDRO.Compras.cmReceivingRev oEntity = new EdlDRO.Compras.cmReceivingRev();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
                     oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
                     oEntity.FacItemID = Bdl256.fnHelper.ConvertToInt32(dr["FacItemID"]);
@@ -235,6 +236,7 @@ namespace BrlDRO.Compras
                     oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

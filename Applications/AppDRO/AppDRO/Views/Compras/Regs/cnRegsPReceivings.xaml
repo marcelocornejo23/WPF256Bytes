@@ -130,7 +130,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False" 
+                <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="True" 
                      Binding="{Binding Retained, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
@@ -139,7 +139,7 @@
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
-                <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="False"
+                <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="True"
                      Binding="{Binding Controlled, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>

@@ -639,6 +639,14 @@ namespace Wpf256.CustomControls
             get { return (bool)base.GetValue(cntRowHeaderTemplateExpanderVisibleProperty); }
             set { SetValue(cntRowHeaderTemplateExpanderVisibleProperty, value); }
         }
+
+        public static DependencyProperty cntValidPassErrorProperty =
+            DependencyProperty.Register("cntValidPassError", typeof(bool), typeof(bcDataGrid), new UIPropertyMetadata(false));
+        public bool cntValidPassError
+        {
+            get { return (bool)base.GetValue(cntValidPassErrorProperty); }
+            set { SetValue(cntValidPassErrorProperty, value); }
+        }
         #endregion
 
         #region RoutedEvents
@@ -1044,7 +1052,11 @@ namespace Wpf256.CustomControls
                     RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
                     if (ValidErrorMsg != "")
                     {
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", ValidErrorMsg);
+                        cnChildForm ucParent = ControlsHelper.FindParentcnChildForm(this);
+                        if (cntValidPassError & ucParent != null)
+                            Wpf256.CustomControls.TaskDialog.ShowPassword(ucParent, "ERROR EDITANDO LA GRILLA", ValidErrorMsg);
+                        else
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", ValidErrorMsg);
                         e.Cancel = true;
                     }
                 }
@@ -1053,7 +1065,11 @@ namespace Wpf256.CustomControls
                     RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
                     if (AlertInvalid & !String.IsNullOrWhiteSpace(obj.Error))
                     {
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", obj.Error);
+                        cnChildForm ucParent = ControlsHelper.FindParentcnChildForm(this);
+                        if (cntValidPassError & ucParent != null)
+                            Wpf256.CustomControls.TaskDialog.ShowPassword(ucParent, "ERROR EDITANDO LA GRILLA", obj.Error);
+                        else
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", obj.Error);
                         e.Cancel = true;
                         AlertInvalid = false;   // esto evita que el cartel aparezca dos veces
                     }

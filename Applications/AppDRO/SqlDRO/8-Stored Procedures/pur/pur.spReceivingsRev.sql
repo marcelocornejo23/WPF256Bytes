@@ -13,7 +13,7 @@ Begin
 			AgentID,AgentName,AgentCityName,AgentProvCode,AgentAddress,
 			AgentAddressNote,AgentPostalCode,AgentCuit,AgentGln,AgentTypeName,
 			LaboratoryID,LaboratoryName,CarrierID,CarrierName,
-			RemLet,RemPto,RemNum,InvLet,InvPto,InvNum
+			RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,Priority,Note
 			From [pur].[vDocReceivings]
 			Where DocID in 
 				(Select a.DocID 
@@ -24,7 +24,8 @@ Begin
 						Select a.DocID 
 							From [pur].[Receivings] a
 							Left Outer Join [pur].[ReceivingsDetail] b On a.DocID=b.DocID
-							Where a.StdID<>'A' and b.Incidence=1
+							Where a.StdID<>'A' 
+								and (b.Incidence=1 or (@IngID>0 and a.DocID=@IngID))
 						)
 					Group By a.DocID)
 				and (@IngID=0 or @IngID=DocID)
@@ -153,7 +154,8 @@ Begin
 						and x.ProductID=y.ProductID
 						and x.BatchID=y.BatchID
 						and x.SerialID=y.SerialID
-					Where y.DocID is null
+					Where x.QtyAnn+x.QtyDev+x.QtyDes+x.QtySto>0
+						and y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -186,11 +188,10 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[ReceivingsRev]
-				(IngID,StdID,StdCauseID,StdNote,Note,CreUser)
-				Select IngID,StdID,StdCauseID,StdNote,Note,@UserLog
+				(IngID,Note,CreUser)
+				Select IngID,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (IngID int,Note varchar(250),
-						StdID char(1),StdCauseID int,StdNote varchar(250))		
+					With (IngID int,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -215,7 +216,7 @@ GO
 Create Or Alter Procedure [pur].[uspUpdDocsReceivingsRev]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathDetail varchar(100),@XmlPathOrders varchar(100),
+		@XmlPathDetail varchar(100),
 		@UserLog varchar(20)
 )
 As

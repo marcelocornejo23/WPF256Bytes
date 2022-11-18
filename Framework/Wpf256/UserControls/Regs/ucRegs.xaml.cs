@@ -41,6 +41,11 @@ namespace Wpf256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             base.ucLoaded(sender, e);
+            SetButtons();
+            Init();
+        }
+        public void SetButtons()
+        {
             if (_oPermission != null && !_oPermission.IsEnabledI)
             {
                 btnProcess.Visibility = Visibility.Collapsed;
@@ -49,7 +54,6 @@ namespace Wpf256
             }
             pgbProcess.Width = this.ActualWidth - (btnCancel.Content.ToString() == "FINALIZAR" ? 110 : 180);
             pgbProcess.OriginalWidth = pgbProcess.Width;
-            Init();
         }
         #endregion
 

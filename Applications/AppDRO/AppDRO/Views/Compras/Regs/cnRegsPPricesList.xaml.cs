@@ -62,7 +62,9 @@ namespace AppDRO
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
+                    chw._oPermission.IsEnabledI = false;
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                    ucr.SetButtons();
                     ucr.btnEnabled(false, false);
                 }
                 LaboratoryID.IsEnabled = true;
@@ -94,6 +96,12 @@ namespace AppDRO
                         Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
                     else
                     {
+                        Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                        if (chw != null)
+                        {
+                            Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                            ucr.btnEnabled(true, true);
+                        }
                         LaboratoryID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
                         btnSearch.IsEnabled = false;

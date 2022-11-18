@@ -40,18 +40,20 @@ GO
 
 Create Or Alter View [pur].[vReceivingsRevDetail]
 As
-	Select a.DocID,a.ProductID,a.BatchID,a.SerialID,
-		a.QtyAnn,a.QtyDev,a.QtyDes,a.QtySto,
-		c.WarehID,c.Item,
-		c.Labelled,c.Serialized,c.SNTInf,
-		c.Controlled,c.ConUser,c.ConDate,c.Incidence,
-		c.QtyRem,c.QtyIng,c.QtyRet,
-		c.SntApp,c.SntErr,c.SntPen,
+	Select a.DocID,b.ProductID,b.BatchID,
+		b.WarehID,b.Item,
+		b.Labelled,b.Serialized,b.SNTInf,
+		b.Controlled,b.ConUser,b.ConDate,b.Incidence,
+		b.QtyRem,b.QtyIng,b.QtyRet,
+		b.SntApp,b.SntErr,b.SntPen,
+		QtyAnn=isnull(c.QtyAnn,0),QtyDev=isnull(c.QtyDev,0),
+		QtyDes=isnull(c.QtyDes,0),QtySto=isnull(c.QtySto,0),
+		SerialID=isnull(c.SerialID,0),
 		TraceCode=isnull(d.TraceCode,''),
 		LabelCode=isnull(d.LabelCode,'')
-		From [pur].[ReceivingsRevDetail] a
-		Left Outer Join [pur].[ReceivingsRev] b On a.DocID=b.DocID
-		Left Outer Join [pur].[vReceivingsDetail] c On b.IngID=c.DocID
-			and a.ProductID=c.ProductID and a.BatchID=c.BatchID
-		Left Outer Join [pro].[vProdSeries] d On a.SerialID=d.SerialID
+		From [pur].[ReceivingsRev] a
+		Left Outer Join [pur].[vReceivingsDetail] b On a.IngID=b.DocID
+		Left Outer Join [pur].[ReceivingsRevDetail] c On a.DocID=c.DocID
+			and b.ProductID=c.ProductID and b.BatchID=c.BatchID
+		Left Outer Join [pro].[vProdSeries] d On c.SerialID=d.SerialID
 GO

@@ -13,13 +13,15 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
+		--FALTA ALLOWDEV, STOCKSEG
 		Select a.ProductID,a.Active,a.Units,
+			a.Serialized,a.Labelled,a.SntInf,a.CTempID,a.CTypeID,
 			a.HTypeID,a.DrugID,a.DosageID,a.Power,a.MUnitID,a.PriceUnq,
 			ProductName=isnull(a.Name,''),Detail=isnull(a.detail,''),
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
 			a.AllowChg,a.QuoteReq,a.PAdjCost,a.ReplCost,
 			a.InfDays,a.InfNote,a.InfUser,a.InfDate,
-			LaboratoryName=isnull(b.Name,''),DrugName=isnull(b.Name,''),
+			LaboratoryName=isnull(b.Name,''),DrugName=isnull(c.Name,''),
 			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
 			PriceList=case when a.AlfaBetaID>0 and a.HTypeID=1 then a.PPrice else isnull(y.PriceLis,0) end,
 			PriceDate=case when a.AlfaBetaID>0 and a.HTypeID=1 then a.PPriceDate else y.UpdDate end,
@@ -55,6 +57,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [pur].[uspUpdPricesListProd]
 (
