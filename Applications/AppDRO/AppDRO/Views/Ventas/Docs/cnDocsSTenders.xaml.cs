@@ -145,8 +145,8 @@ namespace AppDRO
                     dtgViewP.ItemsSource = "";
                     dtgViewD.ItemsSource = "";
                     BrlDRO.Ventas.brDocsTenders oBrl = new BrlDRO.Ventas.brDocsTenders();
-                    int RetVal=oBrl.GetProducts(objDoc, Wpf256.bcApplication._UserLog);
-                    switch(RetVal)
+                    int RetVal = oBrl.GetProducts(objDoc, Wpf256.bcApplication._UserLog);
+                    switch (RetVal)
                     {
                         case 0:
                             Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE AGREGARON PRODUCTOS");
@@ -155,7 +155,7 @@ namespace AppDRO
                             Wpf256.CustomControls.TaskDialog.Show("SE AGREGO UN PRODUCTO");
                             break;
                         default:
-                            Wpf256.CustomControls.TaskDialog.Show("SE AGREGARON "+RetVal.ToString().Trim()+" PRODUCTOS");
+                            Wpf256.CustomControls.TaskDialog.Show("SE AGREGARON " + RetVal.ToString().Trim() + " PRODUCTOS");
                             break;
                     }
                 }
@@ -650,8 +650,100 @@ namespace AppDRO
         }
         #endregion
 
+
+        #region DtgItemShow
+        public void DtgItemShow()
+        {
+            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+            if (Win != null)
+            {
+                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                if (Men != null)
+                {
+                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                    if (Con != null)
+                    {
+                        double LeftMargin = 0;
+                        double TopMargin = 0;
+                        for (int i = 0; i < Con.Children.Count; i++)
+                        {
+                            Wpf256.MdiChild mdiChild = Con.Children[i];
+                            if (mdiChild is MdiForm)
+                            {
+                                if (mdiChild.FormID == this.FormID)
+                                {
+                                    LeftMargin = mdiChild.Position.X + mdiChild.ActualWidth;
+                                    TopMargin = mdiChild.Position.Y;
+                                    mdiChild.QueryFormVisible = true;
+                                    break;
+                                }
+                            }
+                        }
+                        _QueryFormVisible = true;
+                        cnTemPSTenders oQueryWin = new cnTemPSTenders();
+                        oQueryWin.ParentFormID = this.FormID;
+                        if (LeftMargin + oQueryWin.Width > Win.Width)
+                        {
+                            LeftMargin = Win.Width - oQueryWin.Width - 10;
+                        }
+                        Con.Children.Add(new Wpf256.MdiQuery
+                        {
+                            ParentFormID = this.FormID,
+                            FormID = "Query" + this.FormID,
+                            Margin = new Thickness(LeftMargin, TopMargin, 0, 0),
+                            Title = "Seleccione un Registro",
+                            Content = oQueryWin,
+                            Width = oQueryWin.Width,
+                            Height = oQueryWin.Height,
+                            Resizable = false,
+                            MaximizeBox = false,
+                        });
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region DtgItemClose
+        public void DtgItemClose()
+        {
+            if (_QueryFormVisible)
+            {
+                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                if (Win != null)
+                {
+                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                    if (Men != null)
+                    {
+                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                        if (Con != null)
+                        {
+                            for (int i = 0; i < Con.Children.Count; i++)
+                            {
+                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                if (mdiChild is MdiQuery || mdiChild is MdiFiles)
+                                {
+                                    if (mdiChild.ParentFormID == this.FormID)
+                                    {
+                                        mdiChild.Close();
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
         public override void Debug()
         {
+        }
+
+        private void dtgViewP_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            DtgItemShow();
         }
     }
 

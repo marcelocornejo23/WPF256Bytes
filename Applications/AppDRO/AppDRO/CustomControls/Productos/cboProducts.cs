@@ -279,4 +279,71 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class ccCboProdClips : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val != null)
+            {
+                val.ValueChanged += Val_ValueChanged;
+            }
+        }
+        #endregion
+
+        #region val_ValueChanged
+        private void Val_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val.SelectedIndex != -1)
+            {
+                RaiseEvent(new RoutedEventArgs(HandlerValueChangedEvent));
+            }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.Estadisticas.brRepSProducts oBrl = new BrlDRO.Estadisticas.brRepSProducts();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    if (!String.IsNullOrEmpty(val.SearchText))
+                    {
+                        int LaboratoryID = 0;
+                        List<EdlDRO.enProduct> oEntities = oBrl.GetProdClips(LaboratoryID,
+                            val.SearchText, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.enProduct oEntity in oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail))
+                        {
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdInt = oEntity.ProductID,
+                                Name = oEntity.Description.ToString(),
+                                Active = oEntity.Active,
+                                ValStr0 = oEntity.ProductID.ToString(),
+                                ValStr1 = oEntity.Name.ToString(),
+                                ValStr2 = oEntity.LaboratoryName.ToString(),
+                                ValStr3 = oEntity.DrugName.ToString()
+                            });
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
 }

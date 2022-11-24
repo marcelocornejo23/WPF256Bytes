@@ -10,6 +10,36 @@ namespace BrlDRO.Estadisticas
 {
     public class brRepSProducts
     {
+        #region GetProdClips
+        public List<EdlDRO.enProduct> GetProdClips(int LaboratoryID, string SearchText, string UserLog)
+        {
+            List<EdlDRO.enProduct> oEntities = new List<EdlDRO.enProduct>();
+            try
+            {
+                DalDRO.Estadisticas.daSProducts oDal = new DalDRO.Estadisticas.daSProducts();
+                DataTable dt = oDal.GetProdClips(LaboratoryID, SearchText, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enProduct oEntity = new EdlDRO.enProduct();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.Active = true;
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
         #region RepSttSum
         public List<EdlDRO.Estadisticas.rpSProductsSum> RepSttSum(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,

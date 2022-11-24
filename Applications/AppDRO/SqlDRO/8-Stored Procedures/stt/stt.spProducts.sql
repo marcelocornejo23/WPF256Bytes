@@ -103,3 +103,41 @@ Update [stt].[ProdClips]
 		(y.LaboratoryID=0 or y.DrugID=0)
 GO
 
+Create Or Alter Procedure [stt].[uspGetProdClips]
+(
+	@LaboratoryID int,@SearchText varchar(100),
+	@UserLog varchar(20)
+)
+As
+--exec [stt].[uspGetProdClips] 0,'81906','mc'
+--exec [stt].[uspGetProdClips] 0,'L','mc'
+--exec [stt].[uspGetProdClips] 88,'','mc'
+Begin
+	Begin Try
+		If IsNumeric(@SearchText)=0
+			Select a.ProductID,a.Name,Detail='',
+				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+				a.DrugID,DrugName=isnull(c.name,'')
+				From [stt].[ProdClips] a
+				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+				Where (@SearchText='' 
+					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+		Else
+			Select a.ProductID,a.Name,Detail='',
+				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+				a.DrugID,DrugName=isnull(c.name,'')
+				From [stt].[ProdClips] a
+				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+				Where Convert(int,@SearchText)=a.ProductID
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+

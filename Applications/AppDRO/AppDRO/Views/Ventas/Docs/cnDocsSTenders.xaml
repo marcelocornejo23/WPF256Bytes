@@ -193,7 +193,7 @@
             </Grid>
         </Grid>
         <Grid Grid.Row="2" Margin="10,0,10,5">
-            <ui:bcStackPanel x:Name="stkViewL">
+            <ui:bcStackPanel x:Name="stkViewL" Visibility="Collapsed">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -270,7 +270,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewL" Grid.Row="1"
-                        cntViewDef="stkViewL"/>
+                        cntViewDef="stkViewP"/>
                     <cc:ccButton Grid.Row="1" x:Name="btnProducts"
                         Content="PRODUCTOS" Click="btnProducts_Click"
                         Width="90" Margin="560,2,0,0" 
@@ -282,7 +282,7 @@
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
-            <ui:bcStackPanel x:Name="stkViewP" Visibility="Collapsed">
+            <ui:bcStackPanel x:Name="stkViewP">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -293,7 +293,9 @@
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
-                        DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter" cntColAddEnterEvent="0"
+                        DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter" 
+                        DataGridCellValue="dtgViewP_DataGridCellValue"
+                        cntColAddEnterEvent="0"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.RowDetailsTemplate>
@@ -657,7 +659,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
-                        cntViewDef="stkViewL"/>
+                        cntViewDef="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="997,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -1058,7 +1060,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewD" Grid.Row="1"
-                        cntViewDef="stkViewL"/>
+                        cntViewDef="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDru" 
                         valWidth="55" cntMargin="997,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

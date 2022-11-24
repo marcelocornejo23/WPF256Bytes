@@ -120,6 +120,30 @@
         <Setter Property="value4Path" Value="laboratoryname"/>
     </Style>
 
+    <Style x:Key="proProdClipRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="valWidth" Value="250"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Troquel, Código de Barras o Gtin Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="Key" Value="Producto:"/>
+        <Setter Property="cboIsPreLoaded" Value="false"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboMinLengthToSearch" Value="3"/>
+        <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
+        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="valWidth" Value="250"/>
+        <Setter Property="val2HorizontalAlignment" Value="Center"/>
+        <Setter Property="col0Header" Value="codigo"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="laboratorio"/>
+        <Setter Property="col0Width" Value="45"/>
+        <Setter Property="col1Width" Value="350"/>
+        <Setter Property="col2Width" Value="150"/>
+        <Setter Property="value0Path" Value="productid"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value4Path" Value="laboratoryname"/>
+    </Style>
+
     <Style x:Key="proProdSerialRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboSerStyle}">
         <Setter Property="cboIsPreLoaded" Value="false"/>
