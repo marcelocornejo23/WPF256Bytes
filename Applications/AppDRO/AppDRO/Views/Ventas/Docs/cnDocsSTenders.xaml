@@ -294,7 +294,6 @@
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
                         DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter" 
-                        DataGridCellValue="dtgViewP_DataGridCellValue"
                         cntColAddEnterEvent="0"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -335,6 +334,17 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            
+                            <cc:dgTemplateColumn Header="I" Width="20" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Name="btnProdInfo" Margin="2,5,0,0"
+                                            Click="btnProdInfo_Click" 
+                                            Style="{DynamicResource btnFileXLSStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>               
+                            
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                                  Binding="{Binding SaleType}" 
                                  CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>

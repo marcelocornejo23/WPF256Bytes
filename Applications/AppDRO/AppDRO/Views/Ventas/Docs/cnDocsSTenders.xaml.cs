@@ -23,6 +23,7 @@ namespace AppDRO
         private EdlDRO.Ventas.cmDocTender objDoc;
         private bool UtiPrice = false;
         private bool PriceUnit = false;
+        public bool OpenWinInf = false;
         public cnDocsSTenders()
         {
             _IsCnDocs = true;
@@ -665,27 +666,29 @@ namespace AppDRO
                     {
                         double LeftMargin = 0;
                         double TopMargin = 0;
-                        for (int i = 0; i < Con.Children.Count; i++)
-                        {
-                            Wpf256.MdiChild mdiChild = Con.Children[i];
-                            if (mdiChild is MdiForm)
-                            {
-                                if (mdiChild.FormID == this.FormID)
-                                {
-                                    LeftMargin = mdiChild.Position.X + mdiChild.ActualWidth;
-                                    TopMargin = mdiChild.Position.Y;
-                                    mdiChild.QueryFormVisible = true;
-                                    break;
-                                }
-                            }
-                        }
+                        //for (int i = 0; i < Con.Children.Count; i++)
+                        //{
+                        //    Wpf256.MdiChild mdiChild = Con.Children[i];
+                        //    if (mdiChild is MdiForm)
+                        //    {
+                        //        if (mdiChild.FormID == this.FormID)
+                        //        {
+                        //            LeftMargin = mdiChild.Position.X + mdiChild.ActualWidth;
+                        //            TopMargin = mdiChild.Position.Y;
+                        //            mdiChild.QueryFormVisible = true;
+                        //            break;
+                        //        }
+                        //    }
+                        //}
                         _QueryFormVisible = true;
                         cnTemPSTenders oQueryWin = new cnTemPSTenders();
                         oQueryWin.ParentFormID = this.FormID;
-                        if (LeftMargin + oQueryWin.Width > Win.Width)
-                        {
-                            LeftMargin = Win.Width - oQueryWin.Width - 10;
-                        }
+                        //if (LeftMargin + oQueryWin.Width > Win.Width)
+                        //{
+                        //    LeftMargin = Win.Width - oQueryWin.Width - 10;
+                        //}
+                        LeftMargin = 464;
+                        TopMargin = 281;
                         Con.Children.Add(new Wpf256.MdiQuery
                         {
                             ParentFormID = this.FormID,
@@ -741,9 +744,13 @@ namespace AppDRO
         {
         }
 
-        private void dtgViewP_DataGridCellValue(object sender, RoutedEventArgs e)
+        private void btnProdInfo_Click(object sender, RoutedEventArgs e)
         {
-            DtgItemShow();
+            if (!OpenWinInf)
+            {
+                OpenWinInf = true;
+                DtgItemShow();
+            }
         }
     }
 
