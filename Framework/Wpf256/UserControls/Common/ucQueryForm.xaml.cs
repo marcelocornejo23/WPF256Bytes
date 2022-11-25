@@ -135,7 +135,7 @@ namespace Wpf256
 
         #region QueryClose
         /// <summary>
-        /// Cierra la ventana y actualiza QueryFormVisible=false en la ventana asociada
+        /// Cierra la ventana y actualiza MdiFormVisible=false en la ventana asociada
         /// </summary>
         private void QueryClose()
         {
@@ -151,12 +151,12 @@ namespace Wpf256
                         for (int i = 0; i < Con.Children.Count; i++)
                         {
                             Wpf256.MdiChild mdiChild = Con.Children[i];
-                            // Setea en falso QueryFormVisible
+                            // Setea en falso MdiFormVisible
                             if (mdiChild is MdiForm)
                             {
                                 if (mdiChild.FormID == ParentFormID)
                                 {
-                                    mdiChild.QueryFormVisible = false;
+                                    mdiChild.MdiFormVisible = false;
                                     foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
                                     {
                                         Grid grd = (Grid)chw.FindName("grdChildWindow");
@@ -164,7 +164,7 @@ namespace Wpf256
                                         {
                                             foreach (cnChildToolBar chf in ControlsHelper.FindVisualChildren<cnChildToolBar>(grd))
                                             {
-                                                chf._QueryFormVisible = false;
+                                                chf._MdiFormVisible = false;
                                             }
                                         }
                                     }

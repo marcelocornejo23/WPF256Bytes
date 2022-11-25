@@ -141,6 +141,26 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <Style x:Key="btnDtgInfoStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
+            <Setter Property="ToolTip" Value="Informacion Adicional"/>
+            <Setter Property="Tag" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Border Margin="1,1,1,1" BorderThickness="1" 
+                            CornerRadius="4,4,4,4" 
+                            Style="{DynamicResource bordTB}"/>
+                            <Rectangle Style="{DynamicResource rectRep}" 
+                            Width="20" Height="20"/>
+                            <Path Data="M24.699997,22L24.699997,25.200012 30,25.200012 30,22z M24.699997,17.800003L24.699997,21 30,21 30,17.800003z M24.699997,13.700012L24.699997,16.900009 30,16.900009 30,13.700012z M10.799995,9.6000061L9.1999969,13.600006 7.7999954,10 5.6999969,10 7.9000015,15.200012 5.5,20.400009 7.5999985,20.400009 9.1999969,16.700012 10.799995,20.700012 13.099998,20.700012 10.400002,15 12.900002,9.6000061z M24.699997,9.5L24.699997,12.700012 30,12.700012 30,9.5z M24.699997,5.3000031L24.699997,8.5 30,8.5 30,5.3000031z M19,3.5L31.599998,3.5C31.799995,3.5,32,3.7000122,32,4L32,26.800003C32,27,31.799995,27.200012,31.599998,27.200012L19,27.200012 19,25.200012 23.699997,25.200012 23.699997,22 19,22 19,21 23.699997,21 23.699997,17.800003 19,17.800003 19,16.800003 23.699997,16.800003 23.699997,13.600006 19,13.600006 19,12.600006 23.699997,12.600006 23.699997,9.5 19,9.5 19,8.5 23.699997,8.5 23.699997,5.3000031 19,5.3000031z M18.400002,0L18.400002,31 0,27.800003 0,3.2000122z" 
+                            Width="18" Height="18" Stretch="Uniform" 
+                            Style="{DynamicResource pathTB}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>       
     </ui:bcChildWindow.Resources>
 
     <Grid x:Name="grdChildWindow" VerticalAlignment="Top" 

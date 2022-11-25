@@ -151,7 +151,7 @@ namespace Wpf256
             {
                 oBrl = null;
             }
-            if (themeXamlFileName.Length == 0 || System.Configuration.ConfigurationManager.AppSettings["apptesting"]=="true")
+            if (themeXamlFileName.Length == 0 || System.Configuration.ConfigurationManager.AppSettings["apptesting"] == "true")
                 themeXamlFileName = System.Configuration.ConfigurationManager.AppSettings["apptheme"];
             ResourceDictionary skin = new ResourceDictionary();
             skin.Source = new Uri(@"/Wpf256;component/Themes/Skins/Skin" + themeXamlFileName + ".xaml", UriKind.Relative);
@@ -166,7 +166,7 @@ namespace Wpf256
         #region Servicio
         private void SetService(int ServiceID)
         {
-            if(ServiceID!=0)
+            if (ServiceID != 0)
             {
                 Brl256.Srv.brServices oSrv = new Brl256.Srv.brServices();
                 try
@@ -395,7 +395,7 @@ namespace Wpf256
                     string ExeName = Application.ResourceAssembly.GetName().Name;
                     string TargePath = "";
                     if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
-                        || Environment.UserDomainName.ToUpper() == "WS01" || Environment.UserDomainName.ToUpper() == "WS02"             
+                        || Environment.UserDomainName.ToUpper() == "WS01" || Environment.UserDomainName.ToUpper() == "WS02"
                         || Environment.UserDomainName.ToUpper() == "PCMARSHALL" ||
                             String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["AppPathUpdate"]))
                         TargePath = System.AppDomain.CurrentDomain.BaseDirectory + @"\" + ExeName + ".exe";
@@ -437,5 +437,18 @@ namespace Wpf256
                 Title += " (M O D O  D E  P R U E B A)";
         }
         #endregion
+    }
+
+    public class bcEditWindow : Window
+    {
+        public bcEditWindow(UserControl uc, string sTitle, double LeftMargin, double TopMargin)
+        {
+            Title = sTitle;
+            Content = uc;
+            SizeToContent = SizeToContent.WidthAndHeight;
+            ResizeMode = ResizeMode.NoResize;
+            Left = LeftMargin;
+            Top = TopMargin;
+        }
     }
 }

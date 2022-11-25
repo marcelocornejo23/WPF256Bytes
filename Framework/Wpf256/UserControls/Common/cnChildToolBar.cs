@@ -27,7 +27,7 @@ namespace Wpf256
         public Edl256.cmBaseINPC _oNewContext;
         public Brl256.brINPC _oBrl;
         public string _AddRetVal;
-        public bool _QueryFormVisible = false;
+        public bool _MdiFormVisible = false;
         public int IndexQ;
         public bool _ItemActive = true;
         public bool _ItemEnable = true;
@@ -539,12 +539,12 @@ namespace Wpf256
                                     {
                                         LeftMargin = mdiChild.Position.X + mdiChild.ActualWidth;
                                         TopMargin = mdiChild.Position.Y;
-                                        mdiChild.QueryFormVisible = true;
+                                        mdiChild.MdiFormVisible = true;
                                         break;
                                     }
                                 }
                             }
-                            _QueryFormVisible = true;
+                            _MdiFormVisible = true;
                             Wpf256.bcChildWindow ucChildWindow = Wpf256.ControlsHelper.FindParentChildWindow(this);
                             ucFilesForm oFilesWin = new ucFilesForm();
                             oFilesWin._oPermission = ucChildWindow._oPermission;

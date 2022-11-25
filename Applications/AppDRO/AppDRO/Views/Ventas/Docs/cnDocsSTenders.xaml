@@ -293,7 +293,8 @@
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
-                        DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter" 
+                        DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter"
+                        DataGridCellValue="dtgViewP_DataGridCellValue"
                         cntColAddEnterEvent="0"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -334,13 +335,13 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            
+
                             <cc:dgTemplateColumn Header="I" Width="20" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Button Name="btnProdInfo" Margin="2,5,0,0"
+                                        <Button Name="btnProdInfo" Margin="1,1,1,1"
                                             Click="btnProdInfo_Click" 
-                                            Style="{DynamicResource btnFileXLSStyle}"/>
+                                            Style="{DynamicResource btnDtgInfoStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>               
@@ -354,7 +355,7 @@
                             <DataGridTextColumn Header="O" Width="20" IsReadOnly="True"
                                  Binding="{Binding PriceType}" 
                                  CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                            
-                            <DataGridTextColumn Header="DROGA" Width="190" IsReadOnly="True"
+                            <DataGridTextColumn Header="DROGA" Width="170" IsReadOnly="True"
                                 Binding="{Binding DrugName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="CANT PED" Width="55" IsReadOnly="False">

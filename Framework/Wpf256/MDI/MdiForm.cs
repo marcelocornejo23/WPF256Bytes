@@ -78,7 +78,7 @@ namespace Wpf256
         #region OnLayaoutUpdated
         private void OnLayoutUpdated(object sender, EventArgs e)
         {
-            if (QueryFormVisible)
+            if (MdiFormVisible)
             {
                 bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
                 if (Win != null)
@@ -188,7 +188,7 @@ namespace Wpf256
         #region QueryClose
         public override void QueryClose()
         {
-            if (QueryFormVisible)
+            if (MdiFormVisible)
             {
                 bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
                 if (Win != null)
@@ -202,7 +202,7 @@ namespace Wpf256
                             for (int i = 0; i < Con.Children.Count; i++)
                             {
                                 Wpf256.MdiChild mdiChild = Con.Children[i];
-                                if (mdiChild is MdiQuery || mdiChild is MdiReport || mdiChild is MdiFiles)
+                                if (mdiChild is MdiQuery || mdiChild is MdiReport || mdiChild is MdiFiles || mdiChild is MdiEdit)
                                 {
                                     if (mdiChild.ParentFormID == this.FormID)
                                     {

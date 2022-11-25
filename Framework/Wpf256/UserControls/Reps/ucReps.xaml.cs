@@ -145,7 +145,7 @@ namespace Wpf256
                                                         {
                                                             if (mdiChild.FormID == this.FormID)
                                                             {
-                                                                mdiChild.QueryFormVisible = true;
+                                                                mdiChild.MdiFormVisible = true;
                                                                 break;
                                                             }
                                                         }

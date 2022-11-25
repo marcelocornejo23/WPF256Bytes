@@ -384,12 +384,12 @@ namespace Wpf256
                                     {
                                         LeftMargin = mdiChild.Position.X + mdiChild.ActualWidth;
                                         TopMargin = mdiChild.Position.Y;
-                                        mdiChild.QueryFormVisible = true;
+                                        mdiChild.MdiFormVisible = true;
                                         break;
                                     }
                                 }
                             }
-                            _QueryFormVisible = true;
+                            _MdiFormVisible = true;
                             ucQueryForm oQueryWin = new ucQueryForm();
                             oQueryWin.ParentFormID = this.FormID;
                             oQueryWin.Build(_oGrdCollection, _oEntCollection, Con.ActualHeight);
@@ -419,7 +419,7 @@ namespace Wpf256
         #region QueryClose
         public override void QueryClose()
         {
-            if (_QueryFormVisible)
+            if (_MdiFormVisible)
             {
                 bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
                 if (Win != null)
@@ -1015,7 +1015,7 @@ namespace Wpf256
         /// <param name="Index"></param>
         public override void QueryFormRefresh(int Index)
         {
-            if (_QueryFormVisible)
+            if (_MdiFormVisible)
             {
                 bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
                 if (Win != null)
@@ -1068,6 +1068,9 @@ namespace Wpf256
         }
         #endregion
 
+        #region WinMdiOpen
+        public bool WinMdiOpen = false;
+        #endregion
     }
 }
 

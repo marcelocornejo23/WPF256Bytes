@@ -23,7 +23,6 @@ namespace AppDRO
         private EdlDRO.Ventas.cmDocTender objDoc;
         private bool UtiPrice = false;
         private bool PriceUnit = false;
-        public bool OpenWinInf = false;
         public cnDocsSTenders()
         {
             _IsCnDocs = true;
@@ -655,6 +654,13 @@ namespace AppDRO
         #region DtgItemShow
         public void DtgItemShow()
         {
+            //bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+            //Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(), "Datos Adicionales del Producto", 627, 448, FormID, Win);
+            Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(), "Datos Adicionales del Producto", 627, 447);
+            oWin.ShowDialog();
+        }
+            public void DtgItemShowc()
+        {
             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
             if (Win != null)
             {
@@ -664,40 +670,32 @@ namespace AppDRO
                     var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
                     if (Con != null)
                     {
-                        double LeftMargin = 0;
-                        double TopMargin = 0;
-                        //for (int i = 0; i < Con.Children.Count; i++)
-                        //{
-                        //    Wpf256.MdiChild mdiChild = Con.Children[i];
-                        //    if (mdiChild is MdiForm)
-                        //    {
-                        //        if (mdiChild.FormID == this.FormID)
-                        //        {
-                        //            LeftMargin = mdiChild.Position.X + mdiChild.ActualWidth;
-                        //            TopMargin = mdiChild.Position.Y;
-                        //            mdiChild.QueryFormVisible = true;
-                        //            break;
-                        //        }
-                        //    }
-                        //}
-                        _QueryFormVisible = true;
-                        cnTemPSTenders oQueryWin = new cnTemPSTenders();
-                        oQueryWin.ParentFormID = this.FormID;
-                        //if (LeftMargin + oQueryWin.Width > Win.Width)
-                        //{
-                        //    LeftMargin = Win.Width - oQueryWin.Width - 10;
-                        //}
-                        LeftMargin = 464;
-                        TopMargin = 281;
-                        Con.Children.Add(new Wpf256.MdiQuery
+                        double LeftMargin = 463;
+                        double TopMargin = 281;
+                        for (int i = 0; i < Con.Children.Count; i++)
+                        {
+                            Wpf256.MdiChild mdiChild = Con.Children[i];
+                            if (mdiChild is MdiForm)
+                            {
+                                if (mdiChild.FormID == this.FormID)
+                                {
+                                    mdiChild.MdiFormVisible = true;
+                                    break;
+                                }
+                            }
+                        }
+                        _MdiFormVisible = true;
+                        cnTemPSTenders oEditWin = new cnTemPSTenders();
+                        oEditWin.ParentFormID = this.FormID;
+                        Con.Children.Add(new Wpf256.MdiEdit
                         {
                             ParentFormID = this.FormID,
-                            FormID = "Query" + this.FormID,
+                            FormID = "Edit" + this.FormID,
                             Margin = new Thickness(LeftMargin, TopMargin, 0, 0),
-                            Title = "Seleccione un Registro",
-                            Content = oQueryWin,
-                            Width = oQueryWin.Width,
-                            Height = oQueryWin.Height,
+                            Title = "Datos Adicionales del Producto",
+                            Content = oEditWin,
+                            Width = oEditWin.Width,
+                            Height = oEditWin.Height,
                             Resizable = false,
                             MaximizeBox = false,
                         });
@@ -708,36 +706,36 @@ namespace AppDRO
         #endregion
 
         #region DtgItemClose
-        public void DtgItemClose()
-        {
-            if (_QueryFormVisible)
-            {
-                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                if (Win != null)
-                {
-                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                    if (Men != null)
-                    {
-                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                        if (Con != null)
-                        {
-                            for (int i = 0; i < Con.Children.Count; i++)
-                            {
-                                Wpf256.MdiChild mdiChild = Con.Children[i];
-                                if (mdiChild is MdiQuery || mdiChild is MdiFiles)
-                                {
-                                    if (mdiChild.ParentFormID == this.FormID)
-                                    {
-                                        mdiChild.Close();
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        //public void DtgItemClose()
+        //{
+        //    if (_MdiFormVisible)
+        //    {
+        //        bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+        //        if (Win != null)
+        //        {
+        //            var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+        //            if (Men != null)
+        //            {
+        //                var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+        //                if (Con != null)
+        //                {
+        //                    for (int i = 0; i < Con.Children.Count; i++)
+        //                    {
+        //                        Wpf256.MdiChild mdiChild = Con.Children[i];
+        //                        if (mdiChild is MdiEdit)
+        //                        {
+        //                            if (mdiChild.ParentFormID == this.FormID)
+        //                            {
+        //                                mdiChild.Close();
+        //                                break;
+        //                            }
+        //                        }
+        //                    }
+        //                }
+        //            }
+        //        }
+        //    }
+        //}
         #endregion
 
         public override void Debug()
@@ -746,10 +744,31 @@ namespace AppDRO
 
         private void btnProdInfo_Click(object sender, RoutedEventArgs e)
         {
-            if (!OpenWinInf)
+            WinMdi();
+        }
+
+        private void dtgViewP_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            WinMdi();
+        }
+
+       private void WinMdi()
+        {
+            if (objDoc.Detail.Count > 0)
             {
-                OpenWinInf = true;
-                DtgItemShow();
+                EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewP.Items[dtgViewP.SelectedIndex];
+                if (objDet != null)
+                {
+                    if (objDet.ProductID != 0)
+                    {
+                        DtgItemShow();
+                        //if (!WinMdiOpen)
+                        //{
+                        //    WinMdiOpen = true;
+                        //    DtgItemShow();
+                        //}
+                    }
+                }
             }
         }
     }

@@ -17,7 +17,7 @@ namespace Wpf256
 {
     public class cnReps : cnChildForm
     {
-        public bool _QueryFormVisible = true;
+        public bool _MdiFormVisible = true;
         public List<Edl256.edReportType> ReportTypes=new List<Edl256.edReportType>();
         public List<Edl256.edReportType> SubRepTypes = new List<Edl256.edReportType>();
         public string ReportSTypes = "";

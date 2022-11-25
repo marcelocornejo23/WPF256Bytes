@@ -979,7 +979,7 @@ namespace AppERP
                         {
                             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
                             #region Genera y Abre la Ventana Visor del Reporte
-                            if (!_ReportVisible)
+                            if (!WinMdiOpen)
                             {
                                 if (Win != null)
                                 {
@@ -996,7 +996,7 @@ namespace AppERP
                                                 {
                                                     if (mdiChild.FormID == this.FormID)
                                                     {
-                                                        mdiChild.QueryFormVisible = true;
+                                                        mdiChild.MdiFormVisible = true;
                                                         break;
                                                     }
                                                 }
@@ -1014,7 +1014,7 @@ namespace AppERP
                                                 ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
                                                 ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
                                             }
-                                            _ReportVisible = true;
+                                            WinMdiOpen = true;
                                             ucReportForm oReportWin = new ucReportForm();
                                             oReportWin.Report = false;
                                             oReportWin.WinWidth = ReportWinWidth;
