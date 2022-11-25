@@ -202,7 +202,7 @@ namespace Wpf256
                             for (int i = 0; i < Con.Children.Count; i++)
                             {
                                 Wpf256.MdiChild mdiChild = Con.Children[i];
-                                if (mdiChild is MdiQuery || mdiChild is MdiReport || mdiChild is MdiFiles || mdiChild is MdiEdit)
+                                if (mdiChild is MdiQuery || mdiChild is MdiReport || mdiChild is MdiFiles)
                                 {
                                     if (mdiChild.ParentFormID == this.FormID)
                                     {

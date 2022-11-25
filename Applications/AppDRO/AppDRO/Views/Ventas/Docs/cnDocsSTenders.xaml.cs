@@ -654,94 +654,9 @@ namespace AppDRO
         #region DtgItemShow
         public void DtgItemShow()
         {
-            //bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-            //Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(), "Datos Adicionales del Producto", 627, 448, FormID, Win);
             Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(), "Datos Adicionales del Producto", 627, 447);
             oWin.ShowDialog();
         }
-            public void DtgItemShowc()
-        {
-            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-            if (Win != null)
-            {
-                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                if (Men != null)
-                {
-                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                    if (Con != null)
-                    {
-                        double LeftMargin = 463;
-                        double TopMargin = 281;
-                        for (int i = 0; i < Con.Children.Count; i++)
-                        {
-                            Wpf256.MdiChild mdiChild = Con.Children[i];
-                            if (mdiChild is MdiForm)
-                            {
-                                if (mdiChild.FormID == this.FormID)
-                                {
-                                    mdiChild.MdiFormVisible = true;
-                                    break;
-                                }
-                            }
-                        }
-                        _MdiFormVisible = true;
-                        cnTemPSTenders oEditWin = new cnTemPSTenders();
-                        oEditWin.ParentFormID = this.FormID;
-                        Con.Children.Add(new Wpf256.MdiEdit
-                        {
-                            ParentFormID = this.FormID,
-                            FormID = "Edit" + this.FormID,
-                            Margin = new Thickness(LeftMargin, TopMargin, 0, 0),
-                            Title = "Datos Adicionales del Producto",
-                            Content = oEditWin,
-                            Width = oEditWin.Width,
-                            Height = oEditWin.Height,
-                            Resizable = false,
-                            MaximizeBox = false,
-                        });
-                    }
-                }
-            }
-        }
-        #endregion
-
-        #region DtgItemClose
-        //public void DtgItemClose()
-        //{
-        //    if (_MdiFormVisible)
-        //    {
-        //        bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-        //        if (Win != null)
-        //        {
-        //            var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-        //            if (Men != null)
-        //            {
-        //                var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-        //                if (Con != null)
-        //                {
-        //                    for (int i = 0; i < Con.Children.Count; i++)
-        //                    {
-        //                        Wpf256.MdiChild mdiChild = Con.Children[i];
-        //                        if (mdiChild is MdiEdit)
-        //                        {
-        //                            if (mdiChild.ParentFormID == this.FormID)
-        //                            {
-        //                                mdiChild.Close();
-        //                                break;
-        //                            }
-        //                        }
-        //                    }
-        //                }
-        //            }
-        //        }
-        //    }
-        //}
-        #endregion
-
-        public override void Debug()
-        {
-        }
-
         private void btnProdInfo_Click(object sender, RoutedEventArgs e)
         {
             WinMdi();
@@ -752,7 +667,7 @@ namespace AppDRO
             WinMdi();
         }
 
-       private void WinMdi()
+        private void WinMdi()
         {
             if (objDoc.Detail.Count > 0)
             {
@@ -762,14 +677,14 @@ namespace AppDRO
                     if (objDet.ProductID != 0)
                     {
                         DtgItemShow();
-                        //if (!WinMdiOpen)
-                        //{
-                        //    WinMdiOpen = true;
-                        //    DtgItemShow();
-                        //}
                     }
                 }
             }
+        }
+        #endregion
+
+        public override void Debug()
+        {
         }
     }
 

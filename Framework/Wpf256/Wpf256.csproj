@@ -169,7 +169,6 @@
     <Compile Include="KeyBindings.xaml.cs">
       <DependentUpon>KeyBindings.xaml</DependentUpon>
     </Compile>
-    <Compile Include="MDI\MdiEdit.cs" />
     <Compile Include="Reports\rpGeneralVHeadEm.cs">
       <DependentUpon>rpGeneralVHeadEm.rpt</DependentUpon>
       <AutoGen>True</AutoGen>

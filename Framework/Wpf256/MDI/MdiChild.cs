@@ -1035,41 +1035,6 @@ namespace Wpf256
                     }
                 }
             }
-            else
-            {
-                if (this is MdiEdit)
-                {
-                    MdiEdit var = (MdiEdit)this;
-                    string ParentFormID = this.ParentFormID;
-                    bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
-                    if (Win != null)
-                    {
-                        var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                        if (Men != null)
-                        {
-                            var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                            if (Con != null)
-                            {
-                                for (int i = 0; i < Con.Children.Count; i++)
-                                {
-                                    Wpf256.MdiChild mdiChild = Con.Children[i];
-                                    if (mdiChild is MdiForm)
-                                    {
-                                        if (mdiChild.FormID == ParentFormID)
-                                        {
-                                            foreach (cnINPC mdi in ControlsHelper.FindVisualChildren<cnINPC>(mdiChild))
-                                            {
-                                                mdi.WinMdiOpen = false;
-                                            }
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
 
             ClosingEventArgs eventArgs = new ClosingEventArgs(ClosingEvent);
             RaiseEvent(eventArgs);
