@@ -274,4 +274,36 @@ namespace Wpf256.CustomControls
         #endregion
     }
     #endregion
+
+    #region ccBtnDataGrid
+    public class ccBtnDataGrid: Button
+    {
+        #region RoutedEvents
+        public static readonly RoutedEvent RunClickEvent = EventManager.RegisterRoutedEvent("RunClick", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccBtnDataGrid));
+        public event RoutedEventHandler RunClick
+        {
+            add { AddHandler(RunClickEvent, value); }
+            remove { RemoveHandler(RunClickEvent, value); }
+        }
+        #endregion
+        public ccBtnDataGrid()
+        {
+            GotFocus += OnGotFocus;
+            Click += OnClick;
+        }
+
+        #region Events
+        private void OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            RaiseEvent(new RoutedEventArgs(RunClickEvent));
+        }
+
+        private void OnClick(object sender, RoutedEventArgs e)
+        {
+            RaiseEvent(new RoutedEventArgs(RunClickEvent));
+        }
+        #endregion
+    }
+    #endregion
 }

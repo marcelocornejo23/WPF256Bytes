@@ -25,16 +25,21 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <dro:ccCboTenderTypes Grid.Row="1" x:Name="TenderTypeID" 
-            Key="Tipo:" lblWidth="30"
-            valBinding="true" valWidth="180"  
-            cntMargin="0,0,0,0"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="TenderNum" 
-            Key="Nº:" lblWidth="20" 
-            valBinding="True" valWidth="100"
-            cntMargin="220,0,10,0" cntIsGridQuery="True"
+
+        <cc:ccLblTextBox Grid.Row="1" x:Name="ProductName" 
+            Key="Producto:"
+            txtMaxLength="50"    
+            valWidth="270" txtCharacterCasing="Upper" 
+            valBinding="True" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Detail" 
+            Key="Presentacion:" 
+            txtMaxLength="50"    
+            valWidth="270" txtCharacterCasing="Upper" 
+            valBinding="True" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+
+
 
         <cc:ccLblTextBox Grid.Row="4" x:Name="ExpProd" 
             Key="Vencimiento de Productos (meses):" lblWidth="170"

@@ -650,33 +650,18 @@ namespace AppDRO
         }
         #endregion
 
-
-        #region DtgItemShow
-        public void DtgItemShow()
+        #region btnProdInfo
+        private void btnProdInfo_RunClick(object sender, RoutedEventArgs e)
         {
-            Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(), "Datos Adicionales del Producto", 627, 447);
-            oWin.ShowDialog();
-        }
-        private void btnProdInfo_Click(object sender, RoutedEventArgs e)
-        {
-            WinMdi();
-        }
-
-        private void dtgViewP_DataGridCellValue(object sender, RoutedEventArgs e)
-        {
-            WinMdi();
-        }
-
-        private void WinMdi()
-        {
-            if (objDoc.Detail.Count > 0)
+            if (objDoc.Detail.Count > 0 && dtgViewP.SelectedIndex < objDoc.Detail.Count)
             {
                 EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewP.Items[dtgViewP.SelectedIndex];
                 if (objDet != null)
                 {
                     if (objDet.ProductID != 0)
                     {
-                        DtgItemShow();
+                        Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(objDet), "Datos Adicionales del Producto", 627, 447);
+                        oWin.ShowDialog();
                     }
                 }
             }

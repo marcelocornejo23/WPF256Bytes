@@ -17,9 +17,9 @@ namespace AppDRO
 {
     public partial class cnTemPSTenders : UserControl
     {
-        public string ParentFormID;
-        public cnTemPSTenders()
+        public cnTemPSTenders(Edl256.cmBaseINPC oEntContext)
         {
+            DataContext = oEntContext;
             InitializeComponent();
         }
     }
