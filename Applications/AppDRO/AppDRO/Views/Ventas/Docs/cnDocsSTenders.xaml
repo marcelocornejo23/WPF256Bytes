@@ -294,7 +294,6 @@
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
                         DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter"
-                        DataGridCellValue="dtgViewP_DataGridCellValue"
                         cntColAddEnterEvent="0"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">

@@ -24,54 +24,105 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
 
         <cc:ccLblTextBox Grid.Row="1" x:Name="ProductName" 
-            Key="Producto:"
+            Key="Producto:" cntIsEnabled="False"
             txtMaxLength="50"    
             valWidth="270" txtCharacterCasing="Upper" 
             valBinding="True" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Detail" 
-            Key="Presentacion:" 
+            Key="Presentacion:" cntIsEnabled="False"
             txtMaxLength="50"    
             valWidth="270" txtCharacterCasing="Upper" 
             valBinding="True" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <dro:ccCboLaboratories Grid.Row="3" x:Name="LaboratoryID" 
+            Key="Laboratorio:" cntIsEnabled="False"
+            valBinding="true" valWidth="220"
+            Style="{DynamicResource alfLaboratoryStyle}"/>
+        <dro:ccCboDrugs Grid.Row="4" x:Name="DrugID" 
+            Key="Droga:" 
+            valBinding="true" valWidth="220"
+            Style="{DynamicResource alfDrugStyle}"/>
 
-
-
-        <cc:ccLblTextBox Grid.Row="4" x:Name="ExpProd" 
-            Key="Vencimiento de Productos (meses):" lblWidth="170"
-            valBinding="True" valWidth="30" txtMaxLength="3"
-            txtStringFormatEnabled="###" cntMargin="10,0,0,0"
-            txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="DecPrice" 
-            Key="Decimales:" lblWidth="80"
-            valBinding="True" valWidth="30" txtMaxLength="1"
-            txtStringFormatEnabled="#" cntMargin="230,0,0,0"
-            txtStringFormatDisabled="#;;#"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-
-
-
-
-        <erp:ccCboPaymentTypes Grid.Row="9" x:Name="PayTypeID" 
-            Key="Pago:" lblWidth="30" cntMargin="0,0,0,0"
+        <cc:ccLblTextBox Grid.Row="5" x:Name="ProdDesc" 
+            Key="Producto:" valWidth="300" 
+            valBinding="True" cntIsReadOnly="True"     
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="6" x:Name="Power" 
+            Key="Potencia:" cntTabOrder="4" 
+            valWidth="70" txtCharacterCasing="Upper" 
+            valBinding="True"      
+            cntIsRequired="true"     
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="6" x:Name="Units" 
+            cntTabOrder="11"
+            valBinding="true"
+            cntIsRequired="true"  
+            cntMargin="205,0,10,0"     
+            Style="{DynamicResource proUnitsStyle}"/>
+        <dro:ccCboUnitsOfMeasurement Grid.Row="7" x:Name="MUnitID" 
+            Key="Medidas:" cntTabOrder="3"
             valBinding="true" 
-            valWidth="180" cntIsRequired="true"
+            cntIsRequired="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="9" x:Name="DaysDue" 
-            Key="Vto (días):" lblWidth="60"
-            valBinding="True" valWidth="30" txtMaxLength="3"
-            txtStringFormatEnabled="###" cntMargin="250,0,0,0"
-            txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <dro:ccCboDosageForms Grid.Row="8" x:Name="DosageID" 
+            Key="Pres.Farmaceutica:" cntTabOrder="1"
+            valBinding="true" 
+            cntIsRequired="true"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
 
-        <cc:ccLblTextBox Grid.Row="12" x:Name="NoteInvoice" 
-            Key="Nota al pie de la Factura"  valBinding="True" 
-            cntMargin="5,0,0,10" valWidth="340"
-            Style="{DynamicResource genNoteHStyle}"/>
+        <cc:ccLblTextBox Grid.Row="9" x:Name="Certificate" 
+            valBinding="true" 
+            Style="{DynamicResource proCertificateStyle}"/>
+
+        <dro:ccCboSPricesList Grid.Row="10" x:Name="PListID" 
+            Key="Lista de Precio:" valBinding="true" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="11" x:Name="UPrice" 
+            Key="Precio Base::" 
+            valBinding="True" valWidth="85"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="11" x:Name="UPriceUnit" 
+            valBinding="True" valWidth="85" 
+            Key="Costo por Unidad:" lblWidth="0"
+            txtStringFormatDisabled="###,###,##0.00;;#" 
+            cntMargin="200,0,0,0" 
+            Style="{DynamicResource LbvTextBlockNumericStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="11" x:Name="UPriceDate" 
+            Key="Fecha:" lblWidth="0"
+            valBinding="True" cntMargin="295,0,10,0"      
+            Style="{DynamicResource wpfDateStyle}"/>
+
+
+        <cc:ccLblTextBox Grid.Row="12" x:Name="Discount1" 
+            Key="Desctos:" 
+            valBinding="True" 
+           Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="12" x:Name="Discount2" 
+            Key=" + "  lblWidth="20"   
+            valBinding="True" cntMargin="180,0,0,0"     
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+
+        <cc:ccLblTextBox Grid.Row="13" x:Name="UCost" 
+            Key="Costo Base::" 
+            valBinding="True" valWidth="85"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="13" x:Name="UCostUnit" 
+            valBinding="True" valWidth="85" 
+            Key="Costo por Unidad:" lblWidth="0"
+            txtStringFormatDisabled="###,###,##0.00;;#" 
+            cntMargin="200,0,0,0" 
+            Style="{DynamicResource LbvTextBlockNumericStyle}"/>
+
     </Grid>
 </UserControl>
