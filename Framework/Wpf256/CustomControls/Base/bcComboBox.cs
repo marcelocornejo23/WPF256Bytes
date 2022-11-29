@@ -852,24 +852,22 @@ namespace Wpf256.CustomControls
                 {
                     if (IsTargetUpdateByID)
                     {
-                        cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-                        if (ucParent != null & _ucParent == null)
+                        Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
+                        SearchText = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                        _oItems.Clear();
+                        if (SearchText != "0" & SearchText != "")
                         {
-                            _ucParent = ucParent;
+                            InSerching = true;
+                            SearchByNumeric = true;
+                            RaiseEvent(new RoutedEventArgs(GetListEvent));
                         }
-                        if (_ucParent != null)
+                        if (_oItems.Count > 0 & Items.Count == 0)
                         {
-                            //MODIFICADO
-                            //SearchText = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
-                            Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
-                            SearchText = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
-                            //MODIFICADO
-                            _oItems.Clear();
-                            if (SearchText != "0" & SearchText != "")
+                            foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.IdInt.ToString() == SearchText || x.IdStr == SearchText))
                             {
-                                InSerching = true;
-                                SearchByNumeric = true;
-                                RaiseEvent(new RoutedEventArgs(GetListEvent));
+                                Items.Clear();
+                                Items.Add(oEntity);
+                                SetSelectedItems(0);
                             }
                         }
                     }
