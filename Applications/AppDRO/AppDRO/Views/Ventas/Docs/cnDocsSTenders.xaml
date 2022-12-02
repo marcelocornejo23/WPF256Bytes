@@ -334,7 +334,6 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-
                             <cc:dgTemplateColumn Header="I" Width="20" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -344,7 +343,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>               
-                            
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                                  Binding="{Binding SaleType}" 
                                  CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>

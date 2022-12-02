@@ -1,4 +1,4 @@
-﻿Create Or Alter Trigger [sal].[fuCustomersExt] On [sal].[Customers] For Update As
+﻿Create or Alter Trigger [sal].[fuCustomersExt] On [sal].[Customers] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -26,11 +26,11 @@ Begin
 			@PayMethID,@DaysVal,@PListID,@DaysVto
 		While @@FETCH_STATUS<>-1
 			Begin
-				If @FacSalID=0 
-					Begin
-						Select Top 1 @FacSalID=FacSalID
-							From [sal].[FacCommissions]	Where SPersonID=@SPersonID
-					End
+				Declare @OldFacSal int=@FacSalID
+				Select Top 1 @FacSalID=FacSalID
+					From [sal].[FacCommissions]	Where SPersonID=@SPersonID
+				If @FacSalID=null
+					Set @FacSalID=@OldFacSal
 				Declare @NewComID int
 				Select Top 1 @NewComID=FacComID
 					From [sal].[FacCommercials]
@@ -44,6 +44,8 @@ Begin
 							values (@PayTypeID,@DaysDue,@PayMethID,@DaysVal,@FDiscount,@PListID)
 						Set @FacComID=(Select Scope_Identity())
 					End
+				Else
+					Set @FacComID=@NewComID
 				If @FacItemID=0
 					Begin
 						If @InvTypeID=0 Set @InvTypeID=1
@@ -138,3 +140,4 @@ Begin
 	End Catch
 End
 GO
+

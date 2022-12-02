@@ -21,7 +21,7 @@ namespace AppDRO
     public partial class cnDocsSTendersCop : Wpf256.cnDocs
     {
         private EdlDRO.Ventas.cmDocTender objDoc;
-        private bool UtiPrice = false;
+        private bool PriceCost = false;
         private bool PriceUnit = false;
         public cnDocsSTendersCop()
         {
@@ -33,7 +33,7 @@ namespace AppDRO
             ndf.Priority = 3;
             ndf.DecPrice = 3;
             ndf.PriceUnit = true;
-            ndf.UtiPrice = true;
+            ndf.PriceCost = true;
             ndf.EnabledPUtil = true;
             ndf.CreDate = DateTime.Now;
             _oNewContext = ndf;
@@ -113,7 +113,7 @@ namespace AppDRO
                 objDoc.DecPrice = objDoc.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
                 //objDoc.DruPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
                 objDoc.PriceUnit = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.PriceUnit;
-                //objDoc.UtiPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
+                //objDoc.PriceCost = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.PriceCost;
                 //objDoc.EnabledPBase = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
                 //objDoc.EnabledDisc1 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
                 //objDoc.EnabledDisc2 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc2;
@@ -322,37 +322,37 @@ namespace AppDRO
         public void SetdViewP()
         {
             dtgViewP.SetDecimals(objDoc.DecPrice);
-            if (objDoc.UtiPrice != UtiPrice || objDoc.PriceUnit != PriceUnit)
+            if (objDoc.PriceCost != PriceCost || objDoc.PriceUnit != PriceUnit)
             {
-                //UtiPrice = objDoc.UtiPrice;
+                //PriceCost = objDoc.PriceCost;
                 //PriceUnit = objDoc.PriceUnit;
                 foreach (DataGridColumn column in dtgViewP.Columns)
                 {
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = objDoc.UtiPrice ? 210 : 185;
+                            column.Width = objDoc.PriceCost ? 210 : 185;
                             break;
                         case "DROGA":
-                            column.Width = objDoc.UtiPrice ? 191 : 171;
+                            column.Width = objDoc.PriceCost ? 191 : 171;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.PriceCost & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.PriceCost & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
+                            column.Visibility = objDoc.PriceCost ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceCost & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceCost & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
                             column.Visibility = !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
@@ -404,37 +404,37 @@ namespace AppDRO
         public void SetdViewD()
         {
             dtgViewD.SetDecimals(objDoc.DecPrice);
-            if (objDoc.UtiPrice != UtiPrice || objDoc.PriceUnit != PriceUnit)
+            if (objDoc.PriceCost != PriceCost || objDoc.PriceUnit != PriceUnit)
             {
-                UtiPrice = objDoc.UtiPrice;
+                PriceCost = objDoc.PriceCost;
                 PriceUnit = objDoc.PriceUnit;
                 foreach (DataGridColumn column in dtgViewD.Columns)
                 {
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = objDoc.UtiPrice ? 210 : 185;
+                            column.Width = objDoc.PriceCost ? 210 : 185;
                             break;
                         case "DROGA":
-                            column.Width = objDoc.UtiPrice ? 186 : 166;
+                            column.Width = objDoc.PriceCost ? 186 : 166;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.PriceCost & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.PriceCost & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
+                            column.Visibility = objDoc.PriceCost ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceCost & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceCost & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
                             column.Visibility = !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;

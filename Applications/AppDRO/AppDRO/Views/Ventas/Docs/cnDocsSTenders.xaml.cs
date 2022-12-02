@@ -21,7 +21,7 @@ namespace AppDRO
     public partial class cnDocsSTenders : Wpf256.cnDocs
     {
         private EdlDRO.Ventas.cmDocTender objDoc;
-        private bool UtiPrice = false;
+        private bool PriceCost = false;
         private bool PriceUnit = false;
         public cnDocsSTenders()
         {
@@ -32,8 +32,8 @@ namespace AppDRO
             ndf.StockID = 1;
             ndf.Priority = 3;
             ndf.DecPrice = 3;
-            ndf.PriceUnit = true;
-            ndf.UtiPrice = true;
+            ndf.PriceUnit = false;
+            ndf.PriceCost = true;
             ndf.EnabledPUtil = true;
             ndf.CreDate = DateTime.Now;
             _oNewContext = ndf;
@@ -113,7 +113,7 @@ namespace AppDRO
                 objDoc.DecPrice = objDoc.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
                 //objDoc.DruPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
                 objDoc.PriceUnit = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.PriceUnit;
-                //objDoc.UtiPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
+                //objDoc.PriceCost = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.PriceCost;
                 //objDoc.EnabledPBase = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
                 //objDoc.EnabledDisc1 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
                 //objDoc.EnabledDisc2 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc2;
@@ -321,44 +321,44 @@ namespace AppDRO
         #region SetdViewP
         public void SetdViewP()
         {
+            bool docPriceCost = objDoc.PriceCost;
+            bool docPriceUnit = objDoc.PriceUnit;
             dtgViewP.SetDecimals(objDoc.DecPrice);
-            if (objDoc.UtiPrice != UtiPrice || objDoc.PriceUnit != PriceUnit)
+            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit)
             {
-                //UtiPrice = objDoc.UtiPrice;
-                //PriceUnit = objDoc.PriceUnit;
                 foreach (DataGridColumn column in dtgViewP.Columns)
                 {
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = objDoc.UtiPrice ? 210 : 185;
+                            column.Width = docPriceCost ? 210 : 185;
                             break;
                         case "DROGA":
-                            column.Width = objDoc.UtiPrice ? 191 : 171;
+                            column.Width = docPriceCost ? 191 : 171;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost & !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceCost & docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
+                            column.Visibility = docPriceCost ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost & !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost & docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
-                            column.Visibility = !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.FINAL":
-                            column.Visibility = objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -392,7 +392,7 @@ namespace AppDRO
                         column.IsReadOnly = !objDoc.EnabledPrice;
                         break;
                     case "CANTIDAD":
-                        column.IsReadOnly = !objDoc.PriceUnit;
+                        column.IsReadOnly = !docPriceUnit;
                         break;
                 }
             }
@@ -403,44 +403,46 @@ namespace AppDRO
         #region SetdViewD
         public void SetdViewD()
         {
+            bool docPriceCost = objDoc.PriceCost;
+            bool docPriceUnit = objDoc.PriceUnit;
             dtgViewD.SetDecimals(objDoc.DecPrice);
-            if (objDoc.UtiPrice != UtiPrice || objDoc.PriceUnit != PriceUnit)
+            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit)
             {
-                UtiPrice = objDoc.UtiPrice;
-                PriceUnit = objDoc.PriceUnit;
+                PriceCost = docPriceCost;
+                PriceUnit = docPriceUnit;
                 foreach (DataGridColumn column in dtgViewD.Columns)
                 {
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = objDoc.UtiPrice ? 210 : 185;
+                            column.Width = docPriceCost ? 210 : 185;
                             break;
                         case "DROGA":
-                            column.Width = objDoc.UtiPrice ? 186 : 166;
+                            column.Width = docPriceCost ? 186 : 166;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceCost & !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceCost & docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
+                            column.Visibility = docPriceCost ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost & !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost & docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
-                            column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
-                            column.Visibility = !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.FINAL":
-                            column.Visibility = objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -544,9 +546,11 @@ namespace AppDRO
         }
         private void SetQtyTen(Wpf256.CustomControls.bcDataGrid dtg, int colQtyOrd, int colQtyTen)
         {
+            bool docPriceCost = (bool)objDoc.PriceCost;
+            bool docPriceUnit = (bool)objDoc.PriceUnit;
             EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtg, dtg.SelectedIndex);
-            if (!objDoc.PriceUnit || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
+            if (!docPriceUnit || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
             {
                 objDet.QtyTen = objDet.QtyOrd;
                 dtg.Columns[colQtyTen].IsReadOnly = true;

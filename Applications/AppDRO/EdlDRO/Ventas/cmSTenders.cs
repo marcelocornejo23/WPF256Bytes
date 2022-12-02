@@ -33,6 +33,7 @@ namespace EdlDRO.Ventas
         private string _notefooter;
         private string _notedispatch;
         private string _noteinvoice;
+        private bool _pricecost;
         #endregion
 
         #region Properties
@@ -121,6 +122,11 @@ namespace EdlDRO.Ventas
             get { return _noteinvoice; }
             set { _noteinvoice = value; RaisePropertyChanged("NoteInvoice"); }
         }
+        public bool PriceCost
+        {
+            get { return _pricecost; }
+            set { _pricecost = value; RaisePropertyChanged("PriceCost"); }
+        }
         #endregion
 
         #region Varios
@@ -130,7 +136,6 @@ namespace EdlDRO.Ventas
         public string Cuit;
         public string IvaName;
 
-        public bool UtiPrice;
         public bool DruPrice;
         public bool EnabledPUtil;
         public bool EnabledPBase;
