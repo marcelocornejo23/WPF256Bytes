@@ -337,13 +337,13 @@ namespace AppDRO
                             column.Width = docPriceCost ? 191 : 171;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = docPriceCost & !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceCost & !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
                             column.Visibility = !docPriceCost & docPriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
-                            column.Visibility = docPriceCost ? Visibility.Collapsed : Visibility.Visible;
+                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO BASE":
                             column.Visibility = docPriceCost & !docPriceUnit ? Visibility.Visible : Visibility.Collapsed;

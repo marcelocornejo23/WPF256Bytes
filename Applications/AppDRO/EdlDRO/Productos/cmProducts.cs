@@ -2687,7 +2687,7 @@ namespace EdlDRO
         #region Precio
         public bool IsTotalPrice;
         private string _pricetype = "";
-        private bool _utiprice;
+        private bool _pricecost;
         private bool _priceunit;
         private int _decprice;
         private decimal _unitprice;
@@ -2710,13 +2710,13 @@ namespace EdlDRO
             get { return _pricetype; }
             set { _pricetype = value; RaisePropertyChanged("PriceType"); }
         }
-        public bool UtiPrice
+        public bool PriceCost
         {
-            get { return _utiprice; }
+            get { return _pricecost; }
             set
             {
-                _utiprice = value;
-                RaisePropertyChanged("UtiPrice");
+                _pricecost = value;
+                RaisePropertyChanged("PriceCost");
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("PriceUnid");
             }
@@ -2895,7 +2895,7 @@ namespace EdlDRO
             get
             {
                 decimal RetVal = 0;
-                if (UtiPrice)
+                if (PriceCost)
                 {
                     RetVal = Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PUtil, DecPrice);
                 }
@@ -2925,7 +2925,7 @@ namespace EdlDRO
             get
             {
                 decimal RetVal = 0;
-                if (UtiPrice)
+                if (PriceCost)
                 {
                     RetVal = Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PUtil, DecPrice);
                 }
