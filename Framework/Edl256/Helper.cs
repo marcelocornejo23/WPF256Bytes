@@ -663,23 +663,6 @@ namespace Edl256
         }
         #endregion
 
-        #region GetDrogPriceByDiscs
-        public static decimal GetDrogPriceByDiscs(decimal UnitPrice, decimal Disc1, decimal Disc2, int DecPrice)
-        {
-            decimal RetVal = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, DecPrice);
-            RetVal = RetVal - Math.Round(RetVal * Disc2 / 100, DecPrice);
-            return RetVal;
-        }
-        #endregion
-
-        #region GetDrogPriceByPUtil
-        public static decimal GetDrogPriceByPUtil(decimal UnitPCost, decimal PUtil, int DecPrice)
-        {
-            decimal RetVal = UnitPCost + Math.Round(UnitPCost * PUtil / 100, DecPrice);
-            return RetVal;
-        }
-        #endregion
-
         #region DocCopies
         public static string[] GetDocCopiesNames(int maxCopies, int difCopies, int posCopies)
         {
@@ -812,6 +795,23 @@ namespace Edl256
                         break;
                 }
             }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetDrogPriceByDiscs
+        public static decimal GetDrogPriceByDiscs(decimal UnitPrice, decimal Disc1, decimal Disc2, int DecPrice)
+        {
+            decimal RetVal = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, DecPrice);
+            RetVal = RetVal - Math.Round(RetVal * Disc2 / 100, DecPrice);
+            return RetVal;
+        }
+        #endregion
+
+        #region GetDrogPriceByPUtil
+        public static decimal GetDrogPriceByPUtil(decimal UnitPCost, decimal PUtil, int DecPrice)
+        {
+            decimal RetVal = UnitPCost + Math.Round(UnitPCost * PUtil / 100, DecPrice);
             return RetVal;
         }
         #endregion

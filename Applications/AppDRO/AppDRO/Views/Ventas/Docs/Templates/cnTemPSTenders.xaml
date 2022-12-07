@@ -94,11 +94,11 @@
             cboIsTargetUpdateByID="True" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
 
-        <cc:ccLblTextBox Grid.Row="11" x:Name="UPriceBase" 
+        <cc:ccLblTextBox Grid.Row="11" x:Name="UnitPrice" 
             Key="Precio Base::" 
             valBinding="True" valWidth="85"
             Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="11" x:Name="UPriceBaseUnit" 
+        <cc:ccLblTextBlock Grid.Row="11" x:Name="UnidPrice" 
             valBinding="True" valWidth="85" 
             Key="Costo por Unidad:" lblWidth="0"
             txtStringFormatDisabled="###,###,##0.00;;#" 
@@ -110,37 +110,37 @@
             Style="{DynamicResource wpfDateStyle}"/>
 
 
-        <cc:ccLblTextBox Grid.Row="12" x:Name="Discount1" 
+        <cc:ccLblTextBox Grid.Row="12" x:Name="PDisc1" 
             Key="Desctos:" 
             valBinding="True" 
            Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="12" x:Name="Discount2" 
+        <cc:ccLblTextBox Grid.Row="12" x:Name="PDisc2" 
             Key=" + "  lblWidth="20"   
             valBinding="True" cntMargin="140,0,0,0"     
             Style="{DynamicResource wpfDisc2DecStyle}"/>
 
 
-        <cc:ccLblTextBox Grid.Row="13" x:Name="UCost" 
+        <cc:ccLblTextBox Grid.Row="13" x:Name="UnitPCost" 
             Key="Costo Base::" 
             valBinding="True" valWidth="85"
             Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="13" x:Name="UCostUnit" 
+        <cc:ccLblTextBlock Grid.Row="13" x:Name="UnidPCost" 
             valBinding="True" valWidth="85" 
             Key="Costo por Unidad:" lblWidth="0"
             txtStringFormatDisabled="###,###,##0.00;;#" 
             cntMargin="200,0,0,0" 
             Style="{DynamicResource LbvTextBlockNumericStyle}"/>
 
-        <cc:ccLblTextBox Grid.Row="14" x:Name="PerUti" 
+        <cc:ccLblTextBox Grid.Row="14" x:Name="PUtil" 
            Key="Utilidad:" 
            valBinding="True" 
            Style="{DynamicResource wpfDisc2DecStyle}"/>
 
-        <cc:ccLblTextBox Grid.Row="15" x:Name="UPrice" 
+        <cc:ccLblTextBox Grid.Row="15" x:Name="Price" 
             Key="Precio Final::" 
             valBinding="True" valWidth="85"
             Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="15" x:Name="UPriceUnit" 
+        <cc:ccLblTextBlock Grid.Row="15" x:Name="PriceUnid" 
             valBinding="True" valWidth="85" 
             Key="Costo por Unidad:" lblWidth="0"
             txtStringFormatDisabled="###,###,##0.00;;#" 

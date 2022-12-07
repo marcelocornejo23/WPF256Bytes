@@ -81,14 +81,17 @@ namespace AppDRO
                 RetVal = "NO HA SELECCIONADO NINGUNA SERIE PARA PROCESAR";
             else
             {
-                foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process))
+                if (objReg.ProcType == "T")
                 {
-                    foreach (SntDRO.dgTransmission itex in objReg.Detail.Where(x => !x.Process))
+                    foreach (SntDRO.dgTransmission item in objReg.Detail.Where(x => x.Process))
                     {
-                        if (item.TransNum == itex.TransNum)
+                        foreach (SntDRO.dgTransmission itex in objReg.Detail.Where(x => !x.Process))
                         {
-                            RetVal = "EXISTEN OTRAS SERIES CON EL MISMO NUMERO DE TRANSACCION" + Environment.NewLine + "DEBERAN ANULARSE MANUALMENTE EN LA PAGINA DE ANMAT";
-                            break;
+                            if (item.TransNum == itex.TransNum)
+                            {
+                                RetVal = "EXISTEN OTRAS SERIES CON EL MISMO NUMERO DE TRANSACCION" + Environment.NewLine + "DEBERAN ANULARSE MANUALMENTE EN LA PAGINA DE ANMAT";
+                                break;
+                            }
                         }
                     }
                 }

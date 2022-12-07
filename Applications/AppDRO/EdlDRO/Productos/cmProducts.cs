@@ -850,7 +850,9 @@ namespace EdlDRO
         public decimal PUtiCost
         {
             get { return _puticost; }
-            set { _puticost = value; RaisePropertyChanged("PUtiCost");
+            set
+            {
+                _puticost = value; RaisePropertyChanged("PUtiCost");
                 RaisePropertyChanged("PricePUtiCost");
                 RaisePropertyChanged("PricePUtiCostUnit");
             }
@@ -1645,7 +1647,9 @@ namespace EdlDRO
         public bool Serialized
         {
             get { return _serialized; }
-            set { _serialized = value; RaisePropertyChanged("Serialized");
+            set
+            {
+                _serialized = value; RaisePropertyChanged("Serialized");
                 RaisePropertyChanged("SerLet");
             }
         }
@@ -1659,7 +1663,9 @@ namespace EdlDRO
         public bool Labelled
         {
             get { return _labelled; }
-            set { _labelled = value; RaisePropertyChanged("Labelled");
+            set
+            {
+                _labelled = value; RaisePropertyChanged("Labelled");
                 RaisePropertyChanged("LabLet");
             }
         }
@@ -2592,7 +2598,9 @@ namespace EdlDRO
         public bool PriceUnq
         {
             get { return _priceunq; }
-            set { _priceunq = value; RaisePropertyChanged("PriceUnq");
+            set
+            {
+                _priceunq = value; RaisePropertyChanged("PriceUnq");
                 RaisePropertyChanged("Similar");
             }
         }
@@ -2991,7 +2999,7 @@ namespace EdlDRO
 
             RaisePropertyChanged("UnixPrice");
             RaisePropertyChanged("UnixPCost");
-;
+            ;
             RaisePropertyChanged("Price");
             RaisePropertyChanged("PriceUnid");
             RaisePropertyChanged("PriceUnix");

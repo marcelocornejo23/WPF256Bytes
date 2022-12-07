@@ -79,6 +79,7 @@
     <Compile Include="Estadisticas\cmSttSProducts.cs" />
     <Compile Include="General\cmParameters.cs" />
     <Compile Include="General\enDocPrinted.cs" />
+    <Compile Include="Helper.cs" />
     <Compile Include="Logistica\cmBoxes.cs" />
     <Compile Include="Logistica\cmBoxTypes.cs" />
     <Compile Include="Logistica\cmCarrierCoverage.cs" />
@@ -118,6 +119,7 @@
     <Compile Include="Productos\cmRegProductsData.cs" />
     <Compile Include="Productos\cmRegProductsHosp.cs" />
     <Compile Include="Productos\cmSaleTypes.cs" />
+    <Compile Include="Productos\cmZZZZ.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Stock\cmAdjustmentsNeg.cs" />
     <Compile Include="Stock\cmAdjustmentsPos.cs" />

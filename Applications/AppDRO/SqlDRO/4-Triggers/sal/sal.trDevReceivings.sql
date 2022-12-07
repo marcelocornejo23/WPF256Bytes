@@ -24,6 +24,12 @@ Begin
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
+				Delete From [sal].[DevOrdersCancel] 
+					From [sal].[DevOrdersCancel] y,
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.StdID='A' and d.StdID<>'A') z
+					Where y.Doc='ID' and y.DocID=z.DocID 
 			End
 	End Try
 	Begin Catch
