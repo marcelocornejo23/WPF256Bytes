@@ -119,7 +119,6 @@
     <Compile Include="Productos\cmRegProductsData.cs" />
     <Compile Include="Productos\cmRegProductsHosp.cs" />
     <Compile Include="Productos\cmSaleTypes.cs" />
-    <Compile Include="Productos\cmZZZZ.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Stock\cmAdjustmentsNeg.cs" />
     <Compile Include="Stock\cmAdjustmentsPos.cs" />
