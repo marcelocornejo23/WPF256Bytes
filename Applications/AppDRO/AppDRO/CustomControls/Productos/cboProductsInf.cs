@@ -15,6 +15,7 @@ namespace AppDRO
 {
     public class dgCboProductsTen : Wpf256.CustomControls.dgComboVar
     {
+        EdlDRO.cmDroDocs objDoc;
         private EdlDRO.Ventas.dgProdTenDetail obj;
 
         #region RaiseValueChanged
@@ -37,6 +38,7 @@ namespace AppDRO
                 BrlDRO.AlfaBeta.brDrugs oBrl = new BrlDRO.AlfaBeta.brDrugs();
                 try
                 {
+                    objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
                     List<EdlDRO.AlfaBeta.enDrug> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
                     var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
                     foreach (EdlDRO.AlfaBeta.enDrug oEntity in SortedList)
@@ -68,7 +70,7 @@ namespace AppDRO
                 BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
                 try
                 {
-                    EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                    objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
                     int StockID = objDoc.StockID == 0 ? 1 : objDoc.StockID;
                     int LaboratoryID = objDoc.LaboratoryID;
                     int DrugID = 0;
@@ -245,6 +247,7 @@ namespace AppDRO
                 int a = 1;
             }
             obj = (EdlDRO.Ventas.dgProdTenDetail)dgParent.Items[dgParent.SelectedIndex];
+            obj.PriceUnit = objDoc.PriceUnit;
             if ((!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch))
             {
                 #region Drugs

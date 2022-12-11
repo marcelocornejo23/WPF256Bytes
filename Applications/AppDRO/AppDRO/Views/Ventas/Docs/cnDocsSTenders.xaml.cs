@@ -675,6 +675,11 @@ namespace AppDRO
         public override void Debug()
         {
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            SetParameters();
+        }
     }
 
 
