@@ -2691,6 +2691,12 @@ namespace EdlDRO
                         Power;
             }
         }
+    }
+    #endregion
+
+    #region dgProdPreDetail
+    public class dgProdPreDetail : dgProdInfDetail
+    {
 
         #region Precio
         public bool IsTotalPrice;
@@ -3022,7 +3028,7 @@ namespace EdlDRO
     #endregion
 
     #region dgProductAlt
-    public class dgProductAlt : EdlDRO.dgProdInfDetail
+    public class dgProductAlt : EdlDRO.dgProdPreDetail
     {
 
     }

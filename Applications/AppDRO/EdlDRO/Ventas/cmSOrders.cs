@@ -470,7 +470,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgOrderDetail
-    public class dgOrderDetail : EdlDRO.dgProdInfDetail
+    public class dgOrderDetail : EdlDRO.dgProdPreDetail
     {
         #region Fields
         public string DesTyp;

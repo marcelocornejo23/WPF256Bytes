@@ -11,7 +11,7 @@ namespace EdlDRO
         #region GetUnidPriceByUnitPrice
         public static decimal GetUnidPriceByUnitPrice(decimal UnitPrice, int Units, int DecPrice)
         {
-            decimal RetVal = Math.Round(UnitPrice / Units, DecPrice);
+            decimal RetVal = Units == 0 ? UnitPrice : Math.Round(UnitPrice / Units, DecPrice);
             return RetVal;
         }
         #endregion
@@ -44,7 +44,7 @@ namespace EdlDRO
         #region GetPriceUnidByPrice
         public static decimal GetPriceUnidByPrice(decimal Price, int Units, int DecPrice)
         {
-            decimal RetVal = Math.Round(Price / Units, DecPrice);
+            decimal RetVal = Units == 0 ? Price : Math.Round(Price / Units, DecPrice);
             return RetVal;
         }
         #endregion
@@ -76,7 +76,7 @@ namespace EdlDRO
         #region GetUnidPCostByUnitPCost
         public static decimal GetUnidPCostByUnitPCost(decimal UnitPCost, int Units, int DecPrice)
         {
-            decimal RetVal = Math.Round(UnitPCost / Units, DecPrice);
+            decimal RetVal = Units == 0 ? UnitPCost : Math.Round(UnitPCost / Units, DecPrice);
             return RetVal;
         }
         #endregion

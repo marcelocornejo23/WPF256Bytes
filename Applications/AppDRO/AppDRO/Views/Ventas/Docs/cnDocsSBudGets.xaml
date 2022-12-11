@@ -200,7 +200,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <dro:dgCboProductsInf x:Name="cbo" dtgRowReset="True"
+                                <dro:dgCboProductsPre x:Name="cbo" dtgRowReset="True"
                                             Style="{DynamicResource prodgProductInfStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>

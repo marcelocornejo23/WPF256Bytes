@@ -66,7 +66,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgProductPricesCust
-    public class dgProductPricesCust : EdlDRO.dgProdInfDetail
+    public class dgProductPricesCust : EdlDRO.dgProdPreDetail
     {
         public int Decimals = 2;
 

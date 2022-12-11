@@ -44,7 +44,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgBudGetDetail
-    public class dgBudGetDetail : EdlDRO.dgProdInfDetail
+    public class dgBudGetDetail : EdlDRO.dgProdPreDetail
     {
         private int _quantity;
         private bool _fixprice;

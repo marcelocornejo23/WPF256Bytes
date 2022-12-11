@@ -150,10 +150,11 @@ namespace EdlDRO.Ventas
     #region dgProdTenDetail
     //Obtengo y grabo los datos en UnitPrice,UnitPCost,Disc1,Disc2
     //Edito en UnixPrice,UnixPCost,PriceUnix
-    public class dgProdTenDetail : dgProductDetail
+    public class dgProdTenDetail : dgProdInfDetail
     {
         #region UnitPrice
         private decimal _unitprice;
+        private decimal _unidprice;
         private decimal _unixprice;
         public decimal UnitPrice
         {
@@ -162,16 +163,26 @@ namespace EdlDRO.Ventas
             {
                 _unitprice = value;
                 RaisePropertyChanged("UnitPrice");
+                _unidprice = EdlDRO.DrogPricesHelper.GetUnidPriceByUnitPrice(_unitprice, Units, _decprice);
+                _unixprice = PriceUnit ? _unidprice : _unidprice;
                 RaisePropertyChanged("UnidPrice");
-                _unixprice = PriceUnit ? UnidPrice : UnitPrice;
                 RaisePropertyChanged("UnixPrice");
-                _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
-                RaisePropertyChanged("Price");
+                UpdUnitPrice();
             }
         }
         public decimal UnidPrice
         {
-            get { return EdlDRO.DrogPricesHelper.GetUnidPriceByUnitPrice(_unitprice, Units, _decprice); }
+            get { return _unidprice; }
+            set
+            {
+                _unidprice = value;
+                RaisePropertyChanged("UnidPrice");
+                _unitprice = EdlDRO.DrogPricesHelper.GetUnitPriceByUnidPrice(_unidprice, Units, DecPrice);
+                _unixprice = PriceUnit ? _unidprice : _unidprice;
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnixPrice");
+                UpdUnitPrice();
+            }
         }
         public decimal UnixPrice
         {
@@ -180,24 +191,35 @@ namespace EdlDRO.Ventas
             {
                 _unixprice = value;
                 RaisePropertyChanged("UnixPrice");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
-                    _unitprice = PriceUnit ? Math.Round(_unixprice * Units, DecPrice) : _unixprice;
+                    _unitprice = PriceUnit ? EdlDRO.DrogPricesHelper.GetUnitPriceByUnidPrice(_unixprice, Units, DecPrice) : _unixprice;
+                    _unidprice = PriceUnit ? _unixprice : EdlDRO.DrogPricesHelper.GetUnidPriceByUnitPrice(_unixprice, Units, DecPrice);
                     RaisePropertyChanged("UnitPrice");
-                    _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(_unitprice, _disc1, _disc2, _decprice);
-                    _unitpcost = EdlDRO.DrogPricesHelper.GetUnitPCostByPDiscs(_unitprice, _pdisc1, _pdisc2, _decprice);
-                    _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(_unitpcost, _price, _decprice);
-                    RaisePropertyChanged("Price");
-                    RaisePropertyChanged("UnitPCost");
-                    RaisePropertyChanged("PUtil");
-                    UpdTotPrice();
+                    RaisePropertyChanged("UnidPrice");
+                    UpdUnitPrice();
                 }
             }
+        }
+        private void UpdUnitPrice()
+        {
+            _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(_unitprice, _disc1, _disc2, _decprice);
+            _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, _decprice);
+            _unitpcost = EdlDRO.DrogPricesHelper.GetUnitPCostByPDiscs(_unitprice, _pdisc1, _pdisc2, _decprice);
+            _unidpcost = EdlDRO.DrogPricesHelper.GetUnidPCostByUnitPCost(_unitpcost, Units, _decprice);
+            _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(_unitpcost, _price, _decprice);
+            RaisePropertyChanged("Price");
+            RaisePropertyChanged("PriceUnid");
+            RaisePropertyChanged("UnitPCost");
+            RaisePropertyChanged("UnidPCost");
+            RaisePropertyChanged("PUtil");
+            UpdTotPrice();
         }
         #endregion
 
         #region UnitPCost
         private decimal _unitpcost;
+        private decimal _unidpcost;
         private decimal _unixpcost;
         public decimal UnitPCost
         {
@@ -206,16 +228,27 @@ namespace EdlDRO.Ventas
             {
                 _unitpcost = value;
                 RaisePropertyChanged("UnitPCost");
+                _unidpcost = EdlDRO.DrogPricesHelper.GetUnidPCostByUnitPCost(UnitPCost, Units, DecPrice);
+                _unixpcost = PriceUnit ? _unidpcost : _unidpcost;
                 RaisePropertyChanged("UnidPCost");
-                _unixpcost = PriceUnit ? UnidPCost : UnitPCost;
                 RaisePropertyChanged("UnixPCost");
+                UpdUnitPCost();
             }
         }
         public decimal UnidPCost
         {
-            get { return EdlDRO.DrogPricesHelper.GetUnidPCostByUnitPCost(_unitpcost, Units, _decprice); }
+            get { return _unidpcost; }
+            set
+            {
+                _unidpcost = value;
+                RaisePropertyChanged("UnidPCost");
+                _unitpcost = EdlDRO.DrogPricesHelper.GetUnitPCostByUnidPCost(UnidPCost, Units, DecPrice);
+                _unixpcost = PriceUnit ? _unidpcost : _unidpcost;
+                RaisePropertyChanged("UnitPCost");
+                RaisePropertyChanged("UnixPCost");
+                UpdUnitPCost();
+            }
         }
-
         public decimal UnixPCost
         {
             get { return _unixpcost; }
@@ -223,24 +256,33 @@ namespace EdlDRO.Ventas
             {
                 _unixpcost = value;
                 RaisePropertyChanged("UnixPCost");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
-                    _unitpcost = PriceUnit ? Math.Round(_unixpcost * Units, DecPrice) : _unixpcost;
+                    _unitpcost = PriceUnit ? EdlDRO.DrogPricesHelper.GetUnitPCostByUnidPCost(_unixpcost, Units, DecPrice) : _unixpcost;
+                    _unidpcost = PriceUnit ? _unixpcost : EdlDRO.DrogPricesHelper.GetUnidPCostByUnitPCost(_unixpcost, Units, DecPrice);
                     RaisePropertyChanged("UnitPCost");
-                    _price = EdlDRO.DrogPricesHelper.GetDrogPriceByPUtil(UnitPCost, PUtil, DecPrice);
-                    _pdisc1 = EdlDRO.DrogPricesHelper.GetPDiscByUnitPCost(UnitPrice, UnitPCost, DecPrice);
-                    _pdisc2 = 0;
-                    RaisePropertyChanged("Price");
-                    RaisePropertyChanged("PDisc1");
-                    RaisePropertyChanged("PDisc2");
-                    UpdTotPrice();
+                    RaisePropertyChanged("UnidPCost");
+                    UpdUnitPCost();
                 }
             }
+        }
+        private void UpdUnitPCost()
+        {
+            _price = EdlDRO.DrogPricesHelper.GetDrogPriceByPUtil(_unitpcost, PUtil, DecPrice);
+            _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, _decprice);
+            _pdisc1 = EdlDRO.DrogPricesHelper.GetPDiscByUnitPCost(_unitprice, _unitpcost, DecPrice);
+            _pdisc2 = 0;
+            RaisePropertyChanged("Price");
+            RaisePropertyChanged("PriceUnid");
+            RaisePropertyChanged("PDisc1");
+            RaisePropertyChanged("PDisc2");
+            UpdTotPrice();
         }
         #endregion
 
         #region Price
         private decimal _price;
+        private decimal _priceunid;
         private decimal _priceunix;
         public decimal Price
         {
@@ -249,14 +291,26 @@ namespace EdlDRO.Ventas
             {
                 _price = value;
                 RaisePropertyChanged("Price");
+                _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, DecPrice);
+                _priceunix = PriceUnit ? _priceunid : _price;
                 RaisePropertyChanged("PriceUnid");
-                _priceunix = PriceUnit ? PriceUnid : Price;
                 RaisePropertyChanged("PriceUnix");
+                UpdPrice();
             }
         }
         public decimal PriceUnid
         {
-            get { return EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(Price, Units, DecPrice); }
+            get { return _priceunid; }
+            set
+            {
+                _priceunid = value;
+                RaisePropertyChanged("PriceUnid");
+                _price = EdlDRO.DrogPricesHelper.GetPriceByPriceUnid(_priceunid, Units, DecPrice);
+                _priceunix = PriceUnit ? _priceunid : _price;
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnix");
+                UpdPrice();
+            }
         }
         public decimal PriceUnix
         {
@@ -265,17 +319,21 @@ namespace EdlDRO.Ventas
             {
                 _priceunix = value;
                 RaisePropertyChanged("PriceUnix");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
-                    _price = PriceUnit ? Math.Round(_priceunix * Units, DecPrice) : _priceunix;
+                    _price = PriceUnit ? EdlDRO.DrogPricesHelper.GetPriceByPriceUnid(_priceunix, Units, DecPrice) : _priceunix;
+                    _priceunid = PriceUnit ? _priceunix : EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, DecPrice);
                     RaisePropertyChanged("Price");
-                    _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(_unitprice, _disc1, _disc2, _decprice);
-                    _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(_unitpcost, _price, _decprice);
-                    RaisePropertyChanged("Price");
-                    RaisePropertyChanged("PUtil");
-                    UpdTotPrice();
+                    RaisePropertyChanged("PriceUnid");
+                    UpdPrice();
                 }
             }
+        }
+        private void UpdPrice()
+        {
+            _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(_unitpcost, _price, _decprice);
+            RaisePropertyChanged("PUtil");
+            UpdTotPrice();
         }
         #endregion
 
@@ -289,13 +347,9 @@ namespace EdlDRO.Ventas
             {
                 _pdisc1 = value;
                 RaisePropertyChanged("PDisc1");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
-                    _unitpcost = EdlDRO.DrogPricesHelper.GetUnitPCostByPDiscs(UnitPrice, PDisc1, PDisc2, DecPrice);
-                    _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(UnitPCost, Price, DecPrice);
-                    RaisePropertyChanged("UnidPCost");
-                    RaisePropertyChanged("PUtil");
-                    UpdTotPrice();
+                    UpdPDisc();
                 }
             }
         }
@@ -306,15 +360,21 @@ namespace EdlDRO.Ventas
             {
                 _pdisc2 = value;
                 RaisePropertyChanged("PDisc2");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
-                    _unitpcost = EdlDRO.DrogPricesHelper.GetUnitPCostByPDiscs(UnitPrice, PDisc1, PDisc2, DecPrice);
-                    _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(UnitPCost, Price, DecPrice);
-                    RaisePropertyChanged("UnidPCost");
-                    RaisePropertyChanged("PUtil");
-                    UpdTotPrice();
+                    UpdPDisc();
                 }
             }
+        }
+        private void UpdPDisc()
+        {
+            _unitpcost = EdlDRO.DrogPricesHelper.GetUnitPCostByPDiscs(_unitprice, _pdisc1, _pdisc2, DecPrice);
+            _unidpcost = EdlDRO.DrogPricesHelper.GetUnidPCostByUnitPCost(_unitpcost, Units, DecPrice);
+            _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(_unitpcost, _price, DecPrice);
+            RaisePropertyChanged("UnitPCost");
+            RaisePropertyChanged("UnidPCost");
+            RaisePropertyChanged("PUtil");
+            UpdTotPrice();
         }
         #endregion
 
@@ -328,13 +388,9 @@ namespace EdlDRO.Ventas
             {
                 _disc1 = value;
                 RaisePropertyChanged("Disc1");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
-                    _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
-                    _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(UnitPCost, Price, DecPrice);
-                    RaisePropertyChanged("Price");
-                    RaisePropertyChanged("PUtil");
-                    UpdTotPrice();
+                    UpdDisc();
                 }
             }
         }
@@ -345,15 +401,21 @@ namespace EdlDRO.Ventas
             {
                 _disc2 = value;
                 RaisePropertyChanged("Disc2");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
-                    _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
-                    _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(UnitPCost, Price, DecPrice);
-                    RaisePropertyChanged("Price");
-                    RaisePropertyChanged("PUtil");
-                    UpdTotPrice();
+                    UpdDisc();
                 }
             }
+        }
+        private void UpdDisc()
+        {
+            _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
+            _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, DecPrice);
+            _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(UnitPCost, Price, DecPrice);
+            RaisePropertyChanged("Price");
+            RaisePropertyChanged("PriceUnid");
+            RaisePropertyChanged("PUtil");
+            UpdTotPrice();
         }
         #endregion
 
@@ -366,12 +428,14 @@ namespace EdlDRO.Ventas
             {
                 _putil = value;
                 RaisePropertyChanged("PUtil");
-                if ((bool)InEdition)
+                if (IsFormEditing)
                 {
                     _price = EdlDRO.DrogPricesHelper.GetDrogPriceByPUtil(UnitPCost, PUtil, DecPrice);
+                    _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, DecPrice);
                     _disc1 = EdlDRO.DrogPricesHelper.GetDiscByPrice(UnitPrice, _price, DecPrice);
                     _disc2 = 0;
                     RaisePropertyChanged("Price");
+                    RaisePropertyChanged("PriceUnid");
                     RaisePropertyChanged("Disc1");
                     RaisePropertyChanged("Disc2");
                     UpdTotPrice();
@@ -615,7 +679,7 @@ namespace EdlDRO.Ventas
         }
         #endregion
     }
-    public class dgTenderPliego: dgTenderBase
+    public class dgTenderPliego : dgTenderBase
     {
         #region Validation Unique
         public override string UniqueID

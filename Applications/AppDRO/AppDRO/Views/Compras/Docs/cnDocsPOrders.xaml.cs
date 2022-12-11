@@ -151,14 +151,14 @@ namespace AppDRO
                 try
                 {
                     List<EdlDRO.enProductInf> oCollection = new List<EdlDRO.enProductInf>();
-                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    foreach (EdlDRO.dgProdPreDetail item in objDoc.Detail)
                     {
                         oCollection.Add(new EdlDRO.enProductInf { ProductID = item.ProductID });
                     }
                     BrlDRO.Compras.brProducts oBrl = new BrlDRO.Compras.brProducts();
                     oBrl.GetProductsPro(oCollection, objDoc.SupplierID, objDoc.FacTypeID, objDoc.FacItemID,
                         objDoc.DesTyp, objDoc.DesID, objDoc.StockID, Wpf256.bcApplication._UserLog);
-                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    foreach (EdlDRO.dgProdPreDetail item in objDoc.Detail)
                     {
                         item.QtySRes = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySRes;
                         item.QtySSeg = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySSeg;

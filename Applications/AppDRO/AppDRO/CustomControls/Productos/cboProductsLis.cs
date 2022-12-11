@@ -13,7 +13,7 @@ using Wpf256.CustomControls;
 
 namespace AppDRO
 {
-    public class dgCboProductsPre : Wpf256.CustomControls.dgComboMul
+    public class dgCboProductsLis : Wpf256.CustomControls.dgComboMul
     {
         #region RaiseValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,

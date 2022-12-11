@@ -89,7 +89,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <dro:dgCboProductsPre x:Name="cbo" dtgRowReset="True"
+                                <dro:dgCboProductsLis x:Name="cbo" dtgRowReset="True"
                                     Style="{DynamicResource prodgProductStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
