@@ -1,4 +1,49 @@
 ﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'LabClips' AND TABLE_SCHEMA = 'stt')
+    DROP TABLE  [stt].[LabClips]
+GO
+
+CREATE TABLE [stt].[LabClips](
+	[LaboratoryID] [int] NOT NULL,
+	[Name] [varchar](40) NOT NULL,
+ CONSTRAINT [PK_stt.LabClips] PRIMARY KEY CLUSTERED 
+([LaboratoryID] ASC, [Name] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+Insert Into [stt].[LabClips]
+	(LaboratoryID,Name)
+	Select LaboratoryID,LaboratoryName
+		From [sal].[InvDesProds]
+		Group By LaboratoryID,LaboratoryName
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DrugClips' AND TABLE_SCHEMA = 'stt')
+    DROP TABLE  [stt].[DrugClips]
+GO
+
+CREATE TABLE [stt].[DrugClips](
+	[DrugID] [int] NOT NULL,
+	[Name] [varchar](40) NOT NULL,
+ CONSTRAINT [PK_stt.DrugClips] PRIMARY KEY CLUSTERED 
+([DrugID] ASC, [Name] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+Insert Into [stt].[DrugClips]
+	(DrugID,Name)
+	Select DrugID,DrugName
+		From [sal].[InvDesProds]
+		Where DrugName<>''
+		Group By DrugID,DrugName
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'ProdClips' AND TABLE_SCHEMA = 'stt')
     DROP TABLE  [stt].[ProdClips]
 GO
@@ -90,7 +135,8 @@ Insert Into [stt].[ProdClips]
 		On a.productid=w.ProductID and a.ProdDesc=w.ProdDesc
 	Left Outer Join stt.ProdClips z On a.ProductID=z.ProductID
 		and a.ProdDesc=z.Name
-	Where w.rn=1 and z.ProductID is null and b.ProductID is null
+	Where w.rn=1 and z.ProductID is null 
+	--and b.ProductID is null
 	Group By a.ProductID,a.ProdDesc,
 		b.ProductID,b.LaboratoryID,b.DrugID,b.PTypeID
 Update [stt].[ProdClips]
@@ -141,3 +187,62 @@ Begin
 End
 GO
 
+Create Or Alter Procedure [stt].[uspGetDrugClips]
+	(
+		@SearchText varchar(100),@SearchByID bit,
+		@UserLog varchar(20)
+	)
+As
+--exec [stt].[uspGetDrugClips] '8',1,'marcelo'
+--exec [stt].[uspGetDrugClips] 'CI',0,'marcelo'
+Begin
+	Begin Try
+		Set @SearchByID=IsNumeric(@SearchText)
+		If @SearchByID=0
+			Select DrugID,Name,Active=1
+				From [stt].[DrugClips]
+				Where (@SearchText='' 
+					OR Substring(Name,1,len(@SearchText))=@SearchText)
+		Else
+			Select DrugID,Name,Active=1
+				From [stt].[DrugClips]
+				Where Convert(int,@SearchText)=DrugID
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Procedure [stt].[uspGetLabClips]
+(
+	@SearchText varchar(100),@SearchByID bit,
+	@UserLog varchar(20)
+)
+As
+--exec [stt].[uspGetLabClips] '8',1,'marcelo'
+--exec [stt].[uspGetLabClips] 'C',0,'marcelo'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Set @SearchByID=IsNumeric(@SearchText)
+		If @SearchByID=0
+			Select LaboratoryID,Name,Active=1
+				From [stt].[LabClips]
+				Where Substring(Name,1,len(@SearchText))=@SearchText
+		Else
+			Select LaboratoryID,Name,Active=1
+				From [stt].[LabClips]
+				Where LaboratoryID=Convert(int,@SearchText)
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

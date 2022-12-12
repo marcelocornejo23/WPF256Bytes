@@ -99,6 +99,7 @@ namespace BrlDRO.Compras
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.UnitName = dr["UnitName"].ToString().Trim();
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
@@ -165,6 +166,7 @@ namespace BrlDRO.Compras
                 oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                 oEntity.Name = dr["ProductName"].ToString().Trim();
                 oEntity.Detail = dr["Detail"].ToString().Trim();
+                oEntity.UnitName = dr["UnitName"].ToString().Trim();
                 oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                 oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                 oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);

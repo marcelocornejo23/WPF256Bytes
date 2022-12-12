@@ -670,22 +670,22 @@ namespace EdlDRO.Ventas
                     if (QtyOrd <= 0 & DrugID != 0)
                         ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
                     break;
-                    //case "QtyTen":
-                    //    if (ProductID != 0 & QtyOrd > 0)
-                    //    {
-                    //        if (QtyTen == 0)
-                    //            ErrorMsg = "DEBE INGRESAR LA CANTIDAD OFRECIDA";
-                    //        else
-                    //        {
-                    //            if (!Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
-                    //            {
-                    //                ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
-                    //                    + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD PEDIDA NO LO SEA"
-                    //                    + Environment.NewLine + "SE PERMITIRA UNA CANTIDAD APROXIMADA";
-                    //            }
-                    //        }
-                    //    }
-                    //    break;
+                case "QtyTen":
+                    if (ProductID != 0 & QtyOrd > 0)
+                    {
+                        if (QtyTen == 0)
+                            ErrorMsg = "DEBE INGRESAR LA CANTIDAD OFRECIDA";
+                        else
+                        {
+                            if (PriceUnit & !Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
+                            {
+                                ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
+                                    + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD PEDIDA NO LO SEA"
+                                    + "SE PERMITIRA UNA CANTIDAD APROXIMADA";
+                            }
+                        }
+                    }
+                    break;
             }
             return ErrorMsg;
         }

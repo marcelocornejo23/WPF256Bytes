@@ -142,4 +142,32 @@ namespace BrlDRO.AlfaBeta
         }
         #endregion
     }
+
+    public class brLabClips
+    {
+        #region GetList
+        public List<EdlDRO.AlfaBeta.enLaboratory> GetList(string SearchText, bool SearchByID, string UserLog)
+        {
+            List<EdlDRO.AlfaBeta.enLaboratory> oEntities = new List<EdlDRO.AlfaBeta.enLaboratory>();
+            try
+            {
+                DalDRO.AlfaBeta.daLabClips oDal = new DalDRO.AlfaBeta.daLabClips();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.AlfaBeta.enLaboratory oEntity = new EdlDRO.AlfaBeta.enLaboratory();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
 }

@@ -55,9 +55,9 @@
             cboIsTargetUpdateByID="True"
             Style="{DynamicResource alfDrugStyle}"/>
 
-        <cc:ccLblTextBox Grid.Row="5" x:Name="ProdDesc" 
-            Key="Producto:" valWidth="300" 
-            valBinding="True" cntIsReadOnly="True"     
+        <cc:ccLblTextBox Grid.Row="5" x:Name="UnitName" 
+            Key="Desc.x Unidad:" valWidth="270" 
+            valBinding="True" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="Power" 
             Key="Potencia:"

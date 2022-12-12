@@ -70,4 +70,32 @@ namespace BrlDRO.AlfaBeta
         }
         #endregion
     }
+
+    public class brDrugClips
+    {
+        #region GetList
+        public List<EdlDRO.AlfaBeta.enDrug> GetList(string SearchText, bool SearchByID, string UserLog)
+        {
+            List<EdlDRO.AlfaBeta.enDrug> oEntities = new List<EdlDRO.AlfaBeta.enDrug>();
+            try
+            {
+                DalDRO.AlfaBeta.daDrugClips oDal = new DalDRO.AlfaBeta.daDrugClips();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.AlfaBeta.enDrug oEntity = new EdlDRO.AlfaBeta.enDrug();
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
 }

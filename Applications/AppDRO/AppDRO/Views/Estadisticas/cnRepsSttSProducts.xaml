@@ -55,11 +55,11 @@
         <dro:ccCboProdClips Grid.Row="7" x:Name="ProductID" 
             Key="Producto:" valBinding="true" valWidth="250"
             Style="{DynamicResource proProdClipRepStyle}"/>
-        <dro:ccCboLaboratories Grid.Row="8" x:Name="LaboratoryID" 
+        <dro:ccCboLabClips Grid.Row="8" x:Name="LaboratoryID" 
             Key="Laboratorio:" valBinding="true" valWidth="250"
             cboUnClassifiedID="10000" 
             Style="{DynamicResource alfLaboratoryStyle}"/>
-        <dro:ccCboDrugs Grid.Row="9" x:Name="DrugID" 
+        <dro:ccCboDrugClips Grid.Row="9" x:Name="DrugID" 
             Key="Droga:" valBinding="true" valWidth="250"
             cboUnClassifiedID="10000"
             Style="{DynamicResource alfDrugStyle}"/>

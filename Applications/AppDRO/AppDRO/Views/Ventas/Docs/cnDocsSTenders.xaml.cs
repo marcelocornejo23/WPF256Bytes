@@ -538,7 +538,7 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewP, 7, 17);
+                SetQtyTen(dtgViewP, 9, 19);
             }
         }
         private void ProdDrgID_RaiseValueChanged(object sender, RoutedEventArgs e)

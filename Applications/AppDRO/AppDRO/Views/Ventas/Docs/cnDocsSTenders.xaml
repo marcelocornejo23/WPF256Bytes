@@ -353,9 +353,12 @@
                             <DataGridTextColumn Header="O" Width="20" IsReadOnly="True"
                                  Binding="{Binding PriceType}" 
                                  CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                            
-                            <DataGridTextColumn Header="DROGA" Width="170" IsReadOnly="True"
+                            <DataGridTextColumn Header="DROGA" Width="163" IsReadOnly="True"
                                 Binding="{Binding DrugName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding FlagUnd}" 
+                                Header="U"  IsReadOnly="True"
+                                CellStyle="{StaticResource DataGridFlagUndStyle}"/>
                             <cc:dgTemplateColumn Header="CANT PED" Width="55" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

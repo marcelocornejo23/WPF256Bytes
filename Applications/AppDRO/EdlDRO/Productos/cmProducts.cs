@@ -2450,6 +2450,14 @@ namespace EdlDRO
             {
                 _priceunit = value;
                 RaisePropertyChanged("PriceUnit");
+                RaisePropertyChanged("FlagUnd");
+            }
+        }
+        public string FlagUnd
+        {
+            get
+            {
+                return PriceUnit ? "lightgray" : "";
             }
         }
         public decimal Price

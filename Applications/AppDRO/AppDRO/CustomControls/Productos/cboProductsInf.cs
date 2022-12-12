@@ -175,6 +175,7 @@ namespace AppDRO
                     ValDec3 = oEntity.UnitPCost,
                     ValDec4 = oEntity.AverageCost,
                     ValLog5 = oEntity.PriceUnq,
+                    ValStrp = oEntity.UnitName.ToString(),
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -261,6 +262,7 @@ namespace AppDRO
                 obj.ProductName = oEntity.ValStr1;
                 obj.Detail = oEntity.ValStr2;
                 obj.LaboratoryName = oEntity.ValStr3;
+                obj.DrugName = oEntity.ValStrh;
                 Execute(oEntity);
                 obj.RaiseProperties();
                 if (AlternativeSearch)
@@ -289,6 +291,7 @@ namespace AppDRO
             Edl256.edComboBox oEntity = (Edl256.edComboBox)e.Argument;
 
             #region Products
+            obj.UnitName = oEntity.ValStrp;
             obj.Units = oEntity.ValInt7;
             obj.LaboratoryID = oEntity.ValInt3;
             obj.DrugID = oEntity.ValInt4;
@@ -501,6 +504,7 @@ namespace AppDRO
                     ValDec3 = oEntity.UnitPCost,
                     ValDec4 = oEntity.AverageCost,
                     ValLog5 = oEntity.PriceUnq,
+                    ValStrp = oEntity.UnitName.ToString(),
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -586,6 +590,7 @@ namespace AppDRO
                 obj.ProductName = oEntity.ValStr1;
                 obj.Detail = oEntity.ValStr2;
                 obj.LaboratoryName = oEntity.ValStr3;
+                obj.DrugName = oEntity.ValStrh;
                 Execute(oEntity);
                 obj.RaiseProperties();
                 if (AlternativeSearch)
@@ -614,6 +619,7 @@ namespace AppDRO
             Edl256.edComboBox oEntity = (Edl256.edComboBox)e.Argument;
 
             #region Products
+            obj.UnitName = oEntity.ValStrp;
             obj.Units = oEntity.ValInt7;
             obj.LaboratoryID = oEntity.ValInt3;
             obj.DrugID = oEntity.ValInt4;
@@ -792,6 +798,7 @@ namespace AppDRO
                     ValDec2 = oEntity.Disc2,
                     ValDec3 = oEntity.UnitPCost,
                     ValLog5 = oEntity.PriceUnq,
+                    ValStrp = oEntity.UnitName,
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -813,6 +820,7 @@ namespace AppDRO
             obj.LaboratoryName = oEntity.ValStr3;
 
             #region Products
+            obj.UnitName = oEntity.ValStrp;
             obj.Units = oEntity.ValInt7;
             obj.LaboratoryID = oEntity.ValInt3;
             obj.DrugID = oEntity.ValInt4;
