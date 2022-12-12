@@ -155,12 +155,12 @@
                     CntMain="AppDRO.cnTemISTenders,AppDRO"     
                     CntChild="AppDRO.cnTemESTenders,AppDRO"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <Button Click="Button_Click" Grid.Row="2" Width="20" Height="20"/>
-                <!--<cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
+                <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
                     Key="Obs:" lblWidth="30" cntMargin="0,0,0,0"
                     cntTabOrder="7" valBinding="True" 
-                    valWidth="330" txtHeight="25"   
-                    Style="{DynamicResource genNoteStyle}"/>-->
+                    valWidth="300" txtHeight="25"   
+                    Style="{DynamicResource genNoteStyle}"/>
+                <Button Click="Button_Click" Grid.Row="2" Width="20" Height="25" Margin="345,-5,0,0"/>
                 <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -380,73 +380,34 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO PUBLICO" Width="80" IsReadOnly="True" Visibility="Collapsed"
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="PRECIO PUBLICO" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPrice, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.PUBLICO" Width="80" IsReadOnly="True" Visibility="Collapsed"
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="PRECIO.PUBLICO" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPrice, 
+                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
+                                            Visibility="Collapsed" txtDecimals="3"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -477,76 +438,37 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="COSTO BASE" Width="80" IsReadOnly="True" Visibility="Collapsed" 
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="COSTO BASE" Width="80" Visibility="Visible">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnixPCost, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnixPCost, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPCost, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="COSTO.BASE" Width="80" IsReadOnly="True" Visibility="Visible" 
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="COSTO.BASE" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPCost, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPCost, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPCost, 
+                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
+                                            Visibility="Collapsed" txtDecimals="3"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
+                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="UTIL" Width="45" 
                                 CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -561,72 +483,34 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True" Visibility="Collapsed"
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" Visibility="Visible">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed" 
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnix, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnix, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding PriceUnix, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.FINAL" Width="80" IsReadOnly="True" Visibility="Visible">
+                            <cc:dgTemplateColumn Header="PRECIO.FINAL" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding PriceUnix, 
+                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
+                                            Visibility="Collapsed" txtDecimals="3"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -781,73 +665,34 @@
                             <DataGridTextColumn Header="O" Width="20" IsReadOnly="True"
                                  Binding="{Binding PriceType}" 
                                  CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRECIO PUBLICO" Width="80" IsReadOnly="True" Visibility="Collapsed"
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="PRECIO PUBLICO" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPrice, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.PUBLICO" Width="80" IsReadOnly="True" Visibility="Collapsed"
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="PRECIO.PUBLICO" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPrice, 
+                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
+                                            Visibility="Collapsed" txtDecimals="3"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -877,74 +722,35 @@
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                            
-                            <cc:dgTemplateColumn Header="COSTO BASE" Width="80" IsReadOnly="True" Visibility="Collapsed" 
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="COSTO BASE" Width="80" Visibility="Visible">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPCost, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPCost, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPCost, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="COSTO.BASE" Width="80" IsReadOnly="True" Visibility="Visible" 
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="COSTO.BASE" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPCost, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPCost, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding UnixPCost, 
+                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
+                                            Visibility="Collapsed" txtDecimals="3"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -962,72 +768,34 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True" Visibility="Collapsed"
-                                CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
+                            <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" Visibility="Visible">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, Mode=TwoWay, 
-                                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding PriceUnix, Mode=TwoWay, 
+                                            UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.FINAL" Width="80" IsReadOnly="True" Visibility="Visible">
+                            <cc:dgTemplateColumn Header="PRECIO.FINAL" Width="80" Visibility="Collapsed">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                        <TextBlock Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Visibility="Collapsed"
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                        </Grid>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto"/>
-                                                <RowDefinition Height="Auto"/>
-                                            </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, 
-                                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                                Visibility="Collapsed" txtDecimals="3"
-                                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                        </Grid>
+                                        <cc:dgTextBoxDecimal Text="{Binding PriceUnix, 
+                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
+                                            Visibility="Collapsed" txtDecimals="3"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
