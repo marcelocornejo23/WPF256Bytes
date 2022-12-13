@@ -278,6 +278,16 @@ namespace Wpf256.CustomControls
     #region ccBtnDataGrid
     public class ccBtnDataGrid: Button
     {
+        #region Properties
+        public static DependencyProperty ColumnProperty =
+            DependencyProperty.Register("Column", typeof(int), typeof(ccBtnDataGrid), new UIPropertyMetadata(-1));
+        public int Column
+        {
+            get { return (int)base.GetValue(ColumnProperty); }
+            set { SetValue(ColumnProperty, value); }
+        }
+        #endregion
+
         #region RoutedEvents
         public static readonly RoutedEvent RunClickEvent = EventManager.RegisterRoutedEvent("RunClick", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ccBtnDataGrid));
@@ -291,6 +301,7 @@ namespace Wpf256.CustomControls
         {
             GotFocus += OnGotFocus;
             Click += OnClick;
+            LostFocus += OnLostFocus;
         }
 
         #region Events
@@ -302,6 +313,28 @@ namespace Wpf256.CustomControls
         private void OnClick(object sender, RoutedEventArgs e)
         {
             RaiseEvent(new RoutedEventArgs(RunClickEvent));
+        }
+        private void OnLostFocus(object sender, RoutedEventArgs e)
+        {
+            if (Column != -1)
+            {
+                Wpf256.CustomControls.bcDataGrid dgParent = Wpf256.ControlsHelper.FindParentbcDataGrid(this);
+                if (dgParent != null)
+                {
+                    if (dgParent.SelectedIndex > -1)
+                    {
+                        DataGridRow row = Wpf256.DataGridHelper.GetRow(dgParent, dgParent.SelectedIndex);
+                        if (row != null)
+                        {
+                            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dgParent, row, Column);
+                            if (cell != null)
+                            {
+                                cell.Focus();
+                            }
+                        }
+                    }
+                }
+            }
         }
         #endregion
     }

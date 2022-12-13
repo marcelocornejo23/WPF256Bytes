@@ -339,7 +339,7 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <cc:ccBtnDataGrid Name="btnProdInfo" Margin="1,1,1,1"
-                                            RunClick="btnProdInfo_RunClick"
+                                            RunClick="btnProdInfo_RunClick" Column="9"
                                             Style="{DynamicResource btnDtgInfoStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>

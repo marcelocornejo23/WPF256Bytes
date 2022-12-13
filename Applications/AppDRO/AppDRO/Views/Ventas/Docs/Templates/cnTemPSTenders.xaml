@@ -133,6 +133,15 @@
            valBinding="True" valWidth="60"
            Style="{DynamicResource genPrice2DecStyle}"/>
 
+        <cc:ccLblTextBox Grid.Row="14" x:Name="Disc1" 
+           Key="Desctos:" lblWidth="60"
+           valBinding="True" cntMargin="185,0,0,0" 
+           Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="14" x:Name="Disc2" 
+            Key=" + "  lblWidth="20"   
+            valBinding="True" cntMargin="285,0,0,0"     
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+
         <cc:ccLblTextBox Grid.Row="15" x:Name="Price" 
             Key="Precio Final:" 
             valBinding="True" valWidth="85"

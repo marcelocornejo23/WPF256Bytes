@@ -108,16 +108,28 @@ As
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
-	Union
-	Select a.ProductID,Name=rtrim(a.Name)+' '+rtrim(a.Detail),a.LaboratoryID,a.DrugID,a.PTypeID,
+	--Union
+	--Select a.ProductID,Name=rtrim(a.Name)+' '+rtrim(a.Detail),a.LaboratoryID,a.DrugID,a.PTypeID,
+	--	LaboratoryName=isnull(b.name,''),
+	--	DrugName=isnull(c.name,''),
+	--	PTypeName=isnull(d.name,'')
+	--	From [pro].[Products] a
+	--	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+	--	Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+	--	Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+GO
+Create Or Alter View [sal].[vProdClips]
+As
+	Select a.ProductID,a.Name,a.LaboratoryID,a.DrugID,a.PTypeID,
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
 		PTypeName=isnull(d.name,'')
-		From [pro].[Products] a
-		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+		From [stt].[ProdClips] a
+		Left Outer Join [stt].[LabClips] b On a.LaboratoryID=b.LaboratoryID
+		Left Outer Join [stt].[DrugClips] c On a.DrugID=c.DrugID
 		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
 GO
+
 
 
 Delete From [stt].[ProdClips]

@@ -163,6 +163,7 @@ namespace BrlDRO.Ventas
 
                     oEntity.FixPrice = Bdl256.fnHelper.ConvertToBool(dr["FixPrice"]);
                     oEntity.SubItem = Bdl256.fnHelper.ConvertToInt32(dr["SubItem"]);
+                    oEntity.UpdDisc();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

@@ -33,7 +33,8 @@ namespace AppDRO
             ndf.StockID = 1;
             ndf.Priority = 3;
             ndf.DecPrice = 2;
-            ndf.PriceUnit = false;
+            ndf.FinPrice = true;
+            ndf.PriceUnit = true;
             ndf.PriceCost = true;
             ndf.EnabledPUtil = true;
             ndf.CreDate = DateTime.Now;
@@ -135,6 +136,8 @@ namespace AppDRO
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
+            objDoc.PriceUnit = true;
+            objDoc.PriceCost = true;
         }
         #endregion
 
@@ -661,7 +664,7 @@ namespace AppDRO
         #region btnProdInfo
         private void btnProdInfo_RunClick(object sender, RoutedEventArgs e)
         {
-            if (objDoc.Detail.Count > 0 && dtgViewP.SelectedIndex < objDoc.Detail.Count)
+            if (objDoc.Detail.Count > 0 && dtgViewP.SelectedIndex>-1 && dtgViewP.SelectedIndex < objDoc.Detail.Count)
             {
                 EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewP.Items[dtgViewP.SelectedIndex];
                 if (objDet != null)

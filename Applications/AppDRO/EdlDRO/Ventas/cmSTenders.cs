@@ -34,6 +34,8 @@ namespace EdlDRO.Ventas
         private string _notedispatch;
         private string _noteinvoice;
         private bool _pricecost;
+        private bool _finprice;
+        private bool _rowautomatic;
         #endregion
 
         #region Properties
@@ -122,10 +124,26 @@ namespace EdlDRO.Ventas
             get { return _noteinvoice; }
             set { _noteinvoice = value; RaisePropertyChanged("NoteInvoice"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool PriceCost
         {
             get { return _pricecost; }
             set { _pricecost = value; RaisePropertyChanged("PriceCost"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool FinPrice
+        {
+            get { return _finprice; }
+            set { _finprice = value; RaisePropertyChanged("FinPrice"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool RowAutomatic
+        {
+            get { return _rowautomatic; }
+            set { _rowautomatic = value; RaisePropertyChanged("RowAutomatic"); }
         }
         #endregion
 
@@ -415,7 +433,7 @@ namespace EdlDRO.Ventas
                 }
             }
         }
-        private void UpdDisc()
+        public void UpdDisc()
         {
             _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
             _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, DecPrice);
