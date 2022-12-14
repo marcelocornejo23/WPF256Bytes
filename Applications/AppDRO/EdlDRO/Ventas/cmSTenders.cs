@@ -166,8 +166,8 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgProdTenDetail
-    //Obtengo y grabo los datos en UnitPrice,UnitPCost,Disc1,Disc2
-    //Edito en UnixPrice,UnixPCost,PriceUnix
+    //Obtengo y grabo los datos en UnitPrice,UnitPCost,Disc1,Disc2,QtyOrd,QtyTen
+    //Edito en UnixPrice,UnixPCost,PriceUnix,QtyOrdUnix,QtyTenUnix
     public class dgProdTenDetail : dgProdInfDetail
     {
         #region UnitPrice
@@ -433,7 +433,7 @@ namespace EdlDRO.Ventas
                 }
             }
         }
-        public void UpdDisc()
+        private void UpdDisc()
         {
             _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
             _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, DecPrice);
@@ -483,7 +483,6 @@ namespace EdlDRO.Ventas
         private decimal _averagecost;
         private bool _pbase;
         private DateTime _upricedate;
-
         public DateTime UPriceDate
         {
             get { return _upricedate; }
@@ -513,7 +512,6 @@ namespace EdlDRO.Ventas
             {
                 _priceunit = value;
                 RaisePropertyChanged("PriceUnit");
-                //UpdTotUnid();
             }
         }
 
@@ -552,21 +550,6 @@ namespace EdlDRO.Ventas
             get { return _pbase; }
             set { _pbase = value; RaisePropertyChanged("PBase"); }
         }
-        public virtual void UpdTotPrice() { }
-
-        public void UpdTotUnid()
-        {
-            RaisePropertyChanged("Units");
-            RaisePropertyChanged("PriceUnit");
-
-            RaisePropertyChanged("UnixPrice");
-            RaisePropertyChanged("UnixPCost");
-            ;
-            RaisePropertyChanged("Price");
-            RaisePropertyChanged("PriceUnid");
-            RaisePropertyChanged("PriceUnix");
-            RaisePropertyChanged("FlagUnd");
-        }
         #endregion
 
         #region RaiseProperties
@@ -580,6 +563,30 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("Price");
         }
         #endregion
+
+        #region UpdPrices
+        public virtual void UpdTotPrice() { }
+        public void UpdPrices()
+        {
+            _unidprice = EdlDRO.DrogPricesHelper.GetUnidPriceByUnitPrice(_unitprice, Units, _decprice);
+            _price = EdlDRO.DrogPricesHelper.GetPriceByDiscs(_unitprice, _disc1, _disc2, _decprice);
+            _priceunid = EdlDRO.DrogPricesHelper.GetPriceUnidByPrice(_price, Units, _decprice);
+            _priceunix = PriceUnit ? _priceunid : _price;
+            _unitpcost = EdlDRO.DrogPricesHelper.GetUnitPCostByPDiscs(_unitprice, _pdisc1, _pdisc2, _decprice);
+            _unidpcost = EdlDRO.DrogPricesHelper.GetUnidPCostByUnitPCost(_unitpcost, Units, _decprice);
+            _unixpcost = PriceUnit ? _unidpcost : _unitpcost;
+            _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(_unitpcost, _price, _decprice);
+            RaisePropertyChanged("UnidPrice");
+            RaisePropertyChanged("Price");
+            RaisePropertyChanged("PriceUnid");
+            RaisePropertyChanged("PriceUnix");
+            RaisePropertyChanged("UnitPCost");
+            RaisePropertyChanged("UnidPCost");
+            RaisePropertyChanged("UnixPCost");
+            RaisePropertyChanged("PUtil");
+            UpdTotPrice();
+        }
+        #endregion
     }
     #endregion
 
@@ -587,10 +594,11 @@ namespace EdlDRO.Ventas
     public class dgTenderBase : dgProdTenDetail
     {
         #region Fields
+        private bool _fixprice;
         private int _subitem;
         private int _qtyord;
         private int _qtyten;
-        private bool _fixprice;
+
         #endregion
 
         #region Properties
@@ -636,7 +644,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(Price * QtyOrd, DecPrice);
+                decimal RetVal = Math.Round(PriceUnix * QtyOrd, DecPrice);
                 return RetVal;
             }
         }
@@ -644,7 +652,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(Price * QtyTen, DecPrice);
+                decimal RetVal = Math.Round(PriceUnix * QtyTen, DecPrice);
                 return RetVal;
             }
         }

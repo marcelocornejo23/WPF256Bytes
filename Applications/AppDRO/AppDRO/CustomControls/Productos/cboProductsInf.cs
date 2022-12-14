@@ -274,7 +274,7 @@ namespace AppDRO
                 AlternativeSearch = false;
                 SetDropDownList();
             }
-            obj.UpdTotUnid();
+            obj.UpdPrices();
         }
         #endregion
 

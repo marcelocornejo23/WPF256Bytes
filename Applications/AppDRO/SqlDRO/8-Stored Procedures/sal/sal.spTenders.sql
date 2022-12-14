@@ -54,7 +54,6 @@ Return @Flag
 GO
 
 
-
 Create Or Alter Procedure [sal].[uspGetDocsTendersDetail]
 (
 	@DocID int,@UserLog varchar(20)
@@ -85,7 +84,7 @@ Begin
 			b.UTypeID,b.UTypeName,b.AverageCost,
 
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
-			a.DecPrice,a.FixPrice,
+			a.DecPrice,a.PriceUnit,a.FixPrice,
 			a.AverageCost,a.UnitPCost,
 			a.QtyOrd,a.QtyTen,a.Note
 			From [sal].[TendersDetail] a
@@ -135,7 +134,8 @@ Begin
 			Update [sal].[TendersDetail]
 				Set Item=z.Item,Note=z.Note,ExpDate=z.ExpDate,
 					UnitPrice=z.UnitPrice,Disc1=z.Disc1,Disc2=z.Disc2,
-					DecPrice=z.DecPrice,FixPrice=z.FixPrice,
+					DecPrice=z.DecPrice,
+					PriceUnit=z.PriceUnit,FixPrice=z.FixPrice,
 					AverageCost=z.AverageCost,UnitPCost=z.UnitPCost,
 					QtyOrd=z.QtyOrd,QtyTen=z.QtyTen,SubItem=z.SubItem
 				From [sal].[TendersDetail] y,
@@ -144,7 +144,8 @@ Begin
 					MUnitID=x.MUnitID,DosageID=x.DosageID,
 					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
 					Disc1=x.Disc1,Disc2=x.Disc2,
-					DecPrice=x.DecPrice,FixPrice=x.FixPrice,
+					DecPrice=x.DecPrice,
+					PriceUnit=x.PriceUnit,FixPrice=x.FixPrice,
 					AverageCost=x.AverageCost,UnitPCost=x.UnitPCost,
 					QtyOrd=x.QtyOrd,QtyTen=x.QtyTen,SubItem=x.SubItem,
 					Item=x.Item,Note=x.Note
@@ -155,7 +156,8 @@ Begin
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						QtyOrd int,QtyTen int,FixPrice bit,SubItem int,
+						QtyOrd int,QtyTen int,SubItem int,
+						PriceUnit bit,FixPrice bit,
 						Note varchar(250)) x) z
 				Where y.DocID=z.DocID 
 					and y.DrugID=z.DrugID
@@ -167,13 +169,15 @@ Begin
 				(DocID,Item,DrugID,Power,DosageID,MUnitID,
 					ProductID,SubItem,ExpDate,
 					UnitPrice,Disc1,Disc2,
-					DecPrice,FixPrice,AverageCost,UnitPCost,
+					DecPrice,PriceUnit,FixPrice,
+					AverageCost,UnitPCost,
 					QtyOrd,QtyTen,Note)
 				Select @DocID,x.Item,x.DrugID,x.Power,
 					x.DosageID,x.MUnitID,
 					x.ProductID,x.SubItem,x.ExpDate,
 					x.UnitPrice,x.Disc1,x.Disc2,
-					x.DecPrice,x.FixPrice,x.AverageCost,x.UnitPCost,
+					x.DecPrice,x.PriceUnit,x.FixPrice,
+					x.AverageCost,x.UnitPCost,
 					x.QtyOrd,x.QtyTen,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DrugID int,Power varchar(16),
@@ -182,7 +186,8 @@ Begin
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						QtyOrd int,QtyTen int,FixPrice bit,SubItem int,
+						QtyOrd int,QtyTen int,SubItem int,
+						PriceUnit bit,FixPrice bit,
 						Note varchar(250)) x
 					Left Outer Join [sal].[TendersDetail] y On @DocID=y.DocID
 						and x.DrugID=y.DrugID

@@ -127,6 +127,15 @@
         <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
     </Style>
 
+    <Style x:Key="wpfDisc6DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
+        <Setter Property="valWidth" Value="80"/>
+        <Setter Property="txtDecimals" Value="6"/>
+        <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtStringFormatDisabled" Value="###,###,###.000000;;#"/>
+        <Setter Property="txtStringFormatEnabled" Value="0.000000;;#"/>
+    </Style>
+
     <Style x:Key="wpfdgPrintFormStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="SelectedValue" Value="{Binding Path=PrintFormID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>

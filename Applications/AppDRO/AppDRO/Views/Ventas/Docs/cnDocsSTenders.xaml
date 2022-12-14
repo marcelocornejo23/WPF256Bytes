@@ -556,12 +556,12 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
                         cntViewDef="stkViewP"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
-                        valWidth="55" cntMargin="997,0,0,0" valBinding="True"
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyTen" 
+                        valWidth="55" cntMargin="1007,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
-                        valWidth="100" cntMargin="152,0,0,0" valBinding="True"
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotTen" 
+                        valWidth="100" cntMargin="1072,0,0,0" valBinding="True"
                         txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>

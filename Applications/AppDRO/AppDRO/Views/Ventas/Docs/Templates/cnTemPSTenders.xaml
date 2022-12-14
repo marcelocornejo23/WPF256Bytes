@@ -86,6 +86,10 @@
         <cc:ccLblTextBox Grid.Row="9" x:Name="Certificate" 
             valBinding="true" 
             Style="{DynamicResource proCertificateStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="9" x:Name="PriceUnit" 
+            Key="Cotizacion por Unidad:" 
+            valBinding="True" lblWidth="120" cntMargin="195,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
 
         <dro:ccCboProdSaleTypes Grid.Row="10" x:Name="HTypeID" 
             Key="Comercializacion:" 
@@ -134,13 +138,18 @@
            Style="{DynamicResource genPrice2DecStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="14" x:Name="Disc1" 
+           Key="Dcto:" lblWidth="40" cntIsEnabled="False"
+           valBinding="True" cntMargin="165,0,0,0" 
+           Style="{DynamicResource wpfDisc6DecStyle}"/>
+
+        <!--<cc:ccLblTextBox Grid.Row="14" x:Name="Disc1" 
            Key="Desctos:" lblWidth="60"
            valBinding="True" cntMargin="185,0,0,0" 
            Style="{DynamicResource wpfDisc2DecStyle}"/>
         <cc:ccLblTextBox Grid.Row="14" x:Name="Disc2" 
             Key=" + "  lblWidth="20"   
             valBinding="True" cntMargin="285,0,0,0"     
-            Style="{DynamicResource wpfDisc2DecStyle}"/>
+            Style="{DynamicResource wpfDisc2DecStyle}"/>-->
 
         <cc:ccLblTextBox Grid.Row="15" x:Name="Price" 
             Key="Precio Final:" 

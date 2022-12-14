@@ -113,6 +113,7 @@ namespace BrlDRO.Ventas
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.UnitName = dr["UnitName"].ToString().Trim();
                     oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
                     oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
@@ -123,6 +124,7 @@ namespace BrlDRO.Ventas
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyTen = Bdl256.fnHelper.ConvertToInt32(dr["QtyTen"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.PriceUnit = Bdl256.fnHelper.ConvertToBool(dr["PriceUnit"]);
 
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
@@ -163,7 +165,7 @@ namespace BrlDRO.Ventas
 
                     oEntity.FixPrice = Bdl256.fnHelper.ConvertToBool(dr["FixPrice"]);
                     oEntity.SubItem = Bdl256.fnHelper.ConvertToInt32(dr["SubItem"]);
-                    oEntity.UpdDisc();
+                    oEntity.UpdPrices();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

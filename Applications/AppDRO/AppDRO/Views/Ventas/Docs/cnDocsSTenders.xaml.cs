@@ -338,10 +338,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = docPriceCost ? 210 : 185;
+                            column.Width = docPriceCost ? 190 : 185;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 191 : 171;
+                            column.Width = docPriceCost ? 183 : 171;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost & docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
