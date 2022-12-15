@@ -398,9 +398,9 @@ namespace AppDRO
                     case "PRECIO.FINAL":
                         column.IsReadOnly = !objDoc.EnabledPrice;
                         break;
-                    case "CANTIDAD":
-                        column.IsReadOnly = !docPriceUnit;
-                        break;
+                    //case "CANTIDAD":
+                    //    column.IsReadOnly = !docPriceUnit;
+                    //    break;
                 }
             }
             dtgViewP.GetFirstColumnEditable();
@@ -523,14 +523,14 @@ namespace AppDRO
             for (int i = 0; i < objDoc.Detail.Count; i++)
             {
                 EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)objDoc.Detail[i];
-                if (i == dtg.SelectedIndex & objDet.RowNum == 0)
+                if (i == dtg.SelectedIndex & objDet.Item == 0)
                 {
-                    objDet.RowNum = rownum + 1;
+                    objDet.Item = rownum + 1;
                     break;
                 }
                 else
                 {
-                    rownum = objDet.RowNum;
+                    rownum = objDet.Item;
                 }
             }
         }
@@ -565,8 +565,13 @@ namespace AppDRO
             else
             {
                 dtg.Columns[colQtyTen].IsReadOnly = false;
+                DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtg, row, colQtyTen);
+                if (cell != null)
+                {
+                    cell.Focus();
+                }
             }
-            dtg.GetFirstColumnEditable();
+            //dtg.GetFirstColumnEditable();
         }
         #endregion
 
