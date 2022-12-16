@@ -762,12 +762,17 @@ namespace EdlDRO.Ventas
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            UpdTotales();
+        }
+        #endregion
+
+        public void UpdTotales()
+        {
             RaisePropertyChanged("SumQtyOrd");
             RaisePropertyChanged("SumQtyTen");
             RaisePropertyChanged("SumTotOrd");
             RaisePropertyChanged("SumTotTen");
         }
-        #endregion
 
         #region SubTotales
         public int SumQtyPli

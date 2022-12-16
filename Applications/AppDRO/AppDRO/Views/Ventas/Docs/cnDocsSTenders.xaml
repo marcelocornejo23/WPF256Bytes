@@ -121,7 +121,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>                
-                <cc:ccPopupExpander Grid.Row="0" Width="355" 
+                <cc:ccPopupExpander Grid.Row="0" Width="395" 
                     x:Name="PopData2" Visibility="Collapsed"
                     IsEntity="False" Height="150" Margin="0,0,0,5"  
                     BarTitle="    D A T O S  A D I C I O N A L E S" 
@@ -290,7 +290,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewP" Grid.Row="0"
-                        Width="1200" Height="300"
+                        Width="1240" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
@@ -335,6 +335,13 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="I" Width="20" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -557,11 +564,11 @@
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
                         cntViewDef="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyTen" 
-                        valWidth="55" cntMargin="1007,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="1057,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
-                        Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotTen" 
-                        valWidth="100" cntMargin="1072,0,0,0" valBinding="True"
+                        valWidth="100" cntMargin="1112,0,0,0" valBinding="True"
                         txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
@@ -573,7 +580,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewD" Grid.Row="0"
-                        Width="1200" Height="300"
+                        Width="1240" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewD_DataGridAddRowVal"
                         DataGridColumnEdit="dtgViewD_DataGridColumnEdit"
@@ -601,7 +608,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="DROGA" Width="210" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="DROGA" Width="1990" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding DrugName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -658,6 +665,22 @@
                                             RaiseValueChanged="ProdDrgID_RaiseValueChanged"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="I" Width="20" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <cc:ccBtnDataGrid Name="btnProdInfo" Margin="1,1,1,1"
+                                            RunClick="btnProdInfo_RunClick" Column="9"
+                                            Style="{DynamicResource btnDtgInfoStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                                  Binding="{Binding SaleType}" 
@@ -841,10 +864,18 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewD" Grid.Row="1"
                         cntViewDef="stkViewP"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDru" 
+                    <!--<cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDru" 
                         valWidth="55" cntMargin="997,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
-                        Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        Style="{DynamicResource LbvDGTotLeftStyle}"/>-->
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyTen" 
+                        valWidth="55" cntMargin="1057,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumTotTen" 
+                        valWidth="100" cntMargin="1112,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="###,###,##0.00;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>                    
                 </Grid>
             </ui:bcStackPanel>
         </Grid>

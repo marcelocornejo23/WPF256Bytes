@@ -210,6 +210,16 @@ namespace Wpf256.CustomControls
                 }
             }
         }
+        public bool IsLastColumnEditable()
+        {
+            bool RetVal = false;
+            if (LastColumnEditable == CurrentColumn.DisplayIndex)
+            {
+                RetVal = true;
+                return RetVal;
+            }
+            return RetVal;
+        }
         #endregion
 
         #region MoveFocusNavigation
@@ -1050,7 +1060,7 @@ namespace Wpf256.CustomControls
                 if (obj.IsValid)
                 {
                     RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
-                    if (ValidErrorMsg != "")
+                    if (IsLastColumnEditable() && ValidErrorMsg != "")
                     {
                         cnChildForm ucParent = ControlsHelper.FindParentcnChildForm(this);
                         if (cntValidPassError & ucParent != null)
@@ -1063,7 +1073,7 @@ namespace Wpf256.CustomControls
                 else
                 {
                     RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
-                    if (AlertInvalid & !String.IsNullOrWhiteSpace(obj.Error))
+                    if (IsLastColumnEditable() && AlertInvalid & !String.IsNullOrWhiteSpace(obj.Error))
                     {
                         cnChildForm ucParent = ControlsHelper.FindParentcnChildForm(this);
                         if (cntValidPassError & ucParent != null)

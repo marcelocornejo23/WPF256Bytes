@@ -153,6 +153,11 @@ namespace AppDRO
                     dtgViewD.ItemsSource = "";
                     BrlDRO.Ventas.brDocsTenders oBrl = new BrlDRO.Ventas.brDocsTenders();
                     int RetVal = oBrl.GetProducts(objDoc, Wpf256.bcApplication._UserLog);
+                    foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail)
+                    {
+                        item.QtyTen = Edl256.Helper.CalculateApproximate(item.QtyOrd, item.Units, true);
+                    }
+                    objDoc.UpdTotales();
                     switch (RetVal)
                     {
                         case 0:
@@ -422,7 +427,7 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = docPriceCost ? 210 : 185;
+                            column.Width = docPriceCost ? 190 : 165;
                             break;
                         case "DROGA":
                             column.Width = docPriceCost ? 186 : 166;
@@ -486,9 +491,9 @@ namespace AppDRO
                     case "PRECIO.FINAL":
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
                         break;
-                    case "CANTIDAD":
-                        column.IsReadOnly = !objDoc.PriceUnit;
-                        break;
+                    //case "CANTIDAD":
+                    //    column.IsReadOnly = !objDoc.PriceUnit;
+                    //    break;
                 }
             }
             dtgViewD.GetFirstColumnEditable();
@@ -500,7 +505,20 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetRowNum(dtgViewL);
+                int rownum = 0;
+                for (int i = 0; i < objDoc.Pliego.Count; i++)
+                {
+                    EdlDRO.Ventas.dgTenderPliego objDet = (EdlDRO.Ventas.dgTenderPliego)objDoc.Pliego[i];
+                    if (i == dtgViewL.SelectedIndex & objDet.Item == 0)
+                    {
+                        objDet.Item = rownum + 1;
+                        break;
+                    }
+                    else
+                    {
+                        rownum = objDet.Item;
+                    }
+                }
             }
         }
         private void dtgViewP_DataGridBeginEdit(object sender, RoutedEventArgs e)
@@ -541,14 +559,14 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewP, 9, 19);
+                SetQtyTen(dtgViewP, 10, 20);
             }
         }
         private void ProdDrgID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewD, 4, 18);
+                SetQtyTen(dtgViewD, 4, 20);
             }
         }
         private void SetQtyTen(Wpf256.CustomControls.bcDataGrid dtg, int colQtyOrd, int colQtyTen)

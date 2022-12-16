@@ -813,7 +813,7 @@ namespace AppDRO
             //{
             //    int a = 1;
             //}
-            EdlDRO.dgProdPreDetail obj = (EdlDRO.dgProdPreDetail)dgParent.Items[dgParent.SelectedIndex];
+            EdlDRO.Ventas.dgProdTenDetail obj = (EdlDRO.Ventas.dgProdTenDetail)dgParent.Items[dgParent.SelectedIndex];
             obj.ProductID = (int)oEntity.IdInt;
             obj.ProductName = oEntity.ValStr1;
             obj.Detail = oEntity.ValStr2;
