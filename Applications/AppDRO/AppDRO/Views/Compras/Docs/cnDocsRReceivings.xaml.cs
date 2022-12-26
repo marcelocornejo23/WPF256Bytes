@@ -345,8 +345,8 @@ namespace AppDRO
                                 switch (cell.Column.Header.ToString())
                                 {
                                     case "CAN.ANL":
-                                        objDoc.PGroup[IndexRow].QtyAnn = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyRem- objDoc.PGroup[IndexRow].QtyIng;
-                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyAnn = IsLeftClick ? 0 : x.QtyRem-x.QtyIng);
+                                        objDoc.PGroup[IndexRow].QtyAnn = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyRem - objDoc.PGroup[IndexRow].QtyIng;
+                                        objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyAnn = IsLeftClick ? 0 : x.QtyRem - x.QtyIng);
                                         break;
                                     case "CAN.DEV":
                                         objDoc.PGroup[IndexRow].QtyDev = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyRet;
@@ -440,6 +440,33 @@ namespace AppDRO
                         Update(x => x.QtySto = objDoc.Detail.Where(y => y.ProductID == ProductID & y.BatchID == BatchID).Sum(y => y.QtySto));
                 }
             }
+        }
+        #endregion
+
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            foreach (EdlDRO.Compras.dgReceivingRevDetail item in objDoc.Detail)
+            {
+                if (item.QtyRet > 0)
+                {
+                    if (item.QtySto + item.QtyDev + item.QtyDes + item.QtyAnn != item.QtyRet)
+                    {
+                        RetVal = "EXISTEN PRODUCTO CON UNIDADES RETENIDAS SIN DISTRIBUIR";
+                        break;
+                    }
+                }
+                else
+                {
+                    if (item.QtyRem > item.QtyIng + item.QtyAnn & item.Finalized == false)
+                    {
+                        RetVal = item.QtyIng > 0 ? "EXISTEN PRODUCTOS CON INGRESOS PARCIALES QUE NO HAN SIDO FINALIZADOS" : "EXISTEN PRODUCTOS SIN INGRESOS QUE NO HAN SIDO ANULADOS";
+                        break;
+                    }
+                }
+            }
+            return RetVal;
         }
         #endregion
 

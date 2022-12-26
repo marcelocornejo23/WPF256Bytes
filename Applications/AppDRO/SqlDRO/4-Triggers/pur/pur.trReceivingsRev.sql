@@ -25,7 +25,7 @@ Begin
 				ConUser=b.CreUser,ConDate=b.CreDate
 				From Inserted a
 				Left Outer Join [pur].[ReceivingsRev] b On a.DocID=b.DocID
-				Where a.QtyAnn>0
+				Where a.QtyAnn>0 or a.Finalized=1
 				Group By b.IngID,b.CreUser,b.CreDate,a.ProductID,a.BatchID) z
 			Where y.DocID=z.DocID and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID
@@ -50,7 +50,7 @@ Begin
 			(Select DocID=b.IngID,ProductID=a.ProductID,BatchID=a.BatchID
 				From Deleted a
 				Left Outer Join [pur].[ReceivingsRev] b On a.DocID=b.DocID
-				Where a.QtyAnn>0
+				Where a.QtyAnn>0 or a.Finalized=1
 				Group By b.IngID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.DocID and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID
@@ -69,7 +69,7 @@ Create Or Alter Trigger [pur].[fuReceivingsRevDetail] On [pur].[ReceivingsRevDet
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		If Update(QtyAnn)
+		If Update(QtyAnn) or Update(Finalized)
 			Begin
 				Update [pur].[ReceivingsDetail] Set Incidence=0,Controlled=0,
 					ConUser='',ConDate=null
@@ -77,7 +77,7 @@ Begin
 					(Select DocID=b.IngID,ProductID=a.ProductID,BatchID=a.BatchID
 						From Deleted a
 						Left Outer Join [pur].[ReceivingsRev] b On a.DocID=b.DocID
-						Where a.QtyAnn>0
+						Where a.QtyAnn>0 or a.Finalized=1
 						Group By b.IngID,a.ProductID,a.BatchID) z
 					Where y.DocID=z.DocID and y.ProductID=z.ProductID
 						and y.BatchID=z.BatchID
@@ -89,7 +89,7 @@ Begin
 						ConUser=b.CreUser,ConDate=b.CreDate
 						From Inserted a
 						Left Outer Join [pur].[ReceivingsRev] b On a.DocID=b.DocID
-						Where a.QtyAnn>0
+						Where a.QtyAnn>0 or a.Finalized=1
 						Group By b.IngID,b.CreUser,b.CreDate,a.ProductID,a.BatchID) z
 					Where y.DocID=z.DocID and y.ProductID=z.ProductID
 						and y.BatchID=z.BatchID

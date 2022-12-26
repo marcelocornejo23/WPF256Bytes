@@ -142,20 +142,20 @@ As
 		Where a.State='' and a.ErrMsg<>''
 GO
 
-Create Or Alter View [snt].[vReceivingsDetail]
+Create or Alter View [snt].[vReceivingsDetail]
 As
 	Select y.DocID,y.WarehID,y.Item,y.ProductID,y.BatchID,y.Labelled,y.Serialized,y.SNTInf,
 		y.QtyRem,y.QtyIng,y.QtyDev,y.QtyRet,y.Controlled,y.ConUser,y.ConDate,y.Incidence,y.SntApp,
 		SntErr=isnull(sum(z.UnitItem),0)
 	From (
 		Select a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
-			a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate,
+			a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate,a.Incidence,
 			SntApp=isnull(sum(b.UnitItem),0)
 			From [pur].[ReceivingsDetail] a
 			Left Outer Join [snt].[vTransacInfApp] b On b.Doc='IC'	
 				and a.DocID=b.DocID and a.ProductID=b.ProductID  and a.BatchID=b.BatchID
 			Group By a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
-				a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate) y
+				a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate,a.Incidence) y
 			Left Outer Join [snt].[vTransacInfErr] z On z.Doc='IC'	
 				and y.DocID=z.DocID and y.ProductID=z.ProductID  and y.BatchID=z.BatchID
 	Group By y.DocID,y.WarehID,y.Item,y.ProductID,y.BatchID,y.Labelled,y.Serialized,y.SNTInf,

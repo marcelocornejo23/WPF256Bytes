@@ -45,6 +45,7 @@ CREATE TABLE [sal].[Tenders](
 	[DaysVal] [int] NOT NULL Default(0),
 	[FixPrice] [tinyint] NOT NULL Default(1),
 	[DecPrice] [tinyint] NOT NULL Default(2),
+	[QtyFracc] [tinyint] NOT NULL Default(1),
 	[FDiscount] [bit] NOT NULL Default(0),
 	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(3),

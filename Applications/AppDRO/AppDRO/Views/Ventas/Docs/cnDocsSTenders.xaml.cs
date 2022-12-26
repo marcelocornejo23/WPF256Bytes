@@ -33,10 +33,12 @@ namespace AppDRO
             ndf.StockID = 1;
             ndf.Priority = 3;
             ndf.DecPrice = 2;
+            ndf.QtyFracc = 1;
             ndf.FinPrice = true;
             ndf.PriceUnit = true;
             ndf.PriceCost = true;
             ndf.EnabledPUtil = true;
+            ndf.EnabledPrice = true;
             ndf.CreDate = DateTime.Now;
             _oNewContext = ndf;
             EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
@@ -155,7 +157,7 @@ namespace AppDRO
                     int RetVal = oBrl.GetProducts(objDoc, Wpf256.bcApplication._UserLog);
                     foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail)
                     {
-                        item.QtyTen = Edl256.Helper.CalculateApproximate(item.QtyOrd, item.Units, true);
+                        item.QtyTen = Edl256.Helper.CalculateApproximate(item.QtyOrd, item.Units, true, true);
                     }
                     objDoc.UpdTotales();
                     switch (RetVal)
@@ -403,9 +405,9 @@ namespace AppDRO
                     case "PRECIO.FINAL":
                         column.IsReadOnly = !objDoc.EnabledPrice;
                         break;
-                    //case "CANTIDAD":
-                    //    column.IsReadOnly = !docPriceUnit;
-                    //    break;
+                    case "CANTIDAD":
+                        column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
+                        break;
                 }
             }
             dtgViewP.GetFirstColumnEditable();
@@ -491,9 +493,9 @@ namespace AppDRO
                     case "PRECIO.FINAL":
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
                         break;
-                    //case "CANTIDAD":
-                    //    column.IsReadOnly = !objDoc.PriceUnit;
-                    //    break;
+                    case "CANTIDAD":
+                        column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
+                        break;
                 }
             }
             dtgViewD.GetFirstColumnEditable();
@@ -557,14 +559,14 @@ namespace AppDRO
         #region SetQtyTen
         private void PQtyOrd_RaiseLostFocus(object sender, RoutedEventArgs e)
         {
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 SetQtyTen(dtgViewP, 10, 20);
             }
         }
         private void ProdDrgID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 SetQtyTen(dtgViewD, 4, 20);
             }
@@ -578,15 +580,22 @@ namespace AppDRO
             if (!docPriceUnit || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
             {
                 objDet.QtyTen = objDet.QtyOrd;
-                dtg.Columns[colQtyTen].IsReadOnly = true;
+                //dtg.Columns[colQtyTen].IsReadOnly = true;
             }
             else
             {
-                dtg.Columns[colQtyTen].IsReadOnly = false;
-                DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtg, row, colQtyTen);
-                if (cell != null)
+                if (objDoc.QtyFracc == 3)
                 {
-                    cell.Focus();
+                    //dtg.Columns[colQtyTen].IsReadOnly = false;
+                    DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtg, row, colQtyTen);
+                    if (cell != null)
+                    {
+                        cell.Focus();
+                    }
+                }
+                else
+                {
+                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, objDoc.QtyFracc == 2 ? true : false, true);
                 }
             }
             //dtg.GetFirstColumnEditable();
@@ -608,10 +617,10 @@ namespace AppDRO
             Wpf256.CustomControls.dgTextBox txt = (Wpf256.CustomControls.dgTextBox)sender;
             if (txt != null)
             {
+                EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
                 if (txt.LastKey == Key.Add || txt.LastKey == Key.Subtract)
                 {
-                    EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
-                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, txt.LastKey == Key.Add ? true : false);
+                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, txt.LastKey == Key.Add ? true : false, true);
                 }
             }
         }
@@ -687,7 +696,7 @@ namespace AppDRO
         #region btnProdInfo
         private void btnProdInfo_RunClick(object sender, RoutedEventArgs e)
         {
-            if (objDoc.Detail.Count > 0 && dtgViewP.SelectedIndex>-1 && dtgViewP.SelectedIndex < objDoc.Detail.Count)
+            if (objDoc.Detail.Count > 0 && dtgViewP.SelectedIndex > -1 && dtgViewP.SelectedIndex < objDoc.Detail.Count)
             {
                 EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewP.Items[dtgViewP.SelectedIndex];
                 if (objDet != null)

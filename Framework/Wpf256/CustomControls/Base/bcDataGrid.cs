@@ -213,10 +213,13 @@ namespace Wpf256.CustomControls
         public bool IsLastColumnEditable()
         {
             bool RetVal = false;
-            if (LastColumnEditable == CurrentColumn.DisplayIndex)
+            if (CurrentColumn != null)
             {
-                RetVal = true;
-                return RetVal;
+                if (LastColumnEditable == CurrentColumn.DisplayIndex)
+                {
+                    RetVal = true;
+                    return RetVal;
+                }
             }
             return RetVal;
         }

@@ -60,6 +60,7 @@ CREATE TABLE [pur].[ReceivingsRevDetail](
 	[QtyDev] [int] NOT NULL default(0),
 	[QtyDes] [int] NOT NULL default(0),
 	[QtySto] [int] NOT NULL default(0),
+	[Finalized] [bit] NOT NULL default(0),
  CONSTRAINT [PK_pur.ReceivingsRevDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

@@ -192,7 +192,7 @@
         <Setter Property="lbl1Width" Value="55"/>
         <Setter Property="val1Width" Value="120"/>
         <Setter Property="Key2" Value=""/>
-        <Setter Property="val2Path" Value="ValStr5"/>
+        <Setter Property="val2Path" Value="ValStr6"/>
         <Setter Property="lbl2Width" Value="1"/>
         <Setter Property="val2Width" Value="170"/>
         <Setter Property="Key3" Value="Localidad:"/>

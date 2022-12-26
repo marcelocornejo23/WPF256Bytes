@@ -36,6 +36,7 @@ namespace EdlDRO.Ventas
         private bool _pricecost;
         private bool _finprice;
         private bool _rowautomatic;
+        private int _qtyfracc;
         #endregion
 
         #region Properties
@@ -145,6 +146,12 @@ namespace EdlDRO.Ventas
             get { return _rowautomatic; }
             set { _rowautomatic = value; RaisePropertyChanged("RowAutomatic"); }
         }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int QtyFracc
+        {
+            get { return _qtyfracc; }
+            set { _qtyfracc = value; RaisePropertyChanged("QtyFracc"); }
+        }
         #endregion
 
         #region Varios
@@ -155,12 +162,50 @@ namespace EdlDRO.Ventas
         public string IvaName;
 
         public bool DruPrice;
-        public bool EnabledPUtil;
-        public bool EnabledPBase;
-        public bool EnabledDisc1;
-        public bool EnabledDisc2;
-        public bool EnabledPCost;
-        public bool EnabledPrice;
+
+        private bool _enabledputil;
+        private bool _enabledpbase;
+        private bool _enableddisc1;
+        private bool _enableddisc2;
+        private bool _enabledpcost;
+        private bool _enabledprice;
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool EnabledPUtil
+        {
+            get { return _enabledputil; }
+            set { _enabledputil = value; RaisePropertyChanged("EnabledPUtil"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool EnabledPBase
+        {
+            get { return _enabledpbase; }
+            set { _enabledpbase = value; RaisePropertyChanged("EnabledPBase"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool EnabledDisc1
+        {
+            get { return _enableddisc1; }
+            set { _enableddisc1 = value; RaisePropertyChanged("EnabledDisc1"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool EnabledDisc2
+        {
+            get { return _enableddisc2; }
+            set { _enableddisc2 = value; RaisePropertyChanged("EnabledDisc2"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool EnabledPCost
+        {
+            get { return _enabledpcost; }
+            set { _enabledpcost = value; RaisePropertyChanged("EnabledPCost"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool EnabledPrice
+        {
+            get { return _enabledprice; }
+            set { _enabledprice = value; RaisePropertyChanged("EnabledPrice"); }
+        }
         #endregion
     }
     #endregion
@@ -170,6 +215,7 @@ namespace EdlDRO.Ventas
     //Edito en UnixPrice,UnixPCost,PriceUnix,QtyOrdUnix,QtyTenUnix
     public class dgProdTenDetail : dgProdInfDetail
     {
+
         #region UnitPrice
         private decimal _unitprice;
         private decimal _unidprice;
@@ -584,6 +630,7 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("UnidPCost");
             RaisePropertyChanged("UnixPCost");
             RaisePropertyChanged("PUtil");
+            RaisePropertyChanged("Units");
             UpdTotPrice();
         }
         #endregion
@@ -703,7 +750,7 @@ namespace EdlDRO.Ventas
                             ErrorMsg = "DEBE INGRESAR LA CANTIDAD OFRECIDA";
                         else
                         {
-                            if (PriceUnit & !Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
+                            if (PriceUnit & QtyTen > 1 & !Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
                             {
                                 ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
                                     + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD PEDIDA NO LO SEA"

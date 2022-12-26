@@ -315,7 +315,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
-                Width="600" Height="240" IsReadOnly="True"
+                Width="600" Height="160" IsReadOnly="True"
                 DataGridBeginEdit="dtgProducts_DataGridBeginEdit"
                 DataGridCellValue="dtgProducts_DataGridCellValue"
                 DataGridCellValid="dtgProducts_DataGridCellValid"

@@ -130,31 +130,35 @@ Begin
 				Where DocID=@DocID and z.ProductID is null
 			Update [pur].[ReceivingsRevDetail]
 				Set QtyAnn=z.QtyAnn,QtyDev=z.QtyDev,
-					QtyDes=z.QtyDes,QtySto=z.QtySto
+					QtyDes=z.QtyDes,QtySto=z.QtySto,
+					Finalized=z.Finalized
 				From [pur].[ReceivingsRevDetail] y,
 				(Select DocID=@DocID,ProductID=x.ProductID,
 					BatchID=x.BatchID,SerialID=x.SerialID,
 					QtyAnn=x.QtyAnn,QtyDev=x.QtyDev,
-					QtyDes=x.QtyDes,QtySto=x.QtySto
+					QtyDes=x.QtyDes,QtySto=x.QtySto,
+					Finalized=x.Finalized
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,BatchID int,SerialID int,
-						QtyAnn int,QtyDev int,QtyDes int,QtySto int) x) z
+						QtyAnn int,QtyDev int,QtyDes int,QtySto int,
+						Finalized bit) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID and y.SerialID=z.SerialID
 
 			Insert Into [pur].[ReceivingsRevDetail]
 				(DocID,ProductID,BatchID,SerialID,
-					QtyAnn,QtyDev,QtyDes,QtySto)
+					QtyAnn,QtyDev,QtyDes,QtySto,Finalized)
 				Select @DocID,x.ProductID,x.BatchID,x.SerialID,
-					x.QtyAnn,x.QtyDev,x.QtyDes,x.QtySto
+					x.QtyAnn,x.QtyDev,x.QtyDes,x.QtySto,x.Finalized
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,BatchID int,SerialID int,
-						QtyAnn int,QtyDev int,QtyDes int,QtySto int) x
+						QtyAnn int,QtyDev int,QtyDes int,QtySto int,
+						Finalized bit) x
 					Left Outer Join [pur].[ReceivingsRevDetail] y On @DocID=y.DocID
 						and x.ProductID=y.ProductID
 						and x.BatchID=y.BatchID
 						and x.SerialID=y.SerialID
-					Where x.QtyAnn+x.QtyDev+x.QtyDes+x.QtySto>0
+					Where (x.QtyAnn+x.QtyDev+x.QtyDes+x.QtySto>0 or x.Finalized=1)
 						and y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

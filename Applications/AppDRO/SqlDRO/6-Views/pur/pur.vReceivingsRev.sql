@@ -50,7 +50,8 @@ As
 		QtyDes=isnull(c.QtyDes,0),QtySto=isnull(c.QtySto,0),
 		SerialID=isnull(c.SerialID,0),
 		TraceCode=isnull(d.TraceCode,''),
-		LabelCode=isnull(d.LabelCode,'')
+		LabelCode=isnull(d.LabelCode,''),
+		Finalized=isnull(c.Finalized,0)
 		From [pur].[ReceivingsRev] a
 		Left Outer Join [pur].[vReceivingsDetail] b On a.IngID=b.DocID
 		Left Outer Join [pur].[ReceivingsRevDetail] c On a.DocID=c.DocID

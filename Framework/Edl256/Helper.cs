@@ -599,7 +599,7 @@ namespace Edl256
             return Result;
         }
 
-        public static int CalculateApproximate(int x, int n, bool add)
+        public static int CalculateApproximate(int x, int n, bool add, bool nozero)
         {
             int Result = 0;
             if (x > 0 & n > 0)
@@ -621,7 +621,7 @@ namespace Edl256
                     }
                 }
             }
-            return Result;
+            return Result = Result == 0 & nozero ? 1 : Result;
         }
         #endregion
 

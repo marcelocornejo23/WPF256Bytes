@@ -46,4 +46,29 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class ccCboTenderQtyFrac : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, Name = "FRACCIONAMIENTO MENOR" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, Name = "FRACCIONAMIENTO MAYOR" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 3, Name = "FRACCIONAMIENTO LIBRE" });
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+    }
 }

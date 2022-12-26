@@ -316,7 +316,7 @@
                         Header="PRODUCTO" Width="262" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Detail}"
-                        Header="PRESENTACION" Width="230" IsReadOnly="True"
+                        Header="PRESENTACION" Width="205" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Batch}"
                         Header="LOTE" Width="129" IsReadOnly="True"
@@ -435,6 +435,9 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>                        
                     </cc:dgTemplateColumn>
+                    <DataGridCheckBoxColumn Binding="{Binding Finalized, UpdateSourceTrigger=PropertyChanged}"
+                        Header="FIN" Width="25" IsReadOnly="False"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header=" " IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>

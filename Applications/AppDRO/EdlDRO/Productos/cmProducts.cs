@@ -1572,11 +1572,7 @@ namespace EdlDRO
         public string UnitName
         {
             get { return _unitname; }
-            set
-            {
-                _unitname = value;
-                RaisePropertyChanged("UnitName");
-            }
+            set { _unitname = value; RaisePropertyChanged("UnitName"); }
         }
         public string ProdDesc
         {
@@ -1735,8 +1731,9 @@ namespace EdlDRO
         public int Units
         {
             get { return _units; }
-            set { _units = value; RaisePropertyChanged("Units"); }
+            set { _units = value; RaisePropertyChanged("Units");}
         }
+
         public int LaboratoryID
         {
             get { return _laboratoryid; }

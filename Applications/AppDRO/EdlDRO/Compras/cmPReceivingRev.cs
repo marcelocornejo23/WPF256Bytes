@@ -27,9 +27,15 @@ namespace EdlDRO.Compras
         private int _qtydev;
         private int _qtydes;
         private int _qtysto;
+        private bool _finalized;
         #endregion
 
         #region Properties
+        public bool Finalized
+        {
+            get { return _finalized; }
+            set { _finalized = value; }
+        }
         public int QtyAnn
         {
             get { return _qtyann; }

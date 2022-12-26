@@ -141,9 +141,9 @@ Insert Into [stt].[ProdClips]
 		PTypeID=isnull(b.PTypeID,0)
 	From sal.InvDesProds a
 	Left Outer Join pro.Products b On a.ProductID=b.ProductID
-	Left Outer Join (Select productid,proddesc,row_number()
-		over (partition by productid Order by productid,proddesc) as rn
-		From sal.InvDesProds group by productid,proddesc) as w 
+	Left Outer Join (Select productid,proddesc,units,row_number()
+		over (partition by productid Order by productid,units,proddesc) as rn
+		From sal.InvDesProds group by productid,units,proddesc) as w 
 		On a.productid=w.ProductID and a.ProdDesc=w.ProdDesc
 	Left Outer Join stt.ProdClips z On a.ProductID=z.ProductID
 		and a.ProdDesc=z.Name

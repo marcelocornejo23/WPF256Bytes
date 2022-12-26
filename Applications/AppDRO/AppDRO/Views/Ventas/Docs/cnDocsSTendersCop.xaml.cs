@@ -577,7 +577,7 @@ namespace AppDRO
                 if (txt.LastKey == Key.Add || txt.LastKey == Key.Subtract)
                 {
                     EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
-                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, txt.LastKey == Key.Add ? true : false);
+                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, txt.LastKey == Key.Add ? true : false, true);
                 }
             }
         }

@@ -134,6 +134,7 @@ namespace BrlDRO.Compras
                     oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
                     oEntity.QtyDes = Bdl256.fnHelper.ConvertToInt32(dr["QtyDes"]);
                     oEntity.QtySto = Bdl256.fnHelper.ConvertToInt32(dr["QtySto"]);
+                    oEntity.Finalized = Bdl256.fnHelper.ConvertToBool(dr["Finalized"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

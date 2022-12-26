@@ -74,7 +74,7 @@ namespace AppDRO
                             {
                                 IdInt = oEntity.AgentID,
                                 Name = oEntity.AgentName.ToString(),
-                                Active = oEntity.Active == false ? false : oEntity.GlnActive,
+                                Active = oEntity.Active == false ? false : (oEntity.ATypeID == 99 ? true : oEntity.GlnActive),
                                 ValStr0 = oEntity.AgentName.ToString(),
                                 ValStr1 = oEntity.AgentGln.ToString(),
                                 ValStr2 = oEntity.AgentCityName.ToString(),
@@ -115,7 +115,7 @@ namespace AppDRO
                     {
                         IdInt = oEntity.AgentID,
                         Name = oEntity.AgentName.ToString(),
-                        Active = oEntity.Active == false ? false : oEntity.GlnActive,
+                        Active = oEntity.Active == false ? false : (oEntity.ATypeID == 99 ? true : oEntity.GlnActive),
                         ValStr0 = oEntity.AgentName.ToString(),
                         ValStr1 = oEntity.AgentGln.ToString(),
                         ValStr2 = oEntity.AgentCityName.ToString(),
@@ -315,7 +315,7 @@ namespace AppDRO
                             {
                                 IdInt = oEntity.AgentID,
                                 Name = oEntity.AgentName.ToString(),
-                                Active = oEntity.Active == false ? false : oEntity.GlnActive,
+                                Active = oEntity.Active == false ? false : (oEntity.ATypeID == 99 ? true : oEntity.GlnActive),
                                 ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.AgentID, 5),
                                 ValStr1 = oEntity.AgentName.ToString(),
                                 ValStr2 = oEntity.AgentProvCode.ToString(),
