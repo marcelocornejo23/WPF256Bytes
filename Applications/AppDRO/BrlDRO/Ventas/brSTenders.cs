@@ -110,6 +110,7 @@ namespace BrlDRO.Ventas
                     EdlDRO.Ventas.dgTenderDetail oEntity = new EdlDRO.Ventas.dgTenderDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
+                    oEntity.ItemAlt = dr["ItemAlt"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
@@ -164,7 +165,6 @@ namespace BrlDRO.Ventas
                     oEntity.PDrugID = Bdl256.fnHelper.ConvertToInt32(dr["PDrugID"]);
 
                     oEntity.FixPrice = Bdl256.fnHelper.ConvertToBool(dr["FixPrice"]);
-                    oEntity.SubItem = Bdl256.fnHelper.ConvertToInt32(dr["SubItem"]);
                     oEntity.UpdPrices();
                     oEntities.Add(oEntity);
                 }

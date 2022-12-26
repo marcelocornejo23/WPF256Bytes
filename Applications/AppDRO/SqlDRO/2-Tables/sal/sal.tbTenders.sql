@@ -76,21 +76,13 @@ CREATE TABLE [sal].[Tenders](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.Tenders] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.Tenders] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sal].[Tenders] ADD CONSTRAINT [DF_Tenders_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 ALTER TABLE [sal].[Tenders]
    ADD   
@@ -110,13 +102,14 @@ GO
 CREATE TABLE [sal].[TendersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
+	[ItemAlt] [char](1) NOT NULL default(''),
 	[DrugID] [alf].[DrugID] NOT NULL,
 	[DosageID] [alf].[DosageID] NOT NULL,
 	[MUnitID] [alf].[MunitID] NOT NULL,
 	[Power] [alf].[Power] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
+	[Units] [int] NOT NULL,
 	[ExpDate] [pro].[ExpDate] NOT NULL Default(''),
-	[SubItem] [int] NOT NULL default(0),
 	[UnitPrice] [money] NOT NULL,
 	[Disc1] [gen].[Disc1] NOT NULL,
 	[Disc2] [gen].[Disc2] NOT NULL,
@@ -127,22 +120,14 @@ CREATE TABLE [sal].[TendersDetail](
 	[AverageCost] [money] NOT NULL,
 	[QtyOrd] [int] NOT NULL,
 	[QtyTen] [int] NOT NULL,
+	[Quantity] As (case when PriceUnit=0 then QtyTen else QtyTen*Units end) PERSISTED,
 	[Note] [gen].[Note],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.TendersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [DrugID] ASC, [Power] ASC,
 		[MUnitID] ASC, [DosageID] ASC, [ProductID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.TendersDetail] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-Alter TABLE [sal].[TendersDetail] ADD CONSTRAINT [DF_TendersDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [sal].[TendersDetail]

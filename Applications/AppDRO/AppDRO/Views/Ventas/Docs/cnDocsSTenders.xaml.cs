@@ -345,10 +345,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = docPriceCost ? 190 : 185;
+                            column.Width = docPriceCost ? 180 : 175;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 183 : 171;
+                            column.Width = docPriceCost ? 173 : 161;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost & docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
@@ -429,10 +429,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = docPriceCost ? 190 : 165;
+                            column.Width = docPriceCost ? 180 : 155;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 186 : 166;
+                            column.Width = docPriceCost ? 176 : 156;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost & docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
@@ -561,14 +561,14 @@ namespace AppDRO
         {
             if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewP, 10, 20);
+                SetQtyTen(dtgViewP, 11, 21);
             }
         }
         private void ProdDrgID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewD, 4, 20);
+                SetQtyTen(dtgViewD, 4, 21);
             }
         }
         private void SetQtyTen(Wpf256.CustomControls.bcDataGrid dtg, int colQtyOrd, int colQtyTen)

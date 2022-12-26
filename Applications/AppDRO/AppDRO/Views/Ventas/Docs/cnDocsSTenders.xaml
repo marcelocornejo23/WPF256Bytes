@@ -335,6 +335,24 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Header="A" Width="20"
+                                CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ItemAlt}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" 
+                                            MaxLength="1" CharacterCasing="Upper">
+                                            <TextBox.Text>
+                                                <Binding Path="ItemAlt" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                            </TextBox.Text>
+                                        </cc:dgTextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -666,6 +684,24 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="A" Width="20"
+                                CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ItemAlt}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" 
+                                            MaxLength="1" CharacterCasing="Upper">
+                                            <TextBox.Text>
+                                                <Binding Path="ItemAlt" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                            </TextBox.Text>
+                                        </cc:dgTextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

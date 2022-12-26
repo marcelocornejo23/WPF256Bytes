@@ -642,22 +642,21 @@ namespace EdlDRO.Ventas
     {
         #region Fields
         private bool _fixprice;
-        private int _subitem;
         private int _qtyord;
         private int _qtyten;
-
+        private string _itemalt;
         #endregion
 
         #region Properties
+        public string ItemAlt
+        {
+            get { return _itemalt; }
+            set { _itemalt = value; RaisePropertyChanged("ItemAlt"); }
+        }
         public bool FixPrice
         {
             get { return _fixprice; }
             set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
-        }
-        public int SubItem
-        {
-            get { return _subitem; }
-            set { _subitem = value; RaisePropertyChanged("SubItem"); }
         }
         public int QtyOrd
         {
@@ -727,6 +726,16 @@ namespace EdlDRO.Ventas
                 //    if (RowNum == 0 & QtyOrd > 0)
                 //        ErrorMsg = "DEBE INGRESAR EL NUMERO DE RENGLON";
                 //    break;
+                case "ItemAlt":
+                    if(String.IsNullOrEmpty(ItemAlt)|| ItemAlt=="A"|| ItemAlt=="C")
+                    {
+                        ErrorMsg = "";
+                    }
+                    else
+                    {
+                        ErrorMsg = "LAS OPCIONES PERMITIDAS SON (A)-ALTERNATIVO, (C)-COMPLETAR, ( )-NORMAL O PRINCIPAL";
+                    }
+                    break;
                 case "DrugID":
                     if (DrugID == 0 & QtyOrd > 0)
                         ErrorMsg = "DEBE SELECCIONAR LA DROGA";

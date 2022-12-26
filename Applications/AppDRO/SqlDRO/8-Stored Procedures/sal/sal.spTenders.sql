@@ -63,7 +63,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,a.SubItem,
+		Select a.DocID,a.Item,a.ProductID,a.ItemAlt,
 			ProductName=isnull(b.ProductName,''),
 			Detail=isnull(b.Detail,''),
 			UnitName=isnull(b.UnitName,''),
@@ -82,7 +82,6 @@ Begin
 			b.CTypeID,b.CTypeName,
 			b.STypeID,b.STypeName,
 			b.UTypeID,b.UTypeName,b.AverageCost,
-
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
 			a.DecPrice,a.PriceUnit,a.FixPrice,
 			a.AverageCost,a.UnitPCost,
@@ -132,31 +131,32 @@ Begin
 					and y.ProductID=z.ProductID
 				Where DocID=@DocID and z.ProductID is null
 			Update [sal].[TendersDetail]
-				Set Item=z.Item,Note=z.Note,ExpDate=z.ExpDate,
+				Set Item=z.Item,ItemAlt=z.ItemAlt,
+					Note=z.Note,ExpDate=z.ExpDate,
 					UnitPrice=z.UnitPrice,Disc1=z.Disc1,Disc2=z.Disc2,
-					DecPrice=z.DecPrice,
+					DecPrice=z.DecPrice,Units=z.Units,
 					PriceUnit=z.PriceUnit,FixPrice=z.FixPrice,
 					AverageCost=z.AverageCost,UnitPCost=z.UnitPCost,
-					QtyOrd=z.QtyOrd,QtyTen=z.QtyTen,SubItem=z.SubItem
+					QtyOrd=z.QtyOrd,QtyTen=z.QtyTen
 				From [sal].[TendersDetail] y,
 				(Select DocID=@DocID,ProductID=x.ProductID,
 					DrugID=x.DrugID,Power=x.Power,
 					MUnitID=x.MUnitID,DosageID=x.DosageID,
 					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
 					Disc1=x.Disc1,Disc2=x.Disc2,
-					DecPrice=x.DecPrice,
+					DecPrice=x.DecPrice,Units=x.Units,
 					PriceUnit=x.PriceUnit,FixPrice=x.FixPrice,
 					AverageCost=x.AverageCost,UnitPCost=x.UnitPCost,
-					QtyOrd=x.QtyOrd,QtyTen=x.QtyTen,SubItem=x.SubItem,
-					Item=x.Item,Note=x.Note
+					QtyOrd=x.QtyOrd,QtyTen=x.QtyTen,
+					Item=x.Item,ItemAlt=x.ItemAlt,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DrugID int,Power varchar(16),
 						DosageID int,MUnitID int,ProductID int,
-						Item int,ExpDate char(4),
+						Item int,ItemAlt char(1),ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						QtyOrd int,QtyTen int,SubItem int,
+						QtyOrd int,QtyTen int,Units int,
 						PriceUnit bit,FixPrice bit,
 						Note varchar(250)) x) z
 				Where y.DocID=z.DocID 
@@ -166,27 +166,27 @@ Begin
 					and y.DosageID=z.DosageID
 					and y.ProductID=z.ProductID
 			Insert Into [sal].[TendersDetail]
-				(DocID,Item,DrugID,Power,DosageID,MUnitID,
-					ProductID,SubItem,ExpDate,
+				(DocID,Item,ItemAlt,DrugID,Power,DosageID,MUnitID,
+					ProductID,ExpDate,
 					UnitPrice,Disc1,Disc2,
 					DecPrice,PriceUnit,FixPrice,
 					AverageCost,UnitPCost,
-					QtyOrd,QtyTen,Note)
-				Select @DocID,x.Item,x.DrugID,x.Power,
+					Units,QtyOrd,QtyTen,Note)
+				Select @DocID,x.Item,x.ItemAlt,x.DrugID,x.Power,
 					x.DosageID,x.MUnitID,
-					x.ProductID,x.SubItem,x.ExpDate,
+					x.ProductID,x.ExpDate,
 					x.UnitPrice,x.Disc1,x.Disc2,
 					x.DecPrice,x.PriceUnit,x.FixPrice,
 					x.AverageCost,x.UnitPCost,
-					x.QtyOrd,x.QtyTen,x.Note
+					x.Units,x.QtyOrd,x.QtyTen,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DrugID int,Power varchar(16),
 						DosageID int,MUnitID int,ProductID int,
-						Item int,ExpDate char(4),
+						Item int,ItemAlt char(1),ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						QtyOrd int,QtyTen int,SubItem int,
+						Units int,QtyOrd int,QtyTen int,
 						PriceUnit bit,FixPrice bit,
 						Note varchar(250)) x
 					Left Outer Join [sal].[TendersDetail] y On @DocID=y.DocID
@@ -211,7 +211,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [sal].[uspAddDocsTenders]
 (
