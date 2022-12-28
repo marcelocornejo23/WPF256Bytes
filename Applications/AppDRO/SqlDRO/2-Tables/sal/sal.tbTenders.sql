@@ -46,6 +46,7 @@ CREATE TABLE [sal].[Tenders](
 	[FixPrice] [tinyint] NOT NULL Default(1),
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[QtyFracc] [tinyint] NOT NULL Default(1),
+	[QtyItems] [int] NOT NULL Default(0),
 	[FDiscount] [bit] NOT NULL Default(0),
 	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(3),
@@ -124,7 +125,7 @@ CREATE TABLE [sal].[TendersDetail](
 	[Note] [gen].[Note],
  CONSTRAINT [PK_sal.TendersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [DrugID] ASC, [Power] ASC,
-		[MUnitID] ASC, [DosageID] ASC, [ProductID] ASC)
+		[MUnitID] ASC, [DosageID] ASC, [ProductID] ASC, [ItemAlt] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]

@@ -37,6 +37,7 @@ namespace EdlDRO.Ventas
         private bool _finprice;
         private bool _rowautomatic;
         private int _qtyfracc;
+        private int _qtyitems;
         #endregion
 
         #region Properties
@@ -151,6 +152,12 @@ namespace EdlDRO.Ventas
         {
             get { return _qtyfracc; }
             set { _qtyfracc = value; RaisePropertyChanged("QtyFracc"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int QtyItems
+        {
+            get { return _qtyitems; }
+            set { _qtyitems = value; RaisePropertyChanged("QtyItems"); }
         }
         #endregion
 
@@ -651,7 +658,21 @@ namespace EdlDRO.Ventas
         public string ItemAlt
         {
             get { return _itemalt; }
-            set { _itemalt = value; RaisePropertyChanged("ItemAlt"); }
+            set
+            {
+                _itemalt = value; RaisePropertyChanged("ItemAlt");
+                if (_itemalt == "N")//sin cotizacion
+                {
+                    UnitPrice = 0;
+                    UnitPrice = 0;
+                    PDisc1 = 0;
+                    PDisc2 = 0;
+                    Disc1 = 0;
+                    Disc2 = 0;
+                    PUtil = 0;
+                    UpdPrices();
+                }
+            }
         }
         public bool FixPrice
         {
@@ -722,18 +743,14 @@ namespace EdlDRO.Ventas
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                //case "RowNum":
-                //    if (RowNum == 0 & QtyOrd > 0)
-                //        ErrorMsg = "DEBE INGRESAR EL NUMERO DE RENGLON";
-                //    break;
                 case "ItemAlt":
-                    if(String.IsNullOrEmpty(ItemAlt)|| ItemAlt=="A"|| ItemAlt=="C")
+                    if (String.IsNullOrEmpty(ItemAlt) || ItemAlt == "A" || ItemAlt == "C" || ItemAlt == "N" || ItemAlt == "R")
                     {
                         ErrorMsg = "";
                     }
                     else
                     {
-                        ErrorMsg = "LAS OPCIONES PERMITIDAS SON (A)-ALTERNATIVO, (C)-COMPLETAR, ( )-NORMAL O PRINCIPAL";
+                        ErrorMsg = "LAS OPCIONES PERMITIDAS SON (A)-ALTERNATIVO, (C)-COMPLETAR, (N)-SIN COTIZAR, (R)-PRODUCTO REPETIDO, ( )-NORMAL O PRINCIPAL";
                     }
                     break;
                 case "DrugID":
@@ -794,7 +811,7 @@ namespace EdlDRO.Ventas
             get
             {
                 return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageID.ToString() + "*" + ProductID.ToString();
+                    MUnitID.ToString() + "*" + DosageID.ToString() + "*" + ProductID.ToString() + ItemAlt;
             }
         }
         #endregion
@@ -845,11 +862,11 @@ namespace EdlDRO.Ventas
         }
         public int SumQtyTen
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyTen).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0 & x.ItemAlt != "A").Select(x => x.QtyTen).Sum(); }
         }
         public decimal SumTotTen
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.TotTen).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0 & x.ItemAlt != "A").Select(x => x.TotTen).Sum(); }
         }
         #endregion
 

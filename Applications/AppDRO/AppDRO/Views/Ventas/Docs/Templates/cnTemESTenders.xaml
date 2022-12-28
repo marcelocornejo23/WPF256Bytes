@@ -67,10 +67,10 @@
             txtStringFormatEnabled="###" cntMargin="10,0,0,0"
             txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="DecPrice" 
-            Key="Decimales:" lblWidth="80"
-            valBinding="True" valWidth="30" txtMaxLength="1"
-            txtStringFormatEnabled="#" cntMargin="230,0,0,0"
+        <cc:ccLblTextBox Grid.Row="4" x:Name="QtyItems" 
+            Key="Renglones Pliego:" lblWidth="90"
+            valBinding="True" valWidth="40" txtMaxLength="4"
+            txtStringFormatEnabled="#" cntMargin="210,0,0,0"
             txtStringFormatDisabled="#;;#"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         

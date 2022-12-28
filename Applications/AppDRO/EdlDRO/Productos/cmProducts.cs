@@ -2519,7 +2519,7 @@ namespace EdlDRO
         private int _qtysres;
         private int _qtysseg;
         private int _qtydisp;
-        private int _rownum;
+        //private int _rownum;
 
         //public override string ProdUnit
         //{
@@ -2671,11 +2671,11 @@ namespace EdlDRO
             get { return _qtydisp; }
             set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
         }
-        public int RowNum
-        {
-            get { return _rownum; }
-            set { _rownum = value; RaisePropertyChanged("RowNum"); }
-        }
+        //public int RowNum
+        //{
+        //    get { return _rownum; }
+        //    set { _rownum = value; RaisePropertyChanged("RowNum"); }
+        //}
         #endregion
 
         //este campo tiene el mismo valor en todos los productos
