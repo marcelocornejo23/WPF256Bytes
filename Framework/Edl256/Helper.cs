@@ -621,7 +621,7 @@ namespace Edl256
                     }
                 }
             }
-            return Result = Result == 0 & nozero ? 1 : Result;
+            return Result = Result == 0 & nozero & x > 0 ? 1 : Result;
         }
         #endregion
 

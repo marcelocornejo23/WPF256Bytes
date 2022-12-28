@@ -57,42 +57,42 @@
 
         <cc:ccLblTextBox Grid.Row="5" x:Name="UnitName" 
             Key="Desc.x Unidad:" valWidth="270" 
-            valBinding="True" 
+            valBinding="True"  cntIsEnabled="False"
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="Power" 
-            Key="Potencia:"
+            Key="Potencia:"  cntIsEnabled="False"
             valWidth="70" txtCharacterCasing="Upper" 
             valBinding="True"      
             cntIsRequired="true"     
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="Units" 
-            valBinding="true"
+            valBinding="true"  cntIsEnabled="False"
             cntIsRequired="true"  
             cntMargin="205,0,10,0"     
             Style="{DynamicResource proUnitsStyle}"/>
         <dro:ccCboUnitsOfMeasurement Grid.Row="7" x:Name="MUnitID" 
-            Key="Medidas:" 
+            Key="Medidas:"  cntIsEnabled="False"
             valBinding="true" valWidth="220"
             cntIsRequired="true"
             cboIsTargetUpdateByID="True"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboDosageForms Grid.Row="8" x:Name="DosageID" 
-            Key="Pres.Farmaceutica:" 
+            Key="Pres.Farmaceutica:"  cntIsEnabled="False"
             valBinding="true" valWidth="220"
             cboIsPreLoaded="False"
             cboIsTargetUpdateByID="True"                  
             Style="{DynamicResource LbvComboBoxStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="9" x:Name="Certificate" 
-            valBinding="true" 
+            valBinding="true"  cntIsEnabled="False"
             Style="{DynamicResource proCertificateStyle}"/>
         <cc:ccLblCheckBox Grid.Row="9" x:Name="PriceUnit" 
-            Key="Cotizacion por Unidad:" 
+            Key="Cotizacion por Unidad:"  cntIsEnabled="False"
             valBinding="True" lblWidth="120" cntMargin="195,0,0,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
 
         <dro:ccCboProdSaleTypes Grid.Row="10" x:Name="HTypeID" 
-            Key="Comercializacion:" 
+            Key="Comercializacion:"  cntIsEnabled="False"
             valBinding="true" valWidth="220"
             cntIsRequired="true"
             cboIsTargetUpdateByID="True" 
@@ -108,7 +108,7 @@
             cntMargin="200,0,0,0"
             Style="{DynamicResource genPrice2DecStyle}"/>        
         <cc:ccLblDatePicker Grid.Row="11" x:Name="UPriceDate" 
-            Key="Fecha:" lblWidth="0"
+            Key="Fecha:" lblWidth="0"  cntIsEnabled="False"
             valBinding="True" cntMargin="295,0,10,0"      
             Style="{DynamicResource wpfDateStyle}"/>
 

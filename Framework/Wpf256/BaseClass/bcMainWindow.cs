@@ -441,7 +441,8 @@ namespace Wpf256
 
     public class bcEditWindow : Window
     {
-        public bcEditWindow(UserControl uc, string sTitle, double LeftMargin, double TopMargin)
+        public cnINPC oINPC;
+        public bcEditWindow(UserControl uc, string sTitle, double LeftMargin, double TopMargin, cnINPC oInpc)
         {
             Title = sTitle;
             Content = uc;
@@ -449,6 +450,7 @@ namespace Wpf256
             ResizeMode = ResizeMode.NoResize;
             Left = LeftMargin;
             Top = TopMargin;
+            oINPC = oInpc;
         }
     }
 }

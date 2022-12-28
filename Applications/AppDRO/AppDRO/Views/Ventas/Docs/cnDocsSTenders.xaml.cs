@@ -703,7 +703,7 @@ namespace AppDRO
                 {
                     if (objDet.ProductID != 0)
                     {
-                        Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(objDet), "Datos Adicionales del Producto", 627, 345);
+                        Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(objDet), "Datos Adicionales del Producto", 627, 345, this);
                         oWin.ShowDialog();
                     }
                 }
@@ -715,56 +715,31 @@ namespace AppDRO
         public override string ValidFormSave()
         {
             string RetVal = "";
-            #region control de renglones repetidos
-            int rownum = -1;
-            foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail.OrderBy(x => x.Item).ToList())
+            #region control de renglones faltantes
+            if (objDoc.QtyItems > 0)
             {
-                if (item.ItemAlt == "A" || item.ItemAlt == "C")
+                string ValidItems = "";
+                for (int i = 1; i <= objDoc.QtyItems; i++)
                 {
-                    //se pueden repetir renglones alternativos o que completan el pedido
+                    if (objDoc.Detail.Where(x => x.Item == i).ToList().Count == 0)
+                    {
+                        ValidItems += i.ToString() + ",";
+                    }
+                }
+                if (string.IsNullOrEmpty(RetVal))
+                {
+                    ValidItems = "FALTAN COMPLETAR LOS SIGUIENTES RENGLONES " + RetVal.Substring(0, ValidItems.Length - 1);
+                }
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidItems, "DESEA GRABAR ESTA LICITACION") == MessageBoxResult.Yes)
+                {
+                    //LA DEJO RETENIDA DE ALGUN MODO???
                 }
                 else
                 {
-                    if(rownum==item.Item)
-                    {
-                        RetVal += item.Item.ToString() + ",";
-                    }
-                    rownum = item.Item;
+                    RetVal = "NODIALOG";
                 }
             }
             #endregion
-            if (string.IsNullOrEmpty(RetVal))
-            {
-                RetVal = "LOS SIGUIENTES RENGLONES ESTAN REPETIDOS " + RetVal.Substring(0, RetVal.Length - 1);
-            }
-            else
-            {
-                #region control de renglones faltantes
-                if (objDoc.QtyItems > 0)
-                {
-                    string ValidItems = "";
-                    for (int i = 1; i <= objDoc.QtyItems; i++)
-                    {
-                        if(objDoc.Detail.Where(x=>x.Item==i).ToList().Count==0)
-                        {
-                            ValidItems += i.ToString() + ",";
-                        }
-                    }
-                    if (string.IsNullOrEmpty(RetVal))
-                    {
-                        ValidItems = "FALTAN COMPLETAR LOS SIGUIENTES RENGLONES " + RetVal.Substring(0, ValidItems.Length - 1);
-                    }
-                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidItems, "DESEA GRABAR ESTA LICITACION") == MessageBoxResult.Yes)
-                    {
-                        //LA DEJO RETENIDA DE ALGUN MODO???
-                    }
-                    else
-                    {
-                        RetVal = "NODIALOG";
-                    }
-                }
-                #endregion
-            }
             return RetVal;
         }
         #endregion
@@ -858,45 +833,15 @@ namespace AppDRO
                 {
                     foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.Item == curValue.Item).ToList())
                     {
-                        if(curValue.DrugID!=obj.DrugID || curValue.po)
+                        if (curValue.DrugID != obj.DrugID || curValue.PDrugID != obj.PDrugID ||
+                            curValue.DosageID != obj.DosageID || curValue.MUnitID != obj.MUnitID ||
+                            curValue.Power.Trim() != obj.Power.Trim())
+                        {
+                            curValue.RowInvalid = true;
+                            return new ValidationResult(false, ErrMsg);
+                        }
                     }
                 }
-
-
-
-
-                    //foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection)
-                    //{
-                    //    if (curValue.ProductID!=obj.ProductID & curValue.Item==obj.Item)
-                    //    {
-                    //        curValue.RowInvalid = true;
-                    //        return new ValidationResult(false, ErrMsg);
-                    //    }
-                    //}
-
-
-                    //PRUEBA
-                    foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection)
-                {
-                    if (curValue.ProductID == 3927)
-                    {
-                        curValue.RowInvalid = true;
-                        return new ValidationResult(false, ErrMsg);
-                    }
-                }
-
-
-                //if (curValue.UniqueID != "")
-                //{
-                //    foreach (Edl256.dgRow obj in Collection)
-                //    {
-                //        if (curValue.GetHashCode() != objDoc.GetHashCode() && objDoc.UniqueID == curValue.UniqueID)
-                //        {
-                //            curValue.RowInvalid = true;
-                //            return new ValidationResult(false, ErrMsg);
-                //        }
-                //    }
-                //}
             }
             return new ValidationResult(true, null);
         }
