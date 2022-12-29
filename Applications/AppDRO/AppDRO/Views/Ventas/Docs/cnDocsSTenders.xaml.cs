@@ -253,6 +253,20 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgViewP_DataGridColumnEdit
+        private void dtgViewP_DataGridColumnEdit(object sender, RoutedEventArgs e)
+        {
+            if (dtgViewP.SelectedIndex > -1)
+            {
+                EdlDRO.Ventas.dgTenderDetail objTen = (EdlDRO.Ventas.dgTenderDetail)dtgViewD.Items[dtgViewP.SelectedIndex];
+                if (objTen.ItemAlt == "C")
+                {
+                    dtgViewD.Columns[18].IsReadOnly = false; //qtyten
+                }
+            }
+        }
+        #endregion
+
         #region dtgViewD_DataGridColumnEdit
         private void dtgViewD_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
@@ -267,11 +281,11 @@ namespace AppDRO
 
         private void SetDViewDColumnEdit(EdlDRO.dgProdInfDetail objDet)
         {
-            dtgViewD.Columns[1].IsReadOnly = false;
-            dtgViewD.Columns[2].IsReadOnly = false;
-            dtgViewD.Columns[4].IsReadOnly = false;
-            dtgViewD.Columns[2].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;
-            dtgViewD.Columns[5].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;
+            dtgViewD.Columns[1].IsReadOnly = false; //droga
+            dtgViewD.Columns[2].IsReadOnly = false; //potencia
+            dtgViewD.Columns[4].IsReadOnly = false; //cantped
+            dtgViewD.Columns[2].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;  //droga
+            dtgViewD.Columns[5].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;  //producto
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewD, dtgViewD.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 2);
             if (cell != null)
@@ -279,6 +293,14 @@ namespace AppDRO
                 cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
                 cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 5);
                 cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
+            }
+            if (dtgViewD.SelectedIndex > -1)
+            {
+                EdlDRO.Ventas.dgTenderDetail objTen = (EdlDRO.Ventas.dgTenderDetail)dtgViewD.Items[dtgViewD.SelectedIndex];
+                if (objTen.ItemAlt == "C")
+                {
+                    dtgViewD.Columns[18].IsReadOnly = false; //qtyten
+                }
             }
         }
         #endregion
@@ -354,28 +376,16 @@ namespace AppDRO
                             column.Width = docPriceCost ? 173 : 161;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !docPriceCost & docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "PRECIO.PUBLICO":
-                            column.Visibility = !docPriceCost & docDecPrice == 3 ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
                             column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = docPriceCost & docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "COSTO.BASE":
-                            column.Visibility = docPriceCost & docDecPrice == 3 ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
                             column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "PRECIO FINAL":
-                            column.Visibility = docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "PRECIO.FINAL":
-                            column.Visibility = docDecPrice == 3 ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -387,7 +397,6 @@ namespace AppDRO
                 switch (column.Header.ToString())
                 {
                     case "PRECIO PUBLICO":
-                    case "PRECIO.PUBLICO":
                         column.IsReadOnly = !objDoc.EnabledPBase;
                         break;
                     case "DCTO":
@@ -398,14 +407,12 @@ namespace AppDRO
                         disc1 = false;
                         break;
                     case "COSTO BASE":
-                    case "COSTO.BASE":
                         column.IsReadOnly = !objDoc.EnabledPCost;
                         break;
                     case "UTIL":
                         column.IsReadOnly = !objDoc.EnabledPUtil;
                         break;
                     case "PRECIO FINAL":
-                    case "PRECIO.FINAL":
                         column.IsReadOnly = !objDoc.EnabledPrice;
                         break;
                     case "CANTIDAD":
@@ -438,28 +445,16 @@ namespace AppDRO
                             column.Width = docPriceCost ? 176 : 156;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !docPriceCost & docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "PRECIO.PUBLICO":
-                            column.Visibility = !docPriceCost & docDecPrice == 3 ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
                             column.Visibility = docPriceCost ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = docPriceCost & docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "COSTO.BASE":
-                            column.Visibility = docPriceCost & docDecPrice == 3 ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
                             column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "PRECIO FINAL":
-                            column.Visibility = docDecPrice == 2 ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "PRECIO.FINAL":
-                            column.Visibility = docDecPrice == 3 ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -475,7 +470,6 @@ namespace AppDRO
                         column.IsReadOnly = !objDoc.DruPrice;
                         break;
                     case "PRECIO PUBLICO":
-                    case "PRECIO.PUBLICO":
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPBase : true;
                         break;
                     case "DCTO":
@@ -486,14 +480,12 @@ namespace AppDRO
                         disc1 = false;
                         break;
                     case "COSTO BASE":
-                    case "COSTO.BASE":
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPCost : true;
                         break;
                     case "UTIL":
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPUtil : true;
                         break;
                     case "PRECIO FINAL":
-                    case "PRECIO.FINAL":
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
                         break;
                     case "CANTIDAD":
@@ -564,14 +556,14 @@ namespace AppDRO
         {
             if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewP, 11, 21);
+                SetQtyTen(dtgViewP, 11, 19);
             }
         }
         private void ProdDrgID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewD, 4, 21);
+                SetQtyTen(dtgViewD, 4, 19);
             }
         }
         private void SetQtyTen(Wpf256.CustomControls.bcDataGrid dtg, int colQtyOrd, int colQtyTen)

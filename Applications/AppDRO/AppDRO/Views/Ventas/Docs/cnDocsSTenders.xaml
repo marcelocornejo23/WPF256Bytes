@@ -293,6 +293,7 @@
                         Width="1240" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
+                        DataGridColumnEdit="dtgViewP_DataGridColumnEdit"                                   
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
                         DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter"
                         cntColAddEnterEvent="0"
@@ -423,22 +424,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.PUBLICO" Width="80" Visibility="Collapsed">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding UnixPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding UnixPrice, 
-                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                            Visibility="Collapsed" txtDecimals="3"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DCTO" Width="45" IsReadOnly="True" Visibility="Collapsed"
                                 CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -481,22 +466,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="COSTO.BASE" Width="80" Visibility="Collapsed">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding UnixPCost, 
-                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                            Visibility="Collapsed" txtDecimals="3"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="UTIL" Width="45" 
                                 CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -526,22 +495,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.FINAL" Width="80" Visibility="Collapsed">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding PriceUnix, 
-                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                            Visibility="Collapsed" txtDecimals="3"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="CANTIDAD" Width="55">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -551,20 +504,16 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxInteger MaxLength="6"   
-                                            RaisePreviewKeyDown="PQtyTen_RaisePreviewKeyDown"
+                                            RaisePreviewKeyDown="DQtyTen_RaisePreviewKeyDown"
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
                                             <Binding Path="QtyTen" 
                                                 StringFormat="{}{0:0;;#}" Mode="TwoWay"
                                                 ValidatesOnExceptions="True"
                                                 UpdateSourceTrigger="PropertyChanged">
-                                                <Binding.ValidationRules>
-                                                    <cc:NumericIsNullOrZeroValidationRule 
-                                                        ErrorMessage="LA CANTIDAD DEBE SER MAYOR QUE CERO"/>
-                                                </Binding.ValidationRules>
                                             </Binding>
                                         </cc:dgTextBoxInteger>
                                     </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>                                
+                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="TOTAL" Width="100" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
@@ -742,22 +691,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.PUBLICO" Width="80" Visibility="Collapsed">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding UnixPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding UnixPrice, 
-                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                            Visibility="Collapsed" txtDecimals="3"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DCTO" Width="45" IsReadOnly="True" Visibility="Collapsed"
                                 CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -800,22 +733,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="COSTO.BASE" Width="80" Visibility="Collapsed">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding UnixPCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding UnixPCost, 
-                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                            Visibility="Collapsed" txtDecimals="3"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="UTIL" Width="45" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -845,22 +762,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO.FINAL" Width="80" Visibility="Collapsed">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" 
-                                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding PriceUnix, 
-                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
-                                            Visibility="Collapsed" txtDecimals="3"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="CANTIDAD" Width="55">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -876,10 +777,6 @@
                                                 StringFormat="{}{0:0;;#}" Mode="TwoWay"
                                                 ValidatesOnExceptions="True"
                                                 UpdateSourceTrigger="PropertyChanged">
-                                                <Binding.ValidationRules>
-                                                    <cc:NumericIsNullOrZeroValidationRule 
-                                                        ErrorMessage="LA CANTIDAD DEBE SER MAYOR QUE CERO"/>
-                                                </Binding.ValidationRules>
                                             </Binding>
                                         </cc:dgTextBoxInteger>
                                     </DataTemplate>

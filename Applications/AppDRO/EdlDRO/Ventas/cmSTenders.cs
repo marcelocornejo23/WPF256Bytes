@@ -770,17 +770,28 @@ namespace EdlDRO.Ventas
                         ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
                     break;
                 case "QtyTen":
-                    if (ProductID != 0 & QtyOrd > 0)
+                    if (ProductID != 0 & QtyOrd > 0 & ItemAlt != "N")
                     {
                         if (QtyTen == 0)
                             ErrorMsg = "DEBE INGRESAR LA CANTIDAD OFRECIDA";
                         else
                         {
-                            if (PriceUnit & QtyTen > 1 & !Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
+                            if (PriceUnit & QtyTen > 1)
                             {
-                                ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
-                                    + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD PEDIDA NO LO SEA"
-                                    + "SE PERMITIRA UNA CANTIDAD APROXIMADA";
+                                if (ItemAlt != "C")
+                                {
+                                    if (!Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
+                                        ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
+                                            + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD OFRECIDA NO LO SEA"
+                                            + "SE PERMITIRA UNA CANTIDAD APROXIMADA";
+                                }
+                                else
+                                {
+                                    if (!Edl256.Helper.IsDivisble(QtyTen, Units) || QtyTen > QtyOrd + Units)
+                                        ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
+                                            + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD OFRECIDA NO LO SEA"
+                                            + "SE PERMITIRA UNA CANTIDAD MENOR O SUPERIOR APROXIMADA";
+                                }
                             }
                         }
                     }
@@ -854,11 +865,11 @@ namespace EdlDRO.Ventas
         }
         public int SumQtyOrd
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0 & x.ItemAlt != "A" & x.ItemAlt != "C").Select(x => x.QtyOrd).Sum(); }
         }
         public decimal SumTotOrd
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0 & x.ItemAlt != "A" & x.ItemAlt != "C").Select(x => x.TotOrd).Sum(); }
         }
         public int SumQtyTen
         {
