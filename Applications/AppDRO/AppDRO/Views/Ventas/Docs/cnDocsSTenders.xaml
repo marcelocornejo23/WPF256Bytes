@@ -293,7 +293,6 @@
                         Width="1240" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
-                        DataGridColumnEdit="dtgViewP_DataGridColumnEdit"                                   
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
                         DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter"
                         cntColAddEnterEvent="0"
@@ -313,12 +312,33 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <cc:dgTextBoxInteger MaxLength="3"   
+                                        <cc:dgTextBoxInteger MaxLength="3"  
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
                                             Text="{Binding Path=Item, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="A" Width="20"
+                                CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ItemAlt}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBox MaxLength="1" CharacterCasing="Upper"  
+                                            RaiseLostFocus="PItemAlt_RaiseLostFocus"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
+                                            <Binding Path="ItemAlt" 
+                                                Mode="TwoWay"
+                                                ValidatesOnExceptions="True"
+                                                UpdateSourceTrigger="PropertyChanged">
+                                            </Binding>
+                                        </cc:dgTextBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>                                
+                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="PRODUCTO" Width="200" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -336,24 +356,6 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Header="A" Width="20"
-                                CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding ItemAlt}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" 
-                                            MaxLength="1" CharacterCasing="Upper">
-                                            <TextBox.Text>
-                                                <Binding Path="ItemAlt" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
-                                            </TextBox.Text>
-                                        </cc:dgTextBox>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -504,7 +506,7 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxInteger MaxLength="6"   
-                                            RaisePreviewKeyDown="DQtyTen_RaisePreviewKeyDown"
+                                            RaisePreviewKeyDown="PQtyTen_RaisePreviewKeyDown"
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
                                             <Binding Path="QtyTen" 
                                                 StringFormat="{}{0:0;;#}" Mode="TwoWay"
@@ -530,6 +532,14 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
                         cntViewDef="stkViewP"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
+                        valWidth="55" cntMargin="798,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
+                        valWidth="100" cntMargin="853,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="###,###,##0.00;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyTen" 
                         valWidth="55" cntMargin="1057,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -642,15 +652,18 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" 
-                                            MaxLength="1" CharacterCasing="Upper">
-                                            <TextBox.Text>
-                                                <Binding Path="ItemAlt" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
-                                            </TextBox.Text>
+                                        <cc:dgTextBox MaxLength="1" CharacterCasing="Upper"  
+                                            RaiseLostFocus="DItemAlt_RaiseLostFocus"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
+                                            <Binding Path="ItemAlt" 
+                                                Mode="TwoWay"
+                                                ValidatesOnExceptions="True"
+                                                UpdateSourceTrigger="PropertyChanged">
+                                            </Binding>
                                         </cc:dgTextBox>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                            
+                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -797,10 +810,14 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewD" Grid.Row="1"
                         cntViewDef="stkViewP"/>
-                    <!--<cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDru" 
-                        valWidth="55" cntMargin="997,0,0,0" valBinding="True"
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
+                        valWidth="55" cntMargin="798,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
-                        Style="{DynamicResource LbvDGTotLeftStyle}"/>-->
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
+                        valWidth="100" cntMargin="853,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="###,###,##0.00;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyTen" 
                         valWidth="55" cntMargin="1057,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

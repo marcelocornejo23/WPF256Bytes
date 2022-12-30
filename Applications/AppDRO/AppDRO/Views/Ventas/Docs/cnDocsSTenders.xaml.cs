@@ -244,24 +244,54 @@ namespace AppDRO
         #region dtgViewL_DataGridColumnEdit
         private void dtgViewL_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewL, dtgViewL.SelectedIndex);
-            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewL, row, 2);
-            if (cell != null)
+            if (dtgViewL.SelectedIndex > -1)
             {
-                cell.IsTabStop = dtgViewL.cboAlternativeSearch ? false : true;
+                DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewL, dtgViewL.SelectedIndex);
+                DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewL, row, 2);
+                if (cell != null)
+                {
+                    cell.IsTabStop = dtgViewL.cboAlternativeSearch ? false : true;
+                }
             }
         }
         #endregion
 
-        #region dtgViewP_DataGridColumnEdit
-        private void dtgViewP_DataGridColumnEdit(object sender, RoutedEventArgs e)
+        #region SetItemAlt
+        private void PItemAlt_RaiseLostFocus(object sender, RoutedEventArgs e)
         {
-            if (dtgViewP.SelectedIndex > -1)
+            SetItemAlt(dtgViewP);
+        }
+        private void DItemAlt_RaiseLostFocus(object sender, RoutedEventArgs e)
+        {
+            SetItemAlt(dtgViewD);
+        }
+        private void SetItemAlt(Wpf256.CustomControls.bcDataGrid dtg)
+        {
+            if (dtg.SelectedIndex > -1)
             {
-                EdlDRO.Ventas.dgTenderDetail objTen = (EdlDRO.Ventas.dgTenderDetail)dtgViewD.Items[dtgViewP.SelectedIndex];
-                if (objTen.ItemAlt == "C")
+                EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
+                if (objDet.ItemAlt == "A" || objDet.ItemAlt == "C")
                 {
-                    dtgViewD.Columns[18].IsReadOnly = false; //qtyten
+                    if (dtg.SelectedIndex - 1 > -1)
+                    {
+                        EdlDRO.Ventas.dgTenderDetail objAnt = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex - 1];
+                        if (objDet.Item > objAnt.Item)
+                        {
+                            objDet.Item = objAnt.Item;
+                            objDet.QtyOrd = objAnt.QtyOrd;
+                        }
+                        else
+                        {
+                            foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail.Where(x=>x.Item==objDet.Item & String.IsNullOrEmpty(x.ItemAlt)))
+                            {
+                                objDet.QtyOrd = item.QtyOrd;
+                            }
+                        }
+                    }
+                    if (objDet.QtyOrd == 0)
+                    {
+                        objDet.ItemAlt = "";
+                    }
                 }
             }
         }
@@ -281,21 +311,21 @@ namespace AppDRO
 
         private void SetDViewDColumnEdit(EdlDRO.dgProdInfDetail objDet)
         {
-            dtgViewD.Columns[1].IsReadOnly = false; //droga
-            dtgViewD.Columns[2].IsReadOnly = false; //potencia
-            dtgViewD.Columns[4].IsReadOnly = false; //cantped
-            dtgViewD.Columns[2].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;  //droga
-            dtgViewD.Columns[5].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;  //producto
-            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewD, dtgViewD.SelectedIndex);
-            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 2);
-            if (cell != null)
-            {
-                cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
-                cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 5);
-                cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
-            }
             if (dtgViewD.SelectedIndex > -1)
             {
+                dtgViewD.Columns[1].IsReadOnly = false; //droga
+                dtgViewD.Columns[2].IsReadOnly = false; //potencia
+                dtgViewD.Columns[4].IsReadOnly = false; //cantped
+                dtgViewD.Columns[2].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;  //droga
+                dtgViewD.Columns[5].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;  //producto
+                DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewD, dtgViewD.SelectedIndex);
+                DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 2);
+                if (cell != null)
+                {
+                    cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
+                    cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 5);
+                    cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
+                }
                 EdlDRO.Ventas.dgTenderDetail objTen = (EdlDRO.Ventas.dgTenderDetail)dtgViewD.Items[dtgViewD.SelectedIndex];
                 if (objTen.ItemAlt == "C")
                 {
@@ -568,27 +598,30 @@ namespace AppDRO
         }
         private void SetQtyTen(Wpf256.CustomControls.bcDataGrid dtg, int colQtyOrd, int colQtyTen)
         {
-            bool docPriceCost = (bool)objDoc.PriceCost;
-            bool docPriceUnit = (bool)objDoc.PriceUnit;
-            EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
-            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtg, dtg.SelectedIndex);
-            if (!docPriceUnit || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
+            if (dtg.SelectedIndex > -1)
             {
-                objDet.QtyTen = objDet.QtyOrd;
-            }
-            else
-            {
-                if (objDoc.QtyFracc == 3)
+                bool docPriceCost = (bool)objDoc.PriceCost;
+                bool docPriceUnit = (bool)objDoc.PriceUnit;
+                EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
+                DataGridRow row = Wpf256.DataGridHelper.GetRow(dtg, dtg.SelectedIndex);
+                if (!docPriceUnit || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
                 {
-                    DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtg, row, colQtyTen);
-                    if (cell != null)
-                    {
-                        cell.Focus();
-                    }
+                    objDet.QtyTen = objDet.QtyOrd;
                 }
                 else
                 {
-                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, objDoc.QtyFracc == 2 ? true : false, true);
+                    if (objDoc.QtyFracc == 3)
+                    {
+                        DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtg, row, colQtyTen);
+                        if (cell != null)
+                        {
+                            cell.Focus();
+                        }
+                    }
+                    else
+                    {
+                        objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, objDoc.QtyFracc == 2 ? true : false, true);
+                    }
                 }
             }
         }
@@ -607,7 +640,7 @@ namespace AppDRO
         private void CalQtyTen(Wpf256.CustomControls.bcDataGrid dtg, object sender)
         {
             Wpf256.CustomControls.dgTextBox txt = (Wpf256.CustomControls.dgTextBox)sender;
-            if (txt != null)
+            if (txt != null && dtg.SelectedIndex > -1)
             {
                 EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
                 if (txt.LastKey == Key.Add || txt.LastKey == Key.Subtract)
@@ -625,7 +658,7 @@ namespace AppDRO
         }
         private void dtgViewD_DataGridPKeyEnter(object sender, RoutedEventArgs e)
         {
-            if (SetAlternative(dtgViewD))
+            if (SetAlternative(dtgViewD) && dtgViewD.SelectedIndex > -1)
             {
                 dtgViewD.Columns[1].IsReadOnly = true;
                 dtgViewD.Columns[2].IsReadOnly = true;

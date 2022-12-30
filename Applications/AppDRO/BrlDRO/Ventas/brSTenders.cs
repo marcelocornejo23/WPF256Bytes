@@ -170,7 +170,7 @@ namespace BrlDRO.Ventas
                     oEntity.UpdPrices();
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));
+                oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenByDescending(x => x.ItemAlt).ThenBy(x => x.ProdDesc));
             }
             catch (Exception ex)
             {

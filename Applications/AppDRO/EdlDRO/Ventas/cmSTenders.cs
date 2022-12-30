@@ -651,7 +651,7 @@ namespace EdlDRO.Ventas
         private bool _fixprice;
         private int _qtyord;
         private int _qtyten;
-        private string _itemalt;
+        private string _itemalt="";
         #endregion
 
         #region Properties

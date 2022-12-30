@@ -207,7 +207,7 @@ namespace Wpf256
             try
             {
                 FrameworkElement fe = grid.Columns[column].GetCellContent(grid.GetRow(row));
-                if(fe!=null)
+                if (fe != null)
                     RetVal = ((TextBlock)fe).Text.Trim();
             }
             catch (Exception)
