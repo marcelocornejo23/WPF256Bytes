@@ -282,7 +282,7 @@ namespace AppDRO
                         }
                         else
                         {
-                            foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail.Where(x=>x.Item==objDet.Item & String.IsNullOrEmpty(x.ItemAlt)))
+                            foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail.Where(x => x.Item == objDet.Item & String.IsNullOrEmpty(x.ItemAlt)))
                             {
                                 objDet.QtyOrd = item.QtyOrd;
                             }
@@ -445,9 +445,9 @@ namespace AppDRO
                     case "PRECIO FINAL":
                         column.IsReadOnly = !objDoc.EnabledPrice;
                         break;
-                    case "CANTIDAD":
-                        column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
-                        break;
+                        //case "CANTIDAD":
+                        //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
+                        //    break;
                 }
             }
             dtgViewP.GetFirstColumnEditable();
@@ -518,9 +518,9 @@ namespace AppDRO
                     case "PRECIO FINAL":
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
                         break;
-                    case "CANTIDAD":
-                        column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
-                        break;
+                        //case "CANTIDAD":
+                        //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
+                        //    break;
                 }
             }
             dtgViewD.GetFirstColumnEditable();
@@ -643,11 +643,52 @@ namespace AppDRO
             if (txt != null && dtg.SelectedIndex > -1)
             {
                 EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
+                int QtyTen = 0;
+                foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail.Where(x => x.Item == objDet.Item & x.ProductID != objDet.ProductID))
+                {
+                    QtyTen += item.QtyTen;
+                }
                 if (txt.LastKey == Key.Add || txt.LastKey == Key.Subtract)
                 {
-                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, txt.LastKey == Key.Add ? true : false, true);
+                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd - QtyTen, objDet.Units, txt.LastKey == Key.Add ? true : false, true);
                 }
             }
+        }
+        #endregion
+
+        #region CellValue
+        private void dtgViewP_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            dtgCellValue(dtgViewP);
+        }
+        private void dtgViewD_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            dtgCellValue(dtgViewD);
+        }
+        private void dtgCellValue(DataGrid dtg)
+        {
+            try
+            {
+                if (dtg.SelectedIndex > -1)
+                {
+                    EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
+                    #region corrige QtyOrd en los alternativos o a completar y recaulcula QtyTen en los alternativos
+                    if (objDet.ItemAlt != "A" & objDet.ItemAlt != "C")
+                    {
+                        foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail.Where(x => x.Item == objDet.Item & x.ProductID != objDet.ProductID))
+                        {
+                            if (item.QtyOrd != objDet.QtyOrd)
+                            {
+                                item.QtyOrd = objDet.QtyOrd;
+                                if (item.ItemAlt == "A")
+                                    item.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, objDoc.QtyFracc == 2 ? true : false, true);
+                            }
+                        }
+                    }
+                    #endregion
+                }
+            }
+            catch { }
         }
         #endregion
 
@@ -740,31 +781,58 @@ namespace AppDRO
         public override string ValidFormSave()
         {
             string RetVal = "";
-            #region control de renglones faltantes
-            if (objDoc.QtyItems > 0)
+            #region control renglones alternativos y completar
+            string ItemQtyOrd = "";
+            string ItemQtyTen = "";
+            foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail.Where(x => x.ItemAlt != "A" & x.ItemAlt != "C").OrderBy(x => x.Item))
             {
-                string ValidItems = "";
-                for (int i = 1; i <= objDoc.QtyItems; i++)
+                int QtyTen = item.QtyTen;
+                foreach (EdlDRO.Ventas.dgTenderDetail itex in objDoc.Detail.Where(x => x.Item == item.Item & x.ProductID != item.ProductID))
                 {
-                    if (objDoc.Detail.Where(x => x.Item == i).ToList().Count == 0)
-                    {
-                        ValidItems += i.ToString() + ",";
-                    }
+                    if (item.QtyOrd != itex.QtyOrd)
+                        ItemQtyOrd += item.Item + ",";
+                    if (itex.ItemAlt == "C")
+                        QtyTen += itex.QtyTen;
                 }
-                if (string.IsNullOrEmpty(RetVal))
-                {
-                    ValidItems = "FALTAN COMPLETAR LOS SIGUIENTES RENGLONES " + RetVal.Substring(0, ValidItems.Length - 1);
-                }
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidItems, "DESEA GRABAR ESTA LICITACION") == MessageBoxResult.Yes)
-                {
-                    //LA DEJO RETENIDA DE ALGUN MODO???
-                }
-                else
-                {
-                    RetVal = "NODIALOG";
-                }
+                if (!Edl256.Helper.IsDivisbleAndApproximate(QtyTen, item.QtyOrd, item.Units))
+                    ItemQtyTen += item.Item + ",";
+            }
+            if (!String.IsNullOrEmpty(ItemQtyOrd))
+                RetVal = "EN LOS SIGUIENTES RENGLONES NO COINCIDEN LAS CANTIDADES PEDIDAS " + ItemQtyOrd.Substring(0, ItemQtyOrd.Length - 1);
+            if (!String.IsNullOrEmpty(ItemQtyTen))
+            {
+                if (!String.IsNullOrEmpty(RetVal)) RetVal += Environment.NewLine;
+                RetVal += "EN LOS SIGUIENTES RENGLONES NO COINCIDEN LAS CANTIDADES OFRECIDAS " + ItemQtyOrd.Substring(0, ItemQtyTen.Length - 1);
             }
             #endregion
+            if (String.IsNullOrEmpty(RetVal))
+            {
+                #region control de renglones faltantes
+                if (objDoc.QtyItems > 0)
+                {
+                    string ValidItems = "";
+                    for (int i = 1; i <= objDoc.QtyItems; i++)
+                    {
+                        if (objDoc.Detail.Where(x => x.Item == i).ToList().Count == 0)
+                        {
+                            ValidItems += i.ToString() + ",";
+                        }
+                    }
+                    if (string.IsNullOrEmpty(RetVal))
+                    {
+                        ValidItems = "FALTAN COMPLETAR LOS SIGUIENTES RENGLONES " + RetVal.Substring(0, ValidItems.Length - 1);
+                    }
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidItems, "DESEA GRABAR ESTA LICITACION") == MessageBoxResult.Yes)
+                    {
+                        //LA DEJO RETENIDA DE ALGUN MODO???
+                    }
+                    else
+                    {
+                        RetVal = "NODIALOG";
+                    }
+                }
+                #endregion
+            }
             return RetVal;
         }
         #endregion
