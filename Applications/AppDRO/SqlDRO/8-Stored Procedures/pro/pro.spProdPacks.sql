@@ -103,7 +103,7 @@ Begin
 		Set @Columns='PackID,productid,ProductName,Detail,
 			batchid,batchname,vtodate,active,enabled,cancel,labelcode,
 			stockid,stockname,WarehID,warehname,unitpack,
-			upduser,upddate,creuser,credate' 
+			creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

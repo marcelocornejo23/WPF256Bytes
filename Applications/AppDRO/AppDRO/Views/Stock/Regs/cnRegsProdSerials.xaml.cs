@@ -619,7 +619,7 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LA ETIQUETA DEL PACK");
+                Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
             }
             catch (Exception exCmd)
             {

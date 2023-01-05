@@ -17,6 +17,7 @@ namespace AppDRO
 {
     public partial class cnCrudProdPacks : Wpf256.cnCRUD
     {
+        private EdlDRO.cmProdPack objDat;
         public cnCrudProdPacks()
         {
             EdlDRO.cmProdPack def = new EdlDRO.cmProdPack();
@@ -27,6 +28,11 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmProdPack();
             _oBrl = new BrlDRO.brCrudProdPacks();
             InitializeComponent();
+            objDat = (EdlDRO.cmProdPack)_oEntContext;
+        }
+
+        public override void Debug()
+        {
         }
     }
 }

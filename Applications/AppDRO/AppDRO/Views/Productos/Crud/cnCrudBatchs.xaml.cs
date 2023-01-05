@@ -27,6 +27,9 @@ namespace AppDRO
             _oBrl = new BrlDRO.brCrudBatchs();
             InitializeComponent();
         }
+        public override void Debug()
+        {
+        }
     }
 }
 

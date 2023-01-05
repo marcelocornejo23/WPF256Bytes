@@ -36,6 +36,7 @@ Begin
 			Select a.SerialID,a.PackID,LabelPack=isnull(b.LabelCode,'')
 				From [pro].[ProdSerials] a
 					Left Outer Join [pro].[ProdPacks] b On a.PackID=b.PackID
+					Where a.PackID=@PackID
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Commit Transaction
 	End Try

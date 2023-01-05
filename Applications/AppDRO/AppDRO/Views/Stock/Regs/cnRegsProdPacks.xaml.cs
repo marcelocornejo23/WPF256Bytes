@@ -203,7 +203,7 @@ namespace AppDRO
         {
             try
             {
-                if (objReg.UnitPack == objReg.PackCount)
+                if (objReg.UnitPack == objReg.PackCount & objReg.Products.Where(x => x.SerialPackID == 0).ToList().Count > 0)
                 {
                     ProcPack();
                 }
@@ -236,7 +236,7 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LA ETIQUETA DEL PACK");
+                Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
             }
             catch (Exception exCmd)
             {
