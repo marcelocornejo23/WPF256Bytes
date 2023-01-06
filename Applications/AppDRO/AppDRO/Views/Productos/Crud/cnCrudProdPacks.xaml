@@ -53,10 +53,10 @@
             cntTabOrder="6"
             valBinding="true" 
             Style="{DynamicResource proBatchMH1Style}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="UnitItem" 
+        <cc:ccLblTextBox Grid.Row="4" x:Name="UnitPack" 
             Key="Unidaes:"
-            valBinding="true" cntIsRequired="true"  
-            Style="{DynamicResource proUnitItemStyle}"/>        
+            valBinding="true"
+            Style="{DynamicResource proUnitsStyle}"/>        
         <local:ccCboStocks Grid.Row="5" x:Name="StockID" 
             Key="Stock:" cntTabOrder="7"
             valBinding="true" 

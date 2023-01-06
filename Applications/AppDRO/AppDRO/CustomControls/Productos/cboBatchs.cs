@@ -21,7 +21,7 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int ProductID)
+        public override void UpdList(int ProductID)
         {
             BrlDRO.brBatchs oBrl = new BrlDRO.brBatchs();
             try

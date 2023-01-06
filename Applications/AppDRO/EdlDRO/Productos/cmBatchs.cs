@@ -56,8 +56,15 @@ namespace EdlDRO
         public DateTime VtoDate
         {
             get { return _vtodate; }
-            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate");
+                RaisePropertyChanged("LotDate");
+            }
         }
+
+        public string LotDate
+        {
+            get { return Edl256.Helper.ConvertToDD_MM_YY(VtoDate); }
+        }   
     }
     #endregion
 

@@ -1579,7 +1579,7 @@ namespace Wpf256.CustomControls
         {
             if (valuename != "")
             {
-                if (!IsLoadData)
+                if (!IsLoadData || _oItems.Count==0)
                 {
                     _oItems.Clear();
                     _oItems.Add(new Edl256.edComboBox()

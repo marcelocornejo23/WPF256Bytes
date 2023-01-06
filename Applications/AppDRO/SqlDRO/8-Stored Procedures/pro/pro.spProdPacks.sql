@@ -100,7 +100,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pro].[vProdPacks]'
-		Set @Columns='PackID,productid,ProductName,Detail,
+		Set @Columns='PackID,productid,ProductName,Detail,laboratoryname,
 			batchid,batchname,vtodate,active,enabled,cancel,labelcode,
 			stockid,stockname,WarehID,warehname,unitpack,
 			creuser,credate' 

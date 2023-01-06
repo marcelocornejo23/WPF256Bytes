@@ -45,6 +45,7 @@ namespace Wpf256
                 string nombre = this.Name;
                 foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
                 {
+                    string ctrName = ctrl.Name;
                     ctrls++;
                     ctrEn++;
                     Wpf256.ControlsHelper.SetCtrEnabled(FormAction, ctrlsEnabled, ctrl, ctrEn);

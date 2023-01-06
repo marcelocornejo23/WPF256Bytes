@@ -38,9 +38,9 @@
         <Setter Property="col0Width" Value="130"/>
         <Setter Property="col1Width" Value="55"/>
         <Setter Property="col2Width" Value="200"/>
-        <Setter Property="value0Path" Value="BatchName"/>
-        <Setter Property="value1Path" Value="VtoDate"/>
-        <Setter Property="value2Path" Value="ProductName"/>
+        <Setter Property="value0Path" Value="batchname"/>
+        <Setter Property="value1Path" Value="lotdate"/>
+        <Setter Property="value2Path" Value="productname"/>
         <Setter Property="ValQuery" Value="01XX"/>
     </Style>
 

@@ -17,6 +17,7 @@ namespace AppDRO
 {
     public partial class cnCrudProdSerials : Wpf256.cnCRUD
     {
+        private EdlDRO.cmProdSerial objDat;
         public cnCrudProdSerials()
         {
             EdlDRO.cmProdSerial def = new EdlDRO.cmProdSerial();
@@ -26,6 +27,10 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmProdSerial();
             _oBrl = new BrlDRO.brCrudProdSerials();
             InitializeComponent();
+            objDat = (EdlDRO.cmProdSerial)_oEntContext;
+        }
+        public override void Debug()
+        {
         }
     }
 }

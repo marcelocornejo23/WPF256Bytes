@@ -70,6 +70,7 @@ namespace EdlDRO
         private int _productid;
         private string _productname;
         private string _detail;
+        private string _laboratoryname;
         private int _batchid;
         private string _batchname;
         private DateTime _vtodate;
@@ -124,10 +125,21 @@ namespace EdlDRO
                 return retval;
             }
         }
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
         public DateTime VtoDate
         {
             get { return _vtodate; }
-            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate");
+                RaisePropertyChanged("LotDate");
+            }
+        }
+        public string LotDate
+        {
+            get { return Edl256.Helper.ConvertToDD_MM_YY(VtoDate); }
         }
         public int BatchID
         {
