@@ -223,4 +223,104 @@ namespace EdlDRO
         }
     }
     #endregion
+
+    #region ProdPackSerie
+    public class dgProdPackSerie : Edl256.dgRow
+    {
+        private int _packid;
+        private int _serialid;
+        private string _tracecode;
+        private string _labelcode;
+        private int _serielength;
+        private int _batchlength;
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int SerialID
+        {
+            get { return _serialid; }
+            set { _serialid = value; RaisePropertyChanged("SerialID"); }
+        }
+        public int SerieLength
+        {
+            get { return _serielength; }
+            set
+            {
+                _serielength = value;
+                RaisePropertyChanged("SerieLength");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int BatchLength
+        {
+            get { return _batchlength; }
+            set
+            {
+                _batchlength = value;
+                RaisePropertyChanged("BatchLength");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public string TraceCode
+        {
+            get { return _tracecode; }
+            set
+            {
+                _tracecode = value;
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        public string TraceGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (SerialID != 0)
+                {
+                    RetVal = Edl256.Helper.GS1Code(_tracecode, SerieLength, BatchLength);
+                }
+                return RetVal;
+            }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set
+            {
+                _labelcode = value;
+                RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public string LabelGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (SerialID != 0)
+                {
+                    RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                }
+                return RetVal;
+            }
+
+        }
+    }
+    #endregion
+    public class cmCrudProdPack: cmProdPack
+    {
+        public Edl256.FullObservableCollection<dgProdPackSerie> Series = new Edl256.FullObservableCollection<dgProdPackSerie>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Series != null) Series.Clear();
+        }
+        #endregion
+    }
 }

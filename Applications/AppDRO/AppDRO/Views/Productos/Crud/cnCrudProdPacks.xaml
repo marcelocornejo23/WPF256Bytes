@@ -20,7 +20,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="LabelCode" 
             cntTabOrder="4"
@@ -71,6 +72,16 @@
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBlock Grid.Row="7" x:Name="LabelGS1" 
             cntTabOrder="4" valBinding="True"
-            Style="{DynamicResource proLabelGS1Style}"/>        
+            Style="{DynamicResource proLabelGS1Style}"/>
+        <cc:bcDataGrid x:Name="dtgProdPackSeries" Grid.Row="8" 
+            Margin="10,5,10,0" Width="421" Height="200" 
+            IsReadOnly="True"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding LabelGS1}" 
+                    Header="SERIE" Width="400" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+            </DataGrid.Columns>
+        </cc:bcDataGrid>
     </Grid>
 </ui:cnCRUD>

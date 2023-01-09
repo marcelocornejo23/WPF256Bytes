@@ -48,5 +48,12 @@ Select a.SerialID,a.SerieLength,a.UnitItem,a.ProductID,
 	Left Outer Join [pro].[ConservationTemps] g On b.CTempID=g.CTempID
 GO
 
+Create Or Alter View [pro].[vProdSeriall]
+As
+Select a.SerialID,a.TraceCode,a.LabelCode,a.PackID,
+	a.SerieLength,BatchLength=len(isnull(b.Batch,''))
+	From [pro].[ProdSerials] a
+	Left Outer Join [pro].[Batchs] b On a.BatchID=b.BatchID
+GO
 
 

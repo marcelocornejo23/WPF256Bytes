@@ -117,3 +117,16 @@ Begin
 End
 Return @Flag
 GO
+
+Create Or Alter Procedure [pro].[uspGetProdPacksSeries]
+(
+	@PackID int,@UserLog varchar(20)
+)
+As
+Begin
+	Select a.PackID,a.SerialID,a.TraceCode,a.LabelCode,
+		SerieLength,BatchLength
+		From [pro].[vProdSeriall] a
+		Where a.PackID=@PackID
+End	
+GO

@@ -17,20 +17,38 @@ namespace AppDRO
 {
     public partial class cnCrudProdPacks : Wpf256.cnCRUD
     {
-        private EdlDRO.cmProdPack objDat;
+        private EdlDRO.cmCrudProdPack objDat;
         public cnCrudProdPacks()
         {
-            EdlDRO.cmProdPack def = new EdlDRO.cmProdPack();
+            EdlDRO.cmCrudProdPack def = new EdlDRO.cmCrudProdPack();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.Cancel = false;
             _oNewContext = def;
-            _oEntContext = new EdlDRO.cmProdPack();
+            _oEntContext = new EdlDRO.cmCrudProdPack();
             _oBrl = new BrlDRO.brCrudProdPacks();
             InitializeComponent();
-            objDat = (EdlDRO.cmProdPack)_oEntContext;
+            objDat = (EdlDRO.cmCrudProdPack)_oEntContext;
+            dtgProdPackSeries.ItemsSource = objDat.Series;
         }
 
+        #region ItemDetails
+        public override void ItemDetailShow()
+        {
+            if (objDat.PackID != 0)
+            {
+                BrlDRO.brCrudProdPacks oBrl = new BrlDRO.brCrudProdPacks();
+                try
+                {
+                    oBrl.GetSeries(objDat.Series,objDat.PackID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
         }

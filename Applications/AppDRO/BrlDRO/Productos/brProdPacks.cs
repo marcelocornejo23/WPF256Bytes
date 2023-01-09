@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Configuration;
 using System.Data;
@@ -92,6 +93,34 @@ namespace BrlDRO
                 throw ex;
             }
             return oEntities.Count;
+        }
+        #endregion
+
+        #region GetSeries
+        public void GetSeries(Edl256.FullObservableCollection<EdlDRO.dgProdPackSerie> oCollection, int PackID, string UserLog)
+        {
+            DalDRO.daProdPacks oDal = new DalDRO.daProdPacks();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgProdPackSerie> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProdPackSerie>();
+                DataTable dt = oDal.GetSeries(PackID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgProdPackSerie oEntity = new EdlDRO.dgProdPackSerie();
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
+                    oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
+                    oEntity.BatchLength = Bdl256.fnHelper.ConvertToInt32(dr["BatchLength"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.LabelCode));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
         #endregion
     }
