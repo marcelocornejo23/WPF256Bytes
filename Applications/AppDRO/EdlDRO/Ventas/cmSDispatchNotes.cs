@@ -445,6 +445,7 @@ namespace EdlDRO.Ventas
     public class rgDocDispatchNote : cmDispatchNote
     {
         public Edl256.FullObservableCollection<dgDispatchNoteDetail> Detail = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
+        public Edl256.FullObservableCollection<dgDispatchNoteDetail> Series = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
 
         #region ItemsList
         public override void ItemsList()
