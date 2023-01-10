@@ -75,7 +75,7 @@
             Style="{DynamicResource proLabelGS1Style}"/>
         <cc:bcDataGrid x:Name="dtgProdPackSeries" Grid.Row="8" 
             Margin="10,5,10,0" Width="421" Height="200" 
-            IsReadOnly="True"
+            IsReadOnly="True" CanUserAddRows="False"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding LabelGS1}" 

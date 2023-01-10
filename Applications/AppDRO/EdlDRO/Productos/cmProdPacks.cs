@@ -282,7 +282,7 @@ namespace EdlDRO
                 string RetVal = "";
                 if (SerialID != 0)
                 {
-                    RetVal = Edl256.Helper.GS1Code(_tracecode, SerieLength, BatchLength);
+                    RetVal = Edl256.Helper.GS1Code(_tracecode);
                 }
                 return RetVal;
             }
