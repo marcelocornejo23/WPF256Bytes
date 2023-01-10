@@ -113,6 +113,7 @@ namespace BrlDRO
                     oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
                     oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oEntity.BatchLength = Bdl256.fnHelper.ConvertToInt32(dr["BatchLength"]);
+                    oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.LabelCode));

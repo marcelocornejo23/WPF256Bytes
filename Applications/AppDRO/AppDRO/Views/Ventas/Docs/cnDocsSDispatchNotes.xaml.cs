@@ -176,7 +176,7 @@ namespace AppDRO
             List<EdlDRO.Ventas.rgDocDispatchNote> objDocs = new List<EdlDRO.Ventas.rgDocDispatchNote>();
             objDocs.Add(objDoc);
             BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
-            List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
+            List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs, Wpf256.bcApplication._UserLog);
 
             #region DataTables
             foreach (EdlDRO.enDocRemito item in Comprobantes)

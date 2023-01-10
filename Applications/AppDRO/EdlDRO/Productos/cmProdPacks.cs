@@ -233,6 +233,7 @@ namespace EdlDRO
         private string _labelcode;
         private int _serielength;
         private int _batchlength;
+        private int _unititem;
         public int PackID
         {
             get { return _packid; }
@@ -308,7 +309,11 @@ namespace EdlDRO
                 }
                 return RetVal;
             }
-
+        }
+        public int UnitItem
+        {
+            get { return _unititem; }
+            set { _unititem = value; RaisePropertyChanged("UnitItem"); }
         }
     }
     #endregion

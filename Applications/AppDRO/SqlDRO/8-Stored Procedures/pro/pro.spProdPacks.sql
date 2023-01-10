@@ -125,7 +125,7 @@ Create Or Alter Procedure [pro].[uspGetProdPacksSeries]
 As
 Begin
 	Select a.PackID,a.SerialID,a.TraceCode,a.LabelCode,
-		SerieLength,BatchLength
+		SerieLength,BatchLength,a.UnitItem
 		From [pro].[vProdSeriall] a
 		Where a.PackID=@PackID
 End	

@@ -595,7 +595,7 @@ namespace AppDRO
                 Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
                 Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
                 BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
-                List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
+                List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs, Wpf256.bcApplication._UserLog);
 
                 #region DataTables
                 foreach (EdlDRO.enDocRemito item in Comprobantes)

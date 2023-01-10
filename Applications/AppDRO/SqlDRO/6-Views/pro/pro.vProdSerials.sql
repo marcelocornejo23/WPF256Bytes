@@ -50,10 +50,11 @@ GO
 
 Create Or Alter View [pro].[vProdSeriall]
 As
-Select a.SerialID,a.TraceCode,a.LabelCode,a.PackID,
+Select a.SerialID,a.TraceCode,a.LabelCode,a.PackID,a.UnitItem,
 	a.SerieLength,BatchLength=len(isnull(b.Batch,''))
 	From [pro].[ProdSerials] a
 	Left Outer Join [pro].[Batchs] b On a.BatchID=b.BatchID
 GO
+
 
 
