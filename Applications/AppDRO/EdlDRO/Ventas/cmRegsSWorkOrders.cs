@@ -1235,6 +1235,7 @@ namespace EdlDRO.Ventas
                                 foreach (enProdOrder item in ProdOrders)
                                 {
                                     if (item.OrdID == dyProdOrders[j].OrderID &
+                                        item.PackID == Products[i].PackID &
                                         item.ProductID == Products[i].ProductID &
                                         item.BatchID == Products[i].BatchID &
                                         item.WarehID == Products[i].WarehID &

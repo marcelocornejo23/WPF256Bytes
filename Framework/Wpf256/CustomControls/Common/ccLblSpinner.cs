@@ -261,7 +261,7 @@ namespace Wpf256.CustomControls
             set { SetValue(cntMinValueProperty, value); }
         }
         public static DependencyProperty cntMaxValueProperty =
-            DependencyProperty.Register("cntMaxValue", typeof(int), typeof(ccLblSpinner), new UIPropertyMetadata(99));
+            DependencyProperty.Register("cntMaxValue", typeof(int), typeof(ccLblSpinner), new UIPropertyMetadata(999));
         public int cntMaxValue
         {
             get { return (int)base.GetValue(cntMaxValueProperty); }

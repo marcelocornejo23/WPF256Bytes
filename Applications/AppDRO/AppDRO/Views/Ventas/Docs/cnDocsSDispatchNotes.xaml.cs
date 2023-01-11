@@ -176,7 +176,9 @@ namespace AppDRO
             List<EdlDRO.Ventas.rgDocDispatchNote> objDocs = new List<EdlDRO.Ventas.rgDocDispatchNote>();
             objDocs.Add(objDoc);
             BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
-            List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs, Wpf256.bcApplication._UserLog);
+            //SE DEBERIA HACER DOS REPORTES, EL REMITO CON LAS SERIES Y PACK Y UNA HOJA CON LAS SERIES (MAS DE UNA POR RENGLON//
+            //List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);  //imprime pack sin detallar series
+            List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs, Wpf256.bcApplication._UserLog); //imprime series sin detallar pack
 
             #region DataTables
             foreach (EdlDRO.enDocRemito item in Comprobantes)
