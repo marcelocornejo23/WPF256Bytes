@@ -9,7 +9,8 @@
              mc:Ignorable="d" 
              cntPrimaryKey="SerialID"
              cntQueryOrder="ProductName,VtoDate Desc,BatchName,TraceCode"
-             cntAllowBtnState="True" cntAllowBtnAudit="True" 
+             cntAllowBtnState="False" cntAllowBtnAudit="True" 
+             cntAllowBtnNew="False" cntAllowBtnEdit="False" cntAllowBtnDuplicate="False"  
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

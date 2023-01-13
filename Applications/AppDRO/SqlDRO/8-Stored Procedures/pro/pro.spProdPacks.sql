@@ -53,42 +53,6 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pro].[uspActCrudProdPacks] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Active bit,@Enabled bit,@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Update [pro].[ProdPacks] 
-			Set Active=case when @Active is null then Active else @Active end,
-				Enabled=case when @Enabled is null then Enabled else @Enabled end,
-			UpdUser=@UserLog,UpdDate=getdate() 
-			From [pro].[ProdPacks]
-			Where PackID In (Select PackID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (PackID int))
-		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
 Create Or Alter Procedure [pro].[uspGetCrudProdPacks] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
@@ -101,9 +65,9 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pro].[vProdPacks]'
 		Set @Columns='PackID,productid,ProductName,Detail,laboratoryname,
-			batchid,batchname,vtodate,active,enabled,cancel,labelcode,
-			stockid,stockname,WarehID,warehname,unitpack,
-			creuser,credate' 
+			batchid,batchname,vtodate,active,enabled,cancel,
+			labelcode,stockid,stockname,WarehID,warehname,unitpack,
+			creuser,credate,upduser,upddate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -124,9 +88,49 @@ Create Or Alter Procedure [pro].[uspGetProdPacksSeries]
 )
 As
 Begin
-	Select a.PackID,a.SerialID,a.TraceCode,a.LabelCode,
-		SerieLength,BatchLength,a.UnitItem
-		From [pro].[vProdSeriall] a
+	Select a.PackID,a.SerialID,
+		TraceCode=isnull(b.TraceCode,''),
+		LabelCode=isnull(b.LabelCode,''),
+		SerieLength=isnull(b.SerieLength,0),
+		BatchLength=isnull(b.BatchLength,0),
+		UnitItem=isnull(b.UnitItem,0)
+		From [pro].[ProdPackSerials] a
+		Left Outer Join [pro].[vProdSeriall] b On a.SerialID=b.SerialID
 		Where a.PackID=@PackID
 End	
+GO
+
+Create Or Alter Procedure [pro].[uspSpeCrudProdPacks] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@Cancel bit,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [pro].[ProdPacks] 
+			Set Cancel=@Cancel,
+				UpdUser=@UserLog,UpdDate=getdate() 
+			From [pro].[ProdPacks]
+			Where PackID In (Select PackID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (PackID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
 GO

@@ -6,9 +6,10 @@
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppDRO"          
-             mc:Ignorable="d" 
+             mc:Ignorable="d" cntToolTipBtnSpecProcess="Cancelar Pack"
              cntPrimaryKey="PackID" cntAllowBtnNew="False" cntAllowBtnEdit="False"
-             cntQueryOrder="PackID" cntAllowBtnState="True" cntAllowBtnAudit="True"   
+             cntQueryOrder="PackID" cntAllowBtnState="False" cntAllowBtnAudit="True" 
+             cntAllowBtnDuplicate="False"  
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

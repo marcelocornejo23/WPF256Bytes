@@ -1,7 +1,8 @@
 ﻿Create Or Alter View [pro].[vProdPacks]
 As
-	Select a.PackID,a.Active,a.Enabled,a.ProductID,a.CreUser,a.CreDate,
+	Select a.PackID,a.Active,a.Enabled,a.ProductID,
 		ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
+		a.CreUser,a.CreDate,a.UpdUser,a.UpdDate,
 		a.Cancel,a.LabelCode,a.BatchID,
 		BatchName=isnull(c.Batch,''),BarCode=isnull(c.BarCode,''),
 		c.VtoDate,a.UnitPack,

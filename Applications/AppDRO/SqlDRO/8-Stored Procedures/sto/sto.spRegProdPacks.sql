@@ -28,11 +28,11 @@ Begin
 				Values (@ProductID,@BatchID,1,0,
 				@StockID,@WarehID,@UnitPack,@UserLog)
 			Set @PackID=(Select Scope_Identity())
-			Update [pro].[ProdSerials]
-				Set PackID=@PackID
-				Where SerialID In (Select SerialID
+			Insert Into [pro].[ProdPackSerials]
+				(PackID,SerialID)
+				Select @PackID,SerialID
 				From OpenXml (@iDoc,@XmlPathSeries,2) 
-					With (SerialID int))
+					With (SerialID int)
 			Select a.SerialID,a.PackID,LabelPack=isnull(b.LabelCode,'')
 				From [pro].[ProdSerials] a
 					Left Outer Join [pro].[ProdPacks] b On a.PackID=b.PackID

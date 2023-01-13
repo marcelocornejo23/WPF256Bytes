@@ -49,6 +49,32 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region SpecProcess
+        public override void SpecProcess()
+        {
+            if((bool)objDat.Cancel)
+            {
+                Wpf256.CustomControls.TaskDialog.Show("ESTE PACK YA SE ENCUENTRA CANCELADO");
+            }
+            else
+            {
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("SE CANCELARA EL PACK LIBERANDO LAS SERIES", "DESEA CONTINUAR") == MessageBoxResult.Yes)
+                {
+                    BrlDRO.brCrudProdPacks oBrl = new BrlDRO.brCrudProdPacks();
+                    try
+                    {
+                        objDat.Cancel = true;
+                        oBrl.SpeData(objDat,objDat.Cancel, Wpf256.bcApplication._UserLog);
+                    }
+                    catch (Exception exCmd)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                    }
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
         }

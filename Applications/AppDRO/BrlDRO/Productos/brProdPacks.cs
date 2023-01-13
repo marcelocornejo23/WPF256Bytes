@@ -83,8 +83,8 @@ namespace BrlDRO
                     oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
-                    oEntity.UpdUser = oEntity.CreUser;
-                    oEntity.UpdDate = oEntity.CreDate;
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -122,6 +122,25 @@ namespace BrlDRO
             {
                 throw ex;
             }
+        }
+        #endregion
+
+        #region SpeData
+        public int SpeData(Edl256.cmBaseINPC oEntity, bool? Cancel, string UserLog)
+        {
+            DalDRO.daProdPacks oDal = new DalDRO.daProdPacks();
+            int Flag = -1;
+            try
+            {
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                Flag = oDal.SpeData(XmlPath, XmlEntity, Cancel, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
         }
         #endregion
     }
