@@ -778,9 +778,9 @@ namespace EdlDRO.Ventas
                         {
                             if (PriceUnit & QtyTen > 1)
                             {
-                                if (ItemAlt != "C")
+                                if (ItemAlt == "C")
                                 {
-                                    if (!Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
+                                    if (!Edl256.Helper.IsDivisble(QtyTen, Units))
                                         ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
                                             + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD OFRECIDA NO LO SEA"
                                             + "SE PERMITIRA UNA CANTIDAD APROXIMADA";

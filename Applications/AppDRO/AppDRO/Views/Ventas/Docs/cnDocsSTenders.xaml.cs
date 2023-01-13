@@ -275,7 +275,7 @@ namespace AppDRO
                     if (dtg.SelectedIndex - 1 > -1)
                     {
                         EdlDRO.Ventas.dgTenderDetail objAnt = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex - 1];
-                        if (objDet.Item > objAnt.Item)
+                        if (objDet.Item > objAnt.Item & (objDet.ItemAlt==objAnt.ItemAlt || String.IsNullOrEmpty(objAnt.ItemAlt)))
                         {
                             objDet.Item = objAnt.Item;
                             objDet.QtyOrd = objAnt.QtyOrd;
@@ -820,7 +820,7 @@ namespace AppDRO
                     }
                     if (string.IsNullOrEmpty(RetVal))
                     {
-                        ValidItems = "FALTAN COMPLETAR LOS SIGUIENTES RENGLONES " + RetVal.Substring(0, ValidItems.Length - 1);
+                        ValidItems = "FALTAN COMPLETAR LOS SIGUIENTES RENGLONES " + ValidItems.Substring(0, ValidItems.Length - 1);
                     }
                     if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidItems, "DESEA GRABAR ESTA LICITACION") == MessageBoxResult.Yes)
                     {
