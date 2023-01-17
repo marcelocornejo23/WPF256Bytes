@@ -321,6 +321,16 @@ namespace EdlDRO
     {
         public Edl256.FullObservableCollection<dgProdPackSerie> Series = new Edl256.FullObservableCollection<dgProdPackSerie>();
 
+        #region SetPrinter
+        public string PrintFormName;
+        private string _prntrayname;
+        public string PrnTrayName
+        {
+            get { return _prntrayname; }
+            set { _prntrayname = value; RaisePropertyChanged("PrnTrayName"); }
+        }
+        #endregion
+
         #region ResetList
         public override void ResetList()
         {

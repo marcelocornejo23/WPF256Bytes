@@ -77,7 +77,7 @@
                     lblWidth="0" valWidth="90" valBinding="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>                
                 <my:ccBtnToolBar x:Name="tbPrinter" Margin="-5,0,0,0"
-                    ToolTip="Imprimir Comprobante [Ctrl+I]" IconName="iconPrinter"                
+                    ToolTip="Imprimir Comprobante [Ctrl+I]" IconName="iconPrinter"
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbRepDoc" 
                     ToolTip="Vista Previa Comprobante [Ctrl+R]" IconName="iconReport"

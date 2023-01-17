@@ -9,6 +9,7 @@
              mc:Ignorable="d" cntToolTipBtnSpecProcess="Cancelar Pack"
              cntPrimaryKey="PackID" cntAllowBtnNew="False" cntAllowBtnEdit="False"
              cntQueryOrder="PackID" cntAllowBtnState="False" cntAllowBtnAudit="True" 
+             cntAllowBtnReport="True" cntPrinterInForm="True"
              cntAllowBtnDuplicate="False"  
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
@@ -23,6 +24,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="LabelCode" 
             cntTabOrder="4"
@@ -84,5 +86,10 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
             </DataGrid.Columns>
         </cc:bcDataGrid>
+        <cc:ccCboPrinterTrays Grid.Row="9" x:Name="PrnTrayName" 
+            Key="Impresora:" 
+            valBinding="True" lbl1Width="60"
+            valWidth="230" cntMargin="10,5,10,0"
+            Style="{DynamicResource wpfPrinterTrayStyle}"/>
     </Grid>
 </ui:cnCRUD>

@@ -141,6 +141,7 @@ Insert Into [dbo].[PaperSizes]
 Set Identity_Insert [dbo].[PaperSizes] Off
 GO
 
+
 Delete From [dbo].[PaperTypes]
 Set Identity_Insert [dbo].[PaperTypes] On 
 Insert Into [dbo].[PaperTypes]	
@@ -198,5 +199,23 @@ Insert Into [dbo].[PrintForms]
 	Values (12,'REMITOSVAR',4,2,'VERTICAL','NO',1,1)
 Set Identity_Insert [dbo].[PrintForms] Off
 
+GO
+
+Insert Into [dbo].[PrintForms]
+(Name,Active,Enabled,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,CreUser)
+Values ('ETIQPACK',1,1,7,5,'HORIZONTAL','NO',1,'MARCELO.CORNEJO')
+GO
+Insert Into [dbo].[PaperSizes]	
+	(Name,Width,Length) Values ('ETIQPACK',80,130)
+Update [dbo].[PrintForms] Set PaperSizeID=9 Where Name='ETIQPACK'
+GO
+Insert Into [dbo].[PrinterTrays]
+	(PrinterID,Tray,PrintFormID,Active,Enabled,IsPrivate,UpdUser)
+	Select PrinterID,Tray,PrintFormID=11,Active,Enabled,IsPrivate,UpdUser
+		From [dbo].[PrinterTrays] 
+		Where PrintFormID=8
+GO
+Select * From [dbo].[PaperSizes] Where PaperSizeID=9
+Select * From [dbo].[PrintForms] Where PrintFormID=11
 GO
 

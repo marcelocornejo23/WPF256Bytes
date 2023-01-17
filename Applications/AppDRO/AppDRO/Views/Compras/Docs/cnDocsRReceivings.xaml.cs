@@ -91,7 +91,6 @@ namespace AppDRO
                 objDoc.FacTypeID = 0;
                 objDoc.InvTypeID = 0;
                 objDoc.LaboratoryID = 0;
-                objDoc.AgentID = 0;
             }
             SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
             bool SelFirstItem = true;   //fuerza que se elija el primer item

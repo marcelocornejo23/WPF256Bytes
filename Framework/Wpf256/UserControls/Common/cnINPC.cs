@@ -146,6 +146,10 @@ namespace Wpf256
                 SetEmail();
                 if (!_IsSetPrinter) SetPrinter();
             }
+            else
+            {
+                if (cntAllowBtnReport & !_IsSetPrinter) SetPrinter();
+            }
             bool windowRefresh = false;
             bool itemActive = true;
             if ((cntAllowBtnState || cntAllowState || cntAllowBtnFinalize) & _ItemActive != itemActive)

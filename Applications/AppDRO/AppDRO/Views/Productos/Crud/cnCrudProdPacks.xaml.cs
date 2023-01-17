@@ -32,6 +32,16 @@ namespace AppDRO
             dtgProdPackSeries.ItemsSource = objDat.Series;
         }
 
+        #region GetParameters
+        public override void GetParameters()
+        {
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("0EP");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            objDat.PrintFormName = par.PrintFormName;
+        }
+        #endregion
+
         #region ItemDetails
         public override void ItemDetailShow()
         {
@@ -72,6 +82,22 @@ namespace AppDRO
                         Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                     }
                 }
+            }
+        }
+        #endregion
+
+        #region ItemPrint
+        public override void ItemPrint(bool Preview, string OtherDocs = null)
+        {
+            if (String.IsNullOrEmpty(objDat.PrnTrayName))
+            {
+                Wpf256.CustomControls.TaskDialog.Show("NO SE HA SELECCIONADO LA IMPRESORA");
+            }
+            else
+            {
+                Reports.Productos.zplProdPack pkg = new Reports.Productos.zplProdPack();
+                string zplcommand = pkg.CreateZplCommand(objDat, 1);
+                pkg.SendDataByPrinterName(zplcommand, objDat.PrnTrayName);
             }
         }
         #endregion

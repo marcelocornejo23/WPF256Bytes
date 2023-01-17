@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:my="clr-namespace:Wpf256"  
+             xmlns:cc="clr-namespace:Wpf256.CustomControls"  
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid VerticalAlignment="Center" Background="White">
@@ -58,12 +59,16 @@
                 <my:ccBtnToolBar x:Name="tbQueryAll" 
                     ToolTip="Consultar Todos Los Registros" IconName="iconTelescope"
                     Style="{DynamicResource btnToolBarStyle}"/>
+                <!--<my:ccBtnToolBar x:Name="tbRefresh"
+                    ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
+                    Style="{DynamicResource btnToolBarStyle}"/>-->                
                 <my:ccBtnToolBar x:Name="tbSpecProcess" 
                     IconName="iconBulb" 
                     Style="{DynamicResource btnToolBarStyle}"/>
-                <!--<my:ccBtnToolBar x:Name="tbRefresh"
-                    ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
-                    Style="{DynamicResource btnToolBarStyle}"/>-->
+                <Separator Margin="3,0,3,0" x:Name="SepPrn"/>
+                <my:ccBtnToolBar x:Name="tbPrinter" Margin="-5,0,0,0"
+                    ToolTip="Imprimir [Ctrl+I]" IconName="iconPrinter"
+                    Style="{DynamicResource btnToolBarStyle}"/>
                 <Separator Margin="3,0,3,0"/>
                 <!--<my:ccBtnToolBar x:Name="tbPhoto" 
                     ToolTip="Fotografiar [Ctrl+K]" IconName="iconPhoto"                
