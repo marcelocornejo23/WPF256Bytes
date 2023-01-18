@@ -97,7 +97,7 @@ namespace AppDRO
             {
                 Reports.Productos.zplProdPack pkg = new Reports.Productos.zplProdPack();
                 string zplcommand = pkg.CreateZplCommand(objDat, 1);
-                pkg.SendDataByPrinterName(zplcommand, objDat.PrnTrayName);
+                //pkg.SendDataByPrinterName(zplcommand, objDat.PrnTrayName);
             }
         }
         #endregion

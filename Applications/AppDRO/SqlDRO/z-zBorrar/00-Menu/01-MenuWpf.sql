@@ -218,4 +218,10 @@ GO
 Select * From [dbo].[PaperSizes] Where PaperSizeID=9
 Select * From [dbo].[PrintForms] Where PrintFormID=11
 GO
+Insert Into [gen].[AppDocs]
+	(DocTyp,Name,DocType,PrintFormName,PrintAfterInsert,PrintAfterUpdate,CreUser)
+	Values ('EP','ETIQUETA PACK','STOCK','ETIQPACK',1,1,'MARCELO.CORNEJO')
+GO
+Select * From gen.AppDocs where doctyp in ('ED','EP')
+GO
 

@@ -9,7 +9,7 @@ namespace AppDRO.Reports.Productos
     public class zplProdPack : Wpf256.ZPLHelper
     {
         #region CreateZplCommand
-        public override string CreateZplCommand(Edl256.cmBaseINPC Label, int CopNum)
+        public override string CreateZplCommand(Edl256.cmBaseINPC Pack, int CopNum)
         {
             string RetVal = "";
             try
@@ -25,66 +25,37 @@ namespace AppDRO.Reports.Productos
                 RetVal += " ^ LT0";     // label top, margen superior=0
                 RetVal += "^LL600";     // label length, 6cm
                 // datos
-                EdlDRO.cmPackage obj = (EdlDRO.cmPackage)Label;
-                string sBultos = Edl256.Helper.StrZero(CopNum, 3) + "/" + Edl256.Helper.StrZero(obj.Boxes, 3);
-                string sBarCode = obj.PackCode + Edl256.Helper.StrZero(CopNum, 3);
-                string sPrioridad = Edl256.Helper.StrZero(obj.Priority, 1);
-                string sGuia = obj.PackCode;
-                string sDestino = obj.AgentName;
-                string sDomicilio = obj.Address;
-                string sLocalidad = obj.ProvCode + " " + obj.CityName.Trim() + (String.IsNullOrEmpty(obj.PostalCode) ? "" : " (CP: " + obj.PostalCode + ")");
-                string sOperativa = obj.ServiceCode;
-                string sTransporte = obj.CarrierName.Trim();
-                int nSepTrans = ((30 - sTransporte.Length) / 2) * 26;
-                string sTransSep = nSepTrans > 0 ? Edl256.Helper.StrZero(50 + nSepTrans, 3) : "50";
-                string sZona = obj.CarrierZoneName;
-                string sShipNote = obj.Note.Trim();
-                bool lShipNote = sShipNote.Length > 0 ? true : false;
-                bool lContraReembolso = obj.DeliveryPayment != null && obj.DeliveryPayment == true ? true : false;
-                bool lCold = obj.ColdType > 1 ? true : false;
-                string sDocsNum = obj.Docs;
-                // transporte
-                RetVal += "^CF0,45";
-                RetVal += "^FO" + sTransSep + ",015^FD" + sTransporte + "^FS";
-                // guia
-                RetVal += "^CFA,15";
-                RetVal += "^FO050,60^GB190,70,2^FS";
-                RetVal += "^CFA,22";
-                RetVal += "^FO110,70^FDGUIA^FS";
-                RetVal += "^CFO,24";
-                RetVal += "^FO052,95^FD" + sGuia + "^FS";
+                EdlDRO.cmProdPack obj = (EdlDRO.cmProdPack)Pack;
+                string sBarCode = obj.LabelCode;
+                string sProducto = obj.ProductName;
+                string sPresentacion = obj.Detail;
+                string sLote = obj.BatchName;
+                string sVencimiento = Edl256.Helper.ConvertToDD_MM_YY(obj.VtoDate);
+                string sCantLong = "    ";
+                string sCantidad = obj.UnitPack.ToString().Trim();
+                int nSepCantidad = ((4 - sCantidad.Length) / 2);
+                string sCantSep = nSepCantidad > 0 ? sCantLong.Substring(0, nSepCantidad) : "";
+                // codigo de barra
                 RetVal += "^BY2,0,70";
-                RetVal += "^FO255,60^BC,N,Y^FD" + sBarCode + "^FS";
-                RetVal += "^CFA,15STM";
-                RetVal += "^FO630,60^GB180,70,2^FS";
-                RetVal += "^CFA,22";
-                RetVal += "^FO680,70^FDBULTOS^FS";
-                RetVal += "^CFA,24";
-                RetVal += "^FO660,95^FD" + sBultos + "^FS";
-                RetVal += "^CFA,20";
-                RetVal += "^FO050,160^FDREMITOS:" + sDocsNum + "^FS";
-                RetVal += "^FO050,180^GB755,1,3^FS";
-                // destino
+                RetVal += "^FO100,30^BC,N,Y^FD" + sBarCode + "^FS";
+                RetVal += "^FO050,140^GB755,1,3^FS";    //linea de separacion
+                // producto y presentacion
                 RetVal += "^CF0,50";
-                RetVal += "^FO050,200^FD" + sDestino + "^FS";
+                RetVal += "^FO050,170^FD" + sProducto + "^FS";
+                RetVal += "^CF0,50";
+                RetVal += "^FO050,220^FD" + sPresentacion + "^FS";
+                // cantidad
                 RetVal += "^CFA,15";
-                RetVal += "^FO755,200^GB50,90,2^FS";
+                RetVal += "^FO655,170^GB150,90,2^FS";
+                RetVal += "^CFA,22";
+                RetVal += "^FO680,180^FDCANTIDAD^FS";
                 RetVal += "^CFA,50";
-                RetVal += "^FO765,220^FD" + sPrioridad + "^FS";
+                RetVal += "^FO665,205^FD" + sCantSep + sCantidad + "^FS";
+                // lote y vencimiento
                 RetVal += "^CFA,24";
-                RetVal += "^FO050,260^FD" + sDomicilio + "^FS";
-                RetVal += "^FO050,290^FD" + sLocalidad + "^FS";
-                RetVal += "^FO050,360^GB755,1,3^FS";
-                if (lShipNote)
-                {
-                    RetVal += "^CFA,15";
-                    if (sShipNote.Length > 60)
-                    {
-                        RetVal += "^FO050,320^FDOBS:" + sShipNote.Substring(0, 60) + "^FS";
-                        RetVal += "^FO050,340^FD    " + sShipNote.Substring(60, sShipNote.Length - 60) + "^FS";
-                    }
-                    else RetVal += "^FO050,330^FDOBS:" + sShipNote + "^FS";
-                }
+                RetVal += "^FO050,280^FD" + "LOTE: " + sLote + "^FS";
+                RetVal += "^FO050,310^FD" + "VTO : " + sVencimiento + "^FS";
+                RetVal += "^FO050,360^GB755,1,3^FS";    //linea de separacion
                 // drogueria
                 RetVal += "^FO150,380^GFA,3200,3200,32" + GetImage1();
                 RetVal += "^FO050,380^GFA,1300,1300,13" + GetImage2();

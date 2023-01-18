@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace EdlDRO.Compras
 {
     #region cmReceivingRev
-    public class cmReceivingRev: cmReceiving
+    public class cmReceivingRev : cmReceiving
     {
         private int _ingid;
 
@@ -146,10 +146,10 @@ namespace EdlDRO.Compras
             get
             {
                 string RetVal = "";
-                    if (SerialID != 0)
-                        RetVal = _labelcode;
-                    else
-                        RetVal = BarCode;
+                if (SerialID != 0)
+                    RetVal = _labelcode;
+                else
+                    RetVal = BarCode;
                 return RetVal;
             }
         }
@@ -159,10 +159,10 @@ namespace EdlDRO.Compras
             get
             {
                 string RetVal = "";
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_tracecode);
-                    else
-                        RetVal = BarCode;
+                if (SerialID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_tracecode);
+                else
+                    RetVal = BarCode;
                 return RetVal;
             }
         }
@@ -179,7 +179,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
                     else
                     {
-                        if (QtyAnn > QtyRem-QtyIng)
+                        if (QtyAnn > 0 && QtyAnn > QtyRem - QtyIng)
                             ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR A LA DEL REMITO SIN INGRESAR";
                     }
                     break;
@@ -188,7 +188,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
                     else
                     {
-                        if (QtyDev > QtyRet - QtyDes -QtySto)
+                        if (QtyDev > 0 && QtyDev > QtyRet - QtyDes - QtySto)
                             ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR LA CANTIDAD RETENIDA";
                     }
                     break;
@@ -197,7 +197,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
                     else
                     {
-                        if (QtyDes > QtyRet - QtyDev - QtySto)
+                        if (QtyDes > 0 && QtyDes > QtyRet - QtyDev - QtySto)
                             ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR LA CANTIDAD RETENIDA";
                     }
                     break;
@@ -206,7 +206,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR CERO";
                     else
                     {
-                        if (QtySto > QtyRet - QtyDev - QtyDes)
+                        if (QtySto > 0 && QtySto > QtyRet - QtyDev - QtyDes)
                             ErrorMsg = "LA CANTIDAD NO DEBE SUPERAR LA CANTIDAD RETENIDA";
                     }
                     break;
