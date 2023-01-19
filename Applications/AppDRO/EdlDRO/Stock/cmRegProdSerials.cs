@@ -673,7 +673,7 @@ namespace EdlDRO
         public List<EdlDRO.enTraceCode> ActSerials = new List<EdlDRO.enTraceCode>();
         public Edl256.FullObservableCollection<dgSerReceiving> Receivings = new Edl256.FullObservableCollection<dgSerReceiving>();
         public Edl256.FullObservableCollection<dgSerProduct> Products = new Edl256.FullObservableCollection<dgSerProduct>();
-        public EdlDRO.enProdPack ProdPack = new enProdPack();
+        public EdlDRO.cmProdPack ProdPack = new cmProdPack();
 
         private string _printerlab;
         public string PrinterLab

@@ -30,11 +30,11 @@
                     cntMargin="10,0,0,0"
                     HandlerValueChanged="SerialID_HandlerValueChanged"
                     Style="{DynamicResource proProdSerialRegStyle}"/>
-                <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterLab" 
+                <!--<cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterLab" 
                     Key="Etiquetas:" cboParameter="ETIQSERIE"
                     lblWidth="60" valBinding="True"
                     valWidth="300" cntMargin="10,0,0,0"
-                    Style="{DynamicResource wpfPrinterTrayStyle}"/>
+                    Style="{DynamicResource wpfPrinterTrayStyle}"/>-->
             </Grid>            
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -111,7 +111,12 @@
                 Key="Total Packs: " lblWidth="60" lblBackground="LightGray"
                 valWidth="60" cntMargin="10,0,0,0" 
                 txtStringFormatDisabled="0;;#" valBinding="True"              
-                Style="{DynamicResource LbvDGTotRightStyle}"/>            
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterLab" 
+                Key="Impresora:" cboParameter="ETIQSERIE"
+                lblWidth="70" valBinding="True" cntTabOrder="99"
+                valWidth="250" cntMargin="120,5,0,0"
+                Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
                 Key="Total Series: " lblWidth="60" lblBackground="LightGray"
                 valWidth="60" cntMargin="468,0,0,0" 

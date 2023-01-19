@@ -236,7 +236,17 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
+                Reports.Productos.zplProdPack pkg = new Reports.Productos.zplProdPack();
+                string zplcommand = pkg.CreateZplCommand(objReg.ProdPack, 1);
+                if (String.IsNullOrEmpty(objReg.PrinterLab))
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowPassword(this, "NO SE HA SELECCIONADO LA IMPRESORA" + Environment.NewLine + "SE GRABO LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
+                }
+                else
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowPassword(this, "SE IMPRIMIRA LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
+                    pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
+                }
             }
             catch (Exception exCmd)
             {

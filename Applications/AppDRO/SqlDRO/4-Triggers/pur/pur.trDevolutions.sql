@@ -57,7 +57,7 @@ Begin
 					i.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf
 			Union
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
-				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf,b.UnitItem*-1
+				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,b.SNTInf,b.UnitItem*-1
 				From Inserted i
 				Left Outer Join [pur].[Devolutions] a On i.DocID=a.DocID
 				Left Outer Join [pro].[ProdSerials] b On i.PackID=b.PackID

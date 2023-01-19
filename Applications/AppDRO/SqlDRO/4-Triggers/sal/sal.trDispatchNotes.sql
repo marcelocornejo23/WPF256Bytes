@@ -91,7 +91,7 @@ Begin
 				Where i.PackID=0 and a.StdID<>'A'
 			Union
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,b.SerialID,
-				a.CreDate,b.UnitItem*-1,i.SNTInf,a.DocTyp,i.DocID
+				a.CreDate,b.UnitItem*-1,b.SNTInf,a.DocTyp,i.DocID
 				From Inserted i
 				Left Outer Join [sal].[DispatchNotes] a On i.DocID=a.DocID
 				Left Outer Join [pro].[ProdSerials] b On i.PackID=b.PackID

@@ -321,7 +321,7 @@ namespace EdlDRO
 
         public List<EdlDRO.enGS1Sep> GS1Separators = new List<EdlDRO.enGS1Sep>();
         public Edl256.FullObservableCollection<dgSerProdSerial> Products = new Edl256.FullObservableCollection<dgSerProdSerial>();
-        public EdlDRO.enProdPack ProdPack = new enProdPack();
+        public EdlDRO.cmProdPack ProdPack = new cmProdPack();
 
         private string _printerlab;
         public string PrinterLab

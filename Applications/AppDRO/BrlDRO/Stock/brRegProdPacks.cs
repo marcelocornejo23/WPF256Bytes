@@ -17,7 +17,7 @@ namespace BrlDRO
             DalDRO.daRegProdPacks oDal = new DalDRO.daRegProdPacks();
             try
             {
-                objReg.ProdPack = new EdlDRO.enProdPack()
+                objReg.ProdPack = new EdlDRO.cmProdPack()
                 {
                     StockID = objReg.StockID,
                     WarehID = objReg.WarehID,

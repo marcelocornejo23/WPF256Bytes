@@ -48,7 +48,7 @@ Begin
 				Where i.PackID=0
 			Union
 			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
-				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,b.UnitItem*-1,i.SNTInf
+				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,b.UnitItem*-1,b.SNTInf
 				From Inserted i
 				Left Outer Join [sto].[Losses] a On i.DocID=a.DocID
 				Left Outer Join [pro].[ProdSerials] b On i.PackID=b.PackID
