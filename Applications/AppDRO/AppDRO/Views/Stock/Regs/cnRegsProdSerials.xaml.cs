@@ -623,11 +623,13 @@ namespace AppDRO
                 string zplcommand = pkg.CreateZplCommand(objReg.ProdPack, 1);
                 if (String.IsNullOrEmpty(objReg.PrinterLab))
                 {
-                    Wpf256.CustomControls.TaskDialog.ShowPassword(this, "NO SE HA SELECCIONADO LA IMPRESORA" + Environment.NewLine + "SE GRABO LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
+                    //Wpf256.CustomControls.TaskDialog.ShowPassword(this, "SE GRABO LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
+                    Wpf256.CustomControls.TaskDialog.Show("SE GRABO LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
                 }
                 else
                 {
-                    Wpf256.CustomControls.TaskDialog.ShowPassword(this, "SE IMPRIMIRA LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
+                    //Wpf256.CustomControls.TaskDialog.ShowPassword(this, "SE IMPRIMIRA LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
+                    Wpf256.CustomControls.TaskDialog.Show("SE IMPRIMIRA LA ETIQUETA DEL PACK " + objReg.ProdPack.LabelCode);
                     pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
                 }
             }
