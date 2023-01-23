@@ -88,6 +88,51 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sal].[uspGetDocsDispatchNotesDPacks]
+(
+	@DocID int,@PackID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.OrdID,a.DesTyp,a.DesID,a.Item,
+			a.PackID,LabelPack='',
+			a.ProductID,b.ProductName,b.Detail,b.BarCode,
+			a.BatchID,Batch=b.BatchName,b.VtoDate,
+			b.SerialID,b.TraceCode,b.LabelCode,
+			b.SerieLength,b.UnitItem,
+			a.WarehID,b.SNTInf,
+			c.CTempID,c.CTempName,c.CTempNote,
+			b.Troquel,c.Certificate,
+			c.HTypeID,c.CTypeID,c.Units,
+			b.LaboratoryName,b.DrugName,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,
+			a.AverageCost,a.UnitPCost,Quantity=b.UnitItem,a.Note,
+			TransNum=isnull(s.TransNum,0)
+			From [sal].[DispatchNotesDetail] a
+			Left Outer Join [pro].[ProdPackSerials] p On a.PackID=p.PackID
+			Left Outer Join [pro].[vProdSerials] b On p.SerialID=b.SerialID
+			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
+			Left Outer Join [sto].[Transactions] s On s.DocTyp='RV'
+				and a.DocID=s.DocID
+				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
+				and b.SerialID=s.SerialID
+			Where a.DocID=@DocID and a.PackID=@PackID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [sal].[uspDelDocsDispatchNotes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),

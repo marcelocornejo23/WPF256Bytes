@@ -2026,12 +2026,12 @@ namespace EdlDRO
             get
             {
                 string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                if (SerialID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_tracecode);
                 else
                 {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_tracecode);
+                    if (PackID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelpack);
                     else
                         RetVal = BarCode;
                 }
@@ -2043,12 +2043,12 @@ namespace EdlDRO
             get
             {
                 string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                if (SerialID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
                 else
                 {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                    if (PackID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelpack);
                     else
                         RetVal = BarCode;
                 }
@@ -2280,12 +2280,12 @@ namespace EdlDRO
             get
             {
                 string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                if (SerialID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_tracecode);
                 else
                 {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_tracecode);
+                    if (PackID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelpack);
                     else
                         RetVal = BarCode;
                 }
@@ -2297,12 +2297,12 @@ namespace EdlDRO
             get
             {
                 string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                if (SerialID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
                 else
                 {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                    if (PackID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelpack);
                     else
                         RetVal = BarCode;
                 }

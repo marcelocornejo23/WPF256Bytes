@@ -441,12 +441,12 @@ namespace EdlDRO.Compras
             get
             {
                 string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                if (SerialID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_tracecode);
                 else
                 {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_tracecode);
+                    if (PackID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelpack);
                     else
                         RetVal = BarCode;
                 }
@@ -458,12 +458,12 @@ namespace EdlDRO.Compras
             get
             {
                 string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                if (SerialID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
                 else
                 {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                    if (PackID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelpack);
                     else
                         RetVal = BarCode;
                 }
@@ -1030,24 +1030,24 @@ namespace EdlDRO.Compras
                     StockID = y.First().StockID,
                     PackID = y.First().PackID,
                     ProductID = y.First().ProductID,
-                    ProductName=y.First().ProductName,
-                    Detail=y.First().Detail,
-                    LaboratoryName=y.First().LaboratoryName,
+                    ProductName = y.First().ProductName,
+                    Detail = y.First().Detail,
+                    LaboratoryName = y.First().LaboratoryName,
                     BatchID = y.First().BatchID,
-                    Batch=y.First().BatchName,
-                    VtoDate=y.First().VtoDate,
-                    SerieLength=y.First().SerieLength,
-                    UnitItem=y.First().UnitItem,
+                    Batch = y.First().BatchName,
+                    VtoDate = y.First().VtoDate,
+                    SerieLength = y.First().SerieLength,
+                    UnitItem = y.First().UnitItem,
                     SerialID = y.First().SerialID,
-                    LabelPack=y.First().LabelPack,
-                    BarCode=y.First().BarCode,
-                    TraceCode=y.First().TraceCode,
-                    LabelCode=y.First().LabelCode,
+                    LabelPack = y.First().LabelPack,
+                    BarCode = y.First().BarCode,
+                    TraceCode = y.First().TraceCode,
+                    LabelCode = y.First().LabelCode,
                     OrdID = y.First().DocID,
                     SNTInf = y.First().SNTInf,
-                    CTempID=y.First().CTempID,
-                    CTempName=y.First().CTempName,
-                    CTempNote=y.First().CTempNote,
+                    CTempID = y.First().CTempID,
+                    CTempName = y.First().CTempName,
+                    CTempNote = y.First().CTempNote,
                     Quantity = y.Sum(z => z.QtyOrd)
                 }).ToList();
             DevolutionDetails.AddRange(oCol);
