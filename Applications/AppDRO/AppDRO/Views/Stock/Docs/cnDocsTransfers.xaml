@@ -109,6 +109,11 @@
                         DataGridCellValid="dtgDetail_DataGridCellValid"  
                         DataGridColumnEdit="dtgDetail_DataGridColumnEdit"                                   
                         Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridXProdSerials/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>                        
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 

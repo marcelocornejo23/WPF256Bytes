@@ -434,7 +434,7 @@
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.RowDetailsTemplate>
                             <DataTemplate>
-                                <dro:cnGridSProducts/>
+                                <dro:cnGridSProdSerials/>
                             </DataTemplate>
                         </DataGrid.RowDetailsTemplate>
                         <DataGrid.Columns>

@@ -167,9 +167,11 @@ namespace BrlDRO.Ventas
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
+
+                    oEntity.NotExpand = oEntity.PackID == 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.Item));
+                oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.TraceGS1));
             }
             catch (Exception ex)
             {
@@ -234,7 +236,7 @@ namespace BrlDRO.Ventas
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.Item));
+                oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.TraceGS1));
             }
             catch (Exception ex)
             {

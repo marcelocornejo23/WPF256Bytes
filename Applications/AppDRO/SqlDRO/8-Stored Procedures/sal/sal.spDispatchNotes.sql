@@ -60,7 +60,7 @@ Begin
 			a.BatchID,Batch=b.BatchName,b.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',
 			SerieLength=0,UnitItem=0,
-			a.WarehID,a.SNTInf,
+			a.WarehID,SNTInf=isnull(s.SNTInf,0),
 			c.CTempID,c.CTempName,c.CTempNote,
 			c.Troquel,c.Certificate,
 			c.HTypeID,c.CTypeID,c.Units,
@@ -71,10 +71,15 @@ Begin
 			From [sal].[DispatchNotesDetail] a
 			Left Outer Join [pro].[vProdPacks] b On a.PackID=b.PackID
 			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
-			Left Outer Join [sto].[Transactions] s On s.DocTyp='RV'
-				and a.DocID=s.DocID
-				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
-				and a.SerialID=s.SerialID
+			Left Outer Join (Select x.PackID,y.SNTInf,y.TransNum,row_number()
+				Over (Partition by x.PackID,y.SNTInf,y.TransNum 
+					Order By y.TransNum) as rn
+				From [pro].[ProdPackSerials] x
+				Left Outer Join [sto].[Transactions] y On y.DocTyp='RV'
+					and y.DocID=y.DocID
+					and x.SerialID=y.SerialID
+					Group By x.PackID,y.SNTInf,y.TransNum) s On a.PackID=s.PackID
+						and s.rn=1
 			Where a.DocID=@DocID and a.PackID<>0
 		Set @Flag=@@Rowcount
 	End Try

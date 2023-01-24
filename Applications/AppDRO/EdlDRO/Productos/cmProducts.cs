@@ -1731,7 +1731,7 @@ namespace EdlDRO
         public int Units
         {
             get { return _units; }
-            set { _units = value; RaisePropertyChanged("Units");}
+            set { _units = value; RaisePropertyChanged("Units"); }
         }
 
         public int LaboratoryID
@@ -2083,7 +2083,7 @@ namespace EdlDRO
             get
             {
                 string retval = "";
-                if (SerialID > 0)
+                if (SerialID > 0 || PackID > 0)
                 {
                     if (!SNTInf)
                     {
@@ -2341,7 +2341,7 @@ namespace EdlDRO
             get
             {
                 string retval = "";
-                if (SerialID > 0)
+                if (SerialID > 0 || PackID > 0)
                 {
                     if (!SNTInf)
                     {

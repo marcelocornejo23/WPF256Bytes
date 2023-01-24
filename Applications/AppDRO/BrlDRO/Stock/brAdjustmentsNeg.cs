@@ -91,9 +91,56 @@ namespace BrlDRO
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyNeg"]);
                     oEntity.QtyNeg = Bdl256.fnHelper.ConvertToInt32(dr["QtyNeg"]);
                     oEntity.QtyPos = Bdl256.fnHelper.ConvertToInt32(dr["QtyPos"]);
+
+                    oEntity.NotExpand = oEntity.PackID == 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.Item));
+                oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.TraceGS1));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetDPacks
+        public void GetDPacks(Edl256.FullObservableCollection<EdlDRO.dgAdjustmentNegDetail> oCollection, int DocID, int PackID, string UserLog)
+        {
+            DalDRO.daAdjustmentsNeg oDal = new DalDRO.daAdjustmentsNeg();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgAdjustmentNegDetail> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgAdjustmentNegDetail>(); ;
+                DataTable dt = oDal.GetDPacks(DocID, PackID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgAdjustmentNegDetail oEntity = new EdlDRO.dgAdjustmentNegDetail();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    oEntity.LabelPack = dr["LabelPack"].ToString().Trim();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                    oEntity.Batch = dr["Batch"].ToString().Trim();
+                    oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.StockName = dr["StockName"].ToString().Trim();
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
+                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
+                    oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
+                    oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyNeg"]);
+                    oEntity.QtyNeg = Bdl256.fnHelper.ConvertToInt32(dr["QtyNeg"]);
+                    oEntity.QtyPos = Bdl256.fnHelper.ConvertToInt32(dr["QtyPos"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.TraceGS1));
             }
             catch (Exception ex)
             {

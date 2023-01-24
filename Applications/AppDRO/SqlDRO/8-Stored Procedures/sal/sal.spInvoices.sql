@@ -301,7 +301,7 @@ Begin
 			a.BatchID,Batch=b.BatchName,b.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',
 			SerieLength=0,UnitItem=0,
-			a.WarehID,a.SNTInf,
+			a.WarehID,SNTInf=isnull(s.SNTInf,0),
 			c.CTempID,c.CTempName,c.CTempNote,
 			c.Troquel,c.Certificate,
 			c.HTypeID,c.CTypeID,c.Units,
@@ -315,9 +315,15 @@ Begin
 			Left Outer Join [pro].[vProdPacks] b On a.PackID=b.PackID
 			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
 			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
-			Left Outer Join [sto].[Transactions] s On s.DocTyp='FV'
-				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
-				and a.SerialID=s.SerialID
+			Left Outer Join (Select x.PackID,y.SNTInf,y.TransNum,row_number()
+				Over (Partition by x.PackID,y.SNTInf,y.TransNum 
+					Order By y.TransNum) as rn
+				From [pro].[ProdPackSerials] x
+				Left Outer Join [sto].[Transactions] y On y.DocTyp='FV'
+					and y.DocID=y.DocID
+					and x.SerialID=y.SerialID
+					Group By x.PackID,y.SNTInf,y.TransNum) s On a.PackID=s.PackID
+						and s.rn=1
 			Where a.DocID=@DocID and a.PackID<>0
 		Set @Flag=@@Rowcount
 	End Try
@@ -330,6 +336,55 @@ Begin
 End
 Return @Flag
 GO
+
+Create Or Alter Procedure [sal].[uspGetDocsInvoicesDPacks]
+(
+	@DocID int,@PackID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,a.Item,
+			a.PackID,LabelPack='',
+			a.ProductID,b.ProductName,b.Detail,b.BarCode,
+			a.BatchID,Batch=b.BatchName,b.VtoDate,
+			a.SerialID,b.TraceCode,b.LabelCode,
+			b.SerieLength,b.UnitItem,
+			a.WarehID,SNTInf=isnull(s.SNTInf,0),
+			c.CTempID,c.CTempName,c.CTempNote,
+			b.Troquel,c.Certificate,
+			c.HTypeID,c.CTypeID,c.Units,
+			b.LaboratoryName,b.DrugName,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,
+			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
+			TransNum=isnull(s.TransNum,0),
+			DisDocPto=isnull(r.DocPto,0),DisDocNum=isnull(r.DocNum,0),
+			DisDocDate=r.DocDate
+			From [sal].[InvoicesDetail] a
+			Left Outer Join [pro].[ProdPackSerials] p On a.PackID=p.PackID
+			Left Outer Join [pro].[vProdSerials] b On p.SerialID=b.SerialID
+			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
+			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
+			Left Outer Join [sto].[Transactions] s On s.DocTyp='FV'
+				and a.DocID=s.DocID
+				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
+				and b.SerialID=s.SerialID
+			Where a.DocID=@DocID and a.PackID=@PackID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 
 
 

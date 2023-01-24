@@ -81,6 +81,41 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sto].[uspGetDocsAdjustmentsNegDPacks]
+(
+	@DocID int,@PackID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.Item,a.StockID,StockName=isnull(e.Name,''),
+			a.WarehID,WarehName=isnull(b.Name,''),
+			a.PackID,LabelPack='',
+			a.ProductID,c.ProductName,c.Detail,c.BarCode,
+			a.BatchID,Batch=c.BatchName,c.VtoDate,
+			a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
+			c.UnitItem,a.QtyNeg,a.QtyPos
+			From [sto].[AdjustmentsNegDetail] a
+			Left Outer Join [pro].[ProdPackSerials] p On a.PackID=p.PackID
+			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
+			Left Outer Join [pro].[vProdSeries] c On p.SerialID=c.SerialID
+			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
+			Where a.DocID=@DocID and a.PackID=@PackID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [sto].[uspUpdDocsAdjustmentsNegDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),

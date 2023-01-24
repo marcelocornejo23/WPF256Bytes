@@ -38,10 +38,16 @@ namespace AppDRO
                         switch(objDoc.DocTyp)
                         {
                             case "RV":
-                                Edl256.FullObservableCollection<EdlDRO.Ventas.dgDispatchNoteDetail> oCollection = new Edl256.FullObservableCollection<EdlDRO.Ventas.dgDispatchNoteDetail>();
-                                BrlDRO.Ventas.brDocsDispatchNotes oBrl = new BrlDRO.Ventas.brDocsDispatchNotes();
-                                oBrl.GetDPacks(oCollection, objDoc.DocID,obj.PackID, Wpf256.bcApplication._UserLog);
-                                dtgDetail.ItemsSource = oCollection;
+                                Edl256.FullObservableCollection<EdlDRO.Ventas.dgDispatchNoteDetail> oColRV = new Edl256.FullObservableCollection<EdlDRO.Ventas.dgDispatchNoteDetail>();
+                                BrlDRO.Ventas.brDocsDispatchNotes oBrlRV = new BrlDRO.Ventas.brDocsDispatchNotes();
+                                oBrlRV.GetDPacks(oColRV, objDoc.DocID,obj.PackID, Wpf256.bcApplication._UserLog);
+                                dtgDetail.ItemsSource = oColRV;
+                                break;
+                            case "FV":
+                                Edl256.FullObservableCollection<EdlDRO.Ventas.dgInvoiceDetail> oColFV = new Edl256.FullObservableCollection<EdlDRO.Ventas.dgInvoiceDetail>();
+                                BrlDRO.Ventas.brDocsInvoices oBrlFV = new BrlDRO.Ventas.brDocsInvoices();
+                                oBrlFV.GetDPacks(oColFV, objDoc.DocID, obj.PackID, Wpf256.bcApplication._UserLog);
+                                dtgDetail.ItemsSource = oColFV;
                                 break;
                         }
                     }
