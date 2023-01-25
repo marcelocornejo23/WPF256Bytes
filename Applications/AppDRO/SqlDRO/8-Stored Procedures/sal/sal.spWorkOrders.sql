@@ -118,7 +118,8 @@ As
 		a.InvObsAdicionales5,a.InvObsAdicionales6,
 		OrdObsAdicionales1='',OrdObsAdicionales2='',
 		OrdObsAdicionales3='',OrdObsAdicionales4='',
-		b.DocID,b.DesTyp,b.DesID,b.PurchaseOrder,b.ShipNote,
+		b.DocID,b.DesTyp,b.DesID,b.DisNum,
+		b.PurchaseOrder,b.ShipNote,
 		b.DeliveryPayment,b.Fragile,b.LargeVolumes,b.Note,
 		NoteHeader=case when rtrim(b.PurchaseOrder)<>'' then 
 			'ORDEN DE COMPRA: '+b.PurchaseOrder else '' end,

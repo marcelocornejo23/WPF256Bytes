@@ -44,6 +44,7 @@ namespace BrlDRO
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -86,6 +87,7 @@ namespace BrlDRO
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WarehName = dr["WarehName"].ToString().Trim();
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocTip = dr["DocTip"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);

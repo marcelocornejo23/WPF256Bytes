@@ -223,41 +223,74 @@ namespace AppDRO
                     }
                     else
                     {
-                        PrinterRem.UpdList(MenuID, PrinterRem.cboParameter);
-                        PrinterRem.IsEnabled = true;
-                        PrinterInv.UpdList(MenuID, PrinterInv.cboParameter);
-                        PrinterInv.IsEnabled = true;
-                        objReg.InvLet = _InvLet;
-                        objReg.InvPto = _InvPto;
-                        objReg.RemPto = _RemPto;
-                        objReg.RemCai = _RemCai;
-                        objReg.RemCaiExp = _RemCaiExp;
-                        CustomerID.UpdList(objReg.CustomerID);
-                        AgentID.UpdList(objReg.AgentID);
-                        WorkNum.IsEnabled = false;
-                        btnSearch.IsEnabled = false;
-                        btnExit.IsEnabled = false;
-                        InvTypeID.IsEnabled = false;
-                        CustomerID.IsEnabled = false;
-                        AgentID.IsEnabled = false;
-                        CarrierID.IsEnabled = false;
-                        btnPanel.IsEnabled = true;
-                        btnSearch.Background = btnExit.Background;
-                        btnSearch.Foreground = btnExit.Foreground;
-                        if (objReg.GenInvoices)
+                        objReg.Remitos = "";
+                        foreach (EdlDRO.Ventas.cmWorkOrder item in objReg.WorkOrders)
                         {
-                            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
-                            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objReg.FacTypeID == 0 ? 0 : objReg.CustInvID, Wpf256.bcApplication._UserLog);
-                            for (int i = 0; i < _Taxes.Count; i++)
+                            foreach (EdlDRO.Ventas.cmDocOrder itep in item.Orders)
                             {
-                                if (_Taxes[i].TaxTypeID == 3)
-                                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).First();  //.Single();
+                                objReg.Remitos += itep.DisNum.ToString() + ",";
                             }
-                            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-                            objReg.IvaTaxID = par.IvaTaxIDSal;
-                            objReg.Taxes = _Taxes;
                         }
-                        BeginWorkOrder();
+                        if(String.IsNullOrEmpty(objReg.Remitos))
+                        {
+                            Wpf256.CustomControls.TaskDialog.Show("NO SE HAN ESPECIFICADO LOS NUMEROS DE REMITOS");
+                            IsValid = false;
+                        }
+                        else
+                        {
+                            objReg.Remitos = objReg.Remitos.Substring(0, objReg.Remitos.Length - 1);
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("SE PROCESARAN LOS SIGUIENTES REMITOS",
+                                objReg.Remitos + Environment.NewLine + Environment.NewLine + 
+                                "DESEA CONTINUAR") == MessageBoxResult.No)
+                                IsValid = false;
+                        }
+                        if (!IsValid)
+                        {
+                            objReg.WorkNum = "";
+                            objReg.Remitos = "";
+                            objReg.WorkOrders.Clear();
+                            objReg.dgWorkOrders.Clear();
+                            objReg.dgProdOrders.Clear();
+                            WorkNum.Focus();
+                        }
+                        else
+                        {
+                            PrinterRem.UpdList(MenuID, PrinterRem.cboParameter);
+                            PrinterRem.IsEnabled = true;
+                            PrinterInv.UpdList(MenuID, PrinterInv.cboParameter);
+                            PrinterInv.IsEnabled = true;
+                            objReg.InvLet = _InvLet;
+                            objReg.InvPto = _InvPto;
+                            objReg.RemPto = _RemPto;
+                            objReg.RemCai = _RemCai;
+                            objReg.RemCaiExp = _RemCaiExp;
+                            CustomerID.UpdList(objReg.CustomerID);
+                            AgentID.UpdList(objReg.AgentID);
+                            WorkNum.IsEnabled = false;
+                            btnSearch.IsEnabled = false;
+                            btnExit.IsEnabled = false;
+                            InvTypeID.IsEnabled = false;
+                            CustomerID.IsEnabled = false;
+                            AgentID.IsEnabled = false;
+                            CarrierID.IsEnabled = false;
+                            btnPanel.IsEnabled = true;
+                            btnSearch.Background = btnExit.Background;
+                            btnSearch.Foreground = btnExit.Foreground;
+                            if (objReg.GenInvoices)
+                            {
+                                BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+                                List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objReg.FacTypeID == 0 ? 0 : objReg.CustInvID, Wpf256.bcApplication._UserLog);
+                                for (int i = 0; i < _Taxes.Count; i++)
+                                {
+                                    if (_Taxes[i].TaxTypeID == 3)
+                                        _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).First();  //.Single();
+                                }
+                                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                                objReg.IvaTaxID = par.IvaTaxIDSal;
+                                objReg.Taxes = _Taxes;
+                            }
+                            BeginWorkOrder();
+                        }
                     }
                 }
                 catch (Exception exCmd)

@@ -56,6 +56,12 @@
                         Width="90" Margin="0,15,0,0" 
                         Height="25" HorizontalContentAlignment="Center"          
                         Style="{DynamicResource ButtonStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="4" x:Name="Remitos" 
+                        Key="        REMITOS"
+                        cntMargin="0,5,0,0" cntIsEnabled="False"
+                        valWidth="90" txtHeight="45"
+                        valBinding="true" 
+                        Style="{DynamicResource genNoteHStyle}"/>                    
                 </Grid>
                 <Grid Grid.Column="1" HorizontalAlignment="Left" Width="10"/>
                 <Grid Grid.Column="2" HorizontalAlignment="Left" Background="LightGray" Width="1"/>

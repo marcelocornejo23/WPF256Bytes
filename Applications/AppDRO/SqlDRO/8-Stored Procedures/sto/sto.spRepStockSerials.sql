@@ -120,7 +120,7 @@ As
 		a.StockID,a.WarehID,a.SerialID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
 		UnitItem=a.Quantity,d.TraceCode,d.LabelCode,
-		d.ProductID,d.BatchID,d.Active,
+		d.ProductID,d.BatchID,d.Active,d.PackID,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		BatchName=isnull(f.Batch,''),VtoDate=f.VtoDate,
 	DocLet=case 

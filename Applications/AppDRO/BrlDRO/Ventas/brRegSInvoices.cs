@@ -136,6 +136,7 @@ namespace BrlDRO
                         oOrder = new EdlDRO.Ventas.cmDocOrder();
                         oOrder.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                         oOrder.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
+                        oOrder.DisNum = Bdl256.fnHelper.ConvertToInt32(dr["DisNum"]);
                         oOrder.CustomerName = dr["CustomerName"].ToString().Trim();
                         oOrder.PurchaseOrder = dr["PurchaseOrder"].ToString().Trim();
                         oOrder.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);

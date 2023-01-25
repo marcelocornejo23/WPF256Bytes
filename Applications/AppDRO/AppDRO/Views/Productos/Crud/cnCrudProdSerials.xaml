@@ -102,7 +102,7 @@
             cntTabOrder="11"
             valBinding="true"
             cntIsRequired="true"  
-            cntMargin="190,0,10,0"
+            cntMargin="180,0,10,0"
             Style="{DynamicResource proUnitItemStyle}"/>
         <cc:ccLblTextBox Grid.Row="8" x:Name="LabelCode" 
             cntTabOrder="4" valBinding="true"
