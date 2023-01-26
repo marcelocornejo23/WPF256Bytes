@@ -167,7 +167,8 @@ namespace AppDRO
                         }
                         dt0.AdddtStockSerialsActRow(oEnt.StockName, Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                             oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.VtoDate,
-                            oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, oEnt.UnitItem, Grupo);
+                            oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, 
+                            Wpf256.BaseHelper.StrZero(oEnt.PackID, 7, true), oEnt.UnitItem, Grupo);
                     }
                     FormRep.BuildReport(new Reports.Stock.rpStockSerialsAct(), dt0, oCF);
                     break;
@@ -190,7 +191,7 @@ namespace AppDRO
                                 Wpf256.BaseHelper.StrZero(oEnt.DocID, 8),
                                 oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, estado,
                                 Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5), oEnt.ProductName, oEnt.Detail,
-                                oEnt.BatchName, oEnt.VtoDate,
+                                oEnt.BatchName, oEnt.VtoDate, Wpf256.BaseHelper.StrZero(oEnt.PackID, 7, true),
                                 oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                 Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5, true), oEnt.EntityName,
                                 Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5, true), oEnt.AgentName,
@@ -219,7 +220,7 @@ namespace AppDRO
                                Wpf256.BaseHelper.StrZero(oEnt.DocID, 8),
                                oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, estado,
                                Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5), oEnt.ProductName, oEnt.Detail,
-                               oEnt.BatchName, oEnt.VtoDate,
+                               oEnt.BatchName, oEnt.VtoDate, Wpf256.BaseHelper.StrZero(oEnt.PackID, 7, true),
                                oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5, true), oEnt.EntityName,
                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5, true), oEnt.AgentName,

@@ -115,6 +115,7 @@ Begin
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Update [pro].[ProdPacks] 
 			Set Cancel=@Cancel,
+				Active=case when @Cancel=1 and Active=1 then 0 else Active end,
 				UpdUser=@UserLog,UpdDate=getdate() 
 			From [pro].[ProdPacks]
 			Where PackID In (Select PackID From 
