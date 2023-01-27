@@ -88,6 +88,8 @@ namespace EdlDRO.Compras
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public decimal Amount
         {
             get { return _amount; }

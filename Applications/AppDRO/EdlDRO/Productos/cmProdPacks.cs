@@ -6,7 +6,7 @@ using System.Text;
 namespace EdlDRO
 {
     #region enProdPack
-    public class enProdPack: Edl256.cmBaseINPC
+    public class enProdPack : Edl256.cmBaseINPC
     {
         public string LaboratoryName { get; set; }
 
@@ -133,7 +133,9 @@ namespace EdlDRO
         public DateTime VtoDate
         {
             get { return _vtodate; }
-            set { _vtodate = value; RaisePropertyChanged("VtoDate");
+            set
+            {
+                _vtodate = value; RaisePropertyChanged("VtoDate");
                 RaisePropertyChanged("LotDate");
             }
         }
@@ -303,7 +305,7 @@ namespace EdlDRO
             get
             {
                 string RetVal = "";
-                if (SerialID != 0)
+                if (SerialID != 0 || !String.IsNullOrEmpty(_labelcode))
                 {
                     RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
                 }
@@ -317,9 +319,23 @@ namespace EdlDRO
         }
     }
     #endregion
-    public class cmCrudProdPack: cmProdPack
+    public class cmCrudProdPack : cmProdPack
     {
         public Edl256.FullObservableCollection<dgProdPackSerie> Series = new Edl256.FullObservableCollection<dgProdPackSerie>();
+
+        public cmCrudProdPack()
+        {
+            Series.CollectionChanged += Series_CollectionChanged;
+        }
+
+        private void Series_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQty");
+        }
+        public int SumQty
+        {
+            get { return Series.Where(x => x.SerialID != 0).Count(); }
+        }
 
         #region SetPrinter
         public string PrintFormName;
@@ -335,6 +351,22 @@ namespace EdlDRO
         public override void ResetList()
         {
             if (Series != null) Series.Clear();
+        }
+        #endregion
+
+        #region ChildrenQueryCondition
+        public override string ChildrenQueryCondition()
+        {
+            string retval = "";
+            for (int i = 0; i < Series.Count; i++)
+            {
+                if (!String.IsNullOrEmpty(Series[i].LabelCode))
+                {
+                    retval = "LabelCode='" + Series[i].LabelCode.ToString() + "'";
+                    break;
+                }
+            }
+            return retval;
         }
         #endregion
     }

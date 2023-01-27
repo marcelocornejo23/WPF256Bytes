@@ -22,3 +22,12 @@ As
 		Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
 		Left Outer Join [pro].[ConservationTemps] g On b.CTempID=g.CTempID
 GO
+
+Create Or Alter View [pro].[vProdPackSerials]
+As
+	Select a.PackID,c.LabelCode
+		From [pro].[ProdPacks] a
+		Left Outer Join [pro].[ProdPackSerials] b On a.PackID=b.PackID
+		Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
+		Group By a.PackID,c.LabelCode
+GO

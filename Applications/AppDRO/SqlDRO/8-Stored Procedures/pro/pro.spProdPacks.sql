@@ -53,35 +53,6 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pro].[uspGetCrudProdPacks] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[pro].[vProdPacks]'
-		Set @Columns='PackID,productid,ProductName,Detail,laboratoryname,
-			batchid,batchname,vtodate,active,enabled,cancel,
-			labelcode,stockid,stockname,WarehID,warehname,unitpack,
-			creuser,credate,upduser,upddate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
 Create Or Alter Procedure [pro].[uspGetProdPacksSeries]
 (
 	@PackID int,@UserLog varchar(20)
@@ -128,6 +99,42 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [pro].[uspGetCrudProdPacks] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Set @Source='[pro].[vProdPacks]'
+		Set @Columns='PackID,productid,ProductName,Detail,laboratoryname,
+			batchid,batchname,vtodate,active,enabled,cancel,
+			labelcode,stockid,stockname,WarehID,warehname,unitpack,
+			creuser,credate,upduser,upddate' 
+		Declare @Index int=0
+		Set @Index=CharIndex('labelcode',Lower(@Condition))
+		if @Index>0
+			Set @Condition=substring(@Condition,1,@Index-1)+
+				'PackID In (Select PackID From '+
+				'[pro].[vProdPackSerials] Where '+
+				substring(@Condition,@Index,len(@Condition)-@Index+1)+')'
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

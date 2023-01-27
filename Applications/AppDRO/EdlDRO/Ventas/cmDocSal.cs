@@ -208,6 +208,7 @@ namespace EdlDRO.Ventas
         private decimal _discfinc;
         private decimal _amountdiscf;
 
+        [Edl256.Help(HelpText = "NotQuery")]
         public decimal Amount
         {
             get { return _amount; }
