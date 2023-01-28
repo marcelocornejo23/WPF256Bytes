@@ -22,8 +22,8 @@ namespace Wpf256
     public class bcApplication : System.Windows.Application
     {
         #region Properties
-        public static bool AppTesting = System.Configuration.ConfigurationManager.AppSettings["apptesting"] == "false" ? false : true;
-        public static bool AppPdf = System.Configuration.ConfigurationManager.AppSettings["apppdf"] == "false" ? false : true;
+        public static bool AppTesting = System.Configuration.ConfigurationManager.AppSettings["apptesting"].ToLower() == "false" ? false : true;
+        public static bool AppPdf = System.Configuration.ConfigurationManager.AppSettings["apppdf"].ToLower() == "false" ? false : true;
         public static bool DebugTesting = false;
         public static bool AfipTesting = false;
         public static bool IsLoadMenu = false;
@@ -189,8 +189,11 @@ namespace Wpf256
                     AppTesting = true;
                 }
                 string SQLconstring = System.Configuration.ConfigurationManager.AppSettings["SQLconstring"];
-                if (!String.IsNullOrEmpty(SQLconstring) &&  SQLconstring.Contains("Database=256ERP"))
+                if (!String.IsNullOrEmpty(SQLconstring) && SQLconstring.Contains("Database=256ERP"))
+                {
+                    AppTesting = false;
                     AfipTesting = false;
+                }
                 else
                     AfipTesting = AppTesting;
                 if(System.Configuration.ConfigurationManager.AppSettings["appprodvpn"] =="true")

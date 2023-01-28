@@ -18,6 +18,7 @@ using Microsoft.Win32;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Input;
+using System.Configuration;
 
 namespace Bdl256
 {
@@ -41,7 +42,8 @@ namespace Bdl256
                 || Environment.UserDomainName.ToUpper() == "WS01" || Environment.UserDomainName.ToUpper() == "WS02"
                 || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
             {
-                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true")
+                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true"
+                    && !String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"]))
                 {
                     sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"];
                 }
