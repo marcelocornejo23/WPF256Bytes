@@ -7,11 +7,13 @@ using System.Threading.Tasks;
 namespace EdlDRO
 {
     #region cmDosageComp
-    public class cmDosageComp : Edl256.cmBaseINPC
+    public class cmDosageComp : Edl256.cmCRUD
     {
         #region Fields
         private int _dosagecompid;
         private string _name;
+        private bool? _active;
+        private bool? _enabled;
         #endregion
 
         #region Properties
@@ -26,6 +28,29 @@ namespace EdlDRO
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
         }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
+        }
         #endregion
     }
     #endregion
@@ -34,7 +59,7 @@ namespace EdlDRO
     public class dgDosageForm : Edl256.dgRow
     {
         private int _dosageid;
-        private string _dosageformname;
+        private string _dosagename;
 
         #region Properties
         public int DosageID
@@ -46,10 +71,10 @@ namespace EdlDRO
                 RaisePropertyChanged("UniqueID");
             }
         }
-        public string DosageFormName
+        public string DosageName
         {
-            get { return _dosageformname; }
-            set { _dosageformname = value; RaisePropertyChanged("DosageFormName"); }
+            get { return _dosagename; }
+            set { _dosagename = value; RaisePropertyChanged("DosageName"); }
         }
         #endregion
 

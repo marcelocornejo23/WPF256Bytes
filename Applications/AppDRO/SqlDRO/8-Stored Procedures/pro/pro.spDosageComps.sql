@@ -14,7 +14,7 @@ Create Or Alter Procedure [pro].[uspGetDosageCompForms]
 As
 Begin
 	Select a.DosageCompID,a.DosageID,
-		DosageFormName=b.Name
+		DosageName=b.Name
 		From [pro].[DosageCompForms] a
 		Left Outer Join [alf].[DosageForms] b On a.DosageID=b.DosageID
 		Where a.DosageCompID=@DosageCompID

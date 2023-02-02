@@ -103,6 +103,7 @@
     <Compile Include="AlfaBeta\daUnitsOfMeasurement.cs" />
     <Compile Include="AlfaBeta\daMultiDrugs.cs" />
     <Compile Include="Productos\daConservationTemps.cs" />
+    <Compile Include="Productos\daDosageComps.cs" />
     <Compile Include="Productos\daProdSerials.cs" />
     <Compile Include="Productos\daProdPacks.cs" />
     <Compile Include="Productos\daProductGroups.cs" />

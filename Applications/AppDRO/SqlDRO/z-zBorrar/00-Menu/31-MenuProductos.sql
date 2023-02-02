@@ -81,4 +81,7 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (31,91,'Productos Datos Tecnicos','AppDRO','ucRegs','cnRegsProductsData','Medicine','')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (31,83,'Formas Farmaceuticas Compatibles','AppDRO','ucCrud','cnCrudDosageComps','Crud','AlfaBeta')
 GO

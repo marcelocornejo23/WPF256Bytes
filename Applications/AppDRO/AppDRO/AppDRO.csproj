@@ -621,6 +621,9 @@
     <Compile Include="Views\Planificacion\Crud\cnCrudOrdPriorities.xaml.cs">
       <DependentUpon>cnCrudOrdPriorities.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Productos\Crud\cnCrudDosageComps.xaml.cs">
+      <DependentUpon>cnCrudDosageComps.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Productos\Crud\cnCrudProductGroups.xaml.cs">
       <DependentUpon>cnCrudProductGroups.xaml</DependentUpon>
     </Compile>
@@ -1380,6 +1383,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Planificacion\Crud\cnCrudOrdPriorities.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnCrudDosageComps.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
