@@ -388,6 +388,21 @@
                             <DataGridTextColumn Binding="{Binding FlagUnd}" 
                                 Header="U"  IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagUndStyle}"/>
+                            <cc:dgTemplateColumn Header="VTO" Width="35"
+                                CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ExpDate}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxInteger MaxLength="4" TextAlignment="Center"  
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
+                                            Text="{Binding Path=ExpDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="CANT PED" Width="55" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -618,6 +633,21 @@
                             <DataGridTextColumn Header="FORMA FARMACEUTICA" Width="130" IsReadOnly="True"
                                 Binding="{Binding DosageName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Header="VTO" Width="35"
+                                CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding ExpDate}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxInteger MaxLength="4" TextAlignment="Center"  
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
+                                            Text="{Binding Path=ExpDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="CANT PED" Width="55" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

@@ -16,6 +16,7 @@ namespace EdlDRO.AlfaBeta
         private string _munitname;
         private int _dosageid;
         private string _dosagename;
+        private string _dosagecomp;
         private int _amethid;
         private string _amethname;
         public int PDrugID
@@ -42,6 +43,11 @@ namespace EdlDRO.AlfaBeta
         {
             get { return _dosagename; }
             set { _dosagename = value; RaisePropertyChanged("DosageName"); }
+        }
+        public string DosageComp
+        {
+            get { return _dosagecomp; }
+            set { _dosagecomp = value; RaisePropertyChanged("DosageComp"); }
         }
         public string Power
         {

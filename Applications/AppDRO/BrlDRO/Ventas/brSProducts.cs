@@ -123,6 +123,7 @@ namespace BrlDRO.Ventas
                     oEntity.Certificate = dr["Certificate"].ToString().Trim();
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntity.DosageComp = dr["DosageComp"].ToString().Trim();
                     oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
                     oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
                     oEntity.MUnitName = dr["MUnitName"].ToString().Trim();
@@ -190,6 +191,7 @@ namespace BrlDRO.Ventas
                 oEntity.Certificate = dr["Certificate"].ToString().Trim();
                 oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                 oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                oEntity.DosageComp = dr["DosageComp"].ToString().Trim();
                 oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
                 oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
                 oEntity.MUnitName = dr["MUnitName"].ToString().Trim();

@@ -94,6 +94,8 @@ Begin
 			LaboratoryName=isnull(g.Name,''),DrugName=isnull(h.Name,''),
 			CTempName=isnull(i.Name,''),MUnitName=isnull(j.Name,''),
 			DosageName=isnull(k.Name,''),
+			DosageComp=case when isnull(k.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),c.DosageID),3) else k.DosageComp end,
 			DosageUnit=case when isnull(k.unitname,'')='' 
 				then isnull(j.name,'') else k.unitname end,
 			UnitPrice=case when b.FixPrice>=2 and a.FixPrice=b.FixPrice then b.UnitPrice 

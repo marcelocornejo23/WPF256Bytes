@@ -8,6 +8,8 @@ Begin
 		Select a.DrugID,DrugName=isnull(b.Name,''),a.Power,
 			a.MUnitID,MUnitName=ISNULL(c.Name,''),
 			a.DosageID,DosageName=ISNULL(d.Name,''),
+			DosageComp=case when isnull(d.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),a.DosageID),3) else d.DosageComp end,
 			a.AMethID,AMethName=isnull(e.Name,''),f.PDrugID
 			From [pro].[Products] a
 			Left Outer Join [alf].[Drugs] b On a.DrugID=b.DrugID
@@ -20,7 +22,7 @@ Begin
 			Where a.DrugID=@DrugID 
 				and a.MUnitID>1 and a.DosageID<>0 and a.Enabled=1 
 			Group By a.DrugID,a.Power,a.MUnitID,b.Name,a.DosageID,
-				a.AMethID,c.Name,d.Name,e.Name,f.PDrugID
+				a.AMethID,c.Name,d.Name,d.DosageComp,e.Name,f.PDrugID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

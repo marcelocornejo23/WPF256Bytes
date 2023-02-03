@@ -14,7 +14,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Select x.DocID,x.Item,x.DrugID,x.DrugName,x.Power,
 				x.MUnitID,x.MUnitName,x.DosageID,x.DosageName,
-				x.DosageUnit,x.DecPrice,x.QtyOrd,
+				x.DosageComp,x.DosageUnit,x.DecPrice,x.QtyOrd,
 				y.ProductID,y.ProductName,y.Detail,
 				UnitPrice=y.PPrice,Disc1=0,Disc2=0,UnitPCost=y.LastCost,
 				y.AverageCost,y.SNTInf,y.Troquel,y.Certificate,
@@ -29,7 +29,8 @@ Begin
 				From OpenXml (@iDoc,@XmlPathPliego,2)	
 				With (DocID int,Item int,DrugID int,DrugName varchar(50),
 					Power char(16),MUnitID int,MUnitName varchar(50),
-					DosageID int,DosageName varchar(50),DosageUnit varchar(50),
+					DosageID int,DosageName varchar(50),
+					DosageComp varchar(300),DosageUnit varchar(50),
 					DecPrice int,QtyOrd int) x
 				Left Outer Join [pro].[vProductsInf] y On x.DrugID=y.DrugID
 					and x.Power=y.Power and x.MUnitID=y.MUnitID
@@ -69,6 +70,8 @@ Begin
 			UnitName=isnull(b.UnitName,''),
 			a.DrugID,DrugName=isnull(c.name,''),
 			a.DosageID,DosageName=isnull(d.name,''),
+			DosageComp=case when isnull(d.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),a.DosageID),3) else d.DosageComp end,
 			DosageUnit=case when isnull(d.unitname,'')='' 
 				then isnull(d.name,'') else d.unitname end,
 			a.MUnitID,MUnitName=isnull(e.name,''),

@@ -163,6 +163,7 @@ namespace EdlDRO
         public string MUnitName { get; set; }
         public int DosageID { get; set; }
         public string DosageName { get; set; }
+        public string DosageComp { get; set; }
         public string DosageUnit { get; set; }
         public int UTypeID { get; set; }
         public string UTypeName { get; set; }
@@ -274,6 +275,7 @@ namespace EdlDRO
         private int _amethid;
         private int _dosageid;
         private string _dosagename;
+        private string _dosagecomp;
         private string _dosageunit;
         private int _ctypeid;
         private string _ctypename;
@@ -539,6 +541,11 @@ namespace EdlDRO
         {
             get { return _dosagename; }
             set { _dosagename = value; RaisePropertyChanged("DosageName"); }
+        }
+        public string DosageComp
+        {
+            get { return _dosagecomp; }
+            set { _dosagecomp = value; RaisePropertyChanged("DosageComp"); }
         }
         public string DosageUnit
         {
@@ -1081,6 +1088,7 @@ namespace EdlDRO
         }
         public string StockName { get; set; }
         public string DosageName { get; set; }
+        public string DosageComp { get; set; }
         public string ExpDate { get; set; }
         public int ProductID
         {
@@ -2505,6 +2513,7 @@ namespace EdlDRO
         private bool _fragile;
         private int _dosageid;
         private string _dosagename;
+        private string _dosagecomp;
         private string _dosageunit;
         private string _power;
         private int _munitid;
@@ -2562,6 +2571,11 @@ namespace EdlDRO
         {
             get { return _dosagename; }
             set { _dosagename = value; RaisePropertyChanged("DosageName"); }
+        }
+        public string DosageComp
+        {
+            get { return _dosagecomp; }
+            set { _dosagecomp = value; RaisePropertyChanged("DosageComp"); }
         }
         public string DosageUnit
         {
@@ -2691,7 +2705,7 @@ namespace EdlDRO
                     return ProductID.ToString();
                 else
                     return DrugID.ToString() + "*" +
-                        DosageID.ToString() + "*" +
+                        DosageComp.ToString() + "*" +
                         MUnitID.ToString() + "*" +
                         Power;
             }

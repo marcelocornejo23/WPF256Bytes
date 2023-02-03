@@ -400,10 +400,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = docPriceCost ? 180 : 175;
+                            column.Width = docPriceCost ? 180 - 35 : 175 - 35;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 173 : 161;
+                            column.Width = docPriceCost ? 173 - 35 : 161 - 35;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
@@ -469,10 +469,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = docPriceCost ? 180 : 155;
+                            column.Width = docPriceCost ? 180 - 35 : 155 - 35;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 176 : 156;
+                            column.Width = docPriceCost ? 176 - 35 : 156 - 35;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
@@ -586,14 +586,14 @@ namespace AppDRO
         {
             if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewP, 11, 19);
+                SetQtyTen(dtgViewP, 12, 19);
             }
         }
         private void ProdDrgID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SetQtyTen(dtgViewD, 4, 19);
+                SetQtyTen(dtgViewD, 5, 19);
             }
         }
         private void SetQtyTen(Wpf256.CustomControls.bcDataGrid dtg, int colQtyOrd, int colQtyTen)
@@ -872,17 +872,17 @@ namespace AppDRO
                     curValue = (EdlDRO.Ventas.dgTenderBase)info;
                     break;
                 }
-                if (curValue.ItemAlt == "A" || curValue.ItemAlt == "C")
+                if (curValue.ItemAlt == "A" || curValue.ItemAlt == "E" || curValue.ItemAlt == "C")
                 {
-                    //se permite repetir renglones que sean alternativos o completen el pedido original
+                    //se permite repetir renglones que sean alternativos, alternativos excepcional o completen el pedido original
                 }
                 else
                 {
                     foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.ProductID != curValue.ProductID & x.Item == curValue.Item).ToList())
                     {
-                        if (obj.ItemAlt == "A" || obj.ItemAlt == "C")
+                        if (obj.ItemAlt == "A" || obj.ItemAlt == "E" || obj.ItemAlt == "C")
                         {
-                            //se permite que haya otros renglones que sean alternativos o completen el pedido original
+                            //se permite que haya otros renglones que sean alternativos, alternativo excepcional o completen el pedido original
                         }
                         else
                         {
@@ -927,11 +927,26 @@ namespace AppDRO
                     foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.Item == curValue.Item).ToList())
                     {
                         if (curValue.DrugID != obj.DrugID || curValue.PDrugID != obj.PDrugID ||
-                            curValue.DosageID != obj.DosageID || curValue.MUnitID != obj.MUnitID ||
+                            curValue.DosageComp != obj.DosageComp || curValue.MUnitID != obj.MUnitID ||
                             curValue.Power.Trim() != obj.Power.Trim())
                         {
                             curValue.RowInvalid = true;
                             return new ValidationResult(false, ErrMsg);
+                        }
+                    }
+                }
+                else
+                {
+                    // alternativo excepcional solo debe coincidir la droga y la forma farmaceutica
+                    if (curValue.ItemAlt == "E")
+                    {
+                        foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.Item == curValue.Item).ToList())
+                        {
+                            if (curValue.DrugID != obj.DrugID || curValue.DosageComp != obj.DosageComp)
+                            {
+                                curValue.RowInvalid = true;
+                                return new ValidationResult(false, ErrMsg);
+                            }
                         }
                     }
                 }

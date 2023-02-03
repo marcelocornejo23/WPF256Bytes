@@ -270,6 +270,7 @@ namespace EdlDRO.Compras
 
         #region Fields Similar
         private int _dosageid;
+        private string _dosagecomp;
         private int _munitid;
         private string _power;
         private bool _priceunq;
@@ -282,6 +283,15 @@ namespace EdlDRO.Compras
             set
             {
                 _dosageid = value; RaisePropertyChanged("DosageID");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public string DosageComp
+        {
+            get { return _dosagecomp; }
+            set
+            {
+                _dosagecomp = value; RaisePropertyChanged("DosageComp");
                 RaisePropertyChanged("Similar");
             }
         }
@@ -326,7 +336,7 @@ namespace EdlDRO.Compras
                     return ProductID.ToString();
                 else
                     return DrugID.ToString() + "*" +
-                        DosageID.ToString() + "*" +
+                        DosageComp.ToString() + "*" +
                         MUnitID.ToString() + "*" +
                         Power;
             }

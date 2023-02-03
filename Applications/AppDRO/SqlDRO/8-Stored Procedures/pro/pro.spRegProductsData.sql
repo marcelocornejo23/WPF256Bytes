@@ -20,7 +20,10 @@ Begin
 			a.LaboratoryID,LaboratoryName=isnull(b.Name,''),
 			a.DrugID,DrugName=isnull(c.Name,''),
 			a.PTypeID,PTypeName=isnull(d.Name,''),
-			a.DosageID,DosageName=isnull(e.Name,''),DosageUnit=isnull(e.UnitName,''),
+			a.DosageID,DosageName=isnull(e.Name,''),
+			DosageComp=case when isnull(e.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),a.DosageID),3) else e.DosageComp end,
+			DosageUnit=isnull(e.UnitName,''),
 			a.MUnitID,MUnitName=isnull(f.Name,''),
 			a.UTypeID,UTypeName=isnull(g.UnitName,''),
 			a.AMethID,AMethName=isnull(h.Name,''),

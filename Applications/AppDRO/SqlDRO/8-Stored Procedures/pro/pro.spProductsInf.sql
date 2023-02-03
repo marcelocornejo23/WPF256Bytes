@@ -7,7 +7,9 @@ As
 Begin
 	Begin Try
 		Select a.*,StockName=isnull(b.name,''),
-			Unids=c.Units,DosageName=isnull(d.name,'')
+			Unids=c.Units,DosageName=isnull(d.name,''),
+			DosageComp=case when isnull(d.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),c.DosageID),3) else d.DosageComp end
 			From [sto].[ProductStock] a
 			Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
 			Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
@@ -31,7 +33,9 @@ As
 Begin
 	Begin Try
 		Select a.*,
-			Unids=c.Units,DosageName=isnull(d.name,'')
+			Unids=c.Units,DosageName=isnull(d.name,''),
+			DosageComp=case when isnull(d.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),c.DosageID),3) else d.DosageComp end
 			From [sto].[ProdExpBatchs] a
 			Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
 			Left Outer Join [alf].[DosageForms] d On c.DosageID=d.DosageID

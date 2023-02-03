@@ -85,3 +85,13 @@ Insert Into dbo.Menu
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (31,83,'Formas Farmaceuticas Compatibles','AppDRO','ucCrud','cnCrudDosageComps','Crud','AlfaBeta')
 GO
+
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (31,83,'Formas Farmaceuticas Compatibles','AppDRO','ucCrud','cnCrudDosageComps','Crud','AlfaBeta')
+GO
+insert IntO Dbo.PermissionGroups
+(UserGroupID,UserProfileID,UserLevelID,MenuID,IsVisible,IsEnabled,TemplateID,IsShortCut,IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledS,UpdUser,UpdDate)
+SelECt UserGroupID,UserProfileID,UserLevelID,MenuID=379,IsVisible,IsEnabled,TemplateID,IsShortCut,IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledS,UpdUser,UpdDate
+froM dBo.PermissionGroups where meNuid=198
+gO

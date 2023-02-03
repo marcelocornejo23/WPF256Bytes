@@ -294,6 +294,7 @@ namespace EdlDRO.Ventas
         private int _htypeid;
         private int _ctypeid;
         private string _dosagename;
+        private string _dosagecomp;
         private string _dosageunit;
         private string _power;
         private string _munitname;

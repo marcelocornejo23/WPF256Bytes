@@ -58,6 +58,7 @@ namespace BrlDRO
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntity.DosageComp = dr["DosageComp"].ToString().Trim();
                     oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
                     oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
                     oEntity.MUnitName = dr["MUnitName"].ToString().Trim();

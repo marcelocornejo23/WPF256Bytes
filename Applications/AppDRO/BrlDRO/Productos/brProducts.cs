@@ -145,6 +145,7 @@ namespace BrlDRO
                     oEntity.AMethID = Bdl256.fnHelper.ConvertToInt32(dr["AMethID"]);
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntity.DosageComp = dr["DosageComp"].ToString().Trim();
                     oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
                     oEntity.TClassID = Bdl256.fnHelper.ConvertToInt32(dr["TClassID"]);
                     oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
@@ -416,6 +417,7 @@ namespace BrlDRO
                     oEntity.AMethID = Bdl256.fnHelper.ConvertToInt32(dr["AMethID"]);
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntity.DosageComp = dr["DosageComp"].ToString().Trim();
                     oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
                     oEntity.TClassID = Bdl256.fnHelper.ConvertToInt32(dr["TClassID"]);
                     oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);

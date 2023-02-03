@@ -28,6 +28,7 @@ namespace BrlDRO.AlfaBeta
                     oEntity.MUnitName = dr["MUnitName"].ToString().Trim();
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntity.DosageComp = dr["DosageComp"].ToString().Trim();
                     oEntity.AMethID = Bdl256.fnHelper.ConvertToInt32(dr["AMethID"]);
                     oEntity.AMethName = dr["AMethName"].ToString().Trim();
                     oEntities.Add(oEntity);

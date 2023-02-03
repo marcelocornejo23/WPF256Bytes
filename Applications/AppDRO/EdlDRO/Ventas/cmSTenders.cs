@@ -744,13 +744,13 @@ namespace EdlDRO.Ventas
             switch (ColumnName)
             {
                 case "ItemAlt":
-                    if (String.IsNullOrEmpty(ItemAlt) || ItemAlt == "A" || ItemAlt == "C" || ItemAlt == "N" || ItemAlt == "R")
+                    if (String.IsNullOrEmpty(ItemAlt) || ItemAlt == "A" || ItemAlt == "C" || ItemAlt == "N" || ItemAlt == "R" || ItemAlt == "E")
                     {
                         ErrorMsg = "";
                     }
                     else
                     {
-                        ErrorMsg = "LAS OPCIONES PERMITIDAS SON (A)-ALTERNATIVO, (C)-COMPLETAR, (N)-SIN COTIZAR, (R)-PRODUCTO REPETIDO, ( )-NORMAL O PRINCIPAL";
+                        ErrorMsg = "LAS OPCIONES PERMITIDAS SON (A)-ALTERNATIVO, (E)-ALTERNATIVO EXCEPCIONAL, (C)-COMPLETAR, (N)-SIN COTIZAR, (R)-PRODUCTO REPETIDO, ( )-NORMAL O PRINCIPAL";
                     }
                     break;
                 case "DrugID":
@@ -809,7 +809,7 @@ namespace EdlDRO.Ventas
             get
             {
                 return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageID.ToString();
+                    MUnitID.ToString() + "*" + DosageComp.ToString();
             }
         }
         #endregion
@@ -822,7 +822,7 @@ namespace EdlDRO.Ventas
             get
             {
                 return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageID.ToString() + "*" + ProductID.ToString() + ItemAlt;
+                    MUnitID.ToString() + "*" + DosageComp.ToString() + "*" + ProductID.ToString() + ExpDate + ItemAlt;
             }
         }
         #endregion

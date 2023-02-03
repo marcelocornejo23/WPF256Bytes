@@ -5,6 +5,8 @@ As
 		DrugName=isnull(c.name,''),
 		DosageName=isnull(d.name,''),
 		DosageUnit=case when isnull(d.unitname,'')='' then isnull(d.name,'') else d.unitname end,
+		DosageComp=case when isnull(d.DosageComp,'')='' then 
+			Right('000'+Convert(varchar(3),a.DosageID),3) else d.DosageComp end,
 		MUnitName=isnull(e.name,''),
 		CTempName=isnull(g.Name,'')
 		From [pro].[Products] a
@@ -32,6 +34,8 @@ As
 		a.DosageID,DosageName=isnull(i.Name,''),
 		DosageUnit=case when isnull(i.unitname,'')='' 
 			then isnull(i.name,'') else i.unitname end,
+		DosageComp=case when isnull(i.DosageComp,'')='' then 
+			Right('000'+Convert(varchar(3),a.DosageID),3) else i.DosageComp end,
 		a.UTypeID,UTypeName=isnull(j.Name,''),
 		UTypeUnit=isnull(j.unitname,''),
 		a.UPrice,a.LastCost,a.AverageCost,a.ReplCost,

@@ -4,6 +4,7 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace BrlDRO.AlfaBeta
 {
@@ -68,6 +69,30 @@ namespace BrlDRO.AlfaBeta
                 throw ex;
             }
             return oEntities.Count;
+        }
+        #endregion
+
+        #region GetDosageFormComps
+        public void GetDosageFormComps(Edl256.FullObservableCollection<EdlDRO.dgDosageForm> oCollection, int DosageID, string UserLog)
+        {
+            DalDRO.AlfaBeta.daDosageForms oDal = new DalDRO.AlfaBeta.daDosageForms();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgDosageForm> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgDosageForm>();
+                DataTable dt = oDal.GetDosageFormComps(DosageID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgDosageForm oEntity = new EdlDRO.dgDosageForm();
+                    oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
+                    oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.DosageName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
         #endregion
     }

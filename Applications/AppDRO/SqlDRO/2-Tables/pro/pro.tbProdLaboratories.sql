@@ -34,6 +34,8 @@ Create Or Alter View [pro].[vProdLaboratories]
 As
 Select LaboratoryName=isnull(b.Name,''),a.Name,
 	DrugName=isnull(c.Name,''),DosageName=isnull(d.Name,''),
+	DosageComp=case when isnull(d.DosageComp,'')='' then 
+		Right('000'+Convert(varchar(3),a.DosageID),3) else d.DosageComp end,
 	a.Power,MUnitName=isnull(e.Name,''),
 	a.LaboratoryID,a.DrugID,a.DosageID,a.MUnitID
 	From [pro].[ProdLaboratories] a

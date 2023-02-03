@@ -180,6 +180,7 @@ namespace EdlDRO.Ventas
         private int _htypeid;
         private int _drugid;
         private int _dosageid;
+        private string _dosagecomp;
         private int _munitid;
         private string _power;
         private bool _priceunq;
@@ -349,6 +350,15 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Similar");
             }
         }
+        public string DosageComp
+        {
+            get { return _dosagecomp; }
+            set
+            {
+                _dosagecomp = value; RaisePropertyChanged("DosageComp");
+                RaisePropertyChanged("Similar");
+            }
+        }
         public int MUnitID
         {
             get { return _munitid; }
@@ -390,7 +400,7 @@ namespace EdlDRO.Ventas
                     return ProductID.ToString();
                 else
                     return DrugID.ToString() + "*" +
-                        DosageID.ToString() + "*" +
+                        DosageComp.ToString() + "*" +
                         MUnitID.ToString() + "*" +
                         Power;
             }

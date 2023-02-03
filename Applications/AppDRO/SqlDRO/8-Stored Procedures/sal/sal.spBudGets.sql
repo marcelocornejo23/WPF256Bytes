@@ -20,7 +20,7 @@ Begin
 			b.CTypeID,b.CTypeName,
 			b.STypeID,b.STypeName,
 			b.MUnitID,b.MUnitName,
-			b.DosageID,b.DosageName,b.DosageUnit,
+			b.DosageID,b.DosageName,b.DosageComp,b.DosageUnit,
 			b.UTypeID,b.UTypeName,b.AverageCost,
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
 			a.DecPrice,a.PriceUnit,a.FixPrice,

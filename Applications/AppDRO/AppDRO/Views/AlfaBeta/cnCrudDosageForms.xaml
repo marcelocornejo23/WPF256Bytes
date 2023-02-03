@@ -16,7 +16,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="DosageID" 
                     cntTabOrder="1"
@@ -40,6 +41,21 @@
                     Key="Nombre Unitario:" cntTabOrder="2"
                     valWidth="200" txtCharacterCasing="Upper" 
                     txtMaxLength="30" valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxStyle}"/>        
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:bcDataGrid x:Name="dtgDosageForms" Grid.Row="3" 
+            Margin="10,5,10,0" Width="342" Height="200" 
+            CanUserAddRows="False" IsReadOnly="True"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <cc:dgTemplateColumn Header="FORMAS FARMACEUTICAS COMPATIBLES" Width="320" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DosageName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+            </DataGrid.Columns>
+        </cc:bcDataGrid>
     </Grid>
 </ui:cnCRUD>

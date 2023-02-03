@@ -9,6 +9,7 @@ CREATE TABLE [alf].[DosageForms](
 	[UnitName] [varchar](30) NOT NULL DEFAULT(''),
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
+	[DosageComp] [varchar](300) NOT NULL default(''),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

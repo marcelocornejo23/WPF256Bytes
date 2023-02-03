@@ -60,4 +60,31 @@ namespace EdlDRO.AlfaBeta
             }
         }
     }
+
+    #region cmCrudDosageComp
+    public class cmCrudDosageForm : cmDosageForm
+    {
+        public Edl256.FullObservableCollection<EdlDRO.dgDosageForm> DosageForms = new Edl256.FullObservableCollection<EdlDRO.dgDosageForm>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (DosageForms != null) DosageForms.Clear();
+        }
+        #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgDosageForm":
+                    DosageForms.RemoveAt(currIndex);
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
 }

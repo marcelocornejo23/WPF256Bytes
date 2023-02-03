@@ -1,4 +1,27 @@
-﻿Create Or Alter Procedure [pro].[uspGetDosageComps]
+﻿Create Or Alter Function [pro].[ufnGetDosageComps]
+(
+	@DosageID int
+)
+Returns @Query Table (DosageID int,DosageComp nvarchar(max))
+As
+Begin
+	Declare @RetVal nvarchar(max)=''
+	Select @RetVal=COALESCE(@RetVal + ',', '')+
+		Right('000'+Convert(varchar(3),c.DosageID),3)
+		From [pro].[DosageCompForms] a
+		Left Outer Join [pro].[DosageComps] b On a.DosageCompID=b.DosageCompID
+		Left Outer Join [pro].[DosageCompForms] c On b.DosageCompID=c.DosageCompID
+		Where a.DosageID=@DosageID
+	IF LEN(@RetVal)=0
+		Set @RetVal=Right('000'+Convert(varchar(3),@DosageID),3)
+	Else
+		Set @RetVal=substring(@RetVal,2,len(@RetVal)-1)
+	Insert Into @Query (DosageID,DosageComp) Values (@DosageID,@RetVal)
+	Return
+End
+GO
+
+Create Or Alter Procedure [pro].[uspGetDosageComps]
 As
 Begin
 	Select *
@@ -18,6 +41,21 @@ Begin
 		From [pro].[DosageCompForms] a
 		Left Outer Join [alf].[DosageForms] b On a.DosageID=b.DosageID
 		Where a.DosageCompID=@DosageCompID
+End	
+GO
+
+Create Or Alter Procedure [pro].[uspGetDosageFormComps]
+(
+	@DosageID int,@UserLog varchar(20)
+)
+As
+Begin
+	Select c.DosageID,DosageName=d.Name
+		From [pro].[DosageCompForms] a
+		Left Outer Join [pro].[DosageComps] b On a.DosageCompID=b.DosageCompID
+		Left Outer Join [pro].[DosageCompForms] c On b.DosageCompID=c.DosageCompID
+		Left Outer Join [alf].[DosageForms] d On c.DosageID=d.DosageID
+		Where a.DosageID=@DosageID and  c.DosageID<>@DosageID
 End	
 GO
 
