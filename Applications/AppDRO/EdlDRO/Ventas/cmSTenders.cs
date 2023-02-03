@@ -34,6 +34,7 @@ namespace EdlDRO.Ventas
         private string _notedispatch;
         private string _noteinvoice;
         private bool _pricecost;
+        private bool _priceqped;
         private bool _finprice;
         private bool _rowautomatic;
         private int _qtyfracc;
@@ -132,6 +133,13 @@ namespace EdlDRO.Ventas
         {
             get { return _pricecost; }
             set { _pricecost = value; RaisePropertyChanged("PriceCost"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool PriceQPed
+        {
+            get { return _priceqped; }
+            set { _priceqped = value; RaisePropertyChanged("PriceQPed"); }
         }
 
         [Edl256.Help(HelpText = "NotQuery")]
@@ -822,7 +830,7 @@ namespace EdlDRO.Ventas
             get
             {
                 return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageComp.ToString() + "*" + ProductID.ToString() + ExpDate + ItemAlt;
+                    MUnitID.ToString() + "*" + DosageComp.ToString() + "*" + ProductID.ToString() + ItemAlt;
             }
         }
         #endregion

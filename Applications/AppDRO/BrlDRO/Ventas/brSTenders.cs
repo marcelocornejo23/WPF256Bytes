@@ -69,6 +69,7 @@ namespace BrlDRO.Ventas
                     oEntity.TenderNum = dr["TenderNum"].ToString().Trim();
                     oEntity.TenDate = Bdl256.fnHelper.ConvertToDateTime(dr["TenDate"]);
                     oEntity.PriceUnit = Bdl256.fnHelper.ConvertToBool(dr["PriceUnit"]);
+                    oEntity.PriceQPed = Bdl256.fnHelper.ConvertToBool(dr["PriceQPed"]);
                     oEntity.OpeDate = Bdl256.fnHelper.ConvertToDateTime(dr["OpeDate"]);
                     oEntity.OpeHour = dr["OpeHour"].ToString().Trim();
                     oEntity.DaysBid = Bdl256.fnHelper.ConvertToInt32(dr["DaysBid"]);

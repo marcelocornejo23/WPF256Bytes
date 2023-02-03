@@ -549,11 +549,11 @@
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
                         cntViewDef="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
-                        valWidth="55" cntMargin="798,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="833,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
-                        valWidth="100" cntMargin="853,0,0,0" valBinding="True"
+                        valWidth="100" cntMargin="888,0,0,0" valBinding="True"
                         txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyTen" 
@@ -844,11 +844,11 @@
                     <dro:ucDocViewsTender x:Name="DocViewD" Grid.Row="1"
                         cntViewDef="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
-                        valWidth="55" cntMargin="798,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="833,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumTotOrd" 
-                        valWidth="100" cntMargin="853,0,0,0" valBinding="True"
+                        valWidth="100" cntMargin="888,0,0,0" valBinding="True"
                         txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyTen" 

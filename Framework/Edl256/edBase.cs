@@ -51,6 +51,7 @@ namespace Edl256
         private string _valstrn;
         private string _valstro;
         private string _valstrp;
+        private string _valstrq;
         private bool _vallog0;
         private bool _vallog1;
         private bool _vallog2;
@@ -427,6 +428,17 @@ namespace Edl256
                 return retval;
             }
             set { _valstrp = value; }
+        }
+        public string ValStrq
+        {
+            get
+            {
+                string retval = _valstrq;
+                if (_valstrq == null)
+                    retval = "";
+                return retval;
+            }
+            set { _valstrq = value; }
         }
         public bool ValLog0
         {

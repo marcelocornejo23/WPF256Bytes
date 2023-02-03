@@ -18,6 +18,8 @@ Begin
 		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerAdj,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
 			e.HTypeID,e.DrugID,e.DosageID,e.Power,e.MUnitID,e.PriceUnq,
+			DosageComp=case when isnull(i.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),e.DosageID),3) else i.DosageComp end,
 			e.UPrice,e.UPriceDate,e.Units,e.PAdjCost,e.PAdjPrec,
 			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
 			PTypeName=isnull(h.Name,''),
@@ -34,6 +36,7 @@ Begin
 		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID
 		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
 		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
+		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
 		Where a.PListID In (@PListID1,@PListID2,@PListID3,@PListID4,@PListID5)
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)

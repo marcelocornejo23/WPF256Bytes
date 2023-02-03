@@ -176,6 +176,7 @@ namespace AppDRO
                     ValDec4 = oEntity.AverageCost,
                     ValLog5 = oEntity.PriceUnq,
                     ValStrp = oEntity.UnitName.ToString(),
+                    ValStrq = oEntity.DosageComp.ToString(),
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -311,6 +312,7 @@ namespace AppDRO
             obj.Certificate = oEntity.ValStrc;
             obj.DosageID = oEntity.ValInt8;
             obj.DosageName = oEntity.ValStrd;
+            obj.DosageComp = oEntity.ValStrq;
             obj.DosageUnit = oEntity.ValStre;
             obj.MUnitID = oEntity.ValInt9;
             obj.MUnitName = oEntity.ValStrf;
@@ -505,6 +507,7 @@ namespace AppDRO
                     ValDec4 = oEntity.AverageCost,
                     ValLog5 = oEntity.PriceUnq,
                     ValStrp = oEntity.UnitName.ToString(),
+                    ValStrq = oEntity.DosageComp.ToString(),
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -639,6 +642,7 @@ namespace AppDRO
             obj.Certificate = oEntity.ValStrc;
             obj.DosageID = oEntity.ValInt8;
             obj.DosageName = oEntity.ValStrd;
+            obj.DosageComp = oEntity.ValStrq;
             obj.DosageUnit = oEntity.ValStre;
             obj.MUnitID = oEntity.ValInt9;
             obj.MUnitName = oEntity.ValStrf;
@@ -799,6 +803,7 @@ namespace AppDRO
                     ValDec3 = oEntity.UnitPCost,
                     ValLog5 = oEntity.PriceUnq,
                     ValStrp = oEntity.UnitName,
+                    ValStrq = oEntity.DosageComp.ToString(),
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -840,6 +845,7 @@ namespace AppDRO
             obj.Certificate = oEntity.ValStrc;
             obj.DosageID = oEntity.ValInt8;
             obj.DosageName = oEntity.ValStrd;
+            obj.DosageComp = oEntity.ValStrq;
             obj.DosageUnit = oEntity.ValStre;
             obj.MUnitID = oEntity.ValInt9;
             obj.MUnitName = oEntity.ValStrf;

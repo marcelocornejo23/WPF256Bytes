@@ -137,6 +137,7 @@ namespace EdlDRO.Ventas
         public int HTypeID { get; set; }
         public int DrugID { get; set; }
         public int DosageID { get; set; }
+        public string DosageComp { get; set; }
         public int MUnitID { get; set; }
         public string Power { get; set; }
         public bool PriceUnq { get; set; }
@@ -929,6 +930,7 @@ namespace EdlDRO.Ventas
                         HTypeID = y.First().HTypeID,
                         DrugID = y.First().DrugID,
                         DosageID = y.First().DosageID,
+                        DosageComp= y.First().DosageComp,
                         MUnitID = y.First().MUnitID,
                         Power = y.First().Power,
                         PriceUnq=y.First().PriceUnq,

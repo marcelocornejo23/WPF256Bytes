@@ -53,6 +53,7 @@ CREATE TABLE [sal].[Tenders](
 	[TenderTypeID] [sal].[TenderTypeID] NOT NULL,	
 	[TenderNum] [varchar](20) NOT NULL,
 	[TenDate] [date] NOT NULL,
+	[PriceQPed] [bit] NOT NULL Default(0),
 	[PriceUnit] [bit] NOT NULL Default(1),
 	[OpeDate] [date] NOT NULL,
 	[OpeHour] [char](5) NOT NULL,

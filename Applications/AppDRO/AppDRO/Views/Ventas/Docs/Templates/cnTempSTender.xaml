@@ -58,12 +58,17 @@
             Key="Precio Final:" lblWidth="100"
             valBinding="True" cntMargin="30,0,0,0"  
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="DecPrice" 
+        <!--<cc:ccLblTextBox Grid.Row="4" x:Name="DecPrice" 
             Key="Decimales:" lblWidth="125"
             cntMargin="235,0,10,0" 
             valBinding="True" valWidth="20" txtMaxLength="1"
             txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>-->
+        <cc:ccLblCheckBox Grid.Row="4" x:Name="PriceQPed" 
+            Key="Cotizacion por Pedido" lblWidth="125"
+            valBinding="True" cntMargin="240,0,10,0"  
+            ValueChanged="ParametersValueChanged"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="5" x:Name="RowAutomatic" 
             Key="Numerar Renglones:" lblWidth="100"
             valBinding="True" cntMargin="30,0,0,0"  

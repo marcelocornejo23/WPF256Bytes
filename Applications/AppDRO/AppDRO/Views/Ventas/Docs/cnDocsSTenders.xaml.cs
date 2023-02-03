@@ -275,7 +275,7 @@ namespace AppDRO
                     if (dtg.SelectedIndex - 1 > -1)
                     {
                         EdlDRO.Ventas.dgTenderDetail objAnt = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex - 1];
-                        if (objDet.Item > objAnt.Item & (objDet.ItemAlt==objAnt.ItemAlt || String.IsNullOrEmpty(objAnt.ItemAlt)))
+                        if (objDet.Item > objAnt.Item & (objDet.ItemAlt == objAnt.ItemAlt || String.IsNullOrEmpty(objAnt.ItemAlt)))
                         {
                             objDet.Item = objAnt.Item;
                             objDet.QtyOrd = objAnt.QtyOrd;
@@ -400,10 +400,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = docPriceCost ? 180 - 35 : 175 - 35;
+                            column.Width = docPriceCost ? 180 - 15 : 175 - 15;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 173 - 35 : 161 - 35;
+                            column.Width = docPriceCost ? 173 - 20 : 161 - 20;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
@@ -469,10 +469,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = docPriceCost ? 180 - 35 : 155 - 35;
+                            column.Width = docPriceCost ? 180 - 15 : 155 - 15;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 176 - 35 : 156 - 35;
+                            column.Width = docPriceCost ? 176 - 20 : 156 - 20;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
