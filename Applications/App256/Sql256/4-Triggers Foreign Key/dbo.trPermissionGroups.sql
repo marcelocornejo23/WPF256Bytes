@@ -175,6 +175,7 @@ Begin
 				Left Outer Join [dbo].[Permissions] c On a.MenuID=c.MenuID
 					and b.UserID=c.UserID
 				Where c.MenuID is null and a.IsVisible=1
+					and b.UserID is not null
 
 		Insert Into [dbo].[MenuUsers]
 			(UserID,MenuID,OrdNum,IsOpen)
