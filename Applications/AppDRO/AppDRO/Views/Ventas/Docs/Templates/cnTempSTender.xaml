@@ -34,11 +34,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
+        <!--<cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
             valBinding="True" cntMargin="0,0,10,0"
             lblWidth="30" Key="Obs:"
             valWidth="350" txtHeight="70"            
-            Style="{DynamicResource genNoteStyle}"/>
+            Style="{DynamicResource genNoteStyle}"/>-->
         <dro:ccCboTenderQtyFrac Grid.Row="2" x:Name="QtyFracc" 
             Key="Tipo:" lblWidth="30"
             valBinding="true" valWidth="200"  

@@ -91,7 +91,7 @@ Begin
 			AverageCost,ReplCost,ReplCostDate,PAdjCost,PAdjPrec,PUtiCost,
 			Discontinued,TempLack,Labelled,Serialized,PriceUnq,
 			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
-			laboratoryname,drugname,dosagename,dosageunit,munitname,
+			laboratoryname,drugname,dosagename,dosagecomp,dosageunit,munitname,
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,InfDays,
 			StockMin,AllowChg,QuoteReq,InPriceList,Discount1,Discount2,
 			InfNote,InfUser,InfDate,Revision,RevUser,RevDate,
