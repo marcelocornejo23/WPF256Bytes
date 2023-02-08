@@ -1,0 +1,164 @@
+﻿<UserControl x:Class="AppDRO.cnTempSTenderPro"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+
+        <cc:ccLblTextBox Grid.Row="1" x:Name="ProductName" 
+            Key="Producto:" cntIsEnabled="False"
+            txtMaxLength="50"    
+            valWidth="270" txtCharacterCasing="Upper" 
+            valBinding="True" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Detail" 
+            Key="Presentacion:" cntIsEnabled="False"
+            txtMaxLength="50"    
+            valWidth="270" txtCharacterCasing="Upper" 
+            valBinding="True" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+
+        <dro:ccCboLaboratories Grid.Row="3" x:Name="LaboratoryID" 
+            Key="Laboratorio:" cntIsEnabled="False"
+            valBinding="true" valWidth="220"
+            cboIsTargetUpdateByID="True"
+            Style="{DynamicResource alfLaboratoryStyle}"/>
+        <dro:ccCboDrugs Grid.Row="4" x:Name="DrugID" 
+            Key="Droga:" cntIsEnabled="False"
+            valBinding="true" valWidth="220"
+            cboIsTargetUpdateByID="True"
+            Style="{DynamicResource alfDrugStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="5" x:Name="UnitName" 
+            Key="Desc.x Unidad:" valWidth="270" 
+            valBinding="True"  cntIsEnabled="False"
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="6" x:Name="Power" 
+            Key="Potencia:"  cntIsEnabled="False"
+            valWidth="70" txtCharacterCasing="Upper" 
+            valBinding="True"      
+            cntIsRequired="true"     
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="6" x:Name="Units" 
+            valBinding="true"  cntIsEnabled="False"
+            cntIsRequired="true"  
+            cntMargin="205,0,10,0"     
+            Style="{DynamicResource proUnitsStyle}"/>
+        <dro:ccCboUnitsOfMeasurement Grid.Row="7" x:Name="MUnitID" 
+            Key="Medidas:"  cntIsEnabled="False"
+            valBinding="true" valWidth="220"
+            cntIsRequired="true"
+            cboIsTargetUpdateByID="True"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboDosageForms Grid.Row="8" x:Name="DosageID" 
+            Key="Pres.Farmaceutica:"  cntIsEnabled="False"
+            valBinding="true" valWidth="220"
+            cboIsPreLoaded="False"
+            cboIsTargetUpdateByID="True"                  
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="9" x:Name="Certificate" 
+            valBinding="true"  cntIsEnabled="False"
+            Style="{DynamicResource proCertificateStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="9" x:Name="PriceUnit" 
+            Key="Cotizacion por Unidad:"  cntIsEnabled="False"
+            valBinding="True" lblWidth="120" cntMargin="195,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+
+        <dro:ccCboProdSaleTypes Grid.Row="10" x:Name="HTypeID" 
+            Key="Comercializacion:"  cntIsEnabled="False"
+            valBinding="true" valWidth="220"
+            cntIsRequired="true"
+            cboIsTargetUpdateByID="True" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="11" x:Name="UnitPrice" 
+            Key="Precio Base:" 
+            valBinding="True" valWidth="85"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="11" x:Name="UnidPrice" 
+            Key="Precio Base por Unidad:" lblWidth="0"
+            valBinding="True" valWidth="85"
+            cntMargin="200,0,0,0"
+            Style="{DynamicResource genPrice2DecStyle}"/>        
+        <cc:ccLblDatePicker Grid.Row="11" x:Name="UPriceDate" 
+            Key="Fecha:" lblWidth="0"  cntIsEnabled="False"
+            valBinding="True" cntMargin="295,0,10,0"      
+            Style="{DynamicResource wpfDateStyle}"/>
+
+
+        <cc:ccLblTextBox Grid.Row="12" x:Name="PDisc1" 
+           Key="Desctos:" 
+           valBinding="True" 
+           Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="12" x:Name="PDisc2" 
+            Key=" + "  lblWidth="20"   
+            valBinding="True" cntMargin="140,0,0,0"     
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="13" x:Name="UnitPCost" 
+            Key="Costo Base::" 
+            valBinding="True" valWidth="85"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="13" x:Name="UnidPCost" 
+            Key="Costo por Unidad:" lblWidth="0"
+            valBinding="True" valWidth="85"
+            cntMargin="200,0,0,0"
+            Style="{DynamicResource genPrice2DecStyle}"/>        
+
+        <cc:ccLblTextBox Grid.Row="14" x:Name="PUtil" 
+           Key="Utilidad:" 
+           valBinding="True" valWidth="60"
+           Style="{DynamicResource genPrice2DecStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="14" x:Name="Disc1" 
+           Key="Dcto:" lblWidth="40" cntIsEnabled="False"
+           valBinding="True" cntMargin="165,0,0,0" 
+           Style="{DynamicResource wpfDisc6DecStyle}"/>
+
+        <!--<cc:ccLblTextBox Grid.Row="14" x:Name="Disc1" 
+           Key="Desctos:" lblWidth="60"
+           valBinding="True" cntMargin="185,0,0,0" 
+           Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="14" x:Name="Disc2" 
+            Key=" + "  lblWidth="20"   
+            valBinding="True" cntMargin="285,0,0,0"     
+            Style="{DynamicResource wpfDisc2DecStyle}"/>-->
+
+        <cc:ccLblTextBox Grid.Row="15" x:Name="Price" 
+            Key="Precio Final:" 
+            valBinding="True" valWidth="85"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="15" x:Name="PriceUnid" 
+            Key="Precio por Unidad:" lblWidth="0" 
+            valBinding="True" valWidth="85"
+            cntMargin="200,0,0,0"
+            Style="{DynamicResource genPrice2DecStyle}"/>        
+    </Grid>
+</UserControl>

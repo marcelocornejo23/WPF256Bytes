@@ -69,7 +69,7 @@
                 <dro:ccCboSFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="165" cntIsReadOnly="True"
+                    valWidth="165" 
                     cntMargin="0,0,0,0" lblWidth="60"
                     RaiseValueChanged="FacTipoID_RaiseValueChanged"     
                     cboIsEnabledDoubleClickClearText="True"
@@ -125,8 +125,8 @@
                     x:Name="PopData2" Visibility="Collapsed"
                     IsEntity="False" Height="150" Margin="0,0,0,5"  
                     BarTitle="    D A T O S  A D I C I O N A L E S" 
-                    CntMain="AppDRO.cnTempSTender,AppDRO" 
-                    CntChild="AppDRO.cnTempSTender,AppDRO" 
+                    CntMain="AppDRO.cnTempSTenderDat,AppDRO" 
+                    CntChild="AppDRO.cnTempSTenderDat,AppDRO"
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>                
             </Grid>
             <Grid Grid.Column="2">
@@ -152,8 +152,8 @@
                     IsEntity="False" Height="50" Margin="10,0,0,5"     
                     BarTitle="    D A T O S  D E  L A  L I C I T A C I O N" 
                     InitEnabled="True"  
-                    CntMain="AppDRO.cnTemISTenders,AppDRO"     
-                    CntChild="AppDRO.cnTemESTenders,AppDRO"           
+                    CntMain="AppDRO.cnTempSTenderBas,AppDRO"     
+                    CntChild="AppDRO.cnTempSTenderBas,AppDRO"            
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
                     Key="Obs:" lblWidth="30" cntMargin="0,0,0,0"

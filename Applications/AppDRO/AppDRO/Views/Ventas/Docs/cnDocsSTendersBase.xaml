@@ -26,17 +26,22 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="TenderNum" 
+            Key="Nº:" lblWidth="20" cntTabOrder="4"
+            valBinding="True" valWidth="100"
+            Visibility="Collapsed" cntIsGridQuery="True"
+            Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
-            Key="Proveedor:" cntTabOrder="6" Visibility="Collapsed" 
+            Key="Cliente:" cntTabOrder="8" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
-            Key="Pcia:" cntTabOrder="7" Visibility="Collapsed" 
+            Key="Pcia:" cntTabOrder="9" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
-            Key="Localidad:" cntTabOrder="8" Visibility="Collapsed"
+            Key="Localidad:" cntTabOrder="10" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
@@ -60,7 +65,7 @@
             <dro:ccCboSFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
                 Key="Facturacion:" cntTabOrder="1"
                 valBinding="true" cntIsRequired="true"
-                valWidth="165" cntIsReadOnly="True"
+                valWidth="165" 
                 cntMargin="0,0,0,0" lblWidth="60"
                 RaiseValueChanged="FacTipoID_RaiseValueChanged"     
                 cboIsEnabledDoubleClickClearText="True"
@@ -134,8 +139,8 @@
                 IsEntity="False" Height="100" Margin="85,0,0,5"     
                 BarTitle="    D A T O S  D E  L A  L I C I T A C I O N" 
                 InitEnabled="True"  
-                CntMain="AppDRO.cnTemESTenders,AppDRO"     
-                CntChild="AppDRO.cnTemESTenders,AppDRO"           
+                CntMain="AppDRO.cnTempSTenderBas,AppDRO"     
+                CntChild="AppDRO.cnTempSTenderBas,AppDRO"           
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
         </Grid>
         
@@ -143,8 +148,8 @@
             x:Name="PopData2" Margin="70,0,0,5"
             IsEntity="False" Height="95" 
             BarTitle="    D A T O S  A D I C I O N A L E S" 
-            CntMain="AppDRO.cnTempSTender,AppDRO" 
-            CntChild="AppDRO.cnTempSTender,AppDRO" 
+            CntMain="AppDRO.cnTempSTenderDat,AppDRO" 
+            CntChild="AppDRO.cnTempSTenderDat,AppDRO" 
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
         <Grid Grid.Row="4" Margin="10,0,10,0">

@@ -180,18 +180,18 @@ namespace AppDRO
             {
                 case 2:
                     Template.BarTitle = "    P R E S U P U E S T O";
-                    Template.CntMain = "AppDRO.cnTemISBudgets,AppDRO";
-                    Template.CntChild = "AppDRO.cnTemESBudgets,AppDRO";
+                    Template.CntMain = "AppDRO.cnTempSBudgetDoc,AppDRO";
+                    Template.CntChild = "AppDRO.cnTempSBudgetDet,AppDRO";
                     break;
                 case 3:
                     Template.BarTitle = "    L I C I T A C I O N";
-                    Template.CntMain = "AppDRO.cnTemISTenders,AppDRO";
-                    Template.CntChild = "AppDRO.cnTemOSTenders,AppDRO";
+                    Template.CntMain = "AppDRO.cnTempSTenderDoc,AppDRO";
+                    Template.CntChild = "AppDRO.cnTempSTenderDet,AppDRO";
                     break;
                 default:
                     Template.BarTitle = "    G E N E R A L";
-                    Template.CntMain = "AppDRO.cnTemISOrders,AppDRO";
-                    Template.CntChild = "AppDRO.cnTemESOrders,AppDRO";
+                    Template.CntMain = "AppDRO.cnTempSOrderDoc,AppDRO";
+                    Template.CntChild = "AppDRO.cnTempSOrderDet,AppDRO";
                     break;
             }
             if (BarTitle != Template.BarTitle)

@@ -23,6 +23,20 @@ namespace AppDRO
         public cnDocsSTendersBase()
         {
             _IsCnDocs = true;
+            EdlDRO.Ventas.cmDocTender ndf = new EdlDRO.Ventas.cmDocTender();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.DocDate = DateTime.Now;
+            ndf.StockID = 1;
+            ndf.Priority = 3;
+            ndf.DecPrice = 2;
+            ndf.QtyFracc = 1;
+            ndf.FinPrice = true;
+            ndf.PriceUnit = true;
+            ndf.PriceCost = true;
+            ndf.EnabledPUtil = true;
+            ndf.EnabledPrice = true;
+            ndf.CreDate = DateTime.Now;
+            _oNewContext = ndf;
             EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
@@ -114,6 +128,23 @@ namespace AppDRO
         }
         #endregion
 
+        #region ItemDetail
+        public override void ItemDetailShow()
+        {
+            if (objDoc.DocID != 0)
+            {
+                BrlDRO.Ventas.brDocsTenders oBrl = new BrlDRO.Ventas.brDocsTenders();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
         }

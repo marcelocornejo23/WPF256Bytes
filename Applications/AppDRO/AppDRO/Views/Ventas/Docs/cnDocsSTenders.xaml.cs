@@ -769,7 +769,7 @@ namespace AppDRO
                 {
                     if (objDet.ProductID != 0)
                     {
-                        Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTemPSTenders(objDet), "Datos Adicionales del Producto", 627, 345, this);
+                        Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTempSTenderPro(objDet), "Datos Adicionales del Producto", 627, 345, this);
                         oWin.ShowDialog();
                     }
                 }

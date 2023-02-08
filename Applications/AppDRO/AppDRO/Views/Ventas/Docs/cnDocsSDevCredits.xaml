@@ -180,8 +180,8 @@
                     IsEntity="False" Height="50" Margin="10,0,0,5"     
                     BarTitle="    G E N E R A L" 
                     InitEnabled="True"  
-                    CntMain="AppDRO.cnTemISGeneral,AppDRO"     
-                    CntChild="AppDRO.cnTemESGeneral,AppDRO"           
+                    CntMain="AppDRO.cnTempSGeneralDoc,AppDRO"     
+                    CntChild="AppDRO.cnTempSGeneralDet,AppDRO"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
                     Key="Obs:" lblWidth="30" cntMargin="0,0,0,0"
