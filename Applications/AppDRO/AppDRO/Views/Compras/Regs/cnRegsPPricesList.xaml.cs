@@ -59,14 +59,14 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-                if (chw != null)
-                {
-                    chw._oPermission.IsEnabledI = false;
-                    Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                    ucr.SetButtons();
-                    ucr.btnEnabled(false, false);
-                }
+                //Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                //if (chw != null)
+                //{
+                //    chw._oPermission.IsEnabledI = false;
+                //    Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                //    ucr.SetButtons();
+                //    ucr.btnEnabled(false, false);
+                //}
                 LaboratoryID.IsEnabled = true;
                 DrugID.IsEnabled = true;
                 PTypeID.IsEnabled = true;

@@ -55,7 +55,7 @@ namespace BrlDRO.Compras
                     oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);
                     oEntity.StockCri = Bdl256.fnHelper.ConvertToInt32(dr["StockCri"]);
                     oEntity.StockDis = Bdl256.fnHelper.ConvertToInt32(dr["StockDis"]);
-                    oEntity.Discountinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
+                    oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
                     oEntity.TempLack = Bdl256.fnHelper.ConvertToBool(dr["TempLack"]);
                     oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
                     oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);

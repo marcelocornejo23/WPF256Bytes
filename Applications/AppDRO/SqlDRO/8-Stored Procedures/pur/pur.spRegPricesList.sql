@@ -80,6 +80,7 @@ Begin
 					Discontinued=z.Discontinued,TempLack=z.TempLack,
 					AllowChg=z.AllowChg,QuoteReq=z.QuoteReq,
 					StockMin=z.StockMin,StockCri=z.StockCri,
+					InfNote=z.InfNote,InfDays=z.InfDays,
 					InfUser=@UserLog,InfDate=getdate()
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,

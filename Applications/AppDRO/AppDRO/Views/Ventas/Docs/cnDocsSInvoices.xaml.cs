@@ -68,32 +68,29 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (FacTipoID.oEntity.AccAcrID != null)
+            objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
+            string BarTitle = Template.BarTitle;
+            switch (objDoc.TemplateID)
             {
-                objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
-                string BarTitle = Template.BarTitle;
-                switch (objDoc.FacTypeID)
-                {
-                    case 1:
-                        Template.BarTitle = "    G E N E R A L";
-                        Template.CntMain = "AppDRO.cnTempSGeneralDoc,AppDRO";
-                        Template.CntChild = "AppDRO.cnTempSGeneralDet,AppDRO";
-                        break;
-                    case 2:
-                        Template.BarTitle = "    P R E S U P U E S T O";
-                        Template.CntMain = "AppDRO.cnTempSBudgetDoc,AppDRO";
-                        Template.CntChild = "AppDRO.cnTempSBudgetDet,AppDRO";
-                        break;
-                    case 3:
-                        Template.BarTitle = "    L I C I T A C I O N";
-                        Template.CntMain = "AppDRO.cnTempSTenderDoc,AppDRO";
-                        Template.CntChild = "AppDRO.cnTempSTenderDet,AppDRO";
-                        break;
-                }
-                if (BarTitle != Template.BarTitle)
-                {
-                    Template.Setup();
-                }
+                case 2:
+                    Template.BarTitle = "    P R E S U P U E S T O";
+                    Template.CntMain = "AppDRO.cnTempSBudgetDoc,AppDRO";
+                    Template.CntChild = "AppDRO.cnTempSBudgetDet,AppDRO";
+                    break;
+                case 3:
+                    Template.BarTitle = "    L I C I T A C I O N";
+                    Template.CntMain = "AppDRO.cnTempSTenderDoc,AppDRO";
+                    Template.CntChild = "AppDRO.cnTempSTenderDet,AppDRO";
+                    break;
+                default:
+                    Template.BarTitle = "    G E N E R A L";
+                    Template.CntMain = "AppDRO.cnTempSGeneralDoc,AppDRO";
+                    Template.CntChild = "AppDRO.cnTempSGeneralDet,AppDRO";
+                    break;
+            }
+            if (BarTitle != Template.BarTitle)
+            {
+                Template.Setup();
             }
             if (String.IsNullOrEmpty(objDoc.FacTipoID))
             {

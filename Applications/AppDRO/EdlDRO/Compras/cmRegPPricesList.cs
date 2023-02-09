@@ -196,7 +196,7 @@ namespace EdlDRO.Compras
             get { return _stockdis; }
             set { _stockdis = value; RaisePropertyChanged("StockDis"); }
         }
-        public bool Discountinued
+        public bool Discontinued
         {
             get { return _discontinued; }
             set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
