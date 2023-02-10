@@ -15,11 +15,17 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnTempPTenderDoc : UserControl
+    public partial class cnTempPBudGetDoc : UserControl
     {
-        public cnTempPTenderDoc()
+        public cnTempPBudGetDoc()
         {
             InitializeComponent();
         }
+
+        #region BtnSearch_Click
+        private void BtnSearch_Click(object sender, RoutedEventArgs e)
+        {
+        }
+        #endregion
     }
 }

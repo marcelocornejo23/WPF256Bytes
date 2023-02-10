@@ -21,5 +21,11 @@ namespace AppDRO
         {
             InitializeComponent();
         }
+
+        #region BtnSearch_Click
+        private void BtnSearch_Click(object sender, RoutedEventArgs e)
+        {
+        }
+        #endregion
     }
 }

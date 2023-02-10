@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="AppDRO.cnTempPTenderDoc"
+﻿<UserControl x:Class="AppDRO.cnTempPBudGetDoc"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -36,9 +36,15 @@
             cntMargin="160,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <erp:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
-            Key="Cliente:" cntTabOrder="1" 
-            valBinding="true" cntIsRequired="true"
-            valWidth="267" lbl1Width="73" cntMargin="0,0,0,0"
+            Key="Cliente:" cntTabOrder="1" lblWidth="50"
+            valBinding="true" cntIsRequired="true" 
+            valWidth="267" lbl1Width="65" 
+            cntMargin="0,0,0,0" Key1="Codigo:    "
             Style="{DynamicResource genCustomerStyle}"/>
+        <ui:ccBtnToolBar x:Name="BtnSearch"
+            Grid.Row="2" Margin="315,0,0,0" VerticalAlignment="Top"
+            ToolTip="Buscar" IconName="iconSearch"
+            Click="BtnSearch_Click"
+            Style="{DynamicResource btnToolBarStyle}"/>
     </Grid>
 </UserControl>
