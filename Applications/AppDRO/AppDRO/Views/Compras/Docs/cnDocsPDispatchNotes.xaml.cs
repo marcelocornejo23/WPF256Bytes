@@ -20,6 +20,7 @@ namespace AppDRO
     {
         private EdlDRO.Compras.cmDocDispatchNote objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
+        private List<EdlDRO.enTemplate> _Templates = new List<EdlDRO.enTemplate>();
         //private int WarehID=1;
         private bool SelItem;
         public cnDocsPDispatchNotes()
@@ -36,6 +37,21 @@ namespace AppDRO
             dtgDViewP.ItemsSource = objDoc.Pgroup;
             dtgDViewS.ItemsSource = objDoc.Series;
         }
+
+        #region GetParameters
+        public override void GetParameters()
+        {
+            try
+            {
+                BrlDRO.Compras.brTemplates oBit = new BrlDRO.Compras.brTemplates();
+                _Templates = oBit.GetList(Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
 
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)

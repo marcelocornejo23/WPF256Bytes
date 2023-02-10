@@ -75,7 +75,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,
+		Select a.DocID,a.Item,a.ProductID,Units=isnull(b.Units,0),
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.LabProdID,a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,
 			a.Troquel,a.Gtin,a.Certificate,a.LabProduct,a.LabDetail,

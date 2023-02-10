@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="AppDRO.cnTemOPTenders"
+﻿<UserControl x:Class="AppDRO.cnTempPTenderDoc"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -25,15 +25,15 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <dro:ccCboTenderTypes Grid.Row="1" x:Name="TenderTypeID" 
-            Key="Tipo:" lblWidth="30"
-            valBinding="true" valWidth="180"  
-            cntMargin="0,0,0,0"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="TenderNum" 
-            Key="Nº:" lblWidth="20" 
-            valBinding="True" valWidth="100"
-            cntMargin="220,0,10,0" cntIsGridQuery="True"
+        <cc:ccLblTextBox Grid.Row="1" x:Name="DesID" 
+            Key="Presupuesto:" lblWidth="60" 
+            cntTabOrder="4" valBinding="True" 
+            cntMargin="0,0,10,0" cntIsGridQuery="True"
+            Style="{DynamicResource genDocIDStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="PurchaseOrder" 
+            Key="Orden de Compra:" lblWidth="90" 
+            valBinding="True" valWidth="90"
+            cntMargin="160,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <erp:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
             Key="Cliente:" cntTabOrder="1" 

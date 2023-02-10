@@ -23,6 +23,9 @@ namespace BrlDRO.Compras
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.BarTitle = dr["BarTitle"].ToString().Trim();
+                    oEntity.CntMain = dr["CntMain"].ToString().Trim();
+                    oEntity.CntChild = dr["CntChild"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }
@@ -55,6 +58,9 @@ namespace BrlDRO.Compras
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                    oEntity.BarTitle = dr["BarTitle"].ToString().Trim();
+                    oEntity.CntMain = dr["CntMain"].ToString().Trim();
+                    oEntity.CntChild = dr["CntChild"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

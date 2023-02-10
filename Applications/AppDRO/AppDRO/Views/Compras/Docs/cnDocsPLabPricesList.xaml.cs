@@ -426,7 +426,7 @@ namespace AppDRO
             }
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                if (String.IsNullOrEmpty(RetVal))
+                if (String.IsNullOrEmpty(RetVal) && !String.IsNullOrEmpty(ucFile.Text))
                 {
                     Wpf256.bcChildWindow ucChildWindow = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (ucChildWindow != null)

@@ -10,6 +10,9 @@ namespace EdlDRO
         public int TemplateID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
+        public string BarTitle { get; set; }
+        public string CntMain { get; set; }
+        public string CntChild { get; set; }
     }
 
     public class cmTemplate : Edl256.cmCRUD
@@ -18,6 +21,9 @@ namespace EdlDRO
         private string _name;
         private bool? _active;
         private bool? _enabled;
+        private string _bartitle;
+        private string _cntmain;
+        private string _cntchild;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int TemplateID
@@ -39,6 +45,21 @@ namespace EdlDRO
         {
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public string BarTitle
+        {
+            get { return _bartitle; }
+            set { _bartitle = value; RaisePropertyChanged("BarTitle"); }
+        }
+        public string CntMain
+        {
+            get { return _cntmain; }
+            set { _cntmain = value; RaisePropertyChanged("CntMain"); }
+        }
+        public string CntChild
+        {
+            get { return _cntchild; }
+            set { _cntchild = value; RaisePropertyChanged("CntChild"); }
         }
         public string Flag
         {

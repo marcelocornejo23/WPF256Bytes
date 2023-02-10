@@ -1,24 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddCrudTemplates]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddCrudTemplates]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdCrudTemplates]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdCrudTemplates]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelCrudTemplates]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelCrudTemplates]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActCrudTemplates]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActCrudTemplates]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetCrudTemplates]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetCrudTemplates]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetTemplates]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetTemplates]
-GO
-
-Create Or Alter Procedure [pur].[uspGetTemplates]
+﻿Create Or Alter Procedure [pur].[uspGetTemplates]
 (
 	@UserLog varchar(20)
 )
@@ -27,7 +7,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select TemplateID,Name,Active
+		Select TemplateID,Name,Active,BarTitle,CntMain,CntChild
 			From [pur].[Templates]
 			Where Enabled=1
 	End Try
@@ -57,10 +37,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[Templates]
-				(Name,Active,CreUser)
-				Select Name,Active,@UserLog
+				(Name,Active,BarTitle,CntMain,CntChild,CreUser)
+				Select Name,Active,BarTitle,CntMain,CntChild,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit)
+					With (Name char(30),Active bit,BarTitle varchar(50),
+						CntMain varchar(50),CntChild varchar(50))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -94,10 +75,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pur].[Templates]
 				Set Name=x.Name,Active=x.Active,
+					BarTitle=x.BarTitle,
+					CntMain=x.CntMain,CntChild=x.CntChild,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Templates] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (TemplateID int,Name char(30),Active bit) x
+					With (TemplateID int,Name char(30),Active bit,
+					BarTitle varchar(50),
+						CntMain varchar(50),CntChild varchar(50)) x
 				Where a.TemplateID=x.TemplateID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -195,6 +180,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pur].[Templates]'
 		Set @Columns='TemplateID,name,active,enabled,
+			bartitle,cntmain,cntchild,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

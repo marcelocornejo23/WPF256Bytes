@@ -498,10 +498,17 @@ namespace Wpf256
                             for (int i = 0; i < ctrl.Items.Count; i++)
                             {
                                 DataGridRow row = DataGridHelper.GetRow(ctrl, i);
-                                if (row != null && Validation.GetHasError(row))
+                                if (row == null)
                                 {
-                                    ValidError = ctrl.UniqueErrorMsg;
                                     break;
+                                }
+                                else
+                                {
+                                    if (row != null && Validation.GetHasError(row))
+                                    {
+                                        ValidError = ctrl.UniqueErrorMsg;
+                                        break;
+                                    }
                                 }
                             }
                         }

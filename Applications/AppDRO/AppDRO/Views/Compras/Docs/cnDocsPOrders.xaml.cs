@@ -19,6 +19,7 @@ namespace AppDRO
     public partial class cnDocsPOrders : Wpf256.cnDocs
     {
         private EdlDRO.Compras.cmDocOrder objDoc;
+        private List<EdlDRO.enTemplate> _Templates = new List<EdlDRO.enTemplate>();
         public cnDocsPOrders()
         {
             _IsCnDocs = true;
@@ -42,12 +43,21 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
-            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("OC");
-            EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Update)
+            try
             {
-                UpdatePrices();
+                BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+                _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("OC");
+                EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
+                if (FormAction == Wpf256.Forms.Action.Update)
+                {
+                    UpdatePrices();
+                }
+                BrlDRO.Compras.brTemplates oBit = new BrlDRO.Compras.brTemplates();
+                _Templates = oBit.GetList(Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion
@@ -103,6 +113,18 @@ namespace AppDRO
                 {
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
+            }
+            objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
+            string BarTitle = Template.BarTitle;
+            foreach (EdlDRO.enTemplate item in _Templates.Where(x => x.TemplateID == objDoc.TemplateID))
+            {
+                Template.BarTitle = "    " + item.BarTitle;
+                Template.CntMain = item.CntMain;
+                Template.CntChild = item.CntChild;
+            }
+            if (BarTitle != Template.BarTitle)
+            {
+                Template.Setup();
             }
         }
         #endregion

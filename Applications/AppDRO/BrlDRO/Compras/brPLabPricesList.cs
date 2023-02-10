@@ -151,6 +151,7 @@ namespace BrlDRO.Compras
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     oEntity.AlfaBetaID = Bdl256.fnHelper.ConvertToInt32(dr["AlfaBetaID"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.LabCode = dr["LabCode"].ToString().Trim();
                     oEntity.DisCode = dr["DisCode"].ToString().Trim();
                     oEntity.BarCode = dr["BarCode"].ToString().Trim();

@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnTempSBudgetDoc : UserControl
+    public partial class cnTempSBudGetDoc : UserControl
     {
-        public cnTempSBudgetDoc()
+        public cnTempSBudGetDoc()
         {
             InitializeComponent();
         }

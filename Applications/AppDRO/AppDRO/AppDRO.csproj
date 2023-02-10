@@ -546,6 +546,12 @@
     <Compile Include="Views\Compras\Docs\Templates\cnGridPProdIng.xaml.cs">
       <DependentUpon>cnGridPProdIng.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Docs\Templates\cnTempPBudGetDoc.xaml.cs">
+      <DependentUpon>cnTempPBudGetDoc.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Compras\Docs\Templates\cnTempPGeneralDoc.xaml.cs">
+      <DependentUpon>cnTempPGeneralDoc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Compras\Regs\cnRegsPReceivings.xaml.cs">
       <DependentUpon>cnRegsPReceivings.xaml</DependentUpon>
     </Compile>
@@ -792,8 +798,8 @@
     <Compile Include="Views\Compras\Regs\cnRegsPPricesList.xaml.cs">
       <DependentUpon>cnRegsPPricesList.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Docs\Templates\cnTemOPTenders.xaml.cs">
-      <DependentUpon>cnTemOPTenders.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Docs\Templates\cnTempPTenderDoc.xaml.cs">
+      <DependentUpon>cnTempPTenderDoc.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\Templates\ucDocViewsPPrice.xaml.cs">
       <DependentUpon>ucDocViewsPPrice.xaml</DependentUpon>
@@ -1083,8 +1089,8 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSTenderBas.xaml.cs">
       <DependentUpon>cnTempSTenderBas.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Docs\Templates\cnTempSBudgetDet.xaml.cs">
-      <DependentUpon>cnTempSBudgetDet.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSBudGetDet.xaml.cs">
+      <DependentUpon>cnTempSBudGetDet.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSGeneralDet.xaml.cs">
       <DependentUpon>cnTempSGeneralDet.xaml</DependentUpon>
@@ -1092,8 +1098,8 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSTenderDoc.xaml.cs">
       <DependentUpon>cnTempSTenderDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Docs\Templates\cnTempSBudgetDoc.xaml.cs">
-      <DependentUpon>cnTempSBudgetDoc.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSBudGetDoc.xaml.cs">
+      <DependentUpon>cnTempSBudGetDoc.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSGeneralDoc.xaml.cs">
       <DependentUpon>cnTempSGeneralDoc.xaml</DependentUpon>
@@ -1286,6 +1292,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Compras\Docs\Templates\cnGridPProdIng.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Docs\Templates\cnTempPBudGetDoc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Docs\Templates\cnTempPGeneralDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1617,7 +1631,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\Docs\Templates\cnTemOPTenders.xaml">
+    <Page Include="Views\Compras\Docs\Templates\cnTempPTenderDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2005,7 +2019,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Docs\Templates\cnTempSBudgetDet.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSBudGetDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2017,7 +2031,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Docs\Templates\cnTempSBudgetDoc.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSBudGetDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
