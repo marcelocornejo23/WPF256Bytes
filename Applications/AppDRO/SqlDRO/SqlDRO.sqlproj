@@ -126,6 +126,8 @@
     <Folder Include="4-Triggers\snt" />
     <Folder Include="7-Functions\pla" />
     <Folder Include="4-Triggers\alf" />
+    <Folder Include="2-Tables\med" />
+    <Folder Include="6-Views\med" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -313,6 +315,14 @@
     <None Include="4-Triggers\pur\pur.trReceivingsRev.sql" />
     <None Include="4-Triggers\pro\pro.trDosageComps.sql" />
     <None Include="8-Stored Procedures\pro\pro.spDosageComps.sql" />
+    <None Include="2-Tables\med\med.tbInsurances.sql" />
+    <None Include="2-Tables\med\med.tbMembers.sql" />
+    <None Include="2-Tables\med\med.tbDiagnoses.sql" />
+    <None Include="2-Tables\med\med.tbPhysicians.sql" />
+    <None Include="2-Tables\med\med.tbPrescriptions.sql" />
+    <None Include="2-Tables\med\med.tbAdmAgreements.sql" />
+    <None Include="6-Views\med\med.vMembers.sql" />
+    <None Include="6-Views\med\med.vPrescriptions.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -1016,5 +1026,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\pro\pro.tbDosageComps.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-User Defined Types\med.udDataTypes.sql" />
   </ItemGroup>
 </Project>

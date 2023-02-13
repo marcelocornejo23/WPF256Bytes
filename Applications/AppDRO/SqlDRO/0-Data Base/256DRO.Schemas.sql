@@ -10,6 +10,8 @@ Create Schema snt
 GO
 Create Schema pla
 GO
+Create Schema med
+GO
 
 Create Schema tmp
 GO

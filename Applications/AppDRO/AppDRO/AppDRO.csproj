@@ -1074,15 +1074,6 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSTenderDat.xaml.cs">
       <DependentUpon>cnTempSTenderDat.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Docs\Templates\zborrarcnTempSBudGet.xaml.cs">
-      <DependentUpon>zborrarcnTempSBudGet.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Ventas\Docs\Templates\zborrarcnTempSDispatch.xaml.cs">
-      <DependentUpon>zborrarcnTempSDispatch.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Ventas\Docs\Templates\zborrarcnTempSInvoice.xaml.cs">
-      <DependentUpon>zborrarcnTempSInvoice.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSTenderDet.xaml.cs">
       <DependentUpon>cnTempSTenderDet.xaml</DependentUpon>
     </Compile>
@@ -1999,18 +1990,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Docs\Templates\zborrarcnTempSBudGet.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\Ventas\Docs\Templates\zborrarcnTempSDispatch.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\Ventas\Docs\Templates\zborrarcnTempSInvoice.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTempSTenderDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -2492,6 +2471,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
+    <Folder Include="Views\ObrasSociales\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
