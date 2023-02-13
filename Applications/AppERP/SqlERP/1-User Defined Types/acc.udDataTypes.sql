@@ -6,6 +6,7 @@ CREATE TYPE [acc].[IngBTypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[TaxID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[EntryID] FROM [int] NOT NULL
 CREATE TYPE [acc].[CUIT] FROM [char](11) NOT NULL
+CREATE TYPE [acc].[CUIL] FROM [char](11) NOT NULL
 CREATE TYPE [acc].[IngBInsc] FROM [char](10) NOT NULL	-- 021-229953-5 
 CREATE TYPE [acc].[GciaInscID] FROM [tinyint] NOT NULL
 CREATE TYPE [acc].[GciaInsc] FROM [char](10) NOT NULL
@@ -24,6 +25,7 @@ GO
 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[acc].[AccountID]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[acc].[Cuit]' 
+EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[acc].[Cuil]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[acc].[GciaInsc]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[acc].[IngBInsc]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[acc].[Cai]' 

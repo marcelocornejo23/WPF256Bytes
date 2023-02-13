@@ -38,9 +38,11 @@ GO
 CREATE TYPE [gen].[Email] From [varchar](200) NOT NULL
 CREATE TYPE [gen].[Phone] From [varchar](200) NOT NULL
 CREATE TYPE [gen].[Fax] From [varchar](200) NOT NULL
+CREATE TYPE [gen].[WhatsApp] From [varchar](20) NOT NULL
 CREATE TYPE [gen].[Contact] From [varchar](200) NOT NULL
 CREATE TYPE [gen].[Schedule] From [varchar](200) NOT NULL
 CREATE TYPE [gen].[Note] From [varchar](250) NOT NULL
+CREATE TYPE [gen].[DNI] FROM [varchar](8) NOT NULL
 GO
 
 
@@ -64,4 +66,6 @@ EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[gen].[Schedule]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[gen].[Note]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflInt]', @objname=N'[gen].[Amount]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflBit]', @objname=N'[gen].[Closed]' 
+EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[gen].[WhatsApp]'
+EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[gen].[DNI]'
 GO
