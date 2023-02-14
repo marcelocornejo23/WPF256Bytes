@@ -10,6 +10,7 @@ namespace EdlDRO.ObrasSociales
     {
         public int MedInsID { get; set; }
         public string Name { get; set; }
+        public bool Active { get; set; }
     }
 
     public class cmInsurance : Edl256.cmCRUD
@@ -19,6 +20,8 @@ namespace EdlDRO.ObrasSociales
         private string _description;
         private string _rnos;
         private int _admid;
+        private bool? _active;
+        private bool? _enabled;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int MedInsID
@@ -36,7 +39,7 @@ namespace EdlDRO.ObrasSociales
             get { return _admid; }
             set { _admid = value; RaisePropertyChanged("AdmID"); }
         }
-        public string Descriptin
+        public string Description
         {
             get { return _description; }
             set { _description = value; RaisePropertyChanged("Description"); }
@@ -45,6 +48,29 @@ namespace EdlDRO.ObrasSociales
         {
             get { return _rnos; }
             set { _rnos = value; RaisePropertyChanged("RNOS"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!(bool)_enabled) retval = "darkslategray";
+                else
+                {
+                    if (_active != true) retval = "gray";
+                }
+                return retval;
+            }
         }
     }
 }

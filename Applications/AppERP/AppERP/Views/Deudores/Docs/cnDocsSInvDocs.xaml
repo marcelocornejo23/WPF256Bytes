@@ -24,7 +24,7 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
-            Key="Proveedor:" cntTabOrder="6" Visibility="Collapsed" 
+            Key="Cliente:" cntTabOrder="6" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 

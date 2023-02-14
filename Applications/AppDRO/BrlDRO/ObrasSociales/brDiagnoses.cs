@@ -1,0 +1,73 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BrlDRO.ObrasSociales
+{
+    public class brDiagnoses
+    {
+        #region GetList
+        public List<EdlDRO.ObrasSociales.enDiagnose> GetList(string UserLog)
+        {
+            List<EdlDRO.ObrasSociales.enDiagnose> oEntities = new List<EdlDRO.ObrasSociales.enDiagnose>();
+            try
+            {
+                DalDRO.ObrasSociales.daDiagnoses oDal = new DalDRO.ObrasSociales.daDiagnoses();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.ObrasSociales.enDiagnose oEntity = new EdlDRO.ObrasSociales.enDiagnose();
+                    oEntity.DiagnoseID = Bdl256.fnHelper.ConvertToInt32(dr["DiagnoseID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brCrudDiagnoses : Brl256.brINPC
+    {
+        public brCrudDiagnoses()
+        {
+            _oDal = new DalDRO.ObrasSociales.daDiagnoses();
+        }
+
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.ObrasSociales.cmDiagnose oEntity = new EdlDRO.ObrasSociales.cmDiagnose();
+                    oEntity.DiagnoseID = Bdl256.fnHelper.ConvertToInt32(dr["DiagnoseID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+    }
+}

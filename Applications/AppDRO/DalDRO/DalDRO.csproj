@@ -87,6 +87,12 @@
     <Compile Include="Logistica\daCarrierZones.cs" />
     <Compile Include="Logistica\daDeliveryPerson.cs" />
     <Compile Include="Logistica\daPackages.cs" />
+    <Compile Include="ObrasSociales\daAdmAgreements.cs" />
+    <Compile Include="ObrasSociales\daDiagnoses.cs" />
+    <Compile Include="ObrasSociales\daInsurances.cs" />
+    <Compile Include="ObrasSociales\daMembers.cs" />
+    <Compile Include="ObrasSociales\daPhysicians.cs" />
+    <Compile Include="ObrasSociales\daPrescriptions.cs" />
     <Compile Include="Planificacion\daOrdPriorities.cs" />
     <Compile Include="Planificacion\daOrdProcess.cs" />
     <Compile Include="Planificacion\daOrdScheduling.cs" />
@@ -179,7 +185,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Calidad\" />
-    <Folder Include="ObrasSociales\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">

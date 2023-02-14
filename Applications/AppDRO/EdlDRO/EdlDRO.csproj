@@ -95,6 +95,7 @@
     <Compile Include="ObrasSociales\cmInsurances.cs" />
     <Compile Include="ObrasSociales\cmMembers.cs" />
     <Compile Include="ObrasSociales\cmPhysicians.cs" />
+    <Compile Include="ObrasSociales\cmPrescriptions.cs" />
     <Compile Include="Planificacion\cmOrdPriorities.cs" />
     <Compile Include="Planificacion\cmOrdProcess.cs" />
     <Compile Include="Planificacion\cmOrdScheduling.cs" />

@@ -82,6 +82,12 @@
     <Compile Include="Compras\brPReceivingsRev.cs" />
     <Compile Include="Deudores\brAccountsManagers.cs" />
     <Compile Include="Deudores\brCustomers.cs" />
+    <Compile Include="ObrasSociales\brAdmAgreements.cs" />
+    <Compile Include="ObrasSociales\brDiagnoses.cs" />
+    <Compile Include="ObrasSociales\brInsurances.cs" />
+    <Compile Include="ObrasSociales\brMembers.cs" />
+    <Compile Include="ObrasSociales\brPhysicians.cs" />
+    <Compile Include="ObrasSociales\brPrescriptions.cs" />
     <Compile Include="Planificacion\brOrdProcess.cs" />
     <Compile Include="Productos\brDosageComps.cs" />
     <Compile Include="Productos\brProductGroupsTypes.cs" />
@@ -216,9 +222,7 @@
       <Name>SntDRO</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="ObrasSociales\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

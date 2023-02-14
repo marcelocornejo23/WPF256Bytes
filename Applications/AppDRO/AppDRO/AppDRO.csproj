@@ -147,6 +147,11 @@
     <Compile Include="CustomControls\Logistica\cboBoxTypes.cs" />
     <Compile Include="CustomControls\Logistica\cboCarriersDest.cs" />
     <Compile Include="CustomControls\Logistica\cboCarrierZones.cs" />
+    <Compile Include="CustomControls\ObrasSociales\cboInsurances.cs" />
+    <Compile Include="CustomControls\ObrasSociales\cboDiagnoses.cs" />
+    <Compile Include="CustomControls\ObrasSociales\cboAdmAgreements.cs" />
+    <Compile Include="CustomControls\ObrasSociales\cboMembers.cs" />
+    <Compile Include="CustomControls\ObrasSociales\cboPhysicians.cs" />
     <Compile Include="CustomControls\Planificacion\cboOrdScheduling.cs" />
     <Compile Include="CustomControls\Logistica\cboServiceTypes.cs" />
     <Compile Include="CustomControls\Productos\cboProdSerials.cs" />
@@ -611,6 +616,24 @@
     </Compile>
     <Compile Include="Views\Logistica\Regs\cnRegsCarrierCoverage.xaml.cs">
       <DependentUpon>cnRegsCarrierCoverage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ObrasSociales\cnCrudInsurances.xaml.cs">
+      <DependentUpon>cnCrudInsurances.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ObrasSociales\cnCrudMembers.xaml.cs">
+      <DependentUpon>cnCrudMembers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ObrasSociales\cnCrudPhysicians.xaml.cs">
+      <DependentUpon>cnCrudPhysicians.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ObrasSociales\cnCrudDiagnoses.xaml.cs">
+      <DependentUpon>cnCrudDiagnoses.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ObrasSociales\cnCrudAdmAgreements.xaml.cs">
+      <DependentUpon>cnCrudAdmAgreements.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ObrasSociales\cnDocsPrescriptions.xaml.cs">
+      <DependentUpon>cnDocsPrescriptions.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Planificacion\Proc\cnProcSOrders.xaml.cs">
       <DependentUpon>cnProcSOrders.xaml</DependentUpon>
@@ -1371,6 +1394,30 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Logistica\Regs\cnRegsCarrierCoverage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ObrasSociales\cnCrudInsurances.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ObrasSociales\cnCrudMembers.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ObrasSociales\cnCrudPhysicians.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ObrasSociales\cnCrudDiagnoses.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ObrasSociales\cnCrudAdmAgreements.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ObrasSociales\cnDocsPrescriptions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2471,7 +2518,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
-    <Folder Include="Views\ObrasSociales\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">

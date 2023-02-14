@@ -1,0 +1,138 @@
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudMembers"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP" 
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="MemberID" cntEvalEnable="False"
+             cntQueryOrder="Name" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="MemberID" 
+            cntTabOrder="1" 
+            valWidth="50" txtMaxLength="5"
+            txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
+            cntTabOrder="2" 
+            cntMargin="290,0,10,0"
+            valBinding="True"      
+            cntIsGridQuery="true"         
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+            Key="Nombre:" cntTabOrder="2"
+            cntIsGridQuery="true"     
+            valWidth="200" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="MembCode" 
+            Key="Codigo Afiliado:" cntTabOrder="3"
+            valWidth="150" txtCharacterCasing="Upper" 
+            valBinding="True" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="3" x:Name="Cuil" 
+            cntTabOrder="2" Key="CUIL:"
+            valBinding="True"     
+            Style="{DynamicResource accCuitStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="Dni" 
+            Key="DNI:" cntTabOrder="3"
+            valWidth="100" txtCharacterCasing="Upper" 
+            valBinding="True" cntMargin="150,0,0,0"     
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <dro:ccCboInsurances Grid.Row="4" x:Name="MedInsID" 
+            Key="Obra Social:" 
+            valBinding="true" valWidth="200"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboPhysicians Grid.Row="5" x:Name="AgentID" 
+            Key="Agente:" 
+            valBinding="true" valWidth="200"
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
+        <dro:ccCboPhysicians Grid.Row="6" x:Name="PhysicianID" 
+            Key="Medico:" 
+            valBinding="true" valWidth="200"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboAdmAgreements Grid.Row="7" x:Name="DiagnoseID" 
+            Key="Diagnostico:" 
+            valBinding="true" valWidth="200"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="AddressStreet" 
+            cntTabOrder="5"
+            valBinding="true" cntIsRequired="True"
+            Style="{DynamicResource genAddressStreetStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="AddressNumber" 
+            cntMargin="280,0,10,0"
+            cntTabOrder="6"
+            valBinding="true" 
+            Style="{DynamicResource genAddressNumberStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="AddressFloor" 
+            cntMargin="375,0,10,0"
+            cntTabOrder="7"
+            valBinding="true" 
+            Style="{DynamicResource genAddressFloorStyle}"/>
+        <erp:ccCboCities Grid.Row="9" x:Name="CityID" 
+            cntTabOrder="9"
+            valBinding="true" 
+            cntIsRequired="true"
+            cntIsGridQuery="true"       
+            Style="{DynamicResource genCities1Style}"/>
+        <cc:ccLblMaskedTextBox Grid.Row="9" x:Name="AddressPostalCode" 
+            cntMargin="345,0,10,0"
+            cntTabOrder="8"
+            valBinding="true" 
+            Style="{DynamicResource genPostalCode2Style}"/>
+        <cc:ccLblTextBox Grid.Row="10" x:Name="Email" 
+            cntTabOrder="10"
+            valBinding="true" 
+            Style="{DynamicResource genEmailStyle}"/>
+        <cc:ccLblTextBox Grid.Row="11" x:Name="Phone" 
+            cntTabOrder="11"
+            valBinding="true" 
+            Style="{DynamicResource genPhoneStyle}"/>
+        <cc:ccLblTextBox Grid.Row="12" x:Name="WhatsApp" 
+            Key="WhatsApp:"
+            cntTabOrder="12"
+            valBinding="true" 
+            Style="{DynamicResource genPhoneStyle}"/>
+        <cc:ccLblTextBox Grid.Row="13" x:Name="Contact" 
+            Key="Contacto:" 
+            cntTabOrder="13"
+            valWidth="320" 
+            valBinding="True"   
+            txtMaxLength="200"
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="14" x:Name="Note" 
+            cntTabOrder="18" 
+            valBinding="true" 
+            Style="{DynamicResource genNoteStyle}"/>
+    </Grid>
+</ui:cnCRUD>
