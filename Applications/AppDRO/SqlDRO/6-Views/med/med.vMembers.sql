@@ -1,8 +1,10 @@
 ﻿Create Or Alter View [med].[vMembers]
 As
-	Select a.MemberID,a.Name,a.MembCode,a.DNI,a.CUIL,
+	Select a.MemberID,a.Name,a.Active,a.Enabled,
+		a.MembCode,a.DNI,a.CUIL,
 		a.MedInsID,MedInsName=isnull(c.Name,''),
 		a.AgentID,a.PhysicianID,a.DiagnoseID,
+		a.AddressStreet,a.AddressNumber,a.AddressFloor,
 		Address=rtrim(a.AddressStreet)+
 			case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+
 			case when a.AddressFloor=0 then '' else ' Piso '+
