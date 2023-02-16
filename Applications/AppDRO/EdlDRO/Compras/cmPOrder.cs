@@ -348,6 +348,9 @@ namespace EdlDRO.Compras
     #region cmDocOrder
     public class cmDocOrder : cmOrder
     {
+        public Ventas.cmTender Tender = new Ventas.cmTender();
+        public Ventas.cmBudGet BudGet = new Ventas.cmBudGet();
+
         #region Detail
         public Edl256.FullObservableCollection<dgOrderDetail> Detail = new Edl256.FullObservableCollection<dgOrderDetail>();
         public cmDocOrder()

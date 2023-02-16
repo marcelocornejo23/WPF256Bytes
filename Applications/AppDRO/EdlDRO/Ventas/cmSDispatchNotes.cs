@@ -465,6 +465,10 @@ namespace EdlDRO.Ventas
     #region cmDocDispatchNote
     public class cmDocDispatchNote : rgDocDispatchNote
     {
+        public Ventas.cmTender Tender = new Ventas.cmTender();
+        public Ventas.cmBudGet BudGet = new Ventas.cmBudGet();
+        public ObrasSociales.cmPrescription Prescription = new ObrasSociales.cmPrescription();
+
         #region Detail
         public cmDocDispatchNote()
         {

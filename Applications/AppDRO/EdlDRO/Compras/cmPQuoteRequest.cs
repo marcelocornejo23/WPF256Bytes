@@ -265,6 +265,9 @@ namespace EdlDRO.Compras
     #region cmDocQuoteRequest
     public class cmDocQuoteRequest : cmQuoteRequest
     {
+        public Ventas.cmTender Tender = new Ventas.cmTender();
+        public Ventas.cmBudGet BudGet = new Ventas.cmBudGet();
+
         #region Detail
         public Edl256.FullObservableCollection<dgQuoteRequestDetail> Detail = new Edl256.FullObservableCollection<dgQuoteRequestDetail>();
         public cmDocQuoteRequest()

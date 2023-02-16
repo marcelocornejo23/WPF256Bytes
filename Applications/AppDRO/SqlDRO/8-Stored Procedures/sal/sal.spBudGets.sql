@@ -132,7 +132,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sal].[BudGets]
@@ -158,7 +158,7 @@ Begin
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
 						Priority tinyint,Note varchar(250))		
-			Set @DocID=(Select Scope_Identity())								
+			Set @DocID=(Select Scope_Identity())
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
 			Exec [sal].[uspUpdDocsBudGetsDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog

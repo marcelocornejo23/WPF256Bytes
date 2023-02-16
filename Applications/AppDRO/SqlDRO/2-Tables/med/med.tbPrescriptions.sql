@@ -16,7 +16,7 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 CREATE TABLE [med].[Prescriptions](
-	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
+	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('PM'),
 	[MedInsID] [med].[MedInsID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,

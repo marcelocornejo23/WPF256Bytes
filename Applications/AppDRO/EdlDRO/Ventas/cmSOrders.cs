@@ -638,13 +638,18 @@ namespace EdlDRO.Ventas
     #region cmDocOrder
     public class cmDocOrder : cmOrder
     {
-        #region Detail
         public Edl256.FullObservableCollection<dgOrderDetail> Detail = new Edl256.FullObservableCollection<dgOrderDetail>();
         public List<Edl256.cmStage> Stages = new List<Edl256.cmStage>();
+
+        public Ventas.cmTender Tender = new Ventas.cmTender();
+        public Ventas.cmBudGet BudGet = new Ventas.cmBudGet();
+        public ObrasSociales.cmPrescription Prescription = new ObrasSociales.cmPrescription();
         public cmDocOrder()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
         }
+
+        #region Detail
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyOrd");
@@ -829,6 +834,10 @@ namespace EdlDRO.Ventas
         {
             if (Detail != null) Detail.Clear();
             if (Stages != null) Stages.Clear();
+
+            //Tender = new Ventas.cmTender();
+            //BudGet = new Ventas.cmBudGet();
+            //Prescription = new ObrasSociales.cmPrescription();
         }
         #endregion
 
