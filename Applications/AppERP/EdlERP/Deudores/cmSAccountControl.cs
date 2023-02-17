@@ -16,6 +16,7 @@ namespace EdlERP.Deudores
         private int _gendaystol;
         private decimal _limcredinv;
         private decimal _limcredval;
+        private int _spersonid;
 
         #region Properties
         public int CustomerID
@@ -54,6 +55,11 @@ namespace EdlERP.Deudores
         {
             get { return _gendaystol; }
             set { _gendaystol = value; RaisePropertyChanged("GenDaysTol"); }
+        }
+        public int SPersonID
+        {
+            get { return _spersonid; }
+            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
         }
         #endregion
     }

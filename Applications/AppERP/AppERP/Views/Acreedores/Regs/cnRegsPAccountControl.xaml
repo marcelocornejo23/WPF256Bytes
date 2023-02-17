@@ -82,7 +82,21 @@
             </Grid>
         </Grid>
 
-        <Grid Grid.Row="1" Margin="10,0,10,0">
+        <ScrollViewer Grid.Row="1" x:Name="scrViewer"
+            VerticalAlignment="Top" HorizontalAlignment="Left" 
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="1" Margin="10,0,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
@@ -339,7 +353,8 @@
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
         </Grid>
-
+            </Grid>
+        </ScrollViewer>
     </Grid>
 </ui:cnRegs>
  

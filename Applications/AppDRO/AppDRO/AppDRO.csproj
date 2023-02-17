@@ -1040,6 +1040,9 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnGridSProdSerials.xaml.cs">
       <DependentUpon>cnGridSProdSerials.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSPrescriptionDoc.xaml.cs">
+      <DependentUpon>cnTempSPrescriptionDoc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSOrderDet.xaml.cs">
       <DependentUpon>cnTempSOrderDet.xaml</DependentUpon>
     </Compile>
@@ -1958,6 +1961,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnGridSProdSerials.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSPrescriptionDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

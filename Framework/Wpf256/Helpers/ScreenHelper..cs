@@ -26,6 +26,12 @@ namespace Wpf256
                 {
                     try
                     {
+                        foreach (cnChildForm chf in ControlsHelper.FindVisualChildren<cnChildForm>(Win))
+                        {
+                            chf.SetResolution();
+                        }
+
+
                         if (bcApplication._UserLog != "" & !Win.SetScreenLogin)
                         {
                             Win.SetScreenLogin = true;

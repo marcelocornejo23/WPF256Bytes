@@ -20,6 +20,11 @@ namespace AppERP
 {
     public partial class cnRegsSAccountControl : Wpf256.cnRegs
     {
+        private double winWidth = 1415;
+        private double scvWidth = 0;
+        private double pgbWidth = 0;
+        private double notWidth = 0;
+
         #region ColFormat
         private Wpf256.ecDataGridColumn ColDecFormat = new Wpf256.ecDataGridColumn()
         {
@@ -59,6 +64,10 @@ namespace AppERP
             dtgPendientes.ItemsSource = obj.Pendientes;
             dtgCheques.ItemsSource = obj.Cheques;
             dtgComparativa.ItemsSource = obj.Comparativa;
+            pgbWidth = pgbGetWidth();
+            scvWidth = scrViewer.ActualWidth;
+            notWidth = Note.ActualWidth;
+            SetResolution();
             Init();
         }
         #endregion
@@ -81,6 +90,7 @@ namespace AppERP
                 CustomerID.IsEnabled = true;
                 DateIni.IsEnabled = true;
                 DateEnd.IsEnabled = true;
+                SPersonID.IsEnabled = false;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -111,8 +121,10 @@ namespace AppERP
             obj.LimCredInv = oCustomer.LimCredInv;
             obj.LimCredVal = oCustomer.LimCredVal;
             obj.GenDaysTol = oCustomer.GenDaysTol;
+            obj.SPersonID = oCustomer.SPersonID;
             obj.Note = oCustomer.Note;
             btnBegin.IsEnabled = obj.CustomerID == 0 ? false : true;
+            SPersonID.UpdList(obj.SPersonID, true);
         }
         #endregion
 
@@ -199,5 +211,29 @@ namespace AppERP
             }
         }
         #endregion
+
+        #region Resolucion
+        public override void SetResolution()
+        {
+            double scrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
+            if (scrWidth < winWidth)
+            {
+                double adjWin = 25;
+                Note.Width = notWidth - (winWidth - scrWidth + adjWin);
+                scrViewer.Width = scvWidth - (winWidth - scrWidth + adjWin);
+                pgbSetWidth(pgbWidth - (winWidth - scrWidth + adjWin) - 110);
+            }
+            else
+            {
+                Note.Width = notWidth;
+                scrViewer.Width = scvWidth;
+                pgbSetWidth(pgbWidth);
+            }
+        }
+        #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }

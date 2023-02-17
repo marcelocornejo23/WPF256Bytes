@@ -31,7 +31,8 @@
             cntMargin="-10,0,0,0" lblWidth="50"
             Style="{DynamicResource wpfDateStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="DisNum" 
-            lblWidth="0" cntMargin="120,0,0,0" 
+            lblWidth="0" Key="Nº de Remito:"
+            cntMargin="120,0,0,0" 
             valBinding="True" cntIsRequired="True"
             txtStringFormatDisabled="########"
             Style="{DynamicResource genDocNumStyle}"/>

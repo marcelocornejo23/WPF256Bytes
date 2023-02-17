@@ -20,6 +20,11 @@ namespace AppERP
 {
     public partial class cnRegsPAccountControl : Wpf256.cnRegs
     {
+        private double winWidth = 1415;
+        private double scvWidth = 0;
+        private double pgbWidth = 0;
+        private double notWidth = 0;
+
         #region ColFormat
         private Wpf256.ecDataGridColumn ColDecFormat = new Wpf256.ecDataGridColumn()
         {
@@ -59,6 +64,10 @@ namespace AppERP
             dtgPendientes.ItemsSource = obj.Pendientes;
             dtgCheques.ItemsSource = obj.Cheques;
             dtgComparativa.ItemsSource = obj.Comparativa;
+            pgbWidth = pgbGetWidth();
+            scvWidth = scrViewer.ActualWidth;
+            notWidth = Note.ActualWidth;
+            SetResolution();
             Init();
         }
         #endregion
@@ -190,6 +199,26 @@ namespace AppERP
                         }
                     }
                 }
+            }
+        }
+        #endregion
+
+        #region Resolucion
+        public override void SetResolution()
+        {
+            double scrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
+            if (scrWidth < winWidth)
+            {
+                double adjWin = 25;
+                Note.Width = notWidth - (winWidth - scrWidth + adjWin);
+                scrViewer.Width = scvWidth - (winWidth - scrWidth + adjWin);
+                pgbSetWidth(pgbWidth - (winWidth - scrWidth + adjWin) - 110);
+            }
+            else
+            {
+                Note.Width = notWidth;
+                scrViewer.Width = scvWidth;
+                pgbSetWidth(pgbWidth);
             }
         }
         #endregion

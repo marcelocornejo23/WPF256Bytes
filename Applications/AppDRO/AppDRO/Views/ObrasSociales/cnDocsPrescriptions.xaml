@@ -46,7 +46,7 @@
             <cc:ccLblTextBox Grid.Row="0" x:Name="PresNumb" 
                 Key="Receta:" cntTabOrder="3"
                 valWidth="100" txtCharacterCasing="Upper" 
-                valBinding="True"    
+                valBinding="True" cntIsRequired="True"    
                 Style="{DynamicResource LbvTextBoxStyle}"/>
             <cc:ccLblDatePicker Grid.Row="0" x:Name="PresDate" 
                 Key="Fecha:" lblWidth="75" cntMargin="170,0,0,0"
@@ -65,22 +65,26 @@
                 Style="{DynamicResource wpfDateStyle}"/>          
         </Grid>
         <dro:ccCboInsurances Grid.Row="4" x:Name="MedInsID" 
-            Key="Obra Social:" 
+            Key="Obra Social:" cntIsRequired="True" 
             valBinding="true" valWidth="220"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <erp:ccCboSFacTypes Grid.Row="5" x:Name="FacTypeID" 
-            Key="Facturacion:" 
+            Key="Facturacion:" cntIsRequired="True" 
             valBinding="true" valWidth="220"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboPhysicians Grid.Row="6" x:Name="PhysicianID" 
+        <dro:ccCboMembers Grid.Row="6" x:Name="MemberID" 
+            Key="Afiliado:" 
+            valBinding="true" valWidth="220"
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
+        <dro:ccCboPhysicians Grid.Row="7" x:Name="PhysicianID" 
             Key="Medico:" 
             valBinding="true" valWidth="220"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboAdmAgreements Grid.Row="7" x:Name="DiagnoseID" 
+        <dro:ccCboAdmAgreements Grid.Row="8" x:Name="DiagnoseID" 
             Key="Diagnostico:" 
             valBinding="true" valWidth="220"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <Grid Grid.Row="8" Margin="10,0,10,0">
+        <Grid Grid.Row="9" Margin="10,0,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>

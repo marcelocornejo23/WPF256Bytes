@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
-             xmlns:my="clr-namespace:AppERP"          
+             xmlns:erp="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildProc" 
@@ -25,13 +25,13 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>                
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <my:ccCboRegCustomers Grid.Row="0" x:Name="CustomerID" 
+                <erp:ccCboRegCustomers Grid.Row="0" x:Name="CustomerID" 
                     Key="Cliente:" cntTabOrder="1" 
                     valBinding="true" cntIsRequired="true"
                     valWidth="330" lbl1Width="73" cntMargin="-30,0,0,0"
@@ -43,37 +43,42 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DaysDue" 
-                        cntTabOrder="4" Key="Factura Vto. (Dias):" cntMargin="0,0,0,0"   
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    cntTabOrder="4" Key="Factura Vto. (Dias):" cntMargin="0,0,0,0"   
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="LimCredDay" 
                     cntTabOrder="4" Key="Tolerancia (Dias):" cntMargin="0,0,0,0"   
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                
+
                 <cc:ccLblTextBox Grid.Row="0" x:Name="LimCredInv" 
-                        Key="Límite de Crédito Global:"     
-                        cntTabOrder="3" lblWidth="200"
-                        valBinding="True" cntMargin="100,0,20,0"     
-                        Style="{DynamicResource wpfAmount2DecStyle}"/>
+                    Key="Límite de Crédito Global:"     
+                    cntTabOrder="3" lblWidth="200"
+                    valBinding="True" cntMargin="60,0,20,0"     
+                    Style="{DynamicResource wpfAmount2DecStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="LimCredDis" 
-                        Key="Crédito Disponible:" lblWidth="200"
-                        valBinding="True" cntMargin="100,0,20,0"  
-                        txtTextAlignment="Right" valWidth="90"
-                        txtStringFormatDisabled="###,###,##0.00;;#" 
-                        Style="{DynamicResource LbvTextBlockStyle}"/>
+                    Key="Crédito Disponible:" lblWidth="200"
+                    valBinding="True" cntMargin="60,0,20,0"  
+                    txtTextAlignment="Right" valWidth="90"
+                    txtStringFormatDisabled="###,###,##0.00;;#" 
+                    Style="{DynamicResource LbvTextBlockStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
+                <erp:ccCboSalesPersons Grid.Row="0" x:Name="SPersonID" 
+                    Key="Vendedor:" lblWidth="60"
+                    valBinding="true" valWidth="220" 
+                    cntMargin="0,0,0,0" 
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
                     valBinding="True" 
-                    lblWidth="25" Key="Obs:"
-                    valWidth="365" txtHeight="40" 
+                    lblWidth="60" Key="Observacion:"
+                    valWidth="380" txtHeight="20" 
                     cntMargin="0,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
@@ -99,6 +104,20 @@
             </Grid>
         </Grid>
 
+        <ScrollViewer Grid.Row="1" x:Name="scrViewer"
+            VerticalAlignment="Top" HorizontalAlignment="Left" 
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Auto">        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
         <Grid Grid.Row="1" Margin="10,0,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -150,12 +169,12 @@
                 Style="{DynamicResource DataGridBaseStyle}">
             </cc:cmDataGrid>
         </Grid>
-       
+
         <Grid Grid.Row="4" Margin="10,0,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>                
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ccLblTextBlock Key="          P L A Z O S" 
                 Grid.Row="0" lblWidth="1388" lblFontSize="8"
@@ -187,7 +206,7 @@
                 CntChild="AppERP.cnRegsSAccPayChart,AppERP"         
                 ChildTop="False" Width="1388" PopType="2"           
                 Height="20" PopPlacementMode="Top" BtnRightAlignment="false"
-                HorizontalAlignment="Left" VerticalAlignment="Top"/>            
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander  x:Name="PopImputaciones"
                 BarTitle="  D E T A L L E   D E   C O B R A N Z A S"   
                 CntChild="AppERP.cnRegsSAccPayControl,AppERP"         
@@ -200,7 +219,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>                
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0" VerticalAlignment="Top">
                 <Grid.RowDefinitions>
@@ -214,7 +233,7 @@
                     Text="CHEQUES PENDIENTES DE ACREDITACION" Width="477" 
                     TextAlignment="Center" Height="15" 
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
-                    FontSize="9" FontWeight="Bold"/>                
+                    FontSize="9" FontWeight="Bold"/>
                 <cc:ccDataGrid x:Name="dtgCheques" Grid.Row="1"
                     Width="477" Height="380"
                     CanUserAddRows="False" IsReadOnly="True"
@@ -225,13 +244,13 @@
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding City}" 
                             Header="PLAZA" Width="73" 
-                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding FlagOwn}" 
                             Header="P" Width="20" 
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding CheckNum, StringFormat={}{0:0;;#}}" 
                             Header="NUMERO" Width="60"
-                            CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>                        
+                            CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
                         <cc:dgDatePickerColumn Header="FECHA" Width="55">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -339,7 +358,7 @@
                                     <TextBlock Text="{Binding AmountDeu, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
-                        </cc:dgTemplateColumn>                        
+                        </cc:dgTemplateColumn>
                         <DataGridTextColumn Header="E" Width="8" 
                             Binding="{Binding Flag}" IsReadOnly="True"
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
@@ -363,6 +382,9 @@
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
         </Grid>
+    </Grid>
+        </ScrollViewer>
+
 
     </Grid>
 </ui:cnRegs>

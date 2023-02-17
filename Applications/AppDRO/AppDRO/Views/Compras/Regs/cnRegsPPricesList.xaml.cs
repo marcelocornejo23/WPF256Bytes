@@ -124,7 +124,7 @@ namespace AppDRO
         #endregion
 
         #region Resolucion
-        private void SetResolution()
+        public override void SetResolution()
         {
             int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
             double ActWidth = dtgParentWidth;
