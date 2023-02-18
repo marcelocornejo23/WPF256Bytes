@@ -8,6 +8,7 @@ CREATE TABLE [dbo].[Themes](
 	[Name] [char](20) NOT NULL,
 	[Skin] [char](20) NOT NULL,
 	[Active] [bit] NOT NULL default (1),
+	[Enabled] [bit] NOT NULL default (1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

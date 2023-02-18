@@ -8,7 +8,6 @@ CREATE TABLE [dbo].[AssemblyMenu](
 	[Name] [varchar](50) NOT NULL,
 	[UpdUser] [dbo].[CreUser] NOT NULL,
 	[UpdDate] [dbo].[CreDate] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_dbo.AssemblyMenu] PRIMARY KEY CLUSTERED 
 (
 	[AssemblyID] ASC

@@ -1,3 +1,6 @@
+Create Schema his
+GO
+
 CREATE TYPE [dbo].[DocPrinter] FROM [varchar](200) NOT NULL
 CREATE TYPE [dbo].[Active] FROM [bit] NULL 
 CREATE TYPE [dbo].[FileTypeID] FROM [int] NOT NULL
