@@ -1,11 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspGetThemesApp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspGetThemesApp]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspGetThemes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspGetThemes]
-GO
-Create Procedure [dbo].[uspGetThemesApp]
+﻿Create or Alter Procedure [dbo].[uspGetThemesApp]
 As
 Begin
 	Select ThemeID,Name,Skin,Active
@@ -13,7 +6,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetThemes]
+Create or Alter Procedure [dbo].[uspGetThemes]
 (
 	@UserLog varchar(20)
 )
@@ -34,7 +27,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetComputers]
+Create or Alter Procedure [dbo].[uspGetComputers]
 (
 	@UserLog varchar(20)
 )
@@ -56,7 +49,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetPaperSizes]
+Create or Alter Procedure [dbo].[uspGetPaperSizes]
 (
 	@UserLog varchar(20)
 )
@@ -78,7 +71,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetPaperTypes]
+Create or Alter Procedure [dbo].[uspGetPaperTypes]
 (
 	@UserLog varchar(20)
 )
@@ -100,7 +93,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetPrinters]
+Create or Alter Procedure [dbo].[uspGetPrinters]
 (
 	@UserLog varchar(20)
 )
@@ -122,7 +115,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetPrintForms]
+Create or Alter Procedure [dbo].[uspGetPrintForms]
 (
 	@UserLog varchar(20)
 )
@@ -148,7 +141,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetPrintServers]
+Create or Alter Procedure [dbo].[uspGetPrintServers]
 (
 	@UserLog varchar(20)
 )
@@ -170,7 +163,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetCrudProcess] 
+Create or Alter Procedure [dbo].[uspGetCrudProcess] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -197,7 +190,7 @@ End
 Return @Flag
 GO
 
-alter Procedure [dbo].[uspGetTemplates]
+Create or Alter Procedure [dbo].[uspGetTemplates]
 (
 	@UserLog varchar(20)
 )
@@ -219,7 +212,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetUserGroups]
+Create or Alter Procedure [dbo].[uspGetUserGroups]
 (
 	@UserLog varchar(20)
 )
@@ -240,7 +233,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetUserLevels]
+Create or Alter Procedure [dbo].[uspGetUserLevels]
 (
 	@UserLog varchar(20)
 )
@@ -261,7 +254,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetUsers]
+Create or Alter Procedure [dbo].[uspGetUsers]
 (
 	@UserLog varchar(20)
 )
@@ -282,7 +275,7 @@ Begin
 End	
 GO
 
-alter Procedure [dbo].[uspGetCrudPrintForms] 
+Create or Alter Procedure [dbo].[uspGetCrudPrintForms] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
