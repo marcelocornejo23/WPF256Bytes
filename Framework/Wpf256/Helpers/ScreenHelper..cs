@@ -208,7 +208,10 @@ namespace Wpf256
                         cbo.UpdList();
                         val.UpdList();
                     }
-                    val.SelectedIndex = bcApplication.ScreenResolutionIndex;
+                    if (val.SelectedIndex != bcApplication.ScreenResolutionIndex)
+                    {
+                        val.SelectedIndex = bcApplication.ScreenResolutionIndex;
+                    }
                 }
                 break;
             }
