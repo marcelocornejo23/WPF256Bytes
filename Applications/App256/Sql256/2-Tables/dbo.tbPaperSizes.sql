@@ -7,6 +7,7 @@ CREATE TABLE [dbo].[PaperSizes](
 	[PaperSizeID] [tinyint] IDENTITY(1,1) NOT NULL,
 	[Name] [varchar](20) NOT NULL,
 	[Active] [bit] NOT NULL default (1),
+	[Enabled] [bit] NOT NULL default (1),
 	[Length] [int] NOT NULL default(0),
 	[Width] [int] NOT NULL default(0),
 	[UpdUser] [dbo].[UpdUser],
