@@ -12,7 +12,7 @@ CREATE TABLE [dbo].[UserGroups](
 	[Active] [bit] NOT NULL default (1),
 	[Enabled] [bit] NOT NULL default (1),
 	[PrintServerID] [tinyint] NOT NULL default(1),
-	[Location] [varchar](50) NOT NULL default(''),
+	[LocationID] [tinyint] NOT NULL default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
