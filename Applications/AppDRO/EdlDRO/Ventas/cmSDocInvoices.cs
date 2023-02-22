@@ -705,6 +705,9 @@ namespace EdlDRO.Ventas
             BaseResetList();
             if (Detail != null) Detail.Clear();
             Entity = new EdlERP.cmCustomer();
+            Tender = new Ventas.cmTender();
+            BudGet = new Ventas.cmBudGet();
+            Prescription = new ObrasSociales.cmPrescription();
         }
         #endregion
 

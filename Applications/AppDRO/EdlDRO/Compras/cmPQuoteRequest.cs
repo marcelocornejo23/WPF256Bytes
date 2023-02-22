@@ -341,6 +341,8 @@ namespace EdlDRO.Compras
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
+            Tender = new Ventas.cmTender();
+            BudGet = new Ventas.cmBudGet();
         }
         #endregion
 

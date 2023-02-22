@@ -511,12 +511,12 @@ namespace Wpf256.CustomControls
                 }
                 SetSelectedItems(-1);
             }
-            if (_ucParent != null & _oItems.Count <= MaxItemsCollection)
+            if (_ucParent != null && Items.Count ==1 && _oItems.Count <= MaxItemsCollection)
             {
                 //si el control tiene un valor asignado, su lista de items solo contiene un item
                 //el que corresponde a dicho valor, pero al evaluar que es un combo de pocos items
                 //en este evento que ocurre en modo de edicion se cargan todos los items para que
-                //esten disponibles en la lista que muuestra el combo estando seleccionado el 
+                //esten disponibles en la lista que muestra el combo estando seleccionado el 
                 //que corresponde, de lo contrario para listas mayores solo se sigue mostrando
                 //un solo valor y hay que hacer doble click para introducir caracteres de busqueda
                 Items.Clear();

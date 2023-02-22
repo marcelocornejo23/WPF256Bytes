@@ -17,9 +17,41 @@ namespace AppDRO
 {
     public partial class cnTempSTenderDet : UserControl
     {
+        private EdlDRO.Ventas.cmTender objDat;
         public cnTempSTenderDet()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                Edl256.cmDocs objDoc = (Edl256.cmDocs)ucp.DataContext;
+                if (objDoc != null)
+                {
+                    switch (objDoc.DocTyp)
+                    {
+                        case "PV":
+                            EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
+                            objDat = objDocPV.Tender;
+                            break;
+                        case "RV":
+                            EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
+                            objDat = objDocRV.Tender;
+                            break;
+                        case "FV":
+                            EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
+                            objDat = objDocFV.Tender;
+                            break;
+                    }
+                    this.DataContext = objDat;
+                }
+            }
+        }
+        #endregion
     }
 }

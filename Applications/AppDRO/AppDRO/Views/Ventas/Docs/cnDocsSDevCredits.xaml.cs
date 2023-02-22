@@ -28,6 +28,7 @@ namespace AppDRO
         private int _CustIvaID = 0;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
+        private List<EdlDRO.enTemplate> _Templates = new List<EdlDRO.enTemplate>();
         private bool SelItem;
         public cnDocsSDevCredits()
         {
@@ -47,13 +48,22 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
-            BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
-            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            _wsAfipFElect = par.wsAfipFElect;
-            _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
-            _IvaTasas = par.IvaTasas;
-            _Taxes = par.Taxes;
+            try
+            {
+                BrlERP.brParameters oBiz = new BrlERP.brParameters();
+                _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                _wsAfipFElect = par.wsAfipFElect;
+                _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
+                _IvaTasas = par.IvaTasas;
+                _Taxes = par.Taxes;
+                BrlDRO.Ventas.brTemplates oBit = new BrlDRO.Ventas.brTemplates();
+                _Templates = oBit.GetList(Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 
@@ -72,23 +82,11 @@ namespace AppDRO
             {
                 objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
                 string BarTitle = Template.BarTitle;
-                switch (objDoc.FacTypeID)
+                foreach (EdlDRO.enTemplate item in _Templates.Where(x => x.TemplateID == objDoc.TemplateID))
                 {
-                    case 1:
-                        Template.BarTitle = "    G E N E R A L";
-                        Template.CntMain = "AppDRO.cnTempSGeneralDoc,AppDRO";
-                        Template.CntChild = "AppDRO.cnTempSGeneralDet,AppDRO";
-                        break;
-                    case 2:
-                        Template.BarTitle = "    P R E S U P U E S T O";
-                        Template.CntMain = "AppDRO.cnTempSBudgetDoc,AppDRO";
-                        Template.CntChild = "AppDRO.cnTempSBudgetDet,AppDRO";
-                        break;
-                    case 3:
-                        Template.BarTitle = "    L I C I T A C I O N";
-                        Template.CntMain = "AppDRO.cnTempSTenderDoc,AppDRO";
-                        Template.CntChild = "AppDRO.cnTempSTenderDet,AppDRO";
-                        break;
+                    Template.BarTitle = "    " + item.BarTitle;
+                    Template.CntMain = item.CntMain;
+                    Template.CntChild = item.CntChild;
                 }
                 if (BarTitle != Template.BarTitle)
                 {

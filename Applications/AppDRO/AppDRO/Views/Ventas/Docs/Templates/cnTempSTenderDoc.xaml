@@ -26,71 +26,19 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <dro:ccCboTenderTypes Grid.Row="1" x:Name="TenderTypeID" 
-            Key="Tipo:" lblWidth="30"
-            valBinding="true" valWidth="180"  
+            Key="Tipo:" lblWidth="25"
+            valBinding="true" valWidth="150"  
             cntMargin="0,0,0,0" cntIsRequired="True" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="TenderNum" 
             Key="Nº:" lblWidth="20" cntIsRequired="True" 
             valBinding="True" valWidth="100"
-            cntMargin="220,0,10,0" cntIsGridQuery="True"
+            cntMargin="190,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
-
-        <cc:ccLblDatePicker Grid.Row="2" x:Name="OpeDate" 
-            Key="Fecha de Apertura:" lblWidth="100" cntMargin="35,0,0,0"
-            cntTabOrder="5" 
-            valBinding="True" cntIsGridQuery="True"
-            Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblTextBox Grid.Row="2" x:Name="OpeHour" 
-            Key="Hora:" lblWidth="40" 
-            valBinding="True" valWidth="40"
-            cntMargin="260,0,10,0" cntIsGridQuery="True"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysBid" 
-            Key="Validez de la Oferta (días):" lblWidth="145"
-            valBinding="True" valWidth="30" txtMaxLength="3"
-            txtStringFormatEnabled="###" cntMargin="35,0,0,0"
-            txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysDis" 
-            Key="Entrega (días):" lblWidth="80"
-            valBinding="True" valWidth="30" txtMaxLength="3"
-            txtStringFormatEnabled="###" cntMargin="230,0,0,0"
-            txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-
-
-        <cc:ccLblTextBox Grid.Row="4" x:Name="ExpProd" 
-            Key="Vencimiento de Productos (meses):" lblWidth="170"
-            valBinding="True" valWidth="30" txtMaxLength="3"
-            txtStringFormatEnabled="###" cntMargin="10,0,0,0"
-            txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="QtyItems" 
-            Key="Renglones Pliego:" lblWidth="90"
-            valBinding="True" valWidth="40" txtMaxLength="4"
-            txtStringFormatEnabled="#" cntMargin="210,0,0,0"
-            txtStringFormatDisabled="#;;#"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-
-
-        <cc:ccLblTextBox Grid.Row="5" x:Name="Expediente" 
-            Key="Número de Expediente:" lblWidth="120" 
-            valBinding="True" valWidth="100"
-            cntMargin="120,0,10,0" cntIsGridQuery="True"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-
-        <cc:ccLblTextBox Grid.Row="6" x:Name="AmountGar" 
-            Key="Valor de la Garantia:" lblWidth="120"
-            valBinding="True" cntMargin="140,0,0,0"
-            Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="AmountSel" 
-            Key="Valor del Sellado:" lblWidth="120"
-            valBinding="True" cntMargin="140,0,0,0"
-            Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="8" x:Name="AmountPli" 
-            Key="Valor del Pliego:" lblWidth="120"
-            valBinding="True" cntMargin="140,0,0,0"
-            Style="{DynamicResource genPrice2DecStyle}"/>
+        <ui:ccBtnToolBar x:Name="BtnSearch"
+            Grid.Row="1" Margin="325,0,8,0" VerticalAlignment="Top"
+            ToolTip="Buscar" IconName="iconSearch"
+            Click="BtnSearch_Click"
+            Style="{DynamicResource btnToolBarStyle}"/>        
     </Grid>
 </UserControl>

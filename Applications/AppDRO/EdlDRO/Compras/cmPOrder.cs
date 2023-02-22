@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlDRO.ObrasSociales;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -425,6 +426,8 @@ namespace EdlDRO.Compras
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
+            Tender = new Ventas.cmTender();
+            BudGet = new Ventas.cmBudGet();
         }
         #endregion
 

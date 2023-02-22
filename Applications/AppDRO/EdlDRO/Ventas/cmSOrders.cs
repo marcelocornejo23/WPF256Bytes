@@ -834,10 +834,9 @@ namespace EdlDRO.Ventas
         {
             if (Detail != null) Detail.Clear();
             if (Stages != null) Stages.Clear();
-
-            //Tender = new Ventas.cmTender();
-            //BudGet = new Ventas.cmBudGet();
-            //Prescription = new ObrasSociales.cmPrescription();
+            Tender = new Ventas.cmTender();
+            BudGet = new Ventas.cmBudGet();
+            Prescription = new ObrasSociales.cmPrescription();
         }
         #endregion
 

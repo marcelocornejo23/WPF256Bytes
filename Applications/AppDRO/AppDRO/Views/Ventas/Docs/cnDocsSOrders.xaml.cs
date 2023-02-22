@@ -184,14 +184,14 @@ namespace AppDRO
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
-            objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
+            objDoc.TemplateID = FacTipoID.oEntity.TemplateID == 0 ? 1 : FacTipoID.oEntity.TemplateID;
             string BarTitle = Template.BarTitle;
             foreach (EdlDRO.enTemplate item in _Templates.Where(x => x.TemplateID == objDoc.TemplateID))
             {
                 Template.BarTitle = "    " + item.BarTitle;
                 Template.CntMain = item.CntMain;
                 Template.CntChild = item.CntChild;
-                if(objDoc.TemplateID==1)
+                if (objDoc.TemplateID == 1)
                 {
                     Template.CntMain = "AppDRO.cnTempSOrderDoc,AppDRO";
                     Template.CntChild = "AppDRO.cnTempSOrderDet,AppDRO";

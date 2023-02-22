@@ -17,14 +17,50 @@ namespace AppDRO
 {
     public partial class cnTempPBudGetDoc : UserControl
     {
+        private EdlDRO.Ventas.cmBudGet objDat;
         public cnTempPBudGetDoc()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                Edl256.cmDocs objDoc = (Edl256.cmDocs)ucp.DataContext;
+                if (objDoc != null)
+                {
+                    switch (objDoc.DocTyp)
+                    {
+                        case "OC":
+                            EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucp.DataContext;
+                            objDat = objDocOC.BudGet;
+                            break;
+                        case "PC":
+                            EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucp.DataContext;
+                            objDat = objDocPC.BudGet;
+                            break;
+                    }
+                    this.DataContext = objDat;
+                }
+            }
+        }
+        #endregion
 
         #region BtnSearch_Click
         private void BtnSearch_Click(object sender, RoutedEventArgs e)
         {
+            try
+            {
+                int a = 1;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
     }
