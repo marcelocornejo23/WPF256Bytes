@@ -31,7 +31,7 @@
                     Key="Nombre:" cntTabOrder="2"
                     cntIsGridQuery="true"     
                     valWidth="200" txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
+                    cntIsRequired="true" txtMaxLength="30"    
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
     </Grid>

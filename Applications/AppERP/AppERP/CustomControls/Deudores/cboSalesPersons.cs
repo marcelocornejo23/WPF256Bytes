@@ -40,9 +40,9 @@ namespace AppERP
                         if (EntityID != 0)
                         {
                             val.SelectedIndex = -1;
-                            for (int i = 0; i < oEntities.Count; i++)
+                            for (int i = 0; i < val._oItems.Count; i++)
                             {
-                                if (oEntities[i].SPersonID == EntityID)
+                                if (val._oItems[i].IdInt == EntityID)
                                 {
                                     val.SelectedIndex = i;
                                 }

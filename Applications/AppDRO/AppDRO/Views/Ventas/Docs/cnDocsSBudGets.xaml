@@ -79,7 +79,7 @@
                 <erp:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
                     Key="Vendedor:" 
                     cntIsReadOnly="True" valBinding="true"
-                    valWidth="165" 
+                    valWidth="165" cboMaxItemsCollection="999"
                     cntMargin="0,0,0,0"  lblWidth="60"                                         
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 

@@ -73,7 +73,7 @@
                 <erp:ccCboSalesPersons Grid.Row="0" x:Name="SPersonID" 
                     Key="Vendedor:" lblWidth="60"
                     valBinding="true" valWidth="220" 
-                    cntMargin="0,0,0,0" 
+                    cntMargin="0,0,0,0" cboMaxItemsCollection="999"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
                     valBinding="True" 

@@ -27,7 +27,7 @@
             Key="Grupo:" valBinding="true" valWidth="250" 
             Style="{DynamicResource genEntityGroupsStyle}"/>
         <erp:ccCboSalesPersonsCust Grid.Row="3" x:Name="SPersonID" 
-            Key="Rep. Comercial:"
+            Key="Rep. Comercial:" cboMaxItemsCollection="999"
             valWidth="250" valBinding="true" 
             Style="{DynamicResource genActGeneralStyle}"/>
         <erp:ccCboCustomerTypesCust Grid.Row="4" x:Name="CustTypeID" 

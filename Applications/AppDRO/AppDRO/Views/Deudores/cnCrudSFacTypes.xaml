@@ -284,6 +284,7 @@
                         Key="Representante Comercial:" cntTabOrder="2" 
                         valBinding="true" valWidth="220" 
                         cntMargin="50,0,05,0" lblWidth="135"
+                        cboMaxItemsCollection="999"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="PerSale" 
                         Key="Comision x Venta:" 

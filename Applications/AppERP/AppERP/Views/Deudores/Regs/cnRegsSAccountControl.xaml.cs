@@ -221,7 +221,7 @@ namespace AppERP
                 double adjWin = 25;
                 Note.Width = notWidth - (winWidth - scrWidth + adjWin);
                 scrViewer.Width = scvWidth - (winWidth - scrWidth + adjWin);
-                pgbSetWidth(pgbWidth - (winWidth - scrWidth + adjWin) - 110);
+                pgbSetWidth(pgbWidth - (winWidth - scrWidth + adjWin));
             }
             else
             {
