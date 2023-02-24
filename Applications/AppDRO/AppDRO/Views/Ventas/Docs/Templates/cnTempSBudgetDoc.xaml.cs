@@ -17,6 +17,7 @@ namespace AppDRO
 {
     public partial class cnTempSBudGetDoc : UserControl
     {
+        Edl256.cmDocs objDoc;
         private EdlDRO.Ventas.cmBudGet objDat;
         public cnTempSBudGetDoc()
         {
@@ -30,7 +31,7 @@ namespace AppDRO
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                Edl256.cmDocs objDoc = (Edl256.cmDocs)ucp.DataContext;
+                objDoc = (Edl256.cmDocs)ucp.DataContext;
                 if (objDoc != null)
                 {
                     switch (objDoc.DocTyp)

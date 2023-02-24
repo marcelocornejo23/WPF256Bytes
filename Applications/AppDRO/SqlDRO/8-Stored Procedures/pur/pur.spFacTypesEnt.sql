@@ -44,9 +44,9 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [pur].[uspGetFacTypesEnt] 
-	(
-		@EntityID int,@UserLog varchar(20)
-	)
+(
+	@EntityID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -56,6 +56,7 @@ Begin
 			Select EntityID=0,a.FacTypeID,FacItemID=0,a.Name,
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
 				a.Active,IsDefault=0,OrdNum=0,
+				a.StockID,a.TemplateID,a.DecPrice,a.PriceUnit,
 				FacComID=0,PayTypeID=0,PayMethID=0,DaysVal=0,
 				PayTypeName='',PayMethName='',
 				DaysDue=0,DiscDue=0,DaysFin=0,DiscFin=0,
@@ -63,7 +64,6 @@ Begin
 				Discount1=0,Discount2=0,
 				FacAccID=0,GciaTypeID=0,GciaTypeName='',
 				AccDeuID=0,AccDeuName='',AccAcrID='',AccAcrName='',
-				StockID=1,TemplateID=0,DecPrice=2,PriceUnit=0,
 				Discount3=0,Discount4=0
 				From [pur].[FacTypes] a
 				Left Outer Join [pur].[InvTypes] b On a.InvTypeID=b.InvTypeID
@@ -73,6 +73,7 @@ Begin
 				InvTypeID=isnull(b.InvTypeID,0),InvTypeName=isnull(b.Name,''),
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 				a.IsDefault,a.OrdNum,
+				b.StockID,b.TemplateID,b.DecPrice,b.PriceUnit,
 				a.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,
 				d.PayTypeName,d.PayMethName,
 				d.DaysDue,d.DiscDue,d.DaysFin,d.DiscFin,
@@ -80,7 +81,6 @@ Begin
 				d.Discount1,d.Discount2,
 				a.FacAccID,e.GciaTypeID,e.GciaTypeName,
 				e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName,
-				b.StockID,b.TemplateID,b.DecPrice,b.PriceUnit,
 				d.Discount3,d.Discount4
 				From [pur].[FacTypesEnt] a
 				Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID

@@ -30,9 +30,9 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [sal].[uspGetFacTypesEnt] 
-	(
-		@EntityID int,@UserLog varchar(20)
-	)
+(
+	@EntityID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -42,6 +42,7 @@ Begin
 			Select EntityID=0,a.FacTypeID,FacItemID=0,a.Name,
 				a.InvTypeID,InvTypeName=isnull(b.Name,''),
 				a.Active,IsDefault=0,OrdNum=0,
+				a.StockID,a.TemplateID,a.DecPrice,a.UniPrice,a.FixPrice,a.PurTypeID,a.PriceUnit,
 				FacComID=0,PayTypeID=0,PayMethID=0,DaysVal=0,
 				PayTypeName='',PayMethName='',
 				DaysDue=0,DiscDue=0,DaysFin=0,DiscFin=0,
@@ -51,8 +52,7 @@ Begin
 				AccAcrID='',AccAcrName='',
 				FacDocID=0,DocTypeID=0,NoteDoc='',InvCopies=0,InvCopDif=0,
 				FacSalID=0,SPersonID=0,PerSale=0,PerPaid=0,
-				StockID=1,CustInvID=0,CustPayID=0,TemplateID=0,
-				DecPrice=2,PriceUnit=0,FixPrice=0,PurTypeID=0,
+				CustInvID=0,CustPayID=0,
 				Discount3=0,Discount4=0,PListID=0,
 				RemCopies=0,RemCopDif=0,FinPrice=0
 				From [sal].[FacTypes] a
@@ -63,6 +63,7 @@ Begin
 				InvTypeID=isnull(b.InvTypeID,0),InvTypeName=isnull(b.Name,''),
 				Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 				a.IsDefault,a.OrdNum,
+				b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,b.FixPrice,b.PurTypeID,b.PriceUnit,
 				a.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,
 				d.PayTypeName,d.PayMethName,
 				d.DaysDue,d.DiscDue,d.DaysFin,d.DiscFin,
@@ -73,8 +74,7 @@ Begin
 				AccAcrName=case when e.AccAcrID='' then isnull(z.Name,'') else e.AccAcrName end,
 				a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 				a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid,
-				b.StockID,b.CustInvID,b.CustPayID,b.TemplateID,
-				b.DecPrice,b.PriceUnit,b.FixPrice,b.PurTypeID,
+				b.CustInvID,b.CustPayID,
 				d.Discount3,d.Discount4,d.PListID,
 				f.RemCopies,f.RemCopDif,f.FinPrice
 				From [sal].[FacTypesEnt] a

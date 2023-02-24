@@ -115,7 +115,7 @@ namespace Wpf256
 
         public override void Close()
         {
-            if(popupStackPanel!=null)
+            if (popupStackPanel != null)
             {
                 foreach (CustomControls.bcPopupExpander pop in ControlsHelper.FindVisualChildren<CustomControls.bcPopupExpander>(popupStackPanel))
                 {
@@ -143,9 +143,9 @@ namespace Wpf256
                         // en lugar de estar sobre el mismo control, tambien se solucionaba si PlacementMode.RelativePoint en lugar de Relative
                         // pero solo me arreglaba los controles que estaban a la izquierda del formulario, no lo de estados o efectivo
 
-                        //26-12-22 lo volvi a anular porque sino expandia al costado
-                        //if (pop.Placement != PlacementMode.Top)
-                        //    pop.HorizontalOffset = this.ActualWidth;
+                        //falla en mi pc
+                        if (pop.Placement != PlacementMode.Top & Environment.UserDomainName.ToUpper() != "WS02")
+                            pop.HorizontalOffset = this.ActualWidth;
 
                         foreach (StackPanel dkp in ControlsHelper.FindLogicalChildren<StackPanel>(pop))
                         {
