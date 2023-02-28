@@ -186,6 +186,19 @@ namespace Wpf256
         }
         #endregion
 
+        #region FindParentcnINPC
+        public static cnINPC FindParentcnINPC(DependencyObject child)
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            if (parent == null) return null;
+            cnINPC parentUserControl = parent as cnINPC;
+            if (parentUserControl != null)
+                return parentUserControl;
+            else
+                return FindParentcnINPC(parent);
+        }
+        #endregion
+
         #region FindParentcnRegs
         public static cnRegs FindParentcnRegs(DependencyObject child)
         {

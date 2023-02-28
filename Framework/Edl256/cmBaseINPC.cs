@@ -371,6 +371,7 @@ namespace Edl256
                 _credate = value;
                 RaisePropertyChanged("CreDate");
                 RaisePropertyChanged("CreData");
+                RaisePropertyChanged("CreFech");
             }
         }
 
@@ -410,6 +411,17 @@ namespace Edl256
             }
         }
 
+        public string CreFech
+        {
+            get
+            {
+                string retval = "20010101";
+                if (_credate != null)
+                    retval = Edl256.Helper.DateToYYYYMMDD(_credate);
+                return retval;
+            }
+        }
+
         public string UpdData
         {
             get
@@ -431,7 +443,9 @@ namespace Edl256
         public string StdID
         {
             get { return _stdid; }
-            set { _stdid = value; RaisePropertyChanged("StdID");
+            set
+            {
+                _stdid = value; RaisePropertyChanged("StdID");
                 RaisePropertyChanged("Flag");
                 RaisePropertyChanged("Active");
                 RaisePropertyChanged("Finalize");
@@ -1302,7 +1316,7 @@ namespace Edl256
     #endregion
 
     #region enKeyBinding
-    public class enKeyBinding: Edl256.cmBaseINPC
+    public class enKeyBinding : Edl256.cmBaseINPC
     {
         private string _keygesture;
         private string _writetext;
@@ -1321,9 +1335,9 @@ namespace Edl256
     #endregion
 
     #region cmStage
-    public class cmStage: cmBaseINot
+    public class cmStage : cmBaseINot
     {
-        private string _upduser="";
+        private string _upduser = "";
         private DateTime _upddate;
         public string UpdUser
         {

@@ -1,6 +1,7 @@
 ﻿using Brl256;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Text;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,12 +15,12 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnTempSTenderDoc : UserControl
+    public partial class cnTempSTenderDoc : Wpf256.cnDocTemplate
     {
-        private Edl256.cmDocs objDoc;
         private EdlDRO.Ventas.cmTender objDat;
         public cnTempSTenderDoc()
         {
@@ -30,9 +31,11 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            SetDataGrid();
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
+                ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
                 objDoc = (Edl256.cmDocs)ucp.DataContext;
                 if (objDoc != null)
                 {
@@ -85,48 +88,44 @@ namespace AppDRO
                     if (CustomerID != 0) Condition += " and CustomerID=" + CustomerID.ToString();
                     if (objDat.TenderTypeID != 0) Condition += " and TenderTypeID=" + objDat.TenderTypeID.ToString();
                     if (!string.IsNullOrEmpty(objDat.TenderNum)) Condition += " and TenderNum='" + objDat.TenderNum.ToString().Trim() + "'";
-                    BrlDRO.Ventas.brDocsTenders oBiz = new BrlDRO.Ventas.brDocsTenders();
-                    List<Edl256.cmBaseINPC> oCollection = new List<Edl256.cmBaseINPC>();
-                    oBiz.GetData(oCollection, Condition, Wpf256.bcApplication._UserLog);
-                    if (oCollection.Count == 0)
-                    {
-                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUNA LICITACION");
-                    }
-                    else
-                    {
-                        objDat = (EdlDRO.Ventas.cmTender)oCollection[0];
-                        this.DataContext = objDat;
-                        switch (objDoc.DocTyp)
-                        {
-                            case "PV":
-                                EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
-                                objDocPV.Tender = objDat;
-                                if (CustomerID == 0)
-                                {
-                                    objDocPV.CustomerID = objDat.CustomerID;
-                                    objDocPV.CustInvID = objDat.CustInvID;  
-                                    objDocPV.CustPayID = objDat.CustPayID;  
-                                    objDocPV.CustomerName= objDat.CustomerName; 
-                                    objDocPV.InvTypeID = objDat.InvTypeID;  
-                                    objDocPV.FacTypeID = objDat.FacTypeID;
-                                    objDocPV.FacItemID = objDat.FacItemID;
-                                }
-                                break;
-                            case "RV":
-                                EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
-                                objDocRV.Tender = objDat;
-                                break;
-                            case "FV":
-                                EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
-                                objDocFV.Tender = objDat;
-                                break;
-                        }
-                    }
+                    oBiz = new BrlDRO.Ventas.brDocsTenders();
+                    Search(Condition);
+                    BtnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
                 }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region ItemShow
+        public override void ItemShow(int ItemIndex)
+        {
+            objDat = (EdlDRO.Ventas.cmTender)_oEntCollection[ItemIndex];
+            this.DataContext = objDat;
+            switch (objDoc.DocTyp)
+            {
+                case "PV":
+                    EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucParent.DataContext;
+                    objDocPV.Tender = objDat;
+                    objDocPV.CustomerID = objDat.CustomerID;
+                    objDocPV.CustInvID = objDat.CustInvID;
+                    objDocPV.CustPayID = objDat.CustPayID;
+                    objDocPV.CustomerName = objDat.CustomerName;
+                    objDocPV.InvTypeID = objDat.InvTypeID;
+                    objDocPV.FacTypeID = objDat.FacTypeID;
+                    objDocPV.FacItemID = objDat.FacItemID;
+                    break;
+                case "RV":
+                    EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucParent.DataContext;
+                    objDocRV.Tender = objDat;
+                    break;
+                case "FV":
+                    EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucParent.DataContext;
+                    objDocFV.Tender = objDat;
+                    break;
             }
         }
         #endregion

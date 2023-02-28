@@ -180,10 +180,14 @@
       <DependentUpon>ucPopCus.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Common\ucPopTit.xaml.cs" />
+    <Compile Include="UserControls\Docs\ucQueryTemp.xaml.cs">
+      <DependentUpon>ucQueryTemp.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Crud\cnCrud.cs" />
     <Compile Include="UserControls\Docs\cnDocs.cs" />
     <Compile Include="UserControls\Docs\ucDocDet.cs" />
     <Compile Include="UserControls\Docs\ucDocExp.cs" />
+    <Compile Include="UserControls\Docs\cnDocTemplate.cs" />
     <Compile Include="UserControls\Menu\cnRegsKeyBindings.xaml.cs">
       <DependentUpon>cnRegsKeyBindings.xaml</DependentUpon>
     </Compile>
@@ -621,6 +625,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Common\ucPopTit.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Docs\ucQueryTemp.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
