@@ -103,17 +103,6 @@ namespace Wpf256
                                                 ctrl.ItemShow(ItemIndex);
                                                 break;
                                             }
-                                            var tbf = (UserControl)chw.FindName("ucToolBar");
-                                            if (tbf != null)
-                                            {
-                                                var tbb = (ucToolBar)tbf.FindName("tbBase");
-                                                if (tbb != null)
-                                                {
-                                                    tbb._ItemIndex = 0; //ItemIndex;
-                                                    tbb.btnClick("tbQueryForm", "");
-                                                    break;
-                                                }
-                                            }
                                             break;
                                         }
                                     }

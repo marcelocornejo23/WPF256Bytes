@@ -247,6 +247,50 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region UpdTemp
+        public void UpdTemp(string ParentFormID, int DocID)
+        {
+            try
+            {
+                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                if (Win != null)
+                {
+                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                    if (Men != null)
+                    {
+                        var Con = (MdiContainer)Men.FindName("cntMain");
+                        if (Con != null)
+                        {
+                            for (int i = 0; i < Con.Children.Count; i++)
+                            {
+                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                if (mdiChild is MdiForm)
+                                {
+                                    if (mdiChild.FormID == ParentFormID)
+                                    {
+                                        foreach (FrameworkElement chw in ControlsHelper.FindVisualChildren<FrameworkElement>(mdiChild))
+                                        {
+                                            if (chw is bcChildWindow)
+                                            {
+                                                foreach (cnDocTemplate ctrl in Wpf256.ControlsHelper.FindLogicalChildren<cnDocTemplate>(chw))
+                                                {
+                                                    ctrl.UpdTemplate(DocID);
+                                                    break;
+                                                }
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+        #endregion
+
         #region SetParam2
         public void SetParam2(int Param2)
         {

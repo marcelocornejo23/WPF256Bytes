@@ -125,6 +125,7 @@ namespace AppDRO
                         }
                     }
                     objDoc.Remito = Remito;
+                    Template.UpdTemp(this.FormID, objDoc.DesID);
                 }
                 catch (Exception exCmd)
                 {

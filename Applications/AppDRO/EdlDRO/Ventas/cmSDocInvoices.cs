@@ -490,6 +490,19 @@ namespace EdlDRO.Ventas
             DocTyp = "FV";
         }
 
+        private string _destyp;
+        private int _desid;
+        public string DesTyp
+        {
+            get { return _destyp; }
+            set { _destyp = value; RaisePropertyChanged("DesTyp"); }
+        }
+        public int DesID
+        {
+            get { return _desid; }
+            set { _desid = value; RaisePropertyChanged("DesID"); }
+        }
+
         public Ventas.cmTender Tender = new Ventas.cmTender();
         public Ventas.cmBudGet BudGet = new Ventas.cmBudGet();
         public ObrasSociales.cmPrescription Prescription = new ObrasSociales.cmPrescription();

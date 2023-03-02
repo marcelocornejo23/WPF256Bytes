@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnTempSBudGetDet : UserControl
+    public partial class cnTempSBudGetDet : Wpf256.cnDetTemplate
     {
         private EdlDRO.Ventas.cmBudGet objDat;
         public cnTempSBudGetDet()
@@ -49,6 +49,7 @@ namespace AppDRO
                             break;
                     }
                     this.DataContext = objDat;
+                    SetCtrEnabled(false);
                 }
             }
         }

@@ -27,7 +27,7 @@ namespace AppERP
             _oDefContext = def;
             _oEntContext = new EdlERP.Acreedores.rfPayment();
             ReportTypes.Add(new Edl256.edReportType { Name = "PAGOS REGISTRADOS" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "VENCIMIENMTOS PENDIENTES" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "VENCIMIENTOS PENDIENTES" });
             ReportOrders = "FECHA,PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR,PROVINCIA";
             InitializeComponent();
         }

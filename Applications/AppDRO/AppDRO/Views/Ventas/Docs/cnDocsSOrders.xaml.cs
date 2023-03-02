@@ -243,6 +243,7 @@ namespace AppDRO
                     }
                     oBrl.GetStages(objDoc.Stages, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     UpdStages();
+                    Template.UpdTemp(this.FormID, objDoc.DesID);
                 }
                 catch (Exception exCmd)
                 {
@@ -466,29 +467,32 @@ namespace AppDRO
         public override string ValidFormSave()
         {
             string RetVal = "";
-            BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
-            try
+            if (objDoc.TemplateID < 2)
             {
-                RetVal = oBrl.GetDisNum(objDoc.DocID, objDoc.DisNum, objDoc.DisDate, Wpf256.bcApplication._UserLog);
-                if (String.IsNullOrEmpty(RetVal))
+                BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
+                try
                 {
-                    string ValidGln = ValidGLN();
-                    if (!string.IsNullOrEmpty(ValidGln))
+                    RetVal = oBrl.GetDisNum(objDoc.DocID, objDoc.DisNum, objDoc.DisDate, Wpf256.bcApplication._UserLog);
+                    if (String.IsNullOrEmpty(RetVal))
                     {
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln, "DESEA GRABAR EL PEDIDO QUEDANDO RETENIDO") == MessageBoxResult.Yes)
+                        string ValidGln = ValidGLN();
+                        if (!string.IsNullOrEmpty(ValidGln))
                         {
-                            objDoc.SisCauseID = 13;
-                        }
-                        else
-                        {
-                            RetVal = "NODIALOG";
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln, "DESEA GRABAR EL PEDIDO QUEDANDO RETENIDO") == MessageBoxResult.Yes)
+                            {
+                                objDoc.SisCauseID = 13;
+                            }
+                            else
+                            {
+                                RetVal = "NODIALOG";
+                            }
                         }
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                RetVal = ex.Message;
+                catch (Exception ex)
+                {
+                    RetVal = ex.Message;
+                }
             }
             return RetVal;
         }

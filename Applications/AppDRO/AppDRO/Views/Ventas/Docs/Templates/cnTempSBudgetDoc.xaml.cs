@@ -12,12 +12,12 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnTempSBudGetDoc : UserControl
+    public partial class cnTempSBudGetDoc : Wpf256.cnDocTemplate
     {
-        Edl256.cmDocs objDoc;
         private EdlDRO.Ventas.cmBudGet objDat;
         public cnTempSBudGetDoc()
         {
@@ -28,9 +28,11 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            bool SerachEnabled = false;
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
+                ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
                 objDoc = (Edl256.cmDocs)ucp.DataContext;
                 if (objDoc != null)
                 {
@@ -38,29 +40,161 @@ namespace AppDRO
                     {
                         case "PV":
                             EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
-                            objDat = objDocPV.BudGet;
+                            if (objDocPV.DesID != 0 && objDocPV.BudGet.DocID == 0)
+                                UpdTemplate(objDocPV.DesID);
+                            SerachEnabled = objDocPV.DesID == 0 ? true : false;
                             break;
                         case "RV":
                             EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
-                            objDat = objDocRV.BudGet;
+                            if (objDocRV.DesID != 0 && objDocRV.BudGet.DocID == 0)
+                                UpdTemplate(objDocRV.DesID);
                             break;
                         case "FV":
                             EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
-                            objDat = objDocFV.BudGet;
+                            if (objDocFV.DesID != 0 && objDocFV.BudGet.DocID == 0)
+                                UpdTemplate(objDocFV.DesID);
                             break;
                     }
-                    this.DataContext = objDat;
+                    SetSearch(SerachEnabled);
+                    SetCtrEnabled(SerachEnabled);
                 }
             }
         }
         #endregion
 
-        #region BtnSearch_Click
-        private void BtnSearch_Click(object sender, RoutedEventArgs e)
+        #region btnSearch_Click
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                int a = 1;
+                int CustomerID = 0;
+                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+                if (ucp != null)
+                {
+                    switch (objDoc.DocTyp)
+                    {
+                        case "PV":
+                            EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
+                            CustomerID = objDocPV.CustomerID;
+                            break;
+                        case "RV":
+                            EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
+                            CustomerID = objDocRV.CustomerID;
+                            break;
+                        case "FV":
+                            EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
+                            CustomerID = objDocFV.CustomerID;
+                            break;
+                    }
+                    if (CustomerID == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL CLIENTE");
+                    }
+                    else
+                    {
+                        string Condition = "StdID=''";
+                        if (CustomerID != 0) Condition += " and CustomerID=" + CustomerID.ToString();
+                        if (objDat.DocID != 0) Condition += " and DocID=" + objDat.DocID.ToString();
+                        if (!string.IsNullOrEmpty(objDat.PurchaseOrder)) Condition += " and PurcharseOrder='" + objDat.PurchaseOrder.ToString().Trim() + "'";
+                        oBiz = new BrlDRO.Ventas.brDocsBudGets();
+                        Search(Condition);
+                        btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
+                        SetCtrEnabled(btnSearch.IsEnabled);
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region SetSearch
+        public override void SetSearch(bool Enabled)
+        {
+            if (Enabled)
+            {
+                SetDataGrid();
+                btnSearch.Visibility = Visibility.Visible;
+                PurchaseOrder.Margin = new Thickness(130, 0, 10, 0);
+            }
+            else
+            {
+                btnSearch.Visibility = Visibility.Collapsed;
+                PurchaseOrder.Margin = new Thickness(160, 0, 10, 0);
+            }
+        }
+        #endregion
+
+        #region ItemShow
+        public override void ItemShow(int ItemIndex)
+        {
+            objDat = (EdlDRO.Ventas.cmBudGet)_oEntCollection[ItemIndex];
+            this.DataContext = objDat;
+            switch (objDoc.DocTyp)
+            {
+                case "PV":
+                    EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucParent.DataContext;
+                    objDocPV.BudGet = objDat;
+                    objDocPV.DesTyp = objDat.DocTyp;
+                    objDocPV.DesID = objDat.DocID;
+                    objDocPV.CustomerID = objDat.CustomerID;
+                    objDocPV.CustInvID = objDat.CustInvID;
+                    objDocPV.CustPayID = objDat.CustPayID;
+                    objDocPV.CustomerName = objDat.CustomerName;
+                    objDocPV.InvTypeID = objDat.InvTypeID;
+                    objDocPV.FacTypeID = objDat.FacTypeID;
+                    objDocPV.FacItemID = objDat.FacItemID;
+                    objDocPV.PayTypeID = objDat.PayTypeID;
+                    objDocPV.PayMethID = objDat.PayMethID;
+                    objDocPV.DaysDue = objDat.DaysDue;
+                    objDocPV.DaysVal = objDat.DaysVal;
+                    objDocPV.SPersonID = objDat.SPersonID;
+                    objDocPV.DecPrice = objDat.DecPrice;
+                    objDocPV.StockID = objDat.StockID;
+                    break;
+            }
+        }
+        #endregion
+
+        #region UpdTemplate
+        public override void UpdTemplate(int DocID)
+        {
+            try
+            {
+                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+                if (ucp != null)
+                {
+                    ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
+                    objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        objDat = new EdlDRO.Ventas.cmBudGet();
+                        oBiz = new BrlDRO.Ventas.brDocsBudGets();
+                        string Condition = "DocID=" + DocID.ToString();
+                        List<Edl256.cmBaseINPC> oCollection = new List<Edl256.cmBaseINPC>();
+                        int ItemCount = oBiz.GetData(oCollection, Condition, bcApplication._UserLog);
+                        if (ItemCount > 0)
+                            objDat = (EdlDRO.Ventas.cmBudGet)oCollection[0];
+                        switch (objDoc.DocTyp)
+                        {
+                            case "PV":
+                                EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)objDoc;
+                                objDocPV.BudGet = objDat;
+                                break;
+                            case "RV":
+                                EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)objDoc;
+                                objDocRV.BudGet = objDat;
+                                break;
+                            case "FV":
+                                EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)objDoc;
+                                objDocFV.BudGet = objDat; ;
+                                break;
+                        }
+                        this.DataContext = objDat;
+                    }
+                }
             }
             catch (Exception exCmd)
             {

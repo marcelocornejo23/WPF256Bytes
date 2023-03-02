@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="AppDRO.cnTempPBudGetDoc"
+﻿<ui:cnDocTemplate x:Class="AppDRO.cnTempPBudGetDoc"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -11,7 +11,7 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid Background="{DynamicResource DocEntBackgroundBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="10px"/>            
+            <RowDefinition Height="10px"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -25,6 +25,31 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="CreDate" 
+            Key="Fecha:" lblWidth="40" 
+            cntTabOrder="1" cntIsRequired="True" 
+            valBinding="True" cntIsGridQuery="True"
+            Visibility="Collapsed" 
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
+            Key="Cliente:" cntTabOrder="8" Visibility="Collapsed" 
+            valWidth="200" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
+            Key="Pcia:" cntTabOrder="9" Visibility="Collapsed" 
+            txtTextAlignment="Center"
+            valWidth="25" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
+            Key="Localidad:" cntTabOrder="10" Visibility="Collapsed"
+            valWidth="120" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
+            Key="Estado:" Visibility="Collapsed" 
+            valWidth="20" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        
+        
         <cc:ccLblTextBox Grid.Row="1" x:Name="DesID" 
             Key="Presupuesto:" lblWidth="60" 
             cntTabOrder="4" valBinding="True" 
@@ -41,10 +66,10 @@
             valWidth="267" lbl1Width="65" 
             cntMargin="0,0,0,0" Key1="Codigo:    "
             Style="{DynamicResource genCustomerStyle}"/>
-        <ui:ccBtnToolBar x:Name="BtnSearch"
+        <ui:ccBtnToolBar x:Name="btnSearch"
             Grid.Row="2" Margin="315,0,0,0" VerticalAlignment="Top"
             ToolTip="Buscar" IconName="iconSearch"
-            Click="BtnSearch_Click"
+            Click="btnSearch_Click"
             Style="{DynamicResource btnToolBarStyle}"/>
     </Grid>
-</UserControl>
+</ui:cnDocTemplate>

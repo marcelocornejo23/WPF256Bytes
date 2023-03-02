@@ -57,16 +57,21 @@
             valBinding="true" valWidth="150"  
             cntMargin="0,0,0,0" cntIsRequired="True" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboTenderTypes Grid.Row="1" x:Name="x_TenderTypeID" 
+            Key="Tipo:" lblWidth="25" Visibility="Collapsed"
+            valBinding="true" valWidth="180"  
+            cntMargin="0,0,0,0" cntIsRequired="True" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
         <cc:ccLblTextBox Grid.Row="1" x:Name="TenderNum" 
             Key="Nº:" lblWidth="20" cntIsRequired="True" 
             valBinding="True" valWidth="100"
             cntMargin="190,0,10,0" cntTabOrder="2"
             cntIsGridQuery="True" cntKeyQuery="Numero"
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <ui:ccBtnToolBar x:Name="BtnSearch"
+        <ui:ccBtnToolBar x:Name="btnSearch"
             Grid.Row="1" Margin="325,0,8,0" VerticalAlignment="Top"
             ToolTip="Buscar" IconName="iconSearch"
-            Click="BtnSearch_Click"
+            Click="btnSearch_Click"
             Style="{DynamicResource btnToolBarStyle}"/>        
     </Grid>
 </ui:cnDocTemplate>

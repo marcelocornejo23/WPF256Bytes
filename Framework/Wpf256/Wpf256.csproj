@@ -180,6 +180,7 @@
       <DependentUpon>ucPopCus.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Common\ucPopTit.xaml.cs" />
+    <Compile Include="UserControls\Docs\cnDetTemplate.cs" />
     <Compile Include="UserControls\Docs\ucQueryTemp.xaml.cs">
       <DependentUpon>ucQueryTemp.xaml</DependentUpon>
     </Compile>

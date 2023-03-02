@@ -145,6 +145,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    Template.UpdTemp(this.FormID, objDoc.DesID);
                 }
                 catch (Exception exCmd)
                 {

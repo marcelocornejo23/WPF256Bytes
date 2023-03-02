@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnTempSPrescriptionDoc : UserControl
+    public partial class cnTempSPrescriptionDoc : Wpf256.cnDocTemplate
     {
         private EdlDRO.ObrasSociales.cmPrescription objDat;
         public cnTempSPrescriptionDoc()

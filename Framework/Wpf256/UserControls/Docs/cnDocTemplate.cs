@@ -222,6 +222,23 @@ namespace Wpf256
             }
         }
         #endregion
+
+        #region SetCtrEnabled
+        public void SetCtrEnabled(bool ctrlsEnabled)
+        {
+            try
+            {
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
+                {
+                    ctrl.IsEnabled = ctrlsEnabled;
+                }
+            }
+            catch { }
+        }
+        #endregion
+
+        public virtual void SetSearch(bool Enabled) { }
         public virtual void ItemShow(int Index) { }
+        public virtual void UpdTemplate(int DocID) { }
     }
 }

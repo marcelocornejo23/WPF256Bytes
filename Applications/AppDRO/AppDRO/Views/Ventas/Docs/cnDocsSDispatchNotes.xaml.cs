@@ -119,6 +119,7 @@ namespace AppDRO
                         UpdateTaxes();
                         objDoc.GetTotal();
                     }
+                    Template.UpdTemp(this.FormID, objDoc.DesID);
                 }
                 catch (Exception exCmd)
                 {

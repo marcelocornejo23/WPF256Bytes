@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnTempSTenderDet : UserControl
+    public partial class cnTempSTenderDet : Wpf256.cnDetTemplate
     {
         private EdlDRO.Ventas.cmTender objDat;
         public cnTempSTenderDet()
@@ -49,6 +49,7 @@ namespace AppDRO
                             break;
                     }
                     this.DataContext = objDat;
+                    SetCtrEnabled(false);
                 }
             }
         }
