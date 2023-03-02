@@ -98,15 +98,20 @@ namespace Wpf256
                                     {
                                         if (chw is bcChildWindow)
                                         {
-                                            foreach (UserControl cnf in ControlsHelper.FindVisualChildren<UserControl>(chw))
+                                            foreach (cnDocTemplate ctrl in Wpf256.ControlsHelper.FindLogicalChildren<cnDocTemplate>(chw))
                                             {
-                                                if (cnf is cnChildToolBar)
+                                                ctrl.ItemShow(ItemIndex);
+                                                break;
+                                            }
+                                            var tbf = (UserControl)chw.FindName("ucToolBar");
+                                            if (tbf != null)
+                                            {
+                                                var tbb = (ucToolBar)tbf.FindName("tbBase");
+                                                if (tbb != null)
                                                 {
-                                                    foreach (cnDocTemplate ctrl in Wpf256.ControlsHelper.FindLogicalChildren<cnDocTemplate>(cnf))
-                                                    {
-                                                        ctrl.ItemShow(ItemIndex);
-                                                        break;
-                                                    }
+                                                    tbb._ItemIndex = 0; //ItemIndex;
+                                                    tbb.btnClick("tbQueryForm", "");
+                                                    break;
                                                 }
                                             }
                                             break;

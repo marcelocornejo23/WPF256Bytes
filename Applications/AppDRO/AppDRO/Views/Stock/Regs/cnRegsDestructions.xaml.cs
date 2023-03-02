@@ -182,52 +182,39 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            bool IsValid = true;
-            if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
+            BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
+            try
             {
-                if (objReg.WorkNum.Length != 13)
+                pgbBegin(4);
+                pgbUpdate(3);
+                oBrl.GetWorkOrdersDes(objReg, objReg.WorkNum, objReg.StockID, Wpf256.bcApplication._UserLog);
+                if (objReg.DesOrders.Count == 0)
                 {
-                    Wpf256.CustomControls.TaskDialog.Show("EL NUMERO DE DEVOLUCION ES INCORRECTO");
-                    objReg.WorkNum = "";
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DESTRUCCION");
                     WorkNum.Focus();
-                    IsValid = false;
+                }
+                else
+                {
+                    objReg.Package.PackID = 0;
+                    PrinterDoc.UpdList(MenuID, PrinterDoc.cboParameter);
+                    PrinterDoc.IsEnabled = true;
+                    objReg.RemPto = _RemPto;
+                    EntityID.SetCtrEnabled(false);
+                    WorkNum.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                    btnExit.IsEnabled = false;
+                    btnPanel.IsEnabled = true;
+                    PrinterDoc.IsEnabled = false;
+                    popWorkOrders.Expand();
                 }
             }
-            if (IsValid)
+            catch (Exception exCmd)
             {
-                BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
-                try
-                {
-                    pgbBegin(4);
-                    pgbUpdate(3);
-                    oBrl.GetWorkOrdersDes(objReg, objReg.WorkNum, objReg.StockID, Wpf256.bcApplication._UserLog);
-                    if (objReg.DesOrders.Count == 0)
-                    {
-                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DESTRUCCION");
-                        WorkNum.Focus();
-                    }
-                    else
-                    {
-                        PrinterDoc.UpdList(MenuID, PrinterDoc.cboParameter);
-                        PrinterDoc.IsEnabled = true;
-                        objReg.RemPto = _RemPto;
-                        EntityID.SetCtrEnabled(false);
-                        WorkNum.IsEnabled = false;
-                        btnSearch.IsEnabled = false;
-                        btnExit.IsEnabled = false;
-                        btnPanel.IsEnabled = true;
-                        PrinterDoc.IsEnabled = false;
-                        popWorkOrders.Expand();
-                    }
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-                finally
-                {
-                    pgbEnd();
-                }
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            finally
+            {
+                pgbEnd();
             }
         }
         #endregion

@@ -1153,13 +1153,13 @@ namespace EdlDRO
         public void SetWorkDocs()
         {
             Boxes = 1;
-            for (int i = 0; i < Destructions.Count; i++)
-            {
-                if (Destructions[i].ColdType > 1 || Destructions[i].QtyFal == 0)
-                {
-                    Boxes = 2;
-                }
-            }
+            //for (int i = 0; i < Destructions.Count; i++)
+            //{
+            //    if (Destructions[i].ColdType > 1 || Destructions[i].QtyFal == 0)
+            //    {
+            //        Boxes = 2;
+            //    }
+            //}
             dgBoxLabel.Clear();
             dgBoxLabel oLab = new dgBoxLabel();
             oLab.CarrierID = CarrierID;

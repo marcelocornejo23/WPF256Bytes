@@ -88,7 +88,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="WorkNum" 
-                        Key="Nº de Devolucion:" lblWidth="40" 
+                        Key="Nº de Destruccion:" lblWidth="40" 
                         valWidth="90" valBinding="true"
                         txtMaxLength="13" cntMargin="0,0,0,0"
                         txtStringFormatEnabled="#############" 

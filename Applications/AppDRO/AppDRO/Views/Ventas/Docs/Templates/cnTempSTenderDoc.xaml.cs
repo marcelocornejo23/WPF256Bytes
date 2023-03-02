@@ -108,8 +108,10 @@ namespace AppDRO
             switch (objDoc.DocTyp)
             {
                 case "PV":
-                    EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucParent.DataContext;
+                    EdlDRO.Ventas.cmDocOrder objDocPV = new EdlDRO.Ventas.cmDocOrder();
                     objDocPV.Tender = objDat;
+                    objDocPV.DesTyp = objDat.DocTyp;
+                    objDocPV.DesID = objDat.DocID;
                     objDocPV.CustomerID = objDat.CustomerID;
                     objDocPV.CustInvID = objDat.CustInvID;
                     objDocPV.CustPayID = objDat.CustPayID;
@@ -117,6 +119,17 @@ namespace AppDRO
                     objDocPV.InvTypeID = objDat.InvTypeID;
                     objDocPV.FacTypeID = objDat.FacTypeID;
                     objDocPV.FacItemID = objDat.FacItemID;
+                    objDocPV.PayTypeID = objDat.PayTypeID;
+                    objDocPV.PayMethID = objDat.PayMethID;
+                    objDocPV.DaysDue = objDat.DaysDue;
+                    objDocPV.DaysVal = objDat.DaysVal;
+                    objDocPV.SPersonID = objDat.SPersonID;
+                    objDocPV.DecPrice = objDat.DecPrice;
+                    objDocPV.StockID = objDat.StockID;
+                    //(EdlDRO.Ventas.cmDocOrder)ucParent.DataContext;
+                    ucParent._oEntContext = new EdlDRO.Ventas.cmDocOrder();
+                    ucParent._oEntCollection.Clear();
+                    ucParent._oEntCollection.Add(objDocPV);
                     break;
                 case "RV":
                     EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucParent.DataContext;
@@ -127,6 +140,11 @@ namespace AppDRO
                     objDocFV.Tender = objDat;
                     break;
             }
+            //foreach (AppERP.ccCboCustomers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboCustomers>(ucParent))
+            //{
+            //    ctrl.UpdList(objDat.CustomerID);
+            //    break;
+            //}
         }
         #endregion
     }

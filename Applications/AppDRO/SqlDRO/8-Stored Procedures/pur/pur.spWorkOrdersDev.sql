@@ -47,8 +47,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select * From [pur].[vWorkOrdersDev]
-			Where (SupplierID=@SupplierID and StockID=@StockID)
-				or DocID=@DocID
+			Where case when @DocID<>0 and DocID=@DocID then 1
+				when @DocID=0 and SupplierID=@SupplierID and StockID=@StockID then 1 else 0 end=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
