@@ -11,7 +11,7 @@ namespace BrlDRO.Compras
     public class brProducts
     {
         #region GetProductsInf
-        public List<EdlDRO.enProductInf> GetProductsInf(
+        public List<EdlDRO.enProductInf> GetProductsInf(string DocTyp,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, 
             int StockID, int LaboratoryID, int DrugID,
@@ -21,7 +21,7 @@ namespace BrlDRO.Compras
             try
             {
                 DalDRO.Compras.daProducts oDal = new DalDRO.Compras.daProducts();
-                DataTable dt = oDal.GetProductsInf(EntityID, FacTypeID, FacItemID,
+                DataTable dt = oDal.GetProductsInf(DocTyp, EntityID, FacTypeID, FacItemID,
                     DesTyp, DesID,
                     StockID, LaboratoryID, DrugID, SearchText, UserLog);
                 AddItems(dt, oEntities);

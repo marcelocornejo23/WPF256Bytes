@@ -2994,11 +2994,13 @@ namespace EdlDRO
                 //_unixpcost = RetVal;
                 if (PriceCost)
                 {
-                    RetVal = Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PUtil, DecPrice);
+                    RetVal = PriceUnit ? Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PUtil, DecPrice) :
+                        Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PUtil, DecPrice);
                 }
                 else
                 {
-                    RetVal = Edl256.Helper.GetDrogPriceByDiscs(UnidPrice, Disc1, Disc2, DecPrice);
+                    RetVal = PriceUnit ? Edl256.Helper.GetDrogPriceByDiscs(UnidPrice, Disc1, Disc2, DecPrice) :
+                        Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
                 }
                 return RetVal;
             }

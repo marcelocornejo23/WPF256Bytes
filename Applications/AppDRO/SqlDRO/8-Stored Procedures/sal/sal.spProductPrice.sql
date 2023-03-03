@@ -1,5 +1,6 @@
 ﻿Create Or Alter Function [sal].[ufnGetProductPrice] 
 (
+	@DocTyp char(2),
 	@EntityID int,@FacTypeID int,@FacItemID int,
 	@DesTyp varchar(2),@DesID int,@PBase bit
 )
@@ -67,18 +68,19 @@ GO
 
 Create Or Alter Procedure [sal].[uspGetProductsInf]
 (
+	@DocTyp char(2),
 	@EntityID int,@FacTypeID int,@FacItemID int,
 	@DesTyp varchar(2),@DesID int,@PBase bit,
 	@StockID int,@LaboratoryID int,@DrugID int,
 	@SearchText varchar(100),@UserLog varchar(20)
 )
 As
---exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'671','mc'
---exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'7795338001227','mc'
---exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'07795327060044','mc'
---exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,49,0,'L','mc'
---exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'644068','mc'
---exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,4604,'','mc'
+--exec [sal].[uspGetProductsInf] '',111,1,1,'',0,0,1,0,0,'671','mc'
+--exec [sal].[uspGetProductsInf] '',111,1,1,'',0,0,1,0,0,'7795338001227','mc'
+--exec [sal].[uspGetProductsInf] '',111,1,1,'',0,0,1,0,0,'07795327060044','mc'
+--exec [sal].[uspGetProductsInf] '',111,1,1,'',0,0,1,49,0,'L','mc'
+--exec [sal].[uspGetProductsInf] '',111,1,1,'',0,0,1,0,0,'644068','mc'
+--exec [sal].[uspGetProductsInf] '',111,1,1,'',0,0,1,0,4604,'','mc'
 Begin
 	Begin Try
 		If IsNumeric(@SearchText)=0
@@ -87,7 +89,7 @@ Begin
 				QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 				QtyDisp=isnull(z.QtyDisp,0)
 				From [pro].[vProductsInf] a
-				Left Outer Join [sal].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
+				Left Outer Join [sal].[ufnGetProductPrice](@DocTyp,@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
 				Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 					and z.StockID=@StockID
 				Where (@SearchText='' OR Substring(a.ProductName,1,len(@SearchText))=@SearchText)
@@ -102,7 +104,7 @@ Begin
 						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[vProductsInf] a
-						Left Outer Join [sal].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
+						Left Outer Join [sal].[ufnGetProductPrice](@DocTyp,@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
 						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 							and z.StockID=@StockID
 						Where Convert(int,@SearchText)=a.ProductID
@@ -114,7 +116,7 @@ Begin
 						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[vProductsInf] a
-						Left Outer Join [sal].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
+						Left Outer Join [sal].[ufnGetProductPrice](@DocTyp,@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
 						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 							and z.StockID=@StockID
 						Where ((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
