@@ -43,11 +43,13 @@ namespace AppDRO
                             if (objDocOC.DesID != 0 && objDocOC.BudGet.DocID == 0)
                                 UpdTemplate(objDocOC.DesID);
                             SerachEnabled = objDocOC.DesID == 0 ? true : false;
+                            objDat = objDocOC.BudGet;
                             break;
                         case "PC":
                             EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucParent.DataContext;
                             if (objDocPC.DesID != 0 && objDocPC.BudGet.DocID == 0)
                                 UpdTemplate(objDocPC.DesID);
+                            objDat = objDocPC.BudGet;
                             break;
                     }
                     SetSearch(SerachEnabled);

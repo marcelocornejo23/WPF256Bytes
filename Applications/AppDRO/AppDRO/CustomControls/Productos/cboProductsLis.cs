@@ -17,7 +17,7 @@ namespace AppDRO
     {
         #region RaiseValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(dgCboProductsPre));
+            typeof(RoutedEventHandler), typeof(dgCboProductsLis));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }

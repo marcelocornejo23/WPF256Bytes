@@ -47,16 +47,19 @@ namespace AppDRO
                             if (objDocPV.DesID != 0 && objDocPV.Tender.DocID == 0)
                                 UpdTemplate(objDocPV.DesID);
                             SerachEnabled = objDocPV.DesID == 0 ? true : false;
+                            objDat = objDocPV.Tender;
                             break;
                         case "RV":
                             EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
                             if (objDocRV.DesID != 0 && objDocRV.Tender.DocID == 0)
                                 UpdTemplate(objDocRV.DesID);
+                            objDat = objDocRV.Tender;
                             break;
                         case "FV":
                             EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
                             if (objDocFV.DesID != 0 && objDocFV.Tender.DocID == 0)
                                 UpdTemplate(objDocFV.DesID);
+                            objDat = objDocFV.Tender;
                             break;
                     }
                     SetSearch(SerachEnabled);

@@ -10,7 +10,7 @@ Return
 	Select a.ProductID,
 		PriceType=case 
 			when @DesTyp='LI' then case when v.ProductID is null then 'Z' else 'L' end
-			when @DesTyp='PR' then case when v.ProductID is null then 'Z' else 'P' end
+			when @DesTyp='PR' then case when w.ProductID is null then 'Z' else 'P' end
 			when x.ProductID is not null then 'E'
 			when y.ProductID is not null then 'G'
 			when z.ProductID is not null then 'X'

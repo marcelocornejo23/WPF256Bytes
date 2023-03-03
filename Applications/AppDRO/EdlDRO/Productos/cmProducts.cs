@@ -2989,9 +2989,17 @@ namespace EdlDRO
             get
             {
                 decimal RetVal = 0;
-                if (Units > 0)
-                    RetVal = PriceUnit ? Math.Round(UnitPCost / Units, DecPrice) : UnitPCost;
-                _unixpcost = RetVal;
+                //if (Units > 0)
+                //    RetVal = PriceUnit ? Math.Round(UnitPCost / Units, DecPrice) : UnitPCost;
+                //_unixpcost = RetVal;
+                if (PriceCost)
+                {
+                    RetVal = Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PUtil, DecPrice);
+                }
+                else
+                {
+                    RetVal = Edl256.Helper.GetDrogPriceByDiscs(UnidPrice, Disc1, Disc2, DecPrice);
+                }
                 return RetVal;
             }
             set

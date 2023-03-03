@@ -10,7 +10,7 @@ Return
 	Select a.ProductID,
 		PriceType=case 
 			when @DesTyp='OC' then case when v.ProductID is null then 'Z' else 'C' end
-			when @DesTyp='PC' then case when v.ProductID is null then 'Z' else 'O' end
+			when @DesTyp='PC' then case when w.ProductID is null then 'Z' else 'O' end
 			else 'P' end,
 		UnitPCost=a.LastCost,
 		UnitPrice=case 
