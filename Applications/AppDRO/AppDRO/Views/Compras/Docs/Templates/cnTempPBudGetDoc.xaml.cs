@@ -29,27 +29,35 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             bool SerachEnabled = false;
-            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
                 objDoc = (Edl256.cmDocs)ucp.DataContext;
                 if (objDoc != null)
                 {
                     switch (objDoc.DocTyp)
                     {
                         case "OC":
-                            EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucParent.DataContext;
+                            EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucp.DataContext;
+                            SerachEnabled = objDocOC.DesID == 0 ? true : false;
                             if (objDocOC.DesID != 0 && objDocOC.BudGet.DocID == 0)
                                 UpdTemplate(objDocOC.DesID);
-                            SerachEnabled = objDocOC.DesID == 0 ? true : false;
-                            objDat = objDocOC.BudGet;
+                            else
+                            {
+                                objDat = objDocOC.BudGet;
+                                DataContext = objDat;
+                            }
                             break;
                         case "PC":
-                            EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucParent.DataContext;
+                            EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucp.DataContext;
+                            SerachEnabled = objDocPC.DesID == 0 ? true : false;
                             if (objDocPC.DesID != 0 && objDocPC.BudGet.DocID == 0)
                                 UpdTemplate(objDocPC.DesID);
-                            objDat = objDocPC.BudGet;
+                            else
+                            {
+                                objDat = objDocPC.BudGet;
+                                DataContext = objDat;
+                            }
                             break;
                     }
                     SetSearch(SerachEnabled);
@@ -64,14 +72,32 @@ namespace AppDRO
         {
             try
             {
-                string Condition = "StdID=''";
-                if (objDat.CustomerID != 0) Condition += " and CustomerID=" + objDat.CustomerID.ToString();
-                if (objDat.DocID != 0) Condition += " and DocID=" + objDat.DocID.ToString();
-                if (!string.IsNullOrEmpty(objDat.PurchaseOrder)) Condition += " and PurcharseOrder='" + objDat.PurchaseOrder.ToString().Trim() + "'";
-                oBiz = new BrlDRO.Ventas.brDocsBudGets();
-                Search(Condition);
-                btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
-                SetCtrEnabled(btnSearch.IsEnabled);
+                if (ucp != null)
+                {
+                    objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        switch (objDoc.DocTyp)
+                        {
+                            case "OC":
+                                EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucp.DataContext;
+                                objDat = objDocOC.BudGet;
+                                break;
+                            case "PC":
+                                EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucp.DataContext;
+                                objDat = objDocPC.BudGet;
+                                break;
+                        }
+                        string Condition = "StdID=''";
+                        if (objDat.CustomerID != 0) Condition += " and CustomerID=" + objDat.CustomerID.ToString();
+                        if (objDat.DocID != 0) Condition += " and DocID=" + objDat.DocID.ToString();
+                        if (!string.IsNullOrEmpty(objDat.PurchaseOrder)) Condition += " and PurcharseOrder='" + objDat.PurchaseOrder.ToString().Trim() + "'";
+                        oBiz = new BrlDRO.Ventas.brDocsBudGets();
+                        Search(Condition);
+                        btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
+                        SetCtrEnabled(btnSearch.IsEnabled);
+                    }
+                }
             }
             catch (Exception exCmd)
             {
@@ -87,12 +113,14 @@ namespace AppDRO
             {
                 SetDataGrid();
                 btnSearch.Visibility = Visibility.Visible;
-                PurchaseOrder.Margin = new Thickness(130, 0, 10, 0);
+                CustomerID.Visibility = Visibility.Visible;
+                x_CustomerID.Visibility = Visibility.Collapsed;
             }
             else
             {
                 btnSearch.Visibility = Visibility.Collapsed;
-                PurchaseOrder.Margin = new Thickness(160, 0, 10, 0);
+                CustomerID.Visibility = Visibility.Collapsed;
+                x_CustomerID.Visibility = Visibility.Visible;
             }
         }
         #endregion
@@ -100,26 +128,29 @@ namespace AppDRO
         #region ItemShow
         public override void ItemShow(int ItemIndex)
         {
-            objDat = (EdlDRO.Ventas.cmBudGet)_oEntCollection[ItemIndex];
-            this.DataContext = objDat;
-            switch (objDoc.DocTyp)
+            if (ucp != null)
             {
-                case "OC":
-                    EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucParent.DataContext;
-                    objDocOC.BudGet = objDat;
-                    objDocOC.DesTyp = objDat.DocTyp;
-                    objDocOC.DesID = objDat.DocID;
-                    objDocOC.DecPrice = objDat.DecPrice;
-                    objDocOC.StockID = objDat.StockID;
-                    break;
-                case "PC":
-                    EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucParent.DataContext;
-                    objDocPC.BudGet = objDat;
-                    objDocPC.DesTyp = objDat.DocTyp;
-                    objDocPC.DesID = objDat.DocID;
-                    objDocPC.DecPrice = objDat.DecPrice;
-                    objDocPC.StockID = objDat.StockID;
-                    break;
+                objDat = (EdlDRO.Ventas.cmBudGet)_oEntCollection[ItemIndex];
+                this.DataContext = objDat;
+                switch (objDoc.DocTyp)
+                {
+                    case "OC":
+                        EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucp.DataContext;
+                        objDocOC.BudGet = objDat;
+                        objDocOC.DesTyp = objDat.DocTyp;
+                        objDocOC.DesID = objDat.DocID;
+                        objDocOC.DecPrice = objDat.DecPrice;
+                        objDocOC.StockID = objDat.StockID;
+                        break;
+                    case "PC":
+                        EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucp.DataContext;
+                        objDocPC.BudGet = objDat;
+                        objDocPC.DesTyp = objDat.DocTyp;
+                        objDocPC.DesID = objDat.DocID;
+                        objDocPC.DecPrice = objDat.DecPrice;
+                        objDocPC.StockID = objDat.StockID;
+                        break;
+                }
             }
         }
         #endregion
@@ -129,10 +160,8 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
                 if (ucp != null)
                 {
-                    ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
                     objDoc = (Edl256.cmDocs)ucp.DataContext;
                     if (objDoc != null)
                     {
@@ -146,15 +175,15 @@ namespace AppDRO
                         switch (objDoc.DocTyp)
                         {
                             case "OC":
-                                EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucParent.DataContext;
+                                EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)objDoc;
                                 objDocOC.BudGet = objDat;
                                 break;
                             case "PC":
-                                EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucParent.DataContext;
+                                EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)objDoc;
                                 objDocPC.BudGet = objDat;
                                 break;
                         }
-                        this.DataContext = objDat;
+                        DataContext = objDat;
                     }
                 }
             }

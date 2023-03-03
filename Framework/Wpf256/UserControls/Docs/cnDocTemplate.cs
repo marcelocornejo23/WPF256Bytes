@@ -18,6 +18,7 @@ namespace Wpf256
 {
     public class cnDocTemplate : UserControl
     {
+        public ucPopup ucp;
         public cnINPC ucParent;
         public List<Edl256.cmBaseINPC> _oEntCollection = new List<Edl256.cmBaseINPC>();
         public List<ecDataGridColumn> _oGrdCollection = new List<ecDataGridColumn>();
@@ -39,6 +40,7 @@ namespace Wpf256
             Grid grd = (Grid)FindName("grdChildForm");
             if (grd != null)
             {
+                ucParent = Wpf256.ControlsHelper.FindParentcnINPC(ucp);
                 foreach (CustomControls.ccLblBase ctr in ControlsHelper.FindLogicalChildren<CustomControls.ccLblBase>(grd))
                 {
                     if (ctr.cntIsGridQuery)

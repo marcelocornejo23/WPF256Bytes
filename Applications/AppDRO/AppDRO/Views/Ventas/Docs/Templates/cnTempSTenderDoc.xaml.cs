@@ -33,10 +33,9 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             bool SerachEnabled = false;
-            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
                 objDoc = (Edl256.cmDocs)ucp.DataContext;
                 if (objDoc != null)
                 {
@@ -44,22 +43,34 @@ namespace AppDRO
                     {
                         case "PV":
                             EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
+                            SerachEnabled = objDocPV.DesID == 0 ? true : false;
                             if (objDocPV.DesID != 0 && objDocPV.Tender.DocID == 0)
                                 UpdTemplate(objDocPV.DesID);
-                            SerachEnabled = objDocPV.DesID == 0 ? true : false;
-                            objDat = objDocPV.Tender;
+                            else
+                            {
+                                objDat = objDocPV.Tender;
+                                DataContext = objDat;
+                            }
                             break;
                         case "RV":
                             EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
                             if (objDocRV.DesID != 0 && objDocRV.Tender.DocID == 0)
                                 UpdTemplate(objDocRV.DesID);
-                            objDat = objDocRV.Tender;
+                            else
+                            {
+                                objDat = objDocRV.Tender;
+                                DataContext = objDat;
+                            }
                             break;
                         case "FV":
                             EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
                             if (objDocFV.DesID != 0 && objDocFV.Tender.DocID == 0)
                                 UpdTemplate(objDocFV.DesID);
-                            objDat = objDocFV.Tender;
+                            else
+                            {
+                                objDat = objDocFV.Tender;
+                                DataContext = objDat;
+                            }
                             break;
                     }
                     SetSearch(SerachEnabled);
@@ -75,7 +86,6 @@ namespace AppDRO
             try
             {
                 int CustomerID = 0;
-                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
                 if (ucp != null)
                 {
                     switch (objDoc.DocTyp)
@@ -141,30 +151,33 @@ namespace AppDRO
         #region ItemShow
         public override void ItemShow(int ItemIndex)
         {
-            objDat = (EdlDRO.Ventas.cmTender)_oEntCollection[ItemIndex];
-            this.DataContext = objDat;
-            switch (objDoc.DocTyp)
+            if (ucp != null)
             {
-                case "PV":
-                    EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucParent.DataContext;
-                    objDocPV.Tender = objDat;
-                    objDocPV.DesTyp = objDat.DocTyp;
-                    objDocPV.DesID = objDat.DocID;
-                    objDocPV.CustomerID = objDat.CustomerID;
-                    objDocPV.CustInvID = objDat.CustInvID;
-                    objDocPV.CustPayID = objDat.CustPayID;
-                    objDocPV.CustomerName = objDat.CustomerName;
-                    objDocPV.InvTypeID = objDat.InvTypeID;
-                    objDocPV.FacTypeID = objDat.FacTypeID;
-                    objDocPV.FacItemID = objDat.FacItemID;
-                    objDocPV.PayTypeID = objDat.PayTypeID;
-                    objDocPV.PayMethID = objDat.PayMethID;
-                    objDocPV.DaysDue = objDat.DaysDue;
-                    objDocPV.DaysVal = objDat.DaysVal;
-                    objDocPV.SPersonID = objDat.SPersonID;
-                    objDocPV.DecPrice = objDat.DecPrice;
-                    objDocPV.StockID = objDat.StockID;
-                    break;
+                objDat = (EdlDRO.Ventas.cmTender)_oEntCollection[ItemIndex];
+                this.DataContext = objDat;
+                switch (objDoc.DocTyp)
+                {
+                    case "PV":
+                        EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
+                        objDocPV.Tender = objDat;
+                        objDocPV.DesTyp = objDat.DocTyp;
+                        objDocPV.DesID = objDat.DocID;
+                        objDocPV.CustomerID = objDat.CustomerID;
+                        objDocPV.CustInvID = objDat.CustInvID;
+                        objDocPV.CustPayID = objDat.CustPayID;
+                        objDocPV.CustomerName = objDat.CustomerName;
+                        objDocPV.InvTypeID = objDat.InvTypeID;
+                        objDocPV.FacTypeID = objDat.FacTypeID;
+                        objDocPV.FacItemID = objDat.FacItemID;
+                        objDocPV.PayTypeID = objDat.PayTypeID;
+                        objDocPV.PayMethID = objDat.PayMethID;
+                        objDocPV.DaysDue = objDat.DaysDue;
+                        objDocPV.DaysVal = objDat.DaysVal;
+                        objDocPV.SPersonID = objDat.SPersonID;
+                        objDocPV.DecPrice = objDat.DecPrice;
+                        objDocPV.StockID = objDat.StockID;
+                        break;
+                }
             }
         }
         #endregion
@@ -174,10 +187,8 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
                 if (ucp != null)
                 {
-                    ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
                     objDoc = (Edl256.cmDocs)ucp.DataContext;
                     if (objDoc != null)
                     {
@@ -203,7 +214,7 @@ namespace AppDRO
                                 objDocFV.Tender = objDat; ;
                                 break;
                         }
-                        this.DataContext = objDat;
+                        DataContext = objDat;
                     }
                 }
             }

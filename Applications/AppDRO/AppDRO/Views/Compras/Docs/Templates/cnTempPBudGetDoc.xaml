@@ -9,7 +9,8 @@
              xmlns:dro="clr-namespace:AppDRO"
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
-    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+    <Grid x:Name="grdChildForm" 
+        Background="{DynamicResource DocEntBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="10px"/>
             <RowDefinition Height="Auto"/>
@@ -64,6 +65,12 @@
             Key="Cliente:" cntTabOrder="1" lblWidth="50"
             valBinding="true" cntIsRequired="true" 
             valWidth="267" lbl1Width="65" 
+            cntMargin="0,0,0,0" Key1="Codigo:    "
+            Style="{DynamicResource genCustomerStyle}"/>
+        <erp:ccCboCustomers Grid.Row="2" x:Name="x_CustomerID" 
+            Key="Cliente:" cntTabOrder="1" lblWidth="50"
+            valBinding="true" cntIsRequired="true" 
+            valWidth="297" lbl1Width="65" Visibility="Collapsed"
             cntMargin="0,0,0,0" Key1="Codigo:    "
             Style="{DynamicResource genCustomerStyle}"/>
         <ui:ccBtnToolBar x:Name="btnSearch"

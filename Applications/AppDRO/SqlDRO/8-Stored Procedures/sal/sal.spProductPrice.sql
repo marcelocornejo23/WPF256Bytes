@@ -1,4 +1,21 @@
-﻿Create Or Alter Function [sal].[ufnGetProductPrice] 
+﻿Create or Alter View [pur].[vQuoteRequestsDocPrices]
+As
+	Select a.DocID,a.DesTyp,a.DesID,b.ProductID,b.Item,b.ExpDate,b.UnitPrice,b.Disc1,b.Disc2,b.DecPrice,b.PriceUnit,b.Note
+	From [pur].[QuoteRequests] a
+	Left Outer Join [pur].[QuoteRequestsDetail] b On a.DocID=b.DocID
+	Where a.DesTyp<>''
+GO
+
+Create or Alter View [pur].[vOrdersDocPrices]
+As
+	Select a.DocID,a.DesTyp,a.DesID,b.ProductID,b.Item,b.ExpDate,b.UnitPrice,b.Disc1,b.Disc2,b.DecPrice,b.PriceUnit,b.Note
+	From [pur].[Orders] a
+	Left Outer Join [pur].[OrdersDetail] b On a.DocID=b.DocID
+	Where a.DesTyp<>''
+GO
+
+
+Create Or Alter Function [sal].[ufnGetProductPrice] 
 (
 	@DocTyp char(2),
 	@EntityID int,@FacTypeID int,@FacItemID int,
