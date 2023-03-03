@@ -131,7 +131,8 @@ namespace AppDRO
             if (ucp != null)
             {
                 objDat = (EdlDRO.Ventas.cmBudGet)_oEntCollection[ItemIndex];
-                this.DataContext = objDat;
+                DataContext = objDat;
+                CustomerID.UpdList(objDat.CustomerID);
                 switch (objDoc.DocTyp)
                 {
                     case "OC":

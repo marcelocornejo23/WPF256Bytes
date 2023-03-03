@@ -36,11 +36,11 @@ namespace Wpf256
         #region SetDataGrid
         public void SetDataGrid()
         {
+            ucParent = Wpf256.ControlsHelper.FindParentcnINPC(ucp);
             _oGrdCollection.Clear();
             Grid grd = (Grid)FindName("grdChildForm");
             if (grd != null)
             {
-                ucParent = Wpf256.ControlsHelper.FindParentcnINPC(ucp);
                 foreach (CustomControls.ccLblBase ctr in ControlsHelper.FindLogicalChildren<CustomControls.ccLblBase>(grd))
                 {
                     if (ctr.cntIsGridQuery)

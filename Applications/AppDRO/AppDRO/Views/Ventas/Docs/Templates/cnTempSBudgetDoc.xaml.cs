@@ -146,7 +146,7 @@ namespace AppDRO
             if (ucp != null)
             {
                 objDat = (EdlDRO.Ventas.cmBudGet)_oEntCollection[ItemIndex];
-                this.DataContext = objDat;
+                DataContext = objDat;
                 switch (objDoc.DocTyp)
                 {
                     case "PV":

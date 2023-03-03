@@ -48,7 +48,7 @@ namespace AppDRO
                             objDat = objDocFV.BudGet;
                             break;
                     }
-                    this.DataContext = objDat;
+                    DataContext = objDat;
                     SetCtrEnabled(false);
                 }
             }

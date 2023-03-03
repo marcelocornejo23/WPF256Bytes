@@ -8,6 +8,7 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
              xmlns:dro="clr-namespace:AppDRO"
              mc:Ignorable="d" 
+             cntQueryOrder="CreFech Desc,CustomerName,TenderNum"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" 
         Background="{DynamicResource DocEntBackgroundBrush}">

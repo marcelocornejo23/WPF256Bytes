@@ -136,17 +136,12 @@
                     cntMargin="250,0,0,0" cntIsGridQuery="True"
                     Style="{DynamicResource genDocIDStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
-                    IsEntity="False" Height="50" Margin="10,0,0,5"     
+                    IsEntity="False" Height="75" Margin="10,0,0,5"     
                     BarTitle="    G E N E R A L" 
                     InitEnabled="True"  
                     CntMain="AppDRO.cnTempPGeneralDoc,AppDRO"     
                     CntChild="AppDRO.cnTempPGeneralDoc,AppDRO"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>                
-                <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
-                    Key="Obs:" lblWidth="30" cntMargin="0,0,0,0"
-                    cntTabOrder="7" valBinding="True" 
-                    valWidth="330" txtHeight="25"   
-                    Style="{DynamicResource genNoteStyle}"/>
                 <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
