@@ -1,9 +1,20 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbf].[uspUpdCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbf].[uspUpdCustomers]
+﻿CREATE TABLE [tmp].[Customers](
+	[CustomerID] [int] NOT NULL,
+	[SPersonID] [int] NOT NULL,
+	[CustTypeID] [int] NOT NULL,
+	[DaysDue] [int] NOT NULL,
+	[LimCredInv] [money] NOT NULL,
+	[LimCredDay] [int] NOT NULL,
+	[LimCredCtr] [bit] NOT NULL,
+	[UpdDate] [datetime] NOT NULL,
+ CONSTRAINT [PK_tmp.Customers] PRIMARY KEY CLUSTERED 
+([CustomerID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
 GO
 
-Create Procedure [dbf].[uspUpdCustomers]
+Create or Alter Procedure [dbf].[uspUpdCustomers]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -18,6 +29,16 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete [tmp].[Customers]
+			Insert Into [tmp].[Customers]
+				(CustomerID,LimCredInv,DaysDue,LimCredDay,LimCredCtr,
+				SPersonID,CustTypeID,UpdDate)
+				Select CustomerID=COD,LimCred=CRE,DaysDue=VTO,LimCredDay=VTH,
+					LimCredCtr=case when LCR='S' then 1 else 0 end,
+					SPersonID=VEN,CustTypeID=case when RUB=39 then 99 else RUB end,
+					getdate()
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (COD int,CRE money,VTO int,VTH int,LCR char(1),VEN int,RUB int)
 			Update [256DRO].[sal].[Customers]
 				Set LimCredInv=z.LimCred,LimCredDay=z.LimCredDay,
 					DaysDue=z.DaysDue,LimCredCtr=z.LimCredCtr,
@@ -49,7 +70,6 @@ Begin
 End
 Return @Flag
 GO
-
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbf].[uspUpdInvFinDate]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbf].[uspUpdInvFinDate]

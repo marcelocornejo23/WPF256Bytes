@@ -56,6 +56,14 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Framework\Brl256\Brl256.csproj">
+      <Project>{ef3e80d6-7431-4248-9ac6-1e4d29d64f9c}</Project>
+      <Name>Brl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
+      <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
+      <Name>Edl256</Name>
+    </ProjectReference>
     <ProjectReference Include="..\AppDBF\BrlDBF\BrlDBF.csproj">
       <Project>{cf4a33e3-8d4e-4ca2-a39d-0bcdf4aaf7c1}</Project>
       <Name>BrlDBF</Name>
