@@ -172,6 +172,7 @@ namespace BrlDRO
                 obj.SetPack = objReg.SetPack;
                 obj.Incidence = objReg.Incidence;
                 obj.Note = objReg.Note;
+                obj.DocCauseID = objReg.DocCauseID;
                 if (objReg.Serialized)
                 {
                     if (objReg.SetPack)

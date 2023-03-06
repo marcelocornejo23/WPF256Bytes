@@ -247,7 +247,7 @@
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DTO" Width="45">
                                 <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate >
+                                    <DataTemplate>
                                         <TextBlock Text="{Binding Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -271,12 +271,18 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO FINAL" Width="90" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="PRECIO FINAL" Width="90">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxDecimal Text="{Binding Path=Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="CANTIDAD" Width="55">
                                 <DataGridTemplateColumn.CellTemplate>

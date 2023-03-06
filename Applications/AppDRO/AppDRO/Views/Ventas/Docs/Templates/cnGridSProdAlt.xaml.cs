@@ -43,7 +43,7 @@ namespace AppDRO
                                 BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
                                 try
                                 {
-                                    oBrl.GetProductsAlt(obj.ProdAlt, objDoc.CustomerID, 
+                                    oBrl.GetProductsAlt(obj.ProdAlt, objDoc.DocTyp, objDoc.DocID, objDoc.CustomerID, 
                                         objDoc.FacTypeID, objDoc.FacItemID, objDoc.DesTyp, objDoc.DesID, obj.PBase,
                                         obj.ProductID, objDoc.StockID, Wpf256.bcApplication._UserLog);
                                 }

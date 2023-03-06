@@ -11,7 +11,7 @@ namespace BrlDRO.Ventas
     public class brProducts
     {
         #region GetProductsInf
-        public List<EdlDRO.enProductInf> GetProductsInf(string DocTyp,
+        public List<EdlDRO.enProductInf> GetProductsInf(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, int LaboratoryID, int DrugID,
@@ -21,7 +21,7 @@ namespace BrlDRO.Ventas
             try
             {
                 DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
-                DataTable dt = oDal.GetProductsInf(DocTyp, EntityID, FacTypeID, FacItemID,
+                DataTable dt = oDal.GetProductsInf(DocTyp, DocID, EntityID, FacTypeID, FacItemID,
                     DesTyp, DesID, PBase,
                     StockID, LaboratoryID, DrugID, SearchText, UserLog);
                 AddItems(dt, oEntities);
@@ -35,7 +35,7 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region GetProductsDrg
-        public List<EdlDRO.enProductInf> GetProductsDrg(
+        public List<EdlDRO.enProductInf> GetProductsDrg(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, int DrugID,
@@ -46,7 +46,7 @@ namespace BrlDRO.Ventas
             try
             {
                 DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
-                DataTable dt = oDal.GetProductsDrg(
+                DataTable dt = oDal.GetProductsDrg(DocTyp, DocID,
                     EntityID, FacTypeID, FacItemID, DesTyp, DesID, PBase,
                     StockID, DrugID, Power, MUnitID, DosageID, UserLog);
                 AddItems(dt, oEntities);
@@ -60,7 +60,7 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region GetProductsPdr
-        public List<EdlDRO.enProductInf> GetProductsPdr(
+        public List<EdlDRO.enProductInf> GetProductsPdr(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, int LaboratoryID, int PDrugID, string UserLog)
@@ -69,7 +69,7 @@ namespace BrlDRO.Ventas
             try
             {
                 DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
-                DataTable dt = oDal.GetProductsPdr(
+                DataTable dt = oDal.GetProductsPdr(DocTyp, DocID,
                     EntityID, FacTypeID, FacItemID, DesTyp, DesID, PBase,
                     StockID, LaboratoryID, PDrugID, UserLog);
                 AddItems(dt, oEntities);
@@ -84,14 +84,14 @@ namespace BrlDRO.Ventas
 
         #region GetProductsAlt
         public void GetProductsAlt(Edl256.FullObservableCollection<EdlDRO.dgProductAlt> oCollection,
-            int EntityID, int FacTypeID, int FacItemID,
+            string DocTyp, int DocID, int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase, int ProductID, int StockID, string UserLog)
         {
             Edl256.FullObservableCollection<EdlDRO.dgProductAlt> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductAlt>();
             try
             {
                 DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
-                DataTable dt = oDal.GetProductsAlt(EntityID, FacTypeID, FacItemID,
+                DataTable dt = oDal.GetProductsAlt(DocTyp, DocID, EntityID, FacTypeID, FacItemID,
                     DesTyp, DesID, PBase, ProductID, StockID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -141,6 +141,7 @@ namespace BrlDRO.Ventas
                     oEntity.QtySSeg = Bdl256.fnHelper.ConvertToInt32(dr["QtySSeg"]);
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
 
+                    oEntity.CostType = dr["CostType"].ToString().Trim();
                     oEntity.PriceType = dr["PriceType"].ToString().Trim();
                     oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
@@ -210,11 +211,14 @@ namespace BrlDRO.Ventas
                 oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
 
                 oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                oEntity.CostType = dr["CostType"].ToString().Trim();
                 oEntity.PriceType = dr["PriceType"].ToString().Trim();
                 oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                oEntity.UnitPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
                 oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                 oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                 oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
+                oEntity.UnitPCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["UnitPCostDate"]);
                 oEntities.Add(oEntity);
             }
         }
@@ -263,6 +267,7 @@ namespace BrlDRO.Ventas
 
         #region GetProductsPro
         public void GetProductsPro(List<EdlDRO.enProductInf> oCollection,
+            string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, string UserLog)
@@ -274,7 +279,7 @@ namespace BrlDRO.Ventas
                 string XmlPath = "ArrayOfEnProductInf/enProductInf";
                 DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
                 DataTable dt = oDal.GetProductsPro(XmlPath, XmlCollection,
-                    EntityID, FacTypeID, FacItemID,
+                    DocTyp, DocID, EntityID, FacTypeID, FacItemID,
                     DesTyp, DesID, PBase, StockID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {

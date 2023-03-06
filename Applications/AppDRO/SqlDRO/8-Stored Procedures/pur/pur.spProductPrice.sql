@@ -1,6 +1,5 @@
 ﻿Create Or Alter Function [pur].[ufnGetProductPrice] 
 (
-	@DocTyp char(2),
 	@EntityID int,@FacTypeID int,@FacItemID int,
 	@DesTyp varchar(2),@DesID int
 )
@@ -10,22 +9,22 @@ Return
 (
 	Select a.ProductID,
 		PriceType=case 
-			when @DesTyp='OC' then case when v.ProductID is null then 'Z' else 'C' end
-			when @DesTyp='PC' then case when w.ProductID is null then 'Z' else 'O' end
+			when v.ProductID is not null then 'O'
+			when w.ProductID is not null then 'C'
 			else 'P' end,
 		UnitPCost=a.LastCost,
 		UnitPrice=case 
-			when @DesTyp='OC' then isnull(v.UnitPrice,0)
-			when @DesTyp='PC' then isnull(w.UnitPrice,0)
+			when v.ProductID is not null then v.UnitPrice
+			when w.ProductID is not null then w.UnitPrice
 			else a.UPrice end,
 		Disc1=case 
-			when @DesTyp='OC' then isnull(v.Disc1,0)
-			when @DesTyp='PC' then isnull(w.Disc1,0)
+			when v.ProductID is not null then v.Disc1
+			when w.ProductID is not null then w.Disc1
 			else case when a.HTypeID>1 then t.Discount3 else t.Discount1 end
 			end,
 		Disc2=case 
-			when @DesTyp='OC' then isnull(v.Disc2,0)
-			when @DesTyp='PC' then isnull(w.Disc2,0)
+			when v.ProductID is not null then v.Disc2
+			when w.ProductID is not null then w.Disc2
 			else case when a.HTypeID>1 then t.Discount4 else t.Discount2 end
 			end,
 		DecPrice=isnull(s.DecPrice,2)
@@ -44,19 +43,18 @@ GO
 
 Create Or Alter Procedure [pur].[uspGetProductsInf]
 (
-	@DocTyp char(2),
 	@EntityID int,@FacTypeID int,@FacItemID int,
 	@DesTyp varchar(2),@DesID int,
 	@StockID int,@LaboratoryID int,@DrugID int,
 	@SearchText varchar(100),@UserLog varchar(20)
 )
 As
---exec [pur].[uspGetProductsInf] '',111,1,1,'',0,1,0,0,'671','mc'
---exec [pur].[uspGetProductsInf] '',111,1,1,'',0,1,0,0,'7795338001227','mc'
---exec [pur].[uspGetProductsInf] '',111,1,1,'',0,1,0,0,'07795327060044','mc'
---exec [pur].[uspGetProductsInf] '',111,1,1,'',0,1,49,0,'L','mc'
---exec [pur].[uspGetProductsInf] '',111,1,1,'',0,1,0,0,'644068','mc'
---exec [pur].[uspGetProductsInf] '',111,1,1,'',0,1,0,4604,'','mc'
+--exec [pur].[uspGetProductsInf] 111,1,1,'',0,1,0,0,'671','mc'
+--exec [pur].[uspGetProductsInf] 111,1,1,'',0,1,0,0,'7795338001227','mc'
+--exec [pur].[uspGetProductsInf] 111,1,1,'',0,1,0,0,'07795327060044','mc'
+--exec [pur].[uspGetProductsInf] 111,1,1,'',0,1,49,0,'L','mc'
+--exec [pur].[uspGetProductsInf] 111,1,1,'',0,1,0,0,'644068','mc'
+--exec [pur].[uspGetProductsInf] 111,1,1,'',0,1,0,4604,'','mc'
 Begin
 	Begin Try
 		If IsNumeric(@SearchText)=0
@@ -65,7 +63,7 @@ Begin
 				QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 				QtyDisp=isnull(z.QtyDisp,0)
 				From [pro].[vProductsInf] a
-				Left Outer Join [pur].[ufnGetProductPrice](@DocTyp,@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
+				Left Outer Join [pur].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
 				Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 					and z.StockID=@StockID
 				Where (@SearchText='' OR Substring(a.ProductName,1,len(@SearchText))=@SearchText)
@@ -80,7 +78,7 @@ Begin
 						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[vProductsInf] a
-						Left Outer Join [pur].[ufnGetProductPrice](@DocTyp,@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
+						Left Outer Join [pur].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
 						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 							and z.StockID=@StockID
 						Where Convert(int,@SearchText)=a.ProductID
@@ -92,7 +90,7 @@ Begin
 						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[vProductsInf] a
-						Left Outer Join [pur].[ufnGetProductPrice](@DocTyp,@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
+						Left Outer Join [pur].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
 						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 							and z.StockID=@StockID
 						Where ((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)

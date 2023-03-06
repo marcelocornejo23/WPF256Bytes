@@ -26,11 +26,19 @@ Begin
 			@PayMethID,@DaysVal,@PListID,@DaysVto
 		While @@FETCH_STATUS<>-1
 			Begin
+				Declare @FaxSalID int
 				Declare @OldFacSal int=@FacSalID
-				Select Top 1 @FacSalID=FacSalID
+				Select Top 1 @FaxSalID=FacSalID,@FacSalID=FacSalID
 					From [sal].[FacCommissions]	Where SPersonID=@SPersonID
-				If @FacSalID=null
-					Set @FacSalID=@OldFacSal
+				If @FaxSalID is null
+					Begin
+						--Set @FacSalID=@OldFacSal
+						Insert Into [sal].[FacCommissions]
+							(SPersonID,PerSale,PerPaid,CreUser)
+							values (@SPersonID,0,0,'CLIPPER')
+						Select Top 1 @FacSalID=FacSalID
+							From [sal].[FacCommissions]	Where SPersonID=@SPersonID
+					End
 				Declare @NewComID int
 				Select Top 1 @NewComID=FacComID
 					From [sal].[FacCommercials]
@@ -140,4 +148,5 @@ Begin
 	End Catch
 End
 GO
+
 

@@ -537,19 +537,30 @@ namespace EdlDRO.Ventas
 
         #region Varios
         public bool IsTotalPrice;
+        private string _costtype = "";
         private string _pricetype = "";
         private bool _pricecost;
         private bool _priceunit;
         private int _decprice;
         private decimal _averagecost;
         private bool _pbase;
-        private DateTime _upricedate;
-        public DateTime UPriceDate
+        private DateTime _unitpcostdate;
+        public DateTime UnitPCostDate
         {
-            get { return _upricedate; }
-            set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
+            get { return _unitpcostdate; }
+            set { _unitpcostdate = value; RaisePropertyChanged("UnitPCostDate"); }
         }
-
+        private DateTime _unitpricedate;
+        public DateTime UnitPriceDate
+        {
+            get { return _unitpricedate; }
+            set { _unitpricedate = value; RaisePropertyChanged("UnitPriceDate"); }
+        }
+        public string CostType
+        {
+            get { return _costtype; }
+            set { _costtype = value; RaisePropertyChanged("CostType"); }
+        }
         public string PriceType
         {
             get { return _pricetype; }
@@ -817,7 +828,7 @@ namespace EdlDRO.Ventas
             get
             {
                 return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageComp.ToString();
+                    MUnitID.ToString() + "*" + (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString());
             }
         }
         #endregion
@@ -830,7 +841,8 @@ namespace EdlDRO.Ventas
             get
             {
                 return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageComp.ToString() + "*" + ProductID.ToString() + ItemAlt;
+                    MUnitID.ToString() + "*" + (string.IsNullOrEmpty(DosageComp) ? "" :DosageComp.ToString()) + "*" + 
+                    ProductID.ToString() + ItemAlt;
             }
         }
         #endregion

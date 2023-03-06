@@ -81,7 +81,7 @@ namespace AppDRO
                         case "PC":
                             EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                             BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
-                            oEntities = oBrlCom.GetProductsInf(objDoc.DocTyp, objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
@@ -91,7 +91,7 @@ namespace AppDRO
                             bool PBase = false;
                             EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                             BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
-                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objSal.CustomerID,
+                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
@@ -177,6 +177,9 @@ namespace AppDRO
                     ValLog5 = oEntity.PriceUnq,
                     ValStrp = oEntity.UnitName.ToString(),
                     ValStrq = oEntity.DosageComp.ToString(),
+                    ValStrr = oEntity.CostType,
+                    ValDte0 = oEntity.UnitPCostDate,
+                    ValDte1 = oEntity.UnitPriceDate,
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -202,7 +205,7 @@ namespace AppDRO
                         EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                         BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                         if (KeyPostSearch == Key.Multiply)
-                            oEntities = oBrlCom.GetProductsInf(objDoc.DocTyp, objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
@@ -217,11 +220,11 @@ namespace AppDRO
                         EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                         if (KeyPostSearch == Key.Multiply)
-                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objSal.CustomerID,
+                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
-                            oEntities = oBrlSal.GetProductsPdr(objSal.CustomerID,
+                            oEntities = oBrlSal.GetProductsPdr(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                                 StockID, LaboratoryID, obj.PDrugID, Wpf256.bcApplication._UserLog);
                         break;
@@ -340,7 +343,10 @@ namespace AppDRO
             obj.Disc2 = oEntity.ValDec2;
             obj.UnitPCost = oEntity.ValDec3;
             obj.PriceType = oEntity.ValStr9;
+            obj.CostType = oEntity.ValStrr;
             obj.AverageCost = oEntity.ValDec4;
+            obj.UnitPCostDate = oEntity.ValDte0;
+            obj.UnitPriceDate = oEntity.ValDte1;    
             #endregion
         }
         #endregion
@@ -412,7 +418,7 @@ namespace AppDRO
                         case "PC":
                             EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                             BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
-                            oEntities = oBrlCom.GetProductsInf(objDoc.DocTyp, objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
@@ -422,7 +428,7 @@ namespace AppDRO
                             bool PBase = false;
                             EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                             BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
-                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objSal.CustomerID,
+                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
@@ -508,6 +514,9 @@ namespace AppDRO
                     ValLog5 = oEntity.PriceUnq,
                     ValStrp = oEntity.UnitName.ToString(),
                     ValStrq = oEntity.DosageComp.ToString(),
+                    ValStrr = oEntity.CostType,
+                    ValDte0 = oEntity.UnitPCostDate,
+                    ValDte1 = oEntity.UnitPriceDate,
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -533,7 +542,7 @@ namespace AppDRO
                         EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                         BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                         if (KeyPostSearch == Key.Multiply)
-                            oEntities = oBrlCom.GetProductsInf(objDoc.DocTyp, objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
@@ -548,11 +557,11 @@ namespace AppDRO
                         EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                         if (KeyPostSearch == Key.Multiply)
-                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objSal.CustomerID,
+                            oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
-                            oEntities = oBrlSal.GetProductsPdr(objSal.CustomerID,
+                            oEntities = oBrlSal.GetProductsPdr(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                                 StockID, LaboratoryID, obj.PDrugID, Wpf256.bcApplication._UserLog);
                         break;
@@ -670,7 +679,10 @@ namespace AppDRO
             obj.Disc2 = oEntity.ValDec2;
             obj.UnitPCost = oEntity.ValDec3;
             obj.PriceType = oEntity.ValStr9;
+            obj.CostType = oEntity.ValStrr;
             obj.AverageCost = oEntity.ValDec4;
+            obj.UnitPCostDate = oEntity.ValDte0;
+            obj.UnitPriceDate = oEntity.ValDte1;
             #endregion
         }
         #endregion
@@ -710,7 +722,7 @@ namespace AppDRO
                         BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                         oEntities = oBrlCom.GetProductsDrg(objCom.SupplierID,
                             objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
-                            StockID, obj.DrugID, obj.Power, obj.MUnitID, obj.DosageID, 
+                            StockID, obj.DrugID, obj.Power, obj.MUnitID, obj.DosageID,
                             Wpf256.bcApplication._UserLog);
                         break;
                     case "LI":
@@ -719,7 +731,7 @@ namespace AppDRO
                         bool PBase = false;
                         EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
-                        oEntities = oBrlSal.GetProductsDrg(objSal.CustomerID,
+                        oEntities = oBrlSal.GetProductsDrg(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                             objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                             StockID, obj.DrugID, obj.Power, obj.MUnitID, obj.DosageID,
                             Wpf256.bcApplication._UserLog);
@@ -804,6 +816,9 @@ namespace AppDRO
                     ValLog5 = oEntity.PriceUnq,
                     ValStrp = oEntity.UnitName,
                     ValStrq = oEntity.DosageComp.ToString(),
+                    ValStrr = oEntity.CostType,
+                    ValDte0 = oEntity.UnitPCostDate,
+                    ValDte1 = oEntity.UnitPriceDate,
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -874,6 +889,9 @@ namespace AppDRO
             obj.Disc2 = oEntity.ValDec2;
             obj.UnitPCost = oEntity.ValDec3;
             obj.PriceType = oEntity.ValStr9;
+            obj.CostType = oEntity.ValStrr;
+            obj.UnitPCostDate = oEntity.ValDte0;
+            obj.UnitPriceDate = oEntity.ValDte1;
             #endregion
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }

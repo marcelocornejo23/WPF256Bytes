@@ -10,7 +10,7 @@ namespace DalDRO.Ventas
     public class daProducts
     {
         #region GetProductsInf
-        public DataTable GetProductsInf(string DocTyp,
+        public DataTable GetProductsInf(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, int LaboratoryID, int DrugID, 
@@ -24,6 +24,7 @@ namespace DalDRO.Ventas
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
@@ -62,7 +63,7 @@ namespace DalDRO.Ventas
         #endregion
 
         #region GetProductsDrg
-        public DataTable GetProductsDrg(
+        public DataTable GetProductsDrg(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, int DrugID,
@@ -75,6 +76,8 @@ namespace DalDRO.Ventas
                 SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductsDrg]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
@@ -114,7 +117,7 @@ namespace DalDRO.Ventas
         #endregion
 
         #region GetProductsPdr
-        public DataTable GetProductsPdr(
+        public DataTable GetProductsPdr(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, int LaboratoryID, int PDrugID, string UserLog)
@@ -126,6 +129,8 @@ namespace DalDRO.Ventas
                 SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductsPdr]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
@@ -163,7 +168,7 @@ namespace DalDRO.Ventas
         #endregion
 
         #region GetProductsAlt
-        public DataTable GetProductsAlt( 
+        public DataTable GetProductsAlt(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int ProductID, int StockID, string UserLog)
@@ -175,6 +180,8 @@ namespace DalDRO.Ventas
                 SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductsAlt]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
@@ -254,6 +261,7 @@ namespace DalDRO.Ventas
 
         #region GetProductsPro
         public DataTable GetProductsPro(string XmlPath, string XmlCollection,
+            string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
             int StockID, string UserLog)
@@ -267,6 +275,8 @@ namespace DalDRO.Ventas
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("DocTyp", SqlDbType.Char, 2).Value = DocTyp;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;

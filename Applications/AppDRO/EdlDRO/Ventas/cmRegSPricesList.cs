@@ -401,7 +401,7 @@ namespace EdlDRO.Ventas
                     return ProductID.ToString();
                 else
                     return DrugID.ToString() + "*" +
-                        DosageComp.ToString() + "*" +
+                        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
                         MUnitID.ToString() + "*" +
                         Power;
             }

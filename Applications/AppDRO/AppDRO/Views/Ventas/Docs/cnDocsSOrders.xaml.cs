@@ -370,7 +370,8 @@ namespace AppDRO
                     }
                     bool PBase = false;
                     BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
-                    oBrl.GetProductsPro(oCollection, objDoc.CustomerID, objDoc.FacTypeID, objDoc.FacItemID,
+                    oBrl.GetProductsPro(oCollection, objDoc.DocTyp, objDoc.DocID, 
+                        objDoc.CustomerID, objDoc.FacTypeID, objDoc.FacItemID,
                         objDoc.DesTyp, objDoc.DesID, PBase, objDoc.StockID, Wpf256.bcApplication._UserLog);
                     foreach (EdlDRO.dgProdPreDetail item in objDoc.Detail)
                     {

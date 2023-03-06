@@ -175,6 +175,9 @@ namespace EdlDRO
 
         #region Precio
         public decimal AverageCost;
+        public DateTime UnitPCostDate;
+        public DateTime UnitPriceDate;
+        public string CostType;
         public string PriceType;
         private int _decprice;
         private decimal _unitprice;
@@ -2705,7 +2708,7 @@ namespace EdlDRO
                     return ProductID.ToString();
                 else
                     return DrugID.ToString() + "*" +
-                        DosageComp.ToString() + "*" +
+                        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
                         MUnitID.ToString() + "*" +
                         Power;
             }
@@ -2719,6 +2722,7 @@ namespace EdlDRO
 
         #region Precio
         public bool IsTotalPrice;
+        private string _costtype = "";
         private string _pricetype = "";
         private bool _pricecost;
         private bool _priceunit;
@@ -2738,10 +2742,27 @@ namespace EdlDRO
         private decimal _averagecost;
         private bool _pbase;
 
+        public string CostType
+        {
+            get { return _costtype; }
+            set { _costtype = value; RaisePropertyChanged("CostType"); }
+        }
         public string PriceType
         {
             get { return _pricetype; }
             set { _pricetype = value; RaisePropertyChanged("PriceType"); }
+        }
+        private DateTime _unitpcostdate;
+        public DateTime UnitPCostDate
+        {
+            get { return _unitpcostdate; }
+            set { _unitpcostdate = value; RaisePropertyChanged("UnitPCostDate"); }
+        }
+        private DateTime _unitpricedate;
+        public DateTime UnitPriceDate
+        {
+            get { return _unitpricedate; }
+            set { _unitpricedate = value; RaisePropertyChanged("UnitPriceDate"); }
         }
         public bool PriceCost
         {
@@ -2830,8 +2851,8 @@ namespace EdlDRO
             {
                 _disc1 = value;
                 RaisePropertyChanged("Disc1");
-                //RaisePropertyChanged("Price");
-                //RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }
@@ -2842,8 +2863,8 @@ namespace EdlDRO
             {
                 _disc2 = value;
                 RaisePropertyChanged("Disc2");
-                //RaisePropertyChanged("Price");
-                //RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }

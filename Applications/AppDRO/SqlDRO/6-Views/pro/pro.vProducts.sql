@@ -38,7 +38,7 @@ As
 			Right('000'+Convert(varchar(3),a.DosageID),3) else i.DosageComp end,
 		a.UTypeID,UTypeName=isnull(j.Name,''),
 		UTypeUnit=isnull(j.unitname,''),
-		a.UPrice,a.LastCost,a.AverageCost,a.ReplCost,
+		a.UPrice,a.UPriceDate,a.LastCost,a.AverageCost,a.ReplCost,
 		a.AllowChg,a.QuoteReq,a.InfNote,a.PriceUnq
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID

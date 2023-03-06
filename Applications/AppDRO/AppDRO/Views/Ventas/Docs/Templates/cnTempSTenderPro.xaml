@@ -34,13 +34,13 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="ProductName" 
             Key="Producto:" cntIsEnabled="False"
             txtMaxLength="50"    
-            valWidth="270" txtCharacterCasing="Upper" 
+            valWidth="300" txtCharacterCasing="Upper" 
             valBinding="True" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Detail" 
             Key="Presentacion:" cntIsEnabled="False"
             txtMaxLength="50"    
-            valWidth="270" txtCharacterCasing="Upper" 
+            valWidth="300" txtCharacterCasing="Upper" 
             valBinding="True" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
 
@@ -56,7 +56,7 @@
             Style="{DynamicResource alfDrugStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="5" x:Name="UnitName" 
-            Key="Desc.x Unidad:" valWidth="270" 
+            Key="Desc.x Unidad:" valWidth="300" 
             valBinding="True"  cntIsEnabled="False"
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="Power" 
@@ -88,7 +88,7 @@
             Style="{DynamicResource proCertificateStyle}"/>
         <cc:ccLblCheckBox Grid.Row="9" x:Name="PriceUnit" 
             Key="Cotizacion por Unidad:"  cntIsEnabled="False"
-            valBinding="True" lblWidth="120" cntMargin="195,0,0,0"
+            valBinding="True" lblWidth="120" cntMargin="185,0,0,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
 
         <dro:ccCboProdSaleTypes Grid.Row="10" x:Name="HTypeID" 
@@ -107,11 +107,16 @@
             valBinding="True" valWidth="85"
             cntMargin="200,0,0,0"
             Style="{DynamicResource genPrice2DecStyle}"/>        
-        <cc:ccLblDatePicker Grid.Row="11" x:Name="UPriceDate" 
+        <cc:ccLblDatePicker Grid.Row="11" x:Name="UnitPriceDate" 
             Key="Fecha:" lblWidth="0"  cntIsEnabled="False"
             valBinding="True" cntMargin="295,0,10,0"      
             Style="{DynamicResource wpfDateStyle}"/>
-
+        <cc:ccLblTextBox Grid.Row="11" x:Name="PriceType" 
+            Key="Tipo de Precio:" lblWidth="0"
+            cntIsEnabled="False" cntMargin="380,0,10,0"
+            txtTextAlignment="Center"
+            valWidth="20" valBinding="True" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="12" x:Name="PDisc1" 
            Key="Desctos:" 
@@ -130,7 +135,17 @@
             Key="Costo por Unidad:" lblWidth="0"
             valBinding="True" valWidth="85"
             cntMargin="200,0,0,0"
-            Style="{DynamicResource genPrice2DecStyle}"/>        
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="13" x:Name="UnitPCostDate" 
+            Key="Fecha:" lblWidth="0"  cntIsEnabled="False"
+            valBinding="True" cntMargin="295,0,10,0"      
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="13" x:Name="CostType" 
+            Key="Tipo de Costo:" lblWidth="0"
+            cntIsEnabled="False" cntMargin="380,0,10,0"
+            valWidth="20" valBinding="True" 
+            txtTextAlignment="Center"
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
 
         <cc:ccLblTextBox Grid.Row="14" x:Name="PUtil" 
            Key="Utilidad:" 
@@ -159,6 +174,6 @@
             Key="Precio por Unidad:" lblWidth="0" 
             valBinding="True" valWidth="85"
             cntMargin="200,0,0,0"
-            Style="{DynamicResource genPrice2DecStyle}"/>        
+            Style="{DynamicResource genPrice2DecStyle}"/>
     </Grid>
 </UserControl>
