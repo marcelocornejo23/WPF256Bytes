@@ -250,7 +250,7 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="225" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Header="LABORATORIO" Width="160" IsReadOnly="True"
+                            <DataGridTextColumn Header="LABORATORIO" Width="140" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding FlagUnd}" 
@@ -274,6 +274,9 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
+                            <DataGridTextColumn Header="C" Width="20" IsReadOnly="True"
+                                Binding="{Binding CostType}" 
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/> 
@@ -438,7 +441,7 @@
                             <DataGridTextColumn Binding="{Binding Detail}"
                                 Header="PRESENTACION" Width="200" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Header="LABORATORIO" Width="150" IsReadOnly="True"
+                            <DataGridTextColumn Header="LABORATORIO" Width="130" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding FlagUnd}" 
@@ -462,6 +465,9 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
+                            <DataGridTextColumn Header="C" Width="20" IsReadOnly="True"
+                                Binding="{Binding CostType}" 
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                            
                             <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>

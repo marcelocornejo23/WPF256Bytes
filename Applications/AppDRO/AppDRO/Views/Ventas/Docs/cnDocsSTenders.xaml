@@ -354,7 +354,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
+                            <DataGridTextColumn Header="PRESENTACION" Width="155" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">

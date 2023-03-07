@@ -128,8 +128,8 @@ namespace AppDRO
                 //objDoc.EnabledPCost = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
                 //objDoc.EnabledPUtil = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
                 objDoc.Detail.Update(x => x.DecPrice = objDoc.DecPrice);
-                SetdViewP();
-                SetdViewD();
+                //SetdViewP();
+                //SetdViewD();
             }
             else
             {
@@ -140,6 +140,8 @@ namespace AppDRO
             }
             objDoc.PriceUnit = true;
             objDoc.PriceCost = true;
+            SetdViewP();
+            SetdViewD();
         }
         #endregion
 
@@ -400,10 +402,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = docPriceCost ? 180 - 15 : 175 - 15;
+                            column.Width = docPriceCost ? 165 : 160;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 173 - 20 : 161 - 20;
+                            column.Width = docPriceCost ? 153 : 113;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;

@@ -174,11 +174,12 @@ namespace EdlDRO
         public bool PriceUnq { get; set; }
 
         #region Precio
-        public decimal AverageCost;
-        public DateTime UnitPCostDate;
-        public DateTime UnitPriceDate;
-        public string CostType;
-        public string PriceType;
+        public decimal AverageCost { get; set; }
+        public DateTime UnitPCostDate { get; set; }
+        public DateTime UnitPriceDate { get; set; }
+        public string CostType { get; set; }
+        public string PriceType { get; set; }
+
         private int _decprice;
         private decimal _unitprice;
         private decimal _disc1;
@@ -243,6 +244,7 @@ namespace EdlDRO
     #region enProdPriceStock
     public class enProdPriceStock
     {
+        public string CostType { get; set; }
         public string PriceType { get; set; }
         public decimal UnitPrice { get; set; }
         public decimal Disc1 { get; set; }
@@ -2722,8 +2724,8 @@ namespace EdlDRO
 
         #region Precio
         public bool IsTotalPrice;
-        private string _costtype = "";
-        private string _pricetype = "";
+        private string _costtype;
+        private string _pricetype;
         private bool _pricecost;
         private bool _priceunit;
         private int _decprice;
@@ -3067,6 +3069,7 @@ namespace EdlDRO
         public void RaiseProperties()
         {
             RaisePropertyChanged("SaleType");
+            RaisePropertyChanged("CostType");
             RaisePropertyChanged("PriceType");
             RaisePropertyChanged("UnitPrice");
             RaisePropertyChanged("Disc1");
@@ -3196,6 +3199,7 @@ namespace EdlDRO
 
         #region Precio
         public int Units;
+        private string _costtype;
         private string _pricetype = "";
         private int _decprice;
         private decimal _unitprice;
@@ -3204,7 +3208,11 @@ namespace EdlDRO
         private decimal _unitpcost;
         private decimal _averagecost;
         private int _quantity;
-
+        public string CostType
+        {
+            get { return _costtype; }
+            set { _costtype = value; RaisePropertyChanged("CostType"); }
+        }
         public string PriceType
         {
             get { return _pricetype; }

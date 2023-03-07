@@ -267,6 +267,9 @@ namespace AppDRO
                 obj.Detail = oEntity.ValStr2;
                 obj.LaboratoryName = oEntity.ValStr3;
                 obj.DrugName = oEntity.ValStrh;
+                obj.HTypeID = oEntity.ValInt6;
+                obj.PriceType = oEntity.ValStr9;
+                obj.CostType = oEntity.ValStrr;
                 Execute(oEntity);
                 obj.RaiseProperties();
                 if (AlternativeSearch)
@@ -603,6 +606,9 @@ namespace AppDRO
                 obj.Detail = oEntity.ValStr2;
                 obj.LaboratoryName = oEntity.ValStr3;
                 obj.DrugName = oEntity.ValStrh;
+                obj.HTypeID = oEntity.ValInt6;
+                obj.PriceType = oEntity.ValStr9;
+                obj.CostType = oEntity.ValStrr;
                 Execute(oEntity);
                 obj.RaiseProperties();
                 if (AlternativeSearch)
