@@ -31,6 +31,11 @@
             Key="OC:" lblWidth="20" 
             valBinding="True" valWidth="90"
             cntMargin="230,0,10,0" 
-            Style="{DynamicResource LbvTextBoxStyle}"/>        
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
+            Key="Obs:" lblWidth="25" cntMargin="0,0,0,0"
+            cntTabOrder="7" valBinding="True" 
+            valWidth="315" txtHeight="20"   
+            Style="{DynamicResource genNoteStyle}"/>
     </Grid>
 </UserControl>

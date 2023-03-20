@@ -72,6 +72,11 @@
             Grid.Row="1" Margin="325,0,8,0" VerticalAlignment="Top"
             ToolTip="Buscar" IconName="iconSearch"
             Click="btnSearch_Click"
-            Style="{DynamicResource btnToolBarStyle}"/>        
+            Style="{DynamicResource btnToolBarStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
+            Key="Obs:" lblWidth="25" cntMargin="0,0,0,0"
+            cntTabOrder="7" valBinding="True" 
+            valWidth="315" txtHeight="20"   
+            Style="{DynamicResource genNoteStyle}"/>
     </Grid>
 </ui:cnDocTemplate>

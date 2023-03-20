@@ -21,22 +21,24 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <Grid Grid.Row="1" Margin="0,10,10,0">
+        <Grid Grid.Row="1" Margin="0,10,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ccLblTextBox Grid.Row="0" x:Name="PresNumb" 
-                Key="Receta:" cntTabOrder="3"
+                Key="Receta:" lblWidth="50"
+                cntTabOrder="3"
                 valWidth="100" txtCharacterCasing="Upper" 
                 valBinding="True" cntIsRequired="True"    
                 Style="{DynamicResource LbvTextBoxStyle}"/>
             <cc:ccLblDatePicker Grid.Row="0" x:Name="PresDate" 
-                Key="Fecha:" lblWidth="75" cntMargin="190,0,0,0"
+                Key="Fecha:" lblWidth="75" 
+                cntMargin="190,0,0,0"
                 cntTabOrder="1" cntIsRequired="True" 
                 valBinding="True" cntIsGridQuery="true"
                 Style="{DynamicResource wpfDateStyle}"/>
-            <cc:ccLblTextBox Grid.Row="1" x:Name="AuthCode" 
+            <!--<cc:ccLblTextBox Grid.Row="1" x:Name="AuthCode" 
                 Key="Autorizacion:" cntTabOrder="4"
                 valWidth="100" txtCharacterCasing="Upper" 
                 valBinding="True"    
@@ -45,22 +47,23 @@
                 Key="Fecha:" lblWidth="75" cntMargin="190,0,0,0"
                 cntTabOrder="2" 
                 valBinding="True" cntIsGridQuery="true"
-                Style="{DynamicResource wpfDateStyle}"/>
+                Style="{DynamicResource wpfDateStyle}"/>-->
         </Grid>
-        <dro:ccCboInsurances Grid.Row="4" x:Name="MedInsID" 
-            Key="Obra Social:" cntIsRequired="True" 
+        <dro:ccCboMembers Grid.Row="2" x:Name="MemberID" 
+            Key="Afiliado:" lblWidth="70"
             valBinding="true" valWidth="240"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboMembers Grid.Row="5" x:Name="MemberID" 
-            Key="Afiliado:" 
+        <dro:ccCboInsurances Grid.Row="3" x:Name="MedInsID" 
+            Key="Obra Social:" lblWidth="70"
+            cntIsRequired="True" 
             valBinding="true" valWidth="240"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboPhysicians Grid.Row="7" x:Name="PhysicianID" 
-            Key="Medico:" 
+        <dro:ccCboPhysicians Grid.Row="4" x:Name="PhysicianID" 
+            Key="Medico:" lblWidth="70"
             valBinding="true" valWidth="240"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboAdmAgreements Grid.Row="8" x:Name="DiagnoseID" 
-            Key="Diagnostico:" 
+        <dro:ccCboAdmAgreements Grid.Row="5" x:Name="DiagnoseID" 
+            Key="Diagnostico:" lblWidth="70"
             valBinding="true" valWidth="240"
             Style="{DynamicResource LbvComboBoxStyle}"/>
     </Grid>

@@ -38,6 +38,13 @@
             cntMargin="160,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
 
+        <erp:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
+            Key="Cliente:" cntTabOrder="1" lblWidth="50"
+            valBinding="true" cntIsRequired="true" 
+            valWidth="287" lbl1Width="65" 
+            cntMargin="0,0,0,0" Key1="Codigo:    "
+            Style="{DynamicResource genCustomerStyle}"/>
+
         <erp:ccCboPaymentTypes Grid.Row="9" x:Name="PayTypeID" 
             Key="Cond.Pago:" lblWidth="60" cntMargin="0,0,0,0"
             valBinding="true" 

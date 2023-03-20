@@ -170,17 +170,12 @@
                     cntMargin="250,0,0,0" cntIsGridQuery="True"
                     Style="{DynamicResource genDocIDStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
-                    IsEntity="False" Height="50" Margin="10,0,0,5"     
+                    IsEntity="False" Height="75" Margin="10,0,0,5"     
                     BarTitle="    G E N E R A L" 
                     InitEnabled="True"  
                     CntMain="AppDRO.cnTempSOrderDoc,AppDRO"     
                     CntChild="AppDRO.cnTempSOrderDet,AppDRO"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
-                    Key="Obs:" lblWidth="30" cntMargin="0,0,0,0"
-                    cntTabOrder="7" valBinding="True" 
-                    valWidth="330" txtHeight="25"   
-                    Style="{DynamicResource genNoteStyle}"/>
                 <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -629,14 +624,12 @@
                 ChildTop="True" Width="360" PopType="2"           
                 Height="20" PopPlacementMode="Top"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
-
             <cc:ccPopupExpander Margin="380,0,0,0" x:Name="Stages"
                 CntMain="AppDRO.cnTempWOrdTit,AppDRO"                                    
                 CntChild="AppDRO.cnTempWOrdDet,AppDRO"         
                 ChildTop="True" Width="535" PopType="4"           
                 Height="20" PopPlacementMode="Top"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
-
             <cc:ccPopupExpander 
                 CntMain="AppDRO.cnTempSOrderTot,AppDRO"
                 CntChild="AppDRO.cnTempSOrderTod,AppDRO"

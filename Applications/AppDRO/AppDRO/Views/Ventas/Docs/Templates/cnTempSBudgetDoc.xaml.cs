@@ -99,6 +99,7 @@ namespace AppDRO
                             CustomerID = objDocFV.CustomerID;
                             break;
                     }
+                    if (objDat.CustomerID != 0) CustomerID = objDat.CustomerID;
                     if (CustomerID == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL CLIENTE");
@@ -130,12 +131,14 @@ namespace AppDRO
             {
                 SetDataGrid();
                 btnSearch.Visibility = Visibility.Visible;
-                PurchaseOrder.Margin = new Thickness(130, 0, 10, 0);
+                CustomerID.Visibility = Visibility.Visible;
+                x_CustomerID.Visibility = Visibility.Collapsed;
             }
             else
             {
                 btnSearch.Visibility = Visibility.Collapsed;
-                PurchaseOrder.Margin = new Thickness(160, 0, 10, 0);
+                CustomerID.Visibility = Visibility.Collapsed;
+                x_CustomerID.Visibility = Visibility.Visible;
             }
         }
         #endregion
