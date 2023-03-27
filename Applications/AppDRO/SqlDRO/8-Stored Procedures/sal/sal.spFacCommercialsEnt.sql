@@ -83,21 +83,22 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[FacDocuments]
 				(DocTypeID,NoteDoc,InvCopies,InvCopDif,CreUser,
-					RemCopies,RemCopDif,FinPrice)
+					RemCopies,RemCopDif,FinPrice,DocFormID)
 				Select x.DocTypeID,x.NoteDoc,x.InvCopies,x.InvCopDif,@UserLog,
-					x.RemCopies,x.RemCopDif,x.FinPrice
+					x.RemCopies,x.RemCopDif,x.FinPrice,x.DocFormID
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (DocTypeID int,NoteDoc varchar(250),
 						InvCopies int,InvCopDif int,
-						RemCopies int,RemCopDif int,FinPrice bit) x 
+						RemCopies int,RemCopDif int,
+						FinPrice bit,DocFormID int) x 
 					Left Outer Join [sal].[FacDocuments] y On
 						x.DocTypeID=y.DocTypeID and x.NoteDoc=y.NoteDoc and
 						x.InvCopies=y.InvCopies and x.InvCopDif=y.InvCopDif and
 						x.RemCopies=y.RemCopies and x.RemCopDif=y.RemCopDif and
-						x.FinPrice=y.FinPrice
+						x.FinPrice=y.FinPrice and x.DocFormID=y.DocFormID
 					Where y.DocTypeID Is Null
 					Group By x.DocTypeID,x.NoteDoc,x.InvCopies,x.InvCopDif,
-						x.RemCopies,x.RemCopDif,x.FinPrice
+						x.RemCopies,x.RemCopDif,x.FinPrice,x.DocFormID
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

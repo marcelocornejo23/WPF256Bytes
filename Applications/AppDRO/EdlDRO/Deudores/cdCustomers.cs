@@ -50,6 +50,7 @@ namespace EdlDRO
         public int RemCopies;
         public int RemCopDif;
         public bool FinPrice;
+        public int DocFormID;
         #endregion
     }
     #endregion

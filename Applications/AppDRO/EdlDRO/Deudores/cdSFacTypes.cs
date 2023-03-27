@@ -28,6 +28,7 @@ namespace EdlDRO.Deudores
         public int RemCopies { get; set; }
         public int RemCopDif { get; set; }
         public bool FinPrice { get; set; }
+        public int DocFormID { get; set; }
         #endregion
     }
 
@@ -109,6 +110,7 @@ namespace EdlDRO.Deudores
         private int _remcopies;
         private int _remcopdif;
         private bool? _finprice;
+        private int _docformid;
         public int RemCopies
         {
             get { return _remcopies; }
@@ -123,6 +125,11 @@ namespace EdlDRO.Deudores
         {
             get { return _finprice; }
             set { _finprice = value; RaisePropertyChanged("FinPrice"); }
+        }
+        public int DocFormID
+        {
+            get { return _docformid; }
+            set { _docformid = value; RaisePropertyChanged("DocFormID"); }
         }
         #endregion
     }
@@ -149,6 +156,7 @@ namespace EdlDRO.Deudores
         public int RemCopies;
         public int RemCopDif;
         public bool FinPrice;
+        public int DocFormID;
         #endregion
     }
     #endregion
@@ -565,6 +573,7 @@ namespace EdlDRO.Deudores
         private int _remcopies;
         private int _remcopdif;
         private bool _finprice;
+        private int _docformid;
         public int RemCopies
         {
             get { return _remcopies; }
@@ -579,6 +588,11 @@ namespace EdlDRO.Deudores
         {
             get { return _finprice; }
             set { _finprice = value; RaisePropertyChanged("FinPrice"); }
+        }
+        public int DocFormID
+        {
+            get { return _docformid; }
+            set { _docformid = value; RaisePropertyChanged("DocFormID"); }
         }
         #endregion
     }

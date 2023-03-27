@@ -54,7 +54,7 @@ Begin
 				FacSalID=0,SPersonID=0,PerSale=0,PerPaid=0,
 				CustInvID=0,CustPayID=0,
 				Discount3=0,Discount4=0,PListID=0,
-				RemCopies=0,RemCopDif=0,FinPrice=0
+				RemCopies=0,RemCopDif=0,FinPrice=0,DocFormID=0
 				From [sal].[FacTypes] a
 				Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Else
@@ -76,7 +76,7 @@ Begin
 				a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid,
 				b.CustInvID,b.CustPayID,
 				d.Discount3,d.Discount4,d.PListID,
-				f.RemCopies,f.RemCopDif,f.FinPrice
+				f.RemCopies,f.RemCopDif,f.FinPrice,f.DocFormID
 				From [sal].[FacTypesEnt] a
 				Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 				Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
@@ -125,7 +125,7 @@ Begin
 			b.StockID,b.CustInvID,b.CustPayID,b.TemplateID,
 			b.DecPrice,b.PriceUnit,b.FixPrice,b.PurTypeID,
 			d.Discount3,d.Discount4,d.PListID,
-			f.RemCopies,f.RemCopDif,f.FinPrice
+			f.RemCopies,f.RemCopDif,f.FinPrice,f.DocFormID
 			From [sal].[FacTypesEnt] a
 			Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 			Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID
@@ -209,7 +209,7 @@ Begin
 						InvCopies int,InvCopDif int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						Discount3 smallmoney,Discount4 smallmoney,PListID int,
-						RemCopies int,RemCopDif int,FinPrice bit) x
+						RemCopies int,RemCopDif int,FinPrice bit,DocFormID int) x
 				Left Outer Join [sal].[FacCommercials] b On x.PayTypeID=b.PayTypeID
 					and x.PayMethID=b.PayMethID and x.DaysVal=b.DaysVal
 					and x.DaysDue=b.DaysDue and x.DiscDue=b.DiscDue
@@ -225,7 +225,7 @@ Begin
 					and x.NoteDoc=d.NoteDoc 
 					and x.InvCopies=d.InvCopies	and x.InvCopDif=d.InvCopDif
 					and x.RemCopies=d.RemCopies and x.RemCopDif=d.RemCopDif
-					and x.FinPrice=d.FinPrice
+					and x.FinPrice=d.FinPrice and x.DocFormID=d.DocFormID
 				Left Outer Join [sal].[FacCommissions] e On x.SPersonID=e.SPersonID
 					and x.PerSale=e.PerSale and x.PerPaid=e.PerPaid
 				Where a.EntityID=@EntityID 

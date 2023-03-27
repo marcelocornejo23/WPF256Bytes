@@ -380,6 +380,7 @@ namespace BrlDRO
                     oEntity.RemCopies = Bdl256.fnHelper.ConvertToInt32(dr["RemCopies"]);
                     oEntity.RemCopDif = Bdl256.fnHelper.ConvertToInt32(dr["RemCopDif"]);
                     oEntity.FinPrice = Bdl256.fnHelper.ConvertToBool(dr["FinPrice"]);
+                    oEntity.DocFormID = Bdl256.fnHelper.ConvertToInt32(dr["DocFormID"]);
                     #endregion
 
                     #region FacCommission

@@ -157,20 +157,6 @@ namespace AppDRO
                         objDocPV.BudGet = objDat;
                         objDocPV.DesTyp = objDat.DocTyp;
                         objDocPV.DesID = objDat.DocID;
-                        objDocPV.CustomerID = objDat.CustomerID;
-                        objDocPV.CustInvID = objDat.CustInvID;
-                        objDocPV.CustPayID = objDat.CustPayID;
-                        objDocPV.CustomerName = objDat.CustomerName;
-                        objDocPV.InvTypeID = objDat.InvTypeID;
-                        objDocPV.FacTypeID = objDat.FacTypeID;
-                        objDocPV.FacItemID = objDat.FacItemID;
-                        objDocPV.PayTypeID = objDat.PayTypeID;
-                        objDocPV.PayMethID = objDat.PayMethID;
-                        objDocPV.DaysDue = objDat.DaysDue;
-                        objDocPV.DaysVal = objDat.DaysVal;
-                        objDocPV.SPersonID = objDat.SPersonID;
-                        objDocPV.DecPrice = objDat.DecPrice;
-                        objDocPV.StockID = objDat.StockID;
                         break;
                 }
             }

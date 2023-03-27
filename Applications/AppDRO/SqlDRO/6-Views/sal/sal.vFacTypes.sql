@@ -69,7 +69,7 @@ As
 		a.StockID,a.CustInvID,a.CustPayID,a.TemplateID,
 		a.DecPrice,a.PriceUnit,a.FixPrice,a.PurTypeID,
 		c.Discount3,c.Discount4,c.PListID,
-		e.RemCopies,e.RemCopDif,e.FinPrice
+		e.RemCopies,e.RemCopDif,e.FinPrice,e.DocFormID
 		From [sal].[FacTypes] a
 		Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Left Outer Join [sal].[vFacCommercials] c On a.FacComID=c.FacComID

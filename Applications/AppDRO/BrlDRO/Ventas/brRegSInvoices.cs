@@ -91,6 +91,7 @@ namespace BrlDRO
                         oWorkOrder.PreUser = dr["PreUser"].ToString().Trim();
                         oWorkOrder.NoteDoc = dr["NoteDoc"].ToString().Trim();
                         oWorkOrder.DocTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
+                        oWorkOrder.DocFormID = Bdl256.fnHelper.ConvertToInt32(dr["DocFormID"]);
                         oWorkOrder.RemCopies = Bdl256.fnHelper.ConvertToInt32(dr["RemCopies"]);
                         oWorkOrder.RemCopDif = Bdl256.fnHelper.ConvertToInt32(dr["RemCopDif"]);
                         oWorkOrder.InvCopies = Bdl256.fnHelper.ConvertToInt32(dr["InvCopies"]);
@@ -209,6 +210,7 @@ namespace BrlDRO
                     objReg.StockID = objReg.WorkOrders[0].StockID;
                     objReg.StockName = objReg.WorkOrders[0].StockName;
                     objReg.NoteDoc = objReg.WorkOrders[0].NoteDoc;
+                    objReg.DocFormID = objReg.WorkOrders[0].DocFormID;
                     objReg.RemCopies = objReg.WorkOrders[0].RemCopies;
                     objReg.RemCopDif = objReg.WorkOrders[0].RemCopDif;
                     objReg.InvCopies = objReg.WorkOrders[0].InvCopies;

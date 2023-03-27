@@ -330,6 +330,7 @@
     <None Include="8-Stored Procedures\med\med.spInsurances.sql" />
     <None Include="8-Stored Procedures\med\med.spMembers.sql" />
     <None Include="8-Stored Procedures\med\med.spPrescriptions.sql" />
+    <None Include="2-Tables\sal\sal.tbDocForms.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

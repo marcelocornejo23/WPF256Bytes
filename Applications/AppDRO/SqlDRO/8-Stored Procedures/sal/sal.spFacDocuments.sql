@@ -19,7 +19,7 @@ Begin
 		Set @Source='[sal].[FacDocuments]'
 		Set @Columns='FacDocID,name,doctypeid,notedoc,invcopies,invcopdif,
 			upduser,upddate,creuser,credate,
-			remcopies,remcopdif,finprice' 
+			remcopies,remcopdif,finprice,docformid' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -55,12 +55,13 @@ Begin
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocTypeID int,NoteDoc varchar(250),
 					InvCopies tinyint,InvCopDif tinyint,
-					RemCopies tinyint,RemCopDif tinyint,FinPrice bit) x
+					RemCopies tinyint,RemCopDif tinyint,
+					FinPrice bit,DocFormID int) x
 				Left Outer Join [sal].[FacDocuments] y On x.DocTypeID=y.DocTypeID
 					and x.NoteDoc=y.NoteDoc 
 					and x.InvCopies=y.InvCopies	and x.InvCopDif=y.InvCopDif
 					and x.RemCopies=y.RemCopies and x.RemCopDif=y.RemCopDif
-					and x.FinPrice=y.FinPrice
+					and x.FinPrice=y.FinPrice and x.DocFormID=y.DocFormID
 			If @RetVal is null
 				Begin
 					If @EntityID>0 
@@ -72,14 +73,15 @@ Begin
 									InvCopies=x.InvCopies,InvCopDif=x.InvCopDif,
 									UpdUser=@UserLog,UpdDate=getdate(),
 									RemCopies=x.RemCopies,RemCopDif=x.RemCopDif,
-									FinPrice=x.FinPrice
+									FinPrice=x.FinPrice,DocFormID=x.DocFormID
 								From [sal].[FacDocuments] y,
 								(Select DocTypeID,NoteDoc,InvCopies,InvCopDif,
-									RemCopies,RemCopDif,FinPrice
+									RemCopies,RemCopDif,FinPrice,DocFormID
 									From OpenXml (@iDoc,@XmlPath,2) 
 									With (DocTypeID int,NoteDoc varchar(250),
 											InvCopies tinyint,InvCopDif tinyint,
-											RemCopies tinyint,RemCopDif tinyint,FinPrice bit)) x
+											RemCopies tinyint,RemCopDif tinyint,
+											FinPrice bit,DocFormID int)) x
 								Where y.FacDocID=@EntityID
 							Set @RetVal=@EntityID
 						End
@@ -87,13 +89,14 @@ Begin
 						Begin
 							Insert Into [sal].[FacDocuments]
 								(DocTypeID,NoteDoc,InvCopies,InvCopDif,CreUser,
-									RemCopies,RemCopDif,FinPrice)
+									RemCopies,RemCopDif,FinPrice,DocFormID)
 								Select DocTypeID,NoteDoc,InvCopies,InvCopDif,@UserLog,
-									RemCopies,RemCopDif,FinPrice
+									RemCopies,RemCopDif,FinPrice,DocFormID
 									From OpenXml (@iDoc,@XmlPath,2) 
 									With (DocTypeID int,NoteDoc varchar(250),
 										InvCopies tinyint,InvCopDif tinyint,
-										RemCopies tinyint,RemCopDif tinyint,FinPrice bit)	
+										RemCopies tinyint,RemCopDif tinyint,
+										FinPrice bit,DocFormID int)	
 							Set @RetVal=(Select Scope_Identity())
 						End
 				End

@@ -45,7 +45,7 @@ namespace AppDRO
                             break;
                     }
                     DataContext = objDat;
-                    //CustomerID.UpdList(objDat.CustomerID);
+                    CustomerID.UpdList(objDat.CustomerID);
                     SetCtrEnabled(false);
                 }
             }

@@ -32,6 +32,7 @@ namespace EdlDRO.Ventas
         private int _remcopdif;
         private int _invcopies;
         private int _invcopdif;
+        private int _docformid;
         private int _qtyord;
         private int _qtydes;
         private int _priority;
@@ -86,6 +87,11 @@ namespace EdlDRO.Ventas
         {
             get { return _invcopdif; }
             set { _invcopdif = value; RaisePropertyChanged("InvCopDif"); }
+        }
+        public int DocFormID
+        {
+            get { return _docformid; }
+            set { _docformid = value; RaisePropertyChanged("DocFormID"); }
         }
         public int Priority
         {
@@ -593,6 +599,7 @@ namespace EdlDRO.Ventas
         private int _remcopdif;
         private int _invcopies;
         private int _invcopdif;
+        private int _docformid;
         private int _rempto;
         private string _remcai;
         private DateTime _remcaiexp;
@@ -783,6 +790,11 @@ namespace EdlDRO.Ventas
         {
             get { return _invcopdif; }
             set { _invcopdif = value; RaisePropertyChanged("InvCopDif"); }
+        }
+        public int DocFormID
+        {
+            get { return _docformid; }
+            set { _docformid = value; RaisePropertyChanged("DocFormID"); }
         }
         public int RemPto
         {

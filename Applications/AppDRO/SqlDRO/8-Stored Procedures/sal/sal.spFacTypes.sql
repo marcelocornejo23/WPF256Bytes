@@ -59,7 +59,7 @@ Begin
 			StockID,CustInvID,CustPayID,TemplateID,
 			DecPrice,PriceUnit,FixPrice,PurTypeID,
 			Discount3,Discount4,PListID,
-			RemCopies,RemCopDif,FinPrice' 
+			RemCopies,RemCopDif,FinPrice,DocFormID' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
