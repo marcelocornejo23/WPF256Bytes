@@ -170,6 +170,7 @@
     <Compile Include="Ventas\daSBudGets.cs" />
     <Compile Include="Ventas\daSDevOrders.cs" />
     <Compile Include="Ventas\daSDispatchNotes.cs" />
+    <Compile Include="Ventas\daSDocForms.cs" />
     <Compile Include="Ventas\daSOrders.cs" />
     <Compile Include="Ventas\daRegSInvoices.cs" />
     <Compile Include="Ventas\daSInvoices.cs" />
