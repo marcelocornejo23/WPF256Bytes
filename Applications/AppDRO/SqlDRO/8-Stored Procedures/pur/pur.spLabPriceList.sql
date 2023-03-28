@@ -50,13 +50,14 @@ End
 GO
 
 Create Or Alter Procedure [pur].[uspGetCrudLabPriceListColumns] 
-	(
-		@EntityID int
-	)
+(
+	@EntityID int
+)
 As
 Begin
 	Select LListID=isnull(b.LListID,0),a.ColID,a.Name,a.Descrip,
-		ColNro=isnull(b.ColNro,0),ColOrd=isnull(b.ColOrd,0)
+		ColNro=isnull(b.ColNro,0),ColOrd=isnull(b.ColOrd,0),
+		LabName=isnull(b.LabName,''),Note=isnull(b.Note,'')
 		From [pur].[LabPriceListCols] a
 		Left Outer Join [pur].[LabPriceListColumns] b On a.ColID=b.ColID
 			and b.LListID=@EntityID
@@ -70,7 +71,8 @@ Create Or Alter Procedure [pur].[uspGetDocsLabPriceListLab]
 As
 Begin
 	Select a.LListID,a.Name,a.Active,a.ProcFile,a.LTypeID,a.PListID,b.ColID,
-		ColNro=ISNULL(c.ColNro,0),ColOrd=ISNULL(c.ColOrd,0)
+		ColNro=ISNULL(c.ColNro,0),ColOrd=ISNULL(c.ColOrd,0),
+		LabName=isnull(c.LabName,''),Note=isnull(c.Note,'')
 		From [pur].[LabPriceList] a
 		Left Outer Join [pur].[LabPriceListCols] b On b.ColID<>0
 		Left Outer Join [pur].[LabPriceListColumns] c On a.LListID=c.LListID
@@ -96,10 +98,11 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Delete From [pur].[LabPriceListColumns] Where LListID=@EntityID
 			Insert Into [pur].[LabPriceListColumns]
-				(LListID,ColID,ColNro,ColOrd)
-				Select @EntityID,ColID,ColNro,ColOrd
+				(LListID,ColID,ColNro,ColOrd,LabName,Note)
+				Select @EntityID,ColID,ColNro,ColOrd,LabName,Note
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (ColID int,ColNro int,ColOrd int)
+					With (ColID int,ColNro int,ColOrd int,
+						LabName varchar(20),Note varchar(250))
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

@@ -55,7 +55,7 @@ namespace AppDRO
             {
                 BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
                 oBrl.GetLabPricesListCols(ColsDef);
-                SetGrid(ColsDef, 0);
+                SetGrid(dtgViewL, ColsDef, 0);
             }
             catch (Exception exCmd)
             {
@@ -212,7 +212,7 @@ namespace AppDRO
         #endregion
 
         #region SetGrid
-        private void SetGrid(List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
+        private void SetGrid(DataGrid dtg, List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
         {
             #region Visualizar Columnas
             ScrollBarVisibility HorizontalScroll = ScrollBarVisibility.Hidden;
@@ -226,6 +226,7 @@ namespace AppDRO
                     int ColID = i - (ColumnListIni - 1);
                     int ColNro = Cols.Where(x => x.ColID == ColID).Select(x => x.ColNro).First();
                     int ColWid = ColsDef.Where(x => x.ColID == ColID).Select(x => x.ColWid).First();
+                    //string ToolTip = Cols.Where(x => x.ColID == ColID).Select(x => x.LabName).First();
                     item.Width = ColWid;
                     if (ColNro != 0 || Header == "dis" || Header == "observaciones")
                     {
@@ -254,17 +255,17 @@ namespace AppDRO
             #endregion
 
             #region Dimensionar Columnas
-            dtgWidth = LListID == 0 ? dtgWidth - DescWidth - FlagWidth: dtgWidth ;
+            dtgWidth = LListID == 0 ? dtgWidth - DescWidth - FlagWidth : dtgWidth;
             double adjdesc = dtgViewL.Width - dtgWidth - BarScrollWidth;
             double adjnote = 0;
-            if(adjdesc<0)
+            if (adjdesc < 0)
             {
                 adjnote = adjdesc;
                 adjdesc = 0;
             }
             else
             {
-                if(adjdesc>200)
+                if (adjdesc > 200)
                 {
                     adjnote = adjdesc - 200;
                     adjdesc = 200;
@@ -338,12 +339,12 @@ namespace AppDRO
             if (LListID.oEntity.LListID != 0)
             {
                 obj.PListID = LListID.oEntity.PListID;
-                SetGrid(LListID.oEntity.Cols, LListID.oEntity.LListID);
+                SetGrid(dtgViewL, LListID.oEntity.Cols, LListID.oEntity.LListID);
             }
             else
             {
                 obj.PListID = 0;
-                SetGrid(ColsDef, 0);
+                SetGrid(dtgViewL,ColsDef, 0);
             }
         }
         #endregion

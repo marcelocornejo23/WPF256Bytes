@@ -117,6 +117,8 @@ namespace BrlDRO
                     oCol = new EdlDRO.enPLabPriceListCol();
                     oCol.ColID = Bdl256.fnHelper.ConvertToInt32(dr["ColID"]);
                     oCol.ColNro = Bdl256.fnHelper.ConvertToInt32(dr["ColNro"]);
+                    oCol.LabName = dr["LabName"].ToString().Trim();
+                    oCol.Note = dr["Note"].ToString().Trim();
                     oEntity.Cols.Add(oCol);
                 }
                 if (oEntity.Name != null)
@@ -212,6 +214,8 @@ namespace BrlDRO
                     oEntity.Descrip = dr["Descrip"].ToString().Trim();
                     oEntity.ColNro = Bdl256.fnHelper.ConvertToInt32(dr["ColNro"]);
                     oEntity.ColOrd = Bdl256.fnHelper.ConvertToInt32(dr["ColOrD"]);
+                    oEntity.LabName = dr["LabName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ColOrd == 0 ? 1 : 0).ThenBy(x => x.ColOrd).ThenBy(x => x.ColID));

@@ -15,63 +15,81 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="LListID" 
-            cntTabOrder="1" 
-            valWidth="30" txtMaxLength="3"
-            cntMargin="10,0,0,0" lblWidth="70"             
-            txtStringFormatEnabled="##" txtStringFormatDisabled="000;;###"     
-            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="0" x:Name="ProcFile" HorizontalAlignment="Left"
-            cntTabOrder="2" Key="Procesar Archivo:"
-            cntMargin="130,0,10,0"
-            valBinding="True" lblWidth="90"    
-            cntIsGridQuery="true"                                         
-            Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
-            cntTabOrder="2" 
-            cntMargin="250,0,10,0"
-            valBinding="True"    
-            cntIsGridQuery="true"                             
-            Style="{DynamicResource wpfActiveStyle}"/>
-        <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
-            Key="Laboratorio:" cntTabOrder="2" 
-            valBinding="true" valWidth="230"
-            cntMargin="10,0,0,0" lblWidth="70"
-            cntIsRequired="true" cntIsGridQuery="True"
-            Style="{DynamicResource alfLaboratoryStyle}"/>
-        <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
-            Key="Nombre:" cntTabOrder="3"
-            cntIsGridQuery="true" valBinding="True"   
-            cntMargin="10,0,0,0" lblWidth="70"
-            valWidth="230" txtCharacterCasing="Upper" 
-            cntIsRequired="true"     
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-        <dro:ccCboPPricesList Grid.Row="3" x:Name="PListID" 
-            Key="Tipo de Costo:" cntTabOrder="4" 
-            valBinding="true" valWidth="230"
-            cntMargin="10,0,0,0" lblWidth="70"
-            cntIsRequired="true" cntIsGridQuery="true"
-            Style="{DynamicResource LbvComboBoxStyle}"/>        
-        <dro:ccCboPLabListTypes Grid.Row="4" x:Name="LTypeID" 
-            Key="Tipo de Lista:" cntTabOrder="4" 
-            valBinding="true" valWidth="230"
-            cntMargin="10,0,0,0" lblWidth="70"
-            cntIsRequired="true" cntIsGridQuery="true"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="5" x:Name="Formula" 
-            Key="Formula:" valBinding="True"   
-            cntMargin="10,0,0,0" lblWidth="70"
-            valWidth="230" txtCharacterCasing="Upper" 
-            Style="{DynamicResource LbvTextBoxStyle}"/>        
-        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="6" 
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="90"/>
+                <ColumnDefinition Width="Auto"/>                
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccLblTextBox Grid.Row="0" x:Name="LListID" 
+                    cntTabOrder="1" 
+                    valWidth="30" txtMaxLength="3"
+                    cntMargin="10,0,0,0" lblWidth="70"             
+                    txtStringFormatEnabled="##" txtStringFormatDisabled="000;;###"     
+                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="0" x:Name="ProcFile" HorizontalAlignment="Left"
+                    cntTabOrder="2" Key="Procesar Archivo:"
+                    cntMargin="130,0,10,0"
+                    valBinding="True" lblWidth="90"    
+                    cntIsGridQuery="true"                                         
+                    Style="{DynamicResource wpfActiveStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
+                    cntTabOrder="2" 
+                    cntMargin="250,0,10,0"
+                    valBinding="True"    
+                    cntIsGridQuery="true"                             
+                    Style="{DynamicResource wpfActiveStyle}"/>
+                <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
+                    Key="Laboratorio:" cntTabOrder="2" 
+                    valBinding="true" valWidth="230"
+                    cntMargin="10,0,0,0" lblWidth="70"
+                    cntIsRequired="true" cntIsGridQuery="True"
+                    Style="{DynamicResource alfLaboratoryStyle}"/>
+                <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
+                    Key="Nombre:" cntTabOrder="3"
+                    cntIsGridQuery="true" valBinding="True"   
+                    cntMargin="10,0,0,0" lblWidth="70"
+                    valWidth="230" txtCharacterCasing="Upper" 
+                    cntIsRequired="true"     
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+            </Grid>
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <dro:ccCboPPricesList Grid.Row="0" x:Name="PListID" 
+                    Key="Tipo de Costo:" cntTabOrder="4" 
+                    valBinding="true" valWidth="230"
+                    cntMargin="10,0,0,0" lblWidth="70"
+                    cntIsRequired="true" cntIsGridQuery="true"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <dro:ccCboPLabListTypes Grid.Row="1" x:Name="LTypeID" 
+                    Key="Tipo de Lista:" cntTabOrder="4" 
+                    valBinding="true" valWidth="230"
+                    cntMargin="10,0,0,0" lblWidth="70"
+                    cntIsRequired="true" cntIsGridQuery="true"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblTextBox Grid.Row="2" x:Name="Formula" 
+                    Key="Formula:" valBinding="True"   
+                    cntMargin="10,0,0,0" lblWidth="70"
+                    valWidth="230" txtCharacterCasing="Upper" 
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+            </Grid>
+        </Grid>
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" 
             CanUserAddRows="False" CanUserSortColumns="False" CanUserDeleteRows="False"
-            Width="320" Height="380" Margin="10,5,10,10" 
+            Width="720" Height="380" Margin="10,5,10,10" 
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             RowStyle="{DynamicResource DataGridRowEditAlternatingRowPathStyle}"           
             Style="{DynamicResource DataGridStyle}">
@@ -89,6 +107,40 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
+                <cc:dgTemplateColumn Header="DESCRIPCION LABORATORIO" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding LabName}" 
+                                Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}">
+                                <TextBox.Text>
+                                    <Binding Path="LabName" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                </TextBox.Text>
+                            </cc:dgTextBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="OBSERVACIONES" Width="250">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Note}" 
+                                Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}">
+                                <TextBox.Text>
+                                    <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                </TextBox.Text>
+                            </cc:dgTextBox>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding ColSort}" Visibility="Hidden"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>

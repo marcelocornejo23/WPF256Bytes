@@ -77,6 +77,8 @@ namespace EdlDRO
         private string _descrip;
         private int _colnro;
         private int _colord;
+        private string _labname;
+        private string _note;
         public int ColID
         {
             get { return _colid; }
@@ -93,6 +95,16 @@ namespace EdlDRO
             set { _descrip = value; RaisePropertyChanged("Descrip");
                 RaisePropertyChanged("ColSort");
             }
+        }
+        public string LabName
+        {
+            get { return _labname; }
+            set { _labname = value; RaisePropertyChanged("LabName"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
         public int ColNro
         {
@@ -275,6 +287,8 @@ namespace EdlDRO
         public int ColWid;
         public int ColOrd;
         public int ColNro;
+        public string LabName;
+        public string Note;
     }
     public class enPLabPriceListLab: enPLabPriceList
     {

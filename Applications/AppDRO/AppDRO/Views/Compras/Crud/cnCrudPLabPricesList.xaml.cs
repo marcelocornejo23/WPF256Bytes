@@ -107,7 +107,7 @@ namespace AppDRO
             objDat.Cols.Where(x => x.ColNro == 0).Select(x => x.ColOrd = 99).ToList();
             objDat.Cols.Where(x => x.ColNro != 0).Select(x => x.ColOrd = x.ColNro).ToList();
             objDat.Cols.Where(x => x.ColOrd == 99).Select(x => x.AlternationIndex = 1).ToList();
-            Wpf256.DataGridHelper.SortDataGrid(dtgParent, 2, System.ComponentModel.ListSortDirection.Ascending);
+            Wpf256.DataGridHelper.SortDataGrid(dtgParent, 4, System.ComponentModel.ListSortDirection.Ascending);
         }
         #endregion
 
