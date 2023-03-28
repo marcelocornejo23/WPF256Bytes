@@ -56,6 +56,7 @@ namespace AppDRO
                 BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
                 oBrl.GetLabPricesListCols(ColsDef);
                 SetGrid(dtgViewL, ColsDef, 0);
+                SetGrid(dtgViewH, ColsDef, 0);
             }
             catch (Exception exCmd)
             {
@@ -212,13 +213,13 @@ namespace AppDRO
         #endregion
 
         #region SetGrid
-        private void SetGrid(DataGrid dtg, List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
+        private void SetGrid(DataGrid dtgBase, List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
         {
             #region Visualizar Columnas
             ScrollBarVisibility HorizontalScroll = ScrollBarVisibility.Hidden;
             double dtgWidth = LeftColsWidth;
             int i = 0;
-            foreach (var item in dtgViewL.Columns)
+            foreach (var item in dtgBase.Columns)
             {
                 string Header = item.Header.ToString().ToLower();
                 if (i >= ColumnListIni)
@@ -240,23 +241,23 @@ namespace AppDRO
                     {
                         item.Visibility = Visibility.Hidden;
                     }
-                    if (Header == "observaciones") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 4 - ColumnListIni);
-                    if (Header == "iex") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 3 - ColumnListIni);
-                    if (Header == "dis") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 2 - ColumnListIni);
-                    if (Header == "datos varios 1") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 1 - ColumnListIni);
-                    if (Header == "datos varios 2") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 0 - ColumnListIni);
+                    if (Header == "observaciones") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgBase.Columns.Count - 4 - ColumnListIni);
+                    if (Header == "iex") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgBase.Columns.Count - 3 - ColumnListIni);
+                    if (Header == "dis") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgBase.Columns.Count - 2 - ColumnListIni);
+                    if (Header == "datos varios 1") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgBase.Columns.Count - 1 - ColumnListIni);
+                    if (Header == "datos varios 2") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgBase.Columns.Count - 0 - ColumnListIni);
                     if (Header == "publico/lista" || Header == "publico c/iva") item.Header = LListID == 0 ? "PUBLICO/LISTA" : "PUBLICO C/IVA";
                     if (Header == "costo final" || Header == "costo c/iva") item.Header = LListID == 0 ? "COSTO FINAL" : "COSTO C/IVA";
                     if (Header == "costo x unid" || Header == "unid c/iva") item.Header = LListID == 0 ? "COSTO X UNID" : "UNID C/IVA";
                 }
                 i++;
             }
-            dtgViewL.HorizontalScrollBarVisibility = HorizontalScroll;
+            dtgBase.HorizontalScrollBarVisibility = HorizontalScroll;
             #endregion
 
             #region Dimensionar Columnas
             dtgWidth = LListID == 0 ? dtgWidth - DescWidth - FlagWidth : dtgWidth;
-            double adjdesc = dtgViewL.Width - dtgWidth - BarScrollWidth;
+            double adjdesc = dtgBase.Width - dtgWidth - BarScrollWidth;
             double adjnote = 0;
             if (adjdesc < 0)
             {
@@ -275,28 +276,28 @@ namespace AppDRO
             double adjpres = adjdesc / 2;
             EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             i = 0;
-            foreach (var item in dtgViewL.Columns)
+            foreach (var item in dtgBase.Columns)
             {
                 string Header = item.Header.ToString().ToLower();
                 if (LListID == 0)
                 {
-                    if (Header == "descripcion") dtgViewL.Columns[i].Visibility = Visibility.Hidden;
-                    if (Header == "e") dtgViewL.Columns[i].Visibility = Visibility.Hidden;
-                    if (Header == "producto") dtgViewL.Columns[i].Width = ProdWidth + adjprod;
-                    if (Header == "presentacion") dtgViewL.Columns[i].Width = PresWidth + adjpres;
+                    if (Header == "descripcion") dtgBase.Columns[i].Visibility = Visibility.Hidden;
+                    if (Header == "e") dtgBase.Columns[i].Visibility = Visibility.Hidden;
+                    if (Header == "producto") dtgBase.Columns[i].Width = ProdWidth + adjprod;
+                    if (Header == "presentacion") dtgBase.Columns[i].Width = PresWidth + adjpres;
                 }
                 else
                 {
                     if (Header == "descripcion")
                     {
-                        dtgViewL.Columns[i].Visibility = Visibility.Visible;
-                        dtgViewL.Columns[i].Width = DescWidth + adjdesc;
+                        dtgBase.Columns[i].Visibility = Visibility.Visible;
+                        dtgBase.Columns[i].Width = DescWidth + adjdesc;
                     }
-                    if (Header == "e") dtgViewL.Columns[i].Visibility = Visibility.Visible;
-                    if (Header == "producto") dtgViewL.Columns[i].Width = ProdWidth;
-                    if (Header == "presentacion") dtgViewL.Columns[i].Width = PresWidth;
+                    if (Header == "e") dtgBase.Columns[i].Visibility = Visibility.Visible;
+                    if (Header == "producto") dtgBase.Columns[i].Width = ProdWidth;
+                    if (Header == "presentacion") dtgBase.Columns[i].Width = PresWidth;
                 }
-                if (Header == "observaciones") dtgViewL.Columns[i].Width = NoteWidth + adjnote;
+                if (Header == "observaciones") dtgBase.Columns[i].Width = NoteWidth + adjnote;
                 i++;
             }
             #endregion
@@ -310,7 +311,7 @@ namespace AppDRO
                 if (ColOrd != 0)
                 {
                     int k = 0;
-                    foreach (var item in dtgViewL.Columns)
+                    foreach (var item in dtgBase.Columns)
                     {
                         if (ColID + ColumnListIni - 1 == k)
                         {
@@ -340,11 +341,13 @@ namespace AppDRO
             {
                 obj.PListID = LListID.oEntity.PListID;
                 SetGrid(dtgViewL, LListID.oEntity.Cols, LListID.oEntity.LListID);
+                SetGrid(dtgViewH, LListID.oEntity.Cols, LListID.oEntity.LListID);
             }
             else
             {
                 obj.PListID = 0;
                 SetGrid(dtgViewL,ColsDef, 0);
+                SetGrid(dtgViewH, ColsDef, 0);
             }
         }
         #endregion
