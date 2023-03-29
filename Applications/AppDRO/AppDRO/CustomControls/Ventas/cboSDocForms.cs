@@ -7,7 +7,7 @@ using System.Windows;
 
 namespace AppDRO
 {
-    public class ccCboSDocFors : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboSDocForms : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)

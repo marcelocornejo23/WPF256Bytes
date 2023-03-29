@@ -205,7 +205,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <Grid Grid.Row="0" Background="Gray" Margin="0,0,0,10">
                         <Grid.RowDefinitions>
@@ -251,7 +252,12 @@
                         Key="Precio Final"
                         valBinding="True" cntMargin="50,0,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="NoteDoc" 
+                    <dro:ccCboSDocForms Grid.Row="5" x:Name="DocFormID" 
+                        Key="Formulario:" cntIsRequired="True"
+                        valBinding="true" 
+                        valWidth="215" cntMargin="50,0,55,0"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>                    
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="NoteDoc" 
                         Key="Disposicion de la Documentacion:"
                         valBinding="true" lblWidth="140" 
                         valWidth="320" txtHeight="40"

@@ -120,7 +120,8 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>                                
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <erp:ccCboDocPROTypes Grid.Row="1" x:Name="DocTypeID" 
                                 Key="Comprobantes:" cntIsRequired="True"
@@ -155,7 +156,12 @@
                                 Key="Precio Final"
                                 valBinding="True" cntMargin="20,0,0,0"
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="5" x:Name="NoteDoc" 
+                            <dro:ccCboSDocForms Grid.Row="5" x:Name="DocFormID" 
+                                Key="Formulario:" cntIsRequired="True"
+                                valBinding="true" 
+                                valWidth="225" cntMargin="20,0,65,0"
+                                Style="{DynamicResource LbvComboBoxStyle}"/>
+                            <cc:ccLblTextBox Grid.Row="6" x:Name="NoteDoc" 
                                 Key="Disposicion de la Documentacion:"
                                 valBinding="true" lblWidth="140" 
                                 valWidth="320" txtHeight="40"
@@ -407,7 +413,7 @@
                         CanUserDeleteRows="False" 
                         cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
-                        Width="460" MinHeight="80" MaxHeight="245" 
+                        Width="460" MinHeight="80" MaxHeight="265" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"   
                         RowDetailsTemplate="{StaticResource droSFacTypeTemplate}" 

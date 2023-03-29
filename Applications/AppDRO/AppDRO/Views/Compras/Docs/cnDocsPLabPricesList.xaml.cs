@@ -55,8 +55,8 @@ namespace AppDRO
             {
                 BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
                 oBrl.GetLabPricesListCols(ColsDef);
-                SetGrid(dtgViewL, ColsDef, 0);
-                SetGrid(dtgViewH, ColsDef, 0);
+                SetGrid(dtgViewL, false, ColsDef, 0);
+                SetGrid(dtgViewH, true, ColsDef, 0);
             }
             catch (Exception exCmd)
             {
@@ -213,7 +213,7 @@ namespace AppDRO
         #endregion
 
         #region SetGrid
-        private void SetGrid(DataGrid dtgBase, List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
+        private void SetGrid(DataGrid dtgBase, bool SetHeader, List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
         {
             #region Visualizar Columnas
             ScrollBarVisibility HorizontalScroll = ScrollBarVisibility.Hidden;
@@ -227,7 +227,6 @@ namespace AppDRO
                     int ColID = i - (ColumnListIni - 1);
                     int ColNro = Cols.Where(x => x.ColID == ColID).Select(x => x.ColNro).First();
                     int ColWid = ColsDef.Where(x => x.ColID == ColID).Select(x => x.ColWid).First();
-                    //string ToolTip = Cols.Where(x => x.ColID == ColID).Select(x => x.LabName).First();
                     item.Width = ColWid;
                     if (ColNro != 0 || Header == "dis" || Header == "observaciones")
                     {
@@ -322,6 +321,26 @@ namespace AppDRO
                 }
             }
             #endregion
+
+            #region Renombrar Columnas
+            if (SetHeader)
+            {
+                i = 0;
+                foreach (var item in dtgBase.Columns)
+                {
+                    if (i >= ColumnListIni)
+                    {
+                        int ColID = i - (ColumnListIni - 1);
+                        string Header = Cols.Where(x => x.ColID == ColID).Select(x => x.LabName).First();
+                        if (!string.IsNullOrEmpty(Header))
+                        {
+                            item.Header = Header;
+                        }
+                    }
+                    i++;
+                }
+            }
+            #endregion
         }
         #endregion
 
@@ -340,14 +359,14 @@ namespace AppDRO
             if (LListID.oEntity.LListID != 0)
             {
                 obj.PListID = LListID.oEntity.PListID;
-                SetGrid(dtgViewL, LListID.oEntity.Cols, LListID.oEntity.LListID);
-                SetGrid(dtgViewH, LListID.oEntity.Cols, LListID.oEntity.LListID);
+                SetGrid(dtgViewL, false, LListID.oEntity.Cols, LListID.oEntity.LListID);
+                SetGrid(dtgViewH, true, LListID.oEntity.Cols, LListID.oEntity.LListID);
             }
             else
             {
                 obj.PListID = 0;
-                SetGrid(dtgViewL,ColsDef, 0);
-                SetGrid(dtgViewH, ColsDef, 0);
+                SetGrid(dtgViewL,false, ColsDef, 0);
+                SetGrid(dtgViewH, true, ColsDef, 0);
             }
         }
         #endregion
