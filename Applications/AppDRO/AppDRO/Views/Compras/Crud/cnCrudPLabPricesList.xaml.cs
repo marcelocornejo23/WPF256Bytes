@@ -40,7 +40,7 @@ namespace AppDRO
                 oBrl.GetLabPriceListColumns(objDat.Cols, 0);
                 objDat.Cols.Select(x => x.ColOrd = x.ColID).ToList();
                 objDat.Cols.Select(x => x.AlternationIndex = 0).ToList();
-                Wpf256.DataGridHelper.SortDataGrid(dtgParent, 2, System.ComponentModel.ListSortDirection.Ascending);
+                Wpf256.DataGridHelper.SortDataGrid(dtgParent, 4, System.ComponentModel.ListSortDirection.Ascending);
             }
             catch (Exception exCmd)
             {

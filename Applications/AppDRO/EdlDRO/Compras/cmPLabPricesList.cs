@@ -22,10 +22,9 @@ namespace EdlDRO.Compras
     #region cmPLabPricesList
     public class cmPLabPricesList : EdlDRO.Compras.cmDocPur
     {
-        public bool? LabFilter;
-
         public decimal TasIva;
         public decimal DiscDrog;
+        private bool? _labfilter;
         private string _listnum;
         private DateTime _docdate;
         private int _ptypeid;
@@ -40,6 +39,13 @@ namespace EdlDRO.Compras
         private string _llistname;
         private string _ptypename;
         private string _plistname;
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool? LabFilter
+        {
+            get { return _labfilter; }
+            set { _labfilter = value; RaisePropertyChanged("LabFilter"); }
+        }
         public string ListNum
         {
             get { return _listnum; }

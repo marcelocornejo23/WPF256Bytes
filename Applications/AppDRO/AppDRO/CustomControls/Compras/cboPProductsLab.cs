@@ -35,7 +35,7 @@ namespace AppDRO
                 {
                     for (int i = 0; i < ent.Products.Count; i++)
                     {
-                        if(ent.Products[i].ProductID==oEntities[0].ProductID)
+                        if (ent.Products[i].ProductID == oEntities[0].ProductID)
                         {
                             ValidMsg = "ESTE PRODUCTO " + oEntities[0].Description + " YA ESTA VINCULADO EN ESTA LISTA";
                         }
@@ -43,7 +43,7 @@ namespace AppDRO
                 }
                 if (ValidMsg == "")
                 {
-                    var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
+                    var SortedList = oEntities.Where(x => !x.Discontinued).OrderBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                     foreach (EdlDRO.enProduct oEntity in SortedList)
                     {
                         _oItems.Add(new Edl256.edComboBox()
@@ -52,14 +52,29 @@ namespace AppDRO
                             IdStr = oEntity.ProductID.ToString(),
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
-                            ValStr0 = oEntity.ProductID.ToString(),
+                            ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
                             ValStr1 = oEntity.Name.ToString(),
                             ValStr2 = oEntity.Detail.ToString(),
-                            ValInt3 = oEntity.LaboratoryID,
-                            ValStr3 = oEntity.LaboratoryName.ToString(),
-                            ValInt4 = oEntity.DrugID,
-                            ValStr4 = oEntity.DrugName.ToString(),
-                            ValStr9 = oEntity.Description.ToString()
+                            ValStrh = oEntity.Detail,
+                            ValInt3 = oEntity.HTypeID,
+                            ValStr3 = oEntity.HType.ToString(),
+                            ValStr4 = oEntity.CTempLet.ToString(),
+                            ValStr5 = oEntity.SNTLet.ToString(),
+                            ValStr6 = oEntity.PscLet.ToString(),
+                            ValStr7 = oEntity.EstLet.ToString(),
+                            ValInt4 = oEntity.LaboratoryID,
+                            ValStr8 = oEntity.LaboratoryName.ToString(),
+                            ValInt5 = oEntity.DrugID,
+                            ValStr9 = oEntity.DrugName.ToString(),
+                            ValInt6 = oEntity.CTempID,
+                            ValStra = oEntity.CTempName.ToString(),
+                            ValStrb = oEntity.CTempNote.ToString(),
+                            ValStrc = oEntity.Gtin.ToString(),
+                            ValStrd = oEntity.BarCode.ToString(),
+                            ValStre = oEntity.Troquel.ToString(),
+                            ValLog0 = (bool)oEntity.SNTInf,
+                            ValLog1 = (bool)oEntity.Serialized,
+                            ValLog2 = (bool)oEntity.Labelled
                         });
                     }
                 }

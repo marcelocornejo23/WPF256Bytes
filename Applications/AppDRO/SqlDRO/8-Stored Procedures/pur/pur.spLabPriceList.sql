@@ -102,7 +102,7 @@ Begin
 				Select @EntityID,ColID,ColNro,ColOrd,LabName,Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ColID int,ColNro int,ColOrd int,
-						LabName varchar(20),Note varchar(250))
+						LabName varchar(50),Note varchar(250))
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

@@ -166,7 +166,7 @@ CREATE TABLE [pur].[LabPriceListColumns](
 	[ColID] [tinyint] NOT NULL,
 	[ColNro] [tinyint] NOT NULL Default(0),
 	[ColOrd] [tinyint] NOT NULL Default(0),
-	[LabName] [varchar](20) NOT NULL Default(''),
+	[LabName] [varchar](50) NOT NULL Default(''),
 	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.LabPriceListColumns] PRIMARY KEY CLUSTERED 

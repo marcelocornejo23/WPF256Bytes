@@ -29,6 +29,7 @@ namespace AppDRO
         private double PresWidth = 150;
         private double NoteWidth = 200;
         private double BarScrollWidth = 36;
+        private List<Edl256.enCollectionItems> ColsHed = new List<Edl256.enCollectionItems>();
         #endregion
 
         public cnDocsPLabPricesList()
@@ -216,12 +217,31 @@ namespace AppDRO
         private void SetGrid(DataGrid dtgBase, bool SetHeader, List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
         {
             #region Visualizar Columnas
+            bool ColHeaders=false;
+            if (!SetHeader & ColsHed.Count == 0) ColHeaders = true;
             ScrollBarVisibility HorizontalScroll = ScrollBarVisibility.Hidden;
             double dtgWidth = LeftColsWidth;
             int i = 0;
+            if (SetHeader)
+            {
+                //la grilla donde se muestran las columnas con los nombres del excel del laboratorio
+                //necesita siempre iniciar con los nombres de columnas originales para poder ser setead
+                //luego al final le cambiara los nombres
+                foreach (var item in dtgBase.Columns)
+                {
+                    item.Header=ColsHed[i].Name; 
+                    i++;
+                }
+                i = 0;
+            }
             foreach (var item in dtgBase.Columns)
             {
                 string Header = item.Header.ToString().ToLower();
+                if(ColHeaders)
+                {
+                    //se carga la collecion que se utilizara para cargar los nombres originales de las columnas
+                    ColsHed.Add(new Edl256.enCollectionItems() { Name = Header });
+                }
                 if (i >= ColumnListIni)
                 {
                     int ColID = i - (ColumnListIni - 1);
@@ -332,10 +352,11 @@ namespace AppDRO
                     {
                         int ColID = i - (ColumnListIni - 1);
                         string Header = Cols.Where(x => x.ColID == ColID).Select(x => x.LabName).First();
-                        if (!string.IsNullOrEmpty(Header))
-                        {
-                            item.Header = Header;
-                        }
+                        item.Header = Header;
+                    }
+                    else
+                    {
+                        item.Header = "";
                     }
                     i++;
                 }

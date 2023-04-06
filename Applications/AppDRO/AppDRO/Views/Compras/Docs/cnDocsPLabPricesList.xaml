@@ -127,11 +127,11 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
-                    <cc:ceDataGrid x:Name="dtgViewH" Grid.Row="0" Width="1515" Height="25" 
-                        IsReadOnly="True"
-                        CanUserAddRows="False" CanUserResizeColumns="True"
+                    <cc:bcDataGrid x:Name="dtgViewH" Grid.Row="0" Width="1515" Height="40" 
+                        IsReadOnly="True" ColumnHeaderStyle="{StaticResource DatagridColTitHeaderStyle}"
+                        CanUserAddRows="False" CanUserResizeColumns="True" 
                         FrozenColumnCount="4" ScrollViewer.HorizontalScrollBarVisibility="Visible"
-                        Style="{DynamicResource DataGridEditErrorStyle}">
+                        Style="{DynamicResource DataGridBaseStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Nº" Width="30" Visibility="Visible"/>
                             <DataGridTextColumn Header="CODIGO" Width="40" Visibility="Visible"/>                            
@@ -173,7 +173,7 @@
                             <DataGridTextColumn Header="DATOS VARIOS 1" Width="200" Visibility="Hidden"/>
                             <DataGridTextColumn Header="DATOS VARIOS 2" Width="200" Visibility="Hidden"/>                            
                         </DataGrid.Columns>
-                    </cc:ceDataGrid>
+                    </cc:bcDataGrid>
                     <cc:ceDataGrid x:Name="dtgViewL" Grid.Row="1" Width="1515" Height="500" 
                         DataGridColumnEdit="dtgViewL_DataGridColumnEdit" cntColSetColumnEdit="2"
                         CanUserAddRows="False" CanUserResizeColumns="True"
@@ -195,10 +195,10 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <dro:dgCboPriceProdLab x:Name="cbo" 
+                                           cboMaxItemsCollection="1000"
                                            cboParentName="ProductName,Detail"
                                            cboAllowInactiveEditAction="True" 
-                                           
-                                    Style="{DynamicResource prodgProductStyle}"/>
+                                           Style="{DynamicResource prodgProductStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

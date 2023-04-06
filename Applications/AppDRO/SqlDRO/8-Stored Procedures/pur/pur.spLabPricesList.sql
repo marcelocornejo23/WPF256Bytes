@@ -18,7 +18,7 @@ Begin
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
 				a.BarCode,a.Troquel,a.Gtin,
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth,a.Discontinued
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -34,7 +34,7 @@ Begin
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth,a.Discontinued
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -47,7 +47,7 @@ Begin
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth,a.Discontinued
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -172,6 +172,15 @@ Begin
 						LDisc2 decimal(10,7),LDisc3 decimal(10,7),
 						LDisc4 decimal(10,7),LQtyIng int,LQtyPay int,
 						LPriceFix money,UpdPrice bit) x
+			Update [pro].[Products]
+				Set Active=1,Enabled=1
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID 
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (ProductID int) x) z
+				Where z.ProductID>0
+					and y.ProductID=z.ProductID
+					and (y.Active=0 or y.Enabled=0)
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -187,6 +196,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProds]

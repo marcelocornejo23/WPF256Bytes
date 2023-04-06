@@ -13,6 +13,8 @@ namespace EdlDRO
         public string Detail { get; set; }
         public string UnitName { get; set; }
         public bool Active { get; set; }
+
+        public bool Discontinued { get; set; }
         public bool SNTInf { get; set; }
         public string SNTLet
         {

@@ -948,8 +948,9 @@ namespace EdlDRO.Ventas
                         {
                             itep.L1PurListID = item.PurListID;
                             itep.L1Cost = item.Cost;
-                            itep.L1PAdjPrec = item.PAdjPrec;
                             itep.L1UPrice = item.UPrice;
+                            itep.L1PAdjPrec = item.PAdjPrec;
+                            //itep.L1PAdjPrec = item.PAdjPrec != 0 || itep.L1Cost == 0 ? item.PAdjPrec : (itep.L1UPrice * 100 / itep.L1Cost) - 100;
                             itep.L1UPriceDate = item.UPriceDate;
                             itep.L1Disc1 = item.Disc1;
                             itep.L1Disc2 = item.Disc2;
@@ -959,7 +960,7 @@ namespace EdlDRO.Ventas
                             itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
-                            itep.L1UtiPrice = itep.L1Cost > 0 ? 100 + (itep.L1Price * 100 / itep.L1Cost) : 0;
+                            itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100: 0;
                             break;
                         }
                         if (item.PListID == PListID2)
@@ -967,8 +968,9 @@ namespace EdlDRO.Ventas
                             itep.L2PurListID = item.PurListID;
                             itep.L2ProductID = item.ProductID;
                             itep.L2Cost = item.Cost;
-                            itep.L2PAdjPrec = item.PAdjPrec;
                             itep.L2UPrice = item.UPrice;
+                            itep.L2PAdjPrec = item.PAdjPrec;
+                            //itep.L2PAdjPrec = item.PAdjPrec != 0 || itep.L2Cost == 0 ? item.PAdjPrec : (itep.L2UPrice * 100 / itep.L2Cost) - 100;
                             itep.L2UPriceDate = item.UPriceDate;
                             itep.L2Disc1 = item.Disc1;
                             itep.L2Disc2 = item.Disc2;
@@ -978,7 +980,8 @@ namespace EdlDRO.Ventas
                             itep.L2Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L2PriceUni = Math.Round(itep.L2Price / item.Units, item.Decimals);
-                            itep.L2UtiPrice = itep.L2Cost > 0 ? 100 + (itep.L2Price * 100 / itep.L2Cost) : 0;
+                            //itep.L2UtiPrice = itep.L2Cost > 0 ? 100 + (itep.L2Price * 100 / itep.L2Cost) : 0;
+                            itep.L2UtiPrice = itep.L2Cost > 0 ? (itep.L2Price * 100 / itep.L2Cost) - 100 : 0;
                             break;
                         }
                         if (item.PListID == PListID3)
@@ -986,8 +989,9 @@ namespace EdlDRO.Ventas
                             itep.L3PurListID = item.PurListID;
                             itep.L3ProductID = item.ProductID;
                             itep.L3Cost = item.Cost;
-                            itep.L3PAdjPrec = item.PAdjPrec;
                             itep.L3UPrice = item.UPrice;
+                            itep.L3PAdjPrec = item.PAdjPrec;
+                            //itep.L3PAdjPrec = item.PAdjPrec != 0 || itep.L3Cost == 0 ? item.PAdjPrec : (itep.L3UPrice * 100 / itep.L3Cost) - 100;
                             itep.L3UPriceDate = item.UPriceDate;
                             itep.L3Disc1 = item.Disc1;
                             itep.L3Disc2 = item.Disc2;
@@ -997,7 +1001,7 @@ namespace EdlDRO.Ventas
                             itep.L3Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L3PriceUni = Math.Round(itep.L3Price / item.Units, item.Decimals);
-                            itep.L3UtiPrice = itep.L3Cost > 0 ? 100 + (itep.L3Price * 100 / itep.L3Cost) : 0;
+                            itep.L3UtiPrice = itep.L3Cost > 0 ? (itep.L3Price * 100 / itep.L3Cost) - 100 : 0;
                             break;
                         }
                         if (item.PListID == PListID4)
@@ -1005,8 +1009,9 @@ namespace EdlDRO.Ventas
                             itep.L4PurListID = item.PurListID;
                             itep.L4ProductID = item.ProductID;
                             itep.L4Cost = item.Cost;
-                            itep.L4PAdjPrec = item.PAdjPrec;
                             itep.L4UPrice = item.UPrice;
+                            itep.L4PAdjPrec = item.PAdjPrec;
+                            //itep.L4PAdjPrec = item.PAdjPrec != 0 || itep.L4Cost == 0 ? item.PAdjPrec : (itep.L4UPrice * 100 / itep.L4Cost) - 100;
                             itep.L4UPriceDate = item.UPriceDate;
                             itep.L4Disc1 = item.Disc1;
                             itep.L4Disc2 = item.Disc2;
@@ -1016,7 +1021,7 @@ namespace EdlDRO.Ventas
                             itep.L4Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L4PriceUni = Math.Round(itep.L4Price / item.Units, item.Decimals);
-                            itep.L4UtiPrice = itep.L4Cost > 0 ? 100 + (itep.L4Price * 100 / itep.L4Cost) : 0;
+                            itep.L4UtiPrice = itep.L4Cost > 0 ? (itep.L4Price * 100 / itep.L4Cost) - 100 : 0;
                             break;
                         }
                         if (item.PListID == PListID5)
@@ -1024,8 +1029,9 @@ namespace EdlDRO.Ventas
                             itep.L5PurListID = item.PurListID;
                             itep.L5ProductID = item.ProductID;
                             itep.L5Cost = item.Cost;
-                            itep.L5PAdjPrec = item.PAdjPrec;
                             itep.L5UPrice = item.UPrice;
+                            itep.L5PAdjPrec = item.PAdjPrec;
+                            //itep.L5PAdjPrec = item.PAdjPrec != 0 || itep.L5Cost == 0 ? item.PAdjPrec : (itep.L5UPrice * 100 / itep.L5Cost) - 100;
                             itep.L5UPriceDate = item.UPriceDate;
                             itep.L5Disc1 = item.Disc1;
                             itep.L5Disc2 = item.Disc2;
@@ -1035,7 +1041,7 @@ namespace EdlDRO.Ventas
                             itep.L5Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L5PriceUni = Math.Round(itep.L5Price / item.Units, item.Decimals);
-                            itep.L5UtiPrice = itep.L5Cost > 0 ? 100 + (itep.L5Price * 100 / itep.L5Cost) : 0;
+                            itep.L5UtiPrice = itep.L5Cost > 0 ? (itep.L5Price * 100 / itep.L5Cost) - 100 : 0;
                             break;
                         }
                     }
