@@ -82,7 +82,8 @@ namespace AppDRO
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 SelPListID1 = false;
-                SetColums();
+                SetColums(dtgParent);
+                SetResolution();
             }
             catch (Exception exCmd)
             {
@@ -180,7 +181,8 @@ namespace AppDRO
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON PRODUCTOS");
                     else
                     {
-                        SetColums();
+                        SetColums(dtgParent);
+                        SetResolution();
                         PListTypeID.IsEnabled = false;
                         GPListID.IsEnabled = false;
                         PListID1.IsEnabled = false;
@@ -219,64 +221,53 @@ namespace AppDRO
         #endregion
 
         #region SetColumns
-        private void SetColums()
+        private void SetColums(DataGrid dtg)
         {
             Col1Width = 270;
             Col2Width = 125;
             Col3Width = 186;
-            dtgParent.Columns[1].Width = Col1Width;
-            dtgParent.Columns[2].Width = Col2Width;
-            dtgParent.Columns[3].Width = Col3Width;
+            dtg.Columns[1].Width = Col1Width;
+            dtg.Columns[2].Width = Col2Width;
+            dtg.Columns[3].Width = Col3Width;
             int Col = 6;
-            dtgParent.Columns[Col + 1].Visibility = objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 7].Visibility = objReg.PListID1 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 1].Visibility = objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 7].Visibility = objReg.PListID1 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
             Col = 14;
-            dtgParent.Columns[Col + 1].Visibility = objReg.PListID2 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 2].Visibility = Visibility.Collapsed;
-            dtgParent.Columns[Col + 3].Visibility = Visibility.Collapsed;
-            //dtgParent.Columns[Col + 2].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            //dtgParent.Columns[Col + 3].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 4].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 5].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 6].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 7].Visibility = objReg.PListID2 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 8].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-
+            dtg.Columns[Col + 1].Visibility = objReg.PListID2 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 4].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 6].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 7].Visibility = objReg.PListID2 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 8].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
             Col += 8;
-            dtgParent.Columns[Col + 1].Visibility = objReg.PListID3 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 2].Visibility = Visibility.Collapsed;
-            dtgParent.Columns[Col + 3].Visibility = Visibility.Collapsed;
-            //dtgParent.Columns[Col + 2].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            //dtgParent.Columns[Col + 3].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 4].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 5].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 6].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 7].Visibility = objReg.PListID3 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 8].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 1].Visibility = objReg.PListID3 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 4].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 6].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 7].Visibility = objReg.PListID3 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 8].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
             Col += 8;
-            dtgParent.Columns[Col + 1].Visibility = objReg.PListID4 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 2].Visibility = Visibility.Collapsed;
-            dtgParent.Columns[Col + 3].Visibility = Visibility.Collapsed;
-            //dtgParent.Columns[Col + 2].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            //dtgParent.Columns[Col + 3].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 4].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 5].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 6].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 7].Visibility = objReg.PListID4 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 8].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 1].Visibility = objReg.PListID4 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 4].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 6].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 7].Visibility = objReg.PListID4 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 8].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
             Col += 8;
-            dtgParent.Columns[Col + 1].Visibility = objReg.PListID5 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 2].Visibility = Visibility.Collapsed;
-            dtgParent.Columns[Col + 3].Visibility = Visibility.Collapsed;
-            //dtgParent.Columns[Col + 2].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            //dtgParent.Columns[Col + 3].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 4].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 5].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 6].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 7].Visibility = objReg.PListID5 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
-            dtgParent.Columns[Col + 8].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
-
-            SetResolution();
+            dtg.Columns[Col + 1].Visibility = objReg.PListID5 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
+            dtg.Columns[Col + 4].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 6].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 7].Visibility = objReg.PListID5 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 8].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         #endregion
 
@@ -651,6 +642,28 @@ namespace AppDRO
                 dtgParent.Columns[31].IsReadOnly = obj.HTypeID < 2 ? true : false;
                 dtgParent.Columns[39].IsReadOnly = obj.HTypeID < 2 ? true : false;
             }
+        }
+        #endregion
+
+        #region dtgParent_RowDetailsVisibilityChanged
+        private void dtgParent_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
+                foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+                {
+                    try
+                    {
+                        objReg.Producto.Clear();
+                        objReg.Producto.Add(objReg.Products[0]);
+                        dtg.ItemsSource = objReg.Producto;
+                        SetColums(dtg);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
         }
         #endregion
         public override void Debug()

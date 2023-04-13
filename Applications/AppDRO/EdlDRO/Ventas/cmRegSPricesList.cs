@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
@@ -442,7 +443,14 @@ namespace EdlDRO.Ventas
         public decimal L1PerUti
         {
             get { return _l1peruti; }
-            set { _l1peruti = value; RaisePropertyChanged("L1PerUti"); }
+            set
+            {
+                _l1peruti = value; RaisePropertyChanged("L1PerUti");
+                RaisePropertyChanged("L1Flag");
+                RaisePropertyChanged("L1LisDisc1");
+                RaisePropertyChanged("L1LisPrice");
+                RaisePropertyChanged("L1LisPriceUni");
+            }
         }
         public decimal L1Cost
         {
@@ -499,6 +507,44 @@ namespace EdlDRO.Ventas
             get { return _l1priceuni; }
             set { _l1priceuni = value; RaisePropertyChanged("L1PriceUni"); }
         }
+        public string L1Flag
+        {
+            get
+            {
+                string retval = "";
+                if (L1Price > 0)
+                    retval = L1Disc1 != (100 * (L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals)) / L1UPrice) + 100 ? "red" : "";
+                return retval;
+            }
+        }
+        public decimal L1LisDisc1
+        {
+            get
+            {
+                decimal retval = 0;
+                if (L1Price > 0)
+                    retval = (100 * (L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals)) / L1UPrice) + 100;
+                return retval;
+            }
+        }
+        public decimal L1LisPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals);
+                return retval;
+            }
+        }
+        public decimal L1LisPriceUni
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = Math.Round((L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals)) / Units, Decimals);
+                return retval;
+            }
+        }
         #endregion
 
         #region Properties L2
@@ -515,7 +561,14 @@ namespace EdlDRO.Ventas
         public decimal L2PerUti
         {
             get { return _l2peruti; }
-            set { _l2peruti = value; RaisePropertyChanged("L2PerUti"); }
+            set
+            {
+                _l2peruti = value; RaisePropertyChanged("L2PerUti");
+                RaisePropertyChanged("L2Flag");
+                RaisePropertyChanged("L2LisDisc1");
+                RaisePropertyChanged("L2LisPrice");
+                RaisePropertyChanged("L2LisPriceUni");
+            }
         }
         public decimal L2Cost
         {
@@ -579,6 +632,44 @@ namespace EdlDRO.Ventas
                 return ValidList && L2ProductID > 0 && L2Price < L1Price ? true : false;
             }
         }
+        public string L2Flag
+        {
+            get
+            {
+                string retval = "";
+                if (L2Price > 0)
+                    retval = L2Disc1 != (100 * (L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals)) / L2UPrice) + 100 ? "red" : "";
+                return retval;
+            }
+        }
+        public decimal L2LisDisc1
+        {
+            get
+            {
+                decimal retval = 0;
+                if (L2Price > 0)
+                    retval = (100 * (L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals)) / L2UPrice) + 100;
+                return retval;
+            }
+        }
+        public decimal L2LisPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals);
+                return retval;
+            }
+        }
+        public decimal L2LisPriceUni
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = Math.Round((L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals)) / Units, Decimals);
+                return retval;
+            }
+        }
         #endregion
 
         #region Properties L3
@@ -595,7 +686,14 @@ namespace EdlDRO.Ventas
         public decimal L3PerUti
         {
             get { return _l3peruti; }
-            set { _l3peruti = value; RaisePropertyChanged("L3PerUti"); }
+            set
+            {
+                _l3peruti = value; RaisePropertyChanged("L3PerUti");
+                RaisePropertyChanged("L3Flag");
+                RaisePropertyChanged("L3LisDisc1");
+                RaisePropertyChanged("L3LisPrice");
+                RaisePropertyChanged("L3LisPriceUni");
+            }
         }
         public decimal L3Cost
         {
@@ -659,6 +757,44 @@ namespace EdlDRO.Ventas
                 return ValidList && L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price) ? true : false;
             }
         }
+        public string L3Flag
+        {
+            get
+            {
+                string retval = "";
+                if (L3Price > 0)
+                    retval = L3Disc1 != (100 * (L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals)) / L3UPrice) + 100 ? "red" : "";
+                return retval;
+            }
+        }
+        public decimal L3LisDisc1
+        {
+            get
+            {
+                decimal retval = 0;
+                if (L3Price > 0)
+                    retval = (100 * (L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals)) / L3UPrice) + 100;
+                return retval;
+            }
+        }
+        public decimal L3LisPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals);
+                return retval;
+            }
+        }
+        public decimal L3LisPriceUni
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = Math.Round((L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals)) / Units, Decimals);
+                return retval;
+            }
+        }
         #endregion
 
         #region Properties L4
@@ -675,7 +811,14 @@ namespace EdlDRO.Ventas
         public decimal L4PerUti
         {
             get { return _l4peruti; }
-            set { _l4peruti = value; RaisePropertyChanged("L4PerUti"); }
+            set
+            {
+                _l4peruti = value; RaisePropertyChanged("L4PerUti");
+                RaisePropertyChanged("L4Flag");
+                RaisePropertyChanged("L4LisDisc1");
+                RaisePropertyChanged("L4LisPrice");
+                RaisePropertyChanged("L4LisPriceUni");
+            }
         }
         public decimal L4Cost
         {
@@ -739,6 +882,44 @@ namespace EdlDRO.Ventas
                 return ValidList && L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price) ? true : false;
             }
         }
+        public string L4Flag
+        {
+            get
+            {
+                string retval = "";
+                if (L4Price > 0)
+                    retval = L4Disc1 != (100 * (L4Cost + Math.Round(L4Cost * L4PerUti / 100, Decimals)) / L4UPrice) + 100 ? "red" : "";
+                return retval;
+            }
+        }
+        public decimal L4LisDisc1
+        {
+            get
+            {
+                decimal retval = 0;
+                if (L4Price > 0)
+                    retval = (100 * (L4Cost + Math.Round(L4Cost * L4PerUti / 100, Decimals)) / L4UPrice) + 100;
+                return retval;
+            }
+        }
+        public decimal L4LisPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = L4Cost + Math.Round(L4Cost * L4PerUti / 100, Decimals);
+                return retval;
+            }
+        }
+        public decimal L4LisPriceUni
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = Math.Round((L4Cost + Math.Round(L4Cost * L4PerUti / 100, Decimals)) / Units, Decimals);
+                return retval;
+            }
+        }
         #endregion
 
         #region Properties L5
@@ -755,7 +936,14 @@ namespace EdlDRO.Ventas
         public decimal L5PerUti
         {
             get { return _l5peruti; }
-            set { _l5peruti = value; RaisePropertyChanged("L5PerUti"); }
+            set
+            {
+                _l5peruti = value; RaisePropertyChanged("L5PerUti");
+                RaisePropertyChanged("L5Flag");
+                RaisePropertyChanged("L5LisDisc1");
+                RaisePropertyChanged("L5LisPrice");
+                RaisePropertyChanged("L5LisPriceUni");
+            }
         }
         public decimal L5Cost
         {
@@ -817,6 +1005,44 @@ namespace EdlDRO.Ventas
             get
             {
                 return ValidList && L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price) ? true : false;
+            }
+        }
+        public string L5Flag
+        {
+            get
+            {
+                string retval = "";
+                if (L5Price > 0)
+                    retval = L5Disc1 != (100 * (L5Cost + Math.Round(L5Cost * L5PerUti / 100, Decimals)) / L5UPrice) + 100 ? "red" : "";
+                return retval;
+            }
+        }
+        public decimal L5LisDisc1
+        {
+            get
+            {
+                decimal retval = 0;
+                if (L5Price > 0)
+                    retval = (100 * (L5Cost + Math.Round(L5Cost * L5PerUti / 100, Decimals)) / L5UPrice) + 100;
+                return retval;
+            }
+        }
+        public decimal L5LisPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = L5Cost + Math.Round(L5Cost * L5PerUti / 100, Decimals);
+                return retval;
+            }
+        }
+        public decimal L5LisPriceUni
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = Math.Round((L5Cost + Math.Round(L5Cost * L5PerUti / 100, Decimals)) / Units, Decimals);
+                return retval;
             }
         }
         #endregion
@@ -907,6 +1133,7 @@ namespace EdlDRO.Ventas
 
         public List<enProductPricesList> Details = new List<enProductPricesList>();
         public Edl256.FullObservableCollection<dgProductPricesList> Products = new Edl256.FullObservableCollection<dgProductPricesList>();
+        public Edl256.FullObservableCollection<dgProductPricesList> Producto = new Edl256.FullObservableCollection<dgProductPricesList>();
 
         #region SetProducts
         public void SetProducts()
@@ -930,10 +1157,10 @@ namespace EdlDRO.Ventas
                         HTypeID = y.First().HTypeID,
                         DrugID = y.First().DrugID,
                         DosageID = y.First().DosageID,
-                        DosageComp= y.First().DosageComp,
+                        DosageComp = y.First().DosageComp,
                         MUnitID = y.First().MUnitID,
                         Power = y.First().Power,
-                        PriceUnq=y.First().PriceUnq,
+                        PriceUnq = y.First().PriceUnq,
                         Units = y.First().Units,
                         ValidList = ValidBList
                     }
@@ -950,17 +1177,16 @@ namespace EdlDRO.Ventas
                             itep.L1Cost = item.Cost;
                             itep.L1UPrice = item.UPrice;
                             itep.L1PAdjPrec = item.PAdjPrec;
-                            //itep.L1PAdjPrec = item.PAdjPrec != 0 || itep.L1Cost == 0 ? item.PAdjPrec : (itep.L1UPrice * 100 / itep.L1Cost) - 100;
                             itep.L1UPriceDate = item.UPriceDate;
                             itep.L1Disc1 = item.Disc1;
                             itep.L1Disc2 = item.Disc2;
                             itep.L1PTope = item.PTope;
                             itep.L1ApplyPTope = item.ApplyPTope;
-                            itep.L1PerUti = item.PerUti;
-                            itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
+                              itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
-                            itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100: 0;
+                            itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
+                            itep.L1PerUti = item.PerUti;
                             break;
                         }
                         if (item.PListID == PListID2)
@@ -970,18 +1196,16 @@ namespace EdlDRO.Ventas
                             itep.L2Cost = item.Cost;
                             itep.L2UPrice = item.UPrice;
                             itep.L2PAdjPrec = item.PAdjPrec;
-                            //itep.L2PAdjPrec = item.PAdjPrec != 0 || itep.L2Cost == 0 ? item.PAdjPrec : (itep.L2UPrice * 100 / itep.L2Cost) - 100;
                             itep.L2UPriceDate = item.UPriceDate;
                             itep.L2Disc1 = item.Disc1;
                             itep.L2Disc2 = item.Disc2;
                             itep.L2PTope = item.PTope;
                             itep.L2ApplyPTope = item.ApplyPTope;
-                            itep.L2PerUti = item.PerUti;
                             itep.L2Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L2PriceUni = Math.Round(itep.L2Price / item.Units, item.Decimals);
-                            //itep.L2UtiPrice = itep.L2Cost > 0 ? 100 + (itep.L2Price * 100 / itep.L2Cost) : 0;
                             itep.L2UtiPrice = itep.L2Cost > 0 ? (itep.L2Price * 100 / itep.L2Cost) - 100 : 0;
+                            itep.L2PerUti = item.PerUti;
                             break;
                         }
                         if (item.PListID == PListID3)
@@ -991,17 +1215,16 @@ namespace EdlDRO.Ventas
                             itep.L3Cost = item.Cost;
                             itep.L3UPrice = item.UPrice;
                             itep.L3PAdjPrec = item.PAdjPrec;
-                            //itep.L3PAdjPrec = item.PAdjPrec != 0 || itep.L3Cost == 0 ? item.PAdjPrec : (itep.L3UPrice * 100 / itep.L3Cost) - 100;
                             itep.L3UPriceDate = item.UPriceDate;
                             itep.L3Disc1 = item.Disc1;
                             itep.L3Disc2 = item.Disc2;
                             itep.L3PTope = item.PTope;
                             itep.L3ApplyPTope = item.ApplyPTope;
-                            itep.L3PerUti = item.PerUti;
                             itep.L3Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L3PriceUni = Math.Round(itep.L3Price / item.Units, item.Decimals);
                             itep.L3UtiPrice = itep.L3Cost > 0 ? (itep.L3Price * 100 / itep.L3Cost) - 100 : 0;
+                            itep.L3PerUti = item.PerUti;
                             break;
                         }
                         if (item.PListID == PListID4)
@@ -1011,17 +1234,16 @@ namespace EdlDRO.Ventas
                             itep.L4Cost = item.Cost;
                             itep.L4UPrice = item.UPrice;
                             itep.L4PAdjPrec = item.PAdjPrec;
-                            //itep.L4PAdjPrec = item.PAdjPrec != 0 || itep.L4Cost == 0 ? item.PAdjPrec : (itep.L4UPrice * 100 / itep.L4Cost) - 100;
                             itep.L4UPriceDate = item.UPriceDate;
                             itep.L4Disc1 = item.Disc1;
                             itep.L4Disc2 = item.Disc2;
                             itep.L4PTope = item.PTope;
                             itep.L4ApplyPTope = item.ApplyPTope;
-                            itep.L4PerUti = item.PerUti;
                             itep.L4Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L4PriceUni = Math.Round(itep.L4Price / item.Units, item.Decimals);
                             itep.L4UtiPrice = itep.L4Cost > 0 ? (itep.L4Price * 100 / itep.L4Cost) - 100 : 0;
+                            itep.L4PerUti = item.PerUti;
                             break;
                         }
                         if (item.PListID == PListID5)
@@ -1031,17 +1253,16 @@ namespace EdlDRO.Ventas
                             itep.L5Cost = item.Cost;
                             itep.L5UPrice = item.UPrice;
                             itep.L5PAdjPrec = item.PAdjPrec;
-                            //itep.L5PAdjPrec = item.PAdjPrec != 0 || itep.L5Cost == 0 ? item.PAdjPrec : (itep.L5UPrice * 100 / itep.L5Cost) - 100;
                             itep.L5UPriceDate = item.UPriceDate;
                             itep.L5Disc1 = item.Disc1;
                             itep.L5Disc2 = item.Disc2;
                             itep.L5PTope = item.PTope;
                             itep.L5ApplyPTope = item.ApplyPTope;
-                            itep.L5PerUti = item.PerUti;
                             itep.L5Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L5PriceUni = Math.Round(itep.L5Price / item.Units, item.Decimals);
                             itep.L5UtiPrice = itep.L5Cost > 0 ? (itep.L5Price * 100 / itep.L5Cost) - 100 : 0;
+                            itep.L5PerUti = item.PerUti;
                             break;
                         }
                     }
