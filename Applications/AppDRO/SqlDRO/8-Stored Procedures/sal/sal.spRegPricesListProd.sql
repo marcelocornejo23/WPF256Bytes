@@ -15,7 +15,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerAdj,
+		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUti,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
 			e.HTypeID,e.DrugID,e.DosageID,e.Power,e.MUnitID,e.PriceUnq,
 			DosageComp=case when isnull(i.DosageComp,'')='' then 

@@ -25,7 +25,7 @@ namespace EdlDRO
         private string _plisttypename;
         private int _baslistid;
         private int _daysdue;
-        private decimal _peradj;
+        private decimal _peruti;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int PListID
@@ -75,10 +75,10 @@ namespace EdlDRO
                 RaisePropertyChanged("Name");
             }
         }
-        public decimal PerAdj
+        public decimal PerUti
         {
-            get { return _peradj; }
-            set { _peradj = value; RaisePropertyChanged("PerAdj"); }
+            get { return _peruti; }
+            set { _peruti = value; RaisePropertyChanged("PerUti"); }
         }
         public string PListTypeName
         {

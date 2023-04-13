@@ -51,7 +51,7 @@ namespace BrlDRO.Ventas
                     oItem.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oItem.PTope = Bdl256.fnHelper.ConvertToDecimal(dr["PTope"]);
                     oItem.ApplyPTope = Bdl256.fnHelper.ConvertToBool(dr["ApplyPTope"]);
-                    oItem.PerAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerAdj"]);
+                    oItem.PerUti = Bdl256.fnHelper.ConvertToDecimal(dr["PerUti"]);
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();
