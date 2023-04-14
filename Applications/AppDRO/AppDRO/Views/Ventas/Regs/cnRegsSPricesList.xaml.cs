@@ -655,10 +655,21 @@ namespace AppDRO
                 {
                     try
                     {
+                        //dtg.ItemsSource=dtgParent.ItemsSource;
+                        //dtg.SelectedIndex = dtgParent.SelectedIndex;
+
+                        //dtg.ItemsSource = "";
                         objReg.Producto.Clear();
-                        objReg.Producto.Add(objReg.Products[0]);
+                        objReg.Producto.Add(objReg.Products[dtgParent.SelectedIndex]);
                         dtg.ItemsSource = objReg.Producto;
+
+                        //dtg.ItemsSource = objReg.Products;
+                        //dtg.SelectedIndex = dtgParent.SelectedIndex;
                         SetColums(dtg);
+                        for (int i = 0; i < dgp.Columns.Count; i++)
+                        {
+                            dtg.Columns[i].Width = dgp.Columns[i].Width;
+                        }
                     }
                     catch { }
                 }
