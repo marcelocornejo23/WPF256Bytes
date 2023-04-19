@@ -264,10 +264,10 @@
                 cntTabOrder="11"
                 valBinding="true"
                 Style="{DynamicResource proAlfaBetaStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="5" x:Name="Discontinued" 
-                Key="Discontinuado:" lblWidth="80"
+            <cc:ccLblCheckBox Grid.Row="5" x:Name="UpdAlfaBeta" 
+                Key="Actualizacion Precio Base:" lblWidth="130"
                 valBinding="True"
-                cntMargin="205,0,10,0" 
+                cntMargin="155,0,10,0" 
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblTextBox Grid.Row="6" x:Name="PPrice" 
                 Key="Precio Publico:" lblWidth="80"
@@ -403,61 +403,65 @@
                 Key="Importado:" valBinding="True"
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="5" x:Name="SizeWeight" 
+            <cc:ccLblCheckBox Grid.Row="5" x:Name="Discontinued" 
+                Key="Discontinuado:" lblWidth="80"
+                valBinding="True"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
+            <cc:ccLblTextBox Grid.Row="6" x:Name="SizeWeight" 
                 Key="Peso:" valBinding="true"
                 cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
-            <cc:ccLblTextBox Grid.Row="6" x:Name="SizeLength" 
+            <cc:ccLblTextBox Grid.Row="7" x:Name="SizeLength" 
                 Key="Longitud:" valBinding="true"
                 cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
-            <cc:ccLblTextBox Grid.Row="7" x:Name="SizeHeight" 
+            <cc:ccLblTextBox Grid.Row="8" x:Name="SizeHeight" 
                 Key="Alto:" valBinding="true"
                 cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
-            <cc:ccLblTextBox Grid.Row="8" x:Name="SizeWidth" 
+            <cc:ccLblTextBox Grid.Row="9" x:Name="SizeWidth" 
                 Key="Ancho:" valBinding="true"
                 cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="9" x:Name="TempLack" 
+            <cc:ccLblCheckBox Grid.Row="10" x:Name="TempLack" 
                 Key="Falta Temporal:" valBinding="True" 
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="10" x:Name="AllowChg" 
+            <cc:ccLblCheckBox Grid.Row="11" x:Name="AllowChg" 
                 Key="Permite Canje:" valBinding="True" 
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="11" x:Name="QuoteReq" 
+            <cc:ccLblCheckBox Grid.Row="12" x:Name="QuoteReq" 
                 Key="Cotizacion:" valBinding="True"  
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="12" x:Name="InPriceList" 
+            <cc:ccLblCheckBox Grid.Row="13" x:Name="InPriceList" 
                 Key="Lista de Precio:" valBinding="True"
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="13" x:Name="Discount1" 
+            <cc:ccLblTextBox Grid.Row="14" x:Name="Discount1" 
                 Key="1º Descto:" lblWidth="50"
                 valBinding="True" valWidth="45"
                 cntMargin="20,0,0,0"
                 Style="{DynamicResource genPrice2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Row="14" x:Name="Discount2" 
+            <cc:ccLblTextBox Grid.Row="15" x:Name="Discount2" 
                 Key="2º Descto:" lblWidth="50"
                 valBinding="True" valWidth="45"
                 cntMargin="20,0,0,0"
                 Style="{DynamicResource genPrice2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Row="15" x:Name="UnitItem" 
+            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitItem" 
                 Key="Unidades x Serie:" lblWidth="90"
                 valBinding="true" cntMargin="-10,0,0,0"
                 Style="{DynamicResource proUnitItemStyle}"/>
-            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitPack" 
+            <cc:ccLblTextBox Grid.Row="17" x:Name="UnitPack" 
                 Key="Unidades x Pack:" lblWidth="90"
                 valBinding="true" cntMargin="-10,0,0,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="17" x:Name="PriceUnq" 
+            <cc:ccLblCheckBox Grid.Row="18" x:Name="PriceUnq" 
                 Key="Hosp.Precio.Ind:" valBinding="True"  
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="18" x:Name="Revision" 
+            <cc:ccLblCheckBox Grid.Row="19" x:Name="Revision" 
                 Key="Revision:" valBinding="True"  
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>            

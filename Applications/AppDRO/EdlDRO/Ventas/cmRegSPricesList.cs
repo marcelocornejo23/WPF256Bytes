@@ -1053,8 +1053,21 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                string retval = "";
-                return retval;
+                string MsgRent = "";
+                string MsgPrec = "";
+                MsgInvalid = "";
+                if (Math.Round(L1UtiPrice, 0) < Math.Round(L1PerUti, 0) || Math.Round(L2UtiPrice, 0) < Math.Round(L2PerUti, 0) ||
+                    Math.Round(L3UtiPrice, 0) < Math.Round(L3PerUti, 0) || Math.Round(L4UtiPrice, 0) < Math.Round(L4PerUti, 0) ||
+                    Math.Round(L5UtiPrice, 0) < Math.Round(L5PerUti, 0))
+                    MsgRent = "RENTABILIDAD INFERIOR";
+                if ((L2ProductID > 0 && L2Price < L1Price) || (L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price)) ||
+                    (L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price)) ||
+                    (L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price)))
+                {
+                    MsgPrec = "PRECIO INFERIOR A LISTA DE MAYOR RENTABILIDAD";
+                }
+                MsgInvalid = MsgRent + (String.IsNullOrEmpty(MsgRent) ? "" : ", ") + MsgPrec;
+                return string.IsNullOrEmpty(MsgInvalid) ? "" : "red";
             }
         }
 
@@ -1078,30 +1091,30 @@ namespace EdlDRO.Ventas
                     if (ProductID == 0)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
-                case "L2PAdjPrec":
-                case "L2Disc1":
-                case "L2Disc2":
-                    if (ValidList && L2ProductID > 0 && L2Price < L1Price)
-                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA UNO";
-                    break;
-                case "L3PAdjPrec":
-                case "L3Disc1":
-                case "L3Disc2":
-                    if (ValidList && L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price))
-                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA DOS";
-                    break;
-                case "L4PAdjPrec":
-                case "L4Disc1":
-                case "L4Disc2":
-                    if (ValidList && L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price))
-                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA TRES";
-                    break;
-                case "L5PAdjPrec":
-                case "L5Disc1":
-                case "L5Disc2":
-                    if (ValidList && L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price))
-                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA CUATRO";
-                    break;
+                    //case "L2PAdjPrec":
+                    //case "L2Disc1":
+                    //case "L2Disc2":
+                    //    if (ValidList && L2ProductID > 0 && L2Price < L1Price)
+                    //        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA UNO";
+                    //    break;
+                    //case "L3PAdjPrec":
+                    //case "L3Disc1":
+                    //case "L3Disc2":
+                    //    if (ValidList && L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price))
+                    //        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA DOS";
+                    //    break;
+                    //case "L4PAdjPrec":
+                    //case "L4Disc1":
+                    //case "L4Disc2":
+                    //    if (ValidList && L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price))
+                    //        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA TRES";
+                    //    break;
+                    //case "L5PAdjPrec":
+                    //case "L5Disc1":
+                    //case "L5Disc2":
+                    //    if (ValidList && L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price))
+                    //        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA CUATRO";
+                    //    break;
             }
             return ErrorMsg;
         }

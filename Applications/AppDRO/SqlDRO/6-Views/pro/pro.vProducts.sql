@@ -20,7 +20,7 @@ GO
 Create Or Alter View [pro].[vProductsInf]
 As
 	Select a.ProductID,ProductName=a.Name,a.Detail,a.UnitName,a.Active,a.Enabled,
-		a.BarCode,a.Troquel,a.Gtin,a.Certificate,
+		a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.UpdAlfaBeta,
 		a.Units,a.Power,a.ExpMinMonth,a.PPrice,
 		a.SNTInf,a.Serialized,a.Labelled,
 		a.TempLack,a.Fragile,y.PDrugID,

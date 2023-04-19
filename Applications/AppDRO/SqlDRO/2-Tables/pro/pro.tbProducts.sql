@@ -30,6 +30,7 @@ CREATE TABLE [pro].[Products](
 	[Gtin] [pro].[Gtin] NOT NULL,
 	[Certificate] [pro].[Certificate] NOT NULL,
 	[AlfaBetaID] [alf].[AlfaBetaID] NOT NULL DEFAULT (0),
+	[UpdAlfaBeta] [bit] NOT NULL DEFAULT(1),
 	[PTypeID] [pro].[PTypeID] NOT NULL DEFAULT (0),
 	[HTypeID] [pro].[HTypeID] NOT NULL DEFAULT (1),
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL DEFAULT (0),

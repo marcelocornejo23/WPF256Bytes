@@ -279,6 +279,7 @@ namespace EdlDRO
         private int _ptypeid;
         private int _htypeid;
         private int _alfabetaid;
+        private bool? _updalfabeta;
         private int _amethid;
         private int _dosageid;
         private string _dosagename;
@@ -427,6 +428,11 @@ namespace EdlDRO
         {
             get { return _alfabetaid; }
             set { _alfabetaid = value; RaisePropertyChanged("AlfaBetaID"); }
+        }
+        public bool? UpdAlfaBeta
+        {
+            get { return _updalfabeta; }
+            set { _updalfabeta = value; RaisePropertyChanged("UpdAlfaBeta"); }
         }
         public bool? Active
         {

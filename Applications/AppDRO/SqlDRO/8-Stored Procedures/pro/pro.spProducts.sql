@@ -95,7 +95,7 @@ Begin
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,InfDays,
 			StockMin,AllowChg,QuoteReq,InPriceList,Discount1,Discount2,
 			InfNote,InfUser,InfDate,Revision,RevUser,RevDate,
-			ProdCliID,ProdFoxID,UnitsCli,UnitsFox,
+			ProdCliID,ProdFoxID,UnitsCli,UnitsFox,UpdAlfaBeta,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -143,7 +143,7 @@ Begin
 					StockCri,InfDays,StockMin,PriceUnq,
 					InPriceList,Discount1,Discount2,
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
-					Revision,RevUser,RevDate,
+					Revision,RevUser,RevDate,UpdAlfaBeta,
 					ProdCliID,ProdFoxID,UnitsCli,UnitsFox,CreUser)
 				Select Name,Detail,UnitName,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
@@ -162,7 +162,7 @@ Begin
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					Revision,RevUser=case when Revision=1 then @UserLog else '' end,
 					RevDate=case when Revision=1 then getdate() else null end,
-					ProdCliID,ProdFoxID,UnitsCli,UnitsFox,@UserLog
+					UpdAlfaBeta,ProdCliID,ProdFoxID,UnitsCli,UnitsFox,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -183,7 +183,7 @@ Begin
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
-						StockCri int,InfDays int,StockMin int,
+						StockCri int,InfDays int,StockMin int,UpdAlfaBeta bit,
 						AllowChg bit,QuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime,Revision bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -248,7 +248,7 @@ Begin
 					StockMin=x.StockMin,AllowChg=x.AllowChg,
 					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
-					Revision=x.Revision,
+					Revision=x.Revision,UpdAlfaBeta=x.UpdAlfaBeta,
 					RevUser=case when x.Revision=1 and a.Revision=0 then @UserLog else '' end,
 					RevDate=case when x.Revision=1 and a.Revision=0 then getdate() else null end,
 					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
@@ -276,7 +276,7 @@ Begin
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
-						StockCri int,InfDays int,StockMin int,
+						StockCri int,InfDays int,StockMin int,UpdAlfaBeta bit,
 						AllowChg bit,QuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime,Revision bit) x
 				Where a.ProductID=x.ProductID	

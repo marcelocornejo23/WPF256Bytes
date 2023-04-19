@@ -223,13 +223,17 @@ namespace AppDRO
         #region SetColumns
         private void SetColums(DataGrid dtg)
         {
-            Col1Width = 270;
-            Col2Width = 125;
-            Col3Width = 186;
-            dtg.Columns[1].Width = Col1Width;
-            dtg.Columns[2].Width = Col2Width;
-            dtg.Columns[3].Width = Col3Width;
-            int Col = 6;
+            int Col = 2;
+            if (dtg.Name == "dtgParent")
+            {
+                Col1Width = 270;
+                Col2Width = 125;
+                Col3Width = 186;
+                dtg.Columns[1].Width = Col1Width;
+                dtg.Columns[2].Width = Col2Width;
+                dtg.Columns[3].Width = Col3Width;
+                Col = 6;
+            }
             dtg.Columns[Col + 1].Visibility = objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 7].Visibility = objReg.PListID1 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
             Col = 14;

@@ -142,6 +142,7 @@ namespace BrlDRO
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
                     oEntity.Imported = Bdl256.fnHelper.ConvertToBool(dr["Imported"]);
                     oEntity.AlfaBetaID = Bdl256.fnHelper.ConvertToInt32(dr["AlfabetaID"]);
+                    oEntity.UpdAlfaBeta = Bdl256.fnHelper.ConvertToBoolean(dr["UpdAlfaBeta"]);
                     oEntity.AMethID = Bdl256.fnHelper.ConvertToInt32(dr["AMethID"]);
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.DosageName = dr["DosageName"].ToString().Trim();
