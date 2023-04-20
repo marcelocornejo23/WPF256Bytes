@@ -26,12 +26,11 @@
                     </DataGrid.Resources>
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="CODIGO" Width="50"/>
-                        <DataGridTextColumn Header="PRODUCTO" Width="646" Binding="{Binding MsgInvalid}"/>                        
-                        <!--<DataGridTextColumn Header="PRODUCTO" Width="270"/>
-                        <DataGridTextColumn Header="LABORATORIO" Width="125"/>
-                        <DataGridTextColumn Header="DROGA" Width="186"/>
-                        <DataGridTextColumn Header="T" Width="20"/>
-                        <DataGridTextColumn Header="UNID" Width="40"/>-->
+                        <DataGridTextColumn Header="PRODUCTO" Width="641" Binding="{Binding MsgInvalid}"/>                        
+                        <DataGridTextColumn Header="LABORATORIO" Visibility="Hidden"/>
+                        <DataGridTextColumn Header="DROGA" Visibility="Hidden"/>
+                        <DataGridTextColumn Header="T"  Visibility="Hidden"/>
+                        <DataGridTextColumn Header="UNID"  Visibility="Hidden"/>
                         <DataGridTextColumn Header="E" 
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                         <cc:dgTemplateColumn Header="COSTO" Width="80">

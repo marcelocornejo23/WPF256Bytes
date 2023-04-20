@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.SymbolStore;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -223,20 +224,20 @@ namespace AppDRO
         #region SetColumns
         private void SetColums(DataGrid dtg)
         {
-            int Col = 2;
+            Col1Width = 270;
+            Col2Width = 125;
+            Col3Width = 186;
+            int Col = 6;
             if (dtg.Name == "dtgParent")
             {
-                Col1Width = 270;
-                Col2Width = 125;
-                Col3Width = 186;
                 dtg.Columns[1].Width = Col1Width;
                 dtg.Columns[2].Width = Col2Width;
                 dtg.Columns[3].Width = Col3Width;
-                Col = 6;
             }
             dtg.Columns[Col + 1].Visibility = objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 7].Visibility = objReg.PListID1 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
             Col = 14;
+            string toto = dtg.Columns[Col + 1].Header.ToString();
             dtg.Columns[Col + 1].Visibility = objReg.PListID2 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
@@ -376,7 +377,7 @@ namespace AppDRO
                         objCurr.L1Price = objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, objCurr.Decimals) -
                             Math.Round((objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, 2)) * objCurr.L1Disc2 / 100, objCurr.Decimals);
                         objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
-                        objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100: 0;
+                        objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
                         if (objReg.ValidPList)
                         {
                             if (objReg.PListID2 > 0)
@@ -386,7 +387,7 @@ namespace AppDRO
                                 objCurr.L2Price = objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, objCurr.Decimals) -
                                     Math.Round((objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, 2)) * objCurr.L2Disc2 / 100, objCurr.Decimals);
                                 objCurr.L2PriceUni = Math.Round(objCurr.L2Price / objCurr.Units, objCurr.Decimals);
-                                objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? (objCurr.L2Price * 100 / objCurr.L2Cost) - 100: 0;
+                                objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? (objCurr.L2Price * 100 / objCurr.L2Cost) - 100 : 0;
                             }
                             if (objReg.PListID3 > 0)
                             {
@@ -670,10 +671,13 @@ namespace AppDRO
                         //dtg.ItemsSource = objReg.Products;
                         //dtg.SelectedIndex = dtgParent.SelectedIndex;
                         SetColums(dtg);
-                        for (int i = 0; i < dgp.Columns.Count; i++)
-                        {
-                            dtg.Columns[i].Width = dgp.Columns[i].Width;
-                        }
+                        double ColWidth = (double)0;
+                        ColWidth += Convert.ToDouble(dtgParent.Columns[1].Width.ToString());
+                        ColWidth += Convert.ToDouble(dtgParent.Columns[2].Width.ToString());
+                        ColWidth += Convert.ToDouble(dtgParent.Columns[3].Width.ToString());
+                        ColWidth += Convert.ToDouble(dtgParent.Columns[4].Width.ToString());
+                        ColWidth += Convert.ToDouble(dtgParent.Columns[5].Width.ToString());
+                        dtg.Columns[1].Width = ColWidth;
                     }
                     catch { }
                 }
