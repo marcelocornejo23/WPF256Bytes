@@ -1056,17 +1056,22 @@ namespace EdlDRO.Ventas
                 string MsgRent = "";
                 string MsgPrec = "";
                 MsgInvalid = "";
-                if (Math.Round(L1UtiPrice, 0) < Math.Round(L1PerUti, 0) || Math.Round(L2UtiPrice, 0) < Math.Round(L2PerUti, 0) ||
-                    Math.Round(L3UtiPrice, 0) < Math.Round(L3PerUti, 0) || Math.Round(L4UtiPrice, 0) < Math.Round(L4PerUti, 0) ||
-                    Math.Round(L5UtiPrice, 0) < Math.Round(L5PerUti, 0))
-                    MsgRent = "RENTABILIDAD INFERIOR";
+                if (L1Cost == 0)
+                    MsgRent = "COSTO CERO";
+                else
+                {
+                    if (Math.Round(L1UtiPrice, 0) < Math.Round(L1PerUti, 0) || Math.Round(L2UtiPrice, 0) < Math.Round(L2PerUti, 0) ||
+                        Math.Round(L3UtiPrice, 0) < Math.Round(L3PerUti, 0) || Math.Round(L4UtiPrice, 0) < Math.Round(L4PerUti, 0) ||
+                        Math.Round(L5UtiPrice, 0) < Math.Round(L5PerUti, 0))
+                        MsgRent = "RENTABILIDAD INFERIOR";
+                }
                 if ((L2ProductID > 0 && L2Price < L1Price) || (L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price)) ||
                     (L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price)) ||
                     (L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price)))
                 {
                     MsgPrec = "PRECIO INFERIOR A LISTA DE MAYOR RENTABILIDAD";
                 }
-                MsgInvalid = MsgRent + (String.IsNullOrEmpty(MsgRent) ? "" : ", ") + MsgPrec;
+                MsgInvalid = MsgRent + (String.IsNullOrEmpty(MsgRent) || String.IsNullOrEmpty(MsgPrec) ? "" : ", ") + MsgPrec;
                 return string.IsNullOrEmpty(MsgInvalid) ? "" : "red";
             }
         }

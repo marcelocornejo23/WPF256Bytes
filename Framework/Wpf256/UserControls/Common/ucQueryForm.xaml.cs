@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing.Text;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -194,12 +196,24 @@ namespace Wpf256
             //la tercer vez me recupera los impuestos
             DataGrid dataGrid = sender as DataGrid;
             //if(!_firstime)
-                QueryShow(dataGrid.SelectedIndex);
+            Edl256.cmBaseINPC item = (Edl256.cmBaseINPC)dataGrid.Items[dataGrid.SelectedIndex];
+            QueryShow(item.Index - 1);
+            //QueryShow(dataGrid.SelectedIndex);
             //_firstime = false;
         }
         private void dtgQuery_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            QueryClose();
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridCell)
+            {
+                QueryClose();
+            }
         }
         private void dtgQuery_PreviewKeyDown(object sender, KeyEventArgs e)
         {

@@ -15,7 +15,9 @@
         <cc:bcDataGrid x:Name="dtgQuery" Grid.Row="0" 
             SelectionChanged="dtgQuery_SelectionChanged"
             MouseDoubleClick="dtgQuery_MouseDoubleClick"   
-            PreviewKeyDown="dtgQuery_PreviewKeyDown" CanUserResizeColumns="True"   
+            PreviewKeyDown="dtgQuery_PreviewKeyDown" 
+            CanUserResizeColumns="True"   
+            CanUserSortColumns="True"
             Style="{DynamicResource DataGridQueryStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Index, StringFormat='{}{0:000;;#}'}"

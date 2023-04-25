@@ -16,7 +16,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ceDataGrid x:Name="dtgProduct" Grid.Row="0" 
-                    Margin="-2,0,0,0"
+                    Margin="-2,0,0,0" 
                     Width="1560" Height="25" IsReadOnly="True" HeadersVisibility="None"
                     HorizontalScrollBarVisibility="Disabled"  FrozenColumnCount="10"
                     Style="{DynamicResource DataGridEditErrorStyle}">
@@ -31,7 +31,7 @@
                         <DataGridTextColumn Header="DROGA" Visibility="Hidden"/>
                         <DataGridTextColumn Header="T"  Visibility="Hidden"/>
                         <DataGridTextColumn Header="UNID"  Visibility="Hidden"/>
-                        <DataGridTextColumn Header="E" 
+                        <DataGridTextColumn Header="E"
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                         <cc:dgTemplateColumn Header="COSTO" Width="80">
                             <DataGridTemplateColumn.CellTemplate>

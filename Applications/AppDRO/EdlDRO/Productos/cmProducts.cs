@@ -786,7 +786,7 @@ namespace EdlDRO
             {
                 _replcost = value; RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
-                if (_htypeid > 1)
+                if (_updalfabeta != null && (bool)_updalfabeta == false)
                 {
                     _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
@@ -794,6 +794,22 @@ namespace EdlDRO
                 }
                 RaisePropertyChanged("PricePUtiCost");
                 RaisePropertyChanged("PricePUtiCostUnit");
+            }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal PAdjPrec
+        {
+            get { return _padjprec; }
+            set
+            {
+                _padjprec = value; RaisePropertyChanged("PAdjPrec");
+                if (_updalfabeta != null && (bool)_updalfabeta == false)
+                {
+                    _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
+                    RaisePropertyChanged("UPrice");
+                    RaisePropertyChanged("UPriceUnit");
+                }
             }
         }
         public decimal PricePUtiCost
@@ -848,22 +864,6 @@ namespace EdlDRO
         {
             get { return _padjcost; }
             set { _padjcost = value; RaisePropertyChanged("PAdjCost"); }
-        }
-
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public decimal PAdjPrec
-        {
-            get { return _padjprec; }
-            set
-            {
-                _padjprec = value; RaisePropertyChanged("PAdjPrec");
-                if (_htypeid > 1)
-                {
-                    _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
-                    RaisePropertyChanged("UPrice");
-                    RaisePropertyChanged("UPriceUnit");
-                }
-            }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
