@@ -54,7 +54,7 @@ Union
 Select a.State,b.CreDate as DocDate,a.Doc,Series=COUNT(a.SerialID),
 	x.ErrorID,Description=x.Name
 	From [snt].[TransacInf] a
-	Left Outer Join [sal].[Devolutions] b On a.DocID=b.DocID
+	Left Outer Join [sal].[DevReceivings] b On a.DocID=b.DocID
 	Left Outer Join [snt].[ErrorTypes] x On [snt].[ufnGetErrorID](a.ErrMsg)=x.ErrorID
 	Where a.Doc='ID' and a.ErrMsg<>'' and a.State In ('','F','G')
 	Group By a.State,b.CreDate,a.Doc,x.ErrorID,x.Name 

@@ -141,6 +141,16 @@ namespace BrlDRO.Ventas
                         item.QtyIng += itep.QtyIng;
                     }
                 }
+                if (objDoc.Detail.Sum(x => x.QtyOrd) == 0)
+                {
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup)
+                    {
+                        foreach (EdlDRO.Ventas.dgDevOrderDetail itep in objDoc.Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID))
+                        {
+                            itep.QtyOrd = itep.UnitItem;
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {

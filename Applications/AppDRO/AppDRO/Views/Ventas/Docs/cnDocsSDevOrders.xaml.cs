@@ -117,7 +117,7 @@ namespace AppDRO
         {
             objDoc.DevLet = objDoc.DocID != 0 || objDoc.DevNum == 0 ? "" : objDoc.DevLet;
             objDoc.DevPto = objDoc.DocID != 0 || objDoc.DevNum == 0 ? 0 : objDoc.DevPto;
-            objDoc.StdID = objDoc.DocID != 0 || 
+            objDoc.StdID = objDoc.DocID != 0 ||
                 objDoc.CreDate != DateTime.ParseExact("20010101", "yyyyMMdd", null) ||
                 objDoc.DevNum != 0 ? objDoc.StdID = "" : objDoc.StdID;
             objDoc.DevDoc = "";
@@ -140,7 +140,10 @@ namespace AppDRO
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            objDoc.SNTCancel = AgentID.oEntity.ExcepDevVtas;
+            if (objDoc.SNTCancel != null && !(bool)objDoc.SNTCancel)
+            {
+                objDoc.SNTCancel = AgentID.oEntity.ExcepDevVtas;
+            }
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
         }
         #endregion

@@ -42,6 +42,7 @@ namespace Bdl256
                 || Environment.UserDomainName.ToUpper() == "WS01" || Environment.UserDomainName.ToUpper() == "WS02"
                 || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
             {
+                string vpn = System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower();
                 if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true"
                     && !String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"]))
                 {
