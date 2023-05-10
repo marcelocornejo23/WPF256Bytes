@@ -24,6 +24,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmRegProductsHosp();
             EdlDRO.cmRegProductsHosp def = new EdlDRO.cmRegProductsHosp();
             Edl256.InpcHelper.ResetProperties(def);
+            def.Pendientes = true;
             def.FilterLab = true;
             def.FilterDro = true;
             _oDefContext = def;

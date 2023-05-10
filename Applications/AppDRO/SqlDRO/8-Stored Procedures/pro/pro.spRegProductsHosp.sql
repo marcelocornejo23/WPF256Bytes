@@ -9,9 +9,12 @@
 As
 Begin
 	Begin Try
+		--PRODUCTOS FACTURADOS EN CLIPPER CODIGOS>70000 Y NO RELACIONADOS EN ERP
 		Select ProdCliID=x.ProductID,ProdCliDesc=x.ProdDesc,
+			Lista=isnull(q.Lis,''),Stock=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=x.LaboratoryID,LabCliName=x.LaboratoryName,
-			DrugCliID=x.DrugID,DrugCliName=x.DrugName,
+			DrugCliID=x.DrugID,
+			DrugCliName=case when x.DrugName='' then w.NOM else x.DrugName end,
 			ProdFoxID=isnull(f.ProductID,0),
 			ProdFoxDesc=rtrim(rtrim(isnull(f.name,''))+' '+rtrim(isnull(f.detail,''))),
 			ProductID=isnull(y.ProductID,0),
@@ -31,20 +34,26 @@ Begin
 		Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=13
 			and z.GroupName='PRODUCTOS' and x.ProductID=z.EntityID
 		Left Outer Join [ERPBosch].[Products].[Products] f On y.ProdFoxID=f.ProductID
+		Left Outer Join [256DBF].[dbf].[prdStoBOS] q On x.ProductID=q.COD
+		Left Outer Join [256DBF].[dbf].[alfMonBos] w On q.Mon=w.COD
 		Where x.r=1 
 			and (@LaboratoryID=0 or x.LaboratoryID=@LaboratoryID)
 			and (@DrugID=0 or x.DrugID=@DrugID)
-			and (@Pendientes=0 or (y.ProdCliID is null or y.ProdFoxID=0))
+			--and (@Pendientes=0 or (y.ProdCliID is null or y.ProdFoxID=0))
+			and (@Pendientes=0 or isnull(y.ProdCliID,0)=0)
 			and (@Relacionados=0 or y.ProductID>0)
 			and (@Nuevos=0 or y.ProductID>=80000)
 			and (@AlfaBeta=0 or y.AlfaBetaID>0)
 			and (@Revision=0 or isnull(y.UnitsCli,1)=0)
 			and (@Discontinued=0 or isnull(y.Discontinued,0)=1)
 		Union
+		--PRODUCTOS EN ERP CODIGO>80000 NO RELACIONADOS CON FACTURADOS EN CLIPPER
 		Select ProdCliID=a.ProdCliID,ProdCliDesc=case when a.ProdCliID=0 
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
+			Lista=isnull(q.Lis,''),Stock=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=a.LaboratoryID,LabCliName=isnull(b.Name,''),
-			DrugCliID=a.DrugID,DrugName=isnull(c.Name,''),
+			DrugCliID=a.DrugID,
+			DrugCliName=case when isnull(c.Name,'')='' then w.NOM else isnull(c.Name,'') end,
 			ProdFoxID=a.ProdFoxID,ProdFoxDesc=case when e.Name is null
 				then rtrim(a.Name)+' '+rtrim(a.Detail) 
 				else rtrim(e.Name)+' '+rtrim(e.Detail) end,
@@ -55,6 +64,9 @@ Begin
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On a.ProdCliID=d.COD
 			Left Outer Join [ERPBosch].[Products].[Products] e On a.ProdFoxID=e.ProductID
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] q On a.ProdCliID=q.COD
+				and a.ProdCliID>0
+			Left Outer Join [256DBF].[dbf].[alfMonBos] w On q.Mon=w.COD
 			Where (a.ProductID>=80000 or a.ProdCliID>80000)
 				and a.ProductID Not In 
 				(Select y.ProductID
@@ -76,7 +88,8 @@ Begin
 			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,e.Detail,
 				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,
-				a.Discontinued,a.HTypeID
+				a.Discontinued,a.HTypeID,
+				q.Lis,q.Sto,q.Rev,q.Rec,q.Dec,q.Dev,w.NOM
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -85,6 +98,8 @@ Begin
 	End Catch
 End
 GO
+
+
 
 Create Or Alter Procedure [pro].[uspGetProductsFox]
 (

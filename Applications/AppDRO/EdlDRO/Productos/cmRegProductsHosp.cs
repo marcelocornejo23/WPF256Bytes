@@ -93,6 +93,8 @@ namespace EdlDRO
         private int _unitsfox;
         private bool _inpricelist;
         private bool _discontinued;
+        private string _lista;
+        private int _stock;
         #endregion
 
         #region Properties
@@ -187,6 +189,16 @@ namespace EdlDRO
                 _discontinued = value; RaisePropertyChanged("Discontinued");
                 RaisePropertyChanged("Flag");
             }
+        }
+        public string Lista
+        {
+            get { return _lista; }
+            set { _lista = value; RaisePropertyChanged("Lista"); }
+        }
+        public int Stock
+        {
+            get { return _stock; }
+            set { _stock = value; RaisePropertyChanged("Stock"); }
         }
         public string Flag
         {

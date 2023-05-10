@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>630</ApplicationRevision>
+    <ApplicationRevision>633</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -686,6 +686,9 @@
     </Compile>
     <Compile Include="Views\Productos\Regs\cnRegsProductsData.xaml.cs">
       <DependentUpon>cnRegsProductsData.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Productos\Regs\znRegsProductsHosp.xaml.cs">
+      <DependentUpon>znRegsProductsHosp.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Productos\Regs\cnRegsProductsHosp.xaml.cs">
       <DependentUpon>cnRegsProductsHosp.xaml</DependentUpon>
@@ -1499,6 +1502,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Productos\Regs\cnRegsProductsData.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Regs\znRegsProductsHosp.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

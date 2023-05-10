@@ -38,6 +38,8 @@ namespace BrlDRO
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
+                    oEntity.Stock = Bdl256.fnHelper.ConvertToInt32(dr["Stock"]);
+                    oEntity.Lista = dr["Lista"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProdCliDesc));

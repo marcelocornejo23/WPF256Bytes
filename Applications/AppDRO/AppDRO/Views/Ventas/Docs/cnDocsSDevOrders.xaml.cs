@@ -140,7 +140,7 @@ namespace AppDRO
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (objDoc.SNTCancel != null && !(bool)objDoc.SNTCancel)
+            if ((objDoc.SNTCancel != null && !(bool)objDoc.SNTCancel) || AgentID.oEntity.ExcepDevVtas)
             {
                 objDoc.SNTCancel = AgentID.oEntity.ExcepDevVtas;
             }
