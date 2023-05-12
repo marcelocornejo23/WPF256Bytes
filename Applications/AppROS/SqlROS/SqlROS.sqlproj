@@ -73,7 +73,6 @@
     <Folder Include="z-Deploy" />
     <Folder Include="z-Deploy\00-Wpf256" />
     <Folder Include="z-Deploy\01-AppWPF" />
-    <Folder Include="z-Deploy\00-dbo\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
