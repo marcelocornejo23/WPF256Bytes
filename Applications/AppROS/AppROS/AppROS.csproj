@@ -57,17 +57,29 @@
     <ApplicationIcon>rojo.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AppWPF">
+      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\AppWPF.exe</HintPath>
+    </Reference>
     <Reference Include="Bdl256">
       <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Bdl256.dll</HintPath>
     </Reference>
     <Reference Include="Brl256">
       <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Brl256.dll</HintPath>
     </Reference>
+    <Reference Include="BrlWPF">
+      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\BrlWPF.dll</HintPath>
+    </Reference>
     <Reference Include="Dal256">
       <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Dal256.dll</HintPath>
     </Reference>
+    <Reference Include="DalWPF">
+      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\DalWPF.dll</HintPath>
+    </Reference>
     <Reference Include="Edl256">
       <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Edl256.dll</HintPath>
+    </Reference>
+    <Reference Include="EdlWPF">
+      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\EdlWPF.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />

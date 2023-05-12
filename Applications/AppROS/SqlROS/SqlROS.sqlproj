@@ -71,28 +71,17 @@
     <Folder Include="8-Stored Procedures" />
     <Folder Include="9-Data" />
     <Folder Include="z-Deploy" />
-    <Folder Include="z-Deploy\00-dbo" />
+    <Folder Include="z-Deploy\00-Wpf256" />
+    <Folder Include="z-Deploy\01-AppWPF" />
+    <Folder Include="z-Deploy\00-dbo\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="z-Deploy\00-dbo\256ROS-07-sp.sql" />
-    <None Include="z-Deploy\00-dbo\256ROS-08-tt.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="z-Deploy\00-dbo\256ROS-01-db.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\00-dbo\256ROS-02-df.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\00-dbo\256ROS-03-tb.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\00-dbo\256ROS-04-tb.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\00-dbo\256ROS-05-tr.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-Deploy\00-dbo\256ROS-06-vi.sql" />
+    <Build Include="z-Deploy\00-dbo\256ROS-07-fn.sql" />
+    <Build Include="z-Deploy\00-dbo\256ROS-08-sp.sql" />
+    <Build Include="z-Deploy\00-dbo\256ROS-09-tt.sql" />
+    <Build Include="z-Deploy\00-dbo\256ROS-10-dt.sql" />
   </ItemGroup>
 </Project>
