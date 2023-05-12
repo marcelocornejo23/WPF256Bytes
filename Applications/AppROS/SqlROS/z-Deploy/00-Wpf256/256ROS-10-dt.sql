@@ -1,4 +1,11 @@
-﻿Delete From [dbo].[AssemblyMenu]
+﻿Delete From dbo.Parameters
+If @@ROWCOUNT>0
+	DBCC CHECKIDENT ([dbo.Parameters], reseed, 0)
+GO
+Insert Into dbo.Parameters (SRVFileName,SRVFilePath) values ('','')
+GO
+
+Delete From [dbo].[AssemblyMenu]
 Delete From [dbo].[PadMenu]
 Delete From [dbo].[Menu]
 GO

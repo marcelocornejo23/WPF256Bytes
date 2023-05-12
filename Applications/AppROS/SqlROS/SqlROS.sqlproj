@@ -76,16 +76,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
+    <None Include="z-Deploy\01-AppWPF\256ROS-11-vi.sql" />
+    <None Include="z-Deploy\01-AppWPF\256ROS-12-sp.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-03-tb.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-04-tb.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-05-tr.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-06-vi.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-07-fn.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-08-sp.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-09-tt.sql" />
-    <Build Include="z-Deploy\00-Wpf256\256ROS-10-dt.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-03-tb.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-04-tb.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-05-tr.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-06-vi.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-07-fn.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-08-sp.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-09-tt.sql" />
+    <None Include="z-Deploy\00-Wpf256\256ROS-10-dt.sql" />
   </ItemGroup>
 </Project>
