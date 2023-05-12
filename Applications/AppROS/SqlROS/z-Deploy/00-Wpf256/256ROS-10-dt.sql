@@ -39,7 +39,7 @@ Insert Into [dbo].[Menu]
 	Values (1,2,'Usuarios Grupos','AppWPF','ucCrud','cnCrudUserGroups','UserGroup')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (1,3,'Usuarios Perfiles','AppWPF','ucCrud','cnCrudProfiles','UserProfile')
+	Values (1,3,'Usuarios Perfiles','AppWPF','ucCrud','cnCrudUserProfiles','UserProfile')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (1,4,'Usuarios Niveles','AppWPF','ucCrud','cnCrudUserLevels','UserLevel')
@@ -51,40 +51,42 @@ Insert Into [dbo].[Menu]
 	Values (1,6,'Permisos Usuarios','AppWPF','ucRegs','cnRegsPermissions','KeyAccess')	
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (1,7,'Accesos Directos','AppWPF','ucRegs','cnRegsMenuUsers','Menu')
-Insert Into [dbo].[Menu]	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (1,8,'Combinacion de Teclas','AppWPF','ucRegs','cnRegsKeyBindings','Keyboard')
-Insert Into [dbo].[Menu]	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (1,9,'Reporte de Usuarios','AppWPF','ucReps','cnRepsUsers','Report')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (1,10,'Reporte de Permisos','AppWPF','ucReps','cnRepsPermissions','Report')	
+
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,11,'Computadoras','AppWPF','ucCrud','cnCrudComputers','Computer1','Impresoras')
+	Values (1,11,'Registro de Computadoras','AppWPF','ucRegs','cnRegsComputers','Gear','Computadoras')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,12,'Servidores de Impresion','AppWPF','ucCrud','cnCrudPrintServers','CPU','Impresoras')
+	Values (1,12,'Computadoras','AppWPF','ucCrud','cnCrudComputers','Computer1','Computadoras')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,13,'Impresoras','AppWPF','ucCrud','cnCrudPrinters','Printer','Impresoras')
+	Values (1,13,'Reporte de Computadoras','AppWPF','ucReps','cnRepsComputers','Report','Computadoras')
+
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,14,'Formularios','AppWPF','ucCrud','cnCrudPrintForms','Document','Impresoras')
+	Values (1,21,'Registro de Impresoras','AppWPF','ucRegs','cnRegsPrinters','Gear','Impresoras')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,15,'Tamaños de Papel','AppWPF','ucCrud','cnCrudPaperSizes','Crud','Impresoras')
+	Values (1,22,'Servidores de Impresion','AppWPF','ucCrud','cnCrudPrintServers','CPU','Impresoras')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,16,'Tipos de Papel','AppWPF','ucCrud','cnCrudPaperTypes','Crud','Impresoras')
+	Values (1,23,'Impresoras','AppWPF','ucCrud','cnCrudPrinters','Printer','Impresoras')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,17,'Reporte de Computadoras','AppWPF','ucReps','cnRepsComputers','Report','Impresoras')
+	Values (1,24,'Formularios','AppWPF','ucCrud','cnCrudPrintForms','Document','Impresoras')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (1,18,'Reporte de Impresoras','AppWPF','ucReps','cnRepsPrinters','Report','Impresoras')
+	Values (1,25,'Tamaños de Papel','AppWPF','ucCrud','cnCrudPaperSizes','Crud','Impresoras')
+Insert Into [dbo].[Menu]	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (1,26,'Tipos de Papel','AppWPF','ucCrud','cnCrudPaperTypes','Crud','Impresoras')
+Insert Into [dbo].[Menu]	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (1,27,'Reporte de Impresoras','AppWPF','ucReps','cnRepsPrinters','Report','Impresoras')
 
 
 Insert Into [dbo].[Menu]	
@@ -104,7 +106,7 @@ Insert Into [dbo].[Menu]
 	Values (2,5,'Temas','AppWPF','ucCrud','cnCrudThemes','Film')
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
-	Values (2,6,'Filtro de Accesos','AppWPF','ucRegs','cnRegsAccessFilter','KeyAccess')	
+	Values (2,6,'Filtro de Accesos','AppWPF','ucRegs','cnRegsAccessFilters','KeyAccess')	
 Insert Into [dbo].[Menu]	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (2,7,'Reporte Menu','AppWPF','ucReps','cnRepsMenu','Report')
@@ -351,6 +353,8 @@ GO
 
 Select * From [dbo].[Themes]
 Select * From [dbo].[Users]
+Select * From [dbo].[Menu]
 GO
+
 
 
