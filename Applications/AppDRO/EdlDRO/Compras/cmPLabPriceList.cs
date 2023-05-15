@@ -157,6 +157,7 @@ namespace EdlDRO
         private int _plistid;
         private string _plistname;
         private string _formula;
+        private string _note;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int LListID
@@ -231,6 +232,11 @@ namespace EdlDRO
         {
             get { return _formula; }
             set { _formula = value; RaisePropertyChanged("Formula"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
     }
     #endregion

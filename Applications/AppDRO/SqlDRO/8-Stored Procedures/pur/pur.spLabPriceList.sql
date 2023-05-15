@@ -136,11 +136,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[LabPriceList]
-				(Name,Active,ProcFile,LaboratoryID,LTypeID,PListID,Formula,CreUser)
-				Select Name,Active,ProcFile,LaboratoryID,LTypeID,PListID,Formula,@UserLog
+				(Name,Active,ProcFile,LaboratoryID,LTypeID,PListID,Formula,Note,CreUser)
+				Select Name,Active,ProcFile,LaboratoryID,LTypeID,PListID,Formula,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,ProcFile bit,
-						LaboratoryID int,LTypeID int,PListID int,Formula varchar(250))
+						LaboratoryID int,LTypeID int,PListID int,
+						Formula varchar(250),Note varchar(250))
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -181,12 +182,14 @@ Begin
 				Set Name=x.Name,Active=x.Active,ProcFile=x.ProcFile,
 					LaboratoryID=x.LaboratoryID,Formula=x.Formula,
 					PListID=x.PListID,LTypeID=x.LTypeID,
+					Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[LabPriceList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (LListID int,Name char(30),Active bit,
 						ProcFile bit,LaboratoryID int,
-						LTypeID int,PListID int,Formula varchar(250)) x
+						LTypeID int,PListID int,
+						Formula varchar(250),Note varchar(250)) x
 				Where a.LListID=x.LListID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select LListID 
@@ -204,6 +207,34 @@ Begin
 		Declare @ErrorID int,@RaisError bit=1
 		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [pur].[uspGetCrudLabPriceList] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Set @Source='[pur].[vLabPriceList]'
+		Set @Columns='LListID,name,active,enabled,procfile,formula,note,
+			laboratoryid,laboratoryname,ltypeid,ltypename,plistid,plistname,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -278,30 +309,3 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspGetCrudLabPriceList] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[pur].[vLabPriceList]'
-		Set @Columns='LListID,name,active,enabled,procfile,formula,
-			laboratoryid,laboratoryname,ltypeid,ltypename,plistid,plistname,
-			upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO

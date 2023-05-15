@@ -157,8 +157,7 @@ Update [stt].[ProdClips]
 	(Select productid,laboratoryid,drugid
 		From sal.InvDesProds
 		Group By productid,laboratoryid,drugid) z
-	Where y.ProductID=z.ProductID and
-		(y.LaboratoryID=0 or y.DrugID=0)
+	Where y.ProductID=z.ProductID
 GO
 
 Create Or Alter Procedure [stt].[uspGetProdClips]

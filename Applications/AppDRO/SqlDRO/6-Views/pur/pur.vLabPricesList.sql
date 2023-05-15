@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [pur].[vLabPriceList]
 As
-Select a.LListID,a.Name,a.Active,a.Enabled,a.ProcFile,a.Formula,
+Select a.LListID,a.Name,a.Active,a.Enabled,a.ProcFile,a.Formula,a.Note,
 	a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
 	a.LaboratoryID,LaboratoryName=ISNULL(b.Name,''),
 	a.LTypeID,LTypeName=ISNULL(c.Name,''),

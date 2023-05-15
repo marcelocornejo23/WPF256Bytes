@@ -87,7 +87,7 @@ namespace Wpf256
             ucFlyout.panType = panType;
             ucFlyout.panDurationSecs = panDurationSecs;
             ucFlyout.borBorderBrush = panBorderBrush;
-            switch(panType)
+            switch (panType)
             {
                 case "T":
                     ucFlyout.VerticalAlignment = VerticalAlignment.Top;
@@ -111,13 +111,13 @@ namespace Wpf256
                     break;
             }
             Grid grd = ucFlyout.Template.FindName("grdPanel", ucFlyout) as Grid;
-            if (grd != null & panUserControl!="")
+            if (grd != null & panUserControl != "")
             {
                 Type ctrl = Type.GetType(panUserControl);
                 if (ctrl != null)
                 {
                     UserControl uc = (UserControl)Activator.CreateInstance(ctrl);
-                    if(uc!=null)
+                    if (uc != null)
                         grd.Children.Add(uc);
                 }
             }

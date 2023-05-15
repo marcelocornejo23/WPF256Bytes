@@ -15,6 +15,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
@@ -87,7 +88,11 @@
                     Style="{DynamicResource LbvTextBoxStyle}"/>
             </Grid>
         </Grid>
-        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1" 
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
+            valBinding="true" lblWidth="70"
+            cntMargin="10,0,10,0" valWidth="645"
+            Style="{DynamicResource genNoteStyle}"/>
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" 
             CanUserAddRows="False" CanUserSortColumns="False" CanUserDeleteRows="False"
             Width="720" Height="380" Margin="10,5,10,10" 
             MouseDoubleClick="dtgParent_MouseDoubleClick"

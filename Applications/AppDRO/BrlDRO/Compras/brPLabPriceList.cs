@@ -180,6 +180,7 @@ namespace BrlDRO
                     oEntity.PListName = dr["PListName"].ToString().Trim();
                     oEntity.LTypeID = Bdl256.fnHelper.ConvertToInt32(dr["LTypeID"]);
                     oEntity.LTypeName = dr["LTypeName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Formula = dr["Formula"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);

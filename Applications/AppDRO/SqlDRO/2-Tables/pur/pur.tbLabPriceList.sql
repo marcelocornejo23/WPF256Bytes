@@ -121,6 +121,7 @@ CREATE TABLE [pur].[LabPriceList](
 	[Active] [dbo].[Active],
 	[ProcFile] [dbo].[Active],
 	[Formula] [varchar](250) Default(''),
+	[Note] [gen].[Note],
 	[Enabled] [bit] NOT NULL default (1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
