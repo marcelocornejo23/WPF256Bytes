@@ -7,10 +7,13 @@
 	@UserLog varchar(20)
 )
 As
+--EXEC [pro].[uspGetProductsCli] 0,0,1,0,0,0,0,0,'MC'
 Begin
 	Begin Try
 		--PRODUCTOS FACTURADOS EN CLIPPER CODIGOS>70000 Y NO RELACIONADOS EN ERP
 		Select ProdCliID=x.ProductID,ProdCliDesc=x.ProdDesc,
+			CodBarras=isnull(q.Bar,''),
+			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
 			Lista=isnull(q.Lis,''),Stock=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=x.LaboratoryID,LabCliName=x.LaboratoryName,
 			DrugCliID=x.DrugID,
@@ -50,6 +53,8 @@ Begin
 		--PRODUCTOS EN ERP CODIGO>80000 NO RELACIONADOS CON FACTURADOS EN CLIPPER
 		Select ProdCliID=a.ProdCliID,ProdCliDesc=case when a.ProdCliID=0 
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
+			CodBarras=isnull(q.Bar,''),
+			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
 			Lista=isnull(q.Lis,''),Stock=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=a.LaboratoryID,LabCliName=isnull(b.Name,''),
 			DrugCliID=a.DrugID,
@@ -88,7 +93,7 @@ Begin
 			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,e.Detail,
 				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,
-				a.Discontinued,a.HTypeID,
+				a.Discontinued,a.HTypeID,q.bar,q.tro,
 				q.Lis,q.Sto,q.Rev,q.Rec,q.Dec,q.Dev,w.NOM
 	End Try
 	Begin Catch
@@ -98,8 +103,6 @@ Begin
 	End Catch
 End
 GO
-
-
 
 Create Or Alter Procedure [pro].[uspGetProductsFox]
 (
@@ -172,7 +175,8 @@ Begin
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
 				a.BarCode,a.Troquel,a.Gtin,
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-				a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID
+				a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
+				a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -189,7 +193,8 @@ Begin
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-						a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID
+						a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
+						a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -203,7 +208,8 @@ Begin
 							a.DrugID,DrugName=isnull(c.name,''),a.Active,
 							a.BarCode,a.Troquel,a.Gtin,
 							a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-							a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID
+							a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
+							a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

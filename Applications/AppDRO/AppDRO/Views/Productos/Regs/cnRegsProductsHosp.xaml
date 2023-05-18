@@ -80,7 +80,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1136" Height="560" CanUserDeleteRows="False"
+                Width="1236" Height="560" CanUserDeleteRows="False"
                 CanUserResizeColumns="True" CanUserAddRows="False"
                 CanUserSortColumns="True"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
@@ -149,6 +149,9 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding CodBarras}" 
+                        Header="COD.BARRAS" Width="100" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                    
                     
                    
                     <cc:dgTemplateColumn Header="PRODUCTO HOSPITALARIO" Width="300">
@@ -162,7 +165,7 @@
                                 <dro:dgCboProductsHos x:Name="cbo" 
                                    cboParentName="ProductName,Detail"
                                    cboAllowInactiveEditAction="True" 
-                                   Style="{DynamicResource prodgProductStyle}"/>
+                                   Style="{DynamicResource prodgProductHospStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
@@ -186,15 +189,15 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
-                valWidth="60" cntMargin="930,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1030,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyHos" 
-                valWidth="60" cntMargin="990,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1090,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
-                valWidth="60" cntMargin="1050,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1150,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>

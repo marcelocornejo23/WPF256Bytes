@@ -92,8 +92,8 @@ namespace EdlDRO
         private string _prodfoxdesc;
         private int _unitsfox;
         private bool _inpricelist;
-        private bool _discontinued;
         private string _lista;
+        private string _codbarras;
         private int _stock;
         #endregion
 
@@ -181,19 +181,15 @@ namespace EdlDRO
             get { return _inpricelist; }
             set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
         }
-        public bool Discontinued
-        {
-            get { return _discontinued; }
-            set
-            {
-                _discontinued = value; RaisePropertyChanged("Discontinued");
-                RaisePropertyChanged("Flag");
-            }
-        }
         public string Lista
         {
             get { return _lista; }
             set { _lista = value; RaisePropertyChanged("Lista"); }
+        }
+        public string CodBarras
+        {
+            get { return _codbarras; }
+            set { _codbarras = value; RaisePropertyChanged("CodBarras"); }
         }
         public int Stock
         {

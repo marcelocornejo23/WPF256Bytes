@@ -40,6 +40,8 @@ namespace BrlDRO
                     oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
                     oEntity.Stock = Bdl256.fnHelper.ConvertToInt32(dr["Stock"]);
                     oEntity.Lista = dr["Lista"].ToString().Trim();
+                    oEntity.CodBarras = dr["CodBarras"].ToString().Trim();
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProdCliDesc));
@@ -115,7 +117,11 @@ namespace BrlDRO
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.AlfDate = Bdl256.fnHelper.ConvertToDateTime(dr["AlfDate"]);
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

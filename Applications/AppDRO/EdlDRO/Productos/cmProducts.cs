@@ -143,6 +143,9 @@ namespace EdlDRO
         public int UnitPack { get; set; }
         public int Units { get; set; }
         public string Power { get; set; }
+        public DateTime AlfDate { get; set; }
+        public DateTime CreDate { get; set; }
+        public string CreUser { get; set; }
         public string Flag
         {
             get
@@ -1499,6 +1502,7 @@ namespace EdlDRO
         private bool _sntinf;
         private bool _serialized;
         private bool _labelled;
+        private bool _discontinued;
         private int _laboratoryid;
         private string _laboratoryname;
         private int _drugid;
@@ -1686,6 +1690,14 @@ namespace EdlDRO
                 RaisePropertyChanged("LabLet");
             }
         }
+        public bool Discontinued
+        {
+            get { return _discontinued; }
+            set
+            {
+                _discontinued = value; RaisePropertyChanged("Discontinued");
+            }
+        }
         public string LabLet
         {
             get
@@ -1811,21 +1823,26 @@ namespace EdlDRO
             get
             {
                 string RetVal = "";
-                switch (_ctempid)
+                if (!_discontinued)
+                    RetVal = "X";
+                else
                 {
-                    case 1:
-                        RetVal = "";
-                        break;
-                    case 2:
-                        RetVal = "F";
-                        break;
-                    case 3:
-                        RetVal = "C";
-                        break;
-                    default:
-                        if (!String.IsNullOrEmpty(_ctempname))
-                            RetVal = _ctempname.Substring(0, 1);
-                        break;
+                    switch (_ctempid)
+                    {
+                        case 1:
+                            RetVal = "";
+                            break;
+                        case 2:
+                            RetVal = "F";
+                            break;
+                        case 3:
+                            RetVal = "C";
+                            break;
+                        default:
+                            if (!String.IsNullOrEmpty(_ctempname))
+                                RetVal = _ctempname.Substring(0, 1);
+                            break;
+                    }
                 }
                 return RetVal;
             }
