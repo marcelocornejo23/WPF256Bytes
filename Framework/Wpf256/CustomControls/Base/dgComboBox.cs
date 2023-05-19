@@ -191,6 +191,13 @@ namespace Wpf256.CustomControls
             get { return (bool)GetValue(cboSelectFirsItemProperty); }
             set { SetValue(cboSelectFirsItemProperty, value); }
         }
+        public static DependencyProperty cboLoadAllProperty =
+            DependencyProperty.Register("cboLoadAll", typeof(bool), typeof(dgComboBox), new PropertyMetadata(false));
+        public bool cboLoadAll
+        {
+            get { return (bool)GetValue(cboLoadAllProperty); }
+            set { SetValue(cboLoadAllProperty, value); }
+        }
         #endregion
 
         #region Fields
@@ -917,7 +924,10 @@ namespace Wpf256.CustomControls
                                     //POR LO TANTO SE ACTUALIZA PARA MOSTRAR LOS 30 PROXIMOS ITEMS POSIBLE
                                     //SINO QUE TAMBIEN PARA DEJAR LA LISTA VACIA SI EL NUEVO CARACTER HACE QUE
                                     //QUE EL TEXTO INGRESADO NO ESTE CONTENIDO EN LA BUSQUEDA
-                                    LoadItems(_oItems.Where(x => x.Name.ToLower().StartsWith(value.ToLower().TrimEnd())).ToList(), true);
+                                    if (cboLoadAll)
+                                        LoadItems(_oItems, true);
+                                    else
+                                        LoadItems(_oItems.Where(x => x.Name.ToLower().StartsWith(value.ToLower().TrimEnd())).ToList(), true);
                                 }
                             }
                         }
