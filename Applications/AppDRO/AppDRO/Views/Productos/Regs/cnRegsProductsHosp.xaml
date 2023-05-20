@@ -116,15 +116,18 @@
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Lista}" 
                         Header="LIS" Width="30" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
-                    <cc:dgTemplateColumn Header="STOCK" Width="50"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding Stock}" 
+                        Header="STOCK" Width="50" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <!--<cc:dgTemplateColumn Header="STOCK" Width="50"
                         CellStyle="{DynamicResource DataGridTabNotAlignToRightCellStyle}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Stock, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>                    
+                    </cc:dgTemplateColumn>-->                    
                     <DataGridTextColumn Binding="{Binding LabCliName}" 
                         Header="LABORATORIO" Width="130" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

@@ -95,7 +95,7 @@ Begin
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,InfDays,
 			StockMin,AllowChg,QuoteReq,InPriceList,Discount1,Discount2,
 			InfNote,InfUser,InfDate,Revision,RevUser,RevDate,
-			ProdCliID,ProdFoxID,UnitsCli,UnitsFox,UpdAlfaBeta,
+			ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,UpdAlfaBeta,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -144,7 +144,7 @@ Begin
 					InPriceList,Discount1,Discount2,
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					Revision,RevUser,RevDate,UpdAlfaBeta,
-					ProdCliID,ProdFoxID,UnitsCli,UnitsFox,CreUser)
+					ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,CreUser)
 				Select Name,Detail,UnitName,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
@@ -162,7 +162,7 @@ Begin
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					Revision,RevUser=case when Revision=1 then @UserLog else '' end,
 					RevDate=case when Revision=1 then getdate() else null end,
-					UpdAlfaBeta,ProdCliID,ProdFoxID,UnitsCli,UnitsFox,@UserLog
+					UpdAlfaBeta,ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -179,7 +179,7 @@ Begin
 						PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						AverageCost money,Discontinued bit,TempLack bit,
 						Labelled bit,Serialized bit,Imported bit,ExpMinMonth int,
-						ProdCliID int,ProdFoxID int,UnitsCli int,UnitsFox int,
+						ProdCliID int,ProdFoxID int,ProdNueID int,UnitsCli int,UnitsFox int,UnitsNue int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
@@ -251,8 +251,8 @@ Begin
 					Revision=x.Revision,UpdAlfaBeta=x.UpdAlfaBeta,
 					RevUser=case when x.Revision=1 and a.Revision=0 then @UserLog else '' end,
 					RevDate=case when x.Revision=1 and a.Revision=0 then getdate() else null end,
-					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
-					UnitsCli=x.UnitsCli,UnitsFox=x.UnitsFox,
+					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,ProdNueID=x.ProdNueID,
+					UnitsCli=x.UnitsCli,UnitsFox=x.UnitsFox,UnitsNue=x.UnitsNue,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
 				    OpenXml (@iDoc,@XmlPath,2) 
@@ -268,7 +268,7 @@ Begin
 						DisposicionID int,SNTInf bit,IvaTasaID int,
 						PriceList bit,PPrice money,PPriceDate date,
 						UPrice money,UPriceDate date,
-						ProdCliID int,ProdFoxID int,UnitsCli int,UnitsFox int,
+						ProdCliID int,ProdFoxID int,ProdNueID int,UnitsCli int,UnitsFox int,UnitsNue int,
 						LastCost money,LastCostDate date,ExpMinMonth int,HTypeID int,
 						ReplCost money,ReplCostDate date,PAdjCost decimal(19,7),
 						PAdjPrec decimal(19,7),PUtiCost smallmoney,

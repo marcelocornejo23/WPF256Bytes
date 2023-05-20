@@ -349,8 +349,8 @@
                 txtStringFormatEnabled="######" 
                 txtStringFormatDisabled="000000;;######"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="19" x:Name="ProdFoxID" 
-                Key="Codigo FoxPro:" valBinding="true"
+            <cc:ccLblTextBox Grid.Row="19" x:Name="ProdNueID" 
+                Key="Codigo Nuevo:" valBinding="true"
                 valWidth="50" txtMaxLength="6" 
                 cntMargin="150,0,10,0" 
                 txtStringFormatEnabled="######" 
@@ -360,8 +360,8 @@
                 Key="Unidades Clipper:" lblWidth="100"
                 valBinding="true"
                 Style="{DynamicResource proUnitsStyle}"/>
-            <cc:ccLblTextBox Grid.Row="20" x:Name="UnitsFox" 
-                Key="Unidades FoxPro:" lblWidth="100"
+            <cc:ccLblTextBox Grid.Row="20" x:Name="UnitsNue" 
+                Key="Unidades Nuevo:" lblWidth="100"
                 valBinding="true"
                 cntMargin="165,0,10,0"
                 Style="{DynamicResource proUnitsStyle}"/>

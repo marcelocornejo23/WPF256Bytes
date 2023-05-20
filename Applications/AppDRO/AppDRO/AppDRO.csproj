@@ -687,6 +687,9 @@
     <Compile Include="Views\Productos\Regs\cnRegsProductsData.xaml.cs">
       <DependentUpon>cnRegsProductsData.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Productos\Regs\cnRegsProduct90000.xaml.cs">
+      <DependentUpon>cnRegsProduct90000.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Productos\Regs\znRegsProductsHosp.xaml.cs">
       <DependentUpon>znRegsProductsHosp.xaml</DependentUpon>
     </Compile>
@@ -1502,6 +1505,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Productos\Regs\cnRegsProductsData.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Regs\cnRegsProduct90000.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

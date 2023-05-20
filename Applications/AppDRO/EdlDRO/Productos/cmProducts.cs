@@ -354,8 +354,10 @@ namespace EdlDRO
         private decimal _discount2;
         private int _prodcliid;
         private int _prodfoxid;
+        private int _prodnueid;
         private int _unitscli;
         private int _unitsfox;
+        private int _unitsnue;
         #endregion
 
         #region Properties
@@ -1036,6 +1038,12 @@ namespace EdlDRO
             set { _prodfoxid = value; RaisePropertyChanged("ProdFoxID"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
+        public int ProdNueID
+        {
+            get { return _prodnueid; }
+            set { _prodnueid = value; RaisePropertyChanged("ProdNueID"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int UnitsCli
         {
             get { return _unitscli; }
@@ -1046,6 +1054,12 @@ namespace EdlDRO
         {
             get { return _unitsfox; }
             set { _unitsfox = value; RaisePropertyChanged("UnitsFox"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int UnitsNue
+        {
+            get { return _unitsnue; }
+            set { _unitsnue = value; RaisePropertyChanged("UnitsNue"); }
         }
         #endregion
     }
