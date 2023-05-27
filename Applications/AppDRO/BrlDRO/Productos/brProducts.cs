@@ -220,6 +220,7 @@ namespace BrlDRO
         #region GetProductStockDetail
         public void GetProductStockDetail(Edl256.FullObservableCollection<EdlDRO.dgProductStockDetail> oCollection, string UserLog)
         {
+            oCollection.Clear();
             DalDRO.daProducts oDal = new DalDRO.daProducts();
             try
             {
@@ -248,6 +249,7 @@ namespace BrlDRO
         #region GetProductStock
         public void GetProductStock(Edl256.FullObservableCollection<EdlDRO.dgProductSto> oCollection, int ProductID, string UserLog)
         {
+            oCollection.Clear();
             DalDRO.daProducts oDal = new DalDRO.daProducts();
             try
             {
@@ -298,6 +300,7 @@ namespace BrlDRO
         #region GetProductCosts
         public void GetProductCosts(Edl256.FullObservableCollection<EdlDRO.dgProductCos> oCollection, int ProductID, string UserLog)
         {
+            oCollection.Clear();
             DalDRO.daProducts oDal = new DalDRO.daProducts();
             try
             {
@@ -334,6 +337,7 @@ namespace BrlDRO
         #region GetProductPrice
         public void GetProductPrice(Edl256.FullObservableCollection<EdlDRO.dgProductPre> oCollection, int AlfaBetaID, string UserLog)
         {
+            oCollection.Clear();
             DalDRO.daProducts oDal = new DalDRO.daProducts();
             try
             {
