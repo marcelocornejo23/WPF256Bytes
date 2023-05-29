@@ -7,6 +7,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppROS", "AppROS\AppROS.csp
 EndProject
 Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlROS", "SqlROS\SqlROS.sqlproj", "{D2FCDAB2-14E5-4B3B-AC04-607314864885}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlROS", "EdlROS\EdlROS.csproj", "{A797663D-749D-4B80-B4AE-2E024326B25A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalROS", "DalROS\DalROS.csproj", "{93E7AED3-EFDA-40AE-8A10-6D56358DB0D5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlROS", "BrlROS\BrlROS.csproj", "{BBB86E7C-89BE-41FC-864D-A3D94EC28FF4}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,6 +29,18 @@ Global
 		{D2FCDAB2-14E5-4B3B-AC04-607314864885}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D2FCDAB2-14E5-4B3B-AC04-607314864885}.Release|Any CPU.Build.0 = Release|Any CPU
 		{D2FCDAB2-14E5-4B3B-AC04-607314864885}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{A797663D-749D-4B80-B4AE-2E024326B25A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A797663D-749D-4B80-B4AE-2E024326B25A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A797663D-749D-4B80-B4AE-2E024326B25A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A797663D-749D-4B80-B4AE-2E024326B25A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{93E7AED3-EFDA-40AE-8A10-6D56358DB0D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93E7AED3-EFDA-40AE-8A10-6D56358DB0D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93E7AED3-EFDA-40AE-8A10-6D56358DB0D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{93E7AED3-EFDA-40AE-8A10-6D56358DB0D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BBB86E7C-89BE-41FC-864D-A3D94EC28FF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BBB86E7C-89BE-41FC-864D-A3D94EC28FF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BBB86E7C-89BE-41FC-864D-A3D94EC28FF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BBB86E7C-89BE-41FC-864D-A3D94EC28FF4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -31,7 +49,7 @@ Global
 		SolutionGuid = {B8911438-EF8A-4984-82EA-3233EBE73E30}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 3
+		SccNumberOfProjects = 6
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -41,5 +59,14 @@ Global
 		SccProjectUniqueName2 = SqlROS\\SqlROS.sqlproj
 		SccProjectName2 = SqlROS
 		SccLocalPath2 = SqlROS
+		SccProjectUniqueName3 = EdlROS\\EdlROS.csproj
+		SccProjectName3 = EdlROS
+		SccLocalPath3 = EdlROS
+		SccProjectUniqueName4 = DalROS\\DalROS.csproj
+		SccProjectName4 = DalROS
+		SccLocalPath4 = DalROS
+		SccProjectUniqueName5 = BrlROS\\BrlROS.csproj
+		SccProjectName5 = BrlROS
+		SccLocalPath5 = BrlROS
 	EndGlobalSection
 EndGlobal

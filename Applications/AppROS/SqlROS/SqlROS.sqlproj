@@ -73,11 +73,13 @@
     <Folder Include="z-Deploy" />
     <Folder Include="z-Deploy\00-Wpf256" />
     <Folder Include="z-Deploy\01-AppWPF" />
+    <Folder Include="z-Deploy\02-AppRos" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
     <None Include="z-Deploy\01-AppWPF\256ROS-11-vi.sql" />
     <None Include="z-Deploy\01-AppWPF\256ROS-12-sp.sql" />
+    <None Include="z-Deploy\02-AppRos\256ROS-21-Menu.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />

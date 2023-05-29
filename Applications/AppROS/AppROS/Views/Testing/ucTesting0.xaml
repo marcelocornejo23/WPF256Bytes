@@ -1,0 +1,36 @@
+﻿<ui:bcChildWindow  x:Class="AppROS.ucTesting0"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
+    xmlns:my="clr-namespace:AppROS"             
+    mc:Ignorable="d">
+
+    <Grid Name="GridParent" Background="{DynamicResource UserControlBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Button Grid.Row="1" x:Name="btnTest" Margin="100,10,0,10"
+            Width="90" Height="20" Content="Testing" 
+            Click="btnTesting_Click" />
+    </Grid>
+</ui:bcChildWindow>
