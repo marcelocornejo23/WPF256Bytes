@@ -79,6 +79,7 @@ namespace AppROS
                 xml = xml.Replace("<?xml version=\"1.0\" encoding=\"utf-16\"?>", "");
                 Msg= xml;   
                 MessageBox.Show(Msg);
+
             }
             catch (Exception ex)
             {
