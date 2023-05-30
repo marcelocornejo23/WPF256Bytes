@@ -4,6 +4,7 @@
 	@SearchText varchar(100),@UserLog varchar(20)
 )
 As
+--EXEC [pro].[uspGetProductsHos] 907,1892,'C','MC'
 --EXEC [pro].[uspGetProductsHos] 328,1088,'OLA','MC'
 --EXEC [pro].[uspGetProductsHos] 234,9522,'SA','MC'	--90316 lo tiene que excluir
 --EXEC [pro].[uspGetProductsHos] 032,1251,'DO','MC'	--90344 lo tiene que incluir
@@ -29,6 +30,10 @@ As
 
 Begin
 	Begin Try
+		Declare @LabID int=99999
+		Select Top 1 @LabID=LaboratoryID From [alf].[Laboratories] Where upper(rtrim(Name))=
+			(Select upper(rtrim(NOM)) From [256DBF].[dbf].[alfLABBOS] Where COD=@LaboratoryID)
+		If @LabID<>99999 Set @LaboratoryID=@LabID
 		If IsNumeric(@SearchText)=0
 			Select a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
@@ -36,11 +41,14 @@ Begin
 				a.BarCode,a.Troquel,a.Gtin,
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 				a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
+				QtyDisp=isnull(s.QtyDisp,0),
+				InStock=case when s.ProductID is null then 0 else 1 end,
 				a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 				Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+				Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
 				Where ((@SearchText='' 
 							or Substring(a.Name,1,len(@SearchText))=@SearchText)
 							or a.DrugID=@DrugID)
@@ -55,11 +63,14 @@ Begin
 						a.BarCode,a.Troquel,a.Gtin,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 						a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
+						QtyDisp=isnull(s.QtyDisp,0),
+						InStock=case when s.ProductID is null then 0 else 1 end,
 						a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
 						Where (Convert(int,@SearchText)=a.ProductID
 								or (a.LaboratoryID=@LaboratoryID and a.DrugID=@DrugID)
 								or a.DrugID=@DrugID)
@@ -72,11 +83,14 @@ Begin
 							a.BarCode,a.Troquel,a.Gtin,
 							a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 							a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
+							QtyDisp=isnull(s.QtyDisp,0),
+							InStock=case when s.ProductID is null then 0 else 1 end,
 							a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
 						Where (((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
 							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
 							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
@@ -103,6 +117,7 @@ Create Or Alter Procedure [pro].[uspGetProductsCli]
 )
 As
 --EXEC [pro].[uspGetProductsCli] 0,0,1,0,0,0,0,0,'MC'
+--EXEC [pro].[uspGetProductsCli] 0,0,0,1,0,0,0,0,'MC'
 Begin
 	Begin Try
 		--PRODUCTOS FACTURADOS EN CLIPPER CODIGOS>70000 Y NO RELACIONADOS EN ERP
@@ -120,7 +135,10 @@ Begin
 			InPriceList=case when z.EntityID is null then 0 else 1 end,
 			UnitsCli=isnull(y.UnitsCli,1),UnitsFox=isnull(y.UnitsFox,0),
 			Units=isnull(y.Units,0),Discontinued=isnull(y.Discontinued,0),
-			HTypeID=isnull(y.HTypeID,0) From (
+			HTypeID=isnull(y.HTypeID,0),
+			QtyDisp=isnull(s.QtyDisp,0),
+			InStock=case when s.ProductID is null then 0 else 1 end
+			From (
 		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
 			row_number() over (partition by a.ProductID
 				order by a.ProductID,b.CreDate Desc) as r
@@ -134,6 +152,7 @@ Begin
 		Left Outer Join [ERPBosch].[Products].[Products] f On y.ProdFoxID=f.ProductID
 		Left Outer Join [256DBF].[dbf].[prdStoBOS] q On x.ProductID=q.COD
 		Left Outer Join [256DBF].[dbf].[alfMonBos] w On q.Mon=w.COD
+		Left Outer Join [sto].[ProductStock] s On y.ProductID=s.ProductID and s.StockID=1
 		Where x.r=1 
 			and (@LaboratoryID=0 or x.LaboratoryID=@LaboratoryID)
 			and (@DrugID=0 or x.DrugID=@DrugID)
@@ -158,7 +177,9 @@ Begin
 				then rtrim(a.Name)+' '+rtrim(a.Detail) 
 				else rtrim(e.Name)+' '+rtrim(e.Detail) end,
 			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,
-			a.UnitsCli,a.UnitsFox,a.Units,a.Discontinued,a.HTypeID
+			a.UnitsCli,a.UnitsFox,a.Units,a.Discontinued,a.HTypeID,
+			QtyDisp=isnull(s.QtyDisp,0),
+			InStock=case when s.ProductID is null then 0 else 1 end
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b  On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -167,6 +188,7 @@ Begin
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] q On a.ProdCliID=q.COD
 				and a.ProdCliID>0
 			Left Outer Join [256DBF].[dbf].[alfMonBos] w On q.Mon=w.COD
+			Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
 			Where (a.ProductID>=80000 or a.ProdCliID>80000)
 				and a.ProductID Not In 
 				(Select y.ProductID
@@ -189,7 +211,7 @@ Begin
 				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,e.Detail,
 				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,
 				a.Discontinued,a.HTypeID,q.bar,q.tro,
-				q.Lis,q.Sto,q.Rev,q.Rec,q.Dec,q.Dev,w.NOM
+				q.Lis,q.Sto,q.Rev,q.Rec,q.Dec,q.Dev,w.NOM,s.QtyDisp,s.ProductID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -198,6 +220,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Or Alter Procedure [pro].[uspGetProductsFox]
 (

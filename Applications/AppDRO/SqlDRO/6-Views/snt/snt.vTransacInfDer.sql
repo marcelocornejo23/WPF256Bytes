@@ -11,14 +11,15 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	b.RemLet,b.RemPto,b.RemNum,b.InvLet,b.InvPto,b.InvNum,
 	a.SerialID,a.GTIN,
 	numero_serial=case when substring(tracecode,1,3)='414' then 
-		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) 
-		else SUBSTRING(TraceCode,19,20) end,
-	i.ProductID,ProductName=i.Name,i.Detail,a.lote,a.vencimiento
+		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
+	i.ProductID,ProductName=i.Name,i.Detail,
+	Lote=j.Batch,Vencimiento=convert(nvarchar(MAX),j.VtoDate,103)
 	From [snt].[TransacInf] a
 	Left Outer Join [snt].[vReceivings] b On a.DocID=b.DocID
 	Left Outer Join [pur].[InvTypes] e On b.InvTypeID=e.InvTypeID
 	Left Outer Join [pro].[ProdSerials] h On a.SerialID=h.SerialID
 	Left Outer Join [pro].[Products] i On h.ProductID=i.ProductID
+	Left Outer Join [pro].[Batchs] j On h.BatchID=j.BatchID
 	Where a.Doc='IC'
 
 Union
