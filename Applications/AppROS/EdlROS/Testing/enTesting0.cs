@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
@@ -31,35 +32,80 @@ namespace EdlROS.R_WSConectado
     #endregion
 
     #region InicioTrx
-    public class InicioTrx
+    public class InicioTrx : Edl256.cmBaseINot
     {
-        public string Fecha { get; set; }
-        public string Hora { get; set; }
+        private string _fecha = "";
+        private string _hora = "";
+        public string Fecha
+        {
+            get { return _fecha; }
+            set { _fecha = value; RaisePropertyChanged("Fecha"); }
+        }
+        public string Hora
+        {
+            get { return _hora; }
+            set { _hora = value; RaisePropertyChanged("Hora"); }
+        }
     }
     #endregion
 
     #region Terminal
-    public class Terminal
+    public class Terminal : Edl256.cmBaseINot
     {
-        public string Tipo { get; set; }
-        public string Numero { get; set; }
+        private string _tipo = "";
+        private string _numero = "";
+        public string Tipo
+        {
+            get { return _tipo; }
+            set { _tipo = value; RaisePropertyChanged("Tipo"); }
+        }
+        public string Numero
+        {
+            get { return _numero; }
+            set { _numero = value; RaisePropertyChanged("Numero"); }
+        }
     }
     #endregion
 
     #region Validador
-    public class Validador
+    public class Validador : Edl256.cmBaseINot
     {
-        public string Version { get; set; }
+        private string _version = "";
+        public string Version
+        {
+            get { return _version; }
+            set { _version = value; RaisePropertyChanged("Version"); }
+        }
     }
     #endregion
 
     #region Prestador
-    public class Prestador
+    public class Prestador : Edl256.cmBaseINot
     {
-        public string Cuit { get; set; }
-        public string Sucursal { get; set; }
-        public string Codigo { get; set; }
-        public string RazonSocial { get; set; }
+        private string _cuit = "";
+        private string _sucursal = "";
+        private string _codigo = "";
+        private string _razonsocial = "";
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public string Sucursal
+        {
+            get { return _sucursal; }
+            set { _sucursal = value; RaisePropertyChanged("Sucursal"); }
+        }
+        public string Codigo
+        {
+            get { return _codigo; }
+            set { _codigo = value; RaisePropertyChanged("Codigo"); }
+        }
+        public string RazonSocial
+        {
+            get { return _razonsocial; }
+            set { _razonsocial = value; RaisePropertyChanged("RazonSocial"); }
+        }
     }
     #endregion
 
@@ -76,49 +122,159 @@ namespace EdlROS.R_WSConectado
     #endregion
 
     #region Beneficiario
-    public class Beneficiario
+    public class Beneficiario : Edl256.cmBaseINot
     {
-        public string TipoDoc { get; set; }
-        public string NroDoc { get; set; }
-        public string Apellido { get; set; }
-        public string Nombre { get; set; }
-        public string Sexo { get; set; }
-        public string FechaNacimiento { get; set; }
-        public string Edad { get; set; }
-        public string Tipo { get; set; }
+        private string _tipodoc = "";
+        private string _nrodoc = "";
+        private string _apellido = "";
+        private string _nombre = "";
+        private string _sexo = "";
+        private string _fechanacimiento = "";
+        private string _edad = "";
+        private string _tipo = "";
+        public string TipoDoc
+        {
+            get { return _tipodoc; }
+            set { _tipodoc = value; RaisePropertyChanged("TipoDoc"); }
+        }
+        public string NroDoc
+        {
+            get { return _nrodoc; }
+            set { _nrodoc = value; RaisePropertyChanged("NroDoc"); }
+        }
+        public string Apellido
+        {
+            get { return _apellido; }
+            set { _apellido = value; RaisePropertyChanged("Apellido"); }
+        }
+        public string Nombre
+        {
+            get { return _nombre; }
+            set { _nombre = value; RaisePropertyChanged("Nombre"); }
+        }
+        public string Sexo
+        {
+            get { return _sexo; }
+            set { _sexo = value; RaisePropertyChanged("Sexo"); }
+        }
+        public string Edad
+        {
+            get { return _edad; }
+            set { _edad = value; RaisePropertyChanged("Edad"); }
+        }
+        public string Tipo
+        {
+            get { return _tipo; }
+            set { _tipo = value; RaisePropertyChanged("Tipo"); }
+        }
     }
     #endregion
 
     #region Financiador
-    public class Financiador
+    public class Financiador : Edl256.cmBaseINot
     {
-        public string Codigo { get; set; }
-        public string Cuit { get; set; }
-        public string Sucursal { get; set; }
-     }
+        private string _codigo = "";
+        private string _cuit = "";
+        private string _sucursal = "";
+        public string Codigo
+        {
+            get { return _codigo; }
+            set { _codigo = value; RaisePropertyChanged("Codigo"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public string Sucursal
+        {
+            get { return _sucursal; }
+            set { _sucursal = value; RaisePropertyChanged("Sucursal"); }
+        }
+    }
     #endregion
 
     #region Credencial
-    public class Credencial
+    public class Credencial : Edl256.cmBaseINot
     {
-        public string Numero { get; set; }
-        public string Track { get; set; }
-        public string Version { get; set; }
-        public string Cvc2 { get; set; }
-        public string Vencimiento { get; set; }
-        public string ModoIngreso { get; set; }
-        public string EsProvisorio { get; set; }
-        public string Plan { get; set; }
+        private string _numero = "";
+        private string _track = "";
+        private string _version = "";
+        private string _cvc2 = "";
+        private string _vencimiento = "";
+        private string _modoingreso = "";
+        private string _esprovisorio = "";
+        private string _plan = "";
+        public string Numero
+        {
+            get { return _numero; }
+            set { _numero = value; RaisePropertyChanged("Numero"); }
+        }
+        public string Track
+        {
+            get { return _track; }
+            set { _track = value; RaisePropertyChanged("Track"); }
+        }
+        public string Version
+        {
+            get { return _version; }
+            set { _version = value; RaisePropertyChanged("Version"); }
+        }
+        public string Cvc2
+        {
+            get { return _cvc2; }
+            set { _cvc2 = value; RaisePropertyChanged("Cvc2"); }
+        }
+        public string Vencimiento
+        {
+            get { return _vencimiento; }
+            set { _vencimiento = value; RaisePropertyChanged("Vencimiento"); }
+        }
+        public string ModoIngreso
+        {
+            get { return _modoingreso; }
+            set { _modoingreso = value; RaisePropertyChanged("ModoIngreso"); }
+        }
+        public string EsProvisorio
+        {
+            get { return _esprovisorio; }
+            set { _esprovisorio = value; RaisePropertyChanged("EsProvisorio"); }
+        }
+        public string Plan
+        {
+            get { return _plan; }
+            set { _plan = value; RaisePropertyChanged("Plan"); }
+        }
     }
     #endregion
 
     #region Formulario
-    public class Formulario
+    public class Formulario : Edl256.cmBaseINot
     {
-        public string Fecha { get; set; }
-        public string Tipo { get; set; }
-        public string Numero { get; set; }
-        public string Serie { get; set; }
+        private string _fecha = "";
+        private string _tipo = "";
+        private string _numero = "";
+        private string _serie = "";
+        public string Fecha
+        {
+            get { return _fecha; }
+            set { _fecha = value; RaisePropertyChanged("Fecha"); }
+        }
+        public string Tipo
+        {
+            get { return _tipo; }
+            set { _tipo = value; RaisePropertyChanged("Tipo"); }
+        }
+        public string Numero
+        {
+            get { return _numero; }
+            set { _numero = value; RaisePropertyChanged("Numero"); }
+        }
+        public string Serie
+        {
+            get { return _serie; }
+            set { _serie = value; RaisePropertyChanged("Serie"); }
+        }
     }
     #endregion
 

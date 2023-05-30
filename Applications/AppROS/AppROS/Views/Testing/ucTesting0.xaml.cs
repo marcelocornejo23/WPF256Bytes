@@ -1,9 +1,11 @@
-﻿using System;
+﻿using Edl256.Srv;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Services.Description;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -20,6 +22,17 @@ namespace AppROS
 {
     public partial class ucTesting0 : Wpf256.bcChildWindow
     {
+        private string RosfarRazonSocial = "DROGUERIA ROSFAR S.A.";
+        private string RosfarCuit = "30698255141";
+        private string RosfarCodigo = "";
+        private string RosfarSucursal = "";
+        private string MsgCodAccion = "490120";
+        private string MsgTipoMsg = "200";
+        private string MsgIdMsg = "";
+        private string TrxFecha;
+        private string TrxHora;
+
+        private ar.com.activiaweb.wsconectado.WSActiviaC ws;
         public ucTesting0()
         {
             InitializeComponent();
@@ -29,7 +42,7 @@ namespace AppROS
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-
+            ws = new ar.com.activiaweb.wsconectado.WSActiviaC();
         }
         #endregion
 
@@ -40,12 +53,19 @@ namespace AppROS
             try
             {
                 EdlROS.R_WSConectado.Mensaje oConsulta=new EdlROS.R_WSConectado.Mensaje();
-
-                EdlROS.R_WSConectado.InicioTrx iniciotrx = new EdlROS.R_WSConectado.InicioTrx() { Fecha="20230529", Hora="17:20"};
+                TrxFecha = Edl256.Helper.DateToYYYYMMDD(DateTime.Now);
+                TrxHora=Edl256.Helper.DateToHH_MM_SS(DateTime.Now);
+                TrxHora = TrxHora.Substring(0, 2) + TrxHora.Substring(3, 2);
+                EdlROS.R_WSConectado.InicioTrx iniciotrx = new EdlROS.R_WSConectado.InicioTrx() 
+                    { Fecha=TrxFecha, Hora=TrxHora};
                 EdlROS.R_WSConectado.Terminal terminal = new EdlROS.R_WSConectado.Terminal();
                 EdlROS.R_WSConectado.Validador validador = new EdlROS.R_WSConectado.Validador();
-                EdlROS.R_WSConectado.Prestador prestador = new EdlROS.R_WSConectado.Prestador();    
+                EdlROS.R_WSConectado.Prestador prestador = new EdlROS.R_WSConectado.Prestador() 
+                    { Codigo=RosfarCodigo, Cuit=RosfarCuit, RazonSocial=RosfarRazonSocial, Sucursal=RosfarSucursal};    
                 EdlROS.R_WSConectado.EncabezadoMensaje encabezadoMensaje=new EdlROS.R_WSConectado.EncabezadoMensaje();
+                encabezadoMensaje.CodAccion = MsgCodAccion;
+                encabezadoMensaje.TipoMsg = MsgTipoMsg;
+                encabezadoMensaje.IdMsg = MsgIdMsg;
                 encabezadoMensaje.InicioTrx = iniciotrx;
                 encabezadoMensaje.Terminal = terminal;  
                 encabezadoMensaje.Validador = validador;
@@ -77,9 +97,8 @@ namespace AppROS
                     }
                 }
                 xml = xml.Replace("<?xml version=\"1.0\" encoding=\"utf-16\"?>", "");
-                Msg= xml;   
+                Msg = ws.ExecuteFileTransaction("0000", xml);
                 MessageBox.Show(Msg);
-
             }
             catch (Exception ex)
             {

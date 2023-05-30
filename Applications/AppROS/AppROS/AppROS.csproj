@@ -82,9 +82,12 @@
       <HintPath>..\..\AppWPF\AppWPF\bin\Debug\EdlWPF.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
+    <Reference Include="System.EnterpriseServices" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Services" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -111,8 +114,14 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service.cs" />
     <Compile Include="Views\Testing\ucTesting0.xaml.cs">
       <DependentUpon>ucTesting0.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\ar.com.activiaweb.wsconectado\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -154,6 +163,11 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="Web References\ar.com.activiaweb.wsconectado\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ar.com.activiaweb.wsconectado\WSActiviaC.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -213,6 +227,25 @@
       <Project>{a797663d-749d-4b80-b4ae-2e024326b25a}</Project>
       <Name>EdlROS</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="https://wsconectado.activiaweb.com.ar/">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ar.com.activiaweb.wsconectado\</RelPath>
+      <UpdateFromURL>https://wsconectado.activiaweb.com.ar/</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>AppROS_ar_com_activiaweb_wsconectado_WSActiviaC</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\ar.com.activiaweb.wsconectado\WSActiviaC.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
