@@ -1379,6 +1379,41 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(col9HeaderProperty); }
             set { SetValue(col9HeaderProperty, value); }
         }
+        public static DependencyProperty colAHeaderProperty =
+            DependencyProperty.Register("colAHeader", typeof(string), typeof(dgComboMul), new PropertyMetadata(""));
+        public string colAHeader
+        {
+            get { return (string)base.GetValue(colAHeaderProperty); }
+            set { SetValue(colAHeaderProperty, value); }
+        }
+        public static DependencyProperty colBHeaderProperty =
+            DependencyProperty.Register("colBHeader", typeof(string), typeof(dgComboMul), new PropertyMetadata(""));
+        public string colBHeader
+        {
+            get { return (string)base.GetValue(colBHeaderProperty); }
+            set { SetValue(colBHeaderProperty, value); }
+        }
+        public static DependencyProperty colCHeaderProperty =
+            DependencyProperty.Register("colCHeader", typeof(string), typeof(dgComboMul), new PropertyMetadata(""));
+        public string colCHeader
+        {
+            get { return (string)base.GetValue(colCHeaderProperty); }
+            set { SetValue(colCHeaderProperty, value); }
+        }
+        public static DependencyProperty colDHeaderProperty =
+            DependencyProperty.Register("colDHeader", typeof(string), typeof(dgComboMul), new PropertyMetadata(""));
+        public string colDHeader
+        {
+            get { return (string)base.GetValue(colDHeaderProperty); }
+            set { SetValue(colDHeaderProperty, value); }
+        }
+        public static DependencyProperty colEHeaderProperty =
+            DependencyProperty.Register("colEHeader", typeof(string), typeof(dgComboMul), new PropertyMetadata(""));
+        public string colEHeader
+        {
+            get { return (string)base.GetValue(colEHeaderProperty); }
+            set { SetValue(colEHeaderProperty, value); }
+        }
         #endregion
 
         #region colWidth
@@ -1451,6 +1486,41 @@ namespace Wpf256.CustomControls
         {
             get { return (double)base.GetValue(col9WidthProperty); }
             set { SetValue(col9WidthProperty, value); }
+        }
+        public static DependencyProperty colAWidthProperty =
+            DependencyProperty.Register("colAWidth", typeof(double), typeof(dgComboMul), new PropertyMetadata(0.0));
+        public double colAWidth
+        {
+            get { return (double)base.GetValue(colAWidthProperty); }
+            set { SetValue(colAWidthProperty, value); }
+        }
+        public static DependencyProperty colBWidthProperty =
+            DependencyProperty.Register("colBWidth", typeof(double), typeof(dgComboMul), new PropertyMetadata(0.0));
+        public double colBWidth
+        {
+            get { return (double)base.GetValue(colBWidthProperty); }
+            set { SetValue(colBWidthProperty, value); }
+        }
+        public static DependencyProperty colCWidthProperty =
+            DependencyProperty.Register("colCWidth", typeof(double), typeof(dgComboMul), new PropertyMetadata(0.0));
+        public double colCWidth
+        {
+            get { return (double)base.GetValue(colCWidthProperty); }
+            set { SetValue(colCWidthProperty, value); }
+        }
+        public static DependencyProperty colDWidthProperty =
+            DependencyProperty.Register("colDWidth", typeof(double), typeof(dgComboMul), new PropertyMetadata(0.0));
+        public double colDWidth
+        {
+            get { return (double)base.GetValue(colDWidthProperty); }
+            set { SetValue(colDWidthProperty, value); }
+        }
+        public static DependencyProperty colEWidthProperty =
+            DependencyProperty.Register("colEWidth", typeof(double), typeof(dgComboMul), new PropertyMetadata(0.0));
+        public double colEWidth
+        {
+            get { return (double)base.GetValue(colEWidthProperty); }
+            set { SetValue(colEWidthProperty, value); }
         }
         #endregion
 
@@ -1535,6 +1605,46 @@ namespace Wpf256.CustomControls
             get { return (TextAlignment)GetValue(col9TextAlignmentProperty); }
             set { SetValue(col9TextAlignmentProperty, value); }
         }
+        public static DependencyProperty colATextAlignmentProperty =
+            DependencyProperty.Register("colATextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment colATextAlignment
+        {
+            get { return (TextAlignment)GetValue(colATextAlignmentProperty); }
+            set { SetValue(colATextAlignmentProperty, value); }
+        }
+        public static DependencyProperty colBTextAlignmentProperty =
+            DependencyProperty.Register("colBTextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment colBTextAlignment
+        {
+            get { return (TextAlignment)GetValue(colBTextAlignmentProperty); }
+            set { SetValue(colBTextAlignmentProperty, value); }
+        }
+        public static DependencyProperty colCTextAlignmentProperty =
+            DependencyProperty.Register("colCTextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment colCTextAlignment
+        {
+            get { return (TextAlignment)GetValue(colCTextAlignmentProperty); }
+            set { SetValue(colCTextAlignmentProperty, value); }
+        }
+        public static DependencyProperty colDTextAlignmentProperty =
+            DependencyProperty.Register("colDTextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment colDTextAlignment
+        {
+            get { return (TextAlignment)GetValue(colDTextAlignmentProperty); }
+            set { SetValue(colDTextAlignmentProperty, value); }
+        }
+        public static DependencyProperty colETextAlignmentProperty =
+            DependencyProperty.Register("colETextAlignment", typeof(TextAlignment), typeof(dgComboMul),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment colETextAlignment
+        {
+            get { return (TextAlignment)GetValue(colETextAlignmentProperty); }
+            set { SetValue(colETextAlignmentProperty, value); }
+        }
         #endregion
 
         #region AddHeader
@@ -1555,6 +1665,11 @@ namespace Wpf256.CustomControls
                     ValStr7 = col7Header.ToUpper(),
                     ValStr8 = col8Header.ToUpper(),
                     ValStr9 = col9Header.ToUpper(),
+                    ValStra = colAHeader.ToUpper(),
+                    ValStrb = colBHeader.ToUpper(),
+                    ValStrc = colCHeader.ToUpper(),
+                    ValStrd = colDHeader.ToUpper(),
+                    ValStre = colEHeader.ToUpper(),
                     IsHeader = "true",
                     IsEnabled = false,
                 });

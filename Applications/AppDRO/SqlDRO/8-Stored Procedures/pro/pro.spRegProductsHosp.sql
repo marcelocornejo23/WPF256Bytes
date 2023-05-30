@@ -42,7 +42,7 @@ Begin
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 				a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
 				QtyDisp=isnull(s.QtyDisp,0),
-				InStock=case when s.ProductID is null then 0 else 1 end,
+				Stock=case when s.ProductID is null then '' else 'X' end,
 				a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
@@ -64,7 +64,7 @@ Begin
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 						a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
 						QtyDisp=isnull(s.QtyDisp,0),
-						InStock=case when s.ProductID is null then 0 else 1 end,
+						Stock=case when s.ProductID is null then '' else 'X' end,
 						a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
@@ -84,7 +84,7 @@ Begin
 							a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 							a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
 							QtyDisp=isnull(s.QtyDisp,0),
-							InStock=case when s.ProductID is null then 0 else 1 end,
+							Stock=case when s.ProductID is null then '' else 'X' end,
 							a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
@@ -124,7 +124,8 @@ Begin
 		Select ProdCliID=x.ProductID,ProdCliDesc=x.ProdDesc,
 			CodBarras=isnull(q.Bar,''),
 			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
-			Lista=isnull(q.Lis,''),Stock=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
+			Lista=isnull(q.Lis,''),
+			QtyClip=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=x.LaboratoryID,LabCliName=x.LaboratoryName,
 			DrugCliID=x.DrugID,
 			DrugCliName=case when x.DrugName='' then w.NOM else x.DrugName end,
@@ -137,7 +138,7 @@ Begin
 			Units=isnull(y.Units,0),Discontinued=isnull(y.Discontinued,0),
 			HTypeID=isnull(y.HTypeID,0),
 			QtyDisp=isnull(s.QtyDisp,0),
-			InStock=case when s.ProductID is null then 0 else 1 end
+			Stock=case when s.ProductID is null then '' else 'X' end
 			From (
 		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
 			row_number() over (partition by a.ProductID
@@ -169,7 +170,8 @@ Begin
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
 			CodBarras=isnull(q.Bar,''),
 			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
-			Lista=isnull(q.Lis,''),Stock=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
+			Lista=isnull(q.Lis,''),
+			QtyClip=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=a.LaboratoryID,LabCliName=isnull(b.Name,''),
 			DrugCliID=a.DrugID,
 			DrugCliName=case when isnull(c.Name,'')='' then w.NOM else isnull(c.Name,'') end,
@@ -179,7 +181,7 @@ Begin
 			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,
 			a.UnitsCli,a.UnitsFox,a.Units,a.Discontinued,a.HTypeID,
 			QtyDisp=isnull(s.QtyDisp,0),
-			InStock=case when s.ProductID is null then 0 else 1 end
+			Stock=case when s.ProductID is null then '' else 'X' end
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b  On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

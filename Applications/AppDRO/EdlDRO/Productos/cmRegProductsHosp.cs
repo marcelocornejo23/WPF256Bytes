@@ -94,7 +94,7 @@ namespace EdlDRO
         private bool _inpricelist;
         private string _lista;
         private string _codbarras;
-        private int _stock;
+        private int _qtyclip;
         #endregion
 
         #region Properties
@@ -191,10 +191,10 @@ namespace EdlDRO
             get { return _codbarras; }
             set { _codbarras = value; RaisePropertyChanged("CodBarras"); }
         }
-        public int Stock
+        public int QtyClip
         {
-            get { return _stock; }
-            set { _stock = value; RaisePropertyChanged("Stock"); }
+            get { return _qtyclip; }
+            set { _qtyclip = value; RaisePropertyChanged("QtyClip"); }
         }
         public string Flag
         {

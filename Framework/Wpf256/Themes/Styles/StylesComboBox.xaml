@@ -697,7 +697,12 @@
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
-                                        <ColumnDefinition/>                                        
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="{Binding ValStr0}" Width="{Binding ElementName=cbo, Path=col0Width}" TextAlignment="{Binding ElementName=cbo, Path=col0TextAlignment}"/>
                                     <TextBlock Grid.Column="1" Text="{Binding ValStr1}" Width="{Binding ElementName=cbo, Path=col1Width}" TextAlignment="{Binding ElementName=cbo, Path=col1TextAlignment}"/>
@@ -708,8 +713,13 @@
                                     <TextBlock Grid.Column="6" Text="{Binding ValStr6}" Width="{Binding ElementName=cbo, Path=col6Width}" TextAlignment="{Binding ElementName=cbo, Path=col6TextAlignment}"/>
                                     <TextBlock Grid.Column="7" Text="{Binding ValStr7}" Width="{Binding ElementName=cbo, Path=col7Width}" TextAlignment="{Binding ElementName=cbo, Path=col7TextAlignment}"/>
                                     <TextBlock Grid.Column="8" Text="{Binding ValStr8}" Width="{Binding ElementName=cbo, Path=col8Width}" TextAlignment="{Binding ElementName=cbo, Path=col8TextAlignment}"/>
-                                    <TextBlock Grid.Column="9" Text="{Binding ValStr9}" Width="{Binding ElementName=cbo, Path=col9Width}" TextAlignment="{Binding ElementName=cbo, Path=col9TextAlignment}"/>                                    
-                                    <TextBlock Grid.Column="10" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
+                                    <TextBlock Grid.Column="9" Text="{Binding ValStr9}" Width="{Binding ElementName=cbo, Path=col9Width}" TextAlignment="{Binding ElementName=cbo, Path=col9TextAlignment}"/>
+                                    <TextBlock Grid.Column="10" Text="{Binding ValStra}" Width="{Binding ElementName=cbo, Path=colAWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colATextAlignment}"/>
+                                    <TextBlock Grid.Column="11" Text="{Binding ValStrb}" Width="{Binding ElementName=cbo, Path=colBWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colBTextAlignment}"/>
+                                    <TextBlock Grid.Column="12" Text="{Binding ValStrc}" Width="{Binding ElementName=cbo, Path=colCWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colCTextAlignment}"/>
+                                    <TextBlock Grid.Column="13" Text="{Binding ValStrd}" Width="{Binding ElementName=cbo, Path=colDWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colDTextAlignment}"/>
+                                    <TextBlock Grid.Column="14" Text="{Binding ValStre}" Width="{Binding ElementName=cbo, Path=colEWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colETextAlignment}"/>
+                                    <TextBlock Grid.Column="15" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
                                 </Grid>
                             </ContentPresenter.Content>
                         </ContentPresenter>
@@ -767,6 +777,11 @@
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>                                        
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="{Binding ValStr0}" Width="{Binding ElementName=cbo, Path=col0Width}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=col0TextAlignment}"/>
                                     <TextBlock Grid.Column="1" Text="{Binding ValStr1}" Width="{Binding ElementName=cbo, Path=col1Width}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=col1TextAlignment}"/>
@@ -778,7 +793,12 @@
                                     <TextBlock Grid.Column="7" Text="{Binding ValStr7}" Width="{Binding ElementName=cbo, Path=col7Width}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=col7TextAlignment}"/>
                                     <TextBlock Grid.Column="8" Text="{Binding ValStr8}" Width="{Binding ElementName=cbo, Path=col8Width}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=col8TextAlignment}"/>
                                     <TextBlock Grid.Column="9" Text="{Binding ValStr9}" Width="{Binding ElementName=cbo, Path=col9Width}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=col9TextAlignment}"/>
-                                    <TextBlock Grid.Column="10" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
+                                    <TextBlock Grid.Column="10" Text="{Binding ValStra}" Width="{Binding ElementName=cbo, Path=colAWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colATextAlignment}"/>
+                                    <TextBlock Grid.Column="11" Text="{Binding ValStrb}" Width="{Binding ElementName=cbo, Path=colBWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colBTextAlignment}"/>
+                                    <TextBlock Grid.Column="12" Text="{Binding ValStrc}" Width="{Binding ElementName=cbo, Path=colCWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colCTextAlignment}"/>
+                                    <TextBlock Grid.Column="13" Text="{Binding ValStrd}" Width="{Binding ElementName=cbo, Path=colDWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colDTextAlignment}"/>
+                                    <TextBlock Grid.Column="14" Text="{Binding ValStre}" Width="{Binding ElementName=cbo, Path=colEWidth}" FontFamily="Courier New" Margin="0,0,2,0" TextAlignment="{Binding ElementName=cbo, Path=colETextAlignment}"/>
+                                    <TextBlock Grid.Column="15" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
                                 </Grid>
                             </ContentPresenter.Content>
                         </ContentPresenter>

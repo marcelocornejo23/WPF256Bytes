@@ -80,7 +80,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1236" Height="560" CanUserDeleteRows="False"
+                Width="1306" Height="560" CanUserDeleteRows="False"
                 CanUserResizeColumns="True" CanUserAddRows="False"
                 CanUserSortColumns="True"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
@@ -117,17 +117,9 @@
                     <DataGridTextColumn Binding="{Binding Lista}" 
                         Header="LIS" Width="30" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding Stock}" 
+                    <DataGridTextColumn Binding="{Binding QtyClip}" 
                         Header="STOCK" Width="50" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <!--<cc:dgTemplateColumn Header="STOCK" Width="50"
-                        CellStyle="{DynamicResource DataGridTabNotAlignToRightCellStyle}">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Stock, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>-->                    
                     <DataGridTextColumn Binding="{Binding LabCliName}" 
                         Header="LABORATORIO" Width="130" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -186,21 +178,32 @@
                     <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                         Binding="{Binding SaleType}" 
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <cc:dgTemplateColumn Header="STOCK" Width="50"
+                        CellStyle="{DynamicResource DataGridTabNotAlignToRightCellStyle}">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding QtyDisp, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridTextColumn Header="S" Width="20" IsReadOnly="True"
+                        Binding="{Binding Stock}" 
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="D"  IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
-                valWidth="60" cntMargin="1030,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1100,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyHos" 
-                valWidth="60" cntMargin="1090,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1160,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
-                valWidth="60" cntMargin="1150,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1220,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>

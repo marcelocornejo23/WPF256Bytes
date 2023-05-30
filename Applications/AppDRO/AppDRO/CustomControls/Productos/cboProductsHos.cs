@@ -88,7 +88,7 @@ namespace AppDRO
                 }
                 List<EdlDRO.enProduct> oEntities = oBrl.GetProductsHos(LaboratoryID, DrugID,
                     SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x=>x.LaboratoryName).ThenByDescending(x => x.Active).ThenBy(x => x.Name).ThenBy(x => x.Detail).ToList();
+                var SortedList = oEntities.OrderBy(x => x.LaboratoryName).ThenByDescending(x => x.Active).ThenBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
@@ -109,12 +109,15 @@ namespace AppDRO
                         ValStr7 = Edl256.Helper.ConvertToDD_MM_YY(oEntity.AlfDate),
                         ValStr8 = Edl256.Helper.ConvertToDD_MM_YY(oEntity.CreDate),
                         ValStr9 = oEntity.CreUser,
+                        ValStra = oEntity.QtyDisp == 0 ? "" : oEntity.QtyDisp.ToString(),
+                        ValStrb = oEntity.Stock,
+                        ValInt9 = oEntity.QtyDisp,
                         ValInt4 = oEntity.LaboratoryID,
                         ValInt5 = oEntity.DrugID,
                         ValStrd = oEntity.DrugName.ToString(),
                         ValInt6 = oEntity.CTempID,
-                        ValStra = oEntity.CTempName.ToString(),
-                        ValStrb = oEntity.CTempNote.ToString(),
+                        ValStrf = oEntity.CTempName.ToString(),
+                        ValStrg = oEntity.CTempNote.ToString(),
                         ValStrc = oEntity.Gtin.ToString(),
                         ValStre = oEntity.Troquel.ToString(),
                         ValLog0 = (bool)oEntity.SNTInf,
@@ -148,8 +151,8 @@ namespace AppDRO
             obj.DrugID = oEntity.ValInt5;
             obj.DrugName = oEntity.ValStrd;
             obj.CTempID = oEntity.ValInt6;
-            obj.CTempName = oEntity.ValStra;
-            obj.CTempNote = oEntity.ValStrb;
+            obj.CTempName = oEntity.ValStrf;
+            obj.CTempNote = oEntity.ValStrg;
             obj.Gtin = oEntity.ValStrc;
             obj.BarCode = oEntity.ValStr6;
             obj.Troquel = oEntity.ValStre;
@@ -158,6 +161,8 @@ namespace AppDRO
             obj.Labelled = oEntity.ValLog2;
             obj.Discontinued = oEntity.ValLog3;
             obj.Units = oEntity.ValInt7;
+            obj.QtyDisp = oEntity.ValInt9;
+            obj.Stock = oEntity.ValStrb;
         }
         #endregion
     }
