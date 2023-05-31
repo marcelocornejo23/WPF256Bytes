@@ -40,8 +40,9 @@ namespace BrlDRO
                     oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
                     oEntity.QtyClip = Bdl256.fnHelper.ConvertToInt32(dr["QtyClip"]);
                     oEntity.Lista = dr["Lista"].ToString().Trim();
+                    oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
-                    oEntity.Stock = dr["Stock"].ToString().Trim();
+                    oEntity.IngDate = Bdl256.fnHelper.ConvertToDateTime(dr["IngDate"]);
                     oEntity.CodBarras = dr["CodBarras"].ToString().Trim();
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntities.Add(oEntity);
@@ -122,7 +123,7 @@ namespace BrlDRO
                     oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
-                    oEntity.Stock = dr["Stock"].ToString().Trim();
+                    oEntity.IngDate = Bdl256.fnHelper.ConvertToDateTime(dr["IngDate"]);
                     oEntity.AlfDate = Bdl256.fnHelper.ConvertToDateTime(dr["AlfDate"]);
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

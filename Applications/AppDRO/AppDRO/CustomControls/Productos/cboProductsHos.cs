@@ -110,7 +110,8 @@ namespace AppDRO
                         ValStr8 = Edl256.Helper.ConvertToDD_MM_YY(oEntity.CreDate),
                         ValStr9 = oEntity.CreUser,
                         ValStra = oEntity.QtyDisp == 0 ? "" : oEntity.QtyDisp.ToString(),
-                        ValStrb = oEntity.Stock,
+                        ValStrb = Edl256.Helper.ConvertToDD_MM_YY(oEntity.IngDate),
+                        ValDte1 = oEntity.IngDate,
                         ValInt9 = oEntity.QtyDisp,
                         ValInt4 = oEntity.LaboratoryID,
                         ValInt5 = oEntity.DrugID,
@@ -162,7 +163,7 @@ namespace AppDRO
             obj.Discontinued = oEntity.ValLog3;
             obj.Units = oEntity.ValInt7;
             obj.QtyDisp = oEntity.ValInt9;
-            obj.Stock = oEntity.ValStrb;
+            obj.IngDate = oEntity.ValDte1;
         }
         #endregion
     }

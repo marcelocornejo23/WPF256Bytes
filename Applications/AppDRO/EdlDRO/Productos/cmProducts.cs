@@ -147,7 +147,8 @@ namespace EdlDRO
         public DateTime CreDate { get; set; }
         public string CreUser { get; set; }
         public int QtyDisp { get; set; }
-        public string Stock { get; set; }
+        public DateTime IngDate { get; set; }
+        public DateTime InfDate { get; set; }
         public string Flag
         {
             get
@@ -1528,7 +1529,8 @@ namespace EdlDRO
         private int _stypeid;
         private int _units;
         private int _qtydisp;
-        private string _stock;
+        private DateTime _ingdate;
+        private DateTime _infdate;
         #endregion
 
         #region Validation Unique
@@ -1815,10 +1817,15 @@ namespace EdlDRO
             get { return _qtydisp; }
             set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
         }
-        public string Stock
+        public DateTime IngDate
         {
-            get { return _stock; }
-            set { _stock = value; RaisePropertyChanged("Stock"); }
+            get { return _ingdate; }
+            set { _ingdate = value; RaisePropertyChanged("IngDate"); }
+        }
+        public DateTime InfDate
+        {
+            get { return _infdate; }
+            set { _infdate = value; RaisePropertyChanged("InfDate"); }
         }
         #endregion
 

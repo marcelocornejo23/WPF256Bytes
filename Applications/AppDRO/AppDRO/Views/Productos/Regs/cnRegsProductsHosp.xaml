@@ -80,7 +80,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1306" Height="560" CanUserDeleteRows="False"
+                Width="1396" Height="560" CanUserDeleteRows="False"
                 CanUserResizeColumns="True" CanUserAddRows="False"
                 CanUserSortColumns="True"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
@@ -146,9 +146,15 @@
                     </cc:dgTemplateColumn>
                     <DataGridTextColumn Binding="{Binding CodBarras}" 
                         Header="COD.BARRAS" Width="100" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                    
-                    
-                   
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <cc:dgDatePickerColumn Header="FECING" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockIfoDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>
+
                     <cc:dgTemplateColumn Header="PRODUCTO HOSPITALARIO" Width="300">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -186,24 +192,28 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Header="S" Width="20" IsReadOnly="True"
-                        Binding="{Binding Stock}" 
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                    <cc:dgDatePickerColumn Header="FECING" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockIngDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>                    
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="D"  IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
-                valWidth="60" cntMargin="1100,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1190,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyHos" 
-                valWidth="60" cntMargin="1160,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1250,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
-                valWidth="60" cntMargin="1220,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1310,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>
