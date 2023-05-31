@@ -42,16 +42,22 @@ Begin
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 				a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
 				QtyDisp=isnull(s.QtyDisp,0),IngDate=t.UpdDate,
+				IngID=isnull(t.DocID,0),
+				Remito=isnull(t.Remito,''),
+				Factura=isnull(t.Factura,''),
 				a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 				Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
 				Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
-				Left Outer Join (Select ProductID,UpdDate,row_number() 
-					over (partition by ProductID Order By ProductID,UpdDate Desc) as rn
-					From [sto].[Transactions]
-					Where Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
+				Left Outer Join (Select a.ProductID,a.UpdDate,a.DocID,
+					Remito=case when b.RemNum=0 then '' else Right('00'+Convert(varchar(2),b.RemPto),2)+Right('00000000'+Convert(varchar(8),b.RemNum),8) end,
+					Factura=case when b.InvNum=0 then '' else Right('00'+Convert(varchar(2),b.InvPto),2)+Right('00000000'+Convert(varchar(8),b.InvNum),8) end,
+					row_number() over (partition by a.ProductID Order By a.ProductID,a.UpdDate Desc) as rn
+					From [sto].[Transactions] a
+					Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
+					Where a.Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
 				Where ((@SearchText='' 
 							or Substring(a.Name,1,len(@SearchText))=@SearchText)
 							or a.DrugID=@DrugID)
@@ -67,16 +73,22 @@ Begin
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 						a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
 						QtyDisp=isnull(s.QtyDisp,0),IngDate=t.UpdDate,
+						IngID=isnull(t.DocID,0),
+						Remito=isnull(t.Remito,''),
+						Factura=isnull(t.Factura,''),
 						a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
 						Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
-						Left Outer Join (Select ProductID,UpdDate,row_number() 
-							over (partition by ProductID Order By ProductID,UpdDate Desc) as rn
-							From [sto].[Transactions]
-							Where Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
+						Left Outer Join (Select a.ProductID,a.UpdDate,a.DocID,
+							Remito=case when b.RemNum=0 then '' else Right('00'+Convert(varchar(2),b.RemPto),2)+Right('00000000'+Convert(varchar(8),b.RemNum),8) end,
+							Factura=case when b.InvNum=0 then '' else Right('00'+Convert(varchar(2),b.InvPto),2)+Right('00000000'+Convert(varchar(8),b.InvNum),8) end,
+							row_number() over (partition by a.ProductID Order By a.ProductID,a.UpdDate Desc) as rn
+							From [sto].[Transactions] a
+							Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
+							Where a.Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
 						Where (Convert(int,@SearchText)=a.ProductID
 								or (a.LaboratoryID=@LaboratoryID and a.DrugID=@DrugID)
 								or a.DrugID=@DrugID)
@@ -90,16 +102,22 @@ Begin
 							a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
 							a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID,
 							QtyDisp=isnull(s.QtyDisp,0),IngDate=t.UpdDate,
+							IngID=isnull(t.DocID,0),
+							Remito=isnull(t.Remito,''),
+							Factura=isnull(t.Factura,''),
 							a.Discontinued,a.AlfDate,a.CreDate,a.CreUser
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
 						Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
-						Left Outer Join (Select ProductID,UpdDate,row_number() 
-							over (partition by ProductID Order By ProductID,UpdDate Desc) as rn
-							From [sto].[Transactions]
-							Where Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
+						Left Outer Join (Select a.ProductID,a.UpdDate,a.DocID,
+							Remito=case when b.RemNum=0 then '' else Right('00'+Convert(varchar(2),b.RemPto),2)+Right('00000000'+Convert(varchar(8),b.RemNum),8) end,
+							Factura=case when b.InvNum=0 then '' else Right('00'+Convert(varchar(2),b.InvPto),2)+Right('00000000'+Convert(varchar(8),b.InvNum),8) end,
+							row_number() over (partition by a.ProductID Order By a.ProductID,a.UpdDate Desc) as rn
+							From [sto].[Transactions] a
+							Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
+							Where a.Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
 						Where (((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
 							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
 							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
@@ -133,7 +151,7 @@ Begin
 		Select ProdCliID=x.ProductID,ProdCliDesc=x.ProdDesc,
 			CodBarras=isnull(q.Bar,''),
 			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
-			Lista=isnull(q.Lis,''),InfDate=m.UpdDate,
+			Lista=isnull(q.Lis,''),InfDate=m.UpdDate,FacClip=isnull(m.Factura,''),
 			QtyClip=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=x.LaboratoryID,LabCliName=x.LaboratoryName,
 			DrugCliID=x.DrugID,
@@ -146,7 +164,10 @@ Begin
 			UnitsCli=isnull(y.UnitsCli,1),UnitsFox=isnull(y.UnitsFox,0),
 			Units=isnull(y.Units,0),Discontinued=isnull(y.Discontinued,0),
 			HTypeID=isnull(y.HTypeID,0),
-			QtyDisp=isnull(s.QtyDisp,0),IngDate=t.UpdDate
+			QtyDisp=isnull(s.QtyDisp,0),IngDate=t.UpdDate,
+			IngID=isnull(t.DocID,0),
+			Remito=isnull(t.Remito,''),
+			Factura=isnull(t.Factura,'')
 			From (
 		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
 			row_number() over (partition by a.ProductID
@@ -162,12 +183,16 @@ Begin
 		Left Outer Join [256DBF].[dbf].[prdStoBOS] q On x.ProductID=q.COD
 		Left Outer Join [256DBF].[dbf].[alfMonBos] w On q.Mon=w.COD
 		Left Outer Join [sto].[ProductStock] s On y.ProductID=s.ProductID and s.StockID=1
-		Left Outer Join (Select ProductID,UpdDate,row_number() 
-			over (partition by ProductID Order By ProductID,UpdDate Desc) as rn
-			From [sto].[Transactions]
-			Where Doc='IC') t On y.ProductID=t.ProductID and t.rn=1
-		Left Outer Join (Select ProductID=ART,UpdDate=FEC,row_number()
-			over (partition by ART Order By ART,FEC Desc) as rn
+		Left Outer Join (Select a.ProductID,a.UpdDate,a.DocID,
+			Remito=case when b.RemNum=0 then '' else Right('00'+Convert(varchar(2),b.RemPto),2)+Right('00000000'+Convert(varchar(8),b.RemNum),8) end,
+			Factura=case when b.InvNum=0 then '' else Right('00'+Convert(varchar(2),b.InvPto),2)+Right('00000000'+Convert(varchar(8),b.InvNum),8) end,
+			row_number() over (partition by a.ProductID Order By a.ProductID,a.UpdDate Desc) as rn
+			From [sto].[Transactions] a
+			Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
+			Where a.Doc='IC') t On y.ProductID=t.ProductID and t.rn=1
+		Left Outer Join (Select ProductID=ART,UpdDate=FEC,
+			Factura=Right('00'+Convert(varchar(2),SUC),2)+Right('00000000'+Convert(varchar(8),NRO),8),
+			row_number() over (partition by ART Order By ART,FEC Desc) as rn
 			From [256DBF].[dbf].[stoMstBOS]
 			Where TIP='C' and COM='FC') m On x.ProductID=m.ProductID and m.rn=1
 		Where x.r=1 
@@ -186,7 +211,7 @@ Begin
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
 			CodBarras=isnull(q.Bar,''),
 			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
-			Lista=isnull(q.Lis,''),InfDate=m.UpdDate,
+			Lista=isnull(q.Lis,''),InfDate=m.UpdDate,FacClip=isnull(m.Factura,''),
 			QtyClip=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=a.LaboratoryID,LabCliName=isnull(b.Name,''),
 			DrugCliID=a.DrugID,
@@ -196,7 +221,10 @@ Begin
 				else rtrim(e.Name)+' '+rtrim(e.Detail) end,
 			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,
 			a.UnitsCli,a.UnitsFox,a.Units,a.Discontinued,a.HTypeID,
-			QtyDisp=isnull(s.QtyDisp,0),IngDate=t.UpdDate
+			QtyDisp=isnull(s.QtyDisp,0),IngDate=t.UpdDate,
+			IngID=isnull(t.DocID,0),
+			Remito=isnull(t.Remito,''),
+			Factura=isnull(t.Factura,'')
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b  On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -206,12 +234,16 @@ Begin
 				and a.ProdCliID>0
 			Left Outer Join [256DBF].[dbf].[alfMonBos] w On q.Mon=w.COD
 			Left Outer Join [sto].[ProductStock] s On a.ProductID=s.ProductID and s.StockID=1
-			Left Outer Join (Select ProductID,UpdDate,row_number() 
-				over (partition by ProductID Order By ProductID,UpdDate Desc) as rn
-				From [sto].[Transactions]
-				Where Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
-			Left Outer Join (Select ProductID=ART,UpdDate=FEC,row_number()
-				over (partition by ART Order By ART,FEC Desc) as rn
+			Left Outer Join (Select a.ProductID,a.UpdDate,a.DocID,
+				Remito=case when b.RemNum=0 then '' else Right('00'+Convert(varchar(2),b.RemPto),2)+Right('00000000'+Convert(varchar(8),b.RemNum),8) end,
+				Factura=case when b.InvNum=0 then '' else Right('00'+Convert(varchar(2),b.InvPto),2)+Right('00000000'+Convert(varchar(8),b.InvNum),8) end,
+				row_number() over (partition by a.ProductID Order By a.ProductID,a.UpdDate Desc) as rn
+				From [sto].[Transactions] a
+				Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
+				Where a.Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
+			Left Outer Join (Select ProductID=ART,UpdDate=FEC,
+				Factura=Right('00'+Convert(varchar(2),SUC),2)+Right('00000000'+Convert(varchar(8),NRO),8),
+				row_number() over (partition by ART Order By ART,FEC Desc) as rn
 				From [256DBF].[dbf].[stoMstBOS]
 				Where TIP='C' and COM='FC') m On a.ProdCliID=m.ProductID and m.rn=1
 			Where (a.ProductID>=80000 or a.ProdCliID>80000)
@@ -237,7 +269,7 @@ Begin
 				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,
 				a.Discontinued,a.HTypeID,q.bar,q.tro,
 				q.Lis,q.Sto,q.Rev,q.Rec,q.Dec,q.Dev,w.NOM,
-				s.QtyDisp,t.UpdDate,m.UpdDate
+				s.QtyDisp,t.UpdDate,t.DocID,t.Remito,t.Factura,m.UpdDate,m.Factura
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

@@ -111,21 +111,25 @@ namespace AppDRO
                         ValStr9 = oEntity.CreUser,
                         ValStra = oEntity.QtyDisp == 0 ? "" : oEntity.QtyDisp.ToString(),
                         ValStrb = Edl256.Helper.ConvertToDD_MM_YY(oEntity.IngDate),
+                        ValStrc = Wpf256.BaseHelper.StrZero(oEntity.IngID, 5, true),
+                        ValStrd = oEntity.Remito,
+                        ValStre = oEntity.Factura,
                         ValDte1 = oEntity.IngDate,
                         ValInt9 = oEntity.QtyDisp,
                         ValInt4 = oEntity.LaboratoryID,
                         ValInt5 = oEntity.DrugID,
-                        ValStrd = oEntity.DrugName.ToString(),
+                        ValStri = oEntity.DrugName.ToString(),
                         ValInt6 = oEntity.CTempID,
                         ValStrf = oEntity.CTempName.ToString(),
                         ValStrg = oEntity.CTempNote.ToString(),
-                        ValStrc = oEntity.Gtin.ToString(),
-                        ValStre = oEntity.Troquel.ToString(),
+                        ValStrj = oEntity.Gtin.ToString(),
+                        ValStrk = oEntity.Troquel.ToString(),
                         ValLog0 = (bool)oEntity.SNTInf,
                         ValLog1 = (bool)oEntity.Serialized,
                         ValLog2 = (bool)oEntity.Labelled,
                         ValLog3 = (bool)oEntity.Discontinued,
-                        ValInt7 = oEntity.Units
+                        ValInt7 = oEntity.Units,
+                        ValInt8 = oEntity.IngID
                     });
                 }
             }
@@ -143,20 +147,20 @@ namespace AppDRO
         #region ValueChanged
         public override void ValueChanged()
         {
-            EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
+            EdlDRO.dgProductHosp obj = (EdlDRO.dgProductHosp)dgParent.Items[dgParent.SelectedIndex];
             obj.ProductName = oEntity.ValStr1;
             obj.Detail = oEntity.ValStrh;
             obj.HTypeID = oEntity.ValInt3;
             obj.LaboratoryID = oEntity.ValInt4;
             obj.LaboratoryName = oEntity.ValStr5;
             obj.DrugID = oEntity.ValInt5;
-            obj.DrugName = oEntity.ValStrd;
+            obj.DrugName = oEntity.ValStri;
             obj.CTempID = oEntity.ValInt6;
             obj.CTempName = oEntity.ValStrf;
             obj.CTempNote = oEntity.ValStrg;
-            obj.Gtin = oEntity.ValStrc;
+            obj.Gtin = oEntity.ValStrj;
             obj.BarCode = oEntity.ValStr6;
-            obj.Troquel = oEntity.ValStre;
+            obj.Troquel = oEntity.ValStrk;
             obj.SNTInf = oEntity.ValLog0;
             obj.Serialized = oEntity.ValLog1;
             obj.Labelled = oEntity.ValLog2;
@@ -164,6 +168,9 @@ namespace AppDRO
             obj.Units = oEntity.ValInt7;
             obj.QtyDisp = oEntity.ValInt9;
             obj.IngDate = oEntity.ValDte1;
+            obj.IngID = oEntity.ValInt8;
+            obj.Remito = oEntity.ValStrd;
+            obj.Factura = oEntity.ValStre;
         }
         #endregion
     }

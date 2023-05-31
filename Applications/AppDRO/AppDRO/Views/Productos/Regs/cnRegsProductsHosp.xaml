@@ -80,7 +80,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1396" Height="560" CanUserDeleteRows="False"
+                Width="1566" Height="560" CanUserDeleteRows="False"
                 CanUserResizeColumns="True" CanUserAddRows="False"
                 CanUserSortColumns="True"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
@@ -112,7 +112,7 @@
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>                    
                     <DataGridTextColumn Binding="{Binding ProdCliDesc}" 
-                        Header="PRODUCTO CLIPPER" Width="240" IsReadOnly="True"
+                        Header="PRODUCTO CLIPPER" Width="230" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Lista}" 
                         Header="LIS" Width="30" IsReadOnly="True"
@@ -121,12 +121,12 @@
                         Header="STOCK" Width="50" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding LabCliName}" 
-                        Header="LABORATORIO" Width="130" IsReadOnly="True"
+                        Header="LABORATORIO" Width="110" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DrugCliName}" 
-                        Header="DROGA" Width="143" IsReadOnly="True"
+                        Header="DROGA" Width="123" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="UNID" Width="40">
+                    <cc:dgTemplateColumn Header="UND" Width="30">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding UnitsCli, StringFormat={}{0:0;;#}}" 
@@ -154,8 +154,11 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgDatePickerColumn>
+                    <DataGridTextColumn Binding="{Binding FacClip}" 
+                        Header="FACTURA" Width="70" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
 
-                    <cc:dgTemplateColumn Header="PRODUCTO HOSPITALARIO" Width="300">
+                    <cc:dgTemplateColumn Header="PRODUCTO HOSPITALARIO" Width="270">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
@@ -198,7 +201,21 @@
                                 <TextBlock Style="{DynamicResource TextBlockIngDateStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgDatePickerColumn>                    
+                    </cc:dgDatePickerColumn>
+                    <cc:dgTemplateColumn Header="ING" Width="50"
+                        CellStyle="{DynamicResource DataGridTabNotAlignToRightCellStyle}">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding IngID, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>                   
+                    <DataGridTextColumn Binding="{Binding Remito}" 
+                        Header="REMITO" Width="70" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding Factura}" 
+                        Header="FACTURA" Width="70" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="D"  IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>

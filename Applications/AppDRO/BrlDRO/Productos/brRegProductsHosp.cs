@@ -28,6 +28,7 @@ namespace BrlDRO
                     oEntity.DrugCliID = Bdl256.fnHelper.ConvertToInt32(dr["DrugCliID"]);
                     oEntity.DrugCliName = dr["DrugCliName"].ToString().Trim();
                     oEntity.UnitsCli = Bdl256.fnHelper.ConvertToInt32(dr["UnitsCli"]);
+                    oEntity.FacClip = dr["FacClip"].ToString().Trim();
                     oEntity.ProdFoxID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFoxID"]);
                     oEntity.ProdFoxDesc = dr["ProdFoxDesc"].ToString().Trim();
                     oEntity.UnitsFox = Bdl256.fnHelper.ConvertToInt32(dr["UnitsFox"]);
@@ -43,6 +44,9 @@ namespace BrlDRO
                     oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
                     oEntity.IngDate = Bdl256.fnHelper.ConvertToDateTime(dr["IngDate"]);
+                    oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
+                    oEntity.Remito = dr["Remito"].ToString().Trim();
+                    oEntity.Factura = dr["Factura"].ToString().Trim();
                     oEntity.CodBarras = dr["CodBarras"].ToString().Trim();
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntities.Add(oEntity);
@@ -127,6 +131,9 @@ namespace BrlDRO
                     oEntity.AlfDate = Bdl256.fnHelper.ConvertToDateTime(dr["AlfDate"]);
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
+                    oEntity.Remito = dr["Remito"].ToString().Trim();
+                    oEntity.Factura = dr["Factura"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

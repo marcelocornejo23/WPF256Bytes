@@ -113,7 +113,10 @@
         <Setter Property="col8Header" Value="fecha"/>
         <Setter Property="col9Header" Value="usuario"/>
         <Setter Property="colAHeader" Value="cant"/>
-        <Setter Property="colBHeader" Value="ingreso"/>
+        <Setter Property="colBHeader" Value="fecing"/>
+        <Setter Property="colCHeader" Value="ingreso"/>
+        <Setter Property="colDHeader" Value="remito"/>
+        <Setter Property="colEHeader" Value="factura"/>        
         <Setter Property="col0Width" Value="45"/>
         <Setter Property="col1Width" Value="220"/>
         <Setter Property="col2Width" Value="180"/>
@@ -125,12 +128,18 @@
         <Setter Property="col8Width" Value="55"/>
         <Setter Property="col9Width" Value="110"/>
         <Setter Property="colAWidth" Value="50"/>
-        <Setter Property="colBWidth" Value="55"/>        
+        <Setter Property="colBWidth" Value="55"/>
+        <Setter Property="colCWidth" Value="50"/>
+        <Setter Property="colDWidth" Value="80"/>
+        <Setter Property="colEWidth" Value="80"/>        
         <Setter Property="col0TextAlignment" Value="Center"/>
         <Setter Property="col3TextAlignment" Value="Center"/>
         <Setter Property="col4TextAlignment" Value="Center"/>
         <Setter Property="colATextAlignment" Value="Right"/>
         <Setter Property="colBTextAlignment" Value="Center"/>
+        <Setter Property="colCTextAlignment" Value="Center"/>
+        <Setter Property="colDTextAlignment" Value="Center"/>
+        <Setter Property="colETextAlignment" Value="Center"/>        
     </Style>
 
     <Style x:Key="ComboProdInfItemStyle" TargetType="{x:Type ComboBoxItem}">

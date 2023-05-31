@@ -95,6 +95,12 @@ namespace EdlDRO
         private string _lista;
         private string _codbarras;
         private int _qtyclip;
+        private DateTime _ingdate;
+        private DateTime _infdate;
+        private string _facclip;
+        private int _ingid;
+        private string _remito;
+        private string _factura;
         #endregion
 
         #region Properties
@@ -195,6 +201,36 @@ namespace EdlDRO
         {
             get { return _qtyclip; }
             set { _qtyclip = value; RaisePropertyChanged("QtyClip"); }
+        }
+        public DateTime IngDate
+        {
+            get { return _ingdate; }
+            set { _ingdate = value; RaisePropertyChanged("IngDate"); }
+        }
+        public DateTime InfDate
+        {
+            get { return _infdate; }
+            set { _infdate = value; RaisePropertyChanged("InfDate"); }
+        }
+        public string FacClip
+        {
+            get { return _facclip; }
+            set { _facclip = value; RaisePropertyChanged("FacClip"); }
+        }
+        public int IngID
+        {
+            get { return _ingid; }
+            set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
+        public string Remito
+        {
+            get { return _remito; }
+            set { _remito = value; RaisePropertyChanged("Remito"); }
+        }
+        public string Factura
+        {
+            get { return _factura; }
+            set { _factura = value; RaisePropertyChanged("Factura"); }
         }
         public string Flag
         {
