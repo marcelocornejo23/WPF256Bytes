@@ -46,7 +46,7 @@ namespace SrvDBF
 
                 Errors += Process1();
                 Errors += Process2();
-                //Errors += Process3();
+                Errors += Process3();
                 Errors += Process4();
                 //Errors += Process5();
                 //Errors += Process6();
@@ -88,7 +88,7 @@ namespace SrvDBF
             try
             {
                 Errors += ClipperToSql("ASCBOS", "[dbf].[uspUpdcliASCBOS]");
-                Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
+                //Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
                 Errors += ClipperToSql("VENBOS", "[dbf].[uspUpdvenVENBOS]");
                 Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
                 Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
@@ -139,7 +139,10 @@ namespace SrvDBF
             try
             {
                 Errors += ClipperToSql("LICBOS", "[dbf].[uspUpdvtaLICBOS]");
-                Errors += ClipperToSql("ALIBOS", "[dbf].[uspUpdvtaALIBOS]");
+                //Errors += ClipperToSql("ALIBOS", "[dbf].[uspUpdvtaALIBOS]");
+                Errors += ClipperToSql("PEVBOS", "[dbf].[uspUpdvtaPEVBOS]");
+                Errors += ClipperToSql("REVBOS", "[dbf].[uspUpdvtaREVBOS]");
+                Errors += ClipperToSql("MSTBOS", "[dbf].[uspUpdstoMSTBOS]");
             }
             catch (Exception ex)
             {
@@ -228,12 +231,10 @@ namespace SrvDBF
                 Errors += ClipperToSql("DEVBOS", "[dbf].[uspUpdvtaDEVBOS]");
                 Errors += ClipperToSql("NOTBOS", "[dbf].[uspUpdvtaNOTBOS]");
                 Errors += ClipperToSql("NVEBOS", "[dbf].[uspUpdvtaNVEBOS]");
-                Errors += ClipperToSql("PEVBOS", "[dbf].[uspUpdvtaPEVBOS]");
-                Errors += ClipperToSql("REVBOS", "[dbf].[uspUpdvtaREVBOS]");
 
                 Errors += ClipperToSql("CLABOS", "[dbf].[uspUpdgenCLABOS]");
 
-                Errors += ClipperToSql("MSTBOS", "[dbf].[uspUpdstoMSTBOS]");
+
                 Errors += ClipperToSql("MATBOS", "[dbf].[uspUpdvtaMATBOS]");
                 Errors += ClipperToSql("PREBOS", "[dbf].[uspUpdvtaPREBOS]");
 
