@@ -147,13 +147,16 @@
                     <DataGridTextColumn Binding="{Binding CodBarras}" 
                         Header="COD.BARRAS" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgDatePickerColumn Header="FECING" Width="55">
+                    <DataGridTextColumn Binding="{Binding CliDate}" 
+                        Header="FECING" Width="55" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                    <!--<cc:dgDatePickerColumn Header="FECING" Width="55">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Style="{DynamicResource TextBlockIfoDateStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgDatePickerColumn>
+                    </cc:dgDatePickerColumn>-->
                     <DataGridTextColumn Binding="{Binding FacClip}" 
                         Header="FACTURA" Width="70" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    

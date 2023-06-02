@@ -117,6 +117,9 @@ namespace AppDRO
                     obj.HTypeID = 0;
                     obj.QtyDisp = 0;
                     obj.IngDate = DateTime.ParseExact("20010101", "yyyyMMdd", null);
+                    obj.IngID = 0;
+                    obj.Remito = "";
+                    obj.Factura = "";
                 }
                 if (obj.Units == 0) obj.UnitsFox = 0;
                 if (obj.ProdFoxID > 0 & obj.Units > 0 & obj.UnitsFox < obj.Units)

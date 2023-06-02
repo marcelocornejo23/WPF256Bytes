@@ -4,6 +4,7 @@
 	@SearchText varchar(100),@UserLog varchar(20)
 )
 As
+--EXEC [pro].[uspGetProductsHos] 0,0,'90255','MC'
 --EXEC [pro].[uspGetProductsHos] 907,1892,'zzz','MC'
 --EXEC [pro].[uspGetProductsHos] 328,1088,'OLA','MC'
 --EXEC [pro].[uspGetProductsHos] 234,9522,'SA','MC'	--90316 lo tiene que excluir
@@ -89,11 +90,12 @@ Begin
 							From [sto].[Transactions] a
 							Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
 							Where a.Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
-						Where (Convert(int,@SearchText)=a.ProductID
-								or (a.LaboratoryID=@LaboratoryID and a.DrugID=@DrugID)
-								or a.DrugID=@DrugID)
-							and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
-							and (case when a.ProductID<90000 then 1 else case when a.ProdFoxID>0 then 0 else 1 end end=1)
+						Where Convert(int,@SearchText)=a.ProductID
+						--Where (Convert(int,@SearchText)=a.ProductID
+						--		or (a.LaboratoryID=@LaboratoryID and a.DrugID=@DrugID)
+						--		or a.DrugID=@DrugID)
+						--	and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+						--	and (case when a.ProductID<90000 then 1 else case when a.ProdFoxID>0 then 0 else 1 end end=1)
 				Else
 						Select a.ProductID,a.Name,a.Detail,
 							a.LaboratoryID,LaboratoryName=isnull(b.name,''),
@@ -120,10 +122,13 @@ Begin
 							Where a.Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
 						Where (((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
 							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
-							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
-							or a.DrugID=@DrugID)
-						and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
-						and (case when a.ProductID<90000 then 1 else case when a.ProdFoxID>0 then 0 else 1 end end=1)
+							or (Len(@SearchText)=14 and a.Gtin=@SearchText)))
+						--Where (((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
+						--	or (Len(@SearchText)=13 and a.BarCode=@SearchText)
+						--	or (Len(@SearchText)=14 and a.Gtin=@SearchText))
+						--	or a.DrugID=@DrugID)
+						--and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+						--and (case when a.ProductID<90000 then 1 else case when a.ProdFoxID>0 then 0 else 1 end end=1)
 			End
 	End Try
 	Begin Catch
@@ -175,6 +180,7 @@ Begin
 		From [sal].[InvDesProds] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
 		Where a.ProductID>70000 and b.CreDate>'20181101' 
+			and a.ProductID not in (82714,80040,95013)
 			and substring(a.ProdDesc,1,1) not in ('-','*')) x
 		Left Outer Join [pro].[Products] y On x.ProductID=y.ProdCliID
 		Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=13

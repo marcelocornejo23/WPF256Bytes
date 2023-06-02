@@ -497,7 +497,7 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @AlfDate date=(Select Top 1substring(FileName,1,8)
+			Declare @AlfDate date=(Select Top 1 substring(FileName,1,8)
 				From OpenXml (@iDoc,@XmlPath,2)	With (FileName varchar(50)))
 			Update [pro].[Products]
 				Set ZTypeID=case when a.ZTypeID=0 then case when b.ZTypeID=0 then 10 
@@ -589,7 +589,7 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @AlfDate date=(Select Top 1substring(FileName,1,8)
+			Declare @AlfDate date=(Select Top 1 substring(FileName,1,8)
 				From OpenXml (@iDoc,@XmlPath,2)	With (FileName varchar(50)))
 			Insert Into [alf].[UpdPrices]
 				(AlfaBetaID,PPriceDate,PPrice,FileName,UpdUser,UpdDate)

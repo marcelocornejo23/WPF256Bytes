@@ -207,6 +207,15 @@ namespace EdlDRO
             get { return _ingdate; }
             set { _ingdate = value; RaisePropertyChanged("IngDate"); }
         }
+        public string ErpDate
+        {
+            get { return Edl256.Helper.ConvertToYY_MM_DD(_ingdate); }
+        }
+
+        public string CliDate
+        {
+            get { return Edl256.Helper.ConvertToYY_MM_DD(_infdate); }
+        }
         public DateTime InfDate
         {
             get { return _infdate; }

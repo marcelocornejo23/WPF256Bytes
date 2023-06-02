@@ -554,6 +554,21 @@ namespace Edl256
                 RetVal = "";
             return RetVal;
         }
+        public static string ConvertToYY_MM_DD(object Value)
+        {
+            string RetVal = "";
+            DateTime Date = new DateTime(2000, 01, 01);
+            try
+            {
+                if (!String.IsNullOrEmpty(Value.ToString()))
+                    Date = (DateTime)(Value);
+            }
+            catch { }
+            RetVal = StrZero(Date.Year, 4).Substring(2, 2) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Day, 2);
+            if (RetVal == "01/01/00" || RetVal == "01/01/01")
+                RetVal = "";
+            return RetVal;
+        }
         public static string DateToHH_MM_SS(DateTime Date)
         {
             string retval = "";
