@@ -248,7 +248,9 @@ namespace AppDRO
                             oEnt.Cuit, oEnt.IvaName,
                             oEnt.IngBInsc, oEnt.IngBTypeName,
                             oEnt.GciaInsc, oEnt.GciaTypeName,
-                            Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), Grupo);
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), 
+                            oEnt.Email,oEnt.Phone,oEnt.Contact,
+                            Grupo);
                     }
                     #endregion
 

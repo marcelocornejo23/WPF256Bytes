@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>645</ApplicationRevision>
+    <ApplicationRevision>647</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -177,6 +177,9 @@
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSOrdersSisCauses.cs" />
     <Compile Include="CustomControls\Ventas\cboSTemplates.cs" />
+    <Compile Include="Reports\Acreedores\dsRepAcreedores.cs">
+      <DependentUpon>dsRepAcreedores.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Acreedores\dsRepAcreedores.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

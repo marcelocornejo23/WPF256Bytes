@@ -17,6 +17,7 @@ namespace DalDRO.AlfaBeta
             spAddData = "[alf].[uspAddCrudDosageForms]";
             spUpdData = "[alf].[uspUpdCrudDosageForms]";
             spDelData = "[alf].[uspDelCrudDosageForms]";
+            spActData = "[alf].[uspActCrudDosageForms]";
         }
 
         #region GetDosageFormComps

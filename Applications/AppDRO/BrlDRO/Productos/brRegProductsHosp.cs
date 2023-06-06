@@ -42,6 +42,9 @@ namespace BrlDRO
                     oEntity.QtyClip = Bdl256.fnHelper.ConvertToInt32(dr["QtyClip"]);
                     oEntity.Lista = dr["Lista"].ToString().Trim();
                     oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
+                    oEntity.Proveedor = Bdl256.fnHelper.ConvertToInt32(dr["Proveedor"]);
+                    oEntity.Cantidad = Bdl256.fnHelper.ConvertToInt32(dr["Cantidad"]);
+                    oEntity.Lote = dr["Lote"].ToString().Trim();
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
                     oEntity.IngDate = Bdl256.fnHelper.ConvertToDateTime(dr["IngDate"]);
                     oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);

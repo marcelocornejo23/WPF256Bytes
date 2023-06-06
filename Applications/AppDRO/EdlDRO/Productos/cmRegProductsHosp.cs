@@ -101,6 +101,9 @@ namespace EdlDRO
         private int _ingid;
         private string _remito;
         private string _factura;
+        private int _proveedor;
+        private int _cantidad;
+        private string _lote;
         #endregion
 
         #region Properties
@@ -240,6 +243,21 @@ namespace EdlDRO
         {
             get { return _factura; }
             set { _factura = value; RaisePropertyChanged("Factura"); }
+        }
+        public int Proveedor
+        {
+            get { return _proveedor; }
+            set { _proveedor = value; RaisePropertyChanged("Proveedor"); }
+        }
+        public int Cantidad
+        {
+            get { return _cantidad; }
+            set { _cantidad = value; RaisePropertyChanged("Cantidad"); }
+        }
+        public string Lote
+        {
+            get { return _lote; }
+            set { _lote = value; RaisePropertyChanged("Lote"); }
         }
         public string Flag
         {

@@ -157,6 +157,8 @@ Begin
 			CodBarras=isnull(q.Bar,''),
 			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
 			Lista=isnull(q.Lis,''),InfDate=m.UpdDate,FacClip=isnull(m.Factura,''),
+			Proveedor=isnull(m.Proveedor,0),
+			Cantidad=isnull(m.Cantidad,0),Lote=isnull(m.Lote,''),
 			QtyClip=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=x.LaboratoryID,LabCliName=x.LaboratoryName,
 			DrugCliID=x.DrugID,
@@ -196,7 +198,7 @@ Begin
 			From [sto].[Transactions] a
 			Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
 			Where a.Doc='IC') t On y.ProductID=t.ProductID and t.rn=1
-		Left Outer Join (Select ProductID=ART,UpdDate=FEC,
+		Left Outer Join (Select ProductID=ART,UpdDate=FEC,Proveedor=COD,Cantidad=can,Lote=LOT,
 			Factura=Right('00'+Convert(varchar(2),SUC),2)+Right('00000000'+Convert(varchar(8),NRO),8),
 			row_number() over (partition by ART Order By ART,FEC Desc) as rn
 			From [256DBF].[dbf].[stoMstBOS]
@@ -218,6 +220,8 @@ Begin
 			CodBarras=isnull(q.Bar,''),
 			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
 			Lista=isnull(q.Lis,''),InfDate=m.UpdDate,FacClip=isnull(m.Factura,''),
+			Proveedor=isnull(m.Proveedor,0),
+			Cantidad=isnull(m.Cantidad,0),Lote=isnull(m.Lote,''),
 			QtyClip=ISNULL(q.Sto-q.rev+q.rec-q.dec+q.dev,0),
 			LabCliID=a.LaboratoryID,LabCliName=isnull(b.Name,''),
 			DrugCliID=a.DrugID,
@@ -247,7 +251,7 @@ Begin
 				From [sto].[Transactions] a
 				Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
 				Where a.Doc='IC') t On a.ProductID=t.ProductID and t.rn=1
-			Left Outer Join (Select ProductID=ART,UpdDate=FEC,
+			Left Outer Join (Select ProductID=ART,UpdDate=FEC,Proveedor=COD,Cantidad=can,Lote=LOT,
 				Factura=Right('00'+Convert(varchar(2),SUC),2)+Right('00000000'+Convert(varchar(8),NRO),8),
 				row_number() over (partition by ART Order By ART,FEC Desc) as rn
 				From [256DBF].[dbf].[stoMstBOS]
@@ -275,7 +279,8 @@ Begin
 				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,
 				a.Discontinued,a.HTypeID,q.bar,q.tro,
 				q.Lis,q.Sto,q.Rev,q.Rec,q.Dec,q.Dev,w.NOM,
-				s.QtyDisp,t.UpdDate,t.DocID,t.Remito,t.Factura,m.UpdDate,m.Factura
+				s.QtyDisp,t.UpdDate,t.DocID,t.Remito,t.Factura,
+				m.UpdDate,m.Factura,m.Proveedor,m.Cantidad,m.Lote
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -284,6 +289,8 @@ Begin
 	End Catch
 End
 GO
+
+
 
 Create Or Alter Procedure [pro].[uspGetProductsFox]
 (
