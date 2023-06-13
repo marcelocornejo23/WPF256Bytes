@@ -18,8 +18,10 @@ namespace DalDRO
             DataTable dt = new DataTable();
             try
             {
+                string spName = "[pro].[uspGetProductsCli]";
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pro].[uspGetProductsCli]", oCon);
+                if(Relacionados) spName = "[pro].[uspGetProductsClr]";
+                SqlCommand oCmd = new SqlCommand(spName, oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;

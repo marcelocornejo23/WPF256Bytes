@@ -16,7 +16,7 @@ namespace BrlDRO
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.dgProductHosp> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductHosp>();
-                DataTable dt = oDal.GetProductsCli(objReg.LaboratoryID, objReg.DrugID, objReg.Pendientes, 
+                DataTable dt = oDal.GetProductsCli(objReg.LaboratoryID, objReg.DrugID, objReg.Pendientes,
                     objReg.Relacionados, objReg.Nuevos, objReg.AlfaBeta, objReg.Revision, objReg.Discontinued, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -52,7 +52,17 @@ namespace BrlDRO
                     oEntity.Factura = dr["Factura"].ToString().Trim();
                     oEntity.CodBarras = dr["CodBarras"].ToString().Trim();
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
-                    oEntities.Add(oEntity);
+                    if (objReg.Pendientes)
+                    {
+                        if (oEntity.InfDate >= objReg.InfDate || oEntity.ProductID > 0)
+                        {
+                            oEntities.Add(oEntity);
+                        }
+                    }
+                    else
+                    {
+                        oEntities.Add(oEntity);
+                    }
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProdCliDesc));
             }
@@ -64,7 +74,7 @@ namespace BrlDRO
         #endregion
 
         #region GetProductsFox
-        public List<EdlDRO.enProduct> GetProductsFox(int LaboratoryID, int DrugID, 
+        public List<EdlDRO.enProduct> GetProductsFox(int LaboratoryID, int DrugID,
             string SearchText, string UserLog)
         {
             List<EdlDRO.enProduct> oEntities = new List<EdlDRO.enProduct>();

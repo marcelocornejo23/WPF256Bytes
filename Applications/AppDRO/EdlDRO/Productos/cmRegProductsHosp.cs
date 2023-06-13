@@ -20,6 +20,7 @@ namespace EdlDRO
         private bool _discontinued;
         private bool _filterlab;
         private bool _filterdro;
+        private DateTime _infdate;
         #endregion
 
         #region Properties
@@ -72,6 +73,11 @@ namespace EdlDRO
         {
             get { return _filterdro; }
             set { _filterdro = value; RaisePropertyChanged("FilterDro"); }
+        }
+        public DateTime InfDate
+        {
+            get { return _infdate; }
+            set { _infdate = value; RaisePropertyChanged("InfDate"); }
         }
         #endregion
     }
