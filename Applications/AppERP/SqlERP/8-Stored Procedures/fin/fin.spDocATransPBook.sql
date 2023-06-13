@@ -59,12 +59,12 @@ Begin
 	Begin Try
 		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
 			a.TTypeID,TTypeName=isnull(c.Name,''),
-			DocNum=isnull(x.DocNum,0),
+			DocNum=case when x.Doc is null then 0 else convert(int,substring(doc,9,8)) end,
 			a.DocDate,c.BExpID,c.Idc,a.Amount
 			From [fin].[TransPBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
-			Left Outer Join [fin].[BankTransfers] x On a.DocID=x.DocID
+			Left Outer Join [gen].[Documents] x On a.DocID=x.DocID
 			Where a.BankID=@BankID and a.DocDate<dateadd(dd,1,@Date)
 				and a.BankDate Is Null
 		Set @Flag=@@Rowcount
@@ -78,6 +78,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create or Alter Procedure [fin].[uspGetBSTransPDocID] 
 (
