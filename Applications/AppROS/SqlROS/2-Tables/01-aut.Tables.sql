@@ -95,7 +95,7 @@ CREATE TABLE [aut].[ArchivosCampos](
 	[OrdNum] [tinyint] NOT NULL,
 	[Position] [int] NOT NULL default(0),
 	[Length] [int] NOT NULL default(0),
-	[Format] [varchar](20) NOT NULL Default(''),
+	[Format] [varchar](50) NOT NULL Default(''),
 	[Note] [varchar](250) NOT NULL Default(''),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
@@ -178,73 +178,61 @@ Select a.FileConvID,a.Name,a.Active,a.FileID,FileName=b.Name,
 	Left Outer Join [aut].[ArchivosCampos] d On a.IdField2=d.FieldID
 GO
 
-Insert Into  [aut].[ArchivosAdministradoras] (Name,CreUser) Values ('ROSFAR','MC')
-Insert Into  [aut].[ArchivosAdministradoras] (Name,CreUser) Values ('CAMOYTE','MC')
-Insert Into  [aut].[ArchivosAdministradoras] (Name,CreUser) Values ('COL.FARM.STA.FE','MC')
-Insert Into  [aut].[ArchivosAdministradoras] (Name,CreUser) Values ('OSE','MC')
-Insert Into  [aut].[ArchivosAdministradoras] (Name,CreUser) Values ('MEDIFE','MC')
-GO
-Insert Into [aut].[ArchivosOperaciones] (Name,CreUser) Values ('REGISTRO DE PEDIDOS','MC')
-GO
-Insert Into [aut].[ArchivosTipos] (Name,CreUser) Values ('TEXTO','MC')
-Insert Into [aut].[ArchivosTipos] (Name,CreUser) Values ('EXCEL','MC')
-GO
-Insert Into [aut].[Archivos] (Name,Active,FileAdmID,FileOperID,FileTypeID,Extensiones,CreUser) Values ('PEDIDOS ESTANDARD ALFABETA',1,1,1,1,'TXT','MC')
-Insert Into [aut].[Archivos] (Name,Active,FileAdmID,FileOperID,FileTypeID,Extensiones,CreUser) Values ('PEDIDOS ESTANDARD GENERICO',1,1,1,1,'TXT','MC')
-Insert Into [aut].[Archivos] (Name,Active,FileAdmID,FileOperID,FileTypeID,Extensiones,CreUser) Values ('PEDIDOS CAMOYTE',1,2,1,1,'TXT','MC')
-Insert Into [aut].[Archivos] (Name,Active,FileAdmID,FileOperID,FileTypeID,Extensiones,CreUser) Values ('PEDIDOS COL.FARM.STA.FE',1,3,1,1,'NOV','MC')
-Insert Into [aut].[Archivos] (Name,Active,FileAdmID,FileOperID,FileTypeID,Extensiones,CreUser) Values ('PEDIDOS OSDE METRO',1,4,1,2,'XLS','MC')
-Insert Into [aut].[Archivos] (Name,Active,FileAdmID,FileOperID,FileTypeID,Extensiones,CreUser) Values ('PEDIDOS OSDE INTERIOR',1,4,1,2,'XLS','MC')
-Insert Into [aut].[Archivos] (Name,Active,FileAdmID,FileOperID,FileTypeID,Extensiones,CreUser) Values ('PEDIDOS MEDIFE',1,5,1,2,'XLS','MC')
-GO
-Insert Into [aut].[ArchivosCampos] (FileID,Name,OrdNum,CreUser) Values (5,'FILIAL',1,'MC')
-Insert Into [aut].[ArchivosCampos] (FileID,Name,OrdNum,CreUser) Values (5,'DELEGACION',2,'MC')
-Insert Into [aut].[ArchivosCampos] (FileID,Name,OrdNum,CreUser) Values (6,'FILIAL',1,'MC')
-Insert Into [aut].[ArchivosCampos] (FileID,Name,OrdNum,CreUser) Values (6,'ORIGEN',2,'MC')
-Insert Into [aut].[ArchivosCampos] (FileID,Name,OrdNum,CreUser) Values (7,'FACTURACION',1,'MC')
-GO
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('PAMI',1,3,3,0,'PAMI',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('PAMI',0,3,4,0,'IOMA',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('PAMI337',1,3,113,0,'PAMI337',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('PAMILIC',1,3,186,0,'PAMILIC',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('IAPOS',1,4,5,0,'IAPOS',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSPAC',1,4,114,0,'ARTE DE CURAR',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('CAJA FORENSE',1,4,120,0,'CAJA FORENSE',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('DOSEP',1,4,205,0,'DOSEP',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('IPS CAMARA',1,2,119,11136,'PEDCAMARA',0,'',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('IPS COLEGIO',1,2,119,11137,'PEDCOLEGIO',0,'',0,'','MC')
-GO
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE METRO',1,5,1,11134,'',1,'06',0,'','MC')
-GO
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 02 CORDOBA',1,6,1,1458,'',3,'200',4,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 02 CORDOBA',1,6,1,1458,'',3,'200',4,'3913','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 02 CORDOBA',1,6,1,1458,'',3,'200',4,'4001','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 04 CHACO',1,6,1,608,'',3,'400',4,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 04 CORRIENTES',1,6,1,21747,'',3,'400',4,'300','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 04 MISIONES',1,6,1,21720,'',3,'400',4,'1200','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 11 MENDOZA',1,6,1,1827,'',3,'1100',4,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 11 SAN JUAN',1,6,1,21713,'',3,'1100',4,'1600','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 11 SAN LUIS',1,6,1,1826,'',3,'1100',4,'1700','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 11 SAN LUIS',1,6,1,1826,'',3,'1100',4,'1703','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'1400','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'2500','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'2504','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'3100','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'3200','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'3201','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 24 BS.AS',1,6,1,560,'',3,'2400',4,'3210','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 26 CHUBUT',1,6,1,15081,'',3,'2600',4,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 26 CHUBUT',1,6,1,15081,'',3,'2600',4,'500','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 26 CHUBUT',1,6,1,15081,'',3,'2600',4,'504','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 33 BS.AS.',1,6,1,579,'',3,'3300',4,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('OSDE 33 BS.AS',1,6,1,579,'',3,'3300',4,'3706','MC')
-GO
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('MEDIFE-ASE',1,7,1,1691,'',5,'Emitir Factura a Nombre de Obra Social A.S.E.',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('MEDIFE-AC-INTERIOR',1,7,1,19327,'',5,'Emitir Factura a Nombre de Medifé A.C. (Interior)',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('MEDIFE-AC-METROPOLITANO',1,7,1,19182,'',5,'Emitir Factura a Nombre de Medifé A.C. (Metropol)',0,'','MC')
-Insert Into [aut].[ArchivosConvenios] (Name,Active,FileID,InvTypeID,EntityID,IdFileName,IdField1,IdValue1,IdField2,IdValue2,CreUser) Values ('MEDIFE-OSPM',1,7,1,21424,'',5,'Emitir Factura a Nombre de OS Prog Med (O.S.P.M.)',0,'','MC')
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'ArchivosVentasPedidos' AND TABLE_SCHEMA = 'aut')
+    DROP TABLE  [aut].[ArchivosVentasPedidos]
 GO
 
-Select * From [aut].[vArchivosConvenios]
+CREATE TABLE [aut].[ArchivosVentasPedidos](
+	[FileID] [int] NOT NULL,
+	[OSocID] [int] NOT NULL,
+	[Receta] [int] NOT NULL,
+	[RecDate] [int] NOT NULL,
+	[Autorizacion] [int] NOT NULL,
+	[AutDate] [int] NOT NULL,
+	[APE] [int] NOT NULL,
+	[Codificado] [int] NOT NULL,
+
+	[AgentCode] [int] NOT NULL,
+	[AgentName] [int] NOT NULL,
+	[MemberCode] [int] NOT NULL,
+	[MemberName] [int] NOT NULL,
+	[Sexo] [int] NOT NULL,
+	[DNI] [int] NOT NULL,
+	[CUIL] [int] NOT NULL,
+	[PhysicianCode] [int] NOT NULL,
+	[PhysicianName] [int] NOT NULL,
+	[MatriculaNacional] [int] NOT NULL,
+	[ProvinciaID] [int] NOT NULL,
+	[MatriculaProvincial] [int] NOT NULL,
+	[DiagnoseCode] [int] NOT NULL,
+	[DiagnoseName] [int] NOT NULL,
+	[ProdCode] [int] NOT NULL,
+	[Producto] [int] NOT NULL,
+	[Quantity] [int] NOT NULL,
+	[Price] [int] NOT NULL,
+	[AlfaBetaID] [int] NOT NULL,
+	[DrugID] [int] NOT NULL,
+	[DrugName] [int] NOT NULL,
+	[DosageID] [int] NOT NULL,
+	[DosageName] [int] NOT NULL,
+	[MUnitID] [int] NOT NULL,
+	[MUnitName] [int] NOT NULL,
+	[Potencia] [int] NOT NULL,
+	[Gtin] [int] NOT NULL,
+	[BarCode] [int] NOT NULL,
+	[Troquel] [int] NOT NULL,
+	[GenCode] [int] NOT NULL,
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+ CONSTRAINT [PK_aut.ArchivosVentasPedidos] PRIMARY KEY CLUSTERED 
+(	[FileID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
 GO
+
+
