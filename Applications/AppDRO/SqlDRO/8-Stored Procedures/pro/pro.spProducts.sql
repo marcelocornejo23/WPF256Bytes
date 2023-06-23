@@ -74,14 +74,14 @@ GO
 
 Create Or Alter Procedure [pro].[uspGetCrudProducts] 
 (
-	@Condition varchar(200),@UserLog varchar(20)
+	@Condition varchar(500),@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(1000)
+		Declare @Source varchar(100),@Columns varchar(1500),@Sql varchar(2000)
 		Set @Source='[pro].[vProducts]'
 		Set @Columns='productid,Name,Detail,UnitName,Active,Enabled,Troquel,BarCode,Gtin,
 			Certificate,AlfaBetaID,LaboratoryID,DrugID,DosageID,AMethID,
@@ -95,7 +95,8 @@ Begin
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,InfDays,
 			StockMin,AllowChg,QuoteReq,InPriceList,Discount1,Discount2,
 			InfNote,InfUser,InfDate,Revision,RevUser,RevDate,
-			ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,UpdAlfaBeta,
+			ProdFraID,ProdFraName,ProdCliID,ProdFoxID,ProdNueID,
+			UnitsCli,UnitsFox,UnitsNue,UpdAlfaBeta,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -144,7 +145,8 @@ Begin
 					InPriceList,Discount1,Discount2,
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					Revision,RevUser,RevDate,UpdAlfaBeta,
-					ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,CreUser)
+					ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,
+					ProdFraID,CreUser)
 				Select Name,Detail,UnitName,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
@@ -162,7 +164,8 @@ Begin
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					Revision,RevUser=case when Revision=1 then @UserLog else '' end,
 					RevDate=case when Revision=1 then getdate() else null end,
-					UpdAlfaBeta,ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,@UserLog
+					UpdAlfaBeta,ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,
+					ProdFraID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -181,7 +184,7 @@ Begin
 						Labelled bit,Serialized bit,Imported bit,ExpMinMonth int,
 						ProdCliID int,ProdFoxID int,ProdNueID int,UnitsCli int,UnitsFox int,UnitsNue int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
-						TasaIva smallmoney,TasaImpInt smallmoney,
+						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
 						StockCri int,InfDays int,StockMin int,UpdAlfaBeta bit,
 						AllowChg bit,QuoteReq bit,InfNote varchar(250),
@@ -253,7 +256,7 @@ Begin
 					RevDate=case when x.Revision=1 and a.Revision=0 then getdate() else null end,
 					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,ProdNueID=x.ProdNueID,
 					UnitsCli=x.UnitsCli,UnitsFox=x.UnitsFox,UnitsNue=x.UnitsNue,
-					UpdUser=@UserLog,UpdDate=GETDATE()
+					ProdFraID=x.ProdFraID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
 				    OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,Name varchar(50),Detail varchar(50),
@@ -274,7 +277,7 @@ Begin
 						PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
-						TasaIva smallmoney,TasaImpInt smallmoney,
+						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
 						StockCri int,InfDays int,StockMin int,UpdAlfaBeta bit,
 						AllowChg bit,QuoteReq bit,InfNote varchar(250),

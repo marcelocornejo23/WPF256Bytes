@@ -8,13 +8,16 @@ As
 		DosageComp=case when isnull(d.DosageComp,'')='' then 
 			Right('000'+Convert(varchar(3),a.DosageID),3) else d.DosageComp end,
 		MUnitName=isnull(e.name,''),
-		CTempName=isnull(g.Name,'')
+		CTempName=isnull(g.Name,''),
+		ProdFraName=case when h.ProductID is null then '' else
+			rtrim(h.name)+' '+rtrim(h.detail) end
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 		Left Outer Join [alf].[DosageForms] d On a.DosageID=d.DosageID
 		Left Outer Join [alf].[UnitsOfMeasurement] e On a.MUnitID=e.MUnitID
 		Left Outer Join [pro].[ConservationTemps] g On a.CTempID=g.CTempID
+		Left Outer Join [pro].[Products] h On a.ProdFraID=h.ProductID
 GO
 
 Create Or Alter View [pro].[vProductsInf]

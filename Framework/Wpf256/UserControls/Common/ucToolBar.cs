@@ -508,6 +508,8 @@ namespace Wpf256
                         else
                         {
                             Msg = "Desea Duplicar este Registro";
+                            if (!String.IsNullOrEmpty(tbBtnTag))
+                                Msg = tbBtnTag;
                         }
                         if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
                         {

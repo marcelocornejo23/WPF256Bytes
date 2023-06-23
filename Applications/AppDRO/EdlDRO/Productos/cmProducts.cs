@@ -110,6 +110,9 @@ namespace EdlDRO
                     case 3:
                         RetVal = "I";
                         break;
+                    case 4:
+                        RetVal = "F";
+                        break;
                 }
                 return RetVal;
             }
@@ -152,6 +155,7 @@ namespace EdlDRO
         public int IngID { get; set; }
         public string Remito { get; set; }
         public string Factura { get; set; }
+        public int ProdFraID { get; set; }
         public string Flag
         {
             get
@@ -364,6 +368,8 @@ namespace EdlDRO
         private int _unitscli;
         private int _unitsfox;
         private int _unitsnue;
+        private int _prodfraid;
+        private string _prodfraname;
         #endregion
 
         #region Properties
@@ -526,6 +532,9 @@ namespace EdlDRO
                         break;
                     case 3:
                         RetVal = "I";
+                        break;
+                    case 4:
+                        RetVal = "F";
                         break;
                 }
                 return RetVal;
@@ -1067,6 +1076,16 @@ namespace EdlDRO
             get { return _unitsnue; }
             set { _unitsnue = value; RaisePropertyChanged("UnitsNue"); }
         }
+        public int ProdFraID
+        {
+            get { return _prodfraid; }
+            set { _prodfraid = value; RaisePropertyChanged("ProdFraID"); }
+        }
+        public string ProdFraName
+        {
+            get { return _prodfraname; }
+            set { _prodfraname = value; RaisePropertyChanged("ProdFraName"); }
+        }
         #endregion
     }
     #endregion
@@ -1588,6 +1607,9 @@ namespace EdlDRO
                         break;
                     case 3:
                         RetVal = "I";
+                        break;
+                    case 4:
+                        RetVal = "F";
                         break;
                 }
                 return RetVal;

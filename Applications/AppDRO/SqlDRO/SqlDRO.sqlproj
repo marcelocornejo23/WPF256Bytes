@@ -1039,4 +1039,16 @@
   <ItemGroup>
     <None Include="1-User Defined Types\med.udDataTypes.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sto\sto.tbTransProd.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="4-Triggers\sto\sto.trTransProd.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\sto\sto.vTransProd.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\sto\sto.spTransProd.sql" />
+  </ItemGroup>
 </Project>

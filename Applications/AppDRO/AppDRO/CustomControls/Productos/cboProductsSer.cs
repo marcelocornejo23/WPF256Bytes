@@ -145,7 +145,8 @@ namespace AppDRO
                             ValLog0 = oEntity.SNTInf,
                             ValLog1 = oEntity.Serialized,
                             ValLog2 = oEntity.Labelled,
-                            ValDte0 = oEntity.VtoDate
+                            ValDte0 = oEntity.VtoDate,
+                            ValInt7 = oEntity.Units
                         });
                     }
                 }
@@ -196,6 +197,7 @@ namespace AppDRO
             obj.BatchID = oEntity.ValInt2;
             obj.VtoDate = oEntity.ValDte0;
             obj.ExpDate = Wpf256.BaseHelper.ConvertToYYMM(oEntity.ValDte0);
+            obj.Units = oEntity.ValInt7;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

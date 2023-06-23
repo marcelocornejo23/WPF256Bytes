@@ -70,3 +70,25 @@ Insert Into dbo.Menu
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (32,28,'Impresion de Etiquetas','AppDRO','ucRegs','cnRegsSerLabels','QRCode','Varios')
 GO
+
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
+	Values (32,15,'Fraccionamientos','AppDRO','ucDocs','cnDocsTransProd','Default')
+GO
+Select * from dbo.menu where Header in ('Transferencias','Fraccionamientos')
+
+Select * from dbo.PermissionGroups where menuid IN (217,388)
+Select * from dbo.Permissions where menuid IN (217,388)
+
+Insert Into dbo.PermissionGroups
+	(UserGroupID,UserProfileID,UserLevelID,MenuID,IsVisible,IsEnabled,TemplateID,IsShortCut,IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS)
+	Select UserGroupID,UserProfileID,UserLevelID,MenuID=388,IsVisible,IsEnabled,TemplateID,IsShortCut,IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledD,IsEnabledS
+	from dbo.PermissionGroups where menuid=217
+GO
+
+Select * From gen.AppDocs order by DocTyp
+
+Insert Into gen.AppDocs (DocTyp,name,DocType,PrintFormName,PDFPrinter,PrintAfterInsert,PrintAfterUpdate,PrintPreview,MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail)
+values ('TP','FRACCIONAMIENTO','STOCK','GENERAL',0,0,0,0,0,0,0,0,0)
+GO
+

@@ -1,9 +1,9 @@
 ﻿Create or Alter View [pro].[vProductsLabel]
 As
 	Select a.ProductID,a.Name,a.Detail,a.Troquel,a.BarCode,
-		a.Active,a.SntInf,a.Serialized,a.Labelled,a.UnitItem,
+		a.Active,a.SntInf,a.Serialized,a.Labelled,a.UnitItem,a.Units,
 		a.UnitPack,a.CTempID,a.CTempNote,
-		a.HTypeID,a.CTypeID,a.STypeID,
+		a.HTypeID,a.CTypeID,a.STypeID,a.ProdFraID,
 		GTIN=case when gtin='' and a.barcode<>'' 
 			then '0'+a.BarCode else a.GTIN end,
 		LaboratoryName=isnull(b.Name,''),CTempName=isnull(c.Name,'')
@@ -13,9 +13,9 @@ As
 	Union
 	--OTROS GTIN QUE TUVO EL PRODUCTO
 	Select a.ProductID,a.Name,a.Detail,z.Troquel,z.BarCode,
-		z.Active,a.SntInf,a.Serialized,a.Labelled,a.UnitItem,
+		z.Active,a.SntInf,a.Serialized,a.Labelled,a.UnitItem,a.Units,
 		a.UnitPack,a.CTempID,a.CTempNote,
-		a.HTypeID,a.CTypeID,a.STypeID,z.GTIN,
+		a.HTypeID,a.CTypeID,a.STypeID,a.ProdFraID,z.GTIN,
 		LaboratoryName=isnull(b.Name,''),CTempName=isnull(c.Name,'')
 		From [pro].[Batchs] z
 		Left Outer Join [pro].[Products] y On z.Gtin=y.Gtin
@@ -115,7 +115,7 @@ Begin
 						a.BarCode,a.Troquel,a.Gtin,
 						a.SNTInf,a.Serialized,a.Labelled,SerialPackID=0,
 						SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
-						UnitItem=0,QtyDisp=isnull(b.Units,0)
+						a.Units,UnitItem=0,QtyDisp=isnull(b.Units,0)
 						From [pro].[Products] a
 						Left Outer Join [sto].[ProductStock] b On a.ProductID=b.ProductID
 							and b.StockID=@StockID
@@ -133,7 +133,7 @@ Begin
 								a.BarCode,a.Troquel,a.Gtin,
 								a.SNTInf,a.Serialized,a.Labelled,SerialPackID=0,
 								SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
-								UnitItem=0,QtyDisp=isnull(b.Units,0)
+								a.Units,UnitItem=0,QtyDisp=isnull(b.Units,0)
 								From [pro].[Products] a
 								Left Outer Join [sto].[ProductStock] b On a.ProductID=b.ProductID
 									and b.StockID=@StockID
@@ -149,7 +149,7 @@ Begin
 								a.BarCode,a.Troquel,a.Gtin,
 								a.SNTInf,a.Serialized,a.Labelled,SerialPackID=0,
 								SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
-								UnitItem=0,QtyDisp=isnull(b.Units,0)
+								a.Units,UnitItem=0,QtyDisp=isnull(b.Units,0)
 								From [pro].[Products] a
 								Left Outer Join [sto].[ProductStock] b On a.ProductID=b.ProductID
 									and b.StockID=@StockID
@@ -172,7 +172,7 @@ Begin
 						Gtin=IsNull(c.Gtin,''),a.SNTInf,Serialized=1,a.Labelled,
 						SerialPackID=a.PackID,
 						a.SerialID,a.TraceCode,a.LabelCode,a.SerieLength,
-						a.UnitItem,QtyDisp=a.UnitItem
+						b.Units,a.UnitItem,QtyDisp=a.UnitItem
 						From [pro].[ProdSerials] a
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
@@ -189,7 +189,7 @@ Begin
 						Gtin=IsNull(c.Gtin,''),a.SNTInf,Serialized=1,a.Labelled,
 						SerialPackID=a.PackID,
 						a.SerialID,a.TraceCode,a.LabelCode,a.SerieLength,
-						a.UnitItem,QtyDisp=a.UnitItem
+						b.Units,a.UnitItem,QtyDisp=a.UnitItem
 						From [pro].[ProdSerials] a
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
@@ -211,7 +211,7 @@ Begin
 						Gtin=IsNull(c.Gtin,''),SNTInf=0,Serialized=0,Labelled=0,
 						SerialPackID=0,
 						SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
-						UnitItem=a.UnitPack,QtyDisp=a.UnitPack
+						b.Units,UnitItem=a.UnitPack,QtyDisp=a.UnitPack
 						From [pro].[ProdPacks] a
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
@@ -228,7 +228,7 @@ Begin
 						Gtin=IsNull(c.Gtin,''),SNTInf=0,Serialized=0,Labelled=0,
 						SerialPackID=0,
 						SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
-						UnitItem=a.UnitPack,QtyDisp=a.UnitPack
+						b.Units,UnitItem=a.UnitPack,QtyDisp=a.UnitPack
 						From [pro].[ProdPacks] a
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID

@@ -97,6 +97,7 @@
     <Compile Include="Stock\brStockControl.cs" />
     <Compile Include="Stock\brRegProdPacks.cs" />
     <Compile Include="Stock\brRegProdSerials.cs" />
+    <Compile Include="Stock\brTransProd.cs" />
     <Compile Include="Trazabilidad\brParameters.cs" />
     <Compile Include="Ventas\brDocFactura.cs" />
     <Compile Include="Ventas\brDocForms.cs" />

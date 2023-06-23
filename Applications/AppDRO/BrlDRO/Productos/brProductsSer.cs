@@ -25,6 +25,7 @@ namespace BrlDRO
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oEntity.Batch = dr["Batch"].ToString().Trim();
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
@@ -78,6 +79,7 @@ namespace BrlDRO
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
@@ -87,6 +89,7 @@ namespace BrlDRO
                     oEntity.CTempID= Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oEntity.ProdFraID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFraID"]);
                 }
             }
             catch (Exception ex)
@@ -252,7 +255,7 @@ namespace BrlDRO
                     else
                     {
                         if (ProductGln != oGS1Code.Gln)
-                            RetVal = "NO COINCIDE EL NUMERO DE GLN" + oGS1Code.Gln;
+                            RetVal = "NO COINCIDE EL NUMERO DE GLN " + oGS1Code.Gln;
                         else
                         {
                             if (ProductGenBatch && ProductBatch != oGS1Code.Lote)

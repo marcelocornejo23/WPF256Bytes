@@ -714,6 +714,9 @@
     <Compile Include="Views\Stock\Docs\cnDocsStockControl.xaml.cs">
       <DependentUpon>cnDocsStockControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Stock\Docs\cnDocsTransProd.xaml.cs">
+      <DependentUpon>cnDocsTransProd.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Stock\Docs\cnGridXProdSerials.xaml.cs">
       <DependentUpon>cnGridXProdSerials.xaml</DependentUpon>
     </Compile>
@@ -1540,6 +1543,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Stock\Docs\cnDocsStockControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Docs\cnDocsTransProd.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

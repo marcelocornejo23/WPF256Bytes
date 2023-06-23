@@ -423,6 +423,9 @@ namespace EdlDRO.Ventas
                     case 3:
                         RetVal = "I";
                         break;
+                    case 4:
+                        RetVal = "F";
+                        break;
                 }
                 return RetVal;
             }

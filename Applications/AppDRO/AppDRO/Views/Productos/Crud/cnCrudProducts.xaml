@@ -10,7 +10,8 @@
              mc:Ignorable="d" 
              cntPrimaryKey="ProductID"
              cntQueryOrder="Name"
-             cntAllowBtnState="True" cntAllowBtnAudit="True"         
+             cntAllowBtnState="True" cntAllowBtnAudit="True"   
+             cntToolTipBtnSpecProcess="Fraccionamiento"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

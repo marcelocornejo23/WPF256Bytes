@@ -145,6 +145,7 @@
     <Compile Include="Stock\cmStockExps.cs" />
     <Compile Include="Stock\cmStockProducts.cs" />
     <Compile Include="Stock\cmStockSerials.cs" />
+    <Compile Include="Stock\cmTransProd.cs" />
     <Compile Include="Stock\cmTransfers.cs" />
     <Compile Include="Stock\cmWareHouse.cs" />
     <Compile Include="Stock\cmInventories.cs" />
