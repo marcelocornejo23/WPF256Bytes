@@ -18,6 +18,7 @@ namespace EdlDRO.Ventas
         #region Fields
         private int _agentid;
         private int _priority;
+        private int _daysbud;
         #endregion
 
         #region Properties
@@ -30,6 +31,11 @@ namespace EdlDRO.Ventas
         {
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
+        }
+        public int DaysBud
+        {
+            get { return _daysbud; }
+            set { _daysbud = value; RaisePropertyChanged("DaysBud"); }
         }
         #endregion
 

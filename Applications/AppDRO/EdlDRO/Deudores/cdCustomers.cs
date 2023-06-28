@@ -13,6 +13,7 @@ namespace EdlDRO
         private int _invtypeid;
         private int _smanagerid;
         private int _amanagerid;
+        private int _daysbud;
         #endregion
 
         #region Properties
@@ -35,6 +36,11 @@ namespace EdlDRO
         {
             get { return _amanagerid; }
             set { _amanagerid = value; RaisePropertyChanged("AManagerID"); }
+        }
+        public int DaysBud
+        {
+            get { return _daysbud; }
+            set { _daysbud = value; RaisePropertyChanged("DaysBud"); }
         }
         #endregion
 

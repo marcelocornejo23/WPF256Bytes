@@ -142,18 +142,18 @@ Begin
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
-					Priority,Note,CreUser)
+					DaysBud,Priority,Note,CreUser)
 				Select InvTypeID,FacTypeID,FacItemID,
 					CustomerID,CustInvID,CustPayID,
 					SPersonID,StockID,AgentID,
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
-					Priority,Note,@UserLog
+					DaysBud,Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
 						CustomerID int,CustInvID int,CustPayID int,
-						SPersonID int,StockID int,AgentID int,
+						SPersonID int,StockID int,AgentID int,DaysBud int,
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
@@ -201,7 +201,7 @@ Begin
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					CustomerID=x.CustomerID,CustInvID=x.CustInvID,CustPayID=x.CustPayID,
 					SPersonID=x.SPersonID,StockID=x.StockID,AgentID=x.AgentID,
-					PurchaseOrder=x.PurchaseOrder,
+					PurchaseOrder=x.PurchaseOrder,DaysBud=x.DaysBud,
 					TemplateID=x.TemplateID,DesTyp=x.DesTyp,DesID=x.DesID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
@@ -211,7 +211,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
 						CustomerID int,CustInvID int,CustPayID int,
-						SPersonID int,StockID int,AgentID int,
+						SPersonID int,StockID int,AgentID int,DaysBud int,
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
@@ -231,38 +231,6 @@ Begin
 		Declare @ErrorID int,@RaisError bit=1
 		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [sal].[uspDelDocsBudGets] 
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [sal].[BudGets]
-			Where DocID In (Select DocID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int))
-		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -293,6 +261,38 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspDelDocsBudGets] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [sal].[BudGets]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

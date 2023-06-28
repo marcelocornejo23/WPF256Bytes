@@ -129,6 +129,7 @@
     <Folder Include="2-Tables\med" />
     <Folder Include="6-Views\med" />
     <Folder Include="8-Stored Procedures\med" />
+    <Folder Include="8-Stored Procedures\gen" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -332,6 +333,7 @@
     <None Include="8-Stored Procedures\med\med.spPrescriptions.sql" />
     <None Include="2-Tables\sal\sal.tbDocForms.sql" />
     <None Include="2-Tables\pro\pro.tbProductsErpHosFox.sql" />
+    <None Include="8-Stored Procedures\gen\gen.spParameters.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

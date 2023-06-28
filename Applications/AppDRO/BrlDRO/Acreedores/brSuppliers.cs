@@ -665,7 +665,6 @@ namespace BrlDRO
         }
         #endregion
 
-
         #region GetList
         public List<EdlERP.enSupplier> GetList(string SearchText, bool SearchByID, string UserLog)
         {

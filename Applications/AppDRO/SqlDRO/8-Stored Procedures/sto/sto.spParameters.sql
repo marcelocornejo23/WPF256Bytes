@@ -10,7 +10,7 @@ Create Or Alter Procedure [sto].[uspGetParameters]
 As
 --EXEC [sto].[uspGetParameters] 'PD'
 Begin
-	Select a.SRVFileName,a.SRVFilePath,a.SntDateIni,
+	Select a.SRVFileName,a.SRVFilePath,a.SntDateIni,a.DaysBud,
 		PrintFormName=isnull(z.PrintFormName,'GENERAL'),
 		MaxCopies=isnull(z.MaxCopies,0),
 		DefCopies=isnull(z.DefCopies,0),

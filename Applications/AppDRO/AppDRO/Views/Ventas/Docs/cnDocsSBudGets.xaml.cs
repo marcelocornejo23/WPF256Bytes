@@ -46,9 +46,9 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
-            BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1PR");
-            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("1PR");
+            EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
             _IvaTasas = par.IvaTasas;
             _Taxes = par.Taxes;
@@ -67,7 +67,7 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
-            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+            EdlDRO.cdCustomer oCustomer = (EdlDRO.cdCustomer)oEntity;
             objDoc.Entity = oCustomer;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
@@ -83,13 +83,15 @@ namespace AppDRO
         #endregion
 
         #region ParEntity
-        private void ParEntity(EdlERP.cmCustomer oEntity)
+        private void ParEntity(EdlDRO.cdCustomer oEntity)
         {
+            objDoc.DaysBud = 0;
             if (oEntity.Name != null)
             {
                 objDoc.CustomerID = oEntity.CustomerID;
                 objDoc.CustomerName = oEntity.Name;
                 objDoc.CityName = oEntity.CityName;
+                objDoc.DaysBud = oEntity.DaysBud;
                 _CustIvaID = oEntity.IvaID;
             }
             if (FormAction != Wpf256.Forms.Action.Update)

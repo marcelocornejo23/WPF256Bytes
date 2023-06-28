@@ -58,6 +58,7 @@ CREATE TABLE [sal].[BudGets](
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[FDiscount] [bit] NOT NULL Default(0),
 	[DiscountG] [smallmoney] NOT NULL Default(0),
+	[DaysBud] [int] NOT NULL Default(3),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],

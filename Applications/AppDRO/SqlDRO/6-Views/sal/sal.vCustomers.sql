@@ -32,7 +32,7 @@ As
 		CityPostalCode=isnull(b.PostalCode,''),
 		a.email,a.phone,a.fax,a.contact,a.note,a.OwnChecks,a.FCE,
 		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,GenDaysTol=e.DaysTol,
-		a.upduser,a.upddate,a.creuser,a.credate,
+		a.DaysBud,a.upduser,a.upddate,a.creuser,a.credate,
 		a.NoteInv,a.CustPayID,CustPayName=isnull(c.Name,''),
 		a.InvProd,a.SManagerID,a.AManagerID,
 		InvTypeID=isnull(z.InvTypeID,0),

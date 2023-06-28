@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>654</ApplicationRevision>
+    <ApplicationRevision>655</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -138,6 +138,7 @@
     <Compile Include="CustomControls\Compras\cboPLabPriceList.cs" />
     <Compile Include="CustomControls\Compras\cboPTemplates.cs" />
     <Compile Include="CustomControls\Deudores\cboAccountsManagers.cs" />
+    <Compile Include="CustomControls\Deudores\cboCustomers.cs" />
     <Compile Include="CustomControls\Deudores\cboSalesManagers.cs" />
     <Compile Include="CustomControls\Deudores\cboSFacTypes.cs" />
     <Compile Include="CustomControls\Deudores\cboFixPrices.cs" />
@@ -609,6 +610,9 @@
     <Compile Include="Views\Estadisticas\cnRepsSttSProducts.xaml.cs">
       <DependentUpon>cnRepsSttSProducts.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\General\cnRegsParameters.xaml.cs">
+      <DependentUpon>cnRegsParameters.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Logistica\Docs\cnDocsPackages.xaml.cs">
       <DependentUpon>cnDocsPackages.xaml</DependentUpon>
     </Compile>
@@ -1056,6 +1060,9 @@
     <Compile Include="Views\Ventas\Docs\cnDocsSTendersBase.xaml.cs">
       <DependentUpon>cnDocsSTendersBase.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnEntCustomerDoc.xaml.cs">
+      <DependentUpon>cnEntCustomerDoc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnGridSProdSerials.xaml.cs">
       <DependentUpon>cnGridSProdSerials.xaml</DependentUpon>
     </Compile>
@@ -1405,6 +1412,10 @@
     <Page Include="Views\Estadisticas\cnRepsSttSProducts.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\General\cnRegsParameters.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Logistica\Docs\cnDocsPackages.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1999,6 +2010,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\cnDocsSTendersBase.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnEntCustomerDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

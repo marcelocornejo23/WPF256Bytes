@@ -11,7 +11,7 @@
 As
 Begin
 	Begin Try
-		Select a.CustomerID,a.Name,a.Active,
+		Select a.CustomerID,a.Name,a.Active,a.DaysBud,
 			a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
 			a.InvTypeID,a.SPersonID,a.CustTypeID,
 			a.PayTypeID,a.PayMethID,a.DaysDue,a.FDiscount,a.PListID,
@@ -69,7 +69,7 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.Enabled=1
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
-			Group By a.CustomerID,a.Name,a.Active,
+			Group By a.CustomerID,a.Name,a.Active,a.DaysBud,
 				a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
 				a.InvTypeID,a.SPersonID,a.CustTypeID,
 				a.PayTypeID,a.PayMethID,a.DaysDue,a.FDiscount,a.PListID,
@@ -96,7 +96,7 @@ Create Or Alter Procedure [sal].[uspRepCustomersGen]
 As
 Begin
 	Begin Try
-		Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.TaxName,
+		Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.TaxName,a.DaysBud,
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
 			a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.NoteInv,
 			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.OwnChecks,a.FCE,
@@ -214,7 +214,7 @@ Begin
 			addressstreet,addressnumber,addressfloor,addressnote,
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
 			phone,fax,contact,note,upduser,upddate,creuser,credate,ownchecks,fce,
-			noteinv,custpayid,custpayname,
+			noteinv,custpayid,custpayname,daysbud,
 			limcredctr,limcredinv,limcredval,limcredday,gendaystol,ivaname,paytypename,paymethname,
 			invprod,invtypeid,smanagerid,amanagerid,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
@@ -260,21 +260,21 @@ Begin
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Note,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					NoteInv,SManagerID,AManagerID,CreUser,PayTypeID)
+					DaysBud,NoteInv,SManagerID,AManagerID,CreUser,PayTypeID)
 				Select Name,Active,AdmDoc,CustTypeID,OwnChecks,FCE,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Note,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					NoteInv,SManagerID,AManagerID,@UserLog,0
+					DaysBud,NoteInv,SManagerID,AManagerID,@UserLog,0
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,TaxName varchar(50),
 						Cuit char(11),IvaID tinyint,
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),
-						OwnChecks bit,FCE bit,
+						OwnChecks bit,FCE bit,DaysBud int,
 						AddressStreet varchar(80),CustPayID int,
 						AddressNumber varchar(10),
 						AddressFloor tinyint,Note varchar(250),
@@ -346,7 +346,7 @@ Begin
 					Note=x.Note,OwnChecks=x.OwnChecks,FCE=x.FCE,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
-					NoteInv=x.NoteInv,
+					DaysBud=x.DaysBud,NoteInv=x.NoteInv,
 					SManagerID=x.SManagerID,AManagerID=x.AManagerID,
 					CustPayID=x.CustPayID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -361,7 +361,7 @@ Begin
 						AddressNumber varchar(10),DaysDue int,
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
-						OwnChecks bit,FCE bit,
+						OwnChecks bit,FCE bit,DaysBud int,
 						PostalCode char(8),Email varchar(200),CustPayID int,
 						Phone varchar(200),Fax varchar(200),Contact varchar(200),
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
@@ -524,5 +524,57 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sal].[uspGetCustomersDro]
+(
+	@SearchText varchar(100),@SearchByID bit,
+	@UserLog varchar(20)
+)
+As
+--Exec sal.uspGetCustomersDro '',0,'marcelo'
+--Exec sal.uspGetCustomersDro 'SAN',0,'marcelo'
+--Exec sal.uspGetCustomersDro '111',0,'marcelo'
+--Exec sal.uspGetCustomersDro '30999003156',0,'marcelo'
+Begin
+	Begin Try
+		Set @SearchByID=IsNumeric(@SearchText)
+		If @SearchByID=0
+			Select a.CustomerID,a.Name,b.provcode,
+				cityname=b.name,a.active,a.phone,a.cuit,a.DaysBud
+				From [sal].[vCustomers] a
+				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+				Where a.Enabled=1 and (@SearchText='' 
+					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+					and a.InvTypeID=1
+		Else
+			Begin
+				If Len(@SearchText)<6
+					Select a.CustomerID,a.Name,b.provcode,
+						cityname=b.name,a.active,a.phone,a.cuit,a.DaysBud
+						From [sal].[vCustomers] a
+						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+						Where Convert(int,@SearchText)=a.CustomerID
+							and a.Enabled=1
+							and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+							and a.InvTypeID=1
+				Else
+					Select a.CustomerID,a.Name,b.provcode,
+						cityname=b.name,a.active,a.phone,a.cuit,a.DaysBud
+						From [sal].[vCustomers] a
+						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+						Where (Len(@SearchText)=11 and a.Cuit=@SearchText)
+							and a.Enabled=1
+							and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+							and a.InvTypeID=1
+			End
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+
+End	
+GO
 
 

@@ -74,3 +74,7 @@ GO
 
 Update dbo.Parameters Set StockCri=10,ProUpdDays=30
 GO
+
+Alter Table dbo.Parameters
+	Add DaysBud int not null default(3)
+GO

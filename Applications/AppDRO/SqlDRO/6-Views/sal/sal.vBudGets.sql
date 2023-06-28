@@ -8,7 +8,7 @@ As
 		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,
 		a.fixprice,a.DecPrice,a.fdiscount,a.discountg,
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
-		a.upduser,a.upddate,a.creuser,a.credate,
+		a.DaysBud,a.upduser,a.upddate,a.creuser,a.credate,
 		CustomerName=isnull(b.Name,''),
 		Address=isnull(b.AddressStreet,''),
 		ProvCode=isnull(b.ProvCode,''),
