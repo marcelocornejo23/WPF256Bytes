@@ -79,7 +79,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = IsTotalPrice ? Math.Round(Price * Quantity, DecPrice) : Math.Round(UnitPrice * Quantity, DecPrice);
+                decimal RetVal = IsTotalPrice ? Math.Round(PriceUnix * Quantity, DecPrice) : Math.Round(UnixPrice * Quantity, DecPrice);
                 return RetVal;
             }
         }

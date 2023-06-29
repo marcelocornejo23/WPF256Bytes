@@ -370,6 +370,14 @@ Begin
 					With (LabelCode varchar(100),TraceCode varchar(38),
 						DocTyp char(2),DocID int,Retained bit)
 
+			Insert Into [pro].[ProdPackSerials]
+				(PackID,SerialID)
+				Select b.PackID,b.SerialID
+					From OpenXml (@iDoc,@XmlPathSeries,2) 
+						With (TraceCode varchar(38)) a
+						Left Outer Join [pro].[ProdSerials] b On a.TraceCode=b.TraceCode
+					Where b.PackID>0
+
 			Update [sto].[IncomesControl] 
 				Set Incidence=@Incidence,Note=@Note,DocCauseID=@DocCauseID
 				From [sto].[IncomesControl]

@@ -36,6 +36,7 @@ namespace EdlDRO.Ventas
         private int _spersonid;
         private decimal _persale;
         private decimal _perpaid;
+        private int _qtyfracc;
         #endregion
 
         #region Properties
@@ -184,6 +185,12 @@ namespace EdlDRO.Ventas
         {
             get { return _perpaid; }
             set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int QtyFracc
+        {
+            get { return _qtyfracc; }
+            set { _qtyfracc = value; RaisePropertyChanged("QtyFracc"); }
         }
         #endregion
 

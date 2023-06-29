@@ -64,9 +64,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Update [pro].[ProdPacks] 
-			Set Cancel=0,Active=1
+			Set Cancel=0,Active=1,UnitPack=x.UnitPack
 			From [pro].[ProdPacks] a,
-			(Select PackID From inserted	
+			(Select PackID,UnitPack=count(SerialID) 
+				From inserted	
 				Group By PackID) x
 			Where a.PackID=x.PackID	
 		Update [pro].[ProdSerials]
@@ -74,7 +75,8 @@ Begin
 			From [pro].[ProdSerials] y,
 			(Select PackID,SerialID
 				From Inserted) z
-			Where y.SerialID=z.SerialID 			
+			Where y.SerialID=z.SerialID 
+				and y.PackID<>z.PackID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

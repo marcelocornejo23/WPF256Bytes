@@ -37,7 +37,6 @@ namespace EdlDRO.Ventas
         private bool _priceqped;
         private bool _finprice;
         private bool _rowautomatic;
-        private int _qtyfracc;
         private int _qtyitems;
         #endregion
 
@@ -154,12 +153,6 @@ namespace EdlDRO.Ventas
         {
             get { return _rowautomatic; }
             set { _rowautomatic = value; RaisePropertyChanged("RowAutomatic"); }
-        }
-        [Edl256.Help(HelpText = "NotQuery")]
-        public int QtyFracc
-        {
-            get { return _qtyfracc; }
-            set { _qtyfracc = value; RaisePropertyChanged("QtyFracc"); }
         }
         [Edl256.Help(HelpText = "NotQuery")]
         public int QtyItems

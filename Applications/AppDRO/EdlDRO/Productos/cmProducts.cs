@@ -2865,7 +2865,7 @@ namespace EdlDRO
         {
             get
             {
-                return PriceUnit ? "lightgray" : "";
+                return PriceUnit ? "gray" : "";
             }
         }
         public decimal UnitPrice

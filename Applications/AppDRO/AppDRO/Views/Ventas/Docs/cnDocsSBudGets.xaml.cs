@@ -31,6 +31,7 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(ndf);
             ndf.StockID = 1;
             ndf.Priority = 3;
+            ndf.QtyFracc = 1;
             ndf.CreDate = DateTime.Now;
             _oNewContext = ndf;
             EdlDRO.Ventas.cmDocBudGet def = new EdlDRO.Ventas.cmDocBudGet();
@@ -113,6 +114,7 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
+                objDoc.PriceUnit = FacTipoID.oEntity.PriceUnit;
                 objDoc.InvTypeID = FacTipoID.oEntity.InvTypeID;
                 objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
                 objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
@@ -243,6 +245,50 @@ namespace AppDRO
         public override void SetReport(Wpf256.cnDocs FormRep)
         {
             Wpf256.CustomControls.TaskDialog.Show("NO ESTA IMPLEMENTADA LA IMPRESION");
+        }
+        #endregion
+
+        #region btnProdInfo
+        private void btnProdInfo_RunClick(object sender, RoutedEventArgs e)
+        {
+            if (objDoc.Detail.Count > 0 && dtgDetail.SelectedIndex > -1 && dtgDetail.SelectedIndex < objDoc.Detail.Count)
+            {
+                EdlDRO.dgProdPreDetail objDet = (EdlDRO.dgProdPreDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+                if (objDet != null)
+                {
+                    if (objDet.ProductID != 0)
+                    {
+                        Wpf256.bcEditWindow oWin = new bcEditWindow(new cnTempSTenderPro(objDet), "Datos Adicionales del Producto", 627, 345, this);
+                        oWin.ShowDialog();
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region SetQuantity
+        private void Quantity_RaiseLostFocus(object sender, RoutedEventArgs e)
+        {
+            if (objDoc.QtyFracc != 3 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                SetQuantity(dtgDetail);
+            }
+        }
+        private void SetQuantity(Wpf256.CustomControls.bcDataGrid dtg)
+        {
+            if (dtg.SelectedIndex > -1)
+            {
+                EdlDRO.Ventas.dgBudGetDetail objDet = (EdlDRO.Ventas.dgBudGetDetail)dtg.Items[dtg.SelectedIndex];
+                if (objDet.PriceUnit)
+                { 
+                    int Quantity = Edl256.Helper.CalculateApproximate(objDet.Quantity, objDet.Units, objDoc.QtyFracc == 2 ? true : false, true);
+                    if(objDet.Quantity!=Quantity)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("SE AJUSTARA LA CANTIDAD PARA EVITAR EL FRACCIONAMIENTO DEL PRODUCTO");
+                        objDet.Quantity = Quantity;
+                    }
+                }
+            }
         }
         #endregion
         public override void Debug()
