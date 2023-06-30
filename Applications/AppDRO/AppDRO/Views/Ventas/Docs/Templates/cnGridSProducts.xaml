@@ -25,30 +25,56 @@
                         Key="TEM" cntMargin="60,0,0,0" 
                         txtTextAlignment="Center"
                         valBinding="true" valWidth="30"
+                        cntTipNote="(F)-Frio,(C) Temperatura Controlada"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                     <cc:ccLblTextBlock x:Name="PscLet" 
                         Key="PSC" cntMargin="90,0,0,0" 
                         txtTextAlignment="Center"
                         valBinding="true" valWidth="30"
+                        cntTipNote="Lista II,III,IV Psicofarmacos"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                     <cc:ccLblTextBlock x:Name="EstLet" 
                         Key="EST" cntMargin="120,0,0,0" 
                         txtTextAlignment="Center"
                         valBinding="true" valWidth="30"
+                        cntTipNote="Lista I,II,III Estupefaciente"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                     <cc:ccLblTextBlock x:Name="SNTLet" 
                         Key="SNT" cntMargin="150,0,0,0" 
                         txtTextAlignment="Center"
                         valBinding="true" valWidth="30"
+                        cntTipNote="(T) Producto Trazado"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="Troquel" 
+                    <cc:ccLblTextBlock x:Name="SaleType" 
+                        Key="TIP" cntMargin="180,0,0,0" 
+                        txtTextAlignment="Center"
+                        valBinding="true" valWidth="30"
+                        cntTipNote="(E) Etico,(H) Hospitalario,(I) Institucional,(F) Fraccionado"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="CostType" 
+                        Key="COS" cntMargin="210,0,0,0" 
+                        txtTextAlignment="Center"
+                        valBinding="true" valWidth="30"
+                        cntTipNote="(O) Orden de Compra,(C) Pedido de Cotizacion,(L) Costo Licitacion,(P) Costo Presupuesto,(R) Costo Reposicion"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="PriceType" 
+                        Key="PRE" cntMargin="240,0,0,0" 
+                        txtTextAlignment="Center"
+                        valBinding="true" valWidth="30"
+                        cntTipNote="(L) Precio Licitacion,(P) Presupuesto,(E) Especial por Cliente,(G) Especial por Tipo de Venta,(X) Lista de Precio,(C) Desctos Cliente"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBox x:Name="Certificate" 
+                        Key="CERT" cntMargin="270,0,0,0"
+                        valBinding="true" valWidth="65"
+                        Style="{DynamicResource GrdTextBoxStyle}"/>
+                    <!--<cc:ccLblTextBlock x:Name="Troquel" 
                         Key="TROQUEL" cntMargin="180,0,0,0"
                         valBinding="true" valWidth="75" txtTextAlignment="Center"
                         Style="{DynamicResource GrdTextBlockStyle}"/>
                     <cc:ccLblTextBox x:Name="Certificate" 
                         Key="CERTIFICADO" cntMargin="255,0,0,0"
                         valBinding="true" valWidth="80"
-                        Style="{DynamicResource GrdTextBoxStyle}"/>
+                        Style="{DynamicResource GrdTextBoxStyle}"/>-->
                     <cc:ccLblTextBox x:Name="Note" 
                         Key="OBSERVACIONES" cntMargin="335,0,0,0"
                         valBinding="true" valWidth="828"

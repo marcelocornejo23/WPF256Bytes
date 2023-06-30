@@ -340,10 +340,10 @@
                                                 StringFormat="{}{0:0;;#}" Mode="TwoWay"
                                                 ValidatesOnExceptions="True"
                                                 UpdateSourceTrigger="PropertyChanged">
-                                        <Binding.ValidationRules>
+                                        <!--<Binding.ValidationRules>
                                             <cc:NumericIsNullOrZeroValidationRule 
                                                         ErrorMessage="LA CANTIDAD DEBE SER MAYOR QUE CERO"/>
-                                        </Binding.ValidationRules>
+                                        </Binding.ValidationRules>-->
                                     </Binding>
                                 </cc:dgTextBoxInteger>
                             </DataTemplate>

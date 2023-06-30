@@ -212,7 +212,7 @@ namespace EdlDRO
                 switch (_ctempid)
                 {
                     case 1:
-                        RetVal = "N";
+                        RetVal = "";
                         break;
                     case 2:
                         RetVal = "F";

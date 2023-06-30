@@ -129,7 +129,7 @@ namespace EdlDRO
                 switch (CTempID)
                 {
                     case 1:
-                        RetVal = " ";
+                        RetVal = "";
                         break;
                     case 2:
                         RetVal = "F";
@@ -1871,26 +1871,21 @@ namespace EdlDRO
             get
             {
                 string RetVal = "";
-                if (!_discontinued)
-                    RetVal = "X";
-                else
+                switch (_ctempid)
                 {
-                    switch (_ctempid)
-                    {
-                        case 1:
-                            RetVal = "";
-                            break;
-                        case 2:
-                            RetVal = "F";
-                            break;
-                        case 3:
-                            RetVal = "C";
-                            break;
-                        default:
-                            if (!String.IsNullOrEmpty(_ctempname))
-                                RetVal = _ctempname.Substring(0, 1);
-                            break;
-                    }
+                    case 1:
+                        RetVal = "";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
                 }
                 return RetVal;
             }
