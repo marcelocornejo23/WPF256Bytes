@@ -12,7 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-
+//NO HACE FALTA SE USABA PARA QUE EN PRESUPUESTOS SOLO SE BUSQUE CLIENTES PRIVADOS PERO TB NECESITO CLIENTES PUBLICOS PARA LAS COMPRAS DIRECTAS
 namespace AppDRO
 {
     public partial class cnEntCustomerDoc : UserControl

@@ -96,33 +96,36 @@ namespace AppERP
 
         private void GetDetail(BrlERP.brCrudCustomers oBrl, string TabName)
         {
-            switch (TabName)
+            if (!String.IsNullOrEmpty(objDat.Name))
             {
-                case "Tab1":
-                    if (!Tab1Refresh)
-                    {
-                        Tab1Refresh = true;
-                        oBrl.GetSubAccounts(objDat.SubAccounts, objDat.CustomerID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetFacTypes(objDat.FacTypes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
-                    }
-                    break;
-                case "Tab2":
-                    if (!Tab2Refresh || (objDat.AdmDocs.Count == 0 & objDat.CustTypeID != 0))
-                        oBrl.GetAdmDocs(objDat.AdmDocs, objDat.CustomerID, objDat.CustTypeID, Wpf256.bcApplication._UserLog);
-                    if (!Tab2Refresh)
-                    {
-                        Tab2Refresh = true;
-                        oBrl.GetPercepcionesIB(objDat.PercepcionesIB, objDat.CustomerID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetTaxes(objDat.Taxes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
-                    }
-                    break;
-                case "Tab3":
-                    if (!Tab3Refresh)
-                    {
-                        Tab3Refresh = true;
-                        oBrl.GetEmails(objDat.Notifications, objDat.CustomerID, Wpf256.bcApplication._UserLog);
-                    }
-                    break;
+                switch (TabName)
+                {
+                    case "Tab1":
+                        if (!Tab1Refresh)
+                        {
+                            Tab1Refresh = true;
+                            oBrl.GetSubAccounts(objDat.SubAccounts, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                            oBrl.GetFacTypes(objDat.FacTypes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                        }
+                        break;
+                    case "Tab2":
+                        if (!Tab2Refresh || (objDat.AdmDocs.Count == 0 & objDat.CustTypeID != 0))
+                            oBrl.GetAdmDocs(objDat.AdmDocs, objDat.CustomerID, objDat.CustTypeID, Wpf256.bcApplication._UserLog);
+                        if (!Tab2Refresh)
+                        {
+                            Tab2Refresh = true;
+                            oBrl.GetPercepcionesIB(objDat.PercepcionesIB, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                            oBrl.GetTaxes(objDat.Taxes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                        }
+                        break;
+                    case "Tab3":
+                        if (!Tab3Refresh)
+                        {
+                            Tab3Refresh = true;
+                            oBrl.GetEmails(objDat.Notifications, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                        }
+                        break;
+                }
             }
         }
         #endregion

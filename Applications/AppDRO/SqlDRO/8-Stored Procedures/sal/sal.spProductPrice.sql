@@ -282,37 +282,46 @@ Begin
 End
 GO
 
+Create or Alter View [sal].[vProductsStt]
+As
+	Select ProductID=isnull(z.ProductID,a.ProductID),Units=isnull(d.Units,1),
+		ProductName=isnull(d.Name,''),Detail=isnull(d.Detail,''),
+		b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,b.InvTypeID,
+		EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+		a.UnitPrice,a.Disc1,a.Disc2,UnitPCost=a.AverageCost,
+		a.AverageCost,a.DecPrice,UnitsInv=a.Units,a.ProdDesc,
+		Quantity=sum(a.Quantity)
+		From [sal].[InvDesProds] a
+		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
+		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [pro].[ProductsErpHos] z On a.ProductID=z.ProdCliID
+		Left Outer Join [pro].[Products] d On isnull(z.ProductID,a.ProductID)=d.ProductID
+		Group By a.ProductID,d.Units,d.Name,d.Detail,
+			b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,b.InvTypeID,
+			b.CustomerID,c.Name,a.UnitPrice,a.Disc1,a.Disc2,
+			a.AverageCost,a.DecPrice,a.Units,d.Units,a.ProdDesc,
+			z.ProductID,z.ProdCliID
+GO
+
+
 Create Or Alter Procedure [sal].[uspGetProductsStt] 
 (
 	@ProductID int,@CustSttID int,@Registros int,
 	@EntityID int,@UserLog varchar(20)
 )
 As
---Exec [sal].[uspGetProductsStt] 36834,0,20,11,'MC'
+--Exec [sal].[uspGetProductsStt] 90359,0,20,11,'MC'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select Top (@Registros) a.ProductID,Units=isnull(d.Units,1),
-			ProductName=isnull(d.Name,''),Detail=isnull(d.Detail,''),
-			b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,
-			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
-			a.UnitPrice,a.Disc1,a.Disc2,UnitPCost=a.AverageCost,
-			a.AverageCost,a.DecPrice,
-			Quantity=sum(a.Quantity)
-			From [sal].[InvDesProds] a
-			Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-			Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
-			Left Outer Join [pro].[Products] d On a.ProductID=d.ProductID
-			Where a.ProductID=@ProductID
-				and b.Doc='FC' and b.InvTypeID=(Select InvTypeID
+		Select Top (@Registros) *
+			From [sal].[vProductsStt]
+			Where ProductID=@ProductID 
+				and Doc='FC' and InvTypeID=(Select InvTypeID
 				From [sal].[vCustomersBase] Where CustomerID=@EntityID)
-				and (@CustSttID=0 or @CustSttID=b.CustomerID)
-			Group By a.ProductID,d.Units,d.Name,d.Detail,
-				b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,
-				b.CustomerID,c.Name,a.UnitPrice,a.Disc1,a.Disc2,
-				a.AverageCost,a.DecPrice
-			Order By b.DocDate Desc
+				and (@CustSttID=0 or @CustSttID=EntityID)
+			Order By DocDate
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -324,6 +333,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [sal].[uspGetProductsPro]
 (

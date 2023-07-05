@@ -26,17 +26,17 @@ namespace AppDRO
                     val.SearchByID = true;
                     val._oItems.Clear();
                     List<EdlDRO.cdCustomer> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        val._oItems.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).Select(y => new Edl256.edComboBox
-                        {
-                            IdInt = y.CustomerID,
-                            Name = y.Name.ToString(),
-                            Active = y.Active,
-                            ValStr0 = Wpf256.BaseHelper.StrZero(y.CustomerID, 5),
-                            ValStr1 = y.Name,
-                            ValStr2 = y.ProvCode,
-                            ValStr3 = y.CityName,
-                            ValStr4 = y.Phone,
-                        }).ToList());
+                    val._oItems.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    {
+                        IdInt = y.CustomerID,
+                        Name = y.Name.ToString(),
+                        Active = y.Active,
+                        ValStr0 = Wpf256.BaseHelper.StrZero(y.CustomerID, 5),
+                        ValStr1 = y.Name,
+                        ValStr2 = y.ProvCode,
+                        ValStr3 = y.CityName,
+                        ValStr4 = y.Phone,
+                    }).ToList());
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();
@@ -104,8 +104,8 @@ namespace AppDRO
                 try
                 {
                     Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                    string value = val.SelectedValue == null || val.SelectedIndex==-1 ? "" : val.SelectedValue.ToString();
-                    value = value == "0" || value=="Edl256.edComboBox"? "" : value.Trim();
+                    string value = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+                    value = value == "0" || value == "Edl256.edComboBox" ? "" : value.Trim();
                     if (value != "")
                         oEntity = (EdlDRO.cdCustomer)oBrl.GetData(value, Wpf256.bcApplication._UserLog);
                     else

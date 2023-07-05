@@ -735,6 +735,7 @@ namespace BrlDRO
         #endregion
 
         #region GetList
+
         public List<EdlDRO.cdCustomer> GetList(string SearchText, bool SearchByID, string UserLog)
         {
             List<EdlDRO.cdCustomer> oEntities = new List<EdlDRO.cdCustomer>();

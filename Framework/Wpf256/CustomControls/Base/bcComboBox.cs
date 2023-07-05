@@ -458,6 +458,12 @@ namespace Wpf256.CustomControls
                     {
                         string id = Text.ToString().Trim();
                         Items.Clear();
+                        if (_oItems.Count == 0 & !String.IsNullOrEmpty(id))
+                        {
+                            SearchText = Text.ToString().Trim();
+                            RaiseEvent(new RoutedEventArgs(GetListEvent));
+                            TextEnterSearch = Text.ToString().Trim();
+                        }
                         if (_oItems.Count != 0)
                         {
                             foreach (Edl256.edComboBox oEntity in _oItems)
@@ -511,7 +517,7 @@ namespace Wpf256.CustomControls
                 }
                 SetSelectedItems(-1);
             }
-            if (_ucParent != null && Items.Count ==1 && _oItems.Count <= MaxItemsCollection)
+            if (_ucParent != null && Items.Count == 1 && _oItems.Count <= MaxItemsCollection)
             {
                 //si el control tiene un valor asignado, su lista de items solo contiene un item
                 //el que corresponde a dicho valor, pero al evaluar que es un combo de pocos items
@@ -1084,6 +1090,7 @@ namespace Wpf256.CustomControls
                     Edl256.InpcHelper.ResetProperty((Edl256.cmBaseINPC)this.DataContext, myBinding.Path.Path);
                     if (_oItems.Count > MaxItemsCollection || !IsPreLoaded)
                     {
+                        _oItems.Clear();
                         Items.Clear();
                         TextEnterSearch = "";
                         EnterSearch = false;
@@ -1579,7 +1586,7 @@ namespace Wpf256.CustomControls
         {
             if (valuename != "")
             {
-                if (!IsLoadData || _oItems.Count==0)
+                if (!IsLoadData || _oItems.Count == 0)
                 {
                     _oItems.Clear();
                     _oItems.Add(new Edl256.edComboBox()

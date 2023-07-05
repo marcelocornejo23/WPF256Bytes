@@ -67,14 +67,6 @@
                         Key="CERT" cntMargin="270,0,0,0"
                         valBinding="true" valWidth="65"
                         Style="{DynamicResource GrdTextBoxStyle}"/>
-                    <!--<cc:ccLblTextBlock x:Name="Troquel" 
-                        Key="TROQUEL" cntMargin="180,0,0,0"
-                        valBinding="true" valWidth="75" txtTextAlignment="Center"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBox x:Name="Certificate" 
-                        Key="CERTIFICADO" cntMargin="255,0,0,0"
-                        valBinding="true" valWidth="80"
-                        Style="{DynamicResource GrdTextBoxStyle}"/>-->
                     <cc:ccLblTextBox x:Name="Note" 
                         Key="OBSERVACIONES" cntMargin="335,0,0,0"
                         valBinding="true" valWidth="828"

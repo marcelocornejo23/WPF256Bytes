@@ -545,7 +545,6 @@ Begin
 				Where a.Enabled=1 and (@SearchText='' 
 					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
 					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
-					and a.InvTypeID=1
 		Else
 			Begin
 				If Len(@SearchText)<6
@@ -556,7 +555,6 @@ Begin
 						Where Convert(int,@SearchText)=a.CustomerID
 							and a.Enabled=1
 							and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
-							and a.InvTypeID=1
 				Else
 					Select a.CustomerID,a.Name,b.provcode,
 						cityname=b.name,a.active,a.phone,a.cuit,a.DaysBud
@@ -565,7 +563,6 @@ Begin
 						Where (Len(@SearchText)=11 and a.Cuit=@SearchText)
 							and a.Enabled=1
 							and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
-							and a.InvTypeID=1
 			End
 	End Try
 	Begin Catch
