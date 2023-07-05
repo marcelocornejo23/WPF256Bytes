@@ -39,18 +39,16 @@ namespace AppDRO
                         EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)ucp.DataContext;
                         if (objDoc != null & obj != null)
                         {
-                            if (obj.ProdStt.Count == 0)
+                            obj.ProdStt.Clear();
+                            BrlDRO.Compras.brProducts oBrl = new BrlDRO.Compras.brProducts();
+                            try
                             {
-                                BrlDRO.Compras.brProducts oBrl = new BrlDRO.Compras.brProducts();
-                                try
-                                {
-                                    oBrl.GetProductsStt(obj.ProdStt, obj.ProductID, objDoc.SuppSttID,
-                                        Registros, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
-                                }
-                                catch (Exception exCmd)
-                                {
-                                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                                }
+                                oBrl.GetProductsStt(obj.ProdStt, obj.ProductID, objDoc.SuppSttID,
+                                    Registros, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
+                            }
+                            catch (Exception exCmd)
+                            {
+                                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                             }
                             dtgProdsStt.ItemsSource = obj.ProdStt;
                         }
