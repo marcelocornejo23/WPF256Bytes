@@ -34,7 +34,7 @@
             valBinding="True"    
             cntIsGridQuery="true"                             
             Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblTextBox Grid.Row="6" x:Name="Name" 
+        <cc:ccLblTextBox Grid.Row="7" x:Name="Name" 
             Key="Nombre:" cntTabOrder="2"
             cntIsGridQuery="true"     
             valWidth="200" txtCharacterCasing="Upper" 
@@ -55,9 +55,12 @@
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="5" x:Name="PerUti" 
-            Key="% de Utilidad:" valBinding="True" 
-            cntMargin="180,0,0,0" lblWidth="80"
+        <cc:ccLblTextBox Grid.Row="6" x:Name="PerUtiMin" 
+            Key="% de Utilidad (Min):" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="6" x:Name="PerUti" 
+            Key="(Max):" valBinding="True" 
+            cntMargin="140,0,0,0" lblWidth="40"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
     </Grid>
 </ui:cnCRUD>

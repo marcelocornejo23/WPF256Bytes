@@ -289,7 +289,8 @@ As
 		b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,b.InvTypeID,
 		EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
 		a.UnitPrice,a.Disc1,a.Disc2,UnitPCost=a.AverageCost,
-		a.AverageCost,a.DecPrice,UnitsInv=a.Units,a.ProdDesc,
+		a.AverageCost,a.DecPrice,UnitsInv=a.Units,
+		a.ProdDesc,ProdCliID=a.ProductID,
 		Quantity=sum(a.Quantity)
 		From [sal].[InvDesProds] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID

@@ -135,7 +135,15 @@
                 cntTabOrder="4" valBinding="True" 
                 cntMargin="350,0,0,0" cntIsGridQuery="False"
                 Style="{DynamicResource genDocIDStyle}"/>
-            <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
+            <cc:ccLblTextBox Grid.Row="1" x:Name="PerUtiMin" 
+                Key="% de Utilidad (Min):" valBinding="True" 
+                cntMargin="185,0,0,0"
+                Style="{DynamicResource wpfDisc2DecStyle}"/>
+            <cc:ccLblTextBox Grid.Row="1" x:Name="PerUti" 
+                Key="(Max):" valBinding="True" 
+                cntMargin="325,0,0,0" lblWidth="40"
+                Style="{DynamicResource wpfDisc2DecStyle}"/>
+            <cc:ccPopupExpander Grid.Row="2" x:Name="Template"  
                 IsEntity="False" Height="100" Margin="85,0,0,5"     
                 BarTitle="    D A T O S  D E  L A  L I C I T A C I O N" 
                 InitEnabled="True"  

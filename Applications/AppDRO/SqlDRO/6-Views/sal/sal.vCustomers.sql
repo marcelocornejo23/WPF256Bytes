@@ -6,6 +6,7 @@ As
 		PayTypeID=isnull(z.PayTypeID,0),DaysDue=isnull(z.DaysDue,0),
 		PayMethID=isnull(z.PayMethID,0),DaysVal=isnull(z.DaysVal,0),
 		FDiscount=isnull(z.FDiscount,0),PListID=isnull(z.PListID,0),
+		Discount1=isnull(z.Discount1,0),Discount2=isnull(z.Discount2,0),
 		SPersonID=isnull(z.SPersonID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		FacComID=isnull(z.FacComID,0),FacAccID=isnull(z.FacAccID,0),
