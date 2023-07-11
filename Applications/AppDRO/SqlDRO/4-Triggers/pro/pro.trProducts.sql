@@ -80,6 +80,19 @@ Begin
 				Where y.ProductID=z.ProductID
 		---------------------------------------------------------------------------------------------------
 
+		If Update(Discount1) or Update(Discount2)
+			Update [pro].[Products]
+				Set ReplCost=z.UPrice-round(z.UPrice*z.Discount1/100,2)-
+					round((z.UPrice-round(z.Price*z.Discount1/100,2))*z.Discount2/100,2),
+					ReplCostDate=getdate()
+				From [pro].[Products] y,
+				(Select ProductID=i.ProductID,UPrice=i.UPrice,
+					Discount1=i.Discount1,Discount2=i.Discount2
+					From [Inserted] i
+					Left Outer Join [Deleted] d On i.ProductID=d.ProductID
+					Where i.UpdReplCost=1 and (i.Discount1<>d.Discount1 or i.Discount2<>d.Discount2)) z
+				Where y.ProductID=z.ProductID
+
 		If Update(SNTInf)
 			Update [pur].[ReceivingsDetail] Set SNTInf=z.SNTInf
 				From [pur].[ReceivingsDetail] y,

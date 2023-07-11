@@ -610,10 +610,16 @@ Begin
 						when b.ZTypeID=9 then 2 else 1 end else a.HTypeID end,
 					PPrice=case when a.PPriceDate<=b.PPriceDate then b.PPrice else a.PPrice end,
 					PPriceDate=case when a.PPriceDate<b.PPriceDate then b.PPriceDate else a.PPriceDate end,
-					UPrice=case when a.UpdAlfaBeta=1 and a.UPriceDate<=b.PPriceDate 
+					UPrice=case when a.UpdUPrice=1 and a.UPriceDate<=b.PPriceDate 
 						then b.PPrice else a.UPrice end,
-					UPriceDate=case when a.UpdAlfaBeta=1 and a.UPriceDate<=b.PPriceDate
+					UPriceDate=case when a.UpdUPrice=1 and a.UPriceDate<=b.PPriceDate
 						then b.PPriceDate else a.UPriceDate end,
+					ReplCost=case when a.UpdReplCost=1 and a.UPriceDate<=b.PPriceDate 
+						then a.UPrice-round(a.UPrice*a.Discount1/100,2)-
+							round((a.UPrice-round(a.UPrice*a.Discount1/100,2))*a.Discount2/100,2)
+							else a.ReplCost end,
+					ReplCostDate=case when a.UpdReplCost=1 and a.UPriceDate<=b.PPriceDate
+						then b.PPriceDate else a.ReplCostDate end,
 					CTempID=b.CTempID,Imported=b.Imported,Discontinued=b.Discontinued,
 					AlfUser=@UserLog,AlfDate=@AlfDate
 				From [pro].[Products] a,
@@ -668,7 +674,7 @@ Begin
 			Insert Into [pro].[Products]
 				(ProductID,AlfaBetaID,Name,Detail,HTypeID,
 					PPrice,PPriceDate,UPrice,UPriceDate,
-					CTypeID,Imported,STypeID,
+					CTypeID,Imported,STypeID,UpdUPrice,
 					IvaTasaID,LaboratoryID,Discontinued,
 					Units,ZTypeID,CTempID,Troquel,BarCode)
 				Select ProductID=a.AlfaBetaID,
@@ -681,7 +687,7 @@ Begin
 					IvaTasaID=case when a.IvaFcia=0 then 1 
 						when a.Imported=1 then 3 else 2 end,
 					a.LaboratoryID,a.Discontinued,
-					a.Units,a.ZTypeID,
+					a.Units,a.ZTypeID,UpdUPrice=1,
 					CTempID=case when a.Cold=0 then 1 else 2 end,
 					Troquel=case when y.AlfaBetaID Is Not Null then '' else a.Troquel end,
 					BarCode=case when x.AlfaBetaID Is Not Null then '' else a.BarCode end					

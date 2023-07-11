@@ -292,7 +292,8 @@ namespace EdlDRO
         private int _ptypeid;
         private int _htypeid;
         private int _alfabetaid;
-        private bool? _updalfabeta;
+        private bool? _upduprice;
+        private bool? _updreplcost;
         private int _amethid;
         private int _dosageid;
         private string _dosagename;
@@ -446,10 +447,15 @@ namespace EdlDRO
             get { return _alfabetaid; }
             set { _alfabetaid = value; RaisePropertyChanged("AlfaBetaID"); }
         }
-        public bool? UpdAlfaBeta
+        public bool? UpdUPrice
         {
-            get { return _updalfabeta; }
-            set { _updalfabeta = value; RaisePropertyChanged("UpdAlfaBeta"); }
+            get { return _upduprice; }
+            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
+        }
+        public bool? UpdReplCost
+        {
+            get { return _updreplcost; }
+            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
         }
         public bool? Active
         {
@@ -806,7 +812,7 @@ namespace EdlDRO
             {
                 _replcost = value; RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
-                if (_updalfabeta != null && (bool)_updalfabeta == false)
+                if (_upduprice != null && (bool)_upduprice == false)
                 {
                     _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
@@ -824,7 +830,7 @@ namespace EdlDRO
             set
             {
                 _padjprec = value; RaisePropertyChanged("PAdjPrec");
-                if (_updalfabeta != null && (bool)_updalfabeta == false)
+                if (_upduprice != null && (bool)_upduprice == false)
                 {
                     _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
