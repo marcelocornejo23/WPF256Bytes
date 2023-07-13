@@ -370,7 +370,7 @@
                 txtStringFormatDisabled="000;;###"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
 
-            <cc:ccLblTextBox Grid.Row="20" x:Name="Note" 
+            <cc:ccLblTextBox Grid.Row="20" x:Name="InfNote" 
                 cntTabOrder="18" valWidth="200"
                 valBinding="true" txtHeight="45"
                 Style="{DynamicResource genNoteStyle}"/>

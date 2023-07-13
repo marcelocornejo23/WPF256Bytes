@@ -1171,8 +1171,8 @@
     <Compile Include="Views\Ventas\Regs\cnRegsSPricesList.xaml.cs">
       <DependentUpon>cnRegsSPricesList.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Regs\cnRegsSPricesListTest.xaml.cs">
-      <DependentUpon>cnRegsSPricesListTest.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Regs\cnRegsSPricesCost.xaml.cs">
+      <DependentUpon>cnRegsSPricesCost.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Regs\cnRegsSDevRejected.xaml.cs">
       <DependentUpon>cnRegsSDevRejected.xaml</DependentUpon>
@@ -2161,7 +2161,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Regs\cnRegsSPricesListTest.xaml">
+    <Page Include="Views\Ventas\Regs\cnRegsSPricesCost.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
