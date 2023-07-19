@@ -88,6 +88,7 @@ CREATE TABLE [soc].[Afiliados](
 	[Sexo] [char](1) NOT NULL Default(''),
 	[DNI] [varchar](8) NOT NULL Default(''),
 	[CUIL] [varchar](11) NOT NULL Default(''),
+	[Phone] [varchar](250) NOT NULL Default(''),
 	[Codificado] [bit] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

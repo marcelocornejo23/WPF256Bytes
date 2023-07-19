@@ -29,8 +29,14 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Button Grid.Row="1" x:Name="btnTest" Margin="100,10,0,10"
-            Width="90" Height="20" Content="Testing" 
-            Click="btnTesting_Click" />
+        <Button Grid.Row="1" x:Name="btnTransaction03S" Margin="100,10,0,10"
+            Width="100" Height="20" Content="Transaction-03S" 
+            Click="btnTransaction03S_Click" />
+        <Button Grid.Row="2" x:Name="btnTransaction03R" Margin="100,10,0,10"
+            Width="100" Height="20" Content="Transaction-03R" 
+            Click="btnTransaction03R_Click" />
+        <Button Grid.Row="3" x:Name="btnTransaction02F" Margin="100,10,0,10"
+            Width="100" Height="20" Content="Transaction-02F" 
+            Click="btnTransaction02F_Click" />
     </Grid>
 </ui:bcChildWindow>
