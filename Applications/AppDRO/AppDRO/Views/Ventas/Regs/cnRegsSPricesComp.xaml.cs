@@ -69,6 +69,7 @@ namespace AppDRO
                 GroupID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
+                objReg.PerUtiAdj = 0;
             }
             catch (Exception exCmd)
             {

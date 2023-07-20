@@ -535,6 +535,10 @@
             Width="70" Margin="450,10,0,10"
             Click="btnSearch_Click"            
             Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="PerUtiAdj" 
+            Key="% de Utilidad (Ajuste):" valBinding="True" lblWidth="130" 
+            cntIsReadOnly="True" cntMargin="1200,0,0,0"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
         <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
             valBinding="true" cntMargin="0,0,0,0"
             valWidth="220" lblWidth="70" 
@@ -567,7 +571,7 @@
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
                 Width="1730" Height="600" 
-                HorizontalScrollBarVisibility="Auto" FrozenColumnCount="10"
+                HorizontalScrollBarVisibility="Auto" FrozenColumnCount="9"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"
                 DataGridCellValue="dtgParent_DataGridCellValue" 
@@ -600,13 +604,66 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding L1Cost, StringFormat={}{0:0.00;;#}}" 
+                        Header="COSTO" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1PAdjPrec, StringFormat={}{0:0.00;;#}}" 
+                        Header="%BASE" Width="45" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1UPrice, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO BASE" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1Disc1, StringFormat={}{0:0.00;;#}}" 
+                        Header="%DTO1" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightAlertCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1Price, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO FINAL" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1PriceUni, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO UNID" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1UtiPrice, StringFormat={}{0:0.00;;#}}" 
+                        Header="UTI" Width="50" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+
+                    <DataGridTextColumn Binding="{Binding L2Disc1, StringFormat={}{0:0.00;;#}}" 
+                        Header="%DTO1" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightAlertCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L2Price, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO FINAL" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L2PriceUni, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO UNID" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L2UtiPrice, StringFormat={}{0:0.00;;#}}" 
+                        Header="UTI" Width="50" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
                         Header="E" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
+
+                    <DataGridTextColumn Binding="{Binding L3Disc1, StringFormat={}{0:0.00;;#}}" 
+                        Header="%DTO1" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightAlertCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L3Price, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO FINAL" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L3PriceUni, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO UNID" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L3UtiPrice, StringFormat={}{0:0.00;;#}}" 
+                        Header="UTI" Width="50" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    
+
+                    <DataGridTextColumn Binding="{Binding InfNote}" 
+                        Header="OBSERVACIONES" Width="130" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridCheckBoxColumn Header="PRE" Width="30" IsReadOnly="False"
                      Binding="{Binding UpdUPrice, UpdateSourceTrigger=PropertyChanged}"/>
                     <DataGridCheckBoxColumn Header="COS" Width="30" IsReadOnly="False"
-                     Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}"/>
+                     Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}"/>                    
                     <cc:dgDatePickerColumn Header="FECHA" Width="55">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -620,60 +677,6 @@
                     <DataGridTextColumn Binding="{Binding PDisc2, StringFormat={}{0:0.00;;#}}" 
                         Header="%DTO2" Width="40" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L1Cost, StringFormat={}{0:0.00;;#}}" 
-                        Header="COSTO" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L1PAdjPrec, StringFormat={}{0:0.00;;#}}" 
-                        Header="%BASE" Width="45" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L1UPrice, StringFormat={}{0:0.00;;#}}" 
-                        Header="PRECIO BASE" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L1Disc1, StringFormat={}{0:0.00;;#}}" 
-                        Header="%DTO1" Width="40" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L1Price, StringFormat={}{0:0.00;;#}}" 
-                        Header="PRECIO FINAL" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L1PriceUni, StringFormat={}{0:0.00;;#}}" 
-                        Header="PRECIO UNID" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L1UtiPrice, StringFormat={}{0:0.00;;#}}" 
-                        Header="UTI" Width="50" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-
-                    <DataGridTextColumn Binding="{Binding L2Disc1, StringFormat={}{0:0.00;;#}}" 
-                        Header="%DTO1" Width="40" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L2Price, StringFormat={}{0:0.00;;#}}" 
-                        Header="PRECIO FINAL" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L2PriceUni, StringFormat={}{0:0.00;;#}}" 
-                        Header="PRECIO UNID" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L2UtiPrice, StringFormat={}{0:0.00;;#}}" 
-                        Header="UTI" Width="50" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-
-                    <DataGridTextColumn Binding="{Binding L3Disc1, StringFormat={}{0:0.00;;#}}" 
-                        Header="%DTO1" Width="40" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L3Price, StringFormat={}{0:0.00;;#}}" 
-                        Header="PRECIO FINAL" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L3PriceUni, StringFormat={}{0:0.00;;#}}" 
-                        Header="PRECIO UNID" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding L3UtiPrice, StringFormat={}{0:0.00;;#}}" 
-                        Header="UTI" Width="50" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    
-                    <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="E" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>
-                    <DataGridTextColumn Binding="{Binding InfNote}" 
-                        Header="OBSERVACIONES" Width="130" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>

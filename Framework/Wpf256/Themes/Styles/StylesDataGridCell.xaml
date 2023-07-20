@@ -73,6 +73,11 @@
         BasedOn="{StaticResource DatagridCellStyle}">
         <Setter Property="TextBlock.TextAlignment" Value="Right" />
     </Style>
+    <Style x:Key="DataGridAlignToRightAlertCellStyle" TargetType="{x:Type DataGridCell}">
+        <Setter Property="TextBlock.TextAlignment" Value="Right" />
+        <Setter Property="TextBlock.Background" Value="Black"/>
+        <Setter Property="TextBlock.Foreground" Value="Blue"/>
+    </Style>
     <Style x:Key="DataGridDisabledAlignToLeftCellStyle" TargetType="{x:Type DataGridCell}" 
         BasedOn="{StaticResource DataGridAlignToLeftCellStyle}">
         <Setter Property="IsEnabled" Value="False" />

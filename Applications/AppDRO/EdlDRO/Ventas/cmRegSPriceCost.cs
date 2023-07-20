@@ -102,7 +102,7 @@ namespace EdlDRO.Ventas
         public int DaysDue { get; set; }
         public int BasListID { get; set; }
         public int PurListID { get; set; }
-        public decimal PerUti { get; set; }
+        public decimal PerUtiSug { get; set; }
         public bool ApplyPTope { get; set; }
         public decimal Cost { get; set; }
         public decimal UPrice { get; set; }
@@ -613,7 +613,7 @@ namespace EdlDRO.Ventas
                           Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                         itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
                         itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
-                        itep.L1PerUti = item.PerUti;
+                        itep.L1PerUti = item.PerUtiSug;
                     }
                 }
             }

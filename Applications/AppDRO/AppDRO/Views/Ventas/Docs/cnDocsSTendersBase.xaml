@@ -139,8 +139,8 @@
                 Key="% de Utilidad (Min):" valBinding="True" 
                 cntMargin="185,0,0,0"
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Row="1" x:Name="PerUti" 
-                Key="(Max):" valBinding="True" 
+            <cc:ccLblTextBox Grid.Row="1" x:Name="PerUtiSug" 
+                Key="(Sug):" valBinding="True" 
                 cntMargin="325,0,0,0" lblWidth="40"
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
             <cc:ccPopupExpander Grid.Row="2" x:Name="Template"  

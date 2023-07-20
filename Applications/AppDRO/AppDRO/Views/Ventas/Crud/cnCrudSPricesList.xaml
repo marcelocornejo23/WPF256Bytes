@@ -56,11 +56,14 @@
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="PerUtiMin" 
-            Key="% de Utilidad (Min):" valBinding="True" 
+            Key="% de Utilidad (Minima):" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="6" x:Name="PerUti" 
-            Key="(Max):" valBinding="True" 
-            cntMargin="140,0,0,0" lblWidth="40"
-            Style="{DynamicResource wpfDisc2DecStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="6" x:Name="PerUtiSug" 
+            Key="(Sugerido):" valBinding="True" 
+            cntMargin="140,0,0,0" lblWidth="70"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="PerUtiAdj" 
+            Key="% de Utilidad (Ajuste):" valBinding="True" 
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
     </Grid>
 </ui:cnCRUD>

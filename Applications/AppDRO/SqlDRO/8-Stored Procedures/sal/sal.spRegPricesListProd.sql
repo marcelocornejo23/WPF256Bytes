@@ -15,7 +15,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUti,
+		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUtiSug,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
 			e.HTypeID,e.DrugID,e.DosageID,e.Power,e.MUnitID,e.PriceUnq,
 			DosageComp=case when isnull(i.DosageComp,'')='' then 
@@ -133,7 +133,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUti,
+		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUtiSug,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
 			e.HTypeID,e.DrugID,e.DosageID,e.Power,e.MUnitID,e.PriceUnq,
 			DosageComp=case when isnull(i.DosageComp,'')='' then 
@@ -190,7 +190,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUti,
+		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUtiSug,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
 			e.HTypeID,e.DrugID,e.DosageID,e.Power,e.MUnitID,e.PriceUnq,
 			DosageComp=case when isnull(i.DosageComp,'')='' then 
@@ -202,7 +202,7 @@ Begin
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
 			PurListID=b.PListID,Cost=e.ReplCost,
 			PDisc1=e.Discount1,PDisc2=e.Discount2,
-			e.UpdUPrice,e.UpdReplCost,e.ReplCostDate,e.InfNote
+			e.UpdUPrice,e.UpdReplCost,e.ReplCostDate,e.InfNote,a.PerUtiAdj
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'

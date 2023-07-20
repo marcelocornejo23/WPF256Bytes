@@ -67,11 +67,14 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[PricesList]
-				(Name,Active,PListTypeID,BasListID,DaysDue,PerUti,CreUser)
-				Select Name,Active,PListTypeID,BasListID,DaysDue,PerUti,@UserLog
+				(Name,Active,PListTypeID,BasListID,DaysDue,
+					PerUtiMin,PerUtiSug,PerUtiAdj,CreUser)
+				Select Name,Active,PListTypeID,BasListID,DaysDue,
+					PerUtiMin,PerUtiSug,PerUtiAdj,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,PListTypeID int,
-						BasListID int,DaysDue int,PerUti smallmoney)
+						BasListID int,DaysDue int,PerUtiMin smallmoney,
+						PerUtiSug smallmoney,PerUtiAdj smallmoney)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -106,12 +109,14 @@ Begin
 			Update [sal].[PricesList]
 				Set Name=x.Name,Active=x.Active,
 					PListTypeID=x.PListTypeID,BasListID=x.BasListID,
-					DaysDue=x.DaysDue,PerUti=x.PerUti,
+					DaysDue=x.DaysDue,PerUtiMin=x.PerUtiMin,
+					PerUtiSug=x.PerUtiSug,PerUtiAdj=x.PerUtiAdj,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[PricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PListID int,Name char(30),Active bit,
-						PListTypeID int,BasListID int,DaysDue int,PerUti smallmoney) x
+						PListTypeID int,BasListID int,DaysDue int,
+						PerUtiMin smallmoney,PerUtiSug smallmoney,PerUtiAdj smallmoney) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -141,7 +146,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[sal].[vPricesList]'
 		Set @Columns='PListID,name,active,enabled,
-			PListTypeID,PListTypeName,BasListID,DaysDue,PerUti,
+			PListTypeID,PListTypeName,BasListID,DaysDue,
+			PerUtiMin,PerUtiSug,PerUtiAdj,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

@@ -17,7 +17,7 @@ namespace BrlDRO.Ventas
             try
             {
                 objReg.Details.Clear();
-                DataTable dt = oDal.GetProducts(objReg.PListID, objReg.GPListID, 
+                DataTable dt = oDal.GetProducts(objReg.PListID, objReg.GPListID,
                     objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID,
                     objReg.HTypeID, objReg.GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -51,7 +51,7 @@ namespace BrlDRO.Ventas
                     oItem.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oItem.PTope = Bdl256.fnHelper.ConvertToDecimal(dr["PTope"]);
                     oItem.ApplyPTope = Bdl256.fnHelper.ConvertToBool(dr["ApplyPTope"]);
-                    oItem.PerUti = Bdl256.fnHelper.ConvertToDecimal(dr["PerUti"]);
+                    oItem.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oItem.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
                     oItem.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
                     oItem.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
@@ -59,6 +59,8 @@ namespace BrlDRO.Ventas
                     oItem.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
                     oItem.InfNote = dr["InfNote"].ToString().Trim();
                     objReg.Details.Add(oItem);
+                    if (oItem.PListID == objReg.PListID & objReg.PerUtiAdj == 0)
+                        objReg.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
                 }
                 objReg.SetProducts();
             }
