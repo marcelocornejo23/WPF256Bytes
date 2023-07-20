@@ -13,7 +13,7 @@ namespace BrlDRO.Ventas
         #region GetProducts
         public void GetProducts(EdlDRO.Ventas.cmRegPricesCost objReg, string UserLog)
         {
-            DalDRO.Ventas.daRegPricesCost oDal = new DalDRO.Ventas.daRegPricesCost();
+            DalDRO.Ventas.daRegSPricesCost oDal = new DalDRO.Ventas.daRegSPricesCost();
             try
             {
                 objReg.Details.Clear();
@@ -72,7 +72,7 @@ namespace BrlDRO.Ventas
         #region UpdProducts
         public string UpdProducts(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.Ventas.daRegPricesCost oDal = new DalDRO.Ventas.daRegPricesCost();
+            DalDRO.Ventas.daRegSPricesCost oDal = new DalDRO.Ventas.daRegSPricesCost();
             int RetVal = 0;
             try
             {

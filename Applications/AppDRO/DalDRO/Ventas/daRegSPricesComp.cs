@@ -8,7 +8,7 @@ using System.Data.SqlClient;
 
 namespace DalDRO.Ventas
 {
-    public class daRegPricesCost
+    public class daRegSPricesComp
     {
         #region GetProducts
         public DataTable GetProducts(int PListID, int GPListID, 
@@ -18,7 +18,7 @@ namespace DalDRO.Ventas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetPricesCost]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetPricesComp]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("PListID", SqlDbType.Int).Value = PListID;

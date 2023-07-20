@@ -415,7 +415,17 @@ namespace EdlDRO.Ventas
         public decimal L1UtiPrice
         {
             get { return _l1utiprice; }
-            set { _l1utiprice = value; RaisePropertyChanged("L1UtiPrice"); }
+            set { _l1utiprice = value; RaisePropertyChanged("L1UtiPrice");
+                RaisePropertyChanged("UtiPrice");
+            }
+        }
+        public string UtiPrice
+        {
+            get
+            {
+                decimal utiprice = Math.Round(_l1utiprice, 2);
+                return utiprice.ToString();
+            }
         }
         public decimal L1Disc1
         {
