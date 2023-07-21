@@ -909,57 +909,6 @@ namespace AppERP
         }
         #endregion
 
-        #region Sircar2RetMI
-        private void Sircar2RetMI(bool WriteSchema, string PathFolder, string FileName,
-            List<EdlERP.Contabilidad.cmPerRetenciones> oCollection,
-            Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable dt)
-        {
-            try
-            {
-                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].DocDate);
-                EdlERP.Contabilidad.ffSircar2Ret oFile = new EdlERP.Contabilidad.ffSircar2Ret();
-                int Index = 0;
-                foreach (EdlERP.Contabilidad.cmPerRetenciones item in oCollection)
-                {
-                    int Renglon = Index + 1;
-                    int ComprobanteOrigen = 1;  // 1-generado por software propio, 2-generado por sircar
-                    int ComprobanteTipo = 1; // 1-comprobante de retencion, 2-comprobante de anulacion de retencion
-                    string ConstanciaNumero = Edl256.Helper.StrZero(item.CerPto, 6) + Edl256.Helper.StrZero(Convert.ToInt32(item.CerNum), 8);
-                    string ConstanciaOriginal = Edl256.Helper.StrZero(0, 14);
-                    //MODIFICACIONES MISIONES///////////////////////////////////
-                    //EN LUGAR DEL NUMERO DE CERTIFICADO DEBE SALIR TODO EN CERO
-                    string ComprobanteCero = Edl256.Helper.StrZero(0, 2);
-                    ////////////////////////////////////////////////////////////
-                    dt.AdddtSircar2RetRow(Renglon,
-                        ComprobanteOrigen,
-                        ComprobanteTipo,
-                        ComprobanteCero,
-                         item.Cuit,
-                         item.DocDate,
-                         item.AmountGrav,
-                         item.Tasa,
-                         item.AmountTax,
-                         item.TipoRegimen,
-                         item.AfipCode,
-                         item.TipoOperacion,
-                         item.DocDate,
-                         ConstanciaNumero,
-                         ConstanciaOriginal);
-                    Index++;
-                    pgpUpdate(Index);
-                }
-                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
-                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
-                    oFile.WriteHeader, WriteSchema, oFile.FixColumnWidth,
-                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
-                pgpUpdate(Index + 10);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-        }
-        #endregion
     }
 }
 

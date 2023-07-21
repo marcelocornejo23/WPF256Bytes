@@ -112,7 +112,8 @@ Begin
 			c.DocDate,RegDate=c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetPas,Aplicativo=z.AppRetPas,
-			CerPto=isnull(f.DocPto,0),CerNum=isnull(f.DocNum,0),
+			CerPto=case when e.ProvCode='MI' then 0 else isnull(f.DocPto,0) end,
+			CerNum=case when e.ProvCode='MI' then 0 else isnull(f.DocNum,0) end,
 			CodRegRet=z.CodRegRet,CodOpeRet=z.CodOpeRet
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
