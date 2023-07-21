@@ -22,6 +22,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="PListID" 
             cntTabOrder="1"
@@ -34,7 +37,7 @@
             valBinding="True"    
             cntIsGridQuery="true"                             
             Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="Name" 
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
             Key="Nombre:" cntTabOrder="2"
             cntIsGridQuery="true"     
             valWidth="200" txtCharacterCasing="Upper" 
@@ -56,14 +59,13 @@
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="PerUtiMin" 
-            Key="% de Utilidad (Minima):" valBinding="True" 
+            Key="% Utilidad Minima:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="6" x:Name="PerUtiSug" 
-            Key="(Sugerido):" valBinding="True" 
-            cntMargin="140,0,0,0" lblWidth="70"
+        <cc:ccLblTextBox Grid.Row="7" x:Name="PerUtiSug" 
+            Key="% Utilidad Sugerido:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="PerUtiAdj" 
-            Key="% de Utilidad (Ajuste):" valBinding="True" 
+        <cc:ccLblTextBox Grid.Row="8" x:Name="PerUtiAdj" 
+            Key="% Utilidad Ajuste:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
     </Grid>
 </ui:cnCRUD>
