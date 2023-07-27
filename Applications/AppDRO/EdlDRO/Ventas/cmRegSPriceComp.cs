@@ -452,7 +452,9 @@ namespace EdlDRO.Ventas
         public decimal L1UtiPrice
         {
             get { return _l1utiprice; }
-            set { _l1utiprice = value; RaisePropertyChanged("L1UtiPrice");
+            set
+            {
+                _l1utiprice = value; RaisePropertyChanged("L1UtiPrice");
                 RaisePropertyChanged("UtiPrice");
             }
         }
@@ -779,7 +781,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return L2Disc1 == L3Disc1 ? "" : "red";
+                return L2Disc1 == L3Disc1 ? "" : L2Disc1 > L3Disc1 + 1 || L3Disc1 > L2Disc1 + 1 ? "red" : "yellow";
             }
         }
 
@@ -867,10 +869,10 @@ namespace EdlDRO.Ventas
                         Units = y.First().Units,
                         PDisc1 = y.First().PDisc1,
                         PDisc2 = y.First().PDisc2,
-                        UpdReplCost = y.First().UpdReplCost,    
-                        UpdUPrice=y.First().UpdUPrice,
+                        UpdReplCost = y.First().UpdReplCost,
+                        UpdUPrice = y.First().UpdUPrice,
                         InfDate = y.First().InfDate,
-                        InfNote = y.First().InfNote,    
+                        InfNote = y.First().InfNote,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
