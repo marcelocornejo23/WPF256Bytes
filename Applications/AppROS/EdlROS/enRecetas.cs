@@ -4,9 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BrlROS
+namespace EdlROS
 {
-    public class Class1
+    #region Afiliado
+    public class enAfiliado
     {
+        public string NroAfiliado { get; set; }
     }
+    #endregion
 }

@@ -86,6 +86,8 @@
     <None Include="2-Tables\09-autDatos.sql" />
     <None Include="2-Tables\91-autIPS.sql" />
     <None Include="0-Data Base\01-Scripts.sql" />
+    <None Include="8-Stored Procedures\91-soc.spGetAfiliados.sql" />
+    <None Include="2-Tables\81-socRespuesta.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />

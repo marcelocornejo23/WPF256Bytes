@@ -48,8 +48,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="enRecetas.cs" />
+    <Compile Include="Testing\Xml02Fxml.cs" />
+    <Compile Include="Testing\Xml03Rxml.cs" />
     <Compile Include="Testing\enTesting0.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Testing\Xml03S.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

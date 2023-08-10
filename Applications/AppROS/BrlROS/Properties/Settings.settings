@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="BrlROS.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="BrlROS_ar_com_activiaweb_wsconectado_WSActiviaC" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://wsconectado.activiaweb.com.ar/WSActiviaC.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
