@@ -50,6 +50,7 @@ namespace AppROS
         #region btnTransaction03S
         private void btnTransaction03S_Click(object sender, RoutedEventArgs e)
         {
+            List<EdlROS.enRespuesta03S> Respuestas03S = new List<EdlROS.enRespuesta03S>();
             string Msg = "";
             try
             {
@@ -59,9 +60,14 @@ namespace AppROS
                 {
                     Msg = oBiz.Transaction03S(item.NroAfiliado);
                     MessageBox.Show(Msg, item.NroAfiliado);
-                    EdlROS.Mensaje xmlMensaje = Bdl256.bdHelper.DeserializeXMLToObject<EdlROS.Mensaje>(Msg);
+                    EdlROS.Xml03R.Mensaje xmlMensaje = Bdl256.bdHelper.DeserializeXMLToObject<EdlROS.Xml03R.Mensaje>(Msg);
+                    foreach (EdlROS.Xml03R.MensajeEncabezadoMensaje ites in xmlMensaje.Items)
+                    {
+                        EdlROS.enRespuesta03S Respuesta = new EdlROS.enRespuesta03S();
+                        Respuesta.IdMsj = ites.IdMsj;
+                    }
                     int a = 1;
-//                    oBiz.UpdTransaction03S(Msg, Wpf256.bcApplication._UserLog);
+//                    oBiz.UpdTransaction03S(Msg, Wpf256.bcApplication._UserLog); 0
                 }
             }
             catch (Exception ex)
