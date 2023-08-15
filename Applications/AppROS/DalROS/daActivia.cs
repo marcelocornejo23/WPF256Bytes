@@ -59,8 +59,8 @@ namespace DalROS
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
-                oCmd.Parameters.Add("@XmlPathRecetas", SqlDbType.VarChar).Value = XmlPath;
-                oCmd.Parameters.Add("@XmlPathDetalle", SqlDbType.VarChar).Value = XmlPath;
+                oCmd.Parameters.Add("@XmlPathRecetas", SqlDbType.VarChar).Value = XmlPathRecetas;
+                oCmd.Parameters.Add("@XmlPathDetalle", SqlDbType.VarChar).Value = XmlPathDetalle;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

@@ -119,6 +119,8 @@ namespace AppROS
                                     det[i] = iter.DetalleReceta[i];
                                     EdlROS.enRespuesta03SRecetasDetalle detalle = new EdlROS.enRespuesta03SRecetasDetalle();
                                     detalle.Item = det[i].Value;
+                                    detalle.MsgID = receta.MsgID;
+                                    detalle.FormularioNumero = receta.FormularioNumero;
                                     receta.Detalle.Add(detalle);
                                 }
                                 recetas.Add(receta);

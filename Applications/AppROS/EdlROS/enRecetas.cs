@@ -16,6 +16,8 @@ namespace EdlROS
     #region Respuesta03SRecetasDetalle
     public class enRespuesta03SRecetasDetalle
     {
+        public string MsgID { get; set; }
+        public string FormularioNumero { get; set; }
         public string Item { get; set; }
     }
     #endregion
