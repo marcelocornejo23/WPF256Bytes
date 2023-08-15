@@ -1,4 +1,6 @@
 ﻿using Edl256.Srv;
+using EdlROS;
+using EdlROS.Xml03S;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -60,15 +62,73 @@ namespace AppROS
                 {
                     Msg = oBiz.Transaction03S(item.NroAfiliado);
                     MessageBox.Show(Msg, item.NroAfiliado);
-                    EdlROS.Xml03R.Mensaje xmlMensaje = Bdl256.bdHelper.DeserializeXMLToObject<EdlROS.Xml03R.Mensaje>(Msg);
-                    foreach (EdlROS.Xml03R.MensajeEncabezadoMensaje ites in xmlMensaje.Items)
+                    EdlROS.Xml03S.Mensaje xmlMensaje = Bdl256.bdHelper.DeserializeXMLToObject<EdlROS.Xml03S.Mensaje>(Msg);
+                    EdlROS.Xml03S.MensajeEncabezadoMensaje Mensaje = new EdlROS.Xml03S.MensajeEncabezadoMensaje();
+                    Mensaje = (EdlROS.Xml03S.MensajeEncabezadoMensaje)xmlMensaje.Items[0];
+                    EdlROS.enRespuesta03S Respuesta = new EdlROS.enRespuesta03S();
+                    if (Mensaje != null) 
                     {
-                        EdlROS.enRespuesta03S Respuesta = new EdlROS.enRespuesta03S();
-                        Respuesta.IdMsj = ites.IdMsj;
+                        EdlROS.Xml03S.MensajeEncabezadoMensajeInicioTrx[] InicioTrx = new EdlROS.Xml03S.MensajeEncabezadoMensajeInicioTrx[1];
+                        InicioTrx = Mensaje.InicioTrx;
+                        EdlROS.Xml03S.MensajeEncabezadoMensajeTerminal[] Terminal = new EdlROS.Xml03S.MensajeEncabezadoMensajeTerminal[1];
+                        Terminal = Mensaje.Terminal;
+                        EdlROS.Xml03S.MensajeEncabezadoMensajeValidador[] Validador=new EdlROS.Xml03S.MensajeEncabezadoMensajeValidador[1];
+                        Validador = Mensaje.Validador;
+                        EdlROS.Xml03S.MensajeEncabezadoMensajePrestador[] Prestador=new EdlROS.Xml03S.MensajeEncabezadoMensajePrestador[1]; 
+                        Prestador= Mensaje.Prestador;
+                        EdlROS.Xml03S.MensajeEncabezadoMensajeRta[] Rta = new EdlROS.Xml03S.MensajeEncabezadoMensajeRta[1];
+                        Rta = Mensaje.Rta;
+                        Respuesta.Fecha = InicioTrx[0].Fecha;
+                        Respuesta.Hora = InicioTrx[0].Hora;
+                        Respuesta.PrestadorCuit = Prestador[0].Cuit;
+                        Respuesta.RtaDescripcion = Rta[0].Descripcion;
+                        Respuesta.RtaCod = Rta[0].CodRtaGeneral;
+                        Respuesta.NroReferencia = Mensaje.NroReferencia;
                     }
-                    int a = 1;
-//                    oBiz.UpdTransaction03S(Msg, Wpf256.bcApplication._UserLog); 0
+                    EdlROS.Xml03S.MensajeEncabezadoReceta Receta = new EdlROS.Xml03S.MensajeEncabezadoReceta();
+                    Receta = (EdlROS.Xml03S.MensajeEncabezadoReceta)xmlMensaje.Items[1];
+                    if (Receta != null)
+                    {
+                        EdlROS.Xml03S.MensajeEncabezadoRecetaCredencial[] Credencial = new EdlROS.Xml03S.MensajeEncabezadoRecetaCredencial[1];
+                        Credencial = Receta.Credencial;
+                        Respuesta.Credencial = Credencial[0].Numero;
+                    }
+                    Respuesta.MsgID = Respuesta.Credencial.Trim() + Respuesta.Fecha + Respuesta.Hora;
+                    EdlROS.Xml03S.MensajeRecetas Recetas = new EdlROS.Xml03S.MensajeRecetas();
+                    if (xmlMensaje.Items.Count() == 3)
+                    {
+                        Recetas = (EdlROS.Xml03S.MensajeRecetas)xmlMensaje.Items[2];
+                        if (Recetas != null && Recetas.Receta.Count() > 0)
+                        {
+                            List<EdlROS.enRespuesta03SRecetas> recetas = new List<EdlROS.enRespuesta03SRecetas>();
+                            foreach (EdlROS.Xml03S.MensajeRecetasReceta iter in Recetas.Receta)
+                            {
+                                EdlROS.enRespuesta03SRecetas receta = new EdlROS.enRespuesta03SRecetas();
+                                EdlROS.Xml03S.MensajeRecetasRecetaFormulario[] formulario = new MensajeRecetasRecetaFormulario[1];
+                                formulario = iter.Formulario;
+                                receta.MsgID = Respuesta.MsgID;
+                                receta.NroReceta = iter.NroReceta;
+                                receta.Prescriptor = iter.Prescriptor;
+                                receta.FormularioFecha = formulario[0].Fecha;
+                                receta.FormularioNumero = formulario[0].Numero;
+                                receta.FormularioTipo = formulario[0].Tipo;
+                                receta.FormularioSerie = formulario[0].Serie;
+                                EdlROS.Xml03S.MensajeRecetasRecetaDetalleRecetaItem[] det = new MensajeRecetasRecetaDetalleRecetaItem[iter.DetalleReceta.Count()];
+                                for (int i = 0; i < iter.DetalleReceta.Count(); i++)
+                                {
+                                    det[i] = iter.DetalleReceta[i];
+                                    EdlROS.enRespuesta03SRecetasDetalle detalle = new EdlROS.enRespuesta03SRecetasDetalle();
+                                    detalle.Item = det[i].Value;
+                                    receta.Detalle.Add(detalle);
+                                }
+                                recetas.Add(receta);
+                            }
+                            Respuesta.Recetas = recetas;
+                        }
+                    }
+                    Respuestas03S.Add(Respuesta);   
                 }
+                oBiz.UpdTransaction03S(Respuestas03S, Wpf256.bcApplication._UserLog);
             }
             catch (Exception ex)
             {
@@ -83,7 +143,7 @@ namespace AppROS
             string Msg = "";
             try
             {
-                MsgCodAccion = "490120";    // 03R
+                MsgCodAccion = "490120";    // 03S
                 string NroAfiliado = "06207086301";
                 string NroReceta = "248464534";
                 EdlROS.R_WSConectado.Mensaje oConsulta = new EdlROS.R_WSConectado.Mensaje();

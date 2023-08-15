@@ -116,14 +116,17 @@ namespace BrlROS
         #endregion
 
         #region UpdTransaction03S
-        public string UpdTransaction03S(string XmlCollection, string UserLog)
+        public string UpdTransaction03S(List<EdlROS.enRespuesta03S> oCollection , string UserLog)
         {
             string RetVal = "";
             DalROS.daActivia oDal = new DalROS.daActivia();
             try
             {
-                string XmlPath = "MensajeXXX/EncabezadoMensaje";
-                RetVal = oDal.UpdTransaction03S(XmlPath, XmlCollection, UserLog);
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnRespuesta03S/enRespuesta03S";
+                string XmlPathRecetas = XmlPath + "/Recetas/enRespuesta03SRecetas";
+                string XmlPathDetalle = XmlPathRecetas + "/Detalle/enRespuesta03SRecetasDetalle";
+                RetVal = oDal.UpdTransaction03S(XmlPath, XmlCollection, XmlPathRecetas, XmlPathDetalle, UserLog);
             }
             catch (Exception ex)
             {

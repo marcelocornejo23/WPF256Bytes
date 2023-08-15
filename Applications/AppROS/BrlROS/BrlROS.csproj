@@ -35,6 +35,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Brl256">
+      <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Brl256.dll</HintPath>
+    </Reference>
     <Reference Include="Edl256">
       <HintPath>..\AppROS\bin\Debug\Edl256.dll</HintPath>
     </Reference>

@@ -881,7 +881,8 @@ namespace EdlROS.Xml03S
 
         private MensajeRecetasRecetaFormulario[] formularioField;
 
-        private MensajeRecetasRecetaDetalleRecetaItem[][] detalleRecetaField;
+        private MensajeRecetasRecetaDetalleRecetaItem[] detalleRecetaField;
+        //[][]
 
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Form = System.Xml.Schema.XmlSchemaForm.Unqualified)]
@@ -928,7 +929,8 @@ namespace EdlROS.Xml03S
         /// <remarks/>
         [System.Xml.Serialization.XmlArrayAttribute(Form = System.Xml.Schema.XmlSchemaForm.Unqualified)]
         [System.Xml.Serialization.XmlArrayItemAttribute("Item", typeof(MensajeRecetasRecetaDetalleRecetaItem), Form = System.Xml.Schema.XmlSchemaForm.Unqualified)]
-        public MensajeRecetasRecetaDetalleRecetaItem[][] DetalleReceta
+        //[][]
+        public MensajeRecetasRecetaDetalleRecetaItem[] DetalleReceta
         {
             get
             {
