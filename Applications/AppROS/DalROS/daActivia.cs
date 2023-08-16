@@ -48,7 +48,7 @@ namespace DalROS
         #endregion
 
         #region UpdTransaction03S
-        public string UpdTransaction03S(string XmlPath, string XmlCollection, string XmlPathRecetas, string XmlPathDetalle, string UserLog)
+        public string UpdTransaction03S(string XmlPath, string XmlCollection, string XmlPathRecetas, string XmlPathDetalle, string XmlPathProductos, string UserLog)
         {
             int Flag = -1;
             try
@@ -61,6 +61,7 @@ namespace DalROS
                 oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
                 oCmd.Parameters.Add("@XmlPathRecetas", SqlDbType.VarChar).Value = XmlPathRecetas;
                 oCmd.Parameters.Add("@XmlPathDetalle", SqlDbType.VarChar).Value = XmlPathDetalle;
+                oCmd.Parameters.Add("@XmlPathProductos", SqlDbType.VarChar).Value = XmlPathProductos;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

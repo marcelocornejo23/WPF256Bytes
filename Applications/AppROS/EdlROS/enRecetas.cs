@@ -13,6 +13,25 @@ namespace EdlROS
     }
     #endregion
 
+    #region Respuesta03RRecetasProducto
+    public class enRespuesta03RRecetasProducto
+    {
+        public string MsgID { get; set; }
+        public string FormularioNumero { get; set; }
+        public int NroLinea { get; set; }
+        public string GenericoPresentacion { get; set; }
+        public int CantidadPrescripta { get; set; }
+        public string DrogaCodigo { get; set; }
+        public string DrogaDescripcion { get; set; }
+        public int NroItem { get; set; }
+        public int AlfaBeta { get; set; }
+        public string CodTroquel { get; set; }
+        public string CodBarras { get; set; }
+        public string Descripcion { get; set; }
+        public string Estado { get; set; }
+    }
+    #endregion
+
     #region Respuesta03SRecetasDetalle
     public class enRespuesta03SRecetasDetalle
     {
@@ -34,6 +53,7 @@ namespace EdlROS
         public string Prescriptor { get; set; }
 
         public List<enRespuesta03SRecetasDetalle> Detalle = new List<enRespuesta03SRecetasDetalle>();
+        public List<enRespuesta03RRecetasProducto> Productos = new List<enRespuesta03RRecetasProducto>();
     }
     #endregion
 

@@ -13,12 +13,14 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml;
 using System.Xml.Serialization;
+using Wpf256.CustomControls;
 
 namespace AppROS
 {
@@ -49,8 +51,8 @@ namespace AppROS
         }
         #endregion
 
-        #region btnTransaction03S
-        private void btnTransaction03S_Click(object sender, RoutedEventArgs e)
+        #region Transaction03S
+        private void Transaction03S()
         {
             List<EdlROS.enRespuesta03S> Respuestas03S = new List<EdlROS.enRespuesta03S>();
             string Msg = "";
@@ -66,16 +68,16 @@ namespace AppROS
                     EdlROS.Xml03S.MensajeEncabezadoMensaje Mensaje = new EdlROS.Xml03S.MensajeEncabezadoMensaje();
                     Mensaje = (EdlROS.Xml03S.MensajeEncabezadoMensaje)xmlMensaje.Items[0];
                     EdlROS.enRespuesta03S Respuesta = new EdlROS.enRespuesta03S();
-                    if (Mensaje != null) 
+                    if (Mensaje != null)
                     {
                         EdlROS.Xml03S.MensajeEncabezadoMensajeInicioTrx[] InicioTrx = new EdlROS.Xml03S.MensajeEncabezadoMensajeInicioTrx[1];
                         InicioTrx = Mensaje.InicioTrx;
                         EdlROS.Xml03S.MensajeEncabezadoMensajeTerminal[] Terminal = new EdlROS.Xml03S.MensajeEncabezadoMensajeTerminal[1];
                         Terminal = Mensaje.Terminal;
-                        EdlROS.Xml03S.MensajeEncabezadoMensajeValidador[] Validador=new EdlROS.Xml03S.MensajeEncabezadoMensajeValidador[1];
+                        EdlROS.Xml03S.MensajeEncabezadoMensajeValidador[] Validador = new EdlROS.Xml03S.MensajeEncabezadoMensajeValidador[1];
                         Validador = Mensaje.Validador;
-                        EdlROS.Xml03S.MensajeEncabezadoMensajePrestador[] Prestador=new EdlROS.Xml03S.MensajeEncabezadoMensajePrestador[1]; 
-                        Prestador= Mensaje.Prestador;
+                        EdlROS.Xml03S.MensajeEncabezadoMensajePrestador[] Prestador = new EdlROS.Xml03S.MensajeEncabezadoMensajePrestador[1];
+                        Prestador = Mensaje.Prestador;
                         EdlROS.Xml03S.MensajeEncabezadoMensajeRta[] Rta = new EdlROS.Xml03S.MensajeEncabezadoMensajeRta[1];
                         Rta = Mensaje.Rta;
                         Respuesta.Fecha = InicioTrx[0].Fecha;
@@ -122,20 +124,58 @@ namespace AppROS
                                     detalle.MsgID = receta.MsgID;
                                     detalle.FormularioNumero = receta.FormularioNumero;
                                     receta.Detalle.Add(detalle);
+                                    receta.Productos=Transaction03R(receta.MsgID, item.NroAfiliado, receta.FormularioNumero);
                                 }
                                 recetas.Add(receta);
                             }
                             Respuesta.Recetas = recetas;
                         }
                     }
-                    Respuestas03S.Add(Respuesta);   
+                    Respuestas03S.Add(Respuesta);
                 }
-                oBiz.UpdTransaction03S(Respuestas03S, Wpf256.bcApplication._UserLog);
+                //oBiz.UpdTransaction03S(Respuestas03S, Wpf256.bcApplication._UserLog);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+        #endregion
+
+        #region Transaction03R
+        private List<enRespuesta03RRecetasProducto> Transaction03R(string MsgID, string NroAfiliado, string NroReceta)
+        {
+            List <enRespuesta03RRecetasProducto> oProductos=new List<enRespuesta03RRecetasProducto>();
+            try
+            {
+                BrlROS.brActivia oBiz = new BrlROS.brActivia();
+                string Msg = oBiz.Transaction03R(NroAfiliado, NroReceta);
+                MessageBox.Show(Msg, NroAfiliado);
+                EdlROS.Xml03R.Mensaje xmlMensaje = Bdl256.bdHelper.DeserializeXMLToObject<EdlROS.Xml03R.Mensaje>(Msg);
+                if (xmlMensaje != null)
+                {
+                    EdlROS.Xml03R.MensajeDetalleReceta Detalle = new EdlROS.Xml03R.MensajeDetalleReceta();
+                    EdlROS.Xml03S.MensajeRecetas Recetas = new EdlROS.Xml03S.MensajeRecetas();
+                    if (xmlMensaje.Items.Count() == 3)
+                    {
+                        Detalle = (EdlROS.Xml03R.MensajeDetalleReceta)xmlMensaje.Items[2];
+                        EdlROS.Xml03R.MensajeDetalleRecetaReferenciaRx[] prod = new EdlROS.Xml03R.MensajeDetalleRecetaReferenciaRx[Detalle.ReferenciaRx.Count()];
+                        for (int i = 0; i < Detalle.ReferenciaRx.Count(); i++)
+                        {
+                            prod[i] = Detalle.ReferenciaRx[i];
+                            enRespuesta03RRecetasProducto producto = new enRespuesta03RRecetasProducto();
+                            producto.MsgID = MsgID;
+                            producto.NroLinea = prod[i].NroLinea;
+                            oProductos.Add(producto);   
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            return oProductos;
         }
         #endregion
 
@@ -267,72 +307,10 @@ namespace AppROS
         #endregion
 
         #region btnTransaction03S
-        //private void btnTransaction03S_Click(object sender, RoutedEventArgs e)
-        //{
-        //    string Msg = "";
-        //    try
-        //    {
-        //        string NroAfiliado = "60310178901";
-        //        BrlROS.brActivia oBiz = new BrlROS.brActivia();
-        //        Msg = oBiz.Transaction03S(NroAfiliado);
-
-        //        //MsgCodAccion = "490220";    // 03S
-
-        //        //EdlROS.R_WSConectado.Mensaje oConsulta = new EdlROS.R_WSConectado.Mensaje();
-        //        //TrxFecha = Edl256.Helper.DateToYYYYMMDD(DateTime.Now);
-        //        //TrxHora = Edl256.Helper.DateToHH_MM_SS(DateTime.Now);
-        //        //TrxHora = TrxHora.Substring(0, 2) + TrxHora.Substring(3, 2);
-        //        //EdlROS.R_WSConectado.InicioTrx iniciotrx = new EdlROS.R_WSConectado.InicioTrx()
-        //        //{ Fecha = TrxFecha, Hora = TrxHora };
-        //        //EdlROS.R_WSConectado.Terminal terminal = new EdlROS.R_WSConectado.Terminal() { Numero = TerminalNumero };
-        //        //EdlROS.R_WSConectado.Validador validador = new EdlROS.R_WSConectado.Validador();
-        //        //EdlROS.R_WSConectado.Prestador prestador = new EdlROS.R_WSConectado.Prestador()
-        //        //{ Codigo = RosfarCodigo, Cuit = RosfarCuit, RazonSocial = RosfarRazonSocial, Sucursal = RosfarSucursal };
-        //        //EdlROS.R_WSConectado.EncabezadoMensaje encabezadoMensaje = new EdlROS.R_WSConectado.EncabezadoMensaje();
-        //        //encabezadoMensaje.CodAccion = MsgCodAccion;
-        //        //encabezadoMensaje.TipoMsg = MsgTipoMsg;
-        //        //encabezadoMensaje.IdMsg = MsgIdMsg;
-        //        //encabezadoMensaje.InicioTrx = iniciotrx;
-        //        //encabezadoMensaje.Terminal = terminal;
-        //        //encabezadoMensaje.Validador = validador;
-        //        //encabezadoMensaje.Prestador = prestador;
-        //        //oConsulta.EncabezadoMensaje = encabezadoMensaje;
-
-        //        //EdlROS.R_WSConectado.Beneficiario beneficiario = new EdlROS.R_WSConectado.Beneficiario();
-        //        //EdlROS.R_WSConectado.Financiador financiador = new EdlROS.R_WSConectado.Financiador();
-        //        //EdlROS.R_WSConectado.Credencial credencial = new EdlROS.R_WSConectado.Credencial() { Numero = NroAfiliado };
-        //        //EdlROS.R_WSConectado.Formulario formulario = new EdlROS.R_WSConectado.Formulario();
-        //        //EdlROS.R_WSConectado.EncabezadoReceta encabezadoReceta = new EdlROS.R_WSConectado.EncabezadoReceta();
-        //        //encabezadoReceta.Beneficiario = beneficiario;
-        //        //encabezadoReceta.Financiador = financiador;
-        //        //encabezadoReceta.Credencial = credencial;
-        //        //encabezadoReceta.Formulario = formulario;
-        //        //oConsulta.EncabezadoReceta = encabezadoReceta;
-
-        //        //XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
-        //        //ns.Add("", "");
-        //        //XmlSerializer xsSubmit = new XmlSerializer(typeof(EdlROS.R_WSConectado.Mensaje));
-        //        //var subReq = oConsulta;
-        //        //var xml = "";
-        //        //using (var sww = new StringWriter())
-        //        //{
-        //        //    using (XmlWriter writer = XmlWriter.Create(sww))
-        //        //    {
-        //        //        xsSubmit.Serialize(writer, subReq, ns);
-        //        //        xml = sww.ToString();
-        //        //    }
-        //        //}
-        //        //xml = xml.Replace("<?xml version=\"1.0\" encoding=\"utf-16\"?>", "");
-        //        //Msg = ws.ExecuteFileTransaction("0000", xml);
-
-        //        MessageBox.Show(Msg);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show(ex.Message);
-        //    }
-        //}
+        private void btnTransaction03S_Click(object sender, RoutedEventArgs e)
+        {
+            Transaction03S();
+        }
         #endregion
-
     }
 }

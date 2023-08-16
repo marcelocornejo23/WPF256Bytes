@@ -91,7 +91,70 @@ namespace BrlROS
             return Msg;
         }
         #endregion
-        
+
+        #region Transaction03R
+        public string Transaction03R(string NroAfiliado, string NroReceta)
+        {
+            string Msg = "";
+            try
+            {
+                MsgCodAccion = "490120";    // 03S
+                EdlROS.R_WSConectado.Mensaje oConsulta = new EdlROS.R_WSConectado.Mensaje();
+                TrxFecha = Edl256.Helper.DateToYYYYMMDD(DateTime.Now);
+                TrxHora = Edl256.Helper.DateToHH_MM_SS(DateTime.Now);
+                TrxHora = TrxHora.Substring(0, 2) + TrxHora.Substring(3, 2);
+                EdlROS.R_WSConectado.InicioTrx iniciotrx = new EdlROS.R_WSConectado.InicioTrx()
+                { Fecha = TrxFecha, Hora = TrxHora };
+                EdlROS.R_WSConectado.Terminal terminal = new EdlROS.R_WSConectado.Terminal() { Numero = TerminalNumero };
+                EdlROS.R_WSConectado.Validador validador = new EdlROS.R_WSConectado.Validador();
+                EdlROS.R_WSConectado.Prestador prestador = new EdlROS.R_WSConectado.Prestador()
+                { Codigo = RosfarCodigo, Cuit = RosfarCuit, RazonSocial = RosfarRazonSocial, Sucursal = RosfarSucursal };
+                EdlROS.R_WSConectado.EncabezadoMensaje encabezadoMensaje = new EdlROS.R_WSConectado.EncabezadoMensaje();
+                encabezadoMensaje.CodAccion = MsgCodAccion;
+                encabezadoMensaje.TipoMsg = MsgTipoMsg;
+                encabezadoMensaje.IdMsg = MsgIdMsg;
+                encabezadoMensaje.InicioTrx = iniciotrx;
+                encabezadoMensaje.Terminal = terminal;
+                encabezadoMensaje.Validador = validador;
+                encabezadoMensaje.Prestador = prestador;
+                oConsulta.EncabezadoMensaje = encabezadoMensaje;
+
+                EdlROS.R_WSConectado.Beneficiario beneficiario = new EdlROS.R_WSConectado.Beneficiario();
+                EdlROS.R_WSConectado.Financiador financiador = new EdlROS.R_WSConectado.Financiador();
+                EdlROS.R_WSConectado.Credencial credencial = new EdlROS.R_WSConectado.Credencial() { Numero = NroAfiliado };
+                EdlROS.R_WSConectado.Formulario formulario = new EdlROS.R_WSConectado.Formulario() { Numero = NroReceta };
+                EdlROS.R_WSConectado.EncabezadoReceta encabezadoReceta = new EdlROS.R_WSConectado.EncabezadoReceta();
+                encabezadoReceta.Beneficiario = beneficiario;
+                encabezadoReceta.Financiador = financiador;
+                encabezadoReceta.Credencial = credencial;
+                encabezadoReceta.Formulario = formulario;
+                oConsulta.EncabezadoReceta = encabezadoReceta;
+
+                XmlSerializerNamespaces ns = new XmlSerializerNamespaces();
+                ns.Add("", "");
+                XmlSerializer xsSubmit = new XmlSerializer(typeof(EdlROS.R_WSConectado.Mensaje));
+                var subReq = oConsulta;
+                var xml = "";
+                using (var sww = new StringWriter())
+                {
+                    using (XmlWriter writer = XmlWriter.Create(sww))
+                    {
+                        xsSubmit.Serialize(writer, subReq, ns);
+                        xml = sww.ToString();
+                    }
+                }
+                //xml = xml.Replace("<?xml version=\"1.0\" encoding=\"utf-16\"?>", "");
+                Msg = ws.ExecuteFileTransaction("0000", xml);
+                Msg = Msg.Replace("utf-16", "utf-8");
+            }
+            catch (Exception ex)
+            {
+                Msg = (ex.Message);
+            }
+            return Msg;
+        }
+        #endregion
+
         #region GetAfiliados
         public List<EdlROS.enAfiliado> GetAfiliados(string UserLog)
         {
@@ -126,7 +189,8 @@ namespace BrlROS
                 string XmlPath = "ArrayOfEnRespuesta03S/enRespuesta03S";
                 string XmlPathRecetas = XmlPath + "/Recetas/enRespuesta03SRecetas";
                 string XmlPathDetalle = XmlPathRecetas + "/Detalle/enRespuesta03SRecetasDetalle";
-                RetVal = oDal.UpdTransaction03S(XmlPath, XmlCollection, XmlPathRecetas, XmlPathDetalle, UserLog);
+                string XmlPathProductos = XmlPathRecetas + "/Detalle/enRespuesta03RRecetasProductos";
+                RetVal = oDal.UpdTransaction03S(XmlPath, XmlCollection, XmlPathRecetas, XmlPathDetalle, XmlPathProductos, UserLog);
             }
             catch (Exception ex)
             {
