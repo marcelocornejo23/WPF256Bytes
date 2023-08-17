@@ -133,7 +133,7 @@ namespace AppROS
                     }
                     Respuestas03S.Add(Respuesta);
                 }
-                //oBiz.UpdTransaction03S(Respuestas03S, Wpf256.bcApplication._UserLog);
+                oBiz.UpdTransaction03S(Respuestas03S, Wpf256.bcApplication._UserLog);
             }
             catch (Exception ex)
             {
@@ -163,9 +163,24 @@ namespace AppROS
                         for (int i = 0; i < Detalle.ReferenciaRx.Count(); i++)
                         {
                             prod[i] = Detalle.ReferenciaRx[i];
+                            EdlROS.Xml03R.MensajeDetalleRecetaReferenciaRxDroga[] droga = new EdlROS.Xml03R.MensajeDetalleRecetaReferenciaRxDroga[1];
+                            droga = prod[i].Droga;
+                            EdlROS.Xml03R.MensajeDetalleRecetaReferenciaRxItem[] item = new EdlROS.Xml03R.MensajeDetalleRecetaReferenciaRxItem[1];
+                            item = prod[i].Item;
                             enRespuesta03RRecetasProducto producto = new enRespuesta03RRecetasProducto();
                             producto.MsgID = MsgID;
-                            producto.NroLinea = prod[i].NroLinea;
+                            producto.FormularioNumero = NroReceta;
+                            producto.NroLinea = Bdl256.fnHelper.ConvertToInt32(prod[i].NroLinea);
+                            producto.GenericoPresentacion = prod[i].GenericoPresentacion;
+                            producto.CantidadPrescripta=Bdl256.fnHelper.ConvertToInt32(prod[i].CantidadPrescripta);
+                            producto.DrogaCodigo = droga[0].Codigo;
+                            producto.DrogaDescripcion = droga[0].Descripcion;
+                            producto.NroItem = Bdl256.fnHelper.ConvertToInt32(item[0].NroItem);
+                            producto.AlfaBeta = Bdl256.fnHelper.ConvertToInt32(item[0].Alfabeta);
+                            producto.CodTroquel = item[0].CodTroquel;
+                            producto.CodBarras = item[0].CodBarras;
+                            producto.Descripcion = item[0].Descripcion;
+                            producto.Estado = item[0].Estado;
                             oProductos.Add(producto);   
                         }
                     }

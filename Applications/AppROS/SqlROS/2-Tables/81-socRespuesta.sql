@@ -54,3 +54,29 @@ CREATE TABLE [soc].[Respuesta03SRecetasDetalle](
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Respuesta03RRecetasProductos' AND TABLE_SCHEMA = 'soc')
+    DROP TABLE  [soc].[Respuesta03RRecetasProductos]
+GO
+CREATE TABLE [soc].[Respuesta03RRecetasProductos](
+	[MsgID] [varchar](120) NOT NULL,
+	[FormularioNumero] [varchar](50) NOT NULL,
+	[NroLinea] [int] NOT NULL,
+	[GenericoPresentacion] [varchar](300) NOT NULL,
+	[CantidadPrescripta] [int] NOT NULL,
+	[DrogaCodigo] [varchar](10) NOT NULL,
+	[DrogaDescripcion] [varchar](300) NOT NULL,
+	[NroItem] [int] NOT NULL,
+	[AlfaBeta] [int] NOT NULL,
+	[CodTroquel] [varchar](10) NOT NULL,
+	[CodBarras] [varchar](13) NOT NULL,
+	[Descripcion] [varchar](300) NOT NULL,
+	[Estado] [varchar](10) NOT NULL,
+ CONSTRAINT [PK_soc.Respuesta03RRecetasProductos] PRIMARY KEY CLUSTERED 
+(	[MsgID] ASC, [FormularioNumero] ASC, [NroLinea] ASC, [NroItem]  ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+

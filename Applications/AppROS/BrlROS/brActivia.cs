@@ -189,7 +189,7 @@ namespace BrlROS
                 string XmlPath = "ArrayOfEnRespuesta03S/enRespuesta03S";
                 string XmlPathRecetas = XmlPath + "/Recetas/enRespuesta03SRecetas";
                 string XmlPathDetalle = XmlPathRecetas + "/Detalle/enRespuesta03SRecetasDetalle";
-                string XmlPathProductos = XmlPathRecetas + "/Detalle/enRespuesta03RRecetasProductos";
+                string XmlPathProductos = XmlPathRecetas + "/Productos/enRespuesta03RRecetasProducto";
                 RetVal = oDal.UpdTransaction03S(XmlPath, XmlCollection, XmlPathRecetas, XmlPathDetalle, XmlPathProductos, UserLog);
             }
             catch (Exception ex)
