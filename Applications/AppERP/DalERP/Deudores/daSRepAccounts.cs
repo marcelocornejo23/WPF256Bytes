@@ -28,15 +28,18 @@ namespace DalERP.Deudores
                         SpName = "[sal].[uspRepAccountsDue]";
                         break;
                     case 2:
-                        SpName = "[sal].[uspRepAccountsBal]";
+                        SpName = "[sal].[uspRepAccountsTol]";
                         break;
                     case 3:
-                        SpName = "[sal].[uspRepAccountsSum]";
+                        SpName = "[sal].[uspRepAccountsBal]";
                         break;
                     case 4:
-                        SpName = "[sal].[uspRepAccountsHis]";
+                        SpName = "[sal].[uspRepAccountsSum]";
                         break;
                     case 5:
+                        SpName = "[sal].[uspRepAccountsHis]";
+                        break;
+                    case 6:
                         SpName = "[sal].[uspRepAccountsSuh]";
                         break;
                 }

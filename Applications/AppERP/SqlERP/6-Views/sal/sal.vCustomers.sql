@@ -5,7 +5,7 @@ GO
 Create View [sal].[vCustomersBase]
 As
 	Select a.Customerid,a.Name,a.CustTypeid,a.Active,
-		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
+		a.CityID,ProvinceID=isnull(b.ProvinceID,0),a.LimCredDay,
 		InvTypeID=isnull(z.InvTypeID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysDue=isnull(z.DaysDue,0),
 		PayMethID=isnull(z.PayMethID,0),DaysVal=isnull(z.DaysVal,0),

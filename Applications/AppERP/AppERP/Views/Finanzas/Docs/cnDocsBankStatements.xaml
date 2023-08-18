@@ -127,8 +127,13 @@
                         <cc:ccLblTextBox Grid.Row="0" x:Name="AmountSRB" 
                             Key="Saldo Resumen:" lblWidth="80" valBinding="True" 
                             cntMargin="0,0,0,0" cntTabOrder="9"
-                            cntIsGridQuery="true" cntIsRequired="True"           
+                            cntIsGridQuery="true" cntIsRequired="True"  
                             Style="{DynamicResource wpfAmount2DecStyle}"/>
+                        <!--<cc:ccButton Grid.Row="0" x:Name="btnNeg"  
+                            Content="" ToolTip="Negativo"         
+                            Width="20" Margin="180,-5,0,0" 
+                            Click="btnNeg_Click" Height="20"
+                            Style="{DynamicResource ButtonStyle}"/>-->                        
                         <cc:ccLblTextBox Grid.Row="1" x:Name="AmountSIB" 
                             Key="Saldo Inicial:" lblWidth="80" valBinding="True" 
                             cntMargin="0,0,0,0" cntIsReadOnly="True"
@@ -230,6 +235,16 @@
                 Content="CORREGIR" ToolTip="Correccion"         
                 Width="90" Margin="80,0,15,0" IsEnabled="False"
                 Click="btnSetDate_Click" Height="20"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccLblTextBox Grid.Row="0" x:Name="x_AmountSRB" 
+                Key="" lblWidth="80" valBinding="True" 
+                cntMargin="510,5,0,0" cntTabOrder="9"
+                IsEnabled="False" valWidth="90" 
+                Style="{DynamicResource LbvTextBoxDecimalStyle}"/>
+            <cc:ccButton Grid.Row="0" x:Name="btnNeg"  
+                Content="" ToolTip="Negativo"         
+                Width="20" Margin="420,0,0,0" 
+                Click="btnNeg_Click" Height="20"
                 Style="{DynamicResource ButtonStyle}"/>
             <cc:ccPopupExpander Margin="0,0,5,0"
                 CntMain="AppERP.cnTotFAmountDoc,AppERP"     

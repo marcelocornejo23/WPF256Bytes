@@ -182,6 +182,7 @@
         <Setter Property="txtDataType" Value="Numeric"/>
     </Style>
 
+     
     <Style x:Key="LbhTextBoxDecimalStyle" TargetType="{x:Type cc:ccLblTextBox}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="cntVerticalOrientation" Value="False"/>

@@ -296,6 +296,11 @@ namespace AppERP
         public override void Debug()
         {
         }
+
+        private void btnNeg_Click(object sender, RoutedEventArgs e)
+        {
+            objDoc.AmountSRB = objDoc.AmountSRB * -1;
+        }
     }
 }
 
