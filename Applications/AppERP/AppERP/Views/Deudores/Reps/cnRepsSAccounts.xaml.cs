@@ -28,7 +28,7 @@ namespace AppERP
             _oEntContext = new EdlERP.Deudores.rfAccount();
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE EMISION" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE VTO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE TOLERANCIA" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA TOLERANCIA" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN CUENTA CORRIENTE" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN GENERAL" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE HISTORICO" });
