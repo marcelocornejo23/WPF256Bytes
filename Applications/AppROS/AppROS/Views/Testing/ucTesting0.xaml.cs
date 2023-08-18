@@ -63,7 +63,7 @@ namespace AppROS
                 foreach (EdlROS.enAfiliado item in colAfiliados)
                 {
                     Msg = oBiz.Transaction03S(item.NroAfiliado);
-                    MessageBox.Show(Msg, item.NroAfiliado);
+                    //MessageBox.Show(Msg, item.NroAfiliado);
                     EdlROS.Xml03S.Mensaje xmlMensaje = Bdl256.bdHelper.DeserializeXMLToObject<EdlROS.Xml03S.Mensaje>(Msg);
                     EdlROS.Xml03S.MensajeEncabezadoMensaje Mensaje = new EdlROS.Xml03S.MensajeEncabezadoMensaje();
                     Mensaje = (EdlROS.Xml03S.MensajeEncabezadoMensaje)xmlMensaje.Items[0];
@@ -150,7 +150,7 @@ namespace AppROS
             {
                 BrlROS.brActivia oBiz = new BrlROS.brActivia();
                 string Msg = oBiz.Transaction03R(NroAfiliado, NroReceta);
-                MessageBox.Show(Msg, NroAfiliado);
+                //MessageBox.Show(Msg, NroAfiliado);
                 EdlROS.Xml03R.Mensaje xmlMensaje = Bdl256.bdHelper.DeserializeXMLToObject<EdlROS.Xml03R.Mensaje>(Msg);
                 if (xmlMensaje != null)
                 {
@@ -249,7 +249,7 @@ namespace AppROS
                 }
                 xml = xml.Replace("<?xml version=\"1.0\" encoding=\"utf-16\"?>", "");
                 Msg = ws.ExecuteFileTransaction("0000", xml);
-                MessageBox.Show(Msg);
+                //MessageBox.Show(Msg);
             }
             catch (Exception ex)
             {

@@ -89,6 +89,8 @@
     <None Include="8-Stored Procedures\91-soc.spGetAfiliados.sql" />
     <None Include="2-Tables\81-socRespuesta.sql" />
     <None Include="8-Stored Procedures\92-soc.spUpdTransaction03S.sql" />
+    <None Include="1-User Defined Types\Defaults.sql" />
+    <None Include="8-Stored Procedures\01-dbo.spErrorLog.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
