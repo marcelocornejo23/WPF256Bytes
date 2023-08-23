@@ -1,0 +1,654 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsSPricesBase"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:dro="clr-namespace:AppDRO"      
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ListProductTemplate">
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ceDataGrid x:Name="dtgProduct" Grid.Row="0" 
+                    Margin="-2,0,0,0" 
+                    Width="1560" Height="25" IsReadOnly="True" HeadersVisibility="None"
+                    HorizontalScrollBarVisibility="Disabled"  FrozenColumnCount="10"
+                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    <DataGrid.Resources>
+                        <ui:BoolColorConverter x:Key="BackgroundBoolColorConverter" TrueColor="Red" FalseColor="{StaticResource PressedBackgroundColor}"/>
+                        <ui:BoolColorConverter x:Key="ForegroundBoolColorConverter" TrueColor="White" FalseColor="{StaticResource PressedForegroundColor}"/>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="CODIGO" Width="50"/>
+                        <DataGridTextColumn Header="PRODUCTO" Width="641" Binding="{Binding MsgInvalid}"/>
+                        <DataGridTextColumn Header="LABORATORIO" Visibility="Hidden"/>
+                        <DataGridTextColumn Header="DROGA" Visibility="Hidden"/>
+                        <DataGridTextColumn Header="T"  Visibility="Hidden"/>
+                        <DataGridTextColumn Header="UNID"  Visibility="Hidden"/>
+                        <DataGridTextColumn Header="E"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                        <cc:dgTemplateColumn Header="COSTO" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L1Cost, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%BASE" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L1PAdjPrec, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L1PAdjPrec, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L1UPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L1LisDisc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L1Disc1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L1Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L1Disc2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="1-PRECIO FINAL" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L1LisPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="1-PRECIO UNID" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L1LisPriceUni, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%UTI" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L1PerUti, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+
+
+                        <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L2Cost, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%BASE" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L2PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L2PAdjPrec, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L2UPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L2LisDisc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L2Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="2-PRECIO FINAL" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L2LisPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L2IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L2IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L2Price, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="2-PRECIO UNID" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L2LisPriceUni, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L2IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L2IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L2PriceUni, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%UTI" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L2PerUti, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+
+                        <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L3Cost, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%BASE" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L3PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L3PAdjPrec, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L3UPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L3LisDisc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L3Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="3-PRECIO FINAL" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L3LisPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L3IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L3IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L3Price, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="3-PRECIO UNID" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L3LisPriceUni, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L3IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L3IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L3PriceUni, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%UTI" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L3PerUti, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+
+                        <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L4Cost, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%BASE" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L4PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L4PAdjPrec, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L4UPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L4LisDisc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L4Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="4-PRECIO FINAL" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L4LisPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L4IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L4IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L4Price, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="4-PRECIO UNID" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L4LisPriceUni, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L4IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L4IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L4PriceUni, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%UTI" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L4PerUti, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+
+                        <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L5Cost, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%BASE" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L5PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L5PAdjPrec, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L5UPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L5LisDisc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="% DTO" Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L5Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="5-PRECIO FINAL" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L5LisPrice, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L5IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L5IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L5Price, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="5-PRECIO UNID" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding L5LisPriceUni, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{Binding L5IsInvalid, Converter={StaticResource BackgroundBoolColorConverter}}"
+                                    Foreground="{Binding L5IsInvalid, Converter={StaticResource ForegroundBoolColorConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxDecimal Text="{Binding Path=L5PriceUni, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="%UTI" Width="45">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate >
+                                    <TextBlock Text="{Binding L5PerUti, 
+                                    StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                    </DataGrid.Columns>
+                </cc:ceDataGrid>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <dro:ccCboSPricesList Grid.Row="0" x:Name="PListID" 
+            Key="Lista:" valBinding="true"
+            valWidth="220" lblWidth="70" 
+            cntMargin="0,0,0,0" 
+            RaiseValueChanged="PListID_RaiseValueChanged"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboSPriceListTypes Grid.Row="0" x:Name="PListTypeID" 
+            Key="Tipo de Lista:" valBinding="true"
+            valWidth="220" lblWidth="70" 
+            cntMargin="300,5,0,0" cntIsEnabled="False"
+            RaiseValueChanged="PListTypeID_RaiseValueChanged"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboProductGroups Grid.Row="0"  x:Name="GPListID" 
+            Key="Grupo Prod:" valBinding="true" 
+            valWidth="220" lblWidth="70"
+            cntMargin="600,5,0,0" cntIsEnabled="False"
+            Style="{DynamicResource genEntityGroupsStyle}"/>
+        <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
+            Content="BUSCAR" Height="22"
+            Width="70" Margin="450,10,0,10"
+            Click="btnSearch_Click"            
+            Style="{DynamicResource ButtonStyle}"/>
+        <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
+            valBinding="true" cntMargin="0,0,0,0"
+            valWidth="220" lblWidth="70" 
+            Style="{DynamicResource alfLaboratoryStyle}"/>
+        <dro:ccCboDrugs Grid.Row="1" x:Name="DrugID" 
+            valBinding="true" cntMargin="300,0,0,0"
+            valWidth="220" lblWidth="70" 
+            Style="{DynamicResource alfDrugStyle}"/>
+        <dro:ccCboProductTypes Grid.Row="1" x:Name="PTypeID" 
+            Key="Tipo de Prod:" valBinding="true" 
+            cboMaxItemsCollection="99"
+            valWidth="220" lblWidth="70" 
+            cntMargin="600,0,0,0"                               
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <dro:ccCboProdSaleTypes Grid.Row="1" x:Name="HTypeID" 
+            Key="Tipo de Venta:" valBinding="true" 
+            valWidth="220" lblWidth="70" 
+            cntMargin="900,0,0,0"                                   
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboProductGroups Grid.Row="1" x:Name="GroupID" 
+            Key="Grupo Prod:" valBinding="true" 
+            valWidth="220" lblWidth="70"
+            cntMargin="1200,0,0,0" 
+            Style="{DynamicResource genEntityGroupsStyle}"/>
+
+        <Grid Grid.Row="5" Margin="5,5,5,5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
+                Width="1560" Height="600" 
+                HorizontalScrollBarVisibility="Auto" FrozenColumnCount="10"
+                CanUserAddRows="False" CanUserDeleteRows="False" 
+                CanUserResizeColumns="True" CanUserSortColumns="True"
+                DataGridCellValue="dtgParent_DataGridCellValue" 
+                DataGridBeginEdit="dtgParent_DataGridBeginEdit"
+                SelectionChanged="dtgParent_SelectionChanged"
+                RowStyle="{StaticResource DataGridRowBaseStyle}" 
+                RowDetailsTemplate="{StaticResource ListProductTemplate}" 
+                RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                            
+                Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
+                        Header="CODIGO" Width="50" IsReadOnly="True"  
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding ProdDesc}" 
+                        Header="PRODUCTO" Width="270" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding LaboratoryName}" 
+                        Header="LABORATORIO" Width="120" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding DrugName}" 
+                        Header="DROGA" Width="186" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding SaleType}" 
+                        Header="T" Width="20" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="E" IsReadOnly="True" 
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    <DataGridCheckBoxColumn Header="PRE" Width="30" IsReadOnly="False"
+                     Binding="{Binding UpdUPrice, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridCheckBoxColumn Header="COS" Width="30" IsReadOnly="False"
+                     Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}"/>
+                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockIfoDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>
+                    <DataGridTextColumn Binding="{Binding PDisc1, StringFormat={}{0:0.00;;#}}" 
+                        Header="%DTO1" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding PDisc2, StringFormat={}{0:0.00;;#}}" 
+                        Header="%DTO2" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1Cost, StringFormat={}{0:0.00;;#}}" 
+                        Header="COSTO" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1PAdjPrec, StringFormat={}{0:0.00;;#}}" 
+                        Header="%BASE" Width="45" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1UPrice, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO BASE" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1Disc1, StringFormat={}{0:0.00;;#}}" 
+                        Header="%DTO1" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1Disc2, StringFormat={}{0:0.00;;#}}" 
+                        Header="%DTO2" Width="40" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1Price, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO FINAL" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1PriceUni, StringFormat={}{0:0.00;;#}}" 
+                        Header="PRECIO UNID" Width="80" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding L1UtiPrice, StringFormat={}{0:0.00;;#}}" 
+                        Header="UTI" Width="50" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>                    
+                    <DataGridTextColumn Binding="{Binding InfNote}" 
+                        Header="OBSERVACIONES" Width="130" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                    
+                </DataGrid.Columns>
+            </cc:ceDataGrid>
+        </Grid>
+    </Grid>
+</ui:cnRegs>

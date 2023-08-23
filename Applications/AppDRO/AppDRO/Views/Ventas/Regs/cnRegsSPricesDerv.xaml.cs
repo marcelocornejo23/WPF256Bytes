@@ -16,25 +16,25 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnRegsSPricesCost : Wpf256.cnRegs
+    public partial class cnRegsSPricesDerv : Wpf256.cnRegs
     {
         private int ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
-        EdlDRO.Ventas.cmRegPricesCost objReg;
-        EdlDRO.Ventas.dgProductPricesCost objPrev = new EdlDRO.Ventas.dgProductPricesCost();
-        EdlDRO.Ventas.dgProductPricesCost objCurr = new EdlDRO.Ventas.dgProductPricesCost();
-        public cnRegsSPricesCost()
+        EdlDRO.Ventas.cmRegPricesComp objReg;
+        EdlDRO.Ventas.dgProductPricesComp objPrev = new EdlDRO.Ventas.dgProductPricesComp();
+        EdlDRO.Ventas.dgProductPricesComp objCurr = new EdlDRO.Ventas.dgProductPricesComp();
+        public cnRegsSPricesDerv()
         {
-            _oEntContext = new EdlDRO.Ventas.cmRegPricesCost();
-            EdlDRO.Ventas.cmRegPricesCost def = new EdlDRO.Ventas.cmRegPricesCost();
+            _oEntContext = new EdlDRO.Ventas.cmRegPricesComp();
+            EdlDRO.Ventas.cmRegPricesComp def = new EdlDRO.Ventas.cmRegPricesComp();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.SetUtiCost = true;
             Loaded += OnLoaded;
             InitializeComponent();
-            objReg = (EdlDRO.Ventas.cmRegPricesCost)_oEntContext;
+            objReg = (EdlDRO.Ventas.cmRegPricesComp)_oEntContext;
             dtgParent.ItemsSource = objReg.Products;
             dtgParent.NotReSize = true;
         }
@@ -69,6 +69,7 @@ namespace AppDRO
                 GroupID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
+                objReg.PerUtiAdj = 0;
             }
             catch (Exception exCmd)
             {
@@ -122,7 +123,7 @@ namespace AppDRO
 
 
                 pgbUpdate(5);
-                BrlDRO.Ventas.brRegPricesCost oBrl = new BrlDRO.Ventas.brRegPricesCost();
+                BrlDRO.Ventas.brRegPricesComp oBrl = new BrlDRO.Ventas.brRegPricesComp();
                 try
                 {
                     oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
@@ -168,7 +169,7 @@ namespace AppDRO
             {
                 pgbBegin(10);
                 pgbUpdate(5);
-                BrlDRO.Ventas.brRegPricesCost oBrl = new BrlDRO.Ventas.brRegPricesCost();
+                BrlDRO.Ventas.brRegPricesComp oBrl = new BrlDRO.Ventas.brRegPricesComp();
                 //RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
@@ -183,7 +184,7 @@ namespace AppDRO
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            objCurr = (EdlDRO.Ventas.dgProductPricesCost)dtgParent.Items[dtgParent.SelectedIndex];
+            objCurr = (EdlDRO.Ventas.dgProductPricesComp)dtgParent.Items[dtgParent.SelectedIndex];
             DataGridCell cell = Wpf256.DataGridHelper.GetSelectedCell(dtgParent);
             if (cell != null)
             {
@@ -239,7 +240,7 @@ namespace AppDRO
         #region dtgParent_DataGridBeginEdit
         private void dtgParent_DataGridBeginEdit(object sender, RoutedEventArgs e)
         {
-            Edl256.InpcHelper.CopyObject((EdlDRO.Ventas.dgProductPricesCost)dtgParent.Items[dtgParent.SelectedIndex], objPrev);
+            Edl256.InpcHelper.CopyObject((EdlDRO.Ventas.dgProductPricesComp)dtgParent.Items[dtgParent.SelectedIndex], objPrev);
         }
         #endregion
 
@@ -248,7 +249,7 @@ namespace AppDRO
         {
             //if (dtgParent.SelectedIndex > -1)
             //{
-            //    EdlDRO.Ventas.dgProductPricesCost obj = (EdlDRO.Ventas.dgProductPricesCost)dtgParent.Items[dtgParent.SelectedIndex];
+            //    EdlDRO.Ventas.dgProductPricesComp obj = (EdlDRO.Ventas.dgProductPricesComp)dtgParent.Items[dtgParent.SelectedIndex];
             //    dtgParent.Columns[07].IsReadOnly = obj.HTypeID < 2 ? true : false;
             //    dtgParent.Columns[15].IsReadOnly = obj.HTypeID < 2 ? true : false;
             //    dtgParent.Columns[23].IsReadOnly = obj.HTypeID < 2 ? true : false;

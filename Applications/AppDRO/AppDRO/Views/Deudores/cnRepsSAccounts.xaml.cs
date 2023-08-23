@@ -28,6 +28,7 @@ namespace AppDRO
             _oEntContext = new EdlERP.Deudores.rfAccount();
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE EMISION" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE VTO" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA TOLERANCIA" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN CUENTA CORRIENTE" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN GENERAL" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE HISTORICO" });
@@ -43,9 +44,9 @@ namespace AppDRO
             EdlERP.Deudores.rfAccount obj = (EdlERP.Deudores.rfAccount)_oEntContext;
             obj.DateIni = DateTime.ParseExact("20010101", "yyyyMMdd", null);
             obj.DateEnd = DateTime.Now;
-            bool GroupIsEnabled = obj.Report == 3 || obj.Report == 5 ? true : false;
-            bool OrderIsEnabled = obj.Report == 3 || obj.Report == 5 ? false : true;
-            DateIni.IsEnabled = obj.Report == 3 || obj.Report == 5 ? false : true;
+            bool GroupIsEnabled = obj.Report == 4 || obj.Report == 6 ? true : false;
+            bool OrderIsEnabled = obj.Report == 4 || obj.Report == 6 ? false : true;
+            DateIni.IsEnabled = obj.Report == 4 || obj.Report == 6 ? false : true;
             DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
             if (dpParent != null)
             {
@@ -80,7 +81,7 @@ namespace AppDRO
             switch (obj.Report)
             {
                 case 0:
-                case 4:
+                case 5:
                     #region AccountPen
                     List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                         obj.GroupID, obj.CustTypeID, obj.ProvinceID,
@@ -151,6 +152,7 @@ namespace AppDRO
                     break;
                 #endregion
                 case 1:
+                case 2:
                     #region AccountDue
                     List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                         obj.GroupID, obj.CustTypeID, obj.ProvinceID,
@@ -220,7 +222,7 @@ namespace AppDRO
                     FormRep.BuildReport(new Reports.Deudores.rpSAccountDue(), dt0, oCF);
                     break;
                 #endregion
-                case 2:
+                case 3:
                     #region AccountBal
                     List<EdlERP.Deudores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                         obj.GroupID, obj.CustTypeID, obj.ProvinceID,
@@ -285,8 +287,8 @@ namespace AppDRO
                     FormRep.BuildReport(new AppERP.Reports.Deudores.rpSAccountBal(), dt3, oCF);
                     break;
                 #endregion
-                case 3:
-                case 5:
+                case 4:
+                case 6:
                     #region AccountSum
                     int decimals = 2;
                     List<EdlERP.Deudores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,

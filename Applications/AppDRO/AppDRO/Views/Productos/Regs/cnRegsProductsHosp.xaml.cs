@@ -27,7 +27,7 @@ namespace AppDRO
             def.Pendientes = true;
             def.FilterLab = true;
             def.FilterDro = true;
-            def.InfDate = DateTime.ParseExact("20200101", "yyyyMMdd", null);
+            def.InfDate = DateTime.ParseExact("20100101", "yyyyMMdd", null);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
