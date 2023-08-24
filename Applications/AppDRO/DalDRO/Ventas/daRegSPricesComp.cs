@@ -8,21 +8,25 @@ using System.Data.SqlClient;
 
 namespace DalDRO.Ventas
 {
-    public class daRegSPricesComp
+    public class daRegPricesComp
     {
         #region GetProducts
-        public DataTable GetProducts(int PListID, int GPListID, 
+        public DataTable GetProducts(int GPListID, int PListID1, int PListID2, int PListID3, int PListID4, int PListID5,
             int LaboratoryID, int DrugID, int PTypeID, int HTypeID, int GroupID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetPricesComp]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetPricesListComp]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("PListID", SqlDbType.Int).Value = PListID;
                 oCmd.Parameters.Add("GPListID", SqlDbType.Int).Value = GPListID;
+                oCmd.Parameters.Add("PListID1", SqlDbType.Int).Value = PListID1;
+                oCmd.Parameters.Add("PListID2", SqlDbType.Int).Value = PListID2;
+                oCmd.Parameters.Add("PListID3", SqlDbType.Int).Value = PListID3;
+                oCmd.Parameters.Add("PListID4", SqlDbType.Int).Value = PListID4;
+                oCmd.Parameters.Add("PListID5", SqlDbType.Int).Value = PListID5;
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("PTypeID", SqlDbType.Int).Value = PTypeID;
@@ -63,7 +67,7 @@ namespace DalDRO.Ventas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspUpdPricesCost]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspUpdPricesListProd]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;

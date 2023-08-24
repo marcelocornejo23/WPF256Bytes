@@ -11,18 +11,18 @@ namespace BrlDRO.Ventas
     public class brRegPricesComp
     {
         #region GetProducts
-        public void GetProducts(EdlDRO.Ventas.cmRegPricesComp objReg, string UserLog)
+        public void GetProducts(EdlDRO.Ventas.cmRegPricesList objReg, string UserLog)
         {
-            DalDRO.Ventas.daRegSPricesComp oDal = new DalDRO.Ventas.daRegSPricesComp();
+            DalDRO.Ventas.daRegPricesComp oDal = new DalDRO.Ventas.daRegPricesComp();
             try
             {
-                objReg.Details.Clear();
-                DataTable dt = oDal.GetProducts(objReg.PListID, objReg.GPListID,
+                DataTable dt = oDal.GetProducts(objReg.GPListID, objReg.PListID1, objReg.PListID2, 
+                    objReg.PListID3, objReg.PListID4, objReg.PListID5,
                     objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID,
                     objReg.HTypeID, objReg.GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Ventas.enProductPricesComp oItem = new EdlDRO.Ventas.enProductPricesComp();
+                    EdlDRO.Ventas.enProductPricesList oItem = new EdlDRO.Ventas.enProductPricesList();
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oItem.ProductName = dr["ProductName"].ToString().Trim();
                     oItem.Detail = dr["Detail"].ToString().Trim();
@@ -52,15 +52,7 @@ namespace BrlDRO.Ventas
                     oItem.PTope = Bdl256.fnHelper.ConvertToDecimal(dr["PTope"]);
                     oItem.ApplyPTope = Bdl256.fnHelper.ConvertToBool(dr["ApplyPTope"]);
                     oItem.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
-                    oItem.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
-                    oItem.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
-                    oItem.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
-                    oItem.UpdUPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
-                    oItem.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
-                    oItem.InfNote = dr["InfNote"].ToString().Trim();
                     objReg.Details.Add(oItem);
-                    if (oItem.PListID == objReg.PListID & objReg.PerUtiAdj == 0)
-                        objReg.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
                 }
                 objReg.SetProducts();
             }
@@ -74,15 +66,15 @@ namespace BrlDRO.Ventas
         #region UpdProducts
         public string UpdProducts(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.Ventas.daRegSPricesComp oDal = new DalDRO.Ventas.daRegSPricesComp();
+            DalDRO.Ventas.daRegPricesComp oDal = new DalDRO.Ventas.daRegPricesComp();
             int RetVal = 0;
             try
             {
-                EdlDRO.Ventas.cmRegPricesComp obj = (EdlDRO.Ventas.cmRegPricesComp)oEntity;
+                EdlDRO.Ventas.cmRegPricesList obj = (EdlDRO.Ventas.cmRegPricesList)oEntity;
                 obj.SetDetails();
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathProducts = XmlPath + "/Details/enProductPricesComp";
+                string XmlPathProducts = XmlPath + "/Details/enProductPricesList";
                 RetVal = oDal.UpdProducts(XmlPath, XmlEntity, XmlPathProducts, UserLog);
             }
             catch (Exception ex)

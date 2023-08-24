@@ -174,7 +174,7 @@ namespace AppDRO
 
 
                 pgbUpdate(5);
-                BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
+                BrlDRO.Ventas.brRegPricesComp oBrl = new BrlDRO.Ventas.brRegPricesComp();
                 try
                 {
                     oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
@@ -349,7 +349,7 @@ namespace AppDRO
             {
                 pgbBegin(10);
                 pgbUpdate(5);
-                BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
+                BrlDRO.Ventas.brRegPricesComp oBrl = new BrlDRO.Ventas.brRegPricesComp();
                 RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }

@@ -8,12 +8,12 @@ using System.Linq;
 
 namespace BrlDRO.Ventas
 {
-    public class brRegPricesCost
+    public class brRegPricesBase
     {
         #region GetProducts
         public void GetProducts(EdlDRO.Ventas.cmRegPricesCost objReg, string UserLog)
         {
-            DalDRO.Ventas.daRegSPricesCost oDal = new DalDRO.Ventas.daRegSPricesCost();
+            DalDRO.Ventas.daRegSPricesBase oDal = new DalDRO.Ventas.daRegSPricesBase();
             try
             {
                 objReg.Details.Clear();
@@ -72,7 +72,7 @@ namespace BrlDRO.Ventas
         #region UpdProducts
         public string UpdProducts(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.Ventas.daRegSPricesCost oDal = new DalDRO.Ventas.daRegSPricesCost();
+            DalDRO.Ventas.daRegSPricesBase oDal = new DalDRO.Ventas.daRegSPricesBase();
             int RetVal = 0;
             try
             {

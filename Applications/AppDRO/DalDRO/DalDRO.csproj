@@ -161,10 +161,11 @@
     <Compile Include="Trazabilidad\daRepTransacInf.cs" />
     <Compile Include="Vendedores\daBusinessAgents.cs" />
     <Compile Include="Vendedores\daBusinessAgentTypes.cs" />
-    <Compile Include="Ventas\daRegSPricesComp.cs" />
-    <Compile Include="Ventas\daRegSPricesCost.cs" />
+    <Compile Include="Ventas\daRegSPricesBids.cs" />
+    <Compile Include="Ventas\daRegSPricesDerv.cs" />
+    <Compile Include="Ventas\daRegSPricesBase.cs" />
     <Compile Include="Ventas\daRegSPricesCust.cs" />
-    <Compile Include="Ventas\daRegSPricesList.cs" />
+    <Compile Include="Ventas\daRegSPricesComp.cs" />
     <Compile Include="Ventas\daSDevRejected.cs" />
     <Compile Include="Ventas\daSDevolutions.cs" />
     <Compile Include="Ventas\daRegSDevolutions.cs" />

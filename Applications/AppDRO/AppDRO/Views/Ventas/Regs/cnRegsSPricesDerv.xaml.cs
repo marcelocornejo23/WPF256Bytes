@@ -123,7 +123,7 @@ namespace AppDRO
 
 
                 pgbUpdate(5);
-                BrlDRO.Ventas.brRegPricesComp oBrl = new BrlDRO.Ventas.brRegPricesComp();
+                BrlDRO.Ventas.brRegPricesDerv oBrl = new BrlDRO.Ventas.brRegPricesDerv();
                 try
                 {
                     oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
@@ -169,8 +169,8 @@ namespace AppDRO
             {
                 pgbBegin(10);
                 pgbUpdate(5);
-                BrlDRO.Ventas.brRegPricesComp oBrl = new BrlDRO.Ventas.brRegPricesComp();
-                //RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
+                BrlDRO.Ventas.brRegPricesDerv oBrl = new BrlDRO.Ventas.brRegPricesDerv();
+                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
