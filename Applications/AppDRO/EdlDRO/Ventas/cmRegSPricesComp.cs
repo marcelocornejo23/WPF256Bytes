@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region rgPricesList
-    public class rgPricesList : Edl256.cmRegs
+    #region rgPricesComp
+    public class rgPricesComp : Edl256.cmRegs
     {
         public bool ValidPList;
         public bool ValidBList;
@@ -123,8 +123,8 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region enProductPricesList
-    public class enProductPricesList
+    #region enProductPricesComp
+    public class enProductPricesComp
     {
         public int Decimals = 2;
 
@@ -164,8 +164,8 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region dgProductPricesList
-    public class dgProductPricesList : Edl256.dgRow
+    #region dgProductPricesComp
+    public class dgProductPricesComp : Edl256.dgRow
     {
         #region Fields Producto
         public bool ValidList;
@@ -1130,8 +1130,8 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region cmRegPricesList
-    public class cmRegPricesList : rgPricesList
+    #region cmRegPricesComp
+    public class cmRegPricesComp : rgPricesComp
     {
         #region Properties
         private bool _setbaslist;
@@ -1154,9 +1154,9 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        public List<enProductPricesList> Details = new List<enProductPricesList>();
-        public Edl256.FullObservableCollection<dgProductPricesList> Products = new Edl256.FullObservableCollection<dgProductPricesList>();
-        public Edl256.FullObservableCollection<dgProductPricesList> Producto = new Edl256.FullObservableCollection<dgProductPricesList>();
+        public List<enProductPricesComp> Details = new List<enProductPricesComp>();
+        public Edl256.FullObservableCollection<dgProductPricesComp> Products = new Edl256.FullObservableCollection<dgProductPricesComp>();
+        public Edl256.FullObservableCollection<dgProductPricesComp> Producto = new Edl256.FullObservableCollection<dgProductPricesComp>();
 
         #region SetProducts
         public void SetProducts()
@@ -1169,7 +1169,7 @@ namespace EdlDRO.Ventas
                 ValidPList = true;
                 ValidBList = true;
                 Products.AddRange(Details.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.LaboratoryName, x.DrugName, x.PTypeName, x.HTypeID })
-                    .Select(y => new dgProductPricesList
+                    .Select(y => new dgProductPricesComp
                     {
                         ProductID = y.First().ProductID,
                         ProductName = y.First().ProductName,
@@ -1188,11 +1188,11 @@ namespace EdlDRO.Ventas
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
-                foreach (enProductPricesList item in Details.OrderBy(x => x.DaysDue))
+                foreach (enProductPricesComp item in Details.OrderBy(x => x.DaysDue))
                 {
                     if (PurListID != item.PurListID) ValidPList = false;
                     if (BasListID != item.BasListID) ValidBList = false;
-                    foreach (dgProductPricesList itep in Products.Where(x => x.ProductID == item.ProductID))
+                    foreach (dgProductPricesComp itep in Products.Where(x => x.ProductID == item.ProductID))
                     {
                         if (item.PListID == PListID1)
                         {
@@ -1297,9 +1297,9 @@ namespace EdlDRO.Ventas
         #region SetDetails
         public void SetDetails()
         {
-            foreach (dgProductPricesList item in Products)
+            foreach (dgProductPricesComp item in Products)
             {
-                foreach (enProductPricesList ited in Details.Where(x => x.ProductID == item.ProductID))
+                foreach (enProductPricesComp ited in Details.Where(x => x.ProductID == item.ProductID))
                 {
                     if (ited.PListID == PListID1)
                     {
@@ -1336,9 +1336,9 @@ namespace EdlDRO.Ventas
         #region SetSimilar
         public void SetSimilar(int ProductID, string Similar)
         {
-            foreach (dgProductPricesList item in Products.Where(x => x.ProductID == ProductID))
+            foreach (dgProductPricesComp item in Products.Where(x => x.ProductID == ProductID))
             {
-                foreach (dgProductPricesList itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
+                foreach (dgProductPricesComp itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
                 {
                     if (itep.L1UPrice > 0)
                     {

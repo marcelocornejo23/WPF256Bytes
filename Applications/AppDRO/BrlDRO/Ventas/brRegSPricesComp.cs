@@ -11,7 +11,7 @@ namespace BrlDRO.Ventas
     public class brRegPricesComp
     {
         #region GetProducts
-        public void GetProducts(EdlDRO.Ventas.cmRegPricesList objReg, string UserLog)
+        public void GetProducts(EdlDRO.Ventas.cmRegPricesComp objReg, string UserLog)
         {
             DalDRO.Ventas.daRegPricesComp oDal = new DalDRO.Ventas.daRegPricesComp();
             try
@@ -22,7 +22,7 @@ namespace BrlDRO.Ventas
                     objReg.HTypeID, objReg.GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Ventas.enProductPricesList oItem = new EdlDRO.Ventas.enProductPricesList();
+                    EdlDRO.Ventas.enProductPricesComp oItem = new EdlDRO.Ventas.enProductPricesComp();
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oItem.ProductName = dr["ProductName"].ToString().Trim();
                     oItem.Detail = dr["Detail"].ToString().Trim();
@@ -70,11 +70,11 @@ namespace BrlDRO.Ventas
             int RetVal = 0;
             try
             {
-                EdlDRO.Ventas.cmRegPricesList obj = (EdlDRO.Ventas.cmRegPricesList)oEntity;
+                EdlDRO.Ventas.cmRegPricesComp obj = (EdlDRO.Ventas.cmRegPricesComp)oEntity;
                 obj.SetDetails();
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathProducts = XmlPath + "/Details/enProductPricesList";
+                string XmlPathProducts = XmlPath + "/Details/enProductPricesComp";
                 RetVal = oDal.UpdProducts(XmlPath, XmlEntity, XmlPathProducts, UserLog);
             }
             catch (Exception ex)

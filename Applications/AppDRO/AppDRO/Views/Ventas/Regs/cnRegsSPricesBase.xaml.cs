@@ -22,19 +22,19 @@ namespace AppDRO
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
-        EdlDRO.Ventas.cmRegPricesCost objReg;
-        EdlDRO.Ventas.dgProductPricesCost objPrev = new EdlDRO.Ventas.dgProductPricesCost();
-        EdlDRO.Ventas.dgProductPricesCost objCurr = new EdlDRO.Ventas.dgProductPricesCost();
+        EdlDRO.Ventas.cmRegPricesBase objReg;
+        EdlDRO.Ventas.dgProductPricesBase objPrev = new EdlDRO.Ventas.dgProductPricesBase();
+        EdlDRO.Ventas.dgProductPricesBase objCurr = new EdlDRO.Ventas.dgProductPricesBase();
         public cnRegsSPricesBase()
         {
-            _oEntContext = new EdlDRO.Ventas.cmRegPricesCost();
-            EdlDRO.Ventas.cmRegPricesCost def = new EdlDRO.Ventas.cmRegPricesCost();
+            _oEntContext = new EdlDRO.Ventas.cmRegPricesBase();
+            EdlDRO.Ventas.cmRegPricesBase def = new EdlDRO.Ventas.cmRegPricesBase();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.SetUtiCost = true;
             Loaded += OnLoaded;
             InitializeComponent();
-            objReg = (EdlDRO.Ventas.cmRegPricesCost)_oEntContext;
+            objReg = (EdlDRO.Ventas.cmRegPricesBase)_oEntContext;
             dtgParent.ItemsSource = objReg.Products;
             dtgParent.NotReSize = true;
         }
@@ -183,7 +183,7 @@ namespace AppDRO
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            objCurr = (EdlDRO.Ventas.dgProductPricesCost)dtgParent.Items[dtgParent.SelectedIndex];
+            objCurr = (EdlDRO.Ventas.dgProductPricesBase)dtgParent.Items[dtgParent.SelectedIndex];
             DataGridCell cell = Wpf256.DataGridHelper.GetSelectedCell(dtgParent);
             if (cell != null)
             {
@@ -239,7 +239,7 @@ namespace AppDRO
         #region dtgParent_DataGridBeginEdit
         private void dtgParent_DataGridBeginEdit(object sender, RoutedEventArgs e)
         {
-            Edl256.InpcHelper.CopyObject((EdlDRO.Ventas.dgProductPricesCost)dtgParent.Items[dtgParent.SelectedIndex], objPrev);
+            Edl256.InpcHelper.CopyObject((EdlDRO.Ventas.dgProductPricesBase)dtgParent.Items[dtgParent.SelectedIndex], objPrev);
         }
         #endregion
 
@@ -248,7 +248,7 @@ namespace AppDRO
         {
             //if (dtgParent.SelectedIndex > -1)
             //{
-            //    EdlDRO.Ventas.dgProductPricesCost obj = (EdlDRO.Ventas.dgProductPricesCost)dtgParent.Items[dtgParent.SelectedIndex];
+            //    EdlDRO.Ventas.dgProductPricesBase obj = (EdlDRO.Ventas.dgProductPricesBase)dtgParent.Items[dtgParent.SelectedIndex];
             //    dtgParent.Columns[07].IsReadOnly = obj.HTypeID < 2 ? true : false;
             //    dtgParent.Columns[15].IsReadOnly = obj.HTypeID < 2 ? true : false;
             //    dtgParent.Columns[23].IsReadOnly = obj.HTypeID < 2 ? true : false;

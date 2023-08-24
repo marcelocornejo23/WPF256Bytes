@@ -28,19 +28,19 @@ namespace AppDRO
         private double Col1Width = 270;
         private double Col2Width = 125;
         private double Col3Width = 186;
-        EdlDRO.Ventas.cmRegPricesList objReg;
-        EdlDRO.Ventas.dgProductPricesList objPrev = new EdlDRO.Ventas.dgProductPricesList();
-        EdlDRO.Ventas.dgProductPricesList objCurr = new EdlDRO.Ventas.dgProductPricesList();
+        EdlDRO.Ventas.cmRegPricesComp objReg;
+        EdlDRO.Ventas.dgProductPricesComp objPrev = new EdlDRO.Ventas.dgProductPricesComp();
+        EdlDRO.Ventas.dgProductPricesComp objCurr = new EdlDRO.Ventas.dgProductPricesComp();
         public cnRegsSPricesComp()
         {
-            _oEntContext = new EdlDRO.Ventas.cmRegPricesList();
-            EdlDRO.Ventas.cmRegPricesList def = new EdlDRO.Ventas.cmRegPricesList();
+            _oEntContext = new EdlDRO.Ventas.cmRegPricesComp();
+            EdlDRO.Ventas.cmRegPricesComp def = new EdlDRO.Ventas.cmRegPricesComp();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.SetUtiCost = true;
             Loaded += OnLoaded;
             InitializeComponent();
-            objReg = (EdlDRO.Ventas.cmRegPricesList)_oEntContext;
+            objReg = (EdlDRO.Ventas.cmRegPricesComp)_oEntContext;
             dtgParent.ItemsSource = objReg.Products;
             dtgParent.NotReSize = true;
         }
@@ -364,7 +364,7 @@ namespace AppDRO
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            objCurr = (EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex];
+            objCurr = (EdlDRO.Ventas.dgProductPricesComp)dtgParent.Items[dtgParent.SelectedIndex];
             DataGridCell cell = Wpf256.DataGridHelper.GetSelectedCell(dtgParent);
             if (cell != null)
             {
@@ -631,7 +631,7 @@ namespace AppDRO
         #region dtgParent_DataGridBeginEdit
         private void dtgParent_DataGridBeginEdit(object sender, RoutedEventArgs e)
         {
-            Edl256.InpcHelper.CopyObject((EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex], objPrev);
+            Edl256.InpcHelper.CopyObject((EdlDRO.Ventas.dgProductPricesComp)dtgParent.Items[dtgParent.SelectedIndex], objPrev);
         }
         #endregion
 
@@ -640,7 +640,7 @@ namespace AppDRO
         {
             if (dtgParent.SelectedIndex > -1)
             {
-                EdlDRO.Ventas.dgProductPricesList obj = (EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex];
+                EdlDRO.Ventas.dgProductPricesComp obj = (EdlDRO.Ventas.dgProductPricesComp)dtgParent.Items[dtgParent.SelectedIndex];
                 dtgParent.Columns[07].IsReadOnly = obj.HTypeID < 2 ? true : false;
                 dtgParent.Columns[15].IsReadOnly = obj.HTypeID < 2 ? true : false;
                 dtgParent.Columns[23].IsReadOnly = obj.HTypeID < 2 ? true : false;

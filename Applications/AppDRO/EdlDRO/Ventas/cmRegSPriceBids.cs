@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region rgPricesCost
-    public class rgPricesCost : Edl256.cmRegs
+    #region rgPricesBids
+    public class rgPricesBids : Edl256.cmRegs
     {
         public bool ValidPList;
         public bool ValidBList;
@@ -22,6 +22,7 @@ namespace EdlDRO.Ventas
         private int _ptypeid;
         private int _htypeid;
         private int _groupid;
+        private decimal _perutiadj;
         #endregion
 
         #region Properties
@@ -65,12 +66,17 @@ namespace EdlDRO.Ventas
             get { return _groupid; }
             set { _groupid = value; RaisePropertyChanged("GroupID"); }
         }
+        public decimal PerUtiAdj
+        {
+            get { return _perutiadj; }
+            set { _perutiadj = value; RaisePropertyChanged("PerUtiAdj"); }
+        }
         #endregion
     }
     #endregion
 
-    #region enProductPricesCost
-    public class enProductPricesCost
+    #region enProductPricesBids
+    public class enProductPricesBids
     {
         public int Decimals = 2;
 
@@ -103,6 +109,7 @@ namespace EdlDRO.Ventas
         public int BasListID { get; set; }
         public int PurListID { get; set; }
         public decimal PerUtiSug { get; set; }
+        public decimal PerUtiAdj { get; set; }
         public bool ApplyPTope { get; set; }
         public decimal Cost { get; set; }
         public decimal UPrice { get; set; }
@@ -116,8 +123,8 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region dgProductPricesCost
-    public class dgProductPricesCost : Edl256.dgRow
+    #region dgProductPricesBids
+    public class dgProductPricesBids : Edl256.dgRow
     {
         #region Fields Producto
         public bool ValidList;
@@ -161,6 +168,36 @@ namespace EdlDRO.Ventas
         private decimal _l1priceuni;
         private bool _l1applyptope;
         private decimal _l1ptope;
+
+        private int _l2purlistid;
+        private int _l2productid;
+        private decimal _l2peruti;
+        private decimal _l2cost;
+        private decimal _l2padjprec;
+        private decimal _l2utiprice;
+        private decimal _l2uprice;
+        private DateTime _l2upricedate;
+        private decimal _l2disc1;
+        private decimal _l2disc2;
+        private decimal _l2price;
+        private decimal _l2priceuni;
+        private bool _l2applyptope;
+        private decimal _l2ptope;
+
+        private int _l3purlistid;
+        private int _l3productid;
+        private decimal _l3peruti;
+        private decimal _l3cost;
+        private decimal _l3padjprec;
+        private decimal _l3utiprice;
+        private decimal _l3uprice;
+        private DateTime _l3upricedate;
+        private decimal _l3disc1;
+        private decimal _l3disc2;
+        private decimal _l3price;
+        private decimal _l3priceuni;
+        private bool _l3applyptope;
+        private decimal _l3ptope;
         #endregion
 
         #region Properties Productos
@@ -415,7 +452,9 @@ namespace EdlDRO.Ventas
         public decimal L1UtiPrice
         {
             get { return _l1utiprice; }
-            set { _l1utiprice = value; RaisePropertyChanged("L1UtiPrice");
+            set
+            {
+                _l1utiprice = value; RaisePropertyChanged("L1UtiPrice");
                 RaisePropertyChanged("UtiPrice");
             }
         }
@@ -489,17 +528,260 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
+        #region Properties L2
+        public int L2PurListID
+        {
+            get { return _l2purlistid; }
+            set { _l2purlistid = value; RaisePropertyChanged("L2PurListID"); }
+        }
+        public int L2ProductID
+        {
+            get { return _l2productid; }
+            set { _l2productid = value; RaisePropertyChanged("L2ProductID"); }
+        }
+        public decimal L2PerUti
+        {
+            get { return _l2peruti; }
+            set
+            {
+                _l2peruti = value; RaisePropertyChanged("L2PerUti");
+                RaisePropertyChanged("L2Flag");
+                RaisePropertyChanged("L2LisDisc1");
+                RaisePropertyChanged("L2LisPrice");
+                RaisePropertyChanged("L2LisPriceUni");
+            }
+        }
+        public decimal L2Cost
+        {
+            get { return _l2cost; }
+            set { _l2cost = value; RaisePropertyChanged("L2Cost"); }
+        }
+        public decimal L2UPrice
+        {
+            get { return _l2uprice; }
+            set { _l2uprice = value; RaisePropertyChanged("L2UPrice"); }
+        }
+        public DateTime L2UPriceDate
+        {
+            get { return _l2upricedate; }
+            set { _l2upricedate = value; RaisePropertyChanged("L2UPriceDate"); }
+        }
+        public decimal L2PTope
+        {
+            get { return _l2ptope; }
+            set { _l2ptope = value; RaisePropertyChanged("L2PTope"); }
+        }
+        public bool L2ApplyPTope
+        {
+            get { return _l2applyptope; }
+            set { _l2applyptope = value; RaisePropertyChanged("L2ApplyPTope"); }
+        }
+        public decimal L2PAdjPrec
+        {
+            get { return _l2padjprec; }
+            set { _l2padjprec = value; RaisePropertyChanged("L2PAdjPrec"); }
+        }
+        public decimal L2UtiPrice
+        {
+            get { return _l2utiprice; }
+            set { _l2utiprice = value; RaisePropertyChanged("L2UtiPrice"); }
+        }
+        public decimal L2Disc1
+        {
+            get { return _l2disc1; }
+            set { _l2disc1 = value; RaisePropertyChanged("L2Disc1"); }
+        }
+        public decimal L2Disc2
+        {
+            get { return _l2disc2; }
+            set { _l2disc2 = value; RaisePropertyChanged("L2Disc2"); }
+        }
+        public decimal L2Price
+        {
+            get { return _l2price; }
+            set { _l2price = value; RaisePropertyChanged("L2Price"); }
+        }
+        public decimal L2PriceUni
+        {
+            get { return _l2priceuni; }
+            set { _l2priceuni = value; RaisePropertyChanged("L2PriceUni"); }
+        }
+        public bool L2IsInvalid
+        {
+            get
+            {
+                return ValidList && L2ProductID > 0 && L2Price < L1Price ? true : false;
+            }
+        }
+        public string L2Flag
+        {
+            get
+            {
+                string retval = "";
+                if (L2Price > 0)
+                    retval = L2Disc1 != ((L2UPrice - (L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals))) / L2UPrice) * 100 ? "red" : "";
+                return retval;
+            }
+        }
+        public decimal L2LisDisc1
+        {
+            get
+            {
+                decimal retval = 0;
+                if (L2Price > 0)
+                    retval = ((L2UPrice - (L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals))) / L2UPrice) * 100;
+                return retval;
+            }
+        }
+        public decimal L2LisPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals);
+                return retval;
+            }
+        }
+        public decimal L2LisPriceUni
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = Math.Round((L2Cost + Math.Round(L2Cost * L2PerUti / 100, Decimals)) / Units, Decimals);
+                return retval;
+            }
+        }
+        #endregion
+
+        #region Properties L3
+        public int L3PurListID
+        {
+            get { return _l3purlistid; }
+            set { _l3purlistid = value; RaisePropertyChanged("L3PurListID"); }
+        }
+        public int L3ProductID
+        {
+            get { return _l3productid; }
+            set { _l3productid = value; RaisePropertyChanged("L3ProductID"); }
+        }
+        public decimal L3PerUti
+        {
+            get { return _l3peruti; }
+            set
+            {
+                _l3peruti = value; RaisePropertyChanged("L3PerUti");
+                RaisePropertyChanged("L3Flag");
+                RaisePropertyChanged("L3LisDisc1");
+                RaisePropertyChanged("L3LisPrice");
+                RaisePropertyChanged("L3LisPriceUni");
+            }
+        }
+        public decimal L3Cost
+        {
+            get { return _l3cost; }
+            set { _l3cost = value; RaisePropertyChanged("L3Cost"); }
+        }
+        public decimal L3UPrice
+        {
+            get { return _l3uprice; }
+            set { _l3uprice = value; RaisePropertyChanged("L3UPrice"); }
+        }
+        public DateTime L3UPriceDate
+        {
+            get { return _l3upricedate; }
+            set { _l3upricedate = value; RaisePropertyChanged("L3UPriceDate"); }
+        }
+        public decimal L3PTope
+        {
+            get { return _l3ptope; }
+            set { _l3ptope = value; RaisePropertyChanged("L3PTope"); }
+        }
+        public bool L3ApplyPTope
+        {
+            get { return _l3applyptope; }
+            set { _l3applyptope = value; RaisePropertyChanged("L3ApplyPTope"); }
+        }
+        public decimal L3PAdjPrec
+        {
+            get { return _l3padjprec; }
+            set { _l3padjprec = value; RaisePropertyChanged("L3PAdjPrec"); }
+        }
+        public decimal L3UtiPrice
+        {
+            get { return _l3utiprice; }
+            set { _l3utiprice = value; RaisePropertyChanged("L3UtiPrice"); }
+        }
+        public decimal L3Disc1
+        {
+            get { return _l3disc1; }
+            set { _l3disc1 = value; RaisePropertyChanged("L3Disc1"); }
+        }
+        public decimal L3Disc2
+        {
+            get { return _l3disc2; }
+            set { _l3disc2 = value; RaisePropertyChanged("L3Disc2"); }
+        }
+        public decimal L3Price
+        {
+            get { return _l3price; }
+            set { _l3price = value; RaisePropertyChanged("L3Price"); }
+        }
+        public decimal L3PriceUni
+        {
+            get { return _l3priceuni; }
+            set { _l3priceuni = value; RaisePropertyChanged("L3PriceUni"); }
+        }
+        public bool L3IsInvalid
+        {
+            get
+            {
+                return ValidList && L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price) ? true : false;
+            }
+        }
+        public string L3Flag
+        {
+            get
+            {
+                string retval = "";
+                if (L3Price > 0)
+                    retval = L3Disc1 != ((L3UPrice - (L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals))) / L3UPrice) * 100 ? "red" : "";
+                return retval;
+            }
+        }
+        public decimal L3LisDisc1
+        {
+            get
+            {
+                decimal retval = 0;
+                if (L3Price > 0)
+                    retval = ((L3UPrice - (L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals))) / L3UPrice) * 100;
+                return retval;
+            }
+        }
+        public decimal L3LisPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals);
+                return retval;
+            }
+        }
+        public decimal L3LisPriceUni
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = Math.Round((L3Cost + Math.Round(L3Cost * L3PerUti / 100, Decimals)) / Units, Decimals);
+                return retval;
+            }
+        }
+        #endregion
         public string Flag
         {
             get
             {
-                string MsgRent = "";
-                string MsgPrec = "";
-                MsgInvalid = "";
-                if (L1Cost == 0)
-                    MsgRent = "COSTO CERO";
-                MsgInvalid = MsgRent + (String.IsNullOrEmpty(MsgRent) || String.IsNullOrEmpty(MsgPrec) ? "" : ", ") + MsgPrec;
-                return string.IsNullOrEmpty(MsgInvalid) ? "" : "red";
+                return L2Disc1 == L3Disc1 ? "" : L2Disc1 > L3Disc1 + 1 || L3Disc1 > L2Disc1 + 1 ? "red" : "yellow";
             }
         }
 
@@ -530,8 +812,8 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region cmRegPricesCost
-    public class cmRegPricesCost : rgPricesCost
+    #region cmRegPricesBids
+    public class cmRegPricesBids : rgPricesBids
     {
         #region Properties
         private bool _setbaslist;
@@ -554,9 +836,9 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        public List<enProductPricesCost> Details = new List<enProductPricesCost>();
-        public Edl256.FullObservableCollection<dgProductPricesCost> Products = new Edl256.FullObservableCollection<dgProductPricesCost>();
-        public Edl256.FullObservableCollection<dgProductPricesCost> Producto = new Edl256.FullObservableCollection<dgProductPricesCost>();
+        public List<enProductPricesBids> Details = new List<enProductPricesBids>();
+        public Edl256.FullObservableCollection<dgProductPricesBids> Products = new Edl256.FullObservableCollection<dgProductPricesBids>();
+        public Edl256.FullObservableCollection<dgProductPricesBids> Producto = new Edl256.FullObservableCollection<dgProductPricesBids>();
 
         #region SetProducts
         public void SetProducts()
@@ -569,7 +851,7 @@ namespace EdlDRO.Ventas
                 ValidPList = true;
                 ValidBList = true;
                 Products.AddRange(Details.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.LaboratoryName, x.DrugName, x.PTypeName, x.HTypeID })
-                    .Select(y => new dgProductPricesCost
+                    .Select(y => new dgProductPricesBids
                     {
                         ProductID = y.First().ProductID,
                         ProductName = y.First().ProductName,
@@ -587,33 +869,74 @@ namespace EdlDRO.Ventas
                         Units = y.First().Units,
                         PDisc1 = y.First().PDisc1,
                         PDisc2 = y.First().PDisc2,
-                        UpdReplCost = y.First().UpdReplCost,    
-                        UpdUPrice=y.First().UpdUPrice,
+                        UpdReplCost = y.First().UpdReplCost,
+                        UpdUPrice = y.First().UpdUPrice,
                         InfDate = y.First().InfDate,
-                        InfNote = y.First().InfNote,    
+                        InfNote = y.First().InfNote,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
-                foreach (enProductPricesCost item in Details.OrderBy(x => x.DaysDue))
+                foreach (enProductPricesBids item in Details.OrderBy(x => x.DaysDue))
                 {
                     if (PurListID != item.PurListID) ValidPList = false;
                     if (BasListID != item.BasListID) ValidBList = false;
-                    foreach (dgProductPricesCost itep in Products.Where(x => x.ProductID == item.ProductID))
+                    foreach (dgProductPricesBids itep in Products.Where(x => x.ProductID == item.ProductID))
                     {
-                        itep.L1PurListID = item.PurListID;
-                        itep.L1Cost = item.Cost;
-                        itep.L1UPrice = item.UPrice;
-                        itep.L1PAdjPrec = item.PAdjPrec;
-                        itep.L1UPriceDate = item.UPriceDate;
-                        itep.L1Disc1 = item.Disc1;
-                        itep.L1Disc2 = item.Disc2;
-                        itep.L1PTope = item.PTope;
-                        itep.L1ApplyPTope = item.ApplyPTope;
-                        itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
-                          Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
-                        itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
-                        itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
-                        itep.L1PerUti = item.PerUtiSug;
+                        if (item.PListID == 1)
+                        {
+                            itep.L1PurListID = item.PurListID;
+                            itep.L1Cost = item.Cost;
+                            itep.L1UPrice = item.UPrice;
+                            itep.L1PAdjPrec = item.PAdjPrec;
+                            itep.L1UPriceDate = item.UPriceDate;
+                            itep.L1Disc1 = item.Disc1;
+                            itep.L1Disc2 = item.Disc2;
+                            itep.L1PTope = item.PTope;
+                            itep.L1ApplyPTope = item.ApplyPTope;
+                            itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
+                              Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
+                            itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
+                            itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
+                            itep.L1PerUti = item.PerUtiSug;
+
+                            itep.L2PurListID = item.PurListID;
+                            itep.L2Cost = item.Cost;
+                            itep.L2UPrice = item.UPrice;
+                            itep.L2PAdjPrec = item.PAdjPrec;
+                            itep.L2UPriceDate = item.UPriceDate;
+                            itep.L2PTope = item.PTope;
+                            itep.L2ApplyPTope = item.ApplyPTope;
+
+                            itep.L2Price = itep.L1Price + Math.Round(itep.L1Price * PerUtiAdj / 100, item.Decimals);
+                            itep.L2Disc1 = Math.Round((-100 * (itep.L2Price - itep.L1UPrice)) / itep.L1UPrice, 0);
+                            itep.L2Disc2 = 0;
+                            itep.L2Price = item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, item.Decimals) -
+                              Math.Round((item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, 2)) * itep.L2Disc2 / 100, item.Decimals);
+
+                            itep.L2PriceUni = Math.Round(itep.L2Price / item.Units, item.Decimals);
+                            itep.L2UtiPrice = itep.L2Cost > 0 ? (itep.L2Price * 100 / itep.L2Cost) - 100 : 0;
+                            itep.L2PerUti = item.PerUtiSug;
+                            break;
+                        }
+                        if (item.PListID == PListID)
+                        {
+                            itep.L3PurListID = item.PurListID;
+                            itep.L3ProductID = item.ProductID;
+                            itep.L3Cost = item.Cost;
+                            itep.L3UPrice = item.UPrice;
+                            itep.L3PAdjPrec = item.PAdjPrec;
+                            itep.L3UPriceDate = item.UPriceDate;
+                            itep.L3Disc1 = item.Disc1;
+                            itep.L3Disc2 = item.Disc2;
+                            itep.L3PTope = item.PTope;
+                            itep.L3ApplyPTope = item.ApplyPTope;
+                            itep.L3Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
+                                Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
+                            itep.L3PriceUni = Math.Round(itep.L3Price / item.Units, item.Decimals);
+                            itep.L3UtiPrice = itep.L3Cost > 0 ? (itep.L3Price * 100 / itep.L3Cost) - 100 : 0;
+                            itep.L3PerUti = item.PerUtiSug;
+                            break;
+                        }
                     }
                 }
             }
@@ -623,9 +946,9 @@ namespace EdlDRO.Ventas
         #region SetDetails
         public void SetDetails()
         {
-            foreach (dgProductPricesCost item in Products)
+            foreach (dgProductPricesBids item in Products)
             {
-                foreach (enProductPricesCost ited in Details.Where(x => x.ProductID == item.ProductID))
+                foreach (enProductPricesBids ited in Details.Where(x => x.ProductID == item.ProductID))
                 {
                     ited.PAdjPrec = item.L1PAdjPrec;
                     ited.UPrice = item.L1UPrice;
@@ -639,9 +962,9 @@ namespace EdlDRO.Ventas
         #region SetSimilar
         public void SetSimilar(int ProductID, string Similar)
         {
-            foreach (dgProductPricesCost item in Products.Where(x => x.ProductID == ProductID))
+            foreach (dgProductPricesBids item in Products.Where(x => x.ProductID == ProductID))
             {
-                foreach (dgProductPricesCost itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
+                foreach (dgProductPricesBids itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
                 {
                     if (itep.L1UPrice > 0)
                     {

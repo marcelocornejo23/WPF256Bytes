@@ -167,10 +167,11 @@
     <Compile Include="Ventas\cmDevOrderTypes.cs" />
     <Compile Include="Ventas\cmDocForms.cs" />
     <Compile Include="Ventas\cmDocSal.cs" />
-    <Compile Include="Ventas\cmRegSPriceComp.cs" />
-    <Compile Include="Ventas\cmRegSPriceCost.cs" />
+    <Compile Include="Ventas\cmRegSPriceDerv.cs" />
+    <Compile Include="Ventas\cmRegSPriceBids.cs" />
+    <Compile Include="Ventas\cmRegSPriceBaset.cs" />
     <Compile Include="Ventas\cmRegSPriceCust.cs" />
-    <Compile Include="Ventas\cmRegSPricesList.cs" />
+    <Compile Include="Ventas\cmRegSPricesComp.cs" />
     <Compile Include="Ventas\cmSPriceListTypes.cs" />
     <Compile Include="Ventas\cmRegSDevolution.cs" />
     <Compile Include="Ventas\cmSDevolutions.cs" />
