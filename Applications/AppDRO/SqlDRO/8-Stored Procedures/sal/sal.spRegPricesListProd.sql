@@ -231,3 +231,120 @@ Begin
 	End Catch
 End	
 GO
+
+Create Or Alter Procedure [sal].[uspUpdPricesListBase]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathProducts varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pro].[Products]
+				Set UPrice=z.UPrice,PAdjPrec=z.PAdjPrec
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,UPrice=x.UPrice,PAdjPrec=x.PAdjPrec
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,UPrice money,PAdjPrec decimal(19,7)) x
+					Group By x.ProductID,x.UPrice,x.PAdjPrec) z
+				Where y.ProductID=z.ProductID and y.HTypeID>1 
+					and (y.UPrice<>z.UPrice or y.PAdjPrec<>z.PAdjPrec)
+			Update [sal].[PricesListProducts]
+				Set Disc1=z.Disc1,Disc2=z.Disc2,
+					UpdUser=@UserLog,UpdDate=getdate()
+				From [sal].[PricesListProducts] y,
+				(Select PListID=x.PListID,ProductID=x.ProductID,
+					Disc1=x.Disc1,Disc2=x.Disc2
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (PListID int,ProductID int,
+						Disc1 decimal(19,7),Disc2 decimal(9,2)) x) z
+				Where y.PListID=z.PListID and y.ProductID=z.ProductID
+					and (y.Disc1<>z.Disc1 or y.Disc2<>z.Disc2)
+			Insert [sal].[PricesListProducts]
+				(PListID,ProductID,Disc1,Disc2,UpdUser)
+				Select z.PListID,z.ProductID,z.Disc1,z.Disc2,@UserLog
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (PListID int,ProductID int,
+						Disc1 decimal(19,7),Disc2 decimal(9,2)) z
+					Left Outer Join [sal].[PricesListProducts] y On 
+						y.PListID=z.PListID and y.ProductID=z.ProductID
+				Where y.ProductID is null
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspUpdPricesListProd]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathProducts varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [sal].[PricesListProducts]
+				Set Disc1=z.Disc1,Disc2=z.Disc2,
+					UpdUser=@UserLog,UpdDate=getdate()
+				From [sal].[PricesListProducts] y,
+				(Select PListID=x.PListID,ProductID=x.ProductID,
+					Disc1=x.Disc1,Disc2=x.Disc2
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (PListID int,ProductID int,
+						Disc1 decimal(19,7),Disc2 decimal(9,2)) x) z
+				Where y.PListID=z.PListID and y.ProductID=z.ProductID
+					and (y.Disc1<>z.Disc1 or y.Disc2<>z.Disc2)
+			Insert [sal].[PricesListProducts]
+				(PListID,ProductID,Disc1,Disc2,UpdUser)
+				Select z.PListID,z.ProductID,z.Disc1,z.Disc2,@UserLog
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (PListID int,ProductID int,
+						Disc1 decimal(19,7),Disc2 decimal(9,2)) z
+					Left Outer Join [sal].[PricesListProducts] y On 
+						y.PListID=z.PListID and y.ProductID=z.ProductID
+				Where y.ProductID is null
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

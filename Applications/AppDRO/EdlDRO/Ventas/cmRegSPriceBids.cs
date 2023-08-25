@@ -22,7 +22,9 @@ namespace EdlDRO.Ventas
         private int _ptypeid;
         private int _htypeid;
         private int _groupid;
+        private decimal _perutisug;
         private decimal _perutiadj;
+        private decimal _perutimin;
         #endregion
 
         #region Properties
@@ -65,6 +67,16 @@ namespace EdlDRO.Ventas
         {
             get { return _groupid; }
             set { _groupid = value; RaisePropertyChanged("GroupID"); }
+        }
+        public decimal PerUtiMin
+        {
+            get { return _perutimin; }
+            set { _perutimin = value; RaisePropertyChanged("PerUtiMin"); }
+        }
+        public decimal PerUtiSug
+        {
+            get { return _perutisug; }
+            set { _perutisug = value; RaisePropertyChanged("PerUtiSug"); }
         }
         public decimal PerUtiAdj
         {
@@ -907,8 +919,13 @@ namespace EdlDRO.Ventas
                             itep.L2PTope = item.PTope;
                             itep.L2ApplyPTope = item.ApplyPTope;
 
-                            itep.L2Price = itep.L1Price + Math.Round(itep.L1Price * PerUtiAdj / 100, item.Decimals);
-                            itep.L2Disc1 = Math.Round((-100 * (itep.L2Price - itep.L1UPrice)) / itep.L1UPrice, 0);
+                            if(itep.ProductID==11105)
+                            {
+                                int a = 9;
+                            }
+
+                            itep.L2Price = itep.L2Cost + Math.Round(itep.L2Cost * PerUtiSug / 100, item.Decimals);
+                            itep.L2Disc1 = Math.Round(((itep.L2UPrice - itep.L2Price) / itep.L2UPrice) * 100, 5);
                             itep.L2Disc2 = 0;
                             itep.L2Price = item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, item.Decimals) -
                               Math.Round((item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, 2)) * itep.L2Disc2 / 100, item.Decimals);
@@ -939,6 +956,26 @@ namespace EdlDRO.Ventas
                         }
                     }
                 }
+                foreach (dgProductPricesBids itep in Products)
+                {
+                    if(itep.L3ProductID==0)
+                    {
+                        itep.L3PurListID = itep.L2PurListID;
+                        itep.L3ProductID = itep.L2ProductID;
+                        itep.L3Cost = itep.L2Cost;
+                        itep.L3UPrice = itep.L2UPrice;
+                        itep.L3PAdjPrec = itep.L2PAdjPrec;
+                        itep.L3UPriceDate = itep.L2UPriceDate;
+                        itep.L3Disc1 = itep.L2Disc1;
+                        itep.L3Disc2 = itep.L2Disc2;
+                        itep.L3PTope = itep.L2PTope;
+                        itep.L3ApplyPTope = itep.L2ApplyPTope;
+                        itep.L3Price = itep.L2Price;
+                        itep.L3PriceUni = itep.L2PriceUni;
+                        itep.L3UtiPrice = itep.L2UtiPrice;
+                        itep.L3PerUti = itep.L2PerUti;
+                    }
+                }
             }
         }
         #endregion
@@ -946,15 +983,15 @@ namespace EdlDRO.Ventas
         #region SetDetails
         public void SetDetails()
         {
+            Details.Clear();
             foreach (dgProductPricesBids item in Products)
             {
-                foreach (enProductPricesBids ited in Details.Where(x => x.ProductID == item.ProductID))
-                {
-                    ited.PAdjPrec = item.L1PAdjPrec;
-                    ited.UPrice = item.L1UPrice;
-                    ited.Disc1 = item.L1Disc1;
-                    ited.Disc2 = item.L1Disc2;
-                }
+                enProductPricesBids ited = new enProductPricesBids();
+                ited.PListID = PListID;
+                ited.ProductID = item.ProductID;
+                ited.Disc1 = item.L3Disc1;
+                ited.Disc2 = item.L3Disc2;
+                Details.Add(ited);
             }
         }
         #endregion

@@ -106,6 +106,9 @@ namespace AppDRO
             if (objReg.PListTypeID == 0)
             {
                 objReg.PListTypeID = PListID.oEntity.PListTypeID;
+                objReg.PerUtiAdj = PListID.oEntity.PerUtiAdj;
+                objReg.PerUtiMin = PListID.oEntity.PerUtiMin;
+                objReg.PerUtiSug = PListID.oEntity.PerUtiSug;
             }
         }
         #endregion

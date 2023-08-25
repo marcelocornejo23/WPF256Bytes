@@ -13,6 +13,9 @@ namespace EdlDRO
         public int PListTypeID { get; set; }
         public string PListTypeName { get; set; }
         public int DaysDue { get; set; }
+        public decimal PerUtiMin { get; set; }
+        public decimal PerUtiSug { get; set; }
+        public decimal PerUtiAdj { get; set; }
     }
 
     public class cmSPriceList : Edl256.cmCRUD

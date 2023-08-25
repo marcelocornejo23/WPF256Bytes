@@ -939,6 +939,26 @@ namespace EdlDRO.Ventas
                         }
                     }
                 }
+                foreach (dgProductPricesDerv itep in Products)
+                {
+                    if (itep.L3ProductID == 0)
+                    {
+                        itep.L3PurListID = itep.L2PurListID;
+                        itep.L3ProductID = itep.L2ProductID;
+                        itep.L3Cost = itep.L2Cost;
+                        itep.L3UPrice = itep.L2UPrice;
+                        itep.L3PAdjPrec = itep.L2PAdjPrec;
+                        itep.L3UPriceDate = itep.L2UPriceDate;
+                        itep.L3Disc1 = itep.L2Disc1;
+                        itep.L3Disc2 = itep.L2Disc2;
+                        itep.L3PTope = itep.L2PTope;
+                        itep.L3ApplyPTope = itep.L2ApplyPTope;
+                        itep.L3Price = itep.L2Price;
+                        itep.L3PriceUni = itep.L2PriceUni;
+                        itep.L3UtiPrice = itep.L2UtiPrice;
+                        itep.L3PerUti = itep.L2PerUti;
+                    }
+                }
             }
         }
         #endregion
@@ -946,15 +966,15 @@ namespace EdlDRO.Ventas
         #region SetDetails
         public void SetDetails()
         {
+            Details.Clear();
             foreach (dgProductPricesDerv item in Products)
             {
-                foreach (enProductPricesDerv ited in Details.Where(x => x.ProductID == item.ProductID))
-                {
-                    ited.PAdjPrec = item.L1PAdjPrec;
-                    ited.UPrice = item.L1UPrice;
-                    ited.Disc1 = item.L1Disc1;
-                    ited.Disc2 = item.L1Disc2;
-                }
+                enProductPricesDerv ited = new enProductPricesDerv();
+                ited.PListID = PListID;
+                ited.ProductID = item.ProductID;
+                ited.Disc1 = item.L3Disc1;
+                ited.Disc2 = item.L3Disc2;
+                Details.Add(ited);
             }
         }
         #endregion

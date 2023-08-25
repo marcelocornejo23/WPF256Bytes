@@ -36,7 +36,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue
+		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue,
+			PerUtiMin,PerUtiSug,PerUtiAdj
 			From [sal].[vPricesList]
 			Where (@EntityID=0 or @EntityID=PListTypeID)
 				and Active=1
