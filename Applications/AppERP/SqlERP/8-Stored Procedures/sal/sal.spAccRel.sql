@@ -23,9 +23,9 @@ Begin
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
 		Left Outer Join [acc].[PaymentTypes] d On b.PayTypeID=d.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] e On b.PayMethID=e.PayMethID
-		Where a.CustomerID in (Select CustPayID From [sal].[SubAccounts]
-			Where (@FlagPay=0 and CustPayID=@CustomerID) or 
-			(@FlagPay=1 and CustomerID=(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID)))
+		Where (a.CustomerID=@CustomerID or (@FlagPay=1 and a.CustomerID in 
+			(Select CustPayID From [sal].[SubAccounts] Where CustomerID=
+			(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID))))
 			and substring(a.Doc,3,1)<>'X'
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -45,9 +45,9 @@ Begin
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
 		Left Outer Join [acc].[PaymentTypes] d On b.PayTypeID=d.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] e On b.PayMethID=e.PayMethID
-		Where a.CustomerID in (Select CustPayID From [sal].[SubAccounts]
-			Where (@FlagPay=0 and CustPayID=@CustomerID) or 
-			(@FlagPay=1 and CustomerID=(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID)))
+		Where (a.CustomerID=@CustomerID or (@FlagPay=1 and a.CustomerID in 
+			(Select CustPayID From [sal].[SubAccounts] Where CustomerID=
+			(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID))))
 			and substring(a.Doc,3,1)<>'X'
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -61,9 +61,9 @@ Begin
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
-		Where a.CustomerID in (Select CustPayID From [sal].[SubAccounts]
-			Where (@FlagPay=0 and CustPayID=@CustomerID) or 
-			(@FlagPay=1 and CustomerID=(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID)))
+		Where (a.CustomerID=@CustomerID or (@FlagPay=1 and a.CustomerID in 
+			(Select CustPayID From [sal].[SubAccounts] Where CustomerID=
+			(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID))))
 			and substring(a.Doc,3,1)='X' 
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -78,9 +78,9 @@ Begin
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On b.Doc='NC' and a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
-		Where a.CustomerID in (Select CustPayID From [sal].[SubAccounts]
-			Where (@FlagPay=0 and CustPayID=@CustomerID) or 
-			(@FlagPay=1 and CustomerID=(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID)))
+		Where (a.CustomerID=@CustomerID or (@FlagPay=1 and a.CustomerID in 
+			(Select CustPayID From [sal].[SubAccounts] Where CustomerID=
+			(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID))))
 			and substring(a.Doc,3,1)='X'
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -94,9 +94,9 @@ Begin
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
-		Where a.CustomerID in (Select CustPayID From [sal].[SubAccounts]
-			Where (@FlagPay=0 and CustPayID=@CustomerID) or 
-			(@FlagPay=1 and CustomerID=(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID)))
+		Where (a.CustomerID=@CustomerID or (@FlagPay=1 and a.CustomerID in 
+			(Select CustPayID From [sal].[SubAccounts] Where CustomerID=
+			(Select CustomerID From [sal].[SubAccounts] Where CustPayID=@CustomerID))))
 			and substring(a.Doc,1,2)='RE'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 			and a.DocID<>@DocID
@@ -111,6 +111,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 Create Or Alter Procedure [sal].[uspGetAccountsDoc]
@@ -242,9 +243,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspUpdDocsAccRel]
 GO
 
-Create Procedure [sal].[uspUpdDocsAccRel]
+Create or Alter Procedure [sal].[uspUpdDocsAccRel]
 (
-	@DocAccount char(16),@DocID int,
+	@DocAccount char(16),@DocID int,@CustPayID int,
 	@XmlPath varchar(100),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
 )
@@ -268,9 +269,9 @@ Begin
 			Update [sal].[AccRel]
 				Set Amount=b.Amount,UpdDate=getdate()
 				From [sal].[AccRel] a,
-				(Select DocIDD,DocIDC,Amount
+				(Select DocIDD=x.DocIDD,DocIDC=x.DocIDC,Amount=x.Amount
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocIDD int,DocIDC int,Amount money)) b
+					With (DocIDD int,DocIDC int,Amount money) x) b
 				Where a.DocID=@DocID
 					and a.DocIDD=b.DocIDD 
 					and a.DocIDC=case when b.DocIDC=0 then @DocID else b.DocIDC end
@@ -287,6 +288,11 @@ Begin
 						and y.DocIDD=x.DocIDD 
 						and y.DocIDC=case when x.DocIDC=0 then @DocID else x.DocIDC end
 					Where y.DocID Is Null
+			Update [sal].[Accounts] Set CustomerID=@CustPayID
+				Where DocID In 
+				(Select DocIDD From [sal].[AccRel] Where DocID=@DocID and @DocID>0	
+					Union Select DocIDC From [sal].[AccRel] Where DocID=@DocID and @DocID>0)
+				and CustomerID<>@CustPayID
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

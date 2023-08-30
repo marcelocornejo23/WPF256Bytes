@@ -49,7 +49,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspActDocsPayments]
 GO
 
-Create Procedure [pur].[uspAddDocsPayments]
+Create or Alter Procedure [pur].[uspAddDocsPayments]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathChecP varchar(100),@XmlPathTranp varchar(100),
@@ -71,12 +71,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@Doc char(2),@DocDate date,
 				@DocPto int,@DocNum int,@CbteTipo int=0,@EntityID int=0,
-				@DocAccount char(16)
+				@DocAccount char(16),@SuppPayID int
 			Select Top 1 @DocLet=DocLet,@Doc=DocTyp,@DocPto=DocPto,
-				@DocNum=DocNum,@DocDate=DocDate
+				@DocNum=DocNum,@DocDate=DocDate,@SuppPayID=SuppPayID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
-					DocDate date,SupplierID int)
+					DocDate date,SupplierID int,SuppPayID int)
 			Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
 				Where DocTyp=@Doc and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
 			Update [gen].[DocNums] Set DocNum=DocNum+1
@@ -103,7 +103,7 @@ Begin
 			Exec [fin].[uspUpdDocsCheckTBook] @DocID,@XmlPathChecT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
-			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
+			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@SuppPayID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @Doc,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdRetPasGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdRetPasIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
@@ -124,7 +124,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsPayments]
+Create or Alter Procedure [pur].[uspUpdDocsPayments]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathChecP varchar(100),@XmlPathTranp varchar(100),
@@ -144,14 +144,14 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(16)
-			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
-				@DocPto=DocPto,@DocNum=DocNum,
+			Declare @DocID int,@DocLet char(1),@Doc char(2),@DocDate date,
+				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(16),@SuppPayID int
+			Select Top 1 @DocID=DocID,@DocLet=DocLet,@Doc=DocTyp,
+				@DocPto=DocPto,@DocNum=DocNum,@SuppPayID=SuppPayID,
 				@DocDate=DocDate,@EntityID=SupplierID,@DocID=DocID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
-					DocDate date,SupplierID int)
+					DocDate date,SupplierID int,SuppPayID int)
 			Set @DocAccount=@Doc+@DocLet+
 				Right('00000'+Convert(varchar(5),@DocPto),5)+
 				Right('00000000'+Convert(varchar(8),@DocNum),8)
@@ -176,8 +176,8 @@ Begin
 			Exec [fin].[uspUpdDocsCheckTBook] @DocID,@XmlPathChecT,@XmlEntity,@UserLog
 			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
-			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
-			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
+			Exec [pur].[uspUpdDocsAccRel] @DocAccount,@DocID,@SuppPayID,@XmlPathAccRel,@XmlEntity,@UserLog
+			Exec [acc].[uspUpdDocsEntry] @Doc,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdRetPasGanancias] @DocID,@XmlPathRetGanancias,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdRetPasIngBrutos] @DocID,@XmlPathRetIngBrutos,@XmlEntity,@UserLog
 		Commit Transaction
@@ -196,6 +196,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Procedure [pur].[uspDelDocsPayments] 
 	(

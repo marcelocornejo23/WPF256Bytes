@@ -50,7 +50,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [sal].[uspAddDocsPayments]
+Create or Alter Procedure [sal].[uspAddDocsPayments]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathChecT varchar(100),@XmlPathTranT varchar(100),
@@ -71,12 +71,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@Doc char(2),@DocDate date,
 				@DocPto int,@DocNum int,@CbteTipo int=0,@EntityID int=0,
-				@DocAccount char(16)
+				@DocAccount char(16),@CustPayID int
 			Select Top 1 @DocLet=DocLet,@Doc=DocTyp,@DocPto=DocPto,
-				@DocNum=DocNum,@DocDate=DocDate
+				@DocNum=DocNum,@DocDate=DocDate,@CustPayID=CustPayID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
-					DocDate date,CustomerID int)
+					DocDate date,CustomerID int,CustPayID int)
 			Set @DocNum=(Select Top 1 DocNum From [gen].[DocNums] 
 				Where DocTyp=@Doc and Active=1 and DocLet=@DocLet and DocPto=@DocPto)
 			Update [gen].[DocNums] Set DocNum=DocNum+1
@@ -104,7 +104,7 @@ Begin
 			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsRetencionesAct] @DocID,@XmlPathRetenciones,@XmlEntity,@UserLog
-			Exec [sal].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
+			Exec [sal].[uspUpdDocsAccRel] @DocAccount,@DocID,@CustPayID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @Doc,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
@@ -123,7 +123,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdDocsPayments]
+Create or Alter Procedure [sal].[uspUpdDocsPayments]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathChecT varchar(100),@XmlPathTranT varchar(100),
@@ -143,13 +143,14 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@DocTyp char(2),@DocDate date,
-				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(16)
+				@DocPto int,@DocNum int,@EntityID int,@DocAccount char(16),
+				@CustPayID int
 			Select Top 1 @DocID=DocID,@DocLet=DocLet,@DocTyp=DocTyp,
-				@DocPto=DocPto,@DocNum=DocNum,
+				@DocPto=DocPto,@DocNum=DocNum,@CustPayID=CustPayID,
 				@DocDate=DocDate,@EntityID=CustomerID,@DocID=DocID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int,DocLet char(1),DocTyp char(2),DocPto int,DocNum int,
-					DocDate date,CustomerID int)
+					DocDate date,CustomerID int,CustPayID int)
 			Set @DocAccount=@DocTyp+@DocLet+
 				Right('00000'+Convert(varchar(5),@DocPto),5)+
 				Right('00000000'+Convert(varchar(8),@DocNum),8)
@@ -175,7 +176,7 @@ Begin
 			Exec [fin].[uspUpdDocsCashBook] @DocID,@DocDate,@XmlPathCashs,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsTaxes] @DocID,@XmlPathTaxes,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsRetencionesAct] @DocID,@XmlPathRetenciones,@XmlEntity,@UserLog
-			Exec [sal].[uspUpdDocsAccRel] @DocAccount,@DocID,@XmlPathAccRel,@XmlEntity,@UserLog
+			Exec [sal].[uspUpdDocsAccRel] @DocAccount,@DocID,@CustPayID,@XmlPathAccRel,@XmlEntity,@UserLog
 			Exec [acc].[uspUpdDocsEntry] @DocTyp,@DocID,@XmlPathEntry,@XmlEntity,@UserLog
 		Commit Transaction
 	End Try
