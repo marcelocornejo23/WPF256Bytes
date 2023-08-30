@@ -448,7 +448,7 @@ namespace AppERP
                     {
                         oBrl.GetParIngBrutos(objDoc.ParIngBrutos, objDoc.SuppPayID, Wpf256.bcApplication._UserLog);
                     }
-                    oBrl.GetAccountsPen(objDoc.Invoices, objDoc.SuppPayID, objDoc.DocID,
+                    oBrl.GetAccountsPen(objDoc.Invoices, objDoc.SuppPayID, (bool)objDoc.FlagPay, objDoc.DocID,
                         objDoc.DateIni, objDoc.DateEnd, Wpf256.bcApplication._UserLog);
                     if (objDoc.Invoices.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");

@@ -132,11 +132,15 @@
                 
                 <erp:ccCboSSubAccounts Grid.Row="2" x:Name="CustPayID" 
                     Key="Ctas:" lblWidth="30" valBinding="true" 
-                    valWidth="260" cntMargin="0,0,0,0" 
+                    valWidth="240" cntMargin="0,0,0,0" 
                     cntIsRequired="True"
                     HandlerValueChanged="CustPayID_ValueChanged"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource gesCustomerStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="FlagPay" 
+                    valBinding="True" 
+                    cntMargin="275,0,0,0" lblWidth="0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
                 <cc:ccButton  Grid.Row="2" x:Name="btnSearch"  
                     Content="BUSCAR" ToolTip="Buscar" 
                     IsEnabled="False"       

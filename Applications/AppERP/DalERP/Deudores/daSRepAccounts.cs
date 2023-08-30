@@ -53,7 +53,7 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
-                if(Report==0 || Report==1 || Report==2 || Report==4)
+                if(Report==0 || Report==1 || Report==2 || Report == 3 || Report==5)
                     oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

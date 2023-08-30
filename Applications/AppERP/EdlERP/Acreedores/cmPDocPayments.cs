@@ -25,6 +25,7 @@ namespace EdlERP.Acreedores
         private int _supppayid;
         private string _supppayname;
         private bool? _retmanual;
+        private bool? _flagpay;
         #endregion
 
         #region Properties
@@ -52,6 +53,11 @@ namespace EdlERP.Acreedores
         {
             get { return _retmanual; }
             set { _retmanual = value; RaisePropertyChanged("RetManual"); }
+        }
+        public bool? FlagPay
+        {
+            get { return _flagpay; }
+            set { _flagpay = value; RaisePropertyChanged("FlagPay"); }
         }
         #endregion
 

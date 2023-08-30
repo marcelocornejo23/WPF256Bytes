@@ -88,6 +88,7 @@ namespace EdlERP.Deudores
         private string _custpayname;
         private DateTime _prvdate;
         private int _prvnum;
+        private bool? _flagpay;
         #endregion
 
         #region Properties
@@ -120,6 +121,11 @@ namespace EdlERP.Deudores
         {
             get { return _prvnum; }
             set { _prvnum = value; RaisePropertyChanged("PrvNum"); }
+        }
+        public bool? FlagPay
+        {
+            get { return _flagpay; }
+            set { _flagpay = value; RaisePropertyChanged("FlagPay"); }
         }
         public int SCustInvID { get; set; }
         public int SInvTypeID { get; set; }

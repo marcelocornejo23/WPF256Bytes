@@ -279,7 +279,7 @@ namespace BrlERP.Acreedores
 
         #region GetAccountsPen
         public void GetAccountsPen(Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oCollection,
-            int SupplierID, int DocID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int SupplierID, bool FlagPay, int DocID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Finanzas.dgInvoices> oColPagado = new List<EdlERP.Finanzas.dgInvoices>();
             oColPagado.AddRange(oCollection);
@@ -287,7 +287,7 @@ namespace BrlERP.Acreedores
             try
             {
                 Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices> oEntities = new Edl256.FullObservableCollection<EdlERP.Finanzas.dgInvoices>();
-                DataTable dt = oDal.GetAccountsPen(SupplierID, DocID,
+                DataTable dt = oDal.GetAccountsPen(SupplierID, FlagPay, DocID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
