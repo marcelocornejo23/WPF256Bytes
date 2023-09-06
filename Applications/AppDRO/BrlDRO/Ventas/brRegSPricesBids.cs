@@ -17,7 +17,7 @@ namespace BrlDRO.Ventas
             try
             {
                 objReg.Details.Clear();
-                DataTable dt = oDal.GetProducts(objReg.PListID, objReg.GPListID,
+                DataTable dt = oDal.GetProducts(objReg.PListID1, objReg.PListID2, objReg.GPListID,
                     objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID,
                     objReg.HTypeID, objReg.GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -59,7 +59,7 @@ namespace BrlDRO.Ventas
                     oItem.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
                     oItem.InfNote = dr["InfNote"].ToString().Trim();
                     objReg.Details.Add(oItem);
-                    if (oItem.PListID == objReg.PListID & objReg.PerUtiAdj == 0)
+                    if (oItem.PListID == objReg.PListID1 & objReg.PerUtiAdj == 0)
                         objReg.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
                 }
                 objReg.SetProducts();

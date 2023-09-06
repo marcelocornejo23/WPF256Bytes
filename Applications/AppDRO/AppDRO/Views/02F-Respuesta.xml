@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<ArrayOfEnRespuesta02F xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <enRespuesta02F>
+    <Remitos>
+      <enRespuesta02FRemitos>
+        <Productos>
+          <enRespuesta02FRemitosProducto>
+            <DocID>4752754</DocID>
+            <ItemID>113334004</ItemID>
+            <NroItem>1</NroItem>
+            <CodTroquel>4517822</CodTroquel>
+            <CantidadSolicitada>1</CantidadSolicitada>
+            <Generico />
+            <NroSerieDelMedicamento>77981386900048584566</NroSerieDelMedicamento>
+            <NroLoteDelMedicamento>48712</NroLoteDelMedicamento>
+            <GTINDelMedicamento>07792183488616</GTINDelMedicamento>
+            <CantidadAprobada>0</CantidadAprobada>
+            <ImporteUnitario>0</ImporteUnitario>
+            <ImporteACargoAfiliado>0</ImporteACargoAfiliado>
+            <PorcentajeCobertura>0</PorcentajeCobertura>
+            <CodRta>00</CodRta>
+          </enRespuesta02FRemitosProducto>
+          <enRespuesta02FRemitosProducto>
+            <DocID>4752754</DocID>
+            <ItemID>113415337</ItemID>
+            <NroItem>2</NroItem>
+            <CodTroquel>4517822</CodTroquel>
+            <CantidadSolicitada>1</CantidadSolicitada>
+            <Generico />
+            <NroSerieDelMedicamento>77981386900048608349</NroSerieDelMedicamento>
+            <NroLoteDelMedicamento>48712</NroLoteDelMedicamento>
+            <GTINDelMedicamento>07792183488616</GTINDelMedicamento>
+            <CantidadAprobada>0</CantidadAprobada>
+            <ImporteUnitario>0</ImporteUnitario>
+            <ImporteACargoAfiliado>0</ImporteACargoAfiliado>
+            <PorcentajeCobertura>0</PorcentajeCobertura>
+            <CodRta>00</CodRta>
+          </enRespuesta02FRemitosProducto>
+        </Productos>
+        <DocID>4752754</DocID>
+        <DocPto>5</DocPto>
+        <DocNum>2534017</DocNum>
+        <CredencialNumero>61497871701         </CredencialNumero>
+        <FormularioNumero>296896683</FormularioNumero>
+        <FormularioFecha>20230824</FormularioFecha>
+        <TipoMatricula />
+        <NroMatricula />
+        <TipoPrescriptor />
+        <BeneficiarioApellido />
+        <BeneficiarioNombre />
+        <BeneficiarioSexo />
+        <BeneficiarioFechaNacimiento>00000000</BeneficiarioFechaNacimiento>
+      </enRespuesta02FRemitos>
+    </Remitos>
+    <Fecha>20230902</Fecha>
+    <Hora>1637</Hora>
+    <MsgID>000050253401761497871701202309021637</MsgID>
+    <PrestadorCuit>30698255141</PrestadorCuit>
+    <RtaCod>01</RtaCod>
+    <RtaDescripcion>PRESTADOR INEXIST.                                                              </RtaDescripcion>
+    <NroReferencia>171786    </NroReferencia>
+  </enRespuesta02F>
+</ArrayOfEnRespuesta02F>

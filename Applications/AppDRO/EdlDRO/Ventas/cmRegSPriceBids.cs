@@ -16,7 +16,8 @@ namespace EdlDRO.Ventas
         #region Fields
         private int _plisttypeid;
         private int _gplistid;
-        private int _plistid;
+        private int _plistid1;
+        private int _plistid2;
         private int _laboratoryid;
         private int _drugid;
         private int _ptypeid;
@@ -38,10 +39,15 @@ namespace EdlDRO.Ventas
             get { return _gplistid; }
             set { _gplistid = value; RaisePropertyChanged("GPListID"); }
         }
-        public int PListID
+        public int PListID1
         {
-            get { return _plistid; }
-            set { _plistid = value; RaisePropertyChanged("PListID"); }
+            get { return _plistid1; }
+            set { _plistid1 = value; RaisePropertyChanged("PListID1"); }
+        }
+        public int PListID2
+        {
+            get { return _plistid2; }
+            set { _plistid2 = value; RaisePropertyChanged("PListID2"); }
         }
         public int LaboratoryID
         {
@@ -894,7 +900,7 @@ namespace EdlDRO.Ventas
                     if (BasListID != item.BasListID) ValidBList = false;
                     foreach (dgProductPricesBids itep in Products.Where(x => x.ProductID == item.ProductID))
                     {
-                        if (item.PListID == 1)
+                        if (item.PListID == PListID2)
                         {
                             itep.L1PurListID = item.PurListID;
                             itep.L1Cost = item.Cost;
@@ -919,11 +925,6 @@ namespace EdlDRO.Ventas
                             itep.L2PTope = item.PTope;
                             itep.L2ApplyPTope = item.ApplyPTope;
 
-                            if(itep.ProductID==11105)
-                            {
-                                int a = 9;
-                            }
-
                             itep.L2Price = itep.L2Cost + Math.Round(itep.L2Cost * PerUtiSug / 100, item.Decimals);
                             itep.L2Disc1 = Math.Round(((itep.L2UPrice - itep.L2Price) / itep.L2UPrice) * 100, 5);
                             itep.L2Disc2 = 0;
@@ -935,7 +936,7 @@ namespace EdlDRO.Ventas
                             itep.L2PerUti = item.PerUtiSug;
                             break;
                         }
-                        if (item.PListID == PListID)
+                        if (item.PListID == PListID1)
                         {
                             itep.L3PurListID = item.PurListID;
                             itep.L3ProductID = item.ProductID;
@@ -987,7 +988,7 @@ namespace EdlDRO.Ventas
             foreach (dgProductPricesBids item in Products)
             {
                 enProductPricesBids ited = new enProductPricesBids();
-                ited.PListID = PListID;
+                ited.PListID = PListID1;
                 ited.ProductID = item.ProductID;
                 ited.Disc1 = item.L3Disc1;
                 ited.Disc2 = item.L3Disc2;

@@ -348,3 +348,60 @@ Begin
 End
 Return @Flag
 GO
+
+Create or Alter Procedure [sal].[uspGetPricesListBids]
+(
+	@PListID1 int,@PListID2 int,@GPListID int,
+	@LaboratoryID int,@DrugID int,
+	@PTypeID int,@HTypeID int,
+	@GroupID int,@UserLog varchar(20)
+)
+As
+--Exec [sal].[uspGetPricesListBids] 6,1,13,0,0,0,0,0,'mc'
+--tomar precios bases de publico o de precios formados en listas de compras
+--tomar los costos desde las listas de compras
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerUtiSug,
+			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
+			e.HTypeID,e.DrugID,e.DosageID,e.Power,e.MUnitID,e.PriceUnq,
+			DosageComp=case when isnull(i.DosageComp,'')='' then 
+				Right('000'+Convert(varchar(3),e.DosageID),3) else i.DosageComp end,
+			e.UPrice,e.UPriceDate,e.Units,e.PAdjCost,e.PAdjPrec,
+			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
+			PTypeName=isnull(h.Name,''),
+			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
+			PTope=isnull(d.PTope,0),b.ApplyPTope,
+			PurListID=b.PListID,Cost=e.ReplCost,
+			PDisc1=e.Discount1,PDisc2=e.Discount2,
+			e.UpdUPrice,e.UpdReplCost,e.ReplCostDate,e.InfNote,a.PerUtiAdj
+		From [sal].[PricesList] a
+		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
+		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
+			and c.GroupID=@GPListID
+		Left Outer Join [sal].[PricesListProducts] d On a.PListID=d.PListID
+			and c.EntityID=d.ProductID
+		Left Outer Join [pro].[Products] e On c.EntityID=e.ProductID
+		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID
+		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
+		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
+		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
+		Where (a.PListID=@PListID1 or a.PListID=@PListID2)
+			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
+			and (@DrugID=0 or @DrugID=e.DrugID)
+			and (@PTypeID=0 or @PTypeID=e.PTypeID)
+			and (@HTypeID=0 or @HTypeID=e.HTypeID)
+			and (@GroupID=0 or c.EntityID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
+			and a.Enabled=1
+			and d.ProductID is not null
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

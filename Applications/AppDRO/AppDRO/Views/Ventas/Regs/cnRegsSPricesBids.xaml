@@ -513,30 +513,35 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <dro:ccCboSPricesList Grid.Row="0" x:Name="PListID" 
+        <dro:ccCboSPricesList Grid.Row="0" x:Name="PListID1" 
             Key="Lista:" valBinding="true"
             valWidth="220" lblWidth="70" 
             cntMargin="0,0,0,0" 
-            RaiseValueChanged="PListID_RaiseValueChanged"
+            RaiseValueChanged="PListID1_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboSPricesList Grid.Row="0" x:Name="PListID2" 
+            Key="Lista:" valBinding="true"
+            valWidth="200" lblWidth="70" 
+            cntMargin="300,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
         <dro:ccCboSPriceListTypes Grid.Row="0" x:Name="PListTypeID" 
             Key="Tipo de Lista:" valBinding="true"
             valWidth="220" lblWidth="70" 
-            cntMargin="300,0,0,0" cntIsEnabled="False"
+            cntMargin="600,0,0,0" cntIsEnabled="False"
             RaiseValueChanged="PListTypeID_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboProductGroups Grid.Row="0"  x:Name="GPListID" 
             Key="Grupo Prod:" valBinding="true" 
             valWidth="220" lblWidth="70"
-            cntMargin="600,0,0,0" cntIsEnabled="False"
+            cntMargin="900,0,0,0" cntIsEnabled="False"
             Style="{DynamicResource genEntityGroupsStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="PerUtiAdj" 
             Key="% Utilidad (Ajuste):" valBinding="True" lblWidth="100" 
-            cntIsReadOnly="True" cntMargin="1050,5,0,0"
+            cntIsReadOnly="True" cntMargin="1350,5,0,0"
             Style="{DynamicResource wpfDisc2DecStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
             Content="BUSCAR" Height="22"
-            Width="70" Margin="1180,5,0,10"
+            Width="70" Margin="1380,5,0,10"
             Click="btnSearch_Click"            
             Style="{DynamicResource ButtonStyle}"/>
         <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 

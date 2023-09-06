@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mensaje>
+  <EncabezadoMensaje>
+    <CodAccion>290020</CodAccion>
+    <TipoMsg>200</TipoMsg>
+    <IdMsg />
+    <InicioTrx>
+      <Fecha>20230902</Fecha>
+      <Hora>1633</Hora>
+    </InicioTrx>
+    <Terminal>
+      <Tipo />
+      <Numero>60005702</Numero>
+    </Terminal>
+    <Validador>
+      <Version />
+    </Validador>
+    <Prestador>
+      <Cuit>30698255141</Cuit>
+      <Sucursal />
+      <Codigo>1890</Codigo>
+      <RazonSocial>DROGUERIA ROSFAR S.A.</RazonSocial>
+    </Prestador>
+    <Rta>
+      <CodRtaGeneral>01</CodRtaGeneral>
+      <Descripcion>PRESTADOR INEXIST.                                                              </Descripcion>
+    </Rta>
+    <NroReferencia>171615    </NroReferencia>
+  </EncabezadoMensaje>
+  <EncabezadoReceta>
+    <Prescriptor>
+      <TipoMatricula />
+      <NroMatricula />
+      <TipoPrescriptor />
+    </Prescriptor>
+    <Beneficiario>
+      <TipoDoc />
+      <NroDoc />
+      <Apellido />
+      <Nombre />
+      <Sexo />
+      <FechaNacimiento>00000000</FechaNacimiento>
+      <Edad />
+      <Tipo />
+    </Beneficiario>
+    <Financiador>
+      <Codigo />
+      <Cuit />
+      <Sucursal />
+    </Financiador>
+    <Credencial>
+      <Numero>61497871701         </Numero>
+      <Track />
+      <Version />
+      <Cvc2 />
+      <Vencimiento />
+      <ModoIngreso />
+      <EsProvisorio />
+      <Plan />
+    </Credencial>
+    <Formulario>
+      <Fecha>20230824</Fecha>
+      <Tipo />
+      <Numero>296896683</Numero>
+      <Serie />
+    </Formulario>
+  </EncabezadoReceta>
+  <DetalleReceta>
+    <Item>
+      <NroItem>1</NroItem>
+      <CodTroquel>4517822</CodTroquel>
+      <CantidadSolicitada>1</CantidadSolicitada>
+      <Generico />
+      <NroTrazabilidadSerie>77981386900048584566</NroTrazabilidadSerie>
+      <NroTrazabilidadLote>48712</NroTrazabilidadLote>
+      <NroTrazabilidadGTIN>07792183488616</NroTrazabilidadGTIN>
+      <CantidadAprobada>00</CantidadAprobada>
+      <ImporteUnitario>0.00</ImporteUnitario>
+      <ImporteACargoAfiliado>0.00</ImporteACargoAfiliado>
+      <PorcentajeCobertura>0.00</PorcentajeCobertura>
+      <CodRta>00</CodRta>
+      <Descripcion>ANEBOL COMP.X 28</Descripcion>
+      <MensajeRta> </MensajeRta>
+    </Item>
+    <Item>
+      <NroItem>2</NroItem>
+      <CodTroquel>4517822</CodTroquel>
+      <CantidadSolicitada>1</CantidadSolicitada>
+      <Generico />
+      <NroTrazabilidadSerie>77981386900048608349</NroTrazabilidadSerie>
+      <NroTrazabilidadLote>48712</NroTrazabilidadLote>
+      <NroTrazabilidadGTIN>07792183488616</NroTrazabilidadGTIN>
+      <CantidadAprobada>00</CantidadAprobada>
+      <ImporteUnitario>0.00</ImporteUnitario>
+      <ImporteACargoAfiliado>0.00</ImporteACargoAfiliado>
+      <PorcentajeCobertura>0.00</PorcentajeCobertura>
+      <CodRta>00</CodRta>
+      <Descripcion>ANEBOL COMP.X 28</Descripcion>
+      <MensajeRta> </MensajeRta>
+    </Item>
+  </DetalleReceta>
+</Mensaje>

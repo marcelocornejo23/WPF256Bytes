@@ -32,6 +32,7 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.SetUtiCost = true;
+            def.PListID2 = 1;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegPricesBids)_oEntContext;
@@ -62,7 +63,8 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                PListID.IsEnabled = true;
+                PListID1.IsEnabled = true;
+                PListID2.IsEnabled = true;
                 LaboratoryID.IsEnabled = true;
                 DrugID.IsEnabled = true;
                 HTypeID.IsEnabled = true;
@@ -90,7 +92,7 @@ namespace AppDRO
                 }
                 else
                 {
-                    objReg.PListID = 0;
+                    objReg.PListID1 = 0;
                 }
             }
             catch (Exception exCmd)
@@ -100,15 +102,15 @@ namespace AppDRO
         }
         #endregion
 
-        #region PListID_RaiseValueChanged
-        private void PListID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        #region PListID1_RaiseValueChanged
+        private void PListID1_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             if (objReg.PListTypeID == 0)
             {
-                objReg.PListTypeID = PListID.oEntity.PListTypeID;
-                objReg.PerUtiAdj = PListID.oEntity.PerUtiAdj;
-                objReg.PerUtiMin = PListID.oEntity.PerUtiMin;
-                objReg.PerUtiSug = PListID.oEntity.PerUtiSug;
+                objReg.PListTypeID = PListID1.oEntity.PListTypeID;
+                objReg.PerUtiAdj = PListID1.oEntity.PerUtiAdj;
+                objReg.PerUtiMin = PListID1.oEntity.PerUtiMin;
+                objReg.PerUtiSug = PListID1.oEntity.PerUtiSug;
             }
         }
         #endregion
@@ -116,9 +118,9 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (objReg.PListID == 0)
+            if (objReg.PListID1 == 0 || objReg.PListID2 == 0)
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning("NO HA SELECCIONADO LA PRIMER LISTA");
+                Wpf256.CustomControls.TaskDialog.ShowWarning("NO HA SELECCIONADO LAS LISTAS");
             }
             else
             {
@@ -134,7 +136,8 @@ namespace AppDRO
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON PRODUCTOS");
                     else
                     {
-                        PListID.IsEnabled = false;
+                        PListID1.IsEnabled = false;
+                        PListID2.IsEnabled = false;
                         LaboratoryID.IsEnabled = false;
                         DrugID.IsEnabled = false;
                         HTypeID.IsEnabled = false;
@@ -192,7 +195,7 @@ namespace AppDRO
             if (cell != null)
             {
                 #region PListID1
-                if (objReg.PListID > 0)
+                if (objReg.PListID1 > 0)
                 {
                     if (objPrev.L1PAdjPrec != objCurr.L1PAdjPrec)
                     {
