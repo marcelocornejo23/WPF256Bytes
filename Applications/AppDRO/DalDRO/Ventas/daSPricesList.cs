@@ -16,6 +16,14 @@ namespace DalDRO
         }
 
     }
+    public class daSPriceOfers : Bdl256.bdENPC
+    {
+        public daSPriceOfers()
+        {
+            spGetList = "[sal].[uspGetPricesOfers]";
+        }
+
+    }
     public class daSPricesList : Bdl256.bdINPC
     {
         public daSPricesList()

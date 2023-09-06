@@ -37,10 +37,33 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue,
-			PerUtiMin,PerUtiSug,PerUtiAdj
+			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID
 			From [sal].[vPricesList]
 			Where (@EntityID=0 or @EntityID=PListTypeID)
 				and Active=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [sal].[uspGetPricesOfers]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue,
+			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID
+			From [sal].[vPricesList]
+			Where Active=1 and PListTypeID=3
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -69,13 +92,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[PricesList]
 				(Name,Active,PListTypeID,BasListID,DaysDue,
-					PerUtiMin,PerUtiSug,PerUtiAdj,CreUser)
+					PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,CreUser)
 				Select Name,Active,PListTypeID,BasListID,DaysDue,
-					PerUtiMin,PerUtiSug,PerUtiAdj,@UserLog
+					PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,PListTypeID int,
 						BasListID int,DaysDue int,PerUtiMin smallmoney,
-						PerUtiSug smallmoney,PerUtiAdj smallmoney)
+						PerUtiSug smallmoney,PerUtiAdj smallmoney,
+						LOferID int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -112,11 +136,12 @@ Begin
 					PListTypeID=x.PListTypeID,BasListID=x.BasListID,
 					DaysDue=x.DaysDue,PerUtiMin=x.PerUtiMin,
 					PerUtiSug=x.PerUtiSug,PerUtiAdj=x.PerUtiAdj,
+					LOferID=x.LOferID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[PricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PListID int,Name char(30),Active bit,
-						PListTypeID int,BasListID int,DaysDue int,
+						PListTypeID int,BasListID int,DaysDue int,LOferID int,
 						PerUtiMin smallmoney,PerUtiSug smallmoney,PerUtiAdj smallmoney) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
@@ -148,7 +173,7 @@ Begin
 		Set @Source='[sal].[vPricesList]'
 		Set @Columns='PListID,name,active,enabled,
 			PListTypeID,PListTypeName,BasListID,DaysDue,
-			PerUtiMin,PerUtiSug,PerUtiAdj,
+			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

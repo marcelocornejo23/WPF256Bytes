@@ -53,18 +53,21 @@
             Key="Lista Base:" valBinding="true" 
             valWidth="200"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="5" x:Name="DaysDue" 
+        <dro:ccCboSPricesOfers Grid.Row="5" x:Name="LOferID" 
+            Key="Lista de Oferas:" valBinding="true" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="6" x:Name="DaysDue" 
             Key="Vencimiento (Dias):" 
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="6" x:Name="PerUtiMin" 
+        <cc:ccLblTextBox Grid.Row="7" x:Name="PerUtiMin" 
             Key="% Utilidad Minima:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="PerUtiSug" 
+        <cc:ccLblTextBox Grid.Row="8" x:Name="PerUtiSug" 
             Key="% Utilidad Sugerido:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="8" x:Name="PerUtiAdj" 
+        <cc:ccLblTextBox Grid.Row="9" x:Name="PerUtiAdj" 
             Key="% Utilidad Ajuste:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
     </Grid>

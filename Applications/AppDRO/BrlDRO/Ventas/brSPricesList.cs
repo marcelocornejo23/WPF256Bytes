@@ -29,6 +29,41 @@ namespace BrlDRO
                     oEntity.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
                     oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
                     oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
+                    oEntity.LOferID = Bdl256.fnHelper.ConvertToInt32(dr["LOferID"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brSPricesOfers
+    {
+        #region GetList
+        public List<EdlDRO.enSPriceList> GetList(string UserLog)
+        {
+            List<EdlDRO.enSPriceList> oEntities = new List<EdlDRO.enSPriceList>();
+            try
+            {
+                DalDRO.daSPriceOfers oDal = new DalDRO.daSPriceOfers();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enSPriceList oEntity = new EdlDRO.enSPriceList();
+                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.PListTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PListTypeID"]);
+                    oEntity.PListTypeName = dr["PListTypeName"].ToString().Trim();
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
+                    oEntity.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
+                    oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
+                    oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -95,6 +130,7 @@ namespace BrlDRO
                     oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
                     oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oEntity.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
+                    oEntity.LOferID = Bdl256.fnHelper.ConvertToInt32(dr["LOferID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

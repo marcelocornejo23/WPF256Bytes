@@ -33,7 +33,7 @@
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
     <AutorunEnabled>true</AutorunEnabled>
-    <ApplicationRevision>676</ApplicationRevision>
+    <ApplicationRevision>679</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
