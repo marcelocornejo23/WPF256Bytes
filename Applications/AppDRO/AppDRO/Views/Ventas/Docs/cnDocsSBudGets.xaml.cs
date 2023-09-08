@@ -177,7 +177,8 @@ namespace AppDRO
                     BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
                     oBrl.GetProductsPro(oCollection, objDoc.DocTyp, objDoc.DocID, 
                         objDoc.CustomerID, objDoc.FacTypeID, objDoc.FacItemID,
-                        objDoc.DesTyp, objDoc.DesID, PBase, objDoc.StockID, Wpf256.bcApplication._UserLog);
+                        objDoc.DesTyp, objDoc.DesID, PBase, objDoc.PerUtiSug,
+                        objDoc.StockID, Wpf256.bcApplication._UserLog);
                     foreach (EdlDRO.dgProdPreDetail item in objDoc.Detail)
                     {
                         item.QtySRes = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySRes;

@@ -68,6 +68,8 @@ CREATE TABLE [sal].[Orders](
 	[HighValue] [bit] NOT NULL DEFAULT(0),
 	[DeliveryPayment] [bit] NOT NULL DEFAULT(0),
 	[Priority] [tinyint] NOT NULL,
+	[PerUtiMin] [smallmoney] NOT NULL DEFAULT(0),
+	[PerUtiSug] [smallmoney] NOT NULL DEFAULT(0),
 	[NotDispatch] [bit] NOT NULL DEFAULT(0),
 	[ColdType] [gen].[ColdType] NOT NULL DEFAULT(1),
 	[LargeVolumes] [bit] NOT NULL DEFAULT(0),

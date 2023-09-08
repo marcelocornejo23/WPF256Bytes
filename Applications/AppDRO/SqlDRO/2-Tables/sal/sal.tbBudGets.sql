@@ -50,6 +50,8 @@ CREATE TABLE [sal].[BudGets](
 	[DesID] [sal].[DesID] NOT NULL Default(0),
 	[AgentID] [snt].[AgentID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(0),
+	[PerUtiMin] [smallmoney] NOT NULL DEFAULT(0),
+	[PerUtiSug] [smallmoney] NOT NULL DEFAULT(0),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL Default(0),
 	[DaysDue] [int] NOT NULL Default(0),
 	[PayMethID] [acc].[PayMethID] NOT NULL,

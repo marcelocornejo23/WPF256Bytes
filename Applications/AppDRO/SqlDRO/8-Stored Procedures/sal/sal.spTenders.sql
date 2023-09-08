@@ -54,7 +54,6 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [sal].[uspGetDocsTendersDetail]
 (
 	@DocID int,@UserLog varchar(20)
@@ -242,7 +241,8 @@ Begin
 					TenderTypeID,TenderNum,TenDate,
 					PriceUnit,PriceQPed,
 					OpeDate,OpeHour,DaysBid,DaysDis,Expediente,
-					Priority,AmountGar,AmountSel,AmountPli,
+					Priority,PerUtiMin,PerUtiSug,
+					AmountGar,AmountSel,AmountPli,
 					NoteHeader,NoteFooter,
 					NoteDispatch,NoteInvoice,
 					Note,CreUser)
@@ -255,7 +255,8 @@ Begin
 					TenderTypeID,TenderNum,TenDate,
 					PriceUnit,PriceQPed,
 					OpeDate,OpeHour,DaysBid,DaysDis,Expediente,
-					Priority,AmountGar,AmountSel,AmountPli,
+					Priority,PerUtiMin,PerUtiSug,
+					AmountGar,AmountSel,AmountPli,
 					NoteHeader,NoteFooter,
 					NoteDispatch,NoteInvoice,
 					Note,@UserLog
@@ -266,6 +267,7 @@ Begin
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,QtyFracc tinyint,QtyItems int,
 						FDiscount bit,DiscountG smallmoney,
+						PerUtiMin smallmoney,PerUtiSug smallmoney,
 						TenderTypeID int,TenderNum varchar(20),TenDate date,
 						PriceUnit bit,PriceQPed bit,
 						OpeDate date,OpeHour char(5),DaysBid int,DaysDis int,
@@ -320,6 +322,7 @@ Begin
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
 					QtyFracc=x.QtyFracc,QtyItems=x.QtyItems,
+					PerUtiMin=x.PerUtiMin,PerUtiSug=x.PerUtiSug,
 					FDiscount=x.FDiscount,DiscountG=x.DiscountG,Priority=x.Priority,
 					TenderTypeID=x.TenderTypeID,TenderNum=x.TenderNum,
 					TenDate=x.TenDate,PriceUnit=x.PriceUnit,PriceQPed=x.PriceQPed,
@@ -337,6 +340,7 @@ Begin
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,QtyFracc tinyint,QtyItems int,
 						FDiscount bit,DiscountG smallmoney,
+						PerUtiMin smallmoney,PerUtiSug smallmoney,
 						TenderTypeID int,TenderNum varchar(20),TenDate date,
 						PriceUnit bit,PriceQPed bit,
 						OpeDate date,OpeHour char(5),DaysBid int,DaysDis int,

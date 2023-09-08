@@ -44,7 +44,8 @@ namespace AppDRO
                                 try
                                 {
                                     oBrl.GetProductsAlt(obj.ProdAlt, objDoc.DocTyp, objDoc.DocID, objDoc.CustomerID, 
-                                        objDoc.FacTypeID, objDoc.FacItemID, objDoc.DesTyp, objDoc.DesID, obj.PBase,
+                                        objDoc.FacTypeID, objDoc.FacItemID, 
+                                        objDoc.DesTyp, objDoc.DesID, obj.PBase, objDoc.PerUtiSug,
                                         obj.ProductID, objDoc.StockID, Wpf256.bcApplication._UserLog);
                                 }
                                 catch (Exception exCmd)

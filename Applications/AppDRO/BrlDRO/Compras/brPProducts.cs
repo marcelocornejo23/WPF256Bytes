@@ -22,8 +22,7 @@ namespace BrlDRO.Compras
             {
                 DalDRO.Compras.daProducts oDal = new DalDRO.Compras.daProducts();
                 DataTable dt = oDal.GetProductsInf(EntityID, FacTypeID, FacItemID,
-                    DesTyp, DesID,
-                    StockID, LaboratoryID, DrugID, SearchText, UserLog);
+                    DesTyp, DesID, StockID, LaboratoryID, DrugID, SearchText, UserLog);
                 AddItems(dt, oEntities);
             }
             catch (Exception ex)

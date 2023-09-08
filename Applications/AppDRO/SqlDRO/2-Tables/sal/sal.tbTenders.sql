@@ -62,6 +62,8 @@ CREATE TABLE [sal].[Tenders](
 	[Expediente] [varchar](20) NOT NULL Default(''),
 	[PurchaseOrder] [varchar](20) NOT NULL Default(''),
 	[Priority] [tinyint] NOT NULL DEFAULT(0),
+	[PerUtiMin] [smallmoney] NOT NULL DEFAULT(0),
+	[PerUtiSug] [smallmoney] NOT NULL DEFAULT(0),
 	[AmountGar] [money] NOT NULL,
 	[AmountSel] [money] NOT NULL,
 	[AmountPli] [money] NOT NULL,

@@ -82,7 +82,7 @@ namespace AppDRO
                             EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                             BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                             oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
-                                objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
+                                objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID, 
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
                         case "LI":
@@ -92,7 +92,8 @@ namespace AppDRO
                             EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                             BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                             oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
-                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
+                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, 
+                                PBase, objSal.PerUtiSug,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
                     }
@@ -221,11 +222,13 @@ namespace AppDRO
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                         if (KeyPostSearch == Key.Multiply)
                             oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
-                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
+                                objSal.FacTypeID, objSal.FacItemID, 
+                                objSal.DesTyp, objSal.DesID, PBase, objSal.PerUtiSug,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
                             oEntities = oBrlSal.GetProductsPdr(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
-                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
+                                objSal.FacTypeID, objSal.FacItemID, 
+                                objSal.DesTyp, objSal.DesID, PBase, objSal.PerUtiSug,
                                 StockID, LaboratoryID, obj.PDrugID, Wpf256.bcApplication._UserLog);
                         break;
                 }
@@ -432,7 +435,8 @@ namespace AppDRO
                             EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                             BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                             oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
-                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
+                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, 
+                                PBase, objSal.PerUtiSug,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
                     }
@@ -561,11 +565,11 @@ namespace AppDRO
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                         if (KeyPostSearch == Key.Multiply)
                             oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
-                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
+                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase, objSal.PerUtiSug,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
                             oEntities = oBrlSal.GetProductsPdr(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
-                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
+                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase, objSal.PerUtiSug,
                                 StockID, LaboratoryID, obj.PDrugID, Wpf256.bcApplication._UserLog);
                         break;
                 }
@@ -738,7 +742,8 @@ namespace AppDRO
                         EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                         oEntities = oBrlSal.GetProductsDrg(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
-                            objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
+                            objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, 
+                            PBase, objSal.PerUtiSug,
                             StockID, obj.DrugID, obj.Power, obj.MUnitID, obj.DosageID,
                             Wpf256.bcApplication._UserLog);
                         break;

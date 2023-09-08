@@ -142,14 +142,14 @@ Begin
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
-					DaysBud,Priority,Note,CreUser)
+					DaysBud,Priority,PerUtiMin,PerUtiSUg,Note,CreUser)
 				Select InvTypeID,FacTypeID,FacItemID,
 					CustomerID,CustInvID,CustPayID,
 					SPersonID,StockID,AgentID,
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
-					DaysBud,Priority,Note,@UserLog
+					DaysBud,Priority,PerUtiMin,PerUtiSUg,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
 						CustomerID int,CustInvID int,CustPayID int,
@@ -157,7 +157,7 @@ Begin
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
-						Priority tinyint,Note varchar(250))		
+						Priority tinyint,PerUtiMin smallmoney,PerUtiSUg smallmoney,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -206,6 +206,7 @@ Begin
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
 					FDiscount=x.FDiscount,DiscountG=x.DiscountG,Priority=x.Priority,
+					PerUtiMin=x.PerUtiMin,PerUtiSUg=x.PerUtiSug,
 					StdID=x.StdID,Note=x.Note,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[BudGets] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -215,7 +216,8 @@ Begin
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
-						Priority tinyint,Note varchar(250),StdID char(1))  x
+						Priority tinyint,PerUtiMin smallmoney,PerUtiSug smallmoney,
+						Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

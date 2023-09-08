@@ -407,51 +407,51 @@ namespace AppDRO
                         case "DROGA":
                             column.Width = docPriceCost ? 153 : 113;
                             break;
-                        case "PRECIO PUBLICO":
-                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "DCTO":
-                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "COSTO BASE":
-                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "UTIL":
-                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
+                        //case "PRECIO PUBLICO":
+                        //    column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                        //    break;
+                        //case "DCTO":
+                        //    column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                        //    break;
+                        //case "COSTO BASE":
+                        //    column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                        //    break;
+                        //case "UTIL":
+                        //    column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                        //    break;
                     }
                 }
             }
 
-            bool disc1 = true;
-            foreach (DataGridColumn column in dtgViewP.Columns)
-            {
-                switch (column.Header.ToString())
-                {
-                    case "PRECIO PUBLICO":
-                        column.IsReadOnly = !objDoc.EnabledPBase;
-                        break;
-                    case "DCTO":
-                        if (disc1)
-                            column.IsReadOnly = !objDoc.EnabledDisc1;
-                        else
-                            column.IsReadOnly = !objDoc.EnabledDisc2;
-                        disc1 = false;
-                        break;
-                    case "COSTO BASE":
-                        column.IsReadOnly = !objDoc.EnabledPCost;
-                        break;
-                    case "UTIL":
-                        column.IsReadOnly = !objDoc.EnabledPUtil;
-                        break;
-                    case "PRECIO FINAL":
-                        column.IsReadOnly = !objDoc.EnabledPrice;
-                        break;
-                        //case "CANTIDAD":
-                        //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
-                        //    break;
-                }
-            }
+            //bool disc1 = true;
+            //foreach (DataGridColumn column in dtgViewP.Columns)
+            //{
+            //    switch (column.Header.ToString())
+            //    {
+            //        case "PRECIO PUBLICO":
+            //            column.IsReadOnly = !objDoc.EnabledPBase;
+            //            break;
+            //        case "DCTO":
+            //            if (disc1)
+            //                column.IsReadOnly = !objDoc.EnabledDisc1;
+            //            else
+            //                column.IsReadOnly = !objDoc.EnabledDisc2;
+            //            disc1 = false;
+            //            break;
+            //        case "COSTO BASE":
+            //            column.IsReadOnly = !objDoc.EnabledPCost;
+            //            break;
+            //        case "UTIL":
+            //            column.IsReadOnly = !objDoc.EnabledPUtil;
+            //            break;
+            //        case "PRECIO FINAL":
+            //            column.IsReadOnly = !objDoc.EnabledPrice;
+            //            break;
+            //            //case "CANTIDAD":
+            //            //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
+            //            //    break;
+            //    }
+            //}
             dtgViewP.GetFirstColumnEditable();
         }
         #endregion
@@ -476,55 +476,55 @@ namespace AppDRO
                         case "DROGA":
                             column.Width = docPriceCost ? 176 - 20 : 156 - 20;
                             break;
-                        case "PRECIO PUBLICO":
-                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "DCTO":
-                            column.Visibility = docPriceCost ? Visibility.Collapsed : Visibility.Visible;
-                            break;
-                        case "COSTO BASE":
-                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "UTIL":
-                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
+                        //case "PRECIO PUBLICO":
+                        //    column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                        //    break;
+                        //case "DCTO":
+                        //    column.Visibility = docPriceCost ? Visibility.Collapsed : Visibility.Visible;
+                        //    break;
+                        //case "COSTO BASE":
+                        //    column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                        //    break;
+                        //case "UTIL":
+                        //    column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                        //    break;
                     }
                 }
             }
 
-            bool disc1 = true;
-            foreach (DataGridColumn column in dtgViewD.Columns)
-            {
-                objDoc.DruPrice = true;
-                switch (column.Header.ToString())
-                {
-                    case "PRODUCTO":
-                        column.IsReadOnly = !objDoc.DruPrice;
-                        break;
-                    case "PRECIO PUBLICO":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPBase : true;
-                        break;
-                    case "DCTO":
-                        if (disc1)
-                            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc1 : true;
-                        else
-                            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc2 : true;
-                        disc1 = false;
-                        break;
-                    case "COSTO BASE":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPCost : true;
-                        break;
-                    case "UTIL":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPUtil : true;
-                        break;
-                    case "PRECIO FINAL":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
-                        break;
-                        //case "CANTIDAD":
-                        //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
-                        //    break;
-                }
-            }
+            //bool disc1 = true;
+            //foreach (DataGridColumn column in dtgViewD.Columns)
+            //{
+            //    objDoc.DruPrice = true;
+            //    switch (column.Header.ToString())
+            //    {
+            //        case "PRODUCTO":
+            //            column.IsReadOnly = !objDoc.DruPrice;
+            //            break;
+            //        case "PRECIO PUBLICO":
+            //            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPBase : true;
+            //            break;
+            //        case "DCTO":
+            //            if (disc1)
+            //                column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc1 : true;
+            //            else
+            //                column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc2 : true;
+            //            disc1 = false;
+            //            break;
+            //        case "COSTO BASE":
+            //            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPCost : true;
+            //            break;
+            //        case "UTIL":
+            //            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPUtil : true;
+            //            break;
+            //        case "PRECIO FINAL":
+            //            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
+            //            break;
+            //            //case "CANTIDAD":
+            //            //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
+            //            //    break;
+            //    }
+            //}
             dtgViewD.GetFirstColumnEditable();
         }
         #endregion

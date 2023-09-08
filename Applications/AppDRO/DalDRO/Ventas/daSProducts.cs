@@ -12,7 +12,8 @@ namespace DalDRO.Ventas
         #region GetProductsInf
         public DataTable GetProductsInf(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, bool PBase,
+            string DesTyp, int DesID, 
+            bool PBase, decimal PerUtiSug,
             int StockID, int LaboratoryID, int DrugID, 
             string SearchText, string UserLog)
         {
@@ -31,6 +32,7 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
                 oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
                 oCmd.Parameters.Add("PBase", SqlDbType.Bit).Value = PBase;
+                oCmd.Parameters.Add("PerUtiSug", SqlDbType.SmallMoney).Value = PerUtiSug;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
@@ -65,7 +67,8 @@ namespace DalDRO.Ventas
         #region GetProductsDrg
         public DataTable GetProductsDrg(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, bool PBase,
+            string DesTyp, int DesID, 
+            bool PBase, decimal PerUtiSug,
             int StockID, int DrugID,
             string Power, int MUnitID, int DosageID, string UserLog)
         {
@@ -84,6 +87,7 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
                 oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
                 oCmd.Parameters.Add("PBase", SqlDbType.Bit).Value = PBase;
+                oCmd.Parameters.Add("PerUtiSug", SqlDbType.SmallMoney).Value = PerUtiSug;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("Power", SqlDbType.VarChar, 20).Value = Power;
@@ -119,7 +123,8 @@ namespace DalDRO.Ventas
         #region GetProductsPdr
         public DataTable GetProductsPdr(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, bool PBase,
+            string DesTyp, int DesID, 
+            bool PBase, decimal PerUtiSug,
             int StockID, int LaboratoryID, int PDrugID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -137,6 +142,7 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
                 oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
                 oCmd.Parameters.Add("PBase", SqlDbType.Bit).Value = PBase;
+                oCmd.Parameters.Add("PerUtiSug", SqlDbType.SmallMoney).Value = PerUtiSug;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("PDrugID", SqlDbType.Int).Value = PDrugID;
@@ -170,7 +176,8 @@ namespace DalDRO.Ventas
         #region GetProductsAlt
         public DataTable GetProductsAlt(string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, bool PBase,
+            string DesTyp, int DesID, 
+            bool PBase, decimal PerUtiSug,
             int ProductID, int StockID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -188,6 +195,7 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
                 oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
                 oCmd.Parameters.Add("PBase", SqlDbType.Bit).Value = PBase;
+                oCmd.Parameters.Add("PerUtiSug", SqlDbType.SmallMoney).Value = PerUtiSug;
                 oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -263,7 +271,8 @@ namespace DalDRO.Ventas
         public DataTable GetProductsPro(string XmlPath, string XmlCollection,
             string DocTyp, int DocID,
             int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, bool PBase,
+            string DesTyp, int DesID, 
+            bool PBase, decimal PerUtiSug,
             int StockID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -283,6 +292,7 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
                 oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
                 oCmd.Parameters.Add("PBase", SqlDbType.Bit).Value = PBase;
+                oCmd.Parameters.Add("PerUtiSug", SqlDbType.SmallMoney).Value = PerUtiSug;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
