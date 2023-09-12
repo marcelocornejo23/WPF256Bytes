@@ -22,18 +22,18 @@
     <TargetFrameworkProfile />
     <PublishUrl>C:\256Bytes\Deploy\Applications\AppDRO\</PublishUrl>
     <Install>true</Install>
-    <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
+    <InstallFrom>Unc</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
     <UpdateMode>Foreground</UpdateMode>
     <UpdateInterval>7</UpdateInterval>
     <UpdateIntervalUnits>Days</UpdateIntervalUnits>
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
+    <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <AutorunEnabled>true</AutorunEnabled>
-    <ApplicationRevision>679</ApplicationRevision>
+    <ApplicationRevision>682</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -1057,8 +1057,8 @@
     <Compile Include="Views\Ventas\Docs\cnDocsSDevCredits.xaml.cs">
       <DependentUpon>cnDocsSDevCredits.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Docs\cnDocsSTendersCopy.xaml.cs">
-      <DependentUpon>cnDocsSTendersCopy.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Docs\cnDocsSTenders.xaml.cs">
+      <DependentUpon>cnDocsSTenders.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\cnDocsSTendersBase.xaml.cs">
       <DependentUpon>cnDocsSTendersBase.xaml</DependentUpon>
@@ -1105,8 +1105,8 @@
     <Compile Include="Views\Deudores\cnDocsSInvProds.xaml.cs">
       <DependentUpon>cnDocsSInvProds.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Docs\cnDocsSTenders.xaml.cs">
-      <DependentUpon>cnDocsSTenders.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Docs\cnDocsSTendersOK.xaml.cs">
+      <DependentUpon>cnDocsSTendersOK.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\cnDocsSDispatchNotes.xaml.cs">
       <DependentUpon>cnDocsSDispatchNotes.xaml</DependentUpon>
@@ -2018,7 +2018,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Docs\cnDocsSTendersCopy.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSTenders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -2082,7 +2082,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Docs\cnDocsSTenders.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSTendersOK.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

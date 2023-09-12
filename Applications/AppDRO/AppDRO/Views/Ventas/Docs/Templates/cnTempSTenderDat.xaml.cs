@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256;
 
 namespace AppDRO
 {
@@ -24,16 +25,12 @@ namespace AppDRO
 
         private void ParametersValueChanged(object sender, RoutedEventArgs e)
         {
-            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
-            if (ucp != null)
+            cnINPC ucParent = Wpf256.ControlsHelper.FindParentcnINPC(this);
+            if (ucParent != null)
             {
-                UserControl usc = ucp.ucParent;
-                cnDocsSTenders cnd = (cnDocsSTenders)usc;
-                if (cnd != null)
-                {
-                    cnd.SetdViewP();
-                    cnd.SetdViewD();
-                }
+                cnDocsSTenders ucp = (cnDocsSTenders)ucParent;
+                ucp.SetdViewP();
+                ucp.SetdViewD();
             }
         }
     }

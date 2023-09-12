@@ -3086,9 +3086,6 @@ namespace EdlDRO
             get
             {
                 decimal RetVal = 0;
-                //if (Units > 0)
-                //    RetVal = PriceUnit ? Math.Round(UnitPCost / Units, DecPrice) : UnitPCost;
-                //_unixpcost = RetVal;
                 if (PriceCost)
                 {
                     RetVal = PriceUnit ? Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PUtil, DecPrice) :
@@ -3104,11 +3101,27 @@ namespace EdlDRO
             set
             {
                 _priceunix = value;
-                _price = PriceUnit ? Math.Round(_priceunix * Units, DecPrice) : _priceunix;
-                _priceunid = PriceUnit ? Math.Round(_priceunix / Units, DecPrice) : _priceunix;
-                RaisePropertyChanged("PriceUnix");
+                if (PriceUnit)
+                {
+                    _priceunid = value;
+                    _disc1 = UnidPrice > 0 ? ((100 * _priceunid / UnidPrice) - 100) * -1 : 0;
+                    _disc2 = 0;
+                    _price = Units > 0 ? Math.Round(_priceunid * Units, DecPrice) : 0;
+                    _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
+                }
+                else
+                {
+                    _price = value;
+                    _disc1 = UnitPrice > 0 ? ((100 * _price / UnitPrice) - 100) * -1 : 0;
+                    _disc2 = 0;
+                    _priceunid = Units > 0 ? Math.Round(_price / Units, DecPrice) : 0;
+                    _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
+                }
                 RaisePropertyChanged("Price");
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("Disc2");
                 RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("PUtil");
             }
         }
         public decimal AverageCost
