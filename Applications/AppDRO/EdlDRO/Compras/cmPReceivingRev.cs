@@ -82,12 +82,12 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("Flag");
             }
         }
-        public int QtyDis
+        new public int QtyDis
         {
             get { return QtyIng - QtyRet - SntPen - SntErr > 0 ? QtyIng - QtyRet - SntPen - SntErr : 0; }
         }
 
-        public string Flag
+        new public string Flag
         {
             get
             {

@@ -192,6 +192,8 @@
             <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
                 Width="1200" Height="300" 
                 UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
+                DataGridBeginEdit="dtgDetail_DataGridBeginEdit"
+                DataGridCellValue="dtgDetail_DataGridCellValue"
                 RowStyle="{StaticResource DataGridRowBaseStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.RowDetailsTemplate>

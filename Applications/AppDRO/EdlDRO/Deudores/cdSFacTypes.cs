@@ -22,6 +22,8 @@ namespace EdlDRO.Deudores
         public decimal Discount3 { get; set; }
         public decimal Discount4 { get; set; }
         public int PListID { get; set; }
+        public decimal PerUtiMin { get; set; }
+        public decimal PerUtiSug { get; set; }
         #endregion
 
         #region FacDocuments

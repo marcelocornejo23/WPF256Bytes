@@ -105,7 +105,7 @@ namespace EdlDRO.Compras
         private int _stockmin;
         private int _stockcri;
         private int _stockdis;
-        private bool _discontinued;
+        //private bool _discontinued;
         private bool _templack;
         private bool _allowchg;
         private bool _quotereq;
@@ -196,11 +196,11 @@ namespace EdlDRO.Compras
             get { return _stockdis; }
             set { _stockdis = value; RaisePropertyChanged("StockDis"); }
         }
-        public bool Discontinued
-        {
-            get { return _discontinued; }
-            set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
-        }
+        //public bool Discontinued
+        //{
+        //    get { return _discontinued; }
+        //    set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
+        //}
         public bool TempLack
         {
             get { return _templack; }

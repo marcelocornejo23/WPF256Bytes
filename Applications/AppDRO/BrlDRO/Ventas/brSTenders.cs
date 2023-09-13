@@ -48,6 +48,8 @@ namespace BrlDRO.Ventas
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oEntity.QtyFracc = Bdl256.fnHelper.ConvertToInt32(dr["QtyFracc"]);
                     oEntity.QtyItems = Bdl256.fnHelper.ConvertToInt32(dr["QtyItems"]);
+                    oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
+                    oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     if (oEntity.StdID.Length == 0) oEntity.StdID = " ";

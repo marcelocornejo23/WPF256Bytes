@@ -1,14 +1,18 @@
-﻿Create Or Alter View [sal].[vFacCommercials]
+﻿Create or Alter View [sal].[vFacCommercials]
 As
 	Select a.FacComID,
 		a.PayTypeID,PayTypeName=isnull(b.Name,''),
 		a.PayMethID,PayMethName=isnull(c.Name,''),a.DaysVal,
 		a.DaysDue,a.DiscDue,a.DaysFin,a.DiscFin,a.FDiscount,a.DiscountG,
 		a.Discount1,a.Discount2,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
-		a.Discount3,a.Discount4,a.PListID
+		a.Discount3,a.Discount4,a.PListID,
+		PerUtiMin=isnull(d.PerUtiMin,e.PerUtiMin),
+		PerUtiSug=isnull(d.PerUtiSug,e.PerUtiSug)
 		From [sal].[FacCommercials] a
 		Left Outer Join [acc].[PaymentTypes] b On a.PayTypeID=b.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
+		Left Outer Join [sal].[PricesList] d On a.PListID=d.PListID
+		Left Outer Join [dbo].[Parameters] e On e.ParameterID=1
 GO
 
 Create Or Alter View [sal].[vFacComPayTypeMethDays]

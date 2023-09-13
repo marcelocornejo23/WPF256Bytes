@@ -125,7 +125,7 @@ namespace EdlDRO
         #region Fields
         public bool _inpricelist;
         public bool _enabled;
-        private bool _discontinued;
+        //private bool _discontinued;
         private bool _revision;
         private string _revuser;
         private DateTime _revdate;
@@ -148,11 +148,11 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
-        public bool Discontinued
-        {
-            get { return _discontinued; }
-            set { _discontinued = value; RaisePropertyChanged("Discontinued");}
-        }
+        //public bool Discontinued
+        //{
+        //    get { return _discontinued; }
+        //    set { _discontinued = value; RaisePropertyChanged("Discontinued");}
+        //}
         public int PTypeID
         {
             get { return _ptypeid; }

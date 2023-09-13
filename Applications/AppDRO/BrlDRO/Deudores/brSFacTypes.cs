@@ -60,6 +60,8 @@ namespace BrlDRO.Deudores
                     oEntity.Discount3 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount3"]);
                     oEntity.Discount4 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount4"]);
                     oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.PerUtiMin= Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
+                    oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     #endregion
 
                     #region FacAccounting

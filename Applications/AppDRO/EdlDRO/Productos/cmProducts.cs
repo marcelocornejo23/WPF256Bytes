@@ -185,7 +185,7 @@ namespace EdlDRO
         public string HTypeName { get; set; }
         public int QtySRes { get; set; }
         public int QtySSeg { get; set; }
-        public int QtyDisp { get; set; }
+        //public int QtyDisp { get; set; }
         public bool PriceUnq { get; set; }
 
         #region Precio
@@ -1742,10 +1742,7 @@ namespace EdlDRO
         public bool Discontinued
         {
             get { return _discontinued; }
-            set
-            {
-                _discontinued = value; RaisePropertyChanged("Discontinued");
-            }
+            set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
         }
         public string LabLet
         {
@@ -1984,7 +1981,6 @@ namespace EdlDRO
         private string _stockname;
         private int _warehid;
         private string _warehname;
-        private int _qtydisp;
         public int StockID
         {
             get { return _stockid; }
@@ -2004,11 +2000,6 @@ namespace EdlDRO
         {
             get { return _warehname; }
             set { _warehname = value; RaisePropertyChanged("WarehName"); }
-        }
-        public int QtyDisp
-        {
-            get { return _qtydisp; }
-            set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
         }
         #endregion
     }
@@ -2585,6 +2576,19 @@ namespace EdlDRO
             }
         }
 
+        private decimal _perutisug;
+        private decimal _perutimin;
+        public decimal PerUtiSug
+        {
+            get { return _perutisug; }
+            set { _perutisug = value; RaisePropertyChanged("PerUtiSug"); }
+        }
+        public decimal PerUtiMin
+        {
+            get { return _perutimin; }
+            set { _perutimin = value; RaisePropertyChanged("PerUtiMin"); }
+        }
+
         #region Producto
         private string _htypename;
         private string _expdate = "";
@@ -2606,7 +2610,7 @@ namespace EdlDRO
         private string _note = "";
         private int _qtysres;
         private int _qtysseg;
-        private int _qtydisp;
+        //private int _qtydisp;
         //private int _rownum;
 
         //public override string ProdUnit
@@ -2759,11 +2763,13 @@ namespace EdlDRO
             get { return _qtysseg; }
             set { _qtysseg = value; RaisePropertyChanged("QtySSeg"); }
         }
-        public int QtyDisp
-        {
-            get { return _qtydisp; }
-            set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
-        }
+        //public int QtyDisp
+        //{
+        //    get { return _qtydisp; }
+        //    set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
+        //}
+
+
         //public int RowNum
         //{
         //    get { return _rownum; }
@@ -2872,14 +2878,7 @@ namespace EdlDRO
         public decimal UnitPrice
         {
             get { return _unitprice; }
-            set
-            {
-                _unitprice = value;
-                RaisePropertyChanged("UnitPrice");
-                //RaisePropertyChanged("Price");
-                //RaisePropertyChanged("PriceUnid");
-                //UpdTotPrice();
-            }
+            set { _unitprice = value; RaisePropertyChanged("UnitPrice");}
         }
         public decimal UnidPrice
         {
@@ -2929,6 +2928,9 @@ namespace EdlDRO
                 RaisePropertyChanged("Disc1");
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("PriceUnix");
+                _putil = UnitPCost > 0 ? (100 * Price / UnitPCost) - 100 : 0;
+                RaisePropertyChanged("PUtil");
                 UpdTotPrice();
             }
         }
@@ -2941,6 +2943,9 @@ namespace EdlDRO
                 RaisePropertyChanged("Disc2");
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("PriceUnix");
+                _putil = UnitPCost > 0 ? (100 * Price / UnitPCost) - 100 : 0;
+                RaisePropertyChanged("PUtil");
                 UpdTotPrice();
             }
         }
@@ -3122,6 +3127,7 @@ namespace EdlDRO
                 RaisePropertyChanged("Disc2");
                 RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("PUtil");
+                RaisePropertyChanged("PriceUnix");
             }
         }
         public decimal AverageCost
@@ -3144,11 +3150,49 @@ namespace EdlDRO
 
             RaisePropertyChanged("UnixPrice");
             RaisePropertyChanged("UnixPCost");
-            ;
+
             RaisePropertyChanged("Price");
             RaisePropertyChanged("PriceUnid");
             RaisePropertyChanged("PriceUnix");
             RaisePropertyChanged("FlagUnd");
+        }
+        #endregion
+
+        #region UpdUtiMin
+        public decimal PriceSug
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PerUtiSug, DecPrice); }
+        }
+        public decimal PriceMin
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PerUtiMin, DecPrice); }
+        }
+        public decimal PriceSugUnid
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PerUtiSug, DecPrice); }
+        }
+        public decimal PriceMinUnid
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PerUtiMin, DecPrice); }
+        }
+        public decimal PriceSugUnix
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnixPCost, PerUtiSug, DecPrice); }
+        }
+        public decimal PriceMinUnix
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnixPCost, PerUtiMin, DecPrice); }
+        }
+        public void UpdUtiMin(decimal perutisug, decimal perutimin)
+        {
+            PerUtiSug = perutisug;
+            PerUtiMin = perutimin;
+            RaisePropertyChanged("PriceSug");
+            RaisePropertyChanged("PriceMin");
+            RaisePropertyChanged("PriceSugUnid");
+            RaisePropertyChanged("PriceMinUnid");
+            RaisePropertyChanged("PriceSugUnix");
+            RaisePropertyChanged("PriceMinUnix");
         }
         #endregion
 

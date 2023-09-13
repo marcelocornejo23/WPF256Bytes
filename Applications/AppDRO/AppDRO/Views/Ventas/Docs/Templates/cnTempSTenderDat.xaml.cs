@@ -29,7 +29,7 @@ namespace AppDRO
             if (ucParent != null)
             {
                 cnDocsSTenders ucp = (cnDocsSTenders)ucParent;
-                ucp.SetdViewP();
+                //ucp.SetdViewP();
                 ucp.SetdViewD();
             }
         }

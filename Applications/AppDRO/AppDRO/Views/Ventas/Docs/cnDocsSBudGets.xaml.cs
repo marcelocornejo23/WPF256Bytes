@@ -132,6 +132,8 @@ namespace AppDRO
                 objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
                 objDoc.CustInvID = FacTipoID.oEntity.CustInvID > 0 ? FacTipoID.oEntity.CustInvID : objDoc.CustomerID;
                 objDoc.CustPayID = FacTipoID.oEntity.CustPayID > 0 ? FacTipoID.oEntity.CustPayID : objDoc.CustomerID;
+                objDoc.PerUtiMin = FacTipoID.oEntity.PerUtiMin;
+                objDoc.PerUtiSug = FacTipoID.oEntity.PerUtiSug;
             }
             else
             {
@@ -175,7 +177,7 @@ namespace AppDRO
                     }
                     bool PBase = false;
                     BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
-                    oBrl.GetProductsPro(oCollection, objDoc.DocTyp, objDoc.DocID, 
+                    oBrl.GetProductsPro(oCollection, objDoc.DocTyp, objDoc.DocID,
                         objDoc.CustomerID, objDoc.FacTypeID, objDoc.FacItemID,
                         objDoc.DesTyp, objDoc.DesID, PBase, objDoc.PerUtiSug,
                         objDoc.StockID, Wpf256.bcApplication._UserLog);
@@ -281,9 +283,9 @@ namespace AppDRO
             {
                 EdlDRO.Ventas.dgBudGetDetail objDet = (EdlDRO.Ventas.dgBudGetDetail)dtg.Items[dtg.SelectedIndex];
                 if (objDet.PriceUnit)
-                { 
+                {
                     int Quantity = Edl256.Helper.CalculateApproximate(objDet.Quantity, objDet.Units, objDoc.QtyFracc == 2 ? true : false, true);
-                    if(objDet.Quantity!=Quantity)
+                    if (objDet.Quantity != Quantity)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("SE AJUSTARA LA CANTIDAD PARA EVITAR EL FRACCIONAMIENTO DEL PRODUCTO");
                         objDet.Quantity = Quantity;
@@ -292,9 +294,44 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region dtgDetail_DataGridBeginEdit
+        private void dtgDetail_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                EdlDRO.dgProdPreDetail objDet = (EdlDRO.dgProdPreDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+                objDet.UpdUtiMin(objDoc.PerUtiSug, objDoc.PerUtiMin);
+            }
+            catch { }
+        }
+        #endregion
+
+        #region dtgDetail_DataGridCellValue
+        private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                string MsgValid = "";
+                EdlDRO.dgProdPreDetail objDet = (EdlDRO.dgProdPreDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+                if (objDet.ProductID > 0 && objDet.PriceUnix < objDet.PriceMinUnix)
+                {
+                    MsgValid = "EL PRECIO FINAL DE ESTE PRODUCTO ES INFERIOR AL MINIMO PERMITIDO" +
+                        Environment.NewLine + "PRECIO MINIMO: " + objDet.PriceMinUnix.ToString();
+                    Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgValid);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
         public override void Debug()
         {
         }
+
+
     }
 }
 

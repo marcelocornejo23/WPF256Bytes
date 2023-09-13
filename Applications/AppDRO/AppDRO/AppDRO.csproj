@@ -1057,6 +1057,9 @@
     <Compile Include="Views\Ventas\Docs\cnDocsSDevCredits.xaml.cs">
       <DependentUpon>cnDocsSDevCredits.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\cnDocsSTendersCopy.xaml.cs">
+      <DependentUpon>cnDocsSTendersCopy.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\cnDocsSTenders.xaml.cs">
       <DependentUpon>cnDocsSTenders.xaml</DependentUpon>
     </Compile>
@@ -2015,6 +2018,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\cnDocsSDevCredits.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\cnDocsSTendersCopy.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

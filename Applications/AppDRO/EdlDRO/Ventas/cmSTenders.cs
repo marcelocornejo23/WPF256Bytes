@@ -642,6 +642,7 @@ namespace EdlDRO.Ventas
             _unixpcost = PriceUnit ? _unidpcost : _unitpcost;
             _putil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(_unitpcost, _price, _decprice);
             RaisePropertyChanged("UnidPrice");
+            RaisePropertyChanged("UnixPrice");
             RaisePropertyChanged("Price");
             RaisePropertyChanged("PriceUnid");
             RaisePropertyChanged("PriceUnix");
@@ -651,6 +652,44 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("PUtil");
             RaisePropertyChanged("Units");
             UpdTotPrice();
+        }
+        #endregion
+
+        #region UpdUtiMin
+        public decimal PriceSug
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PerUtiSug, DecPrice); }
+        }
+        public decimal PriceMin
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PerUtiMin, DecPrice); }
+        }
+        public decimal PriceSugUnid
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PerUtiSug, DecPrice); }
+        }
+        public decimal PriceMinUnid
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PerUtiMin, DecPrice); }
+        }
+        public decimal PriceSugUnix
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnixPCost, PerUtiSug, DecPrice); }
+        }
+        public decimal PriceMinUnix
+        {
+            get { return Edl256.Helper.GetDrogPriceByPUtil(UnixPCost, PerUtiMin, DecPrice); }
+        }
+        public void UpdUtiMin(decimal perutisug, decimal perutimin)
+        {
+            PerUtiSug = perutisug;
+            PerUtiMin = perutimin;
+            RaisePropertyChanged("PriceSug");
+            RaisePropertyChanged("PriceMin");
+            RaisePropertyChanged("PriceSugUnid");
+            RaisePropertyChanged("PriceMinUnid");
+            RaisePropertyChanged("PriceSugUnix");
+            RaisePropertyChanged("PriceMinUnix");
         }
         #endregion
     }

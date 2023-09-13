@@ -115,6 +115,8 @@ namespace AppDRO
                 //objDoc.EnabledPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPrice;
                 //objDoc.EnabledPCost = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
                 //objDoc.EnabledPUtil = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
+                objDoc.PerUtiMin = FacTipoID.oEntity.PerUtiMin;
+                objDoc.PerUtiSug = FacTipoID.oEntity.PerUtiSug;
             }
             else
             {

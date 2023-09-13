@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.Remoting;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -71,7 +72,6 @@ namespace AppDRO
         }
         public override void SetParameters()
         {
-            SetdViewP();
             SetdViewD();
             PriceCost = objDoc.PriceCost;
             PriceUnit = objDoc.PriceUnit;
@@ -139,7 +139,8 @@ namespace AppDRO
                 //objDoc.EnabledPCost = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
                 //objDoc.EnabledPUtil = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
                 objDoc.Detail.Update(x => x.DecPrice = objDoc.DecPrice);
-                //SetdViewP();
+                objDoc.PerUtiMin = FacTipoID.oEntity.PerUtiMin;
+                objDoc.PerUtiSug = FacTipoID.oEntity.PerUtiSug;
                 //SetdViewD();
             }
             else
@@ -151,7 +152,6 @@ namespace AppDRO
             }
             objDoc.PriceUnit = true;
             objDoc.PriceCost = false;
-            SetdViewP();
             SetdViewD();
         }
         #endregion
@@ -400,73 +400,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region SetdViewP
-        public void SetdViewP()
-        {
-            bool docPriceCost = objDoc.PriceCost;
-            bool docPriceUnit = objDoc.PriceUnit;
-            int docDecPrice = objDoc.DecPrice;
-            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit || docDecPrice != DecPrice)
-            {
-                foreach (DataGridColumn column in dtgViewP.Columns)
-                {
-                    switch (column.Header.ToString())
-                    {
-                        case "PRESENTACION":
-                            column.Width = docPriceCost ? 165 : 160;
-                            break;
-                        case "DROGA":
-                            column.Width = docPriceCost ? 153 : 113;
-                            break;
-                        case "PRECIO PUBLICO":
-                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "DCTO":
-                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "COSTO BASE":
-                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                        case "UTIL":
-                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
-                            break;
-                    }
-                }
-            }
-
-            bool disc1 = true;
-            foreach (DataGridColumn column in dtgViewP.Columns)
-            {
-                switch (column.Header.ToString())
-                {
-                    case "PRECIO PUBLICO":
-                        column.IsReadOnly = !objDoc.EnabledPBase;
-                        break;
-                    case "DCTO":
-                        if (disc1)
-                            column.IsReadOnly = !objDoc.EnabledDisc1;
-                        else
-                            column.IsReadOnly = !objDoc.EnabledDisc2;
-                        disc1 = false;
-                        break;
-                    case "COSTO BASE":
-                        column.IsReadOnly = !objDoc.EnabledPCost;
-                        break;
-                    case "UTIL":
-                        column.IsReadOnly = !objDoc.EnabledPUtil;
-                        break;
-                    case "PRECIO FINAL":
-                        column.IsReadOnly = !objDoc.EnabledPrice;
-                        break;
-                        //case "CANTIDAD":
-                        //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
-                        //    break;
-                }
-            }
-            dtgViewP.GetFirstColumnEditable();
-        }
-        #endregion
-
         #region SetdViewD
         public void SetdViewD()
         {
@@ -566,6 +499,12 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 SetRowNum(dtgViewP);
+                try
+                {
+                    EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewP.Items[dtgViewP.SelectedIndex];
+                    objDet.UpdUtiMin(objDoc.PerUtiSug, objDoc.PerUtiMin);
+                }
+                catch { }
             }
         }
         private void dtgViewD_DataGridBeginEdit(object sender, RoutedEventArgs e)
@@ -673,6 +612,21 @@ namespace AppDRO
         private void dtgViewP_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             dtgCellValue(dtgViewP);
+            try
+            {
+                string MsgValid = "";
+                EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewP.Items[dtgViewP.SelectedIndex];
+                if (objDet.ProductID > 0 && objDet.PriceUnix < objDet.PriceMinUnix)
+                {
+                    MsgValid = "EL PRECIO FINAL DE ESTE PRODUCTO ES INFERIOR AL MINIMO PERMITIDO" +
+                        Environment.NewLine + "PRECIO MINIMO: " + objDet.PriceMinUnix.ToString();
+                    Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgValid);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
         }
         private void dtgViewD_DataGridCellValue(object sender, RoutedEventArgs e)
         {
@@ -860,113 +814,113 @@ namespace AppDRO
         }
     }
 
-    //#region dgItemsRowValidationRule
-    //public class dgItemsRowValidationRule : ValidationRule
-    //{
-    //    public dgItemsRowValidationRule(string ErrorMsg = null)
-    //    {
-    //        ValidationStep = ValidationStep.CommittedValue;
-    //        ErrMsg = "ESTE NUMERO DE RENGLON YA FUE REGISTRADO EN ESTE COMPROBANTE" +
-    //            (string.IsNullOrEmpty(ErrorMsg) ? "" : Environment.NewLine + ErrorMsg);
-    //    }
+    #region dgItemsRowValidationRule
+    public class dgItemsRowValidationRule : ValidationRule
+    {
+        public dgItemsRowValidationRule(string ErrorMsg = null)
+        {
+            ValidationStep = ValidationStep.CommittedValue;
+            ErrMsg = "ESTE NUMERO DE RENGLON YA FUE REGISTRADO EN ESTE COMPROBANTE" +
+                (string.IsNullOrEmpty(ErrorMsg) ? "" : Environment.NewLine + ErrorMsg);
+        }
 
-    //    public List<EdlDRO.Ventas.dgTenderBase> Collection;
-    //    private string ErrMsg;
-    //    public override ValidationResult Validate(object value,
-    //                System.Globalization.CultureInfo cultureInfo)
-    //    {
-    //        if (value != null & Collection != null)
-    //        {
-    //            EdlDRO.Ventas.dgTenderBase curValue = new EdlDRO.Ventas.dgTenderBase();
-    //            BindingGroup group = (BindingGroup)value;
-    //            foreach (var item in group.Items)
-    //            {
-    //                IDataErrorInfo info = item as IDataErrorInfo;
-    //                curValue = (EdlDRO.Ventas.dgTenderBase)info;
-    //                break;
-    //            }
-    //            if (curValue.ItemAlt == "A" || curValue.ItemAlt == "E" || curValue.ItemAlt == "C")
-    //            {
-    //                //se permite repetir renglones que sean alternativos, alternativos excepcional o completen el pedido original
-    //            }
-    //            else
-    //            {
-    //                foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.ProductID != curValue.ProductID & x.Item == curValue.Item).ToList())
-    //                {
-    //                    if (obj.ItemAlt == "A" || obj.ItemAlt == "E" || obj.ItemAlt == "C")
-    //                    {
-    //                        //se permite que haya otros renglones que sean alternativos, alternativo excepcional o completen el pedido original
-    //                    }
-    //                    else
-    //                    {
-    //                        curValue.RowInvalid = true;
-    //                        return new ValidationResult(false, ErrMsg);
-    //                    }
-    //                }
-    //            }
-    //        }
-    //        return new ValidationResult(true, null);
-    //    }
-    //}
-    //#endregion
+        public List<EdlDRO.Ventas.dgTenderBase> Collection;
+        private string ErrMsg;
+        public override ValidationResult Validate(object value,
+                    System.Globalization.CultureInfo cultureInfo)
+        {
+            if (value != null & Collection != null)
+            {
+                EdlDRO.Ventas.dgTenderBase curValue = new EdlDRO.Ventas.dgTenderBase();
+                BindingGroup group = (BindingGroup)value;
+                foreach (var item in group.Items)
+                {
+                    IDataErrorInfo info = item as IDataErrorInfo;
+                    curValue = (EdlDRO.Ventas.dgTenderBase)info;
+                    break;
+                }
+                if (curValue.ItemAlt == "A" || curValue.ItemAlt == "E" || curValue.ItemAlt == "C")
+                {
+                    //se permite repetir renglones que sean alternativos, alternativos excepcional o completen el pedido original
+                }
+                else
+                {
+                    foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.ProductID != curValue.ProductID & x.Item == curValue.Item).ToList())
+                    {
+                        if (obj.ItemAlt == "A" || obj.ItemAlt == "E" || obj.ItemAlt == "C")
+                        {
+                            //se permite que haya otros renglones que sean alternativos, alternativo excepcional o completen el pedido original
+                        }
+                        else
+                        {
+                            curValue.RowInvalid = true;
+                            return new ValidationResult(false, ErrMsg);
+                        }
+                    }
+                }
+            }
+            return new ValidationResult(true, null);
+        }
+    }
+    #endregion
 
-    //#region dgDrugDosagePoweRowValidationRule
-    //public class dgDrugDosagePowerRowValidationRule : ValidationRule
-    //{
-    //    public dgDrugDosagePowerRowValidationRule(string ErrorMsg = null)
-    //    {
-    //        ValidationStep = ValidationStep.CommittedValue;
-    //        ErrMsg = "ESTE RENGLON CONTIENE DROGAS Y FORMAS FARMACEUTICAS QUE NO PUEDEN SER ALTERNATIVAS DEL RENGLON ORIGINAL" +
-    //            (string.IsNullOrEmpty(ErrorMsg) ? "" : Environment.NewLine + ErrorMsg);
-    //    }
+    #region dgDrugDosagePoweRowValidationRule
+    public class dgDrugDosagePowerRowValidationRule : ValidationRule
+    {
+        public dgDrugDosagePowerRowValidationRule(string ErrorMsg = null)
+        {
+            ValidationStep = ValidationStep.CommittedValue;
+            ErrMsg = "ESTE RENGLON CONTIENE DROGAS Y FORMAS FARMACEUTICAS QUE NO PUEDEN SER ALTERNATIVAS DEL RENGLON ORIGINAL" +
+                (string.IsNullOrEmpty(ErrorMsg) ? "" : Environment.NewLine + ErrorMsg);
+        }
 
-    //    public List<EdlDRO.Ventas.dgTenderBase> Collection;
-    //    private string ErrMsg;
-    //    public override ValidationResult Validate(object value,
-    //                System.Globalization.CultureInfo cultureInfo)
-    //    {
-    //        if (value != null & Collection != null)
-    //        {
-    //            EdlDRO.Ventas.dgTenderBase curValue = new EdlDRO.Ventas.dgTenderBase();
-    //            BindingGroup group = (BindingGroup)value;
-    //            foreach (var item in group.Items)
-    //            {
-    //                IDataErrorInfo info = item as IDataErrorInfo;
-    //                curValue = (EdlDRO.Ventas.dgTenderBase)info;
-    //                break;
-    //            }
-    //            if (curValue.ItemAlt == "A" || curValue.ItemAlt == "C")
-    //            {
-    //                foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.Item == curValue.Item).ToList())
-    //                {
-    //                    if (curValue.DrugID != obj.DrugID || curValue.PDrugID != obj.PDrugID ||
-    //                        curValue.DosageComp != obj.DosageComp || curValue.MUnitID != obj.MUnitID ||
-    //                        curValue.Power.Trim() != obj.Power.Trim())
-    //                    {
-    //                        curValue.RowInvalid = true;
-    //                        return new ValidationResult(false, ErrMsg);
-    //                    }
-    //                }
-    //            }
-    //            else
-    //            {
-    //                // alternativo excepcional solo debe coincidir la droga y la forma farmaceutica
-    //                if (curValue.ItemAlt == "E")
-    //                {
-    //                    foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.Item == curValue.Item).ToList())
-    //                    {
-    //                        if (curValue.DrugID != obj.DrugID || curValue.DosageComp != obj.DosageComp)
-    //                        {
-    //                            curValue.RowInvalid = true;
-    //                            return new ValidationResult(false, ErrMsg);
-    //                        }
-    //                    }
-    //                }
-    //            }
-    //        }
-    //        return new ValidationResult(true, null);
-    //    }
-    //}
-    //#endregion
+        public List<EdlDRO.Ventas.dgTenderBase> Collection;
+        private string ErrMsg;
+        public override ValidationResult Validate(object value,
+                    System.Globalization.CultureInfo cultureInfo)
+        {
+            if (value != null & Collection != null)
+            {
+                EdlDRO.Ventas.dgTenderBase curValue = new EdlDRO.Ventas.dgTenderBase();
+                BindingGroup group = (BindingGroup)value;
+                foreach (var item in group.Items)
+                {
+                    IDataErrorInfo info = item as IDataErrorInfo;
+                    curValue = (EdlDRO.Ventas.dgTenderBase)info;
+                    break;
+                }
+                if (curValue.ItemAlt == "A" || curValue.ItemAlt == "C")
+                {
+                    foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.Item == curValue.Item).ToList())
+                    {
+                        if (curValue.DrugID != obj.DrugID || curValue.PDrugID != obj.PDrugID ||
+                            curValue.DosageComp != obj.DosageComp || curValue.MUnitID != obj.MUnitID ||
+                            curValue.Power.Trim() != obj.Power.Trim())
+                        {
+                            curValue.RowInvalid = true;
+                            return new ValidationResult(false, ErrMsg);
+                        }
+                    }
+                }
+                else
+                {
+                    // alternativo excepcional solo debe coincidir la droga y la forma farmaceutica
+                    if (curValue.ItemAlt == "E")
+                    {
+                        foreach (EdlDRO.Ventas.dgTenderDetail obj in Collection.Where(x => x.Item == curValue.Item).ToList())
+                        {
+                            if (curValue.DrugID != obj.DrugID || curValue.DosageComp != obj.DosageComp)
+                            {
+                                curValue.RowInvalid = true;
+                                return new ValidationResult(false, ErrMsg);
+                            }
+                        }
+                    }
+                }
+            }
+            return new ValidationResult(true, null);
+        }
+    }
+    #endregion
 }
 

@@ -29,7 +29,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspGetFacTypesEnt] 
+Create or Alter Procedure [sal].[uspGetFacTypesEnt] 
 (
 	@EntityID int,@UserLog varchar(20)
 )
@@ -54,7 +54,8 @@ Begin
 				FacSalID=0,SPersonID=0,PerSale=0,PerPaid=0,
 				CustInvID=0,CustPayID=0,
 				Discount3=0,Discount4=0,PListID=0,
-				RemCopies=0,RemCopDif=0,FinPrice=0,DocFormID=0
+				RemCopies=0,RemCopDif=0,FinPrice=0,DocFormID=0,
+				PerUtiMin=0,PerUtiSug=0
 				From [sal].[FacTypes] a
 				Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Else
@@ -76,7 +77,8 @@ Begin
 				a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid,
 				b.CustInvID,b.CustPayID,
 				d.Discount3,d.Discount4,d.PListID,
-				f.RemCopies,f.RemCopDif,f.FinPrice,f.DocFormID
+				f.RemCopies,f.RemCopDif,f.FinPrice,f.DocFormID,
+				d.PerUtiMin,d.PerUtiSug
 				From [sal].[FacTypesEnt] a
 				Left Outer Join [sal].[FacTypes] b On a.FacTypeID=b.FacTypeID
 				Left Outer Join [sal].[InvTypes] c On b.InvTypeID=c.InvTypeID

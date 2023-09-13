@@ -198,7 +198,6 @@ namespace EdlDRO.Compras
         private string _datadic;
         private string _datvar1;
         private string _datvar2;
-        private bool _discontinued;
         private bool _templack;
         private bool _ivaexento;
 
@@ -373,11 +372,6 @@ namespace EdlDRO.Compras
         {
             get { return _datvar2; }
             set { _datvar2 = value; RaisePropertyChanged("DatVar2"); }
-        }
-        public bool Discontinued
-        {
-            get { return _discontinued; }
-            set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
         }
         public bool TempLack
         {

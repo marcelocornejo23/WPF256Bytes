@@ -176,6 +176,8 @@ namespace AppDRO
                 objDoc.DocTypeID = FacTipoID.oEntity.DocTypeID;
                 objDoc.CustInvID = FacTipoID.oEntity.CustInvID > 0 ? FacTipoID.oEntity.CustInvID : objDoc.CustomerID;
                 objDoc.CustPayID = FacTipoID.oEntity.CustPayID > 0 ? FacTipoID.oEntity.CustPayID : objDoc.CustomerID;
+                objDoc.PerUtiMin = FacTipoID.oEntity.PerUtiMin;
+                objDoc.PerUtiSug = FacTipoID.oEntity.PerUtiSug;
             }
             else
             {
@@ -551,6 +553,40 @@ namespace AppDRO
                 Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE PUDO CONTROLAR EL GLN", ex);
             }
             return RetVal;
+        }
+        #endregion
+
+        #region dtgDetail_DataGridBeginEdit
+        private void dtgDetail_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                EdlDRO.dgProdPreDetail objDet = (EdlDRO.dgProdPreDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+                objDet.UpdUtiMin(objDoc.PerUtiSug, objDoc.PerUtiMin);
+            }
+            catch { }
+        }
+        #endregion
+
+        #region dtgDetail_DataGridCellValue
+        private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            //HABILITAR EN LA INSTALACION DEFINITIVA
+            //try
+            //{
+            //    string MsgValid = "";
+            //    EdlDRO.dgProdPreDetail objDet = (EdlDRO.dgProdPreDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            //    if (objDet.ProductID > 0 && objDet.PriceUnix < objDet.PriceMinUnix)
+            //    {
+            //        MsgValid = "EL PRECIO FINAL DE ESTE PRODUCTO ES INFERIOR AL MINIMO PERMITIDO" +
+            //            Environment.NewLine + "PRECIO MINIMO: " + objDet.PriceMinUnix.ToString();
+            //        Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgValid);
+            //    }
+            //}
+            //catch (Exception exCmd)
+            //{
+            //    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            //}
         }
         #endregion
         public override void Debug()
