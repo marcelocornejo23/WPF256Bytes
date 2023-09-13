@@ -13,6 +13,9 @@ using System.Windows.Input;
 
 namespace AppDRO
 {
+    /// <summary>
+    /// /////////////CORREGIR PERUTISUG PARA QUE NO AFECTE LA LISTA
+    /// </summary>
     public class dgCboProductsTen : Wpf256.CustomControls.dgComboVar
     {
         EdlDRO.cmDroDocs objDoc;
@@ -90,10 +93,11 @@ namespace AppDRO
                         case "PV":
                             bool PBase = false;
                             EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
+                            decimal PerUtiSug = objSal.DocID > 0 ? objSal.PerUtiSug : 0;
                             BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                             oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, 
-                                PBase, objSal.PerUtiSug,
+                                PBase, PerUtiSug,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
                     }
@@ -432,11 +436,12 @@ namespace AppDRO
                         case "PR":
                         case "PV":
                             bool PBase = false;
+                            decimal PerUtiSug = 0;//objSal.PerUtiSug
                             EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                             BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
                             oEntities = oBrlSal.GetProductsInf(objDoc.DocTyp, objDoc.DocID, objSal.CustomerID,
                                 objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, 
-                                PBase, objSal.PerUtiSug,
+                                PBase, PerUtiSug,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
                     }

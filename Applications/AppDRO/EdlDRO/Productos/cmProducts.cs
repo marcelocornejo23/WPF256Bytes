@@ -3145,6 +3145,8 @@ namespace EdlDRO
 
         public void UpdTotUnid()
         {
+            PUtil = EdlDRO.DrogPricesHelper.GetPUtilByPrice(UnitPCost, Price, DecPrice);
+            RaisePropertyChanged("PUtil");
             RaisePropertyChanged("Units");
             RaisePropertyChanged("PriceUnit");
 
