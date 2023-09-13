@@ -382,7 +382,7 @@
                             <DataGridTextColumn Header="O" Width="20" IsReadOnly="True"
                                  Binding="{Binding PriceType}" 
                                  CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                            
-                            <DataGridTextColumn Header="DROGA" Width="100" IsReadOnly="True"
+                            <DataGridTextColumn Header="DROGA" Width="104" IsReadOnly="True"
                                 Binding="{Binding DrugName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding FlagUnd}" 

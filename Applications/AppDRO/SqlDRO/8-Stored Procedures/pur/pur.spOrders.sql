@@ -41,7 +41,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspUpdDocsOrdersDetail]
+Create or Alter Procedure [pur].[uspUpdDocsOrdersDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -82,8 +82,9 @@ Begin
 					Canceled=x.Canceled,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
+						PriceUnit bit,
 						QtySeg int,QtyRep int,IngSeg int,IngRep int,
 						Canceled bit,Note varchar(250)) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
@@ -99,8 +100,9 @@ Begin
 					x.IngSeg,x.IngRep,x.Canceled,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
+						PriceUnit bit,
 						QtySeg int,QtyRep int,IngSeg int,IngRep int,
 						Canceled bit,Note varchar(250)) x
 					Left Outer Join [pur].[OrdersDetail] y On @DocID=y.DocID

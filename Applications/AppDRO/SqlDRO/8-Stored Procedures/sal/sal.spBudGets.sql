@@ -41,7 +41,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspUpdDocsBudGetsDetail]
+Create or Alter  Procedure [sal].[uspUpdDocsBudGetsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -77,8 +77,9 @@ Begin
 					Quantity=x.Quantity,Item=x.Item,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
+						PriceUnit bit,
 						AverageCost money,UnitPCost money,
 						Quantity int,FixPrice bit,
 						Note varchar(250)) x) z
@@ -94,8 +95,9 @@ Begin
 					x.Quantity,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
+						PriceUnit bit,
 						AverageCost money,UnitPCost money,
 						Quantity int,FixPrice bit,Note varchar(250)) x
 					Left Outer Join [sal].[BudGetsDetail] y On @DocID=y.DocID

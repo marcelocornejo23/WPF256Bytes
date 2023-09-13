@@ -39,7 +39,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspUpdDocsQuoteRequestsDetail]
+Create or Alter Procedure [pur].[uspUpdDocsQuoteRequestsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -78,8 +78,8 @@ Begin
 					Canceled=x.Canceled,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
 						QtyOrd int,QtyCot int,PriceUnit bit,
 						Canceled bit,Note varchar(250)) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
@@ -95,8 +95,8 @@ Begin
 					x.Canceled,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
 						QtyOrd int,QtyCot int,PriceUnit bit,
 						Canceled bit,Note varchar(250)) x
 					Left Outer Join [pur].[QuoteRequestsDetail] y On @DocID=y.DocID
@@ -121,6 +121,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [pur].[uspAddDocsQuoteRequests]
 (

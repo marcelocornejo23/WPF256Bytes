@@ -64,7 +64,7 @@
                 <dro:ccCboSFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="165" cntIsReadOnly="True"
+                    valWidth="165" 
                     cntMargin="0,0,0,0" lblWidth="60"
                     RaiseValueChanged="FacTipoID_RaiseValueChanged"     
                     cboIsEnabledDoubleClickClearText="True"

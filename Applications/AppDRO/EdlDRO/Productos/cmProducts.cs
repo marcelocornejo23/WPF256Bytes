@@ -2878,7 +2878,7 @@ namespace EdlDRO
         public decimal UnitPrice
         {
             get { return _unitprice; }
-            set { _unitprice = value; RaisePropertyChanged("UnitPrice");}
+            set { _unitprice = value; RaisePropertyChanged("UnitPrice"); }
         }
         public decimal UnidPrice
         {
@@ -3043,7 +3043,7 @@ namespace EdlDRO
             set
             {
                 _price = value;
-                _disc1 = UnitPrice > 0 ? ((100 * _price / UnitPrice) - 100) * -1 : 0;
+                _disc1 = UnitPrice > 0 ? Math.Round(((100 * _price / UnitPrice) - 100) * -1, 7) : 0;
                 _disc2 = 0;
                 _priceunid = Units > 0 ? Math.Round(_price / Units, DecPrice) : 0;
                 _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;

@@ -1081,6 +1081,9 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSOrderDoc.xaml.cs">
       <DependentUpon>cnTempSOrderDoc.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSTenderDatCopy.xaml.cs">
+      <DependentUpon>cnTempSTenderDatCopy.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSTenderPro.xaml.cs">
       <DependentUpon>cnTempSTenderPro.xaml</DependentUpon>
     </Compile>
@@ -2050,6 +2053,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTempSOrderDoc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSTenderDatCopy.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

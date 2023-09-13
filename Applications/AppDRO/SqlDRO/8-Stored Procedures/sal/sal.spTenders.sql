@@ -106,7 +106,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspUpdDocsTendersDetail]
+Create or Alter Procedure [sal].[uspUpdDocsTendersDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -155,8 +155,8 @@ Begin
 					With (DrugID int,Power varchar(16),
 						DosageID int,MUnitID int,ProductID int,
 						Item int,ItemAlt char(1),ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
 						AverageCost money,UnitPCost money,
 						QtyOrd int,QtyTen int,Units int,
 						PriceUnit bit,FixPrice bit,
@@ -185,8 +185,8 @@ Begin
 					With (DrugID int,Power varchar(16),
 						DosageID int,MUnitID int,ProductID int,
 						Item int,ItemAlt char(1),ExpDate char(4),
-						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						UnitPrice money,DecPrice tinyint,
+						Disc1 decimal(19,7),Disc2 decimal(9,2),
 						AverageCost money,UnitPCost money,
 						Units int,QtyOrd int,QtyTen int,
 						PriceUnit bit,FixPrice bit,
