@@ -400,13 +400,47 @@ namespace AppDRO
         }
         #endregion
 
+        #region SetdViewP
+        public void SetdViewP()
+        {
+            bool docPriceCost = objDoc.PriceCost;
+            bool docPriceUnit = objDoc.PriceUnit;
+            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit)
+            {
+                foreach (DataGridColumn column in dtgViewP.Columns)
+                {
+                    switch (column.Header.ToString())
+                    {
+                        case "PRESENTACION":
+                            column.Width = docPriceCost ? 155 + 10 : 155;
+                            break;
+                        case "DROGA":
+                            column.Width = docPriceCost ? 98 + 45 : 98;
+                            break;
+                        case "PRECIO BASE":
+                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                        case "DCTO":
+                            column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                        case "COSTO BASE":
+                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                        case "UTIL":
+                            column.Visibility = docPriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                    }
+                }
+            }
+        }
+        #endregion
+
         #region SetdViewD
         public void SetdViewD()
         {
             bool docPriceCost = objDoc.PriceCost;
             bool docPriceUnit = objDoc.PriceUnit;
-            int docDecPrice = objDoc.DecPrice;
-            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit || docDecPrice != DecPrice)
+            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit)
             {
                 PriceCost = docPriceCost;
                 PriceUnit = docPriceUnit;
@@ -415,12 +449,12 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = docPriceCost ? 180 - 15 : 155 - 15;
+                            column.Width = docPriceCost ? 136 + 20 : 136;
                             break;
                         case "DROGA":
-                            column.Width = docPriceCost ? 176 - 20 : 156 - 20;
+                            column.Width = docPriceCost ? 130 + 35 : 130;
                             break;
-                        case "PRECIO PUBLICO":
+                        case "PRECIO BASE":
                             column.Visibility = !docPriceCost ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
@@ -435,41 +469,6 @@ namespace AppDRO
                     }
                 }
             }
-
-            bool disc1 = true;
-            foreach (DataGridColumn column in dtgViewD.Columns)
-            {
-                objDoc.DruPrice = true;
-                switch (column.Header.ToString())
-                {
-                    case "PRODUCTO":
-                        column.IsReadOnly = !objDoc.DruPrice;
-                        break;
-                    case "PRECIO PUBLICO":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPBase : true;
-                        break;
-                    case "DCTO":
-                        if (disc1)
-                            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc1 : true;
-                        else
-                            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc2 : true;
-                        disc1 = false;
-                        break;
-                    case "COSTO BASE":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPCost : true;
-                        break;
-                    case "UTIL":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPUtil : true;
-                        break;
-                    case "PRECIO FINAL":
-                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
-                        break;
-                        //case "CANTIDAD":
-                        //    column.IsReadOnly = objDoc.QtyFracc == 3 & objDoc.PriceUnit ? false : true;
-                        //    break;
-                }
-            }
-            dtgViewD.GetFirstColumnEditable();
         }
         #endregion
 

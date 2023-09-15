@@ -1142,7 +1142,7 @@
                                 Template="{StaticResource ComboBoxTextBox}"
                                 HorizontalAlignment="Stretch" 
                                 VerticalAlignment="Center"  
-                                Focusable="True" 
+                                Focusable="True" CharacterCasing="Upper"
                                 SelectionBrush="Transparent"
                                 Background="Transparent"
                                 Foreground="{DynamicResource ControlForegroundBrush}"

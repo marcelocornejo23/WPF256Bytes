@@ -44,11 +44,21 @@
             valBinding="true" valWidth="200"  
             cntMargin="0,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="2" x:Name="PriceUnit" 
+        <!--<cc:ccLblCheckBox Grid.Row="2" x:Name="PriceUnit" 
             Key="Cotizacion por Unidad" lblWidth="125"
             valBinding="True" cntMargin="240,0,10,0"  
             ValueChanged="ParametersValueChanged"
+            Style="{DynamicResource LblCheckBoxStyle}"/>-->
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="PriceCost" 
+            Key="Cotizacion por Costo" lblWidth="125"
+            valBinding="True" cntMargin="5,0,10,0"  
+            ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="PriceUnit" 
+            Key="Cotizacion por Unidad" lblWidth="125"
+            valBinding="True" cntMargin="240,0,10,0"  
+            ValueChanged="ParametersValueChanged"
+            Style="{DynamicResource LblCheckBoxStyle}"/>        
         <cc:ccLblCheckBox Grid.Row="4" x:Name="FinPrice" 
             Key="Precio Final:" lblWidth="100"
             valBinding="True" cntMargin="30,0,0,0"  

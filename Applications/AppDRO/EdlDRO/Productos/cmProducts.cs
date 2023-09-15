@@ -3020,8 +3020,15 @@ namespace EdlDRO
             {
                 _putil = value;
                 RaisePropertyChanged("PUtil");
+                Price = Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PUtil, DecPrice);
+                PriceUnid= Units > 0 ? Math.Round(Price / Units, DecPrice) : 0;
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("PriceUnix");
+                _disc1 = UnitPrice > 0 ? Math.Round(((100 * Price / UnitPrice) - 100) * -1, 7) : 0;
+                _disc2 = 0;
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("Disc2");
                 UpdTotPrice();
             }
         }
