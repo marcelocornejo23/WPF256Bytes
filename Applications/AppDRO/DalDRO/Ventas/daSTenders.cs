@@ -191,5 +191,50 @@ namespace DalDRO.Ventas
             return dt;
         }
         #endregion
+
+        #region GetPliego
+        public DataTable GetPliego(string XmlPath, string XmlEntity,
+            string XmlPathPliego, string XmlPathDetail, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetDocsTenderPliego]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
+                oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathPliego", SqlDbType.VarChar).Value = XmlPathPliego;
+                oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
     }
 }

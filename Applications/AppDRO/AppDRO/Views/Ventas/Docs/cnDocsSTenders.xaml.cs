@@ -204,6 +204,54 @@ namespace AppDRO
         }
         #endregion
 
+        #region btnPliego
+        private void btnPliego_Click(object sender, RoutedEventArgs e)
+        {
+            if (objDoc.Pliego.Count > 0)
+            {
+                try
+                {
+                    btnProdPliego.IsEnabled = false;
+                    btnDrogPliego.IsEnabled = false;
+                    dtgViewL.ItemsSource = "";
+                    BrlDRO.Ventas.brDocsTenders oBrl = new BrlDRO.Ventas.brDocsTenders();
+                    int RetVal = oBrl.GetPliego(objDoc, Wpf256.bcApplication._UserLog);
+                    foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail)
+                    {
+                        item.QtyTen = Edl256.Helper.CalculateApproximate(item.QtyOrd, item.Units, true, true);
+                    }
+                    objDoc.UpdTotales();
+                    switch (RetVal)
+                    {
+                        case 0:
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE AGREGARON REMGLONES");
+                            break;
+                        case 1:
+                            Wpf256.CustomControls.TaskDialog.Show("SE AGREGO UN RENGLON");
+                            break;
+                        default:
+                            Wpf256.CustomControls.TaskDialog.Show("SE AGREGARON " + RetVal.ToString().Trim() + " RENGLONES");
+                            break;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally
+                {
+                    dtgViewL.ItemsSource = objDoc.Pliego;
+                    btnProdPliego.IsEnabled = true;
+                    btnDrogPliego.IsEnabled = true;
+                }
+            }
+            else
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("TODAVIA NO SE HA CARGADO NINGUN RENGLON");
+            }
+        }
+        #endregion
+
         #region ItemDetail
         public override void ItemDetailShow()
         {

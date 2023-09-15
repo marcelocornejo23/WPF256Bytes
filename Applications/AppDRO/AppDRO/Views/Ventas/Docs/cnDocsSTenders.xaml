@@ -274,8 +274,8 @@
                         cntViewDef="stkViewP"/>
                     <cc:ccButton Grid.Row="1" x:Name="btnProducts"
                         Content="PRODUCTOS" Click="btnProducts_Click"
-                        Width="90" Margin="560,2,0,0" 
-                        Height="25" HorizontalContentAlignment="Center"
+                        Width="90" Margin="560,0,0,0" 
+                        Height="22" HorizontalContentAlignment="Center"
                         Style="{DynamicResource ButtonStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyPli" 
                         valWidth="70" cntMargin="754,0,0,0" valBinding="True"
@@ -547,12 +547,17 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
                         cntViewDef="stkViewP"/>
+                    <cc:ccButton Grid.Row="1" x:Name="btnProdPliego"
+                        Content="PLIEGO" Click="btnPliego_Click"
+                        Width="85" Margin="785,-2,0,0" 
+                        Height="22" HorizontalContentAlignment="Center"
+                        Style="{DynamicResource ButtonStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
-                        valWidth="55" cntMargin="833,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="732,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
-                        valWidth="100" cntMargin="888,0,0,0" valBinding="True"
+                        valWidth="90" cntMargin="788,0,0,0" valBinding="True"
                         txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyTen" 
@@ -841,12 +846,17 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewD" Grid.Row="1"
                         cntViewDef="stkViewP"/>
+                    <cc:ccButton Grid.Row="1" x:Name="btnDrogPliego"
+                        Content="PLIEGO" Click="btnPliego_Click"
+                        Width="85" Margin="785,-2,0,0" 
+                        Height="22" HorizontalContentAlignment="Center"
+                        Style="{DynamicResource ButtonStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
-                        valWidth="55" cntMargin="833,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="406,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumTotOrd" 
-                        valWidth="100" cntMargin="888,0,0,0" valBinding="True"
+                        valWidth="90" cntMargin="788,0,0,0" valBinding="True"
                         txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyTen" 
