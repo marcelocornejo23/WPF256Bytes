@@ -100,7 +100,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [acc].[uspRepRetencionesActivo]
 GO
 
-Create Procedure [acc].[uspRepRetencionesPasivo]
+Create or Alter Procedure [acc].[uspRepRetencionesPasivo]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@ProvinceID int,@UserLog varchar(20)
@@ -108,12 +108,15 @@ Create Procedure [acc].[uspRepRetencionesPasivo]
 As
 Begin
 	Begin Try
-		Select Doc=c.DocTyp,c.DocLet,c.DocPto,c.DocNum,Cuit=isnull(d.Cuit,''),
+		Select Doc=c.DocTyp,c.DocLet,
+			DocPto=case when e.ProvCode='MI' then 0 else c.DocPto end,
+			DocNum=case when e.ProvCode='MI' then 0 else c.DocNum end,
+			Cuit=isnull(d.Cuit,''),
 			c.DocDate,RegDate=c.DocDate,a.AmountGrav,a.Tasa,a.AmountTax,e.AfipCode,
 			d.IvaID,d.IngBTypeID,d.IngBInsc,
 			Frecuencia=z.FreRetPas,Aplicativo=z.AppRetPas,
-			CerPto=case when e.ProvCode='MI' then 0 else isnull(f.DocPto,0) end,
-			CerNum=case when e.ProvCode='MI' then 0 else isnull(f.DocNum,0) end,
+			CerPto=isnull(f.DocPto,0),
+			CerNum=isnull(f.DocNum,0),
 			CodRegRet=z.CodRegRet,CodOpeRet=z.CodOpeRet
 		From [acc].[TaxBook] a
 		Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
