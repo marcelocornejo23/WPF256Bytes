@@ -946,7 +946,8 @@ namespace AppDRO
                         ValStr2 = oEntity.AMethName,
                         ValInt3 = oEntity.MUnitID,
                         ValStr3 = oEntity.MUnitName,
-                        ValStr4 = oEntity.Power
+                        ValStr4 = oEntity.Power,
+                        ValStr5 = oEntity.DosageComp,
                     });
                 }
             }
@@ -972,6 +973,7 @@ namespace AppDRO
                 obj.DosageName = oEntity.ValStr1;
                 obj.MUnitID = oEntity.ValInt3;
                 obj.MUnitName = oEntity.ValStr3;
+                obj.DosageComp = oEntity.ValStr5;
                 RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
             }
             catch { }

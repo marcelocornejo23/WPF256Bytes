@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -555,6 +556,37 @@ namespace EdlDRO.Ventas
             }
             return retval;
         }
+        #endregion
+
+        #region ProdToPliego
+        public void ProdToPliego()
+        {
+            foreach (dgTenderDetail item in Detail)
+            {
+                bool isfound = false;
+                foreach (dgTenderPliego itep in Pliego.Where(x=>x.DrugID==item.DrugID & x.Power==item.Power &
+                    x.MUnitID==item.MUnitID & x.DosageComp==item.DosageComp))
+                {
+                    isfound = true;
+                }
+                if(!isfound)
+                {
+                    Pliego.Add(new dgTenderPliego() { Item=item.Item,
+                        DrugID=item.DrugID,
+                        DrugName=item.DrugName,
+                        Power=item.Power,
+                        DosageID=item.DosageID,
+                        DosageName=item.DosageName, 
+                        DosageComp=item.DosageComp, 
+                        DosageUnit=item.DosageUnit,
+                        MUnitID=item.MUnitID,   
+                        MUnitName=item.MUnitName,   
+                        QtyOrd=item.QtyOrd
+                    });
+                }
+            }
+        }
+
         #endregion
     }
     #endregion

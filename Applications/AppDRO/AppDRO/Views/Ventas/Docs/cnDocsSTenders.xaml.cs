@@ -207,20 +207,16 @@ namespace AppDRO
         #region btnPliego
         private void btnPliego_Click(object sender, RoutedEventArgs e)
         {
-            if (objDoc.Pliego.Count > 0)
+            if (objDoc.Detail.Count > 0)
             {
                 try
                 {
                     btnProdPliego.IsEnabled = false;
                     btnDrogPliego.IsEnabled = false;
                     dtgViewL.ItemsSource = "";
-                    BrlDRO.Ventas.brDocsTenders oBrl = new BrlDRO.Ventas.brDocsTenders();
-                    int RetVal = oBrl.GetPliego(objDoc, Wpf256.bcApplication._UserLog);
-                    foreach (EdlDRO.Ventas.dgTenderDetail item in objDoc.Detail)
-                    {
-                        item.QtyTen = Edl256.Helper.CalculateApproximate(item.QtyOrd, item.Units, true, true);
-                    }
-                    objDoc.UpdTotales();
+                    int Total=objDoc.Pliego.Count;
+                    objDoc.ProdToPliego();
+                    int RetVal = objDoc.Pliego.Count - Total;
                     switch (RetVal)
                     {
                         case 0:
@@ -855,10 +851,10 @@ namespace AppDRO
         {
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            SetParameters();
-        }
+        //private void Button_Click(object sender, RoutedEventArgs e)
+        //{
+        //    SetParameters();
+        //}
     }
 
     #region dgItemsRowValidationRule

@@ -181,6 +181,9 @@ Begin
 				Where (@SearchText='' 
 					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
 					and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+					and a.ProductID in (Select b.ProductID From [sal].[Invoices] a 
+						Left Outer Join [sal].[InvDesProds] b On a.DocID=b.DocID
+						Where a.DocDate>'20220101')
 		Else
 			Select a.ProductID,a.Name,Detail='',
 				a.LaboratoryID,LaboratoryName=isnull(b.name,''),

@@ -160,7 +160,7 @@
                     cntTabOrder="7" valBinding="True" 
                     valWidth="300" txtHeight="25"   
                     Style="{DynamicResource genNoteStyle}"/>
-                <Button Click="Button_Click" Grid.Row="2" Width="20" Height="25" Margin="345,-5,0,0"/>
+                <!--<Button Click="Button_Click" Grid.Row="2" Width="20" Height="25" Margin="345,-5,0,0"/>-->
                 <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
