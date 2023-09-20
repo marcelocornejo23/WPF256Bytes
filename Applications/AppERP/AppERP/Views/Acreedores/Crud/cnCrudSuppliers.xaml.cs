@@ -45,6 +45,13 @@ namespace AppERP
             dtgNotifications.ItemsSource = objDat.Notifications;
         }
 
+        #region SetQuery    /*si la busqueda tiene id active null/
+        public override void SetQuery()
+        {
+            objDat.Active = objDat.SupplierID != 0 ? null : objDat.Active;
+        }
+        #endregion
+
         #region ItemDetails
         public override void ItemDetailClear()
         {

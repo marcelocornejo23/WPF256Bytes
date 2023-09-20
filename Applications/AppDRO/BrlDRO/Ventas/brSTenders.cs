@@ -258,13 +258,22 @@ namespace BrlDRO.Ventas
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     //oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
-                    oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
-                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
-                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
-                    oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
-                    oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
+
+                    oEntity.QtySRes = Bdl256.fnHelper.ConvertToInt32(dr["QtySRes"]);
+                    oEntity.QtySSeg = Bdl256.fnHelper.ConvertToInt32(dr["QtySSeg"]);
+                    oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
+
+                    oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                    oEntity.CostType = dr["CostType"].ToString().Trim();
+                    oEntity.PriceType = dr["PriceType"].ToString().Trim();
+                    oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                    oEntity.UnitPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
+                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                    oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
+                    oEntity.UnitPCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["UnitPCostDate"]);
 
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();

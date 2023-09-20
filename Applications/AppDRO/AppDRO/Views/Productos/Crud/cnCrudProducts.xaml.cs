@@ -44,6 +44,13 @@ namespace AppDRO
             Loaded += OnLoaded;
         }
 
+        #region SetQuery    /*si la busqueda tiene id active null/
+        public override void SetQuery()
+        {
+            objDat.Active = objDat.ProductID != 0 ? null : objDat.Active;
+        }
+        #endregion
+
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {

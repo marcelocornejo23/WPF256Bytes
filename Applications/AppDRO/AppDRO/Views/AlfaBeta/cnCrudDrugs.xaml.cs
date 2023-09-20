@@ -17,6 +17,7 @@ namespace AppDRO
 {
     public partial class cnCrudDrugs : Wpf256.cnCRUD
     {
+        private EdlDRO.AlfaBeta.cmDrug objDat;
         public cnCrudDrugs()
         {
             EdlDRO.AlfaBeta.cmDrug def = new EdlDRO.AlfaBeta.cmDrug();
@@ -27,6 +28,13 @@ namespace AppDRO
             _oBrl = new BrlDRO.AlfaBeta.brCrudDrugs();
             InitializeComponent();
         }
+
+        #region SetQuery 
+        public override void SetQuery()
+        {
+            objDat.Active = objDat.DrugID != 0 ? null : objDat.Active;
+        }
+        #endregion
     }
 }
 

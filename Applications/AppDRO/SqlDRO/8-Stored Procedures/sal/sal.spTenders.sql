@@ -1,12 +1,4 @@
-﻿Create or Alter View [pro].[vDosageCompForms]
-As
-	Select DosageID1=a.DosageID,DosageID2=c.DosageID
-	From [pro].[DosageCompForms] a
-	Left Outer Join [pro].[DosageComps] b On a.DosageCompID=b.DosageCompID
-	Left Outer Join [pro].[DosageCompForms] c On b.DosageCompID=c.DosageCompID
-GO
-
-Create Or Alter Procedure [sal].[uspGetDocsTenderProduct]
+﻿Create or Alter Procedure [sal].[uspGetDocsTenderProduct]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathPliego varchar(100),@XmlPathDetail varchar(100),
@@ -42,13 +34,11 @@ Begin
 					DecPrice int,QtyOrd int) x
 				Left Outer Join [pro].[vProductsInf] y On x.DrugID=y.DrugID
 					and x.Power=y.Power and x.MUnitID=y.MUnitID
-					and x.DosageID in (Select DosageID2
-						From [pro].[vDosageCompForms]
-						Where x.DosageID=DosageID1)
+					and x.DosageComp=y.DosageComp
 				Left Outer Join OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (ProductID int) z On y.ProductID=z.ProductID
 				Where z.ProductID is null 
-					and y.Active=1 and y.Discontinued=0 and y.LastCost>0
+					and y.Active=1 and y.Discontinued=0 and y.ReplCost>0
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 	End Try

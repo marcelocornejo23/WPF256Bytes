@@ -31,6 +31,13 @@ namespace AppDRO
             dtgParent.ItemsSource = objDat.PriceList;
         }
 
+        #region SetQuery 
+        public override void SetQuery()
+        {
+            objDat.Active = objDat.LaboratoryID != 0 ? null : objDat.Active;
+        }
+        #endregion
+
         #region ItemDetails
         public override void ItemDetailShow()
         {
