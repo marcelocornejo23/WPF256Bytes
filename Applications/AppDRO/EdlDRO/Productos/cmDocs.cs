@@ -24,6 +24,7 @@ namespace EdlDRO
         private int _minexpmonth = 3;
         private int _maxexpmonth = 12;
         private bool _priceunit;
+        private bool _pricecost;
         public int StockID
         {
             get { return _stockid; }
@@ -50,6 +51,12 @@ namespace EdlDRO
         {
             get { return _priceunit; }
             set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool PriceCost
+        {
+            get { return _pricecost; }
+            set { _pricecost = value; RaisePropertyChanged("PriceCost"); }
         }
     }
 }

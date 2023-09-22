@@ -176,6 +176,12 @@
                             cntIsRequired="True" 
                             cntMargin="0,0,0,0" 
                             Style="{DynamicResource genPriorityStyle}"/>
+                        <cc:ccLblCheckBox Grid.Row="0" x:Name="PriceCost" 
+                            Key="CxC" lblWidth="20"
+                            ToolTip="Cotizacion por Costo"
+                            valBinding="True" cntMargin="130,0,0,0"  
+                            ValueChanged="ParametersValueChanged"
+                            Style="{DynamicResource LblCheckBoxStyle}"/>                        
                         <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
                             Key="Stock:" lblWidth="55" cntIsEnabled="False"
                             valBinding="true" cntMargin="0,0,10,0"

@@ -22,9 +22,9 @@ namespace AppDRO
     public partial class cnDocsSTenders : Wpf256.cnDocs
     {
         private EdlDRO.Ventas.cmDocTender objDoc;
-        private bool PriceUnit = false;
-        private bool PriceCost = false;
-        private int DecPrice = 2;
+        private bool _PriceUnit = false;
+        private bool _PriceCost = false;
+        private int _DecPrice = 2;
         public cnDocsSTenders()
         {
             _IsCnDocs = true;
@@ -73,9 +73,9 @@ namespace AppDRO
         public override void SetParameters()
         {
             SetdViewD();
-            PriceCost = objDoc.PriceCost;
-            PriceUnit = objDoc.PriceUnit;
-            DecPrice = objDoc.DecPrice;
+            _PriceCost = objDoc.PriceCost;
+            _PriceUnit = objDoc.PriceUnit;
+            _DecPrice = objDoc.DecPrice;
         }
         #endregion
 
@@ -444,12 +444,20 @@ namespace AppDRO
         }
         #endregion
 
+        #region ParametersValueChanged
+        private void ParametersValueChanged(object sender, RoutedEventArgs e)
+        {
+            SetdViewP();
+            SetdViewD();
+        }
+        #endregion
+
         #region SetdViewP
         public void SetdViewP()
         {
             bool docPriceCost = objDoc.PriceCost;
             bool docPriceUnit = objDoc.PriceUnit;
-            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit)
+            if (docPriceCost != _PriceCost || docPriceUnit != _PriceUnit)
             {
                 foreach (DataGridColumn column in dtgViewP.Columns)
                 {
@@ -484,10 +492,10 @@ namespace AppDRO
         {
             bool docPriceCost = objDoc.PriceCost;
             bool docPriceUnit = objDoc.PriceUnit;
-            if (docPriceCost != PriceCost || docPriceUnit != PriceUnit)
+            if (docPriceCost != _PriceCost || docPriceUnit != _PriceUnit)
             {
-                PriceCost = docPriceCost;
-                PriceUnit = docPriceUnit;
+                _PriceCost = docPriceCost;
+                _PriceUnit = docPriceUnit;
                 foreach (DataGridColumn column in dtgViewD.Columns)
                 {
                     switch (column.Header.ToString())

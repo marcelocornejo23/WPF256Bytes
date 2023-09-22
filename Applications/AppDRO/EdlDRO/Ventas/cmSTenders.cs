@@ -34,7 +34,6 @@ namespace EdlDRO.Ventas
         private string _notefooter;
         private string _notedispatch;
         private string _noteinvoice;
-        private bool _pricecost;
         private bool _priceqped;
         private bool _finprice;
         private bool _rowautomatic;
@@ -126,13 +125,6 @@ namespace EdlDRO.Ventas
         {
             get { return _noteinvoice; }
             set { _noteinvoice = value; RaisePropertyChanged("NoteInvoice"); }
-        }
-
-        [Edl256.Help(HelpText = "NotQuery")]
-        public bool PriceCost
-        {
-            get { return _pricecost; }
-            set { _pricecost = value; RaisePropertyChanged("PriceCost"); }
         }
 
         [Edl256.Help(HelpText = "NotQuery")]

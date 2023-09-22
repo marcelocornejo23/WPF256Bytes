@@ -29,6 +29,7 @@ namespace AppDRO
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
         private List<EdlDRO.enTemplate> _Templates = new List<EdlDRO.enTemplate>();
         private bool SelItem;
+        private bool _PriceCost;
         public cnDocsSOrders()
         {
             _IsCnDocs = true;
@@ -587,6 +588,40 @@ namespace AppDRO
             //{
             //    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
             //}
+        }
+        #endregion
+
+        #region ParametersValueChanged
+        private void ParametersValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (objDoc.PriceCost != _PriceCost)
+            {
+                _PriceCost = objDoc.PriceCost;
+                foreach (DataGridColumn column in dtgDetail.Columns)
+                {
+                    switch (column.Header.ToString())
+                    {
+                        case "PRODUCTO":
+                            column.Width = objDoc.PriceCost ? 240 + 10 : 240;
+                            break;
+                        case "PRESENTACION":
+                            column.Width = objDoc.PriceCost ? 225 + 45 : 225;
+                            break;
+                        case "PRECIO BASE":
+                            column.Visibility = !objDoc.PriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                        case "DCTO":
+                            column.Visibility = !objDoc.PriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                        case "COSTO BASE":
+                            column.Visibility = objDoc.PriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                        case "UTIL":
+                            column.Visibility = objDoc.PriceCost ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                    }
+                }
+            }
         }
         #endregion
         public override void Debug()

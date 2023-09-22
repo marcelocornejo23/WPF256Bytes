@@ -49,11 +49,11 @@
             valBinding="True" cntMargin="240,0,10,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>-->
-        <cc:ccLblCheckBox Grid.Row="3" x:Name="PriceCost" 
+        <!--<cc:ccLblCheckBox Grid.Row="3" x:Name="PriceCost" 
             Key="Cotizacion por Costo" lblWidth="125"
             valBinding="True" cntMargin="5,0,10,0"  
             ValueChanged="ParametersValueChanged"
-            Style="{DynamicResource LblCheckBoxStyle}"/>
+            Style="{DynamicResource LblCheckBoxStyle}"/>-->
         <cc:ccLblCheckBox Grid.Row="3" x:Name="PriceUnit" 
             Key="Cotizacion por Unidad" lblWidth="125"
             valBinding="True" cntMargin="240,0,10,0"  
