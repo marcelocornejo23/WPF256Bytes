@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BrlDRO.Ventas
+{
+    public class brPricesFiles
+    {
+        #region GetPricesListProd
+        public void GetPricesListProd(string FileTypeName, List<EdlDRO.Ventas.cmPricesListProd> oCollection, string UserLog)
+        {
+            DalDRO.Ventas.daPricesFiles oDal = new DalDRO.Ventas.daPricesFiles();
+            try
+            {
+                DataTable dt = oDal.GetPricesListProd(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Ventas.cmPricesListProd oEntity = new EdlDRO.Ventas.cmPricesListProd();
+                    oEntity.FileTypeName = FileTypeName;
+                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.ProdClipID = Bdl256.fnHelper.ConvertToInt32(dr["ProdClipID"]);
+                    oEntity.ProdClipName = dr["ProdClipName"].ToString().Trim();
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
+                    oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
+                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetPricesListCust
+        public void GetPricesListCust(string FileTypeName, List<EdlDRO.Ventas.cmPricesListCust> oCollection, string UserLog)
+        {
+            DalDRO.Ventas.daPricesFiles oDal = new DalDRO.Ventas.daPricesFiles();
+            try
+            {
+                DataTable dt = oDal.GetPricesListCust(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Ventas.cmPricesListCust oEntity = new EdlDRO.Ventas.cmPricesListCust();
+                    oEntity.FileTypeName = FileTypeName;
+                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+    }
+}

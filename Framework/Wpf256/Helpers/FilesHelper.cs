@@ -489,9 +489,15 @@ namespace Wpf256
                                 case "C":
                                     if (ColumnValue.Contains(",") || Precision > 0)
                                     {
-                                        if (!ColumnValue.Contains(","))
-                                            ColumnValue = ColumnValue + "," + BaseHelper.StrZero(0, Precision);
+                                        int ComaPos = ColumnValue.IndexOf(",");
+                                        if (ComaPos == -1)
+                                        {
+                                            ColumnValue += "," + BaseHelper.StrZero(0, Precision);
+                                        }
                                         int partent = Convert.ToInt32(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
+                                        int PreciMin = ColumnValue.Length - ColumnValue.IndexOf(",") - 1;
+                                        if (Precision > PreciMin)
+                                            ColumnValue += BaseHelper.StrZero(0, Precision - PreciMin);
                                         int partdec = Convert.ToInt32(ColumnValue.Substring(ColumnValue.IndexOf(",") + 1, Precision));
                                         string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - DecimalSeparator.Length - 1) :
                                             BaseHelper.StrZero(partent, MaxLength - Precision - DecimalSeparator.Length);

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsPricesFiles" targetNamespace="http://tempuri.org/dsPricesFiles.xsd" xmlns:mstns="http://tempuri.org/dsPricesFiles.xsd" xmlns="http://tempuri.org/dsPricesFiles.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsPricesFiles" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="dsPricesFiles" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsPricesFiles">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PricesProd" msprop:Generator_RowClassName="PricesProdRow" msprop:Generator_RowEvHandlerName="PricesProdRowChangeEventHandler" msprop:Generator_RowDeletedName="PricesProdRowDeleted" msprop:Generator_RowDeletingName="PricesProdRowDeleting" msprop:Generator_RowEvArgName="PricesProdRowChangeEvent" msprop:Generator_TablePropName="PricesProd" msprop:Generator_RowChangedName="PricesProdRowChanged" msprop:Generator_UserTableName="PricesProd" msprop:Generator_RowChangingName="PricesProdRowChanging" msprop:Generator_TableClassName="PricesProdDataTable" msprop:Generator_TableVarName="tablePricesProd">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PListID" msprop:Generator_UserColumnName="PListID" msprop:Generator_ColumnPropNameInTable="PListIDColumn" msprop:Generator_ColumnPropNameInRow="PListID" msprop:Generator_ColumnVarNameInTable="columnPListID" type="xs:int" minOccurs="0" />
+              <xs:element name="ProductID" msprop:Generator_UserColumnName="ProductID" msprop:Generator_ColumnPropNameInTable="ProductIDColumn" msprop:Generator_ColumnPropNameInRow="ProductID" msprop:Generator_ColumnVarNameInTable="columnProductID" type="xs:int" minOccurs="0" />
+              <xs:element name="ProductName" msprop:Generator_UserColumnName="ProductName" msprop:Generator_ColumnPropNameInTable="ProductNameColumn" msprop:Generator_ColumnPropNameInRow="ProductName" msprop:Generator_ColumnVarNameInTable="columnProductName" type="xs:string" minOccurs="0" />
+              <xs:element name="Detail" msprop:Generator_UserColumnName="Detail" msprop:Generator_ColumnPropNameInTable="DetailColumn" msprop:Generator_ColumnPropNameInRow="Detail" msprop:Generator_ColumnVarNameInTable="columnDetail" type="xs:string" minOccurs="0" />
+              <xs:element name="ProdClipID" msprop:Generator_UserColumnName="ProdClipID" msprop:Generator_ColumnPropNameInTable="ProdClipIDColumn" msprop:Generator_ColumnPropNameInRow="ProdClipID" msprop:Generator_ColumnVarNameInTable="columnProdClipID" type="xs:int" minOccurs="0" />
+              <xs:element name="ProdClipName" msprop:Generator_UserColumnName="ProdClipName" msprop:Generator_ColumnPropNameInTable="ProdClipNameColumn" msprop:Generator_ColumnPropNameInRow="ProdClipName" msprop:Generator_ColumnVarNameInTable="columnProdClipName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Units" msprop:Generator_UserColumnName="Units" msprop:Generator_ColumnPropNameInTable="UnitsColumn" msprop:Generator_ColumnPropNameInRow="Units" msprop:Generator_ColumnVarNameInTable="columnUnits" type="xs:int" minOccurs="0" />
+              <xs:element name="UnitPrice" msprop:Generator_UserColumnName="UnitPrice" msprop:Generator_ColumnPropNameInTable="UnitPriceColumn" msprop:Generator_ColumnPropNameInRow="UnitPrice" msprop:Generator_ColumnVarNameInTable="columnUnitPrice" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ReplCost" msprop:Generator_UserColumnName="ReplCost" msprop:Generator_ColumnPropNameInTable="ReplCostColumn" msprop:Generator_ColumnPropNameInRow="ReplCost" msprop:Generator_ColumnVarNameInTable="columnReplCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PAdjPrec" msprop:Generator_UserColumnName="PAdjPrec" msprop:Generator_ColumnPropNameInTable="PAdjPrecColumn" msprop:Generator_ColumnPropNameInRow="PAdjPrec" msprop:Generator_ColumnVarNameInTable="columnPAdjPrec" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Disc1" msprop:Generator_UserColumnName="Disc1" msprop:Generator_ColumnPropNameInTable="Disc1Column" msprop:Generator_ColumnPropNameInRow="Disc1" msprop:Generator_ColumnVarNameInTable="columnDisc1" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Disc2" msprop:Generator_UserColumnName="Disc2" msprop:Generator_ColumnPropNameInTable="Disc2Column" msprop:Generator_ColumnPropNameInRow="Disc2" msprop:Generator_ColumnVarNameInTable="columnDisc2" type="xs:decimal" minOccurs="0" />
+              <xs:element name="Price" msprop:Generator_UserColumnName="Price" msprop:Generator_ColumnPropNameInTable="PriceColumn" msprop:Generator_ColumnPropNameInRow="Price" msprop:Generator_ColumnVarNameInTable="columnPrice" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PriceUnid" msprop:Generator_UserColumnName="PriceUnid" msprop:Generator_ColumnPropNameInTable="PriceUnidColumn" msprop:Generator_ColumnPropNameInRow="PriceUnid" msprop:Generator_ColumnVarNameInTable="columnPriceUnid" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PUtiCost" msprop:Generator_UserColumnName="PUtiCost" msprop:Generator_ColumnPropNameInTable="PUtiCostColumn" msprop:Generator_ColumnPropNameInRow="PUtiCost" msprop:Generator_ColumnVarNameInTable="columnPUtiCost" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="PricesCust" msprop:Generator_RowClassName="PricesCustRow" msprop:Generator_RowEvHandlerName="PricesCustRowChangeEventHandler" msprop:Generator_RowDeletedName="PricesCustRowDeleted" msprop:Generator_RowDeletingName="PricesCustRowDeleting" msprop:Generator_RowEvArgName="PricesCustRowChangeEvent" msprop:Generator_TablePropName="PricesCust" msprop:Generator_RowChangedName="PricesCustRowChanged" msprop:Generator_UserTableName="PricesCust" msprop:Generator_RowChangingName="PricesCustRowChanging" msprop:Generator_TableClassName="PricesCustDataTable" msprop:Generator_TableVarName="tablePricesCust">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PListID" msprop:Generator_UserColumnName="PListID" msprop:Generator_ColumnPropNameInTable="PListIDColumn" msprop:Generator_ColumnPropNameInRow="PListID" msprop:Generator_ColumnVarNameInTable="columnPListID" type="xs:int" minOccurs="0" />
+              <xs:element name="CustomerID" msprop:Generator_UserColumnName="CustomerID" msprop:Generator_ColumnPropNameInTable="CustomerIDColumn" msprop:Generator_ColumnPropNameInRow="CustomerID" msprop:Generator_ColumnVarNameInTable="columnCustomerID" type="xs:int" minOccurs="0" />
+              <xs:element name="CustomerName" msprop:Generator_UserColumnName="CustomerName" msprop:Generator_ColumnPropNameInTable="CustomerNameColumn" msprop:Generator_ColumnPropNameInRow="CustomerName" msprop:Generator_ColumnVarNameInTable="columnCustomerName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="50" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

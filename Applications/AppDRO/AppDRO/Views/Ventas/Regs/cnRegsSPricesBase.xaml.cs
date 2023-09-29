@@ -225,6 +225,16 @@ namespace AppDRO
                                     objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
                                     objCurr.L1Disc2 = 0;
                                 }
+                                else
+                                {
+                                    if (objPrev.L1UtiPrice != objCurr.L1UtiPrice)
+                                    {
+                                        objCurr.L1Price = objCurr.L1Cost + Math.Round(objCurr.L1Cost * objCurr.L1UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
+                                        objCurr.L1Disc2 = 0;
+                                        objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
+                                    }
+                                }
                             }
                         }
                     }

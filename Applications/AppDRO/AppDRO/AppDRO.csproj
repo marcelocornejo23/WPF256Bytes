@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>686</ApplicationRevision>
+    <ApplicationRevision>688</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -461,6 +461,14 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>dsComFactura.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Ventas\dsPricesFiles.cs">
+      <DependentUpon>dsPricesFiles.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Ventas\dsPricesFiles.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsPricesFiles.xsd</DependentUpon>
     </Compile>
     <Compile Include="Reports\Ventas\dsRepVentas.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -1173,6 +1181,9 @@
     </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSOrderTod.xaml.cs">
       <DependentUpon>cnTempSOrderTod.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Proc\cnProcSPricesFiles.xaml.cs">
+      <DependentUpon>cnProcSPricesFiles.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Regs\cnRegsSPricesBids.xaml.cs">
       <DependentUpon>cnRegsSPricesBids.xaml</DependentUpon>
@@ -2180,6 +2191,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Ventas\Proc\cnProcSPricesFiles.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Regs\cnRegsSPricesBids.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -2538,6 +2553,17 @@
     </None>
     <None Include="Reports\Deudores\dsComFactura.xss">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Ventas\dsPricesFiles.xsc">
+      <DependentUpon>dsPricesFiles.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Ventas\dsPricesFiles.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsPricesFiles.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Ventas\dsPricesFiles.xss">
+      <DependentUpon>dsPricesFiles.xsd</DependentUpon>
     </None>
     <None Include="Reports\Ventas\dsRepVentas.xsc">
       <DependentUpon>dsRepVentas.xsd</DependentUpon>

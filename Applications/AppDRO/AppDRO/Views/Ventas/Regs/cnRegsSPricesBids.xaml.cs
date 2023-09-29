@@ -207,30 +207,40 @@ namespace AppDRO
                     }
                     else
                     {
-                        if (objPrev.L1Disc1 != objCurr.L1Disc1 || objPrev.L1Disc2 != objCurr.L1Disc2)
+                        if (objPrev.L3Disc1 != objCurr.L3Disc1 || objPrev.L3Disc2 != objCurr.L3Disc2)
                         {
-                            objCurr.L1Price = objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, objCurr.Decimals) -
-                                Math.Round((objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, 2)) * objCurr.L1Disc2 / 100, objCurr.Decimals);
-                            objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
-                            objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
+                            objCurr.L3Price = objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, objCurr.Decimals) -
+                                Math.Round((objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, 2)) * objCurr.L3Disc2 / 100, objCurr.Decimals);
+                            objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                            objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? (objCurr.L3Price * 100 / objCurr.L3Cost) - 100 : 0;
                         }
                         else
                         {
-                            if (objPrev.L1Price != objCurr.L1Price)
+                            if (objPrev.L3Price != objCurr.L3Price)
                             {
-                                objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
-                                objCurr.L1Disc2 = 0;
-                                objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
-                                objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
+                                objCurr.L3Disc1 = 100 - (100 * objCurr.L3Price / objCurr.L3UPrice);
+                                objCurr.L3Disc2 = 0;
+                                objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? (objCurr.L3Price * 100 / objCurr.L3Cost) - 100 : 0;
                             }
                             else
                             {
-                                if (objPrev.L1PriceUni != objCurr.L1PriceUni)
+                                if (objPrev.L3PriceUni != objCurr.L3PriceUni)
                                 {
-                                    objCurr.L1Price = Math.Round(objCurr.L1PriceUni * objCurr.Units, objCurr.Decimals);
-                                    objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
-                                    objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
-                                    objCurr.L1Disc2 = 0;
+                                    objCurr.L3Price = Math.Round(objCurr.L3PriceUni * objCurr.Units, objCurr.Decimals);
+                                    objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? (objCurr.L3Price * 100 / objCurr.L3Cost) - 100 : 0;
+                                    objCurr.L3Disc1 = 100 - (100 * objCurr.L3Price / objCurr.L3UPrice);
+                                    objCurr.L3Disc2 = 0;
+                                }
+                                else
+                                {
+                                    if (objPrev.L3UtiPrice != objCurr.L3UtiPrice)
+                                    {
+                                        objCurr.L3Price = objCurr.L3Cost + Math.Round(objCurr.L3Cost * objCurr.L3UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L3Disc1 = 100 - (100 * objCurr.L3Price / objCurr.L3UPrice);
+                                        objCurr.L3Disc2 = 0;
+                                        objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                                    }
                                 }
                             }
                         }

@@ -1,0 +1,332 @@
+﻿using EdlDRO.Compras;
+using EdlERP.Contabilidad;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO.Ventas
+{
+    #region dgFiles
+    public class dgFiles : Edl256.dgRow
+    {
+        private string _filetypename;
+        private bool _process;
+        public string FileTypeName
+        {
+            get { return _filetypename; }
+            set
+            {
+                _filetypename = value;
+                RaisePropertyChanged("FileTypeName");
+                RaisePropertyChanged("FileName");
+            }
+        }
+        public string FileName
+        {
+            get
+            {
+                return FileTypeName.Replace(" ", "-") + "-" + Edl256.Helper.DateToYYYYMMDD(DateTime.Now) + ".TXT";
+            }
+        }
+        public bool Process
+        {
+            get { return _process; }
+            set { _process = value; RaisePropertyChanged("Process"); }
+        }
+        public string Flag { get; set; }
+        public string ErrorMsg { get; set; }
+    }
+    #endregion
+
+    #region dgFileTypes
+    public class dgFileTypes : Edl256.dgRow
+    {
+        private int _filetypeid;
+        private string _filetypename;
+        private bool _process;
+        public int FileTypeID
+        {
+            get { return _filetypeid; }
+            set { _filetypeid = value; RaisePropertyChanged("FileTypeID"); }
+        }
+        public string FileTypeName
+        {
+            get { return _filetypename; }
+            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+        public bool Process
+        {
+            get { return _process; }
+            set { _process = value; RaisePropertyChanged("Process"); }
+        }
+    }
+    #endregion
+
+    #region cmPricesListCust
+    public class cmPricesListCust : Edl256.cmBaseINPC
+    {
+        private string _filetypename;
+        private int _plistid;
+        private int _customerid;
+        private string _customername;
+        public string FileTypeName
+        {
+            get { return _filetypename; }
+            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+        public int PListID
+        {
+            get { return _plistid; }
+            set { _plistid = value; RaisePropertyChanged("PListID"); }
+        }
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public string CustomerName
+        {
+            get { return _customername; }
+            set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+    }
+    #endregion
+
+    #region cmPricesListProd
+    public class cmPricesListProd : Edl256.cmBaseINPC
+    {
+        private string _filetypename;
+        private int _plistid;
+        private int _productid;
+        private string _productname;
+        private string _detail;
+        private int _prodclipid;
+        private string _prodclipname;
+        private int _units;
+        private decimal _padjprec;
+        private decimal _replcost;
+        private decimal _unitprice;
+        private decimal _disc1;
+        private decimal _disc2;
+        private int _decimals = 2;
+        public string FileTypeName
+        {
+            get { return _filetypename; }
+            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+        public int PListID
+        {
+            get { return _plistid; }
+            set { _plistid = value; RaisePropertyChanged("PListID"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string ProductName
+        {
+            get { return _productname; }
+            set { _productname = value; RaisePropertyChanged("ProductName"); }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set { _detail = value; RaisePropertyChanged("Detail"); }
+        }
+        public int ProdClipID
+        {
+            get { return _prodclipid; }
+            set { _prodclipid = value; RaisePropertyChanged("ProdClipID"); }
+        }
+        public string ProdClipName
+        {
+            get { return _prodclipname; }
+            set { _prodclipname = value; RaisePropertyChanged("ProdClipName"); }
+        }
+        public int Units
+        {
+            get { return _units; }
+            set { _units = value; RaisePropertyChanged("Units"); }
+        }
+        public decimal PAdjPrec
+        {
+            get { return _padjprec; }
+            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+        }
+        public decimal UnitPrice
+        {
+            get { return _unitprice; }
+            set { _unitprice = value; RaisePropertyChanged("UnitPrice"); }
+        }
+        public decimal ReplCost
+        {
+            get { return _replcost; }
+            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
+        }
+        public decimal Disc1
+        {
+            get { return _disc1; }
+            set { _disc1 = value; RaisePropertyChanged("Disc1"); }
+        }
+        public decimal Disc2
+        {
+            get { return _disc2; }
+            set
+            {
+                _disc2 = value; RaisePropertyChanged("Disc2");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("PUtiCost");
+            }
+        }
+        public int Decimals
+        {
+            get { return _decimals; }
+            set { _decimals = value; RaisePropertyChanged("Decimals"); }
+        }
+        public decimal Price
+        {
+            get
+            {
+                decimal price = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, Decimals) -
+                    Math.Round((UnitPrice - Math.Round(UnitPrice * Disc1 / 100, 2)) * Disc2 / 100, Decimals);
+                return price;
+            }
+        }
+        public decimal PriceUnid
+        {
+            get
+            {
+                decimal price = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, Decimals) -
+                    Math.Round((UnitPrice - Math.Round(UnitPrice * Disc1 / 100, 2)) * Disc2 / 100, Decimals);
+                return Math.Round(price / Units, Decimals);
+            }
+        }
+        public decimal PUtiCost
+        {
+            get
+            {
+                decimal price = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, Decimals) -
+                    Math.Round((UnitPrice - Math.Round(UnitPrice * Disc1 / 100, 2)) * Disc2 / 100, Decimals);
+                return ReplCost > 0 ? Math.Round((price * 100 / ReplCost) - 100, Decimals) : 0;
+            }
+        }
+    }
+    #endregion
+
+    public class cmPricesFile : Edl256.cmProc
+    {
+        private bool _writeschema;
+        public bool WriteSchema
+        {
+            get { return _writeschema; }
+            set { _writeschema = value; RaisePropertyChanged("WriteSchema"); }
+        }
+
+        #region Collections
+        public Edl256.FullObservableCollection<dgFileTypes> FileTypes = new Edl256.FullObservableCollection<dgFileTypes>();
+        public Edl256.FullObservableCollection<dgFiles> Files = new Edl256.FullObservableCollection<dgFiles>();
+        public List<cmPricesListProd> PricesListProd = new List<cmPricesListProd>();
+        public List<cmPricesListCust> PricesListCust = new List<cmPricesListCust>();
+        #endregion
+
+        #region Constructor
+        public cmPricesFile()
+        {
+            Files.CollectionChanged += Files_CollectionChanged;
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 0,
+                FileTypeName = "LISTA DE PRECIOS PRODUCTOS",
+                Process = false
+            });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 1,
+                FileTypeName = "LISTA DE PRECIOS CLIENTES",
+                Process = false
+            });
+        }
+        #endregion
+
+        #region Totales
+        private void Files_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("QtyFiles");
+        }
+        public int QtyFiles
+        {
+            get { return Files.Count(); }
+        }
+        #endregion
+
+        #region SetCollection
+        public void SetCollection()
+        {
+            Files.Clear();
+            Files.AddRange(from p in PricesListProd
+                           group p by new { p.FileTypeName } into grupo
+                           select new dgFiles()
+                           {
+                               FileTypeName = grupo.Key.FileTypeName,
+                           });
+            Files.AddRange(from p in PricesListCust
+                           group p by new { p.FileTypeName } into grupo
+                           select new dgFiles()
+                           {
+                               FileTypeName = grupo.Key.FileTypeName,
+                           });
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Files != null) Files.Clear();
+            if (PricesListProd != null) PricesListProd.Clear();
+            if (PricesListCust != null) PricesListCust.Clear();
+        }
+        #endregion
+    }
+
+    #region ffPricesProd
+    public class ffPricesProd : Edl256.dtFileFormat
+    {
+        public ffPricesProd()
+        {
+            DateFolderType = "";
+            DecimalSeparator = ".";
+            Separator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PListID", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProductID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProdClipID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "UnitPrice", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ReplCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Disc1", MaxLength = 10, DecimalPrecision = 7, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Disc2", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Price", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PriceUnid", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PUtiCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+        }
+    }
+    #endregion
+
+    #region ffPricesCust
+    public class ffPricesCust : Edl256.dtFileFormat
+    {
+        public ffPricesCust()
+        {
+            DateFolderType = "";
+            DecimalSeparator = ".";
+            Separator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PListID", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CustomerID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+        }
+    }
+    #endregion
+
+}

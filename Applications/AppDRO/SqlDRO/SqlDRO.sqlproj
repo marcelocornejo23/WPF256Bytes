@@ -334,6 +334,7 @@
     <None Include="2-Tables\sal\sal.tbDocForms.sql" />
     <None Include="2-Tables\pro\pro.tbProductsErpHosFox.sql" />
     <None Include="8-Stored Procedures\gen\gen.spParameters.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spPricesFiles.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

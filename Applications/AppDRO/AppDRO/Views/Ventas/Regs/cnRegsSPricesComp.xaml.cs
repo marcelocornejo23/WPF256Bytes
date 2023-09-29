@@ -445,6 +445,16 @@ namespace AppDRO
                                     objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
                                     objCurr.L1Disc2 = 0;
                                 }
+                                else
+                                {
+                                    if (objPrev.L1UtiPrice != objCurr.L1UtiPrice)
+                                    {
+                                        objCurr.L1Price = objCurr.L1Cost + Math.Round(objCurr.L1Cost * objCurr.L1UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
+                                        objCurr.L1Disc2 = 0;
+                                        objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
+                                    }
+                                }
                             }
                         }
                     }
@@ -487,6 +497,16 @@ namespace AppDRO
                                     objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? (objCurr.L2Price * 100 / objCurr.L2Cost) - 100 : 0;
                                     objCurr.L2Disc1 = 100 - (100 * objCurr.L2Price / objCurr.L2UPrice);
                                     objCurr.L2Disc2 = 0;
+                                }
+                                else
+                                {
+                                    if (objPrev.L2UtiPrice != objCurr.L2UtiPrice)
+                                    {
+                                        objCurr.L2Price = objCurr.L2Cost + Math.Round(objCurr.L2Cost * objCurr.L2UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L2Disc1 = 100 - (100 * objCurr.L2Price / objCurr.L2UPrice);
+                                        objCurr.L2Disc2 = 0;
+                                        objCurr.L2PriceUni = Math.Round(objCurr.L2Price / objCurr.Units, objCurr.Decimals);
+                                    }
                                 }
                             }
                         }
@@ -531,6 +551,16 @@ namespace AppDRO
                                     objCurr.L3Disc1 = 100 - (100 * objCurr.L3Price / objCurr.L3UPrice);
                                     objCurr.L3Disc2 = 0;
                                 }
+                                else
+                                {
+                                    if (objPrev.L3UtiPrice != objCurr.L3UtiPrice)
+                                    {
+                                        objCurr.L3Price = objCurr.L3Cost + Math.Round(objCurr.L3Cost * objCurr.L3UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L3Disc1 = 100 - (100 * objCurr.L3Price / objCurr.L3UPrice);
+                                        objCurr.L3Disc2 = 0;
+                                        objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                                    }
+                                }
                             }
                         }
                     }
@@ -574,6 +604,16 @@ namespace AppDRO
                                     objCurr.L4Disc1 = 100 - (100 * objCurr.L4Price / objCurr.L4UPrice);
                                     objCurr.L4Disc2 = 0;
                                 }
+                                else
+                                {
+                                    if (objPrev.L4UtiPrice != objCurr.L4UtiPrice)
+                                    {
+                                        objCurr.L4Price = objCurr.L4Cost + Math.Round(objCurr.L4Cost * objCurr.L4UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L4Disc1 = 100 - (100 * objCurr.L4Price / objCurr.L4UPrice);
+                                        objCurr.L4Disc2 = 0;
+                                        objCurr.L4PriceUni = Math.Round(objCurr.L4Price / objCurr.Units, objCurr.Decimals);
+                                    }
+                                }
                             }
                         }
                     }
@@ -616,6 +656,16 @@ namespace AppDRO
                                     objCurr.L5UtiPrice = objCurr.L5Cost > 0 ? (objCurr.L5Price * 100 / objCurr.L5Cost) - 100 : 0;
                                     objCurr.L5Disc1 = 100 - (100 * objCurr.L5Price / objCurr.L5UPrice);
                                     objCurr.L5Disc2 = 0;
+                                }
+                                else
+                                {
+                                    if (objPrev.L5UtiPrice != objCurr.L5UtiPrice)
+                                    {
+                                        objCurr.L5Price = objCurr.L5Cost + Math.Round(objCurr.L5Cost * objCurr.L5UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L5Disc1 = 100 - (100 * objCurr.L5Price / objCurr.L5UPrice);
+                                        objCurr.L5Disc2 = 0;
+                                        objCurr.L5PriceUni = Math.Round(objCurr.L5Price / objCurr.Units, objCurr.Decimals);
+                                    }
                                 }
                             }
                         }

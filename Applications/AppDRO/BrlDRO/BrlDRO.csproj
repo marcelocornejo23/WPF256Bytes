@@ -186,6 +186,7 @@
     <Compile Include="Ventas\brSInvoices.cs" />
     <Compile Include="Ventas\brSInvProds.cs" />
     <Compile Include="Ventas\brSPriceListTypes.cs" />
+    <Compile Include="Ventas\brSPricesFiles.cs" />
     <Compile Include="Ventas\brSProducts.cs" />
     <Compile Include="Ventas\brSTenders.cs" />
     <Compile Include="Ventas\brSWorkOrders.cs" />
