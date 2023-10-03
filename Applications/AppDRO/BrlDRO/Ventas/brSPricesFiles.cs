@@ -10,7 +10,8 @@ namespace BrlDRO.Ventas
     public class brPricesFiles
     {
         #region GetPricesListProd
-        public void GetPricesListProd(string FileTypeName, List<EdlDRO.Ventas.cmPricesListProd> oCollection, string UserLog)
+        public void GetPricesListProd(string FileName,
+            List<EdlDRO.Ventas.cmPricesListProd> oCollection, string UserLog)
         {
             DalDRO.Ventas.daPricesFiles oDal = new DalDRO.Ventas.daPricesFiles();
             try
@@ -19,7 +20,7 @@ namespace BrlDRO.Ventas
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Ventas.cmPricesListProd oEntity = new EdlDRO.Ventas.cmPricesListProd();
-                    oEntity.FileTypeName = FileTypeName;
+                    oEntity.FileName = FileName;
                     oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
@@ -43,7 +44,8 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region GetPricesListCust
-        public void GetPricesListCust(string FileTypeName, List<EdlDRO.Ventas.cmPricesListCust> oCollection, string UserLog)
+        public void GetPricesListCust(string FileName, 
+            List<EdlDRO.Ventas.cmPricesListCust> oCollection, string UserLog)
         {
             DalDRO.Ventas.daPricesFiles oDal = new DalDRO.Ventas.daPricesFiles();
             try
@@ -52,7 +54,7 @@ namespace BrlDRO.Ventas
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Ventas.cmPricesListCust oEntity = new EdlDRO.Ventas.cmPricesListCust();
-                    oEntity.FileTypeName = FileTypeName;
+                    oEntity.FileName = FileName;
                     oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();

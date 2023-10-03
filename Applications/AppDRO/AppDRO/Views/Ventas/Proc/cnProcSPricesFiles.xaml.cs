@@ -43,7 +43,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            FolderDefault = GetProcFolder();
+            FolderDefault = "C:\\UPDClip\\TXT";
             ucFolder.Text = FolderDefault;
         }
         #endregion
@@ -73,10 +73,10 @@ namespace AppDRO
                         switch (item.FileTypeID)
                         {
                             case 0:
-                                oBrl.GetPricesListProd(item.FileTypeName, obj.PricesListProd, Wpf256.bcApplication._UserLog);
+                                oBrl.GetPricesListProd(item.FileName, obj.PricesListProd, Wpf256.bcApplication._UserLog);
                                 break;
                             case 1:
-                                oBrl.GetPricesListCust(item.FileTypeName, obj.PricesListCust, Wpf256.bcApplication._UserLog);
+                                oBrl.GetPricesListCust(item.FileName, obj.PricesListCust, Wpf256.bcApplication._UserLog);
                                 break;
                         }
                     }
@@ -185,14 +185,14 @@ namespace AppDRO
             {
                 string PathFolder = Wpf256.BaseHelper.UpperCaseFirstLettter(Folder + "\\");
                 string FileName = item.FileName.Replace(".TXT", "");
-                switch (item.FileTypeName)
+                switch (item.FileName)
                 {
-                    case "LISTA DE PRECIOS PRODUCTOS":
+                    case "UpdPList":
                         pgpBegin(obj.PricesListProd.Count + 10);
                         PricesProd(obj.WriteSchema, PathFolder, FileName, obj.PricesListProd,
                             new Reports.Ventas.dsPricesFiles.PricesProdDataTable());
                         break;
-                    case "LISTA DE PRECIOS CLIENTES":
+                    case "UpdCList":
                         pgpBegin(obj.PricesListCust.Count + 10);
                         PricesCust(obj.WriteSchema, PathFolder, FileName, obj.PricesListCust,
                             new Reports.Ventas.dsPricesFiles.PricesCustDataTable());

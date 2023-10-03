@@ -12,23 +12,17 @@ namespace EdlDRO.Ventas
     public class dgFiles : Edl256.dgRow
     {
         private string _filetypename;
+        private string _filename;
         private bool _process;
         public string FileTypeName
         {
             get { return _filetypename; }
-            set
-            {
-                _filetypename = value;
-                RaisePropertyChanged("FileTypeName");
-                RaisePropertyChanged("FileName");
-            }
+            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
         }
         public string FileName
         {
-            get
-            {
-                return FileTypeName.Replace(" ", "-") + "-" + Edl256.Helper.DateToYYYYMMDD(DateTime.Now) + ".TXT";
-            }
+            get { return _filename; }
+            set { _filename = value; RaisePropertyChanged("FileName"); }
         }
         public bool Process
         {
@@ -45,6 +39,7 @@ namespace EdlDRO.Ventas
     {
         private int _filetypeid;
         private string _filetypename;
+        private string _filename;
         private bool _process;
         public int FileTypeID
         {
@@ -55,6 +50,11 @@ namespace EdlDRO.Ventas
         {
             get { return _filetypename; }
             set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+        public string FileName
+        {
+            get { return _filename; }
+            set { _filename = value; RaisePropertyChanged("FileName"); }
         }
         public bool Process
         {
@@ -67,14 +67,14 @@ namespace EdlDRO.Ventas
     #region cmPricesListCust
     public class cmPricesListCust : Edl256.cmBaseINPC
     {
-        private string _filetypename;
+        private string _filename;
         private int _plistid;
         private int _customerid;
         private string _customername;
-        public string FileTypeName
+        public string FileName
         {
-            get { return _filetypename; }
-            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+            get { return _filename; }
+            set { _filename = value; RaisePropertyChanged("FileName"); }
         }
         public int PListID
         {
@@ -97,7 +97,7 @@ namespace EdlDRO.Ventas
     #region cmPricesListProd
     public class cmPricesListProd : Edl256.cmBaseINPC
     {
-        private string _filetypename;
+        private string _filename;
         private int _plistid;
         private int _productid;
         private string _productname;
@@ -111,10 +111,10 @@ namespace EdlDRO.Ventas
         private decimal _disc1;
         private decimal _disc2;
         private int _decimals = 2;
-        public string FileTypeName
+        public string FileName
         {
-            get { return _filetypename; }
-            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+            get { return _filename; }
+            set { _filename = value; RaisePropertyChanged("FileName"); }
         }
         public int PListID
         {
@@ -241,12 +241,14 @@ namespace EdlDRO.Ventas
             {
                 FileTypeID = 0,
                 FileTypeName = "LISTA DE PRECIOS PRODUCTOS",
+                FileName = "UpdPList",
                 Process = false
-            });
+            }); 
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 1,
                 FileTypeName = "LISTA DE PRECIOS CLIENTES",
+                FileName="UpdCList",
                 Process = false
             });
         }
@@ -268,16 +270,16 @@ namespace EdlDRO.Ventas
         {
             Files.Clear();
             Files.AddRange(from p in PricesListProd
-                           group p by new { p.FileTypeName } into grupo
+                           group p by new { p.FileName } into grupo
                            select new dgFiles()
                            {
-                               FileTypeName = grupo.Key.FileTypeName,
+                               FileName = grupo.Key.FileName,
                            });
             Files.AddRange(from p in PricesListCust
-                           group p by new { p.FileTypeName } into grupo
+                           group p by new { p.FileName } into grupo
                            select new dgFiles()
                            {
-                               FileTypeName = grupo.Key.FileTypeName,
+                               FileName = grupo.Key.FileName,
                            });
         }
         #endregion
