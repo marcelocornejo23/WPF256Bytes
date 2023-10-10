@@ -293,7 +293,7 @@ namespace Wpf256
             string DateFolderType = "", string DateFileType = "",
             bool WriteHeader = false, bool WriteSchema = false,
             bool FixColumnLength = true, string Separator = "",
-            string DecimalSeparator = ".", string DateFolder = "")
+            string DecimalSeparator = ".", string DateFolder = "", string CharEndLine="")
         {
             if (string.IsNullOrEmpty(Separator))
             {
@@ -554,6 +554,10 @@ namespace Wpf256
                             string separator = i == array.Length - 1 ? "" : Separator;
                             sw.Write(ColumnValue + separator);
                         }
+                    }
+                    if(!String.IsNullOrEmpty(CharEndLine))
+                    {
+                        sw.Write(CharEndLine);
                     }
                     sw.WriteLine();
                 }

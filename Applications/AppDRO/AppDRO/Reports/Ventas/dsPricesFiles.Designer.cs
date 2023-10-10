@@ -318,13 +318,7 @@ namespace AppDRO.Reports.Ventas {
             
             private global::System.Data.DataColumn columnProductID;
             
-            private global::System.Data.DataColumn columnProductName;
-            
-            private global::System.Data.DataColumn columnDetail;
-            
             private global::System.Data.DataColumn columnProdClipID;
-            
-            private global::System.Data.DataColumn columnProdClipName;
             
             private global::System.Data.DataColumn columnUnits;
             
@@ -395,33 +389,9 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn ProductNameColumn {
-                get {
-                    return this.columnProductName;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn DetailColumn {
-                get {
-                    return this.columnDetail;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public global::System.Data.DataColumn ProdClipIDColumn {
                 get {
                     return this.columnProdClipID;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn ProdClipNameColumn {
-                get {
-                    return this.columnProdClipName;
                 }
             }
             
@@ -534,15 +504,12 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public PricesProdRow AddPricesProdRow(int PListID, int ProductID, string ProductName, string Detail, int ProdClipID, string ProdClipName, int Units, decimal UnitPrice, decimal ReplCost, decimal PAdjPrec, decimal Disc1, decimal Disc2, decimal Price, decimal PriceUnid, decimal PUtiCost) {
+            public PricesProdRow AddPricesProdRow(int PListID, int ProductID, int ProdClipID, int Units, decimal UnitPrice, decimal ReplCost, decimal PAdjPrec, decimal Disc1, decimal Disc2, decimal Price, decimal PriceUnid, decimal PUtiCost) {
                 PricesProdRow rowPricesProdRow = ((PricesProdRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         PListID,
                         ProductID,
-                        ProductName,
-                        Detail,
                         ProdClipID,
-                        ProdClipName,
                         Units,
                         UnitPrice,
                         ReplCost,
@@ -576,10 +543,7 @@ namespace AppDRO.Reports.Ventas {
             internal void InitVars() {
                 this.columnPListID = base.Columns["PListID"];
                 this.columnProductID = base.Columns["ProductID"];
-                this.columnProductName = base.Columns["ProductName"];
-                this.columnDetail = base.Columns["Detail"];
                 this.columnProdClipID = base.Columns["ProdClipID"];
-                this.columnProdClipName = base.Columns["ProdClipName"];
                 this.columnUnits = base.Columns["Units"];
                 this.columnUnitPrice = base.Columns["UnitPrice"];
                 this.columnReplCost = base.Columns["ReplCost"];
@@ -598,14 +562,8 @@ namespace AppDRO.Reports.Ventas {
                 base.Columns.Add(this.columnPListID);
                 this.columnProductID = new global::System.Data.DataColumn("ProductID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnProductID);
-                this.columnProductName = new global::System.Data.DataColumn("ProductName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnProductName);
-                this.columnDetail = new global::System.Data.DataColumn("Detail", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnDetail);
                 this.columnProdClipID = new global::System.Data.DataColumn("ProdClipID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnProdClipID);
-                this.columnProdClipName = new global::System.Data.DataColumn("ProdClipName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnProdClipName);
                 this.columnUnits = new global::System.Data.DataColumn("Units", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUnits);
                 this.columnUnitPrice = new global::System.Data.DataColumn("UnitPrice", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -624,7 +582,6 @@ namespace AppDRO.Reports.Ventas {
                 base.Columns.Add(this.columnPriceUnid);
                 this.columnPUtiCost = new global::System.Data.DataColumn("PUtiCost", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPUtiCost);
-                this.columnProdClipName.MaxLength = 30;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -762,8 +719,6 @@ namespace AppDRO.Reports.Ventas {
             
             private global::System.Data.DataColumn columnCustomerID;
             
-            private global::System.Data.DataColumn columnCustomerName;
-            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public PricesCustDataTable() {
@@ -815,14 +770,6 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn CustomerNameColumn {
-                get {
-                    return this.columnCustomerName;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -858,12 +805,11 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public PricesCustRow AddPricesCustRow(int PListID, int CustomerID, string CustomerName) {
+            public PricesCustRow AddPricesCustRow(int PListID, int CustomerID) {
                 PricesCustRow rowPricesCustRow = ((PricesCustRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         PListID,
-                        CustomerID,
-                        CustomerName};
+                        CustomerID};
                 rowPricesCustRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowPricesCustRow);
                 return rowPricesCustRow;
@@ -888,7 +834,6 @@ namespace AppDRO.Reports.Ventas {
             internal void InitVars() {
                 this.columnPListID = base.Columns["PListID"];
                 this.columnCustomerID = base.Columns["CustomerID"];
-                this.columnCustomerName = base.Columns["CustomerName"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -898,9 +843,6 @@ namespace AppDRO.Reports.Ventas {
                 base.Columns.Add(this.columnPListID);
                 this.columnCustomerID = new global::System.Data.DataColumn("CustomerID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCustomerID);
-                this.columnCustomerName = new global::System.Data.DataColumn("CustomerName", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnCustomerName);
-                this.columnCustomerName.MaxLength = 50;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1075,38 +1017,6 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string ProductName {
-                get {
-                    try {
-                        return ((string)(this[this.tablePricesProd.ProductNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ProductName\' in table \'PricesProd\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tablePricesProd.ProductNameColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string Detail {
-                get {
-                    try {
-                        return ((string)(this[this.tablePricesProd.DetailColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Detail\' in table \'PricesProd\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tablePricesProd.DetailColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public int ProdClipID {
                 get {
                     try {
@@ -1118,22 +1028,6 @@ namespace AppDRO.Reports.Ventas {
                 }
                 set {
                     this[this.tablePricesProd.ProdClipIDColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string ProdClipName {
-                get {
-                    try {
-                        return ((string)(this[this.tablePricesProd.ProdClipNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'ProdClipName\' in table \'PricesProd\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tablePricesProd.ProdClipNameColumn] = value;
                 }
             }
             
@@ -1307,30 +1201,6 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsProductNameNull() {
-                return this.IsNull(this.tablePricesProd.ProductNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetProductNameNull() {
-                this[this.tablePricesProd.ProductNameColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsDetailNull() {
-                return this.IsNull(this.tablePricesProd.DetailColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetDetailNull() {
-                this[this.tablePricesProd.DetailColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsProdClipIDNull() {
                 return this.IsNull(this.tablePricesProd.ProdClipIDColumn);
             }
@@ -1339,18 +1209,6 @@ namespace AppDRO.Reports.Ventas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetProdClipIDNull() {
                 this[this.tablePricesProd.ProdClipIDColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsProdClipNameNull() {
-                return this.IsNull(this.tablePricesProd.ProdClipNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetProdClipNameNull() {
-                this[this.tablePricesProd.ProdClipNameColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1510,22 +1368,6 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string CustomerName {
-                get {
-                    try {
-                        return ((string)(this[this.tablePricesCust.CustomerNameColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'CustomerName\' in table \'PricesCust\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tablePricesCust.CustomerNameColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsPListIDNull() {
                 return this.IsNull(this.tablePricesCust.PListIDColumn);
             }
@@ -1546,18 +1388,6 @@ namespace AppDRO.Reports.Ventas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetCustomerIDNull() {
                 this[this.tablePricesCust.CustomerIDColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsCustomerNameNull() {
-                return this.IsNull(this.tablePricesCust.CustomerNameColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetCustomerNameNull() {
-                this[this.tablePricesCust.CustomerNameColumn] = global::System.Convert.DBNull;
             }
         }
         
