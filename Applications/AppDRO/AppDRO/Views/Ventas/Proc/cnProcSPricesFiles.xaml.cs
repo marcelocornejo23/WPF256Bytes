@@ -219,9 +219,9 @@ namespace AppDRO
                 foreach (EdlDRO.Ventas.cmPricesListProd item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    dt.AddPricesProdRow(item.PListID, item.ProductID, item.ProductName.Replace(",", ""), item.Detail.Replace(",", ""),
-                        item.ProdClipID, item.ProdClipName.Replace(",", ""), item.Units, item.UnitPrice, item.ReplCost, 
-                        item.PAdjPrec, item.Disc1, item.Disc2, item.Price, item.PriceUnid, item.PUtiCost);
+                    dt.AddPricesProdRow(item.PListID, item.ProductID, item.ProdClipID, 
+                        item.Units, item.UnitPrice, item.ReplCost, item.PAdjPrec, 
+                        item.Disc1, item.Disc2, item.Price, item.PriceUnid, item.PUtiCost);
                     Index++;
                     pgpUpdate(Index);
                 }
@@ -252,7 +252,6 @@ namespace AppDRO
                 {
                     int Renglon = Index + 1;
                     dt.AddPricesCustRow(item.PListID, item.CustomerID);
-                    //, item.CustomerName.Replace(",", "")
                     Index++;
                     pgpUpdate(Index);
                 }
