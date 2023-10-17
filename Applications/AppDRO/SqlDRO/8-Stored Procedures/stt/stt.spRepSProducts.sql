@@ -51,6 +51,7 @@ Begin
 			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and a.StdID Not In ('A','C')
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)

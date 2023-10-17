@@ -9,11 +9,14 @@ Begin
 	Begin Try
 		Select a.PListID,a.ProductID,ProductName=b.Name,b.Detail,b.Units,
 			UnitPrice=b.UPrice,b.ReplCost,b.PAdjPrec,a.Disc1,a.Disc2,
-			ProdClipID=c.ProdCliID,ProdClipName=c.Description
+			ProdClipID=isnull(c.ProdCliID,a.ProductID),
+			ProdClipName=isnull(c.Description,d.NOM),
+			Relacionado=case when c.ProdCliID is null then 0 else 1 end
 			From [sal].[PricesListProducts] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[ProductsErpHos] c On a.ProductID=c.ProductID
-			Where PListID>0 and c.ProdCliID is not null
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On a.ProductID=d.COD
+			Where PListID>0 
 	End Try
 	Begin Catch
 		Set @Flag=-1

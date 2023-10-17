@@ -37,7 +37,7 @@ namespace AppDRO
             ndf.RemLet = "R";
             ndf.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
             ndf.MinExpMonth = 3;
-            ndf.MaxExpMonth = 12;
+            ndf.MaxExpMonth = 18;
             _oNewContext = ndf;
             EdlDRO.Compras.cmDocReceivingRev def = new EdlDRO.Compras.cmDocReceivingRev();
             Edl256.InpcHelper.ResetProperties(def);

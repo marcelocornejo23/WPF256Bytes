@@ -417,7 +417,7 @@ Begin
 					With (DocID int,OrdID int,DesTyp char(2),DesID int,
 						Item int,PackID int,ProductID int,BatchID int,
 						SerialID int,WarehID int,UnitPrice money,
-						Disc1 decimal(9,7),Disc2 decimal(9,2),
+						Disc1 decimal(12,7),Disc2 decimal(9,2),
 						DecPrice int,PriceUnit bit,
 						FixPrice bit,UnitPCost money,AverageCost money,
 						Quantity int,SNTInf bit,Note varchar(250)) x
@@ -572,7 +572,7 @@ Begin
 					With (DocFull char(16),CbteTipo int,DisID int,OrdID int,
 						DesTyp char(2),DesID int,Item int,PackID int,ProductID int,
 						BatchID int,SerialID int,WarehID int,UnitPrice money,
-						Disc1 decimal(9,7),Disc2 decimal(9,2),DecPrice int,PriceUnit bit,
+						Disc1 decimal(12,7),Disc2 decimal(9,2),DecPrice int,PriceUnit bit,
 						UnitPCost money,AverageCost money,Quantity int,
 						SNTInf bit,Note varchar(250)) x
 					Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc

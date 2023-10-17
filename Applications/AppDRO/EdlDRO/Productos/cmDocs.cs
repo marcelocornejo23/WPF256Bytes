@@ -22,7 +22,7 @@ namespace EdlDRO
         private int _stockid;
         private int _laboratoryid;
         private int _minexpmonth = 3;
-        private int _maxexpmonth = 12;
+        private int _maxexpmonth = 18;
         private bool _priceunit;
         private bool _pricecost;
         public int StockID
