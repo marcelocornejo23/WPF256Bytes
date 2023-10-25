@@ -158,13 +158,23 @@
                 cntTabOrder="7" cntMargin="244,0,0,0"
                 valBinding="True" cntIsRequired="True" 
                 Style="{DynamicResource wpfDateStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="Tracking" 
+                Key="Seguimiento:" valBinding="True"  
+                cntMargin="180,0,10,0" lblWidth="80"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
 
             <cc:ccLblTextBox Grid.Row="2" x:Name="Amount" 
                 Key="Importe:"         
                 cntTabOrder="11" valBinding="True" 
                 cntIsGridQuery="true" cntIsRequired="True"           
                 Style="{DynamicResource wpfAmount2DecStyle}"/>
-          
+            <cc:ccLblTextBox Grid.Row="2" x:Name="DaysTol" 
+                cntTabOrder="4" Key="Tolerancia (Dias):" 
+                cntMargin="270,0,0,0"
+                valBinding="True" valWidth="30" txtMaxLength="3"
+                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+
         </Grid>
 
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="6" Margin="45,5,0,0"

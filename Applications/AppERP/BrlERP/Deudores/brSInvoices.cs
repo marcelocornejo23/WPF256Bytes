@@ -39,6 +39,7 @@ namespace BrlERP.Deudores
                     oEntity.DiscDue = Bdl256.fnHelper.ConvertToDecimal(dr["DiscDue"]);
                     oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
                     oEntity.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
+                    oEntity.DaysTol = Bdl256.fnHelper.ConvertToInt32(dr["DaysTol"]);
                     oEntity.Concepto = Bdl256.fnHelper.ConvertToInt32(dr["Concepto"]);
                     oEntity.PerSerIni = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerIni"]);
                     oEntity.PerSerEnd = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerEnd"]);

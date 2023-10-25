@@ -799,7 +799,13 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return L2Disc1 == L3Disc1 ? "" : L2Disc1 > L3Disc1 + 1 || L3Disc1 > L2Disc1 + 1 ? "red" : "yellow";
+                string MsgRent = "";
+                string MsgPrec = "";
+                MsgInvalid = "";
+                if (L2Disc1 > L3Disc1 + 1 || L3Disc1 > L2Disc1 + 1)
+                    MsgRent = "MENOR DESCUENTO";
+                MsgInvalid = MsgRent + (String.IsNullOrEmpty(MsgRent) || String.IsNullOrEmpty(MsgPrec) ? "" : ", ") + MsgPrec;
+                return string.IsNullOrEmpty(MsgInvalid) ? "" : "red";
             }
         }
 

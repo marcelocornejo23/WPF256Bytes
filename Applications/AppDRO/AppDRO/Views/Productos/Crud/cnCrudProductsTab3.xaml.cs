@@ -32,6 +32,7 @@ namespace AppDRO
             if (cnChild != null)
             {
                 objDat = (EdlDRO.cmCrudProduct)cnChild._oEntContext;
+                dtgProductPClip.ItemsSource = objDat.PClip;
             }
         }
         #endregion

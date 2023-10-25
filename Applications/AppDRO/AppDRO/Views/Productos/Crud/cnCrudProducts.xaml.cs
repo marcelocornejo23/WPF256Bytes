@@ -112,6 +112,7 @@ namespace AppDRO
                             }
                             break;
                     }
+                    oBrl.GetProductPClip(objDat.PClip, objDat.ProductID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

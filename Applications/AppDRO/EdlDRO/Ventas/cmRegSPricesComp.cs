@@ -1063,10 +1063,22 @@ namespace EdlDRO.Ventas
                     MsgRent = "COSTO CERO";
                 else
                 {
-                    if (Math.Round(L1UtiPrice, 0) < Math.Round(L1PerUti, 0) || Math.Round(L2UtiPrice, 0) < Math.Round(L2PerUti, 0) ||
-                        Math.Round(L3UtiPrice, 0) < Math.Round(L3PerUti, 0) || Math.Round(L4UtiPrice, 0) < Math.Round(L4PerUti, 0) ||
-                        Math.Round(L5UtiPrice, 0) < Math.Round(L5PerUti, 0))
+                    if (Math.Round(L1UtiPrice, 2) < Math.Round(L1PerUti, 2) || Math.Round(L2UtiPrice, 2) < Math.Round(L2PerUti, 2) ||
+                        Math.Round(L3UtiPrice, 2) < Math.Round(L3PerUti, 2) || Math.Round(L4UtiPrice, 2) < Math.Round(L4PerUti, 2) ||
+                        Math.Round(L5UtiPrice, 2) < Math.Round(L5PerUti, 2))
+                    {
+                        decimal l1 = Math.Round(L1UtiPrice, 2);
+                        decimal l2 = Math.Round(L2UtiPrice, 2);
+                        decimal l3 = Math.Round(L3UtiPrice, 2);
+                        decimal l4 = Math.Round(L4UtiPrice, 2);
+                        decimal l5 = Math.Round(L5UtiPrice, 2);
+                        decimal p1 = Math.Round(L1PerUti, 2);
+                        decimal p2 = Math.Round(L2PerUti, 2);
+                        decimal p3 = Math.Round(L3PerUti, 2);
+                        decimal p4 = Math.Round(L4PerUti, 2);
+                        decimal p5 = Math.Round(L5PerUti, 2);
                         MsgRent = "RENTABILIDAD INFERIOR";
+                    }
                 }
                 if ((L2ProductID > 0 && L2Price < L1Price) || (L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price)) ||
                     (L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price)) ||

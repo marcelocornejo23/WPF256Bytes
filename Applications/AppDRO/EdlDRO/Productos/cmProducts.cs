@@ -1405,6 +1405,7 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgProductCos> Costs = new Edl256.FullObservableCollection<dgProductCos>();
         public Edl256.FullObservableCollection<dgProductPre> Price = new Edl256.FullObservableCollection<dgProductPre>();
         public Edl256.FullObservableCollection<dgProductStockDetail> StockDetail = new Edl256.FullObservableCollection<dgProductStockDetail>();
+        public Edl256.FullObservableCollection<dgProductCli> PClip = new Edl256.FullObservableCollection<dgProductCli>();
 
         public int StockIndex = -1;
 
@@ -1414,6 +1415,7 @@ namespace EdlDRO
             if (Stock != null) Stock.Clear();
             if (Costs != null) Costs.Clear();
             if (Price != null) Price.Clear();
+            if (PClip != null) PClip.Clear();
         }
         #endregion
 
@@ -3215,6 +3217,94 @@ namespace EdlDRO
             RaisePropertyChanged("Disc1");
             RaisePropertyChanged("Disc2");
             RaisePropertyChanged("Price");
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgProductCli
+    public class dgProductCli : Edl256.dgRow
+    {
+        #region Fields
+        private int _productid;
+        private int _prodcliid;
+        private string _productname;
+        private string _laboratoryname;
+        private string _drugname;
+        private int _units;
+        private decimal _unitprice;
+        private decimal _lastcost;
+        private decimal _averagecost;
+        private decimal _replcost;
+        #endregion
+
+        #region Properties
+        public int ProductID
+        {
+            get { return _productid; }
+            set
+            {
+                _productid = value;
+                RaisePropertyChanged("ProductID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int ProdCliID
+        {
+            get { return _prodcliid; }
+            set
+            {
+                _prodcliid = value;
+                RaisePropertyChanged("ProdCliID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public override string UniqueID
+        {
+            get
+            {
+                return ProductID.ToString() + "*" + ProdCliID.ToString();
+            }
+        }
+        public string ProductName
+        {
+            get { return _productname; }
+            set { _productname = value; RaisePropertyChanged("ProductName"); }
+        }
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        public string DrugName
+        {
+            get { return _drugname; }
+            set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        public int Units
+        {
+            get { return _units; }
+            set { _units = value; RaisePropertyChanged("Units"); }
+        }
+        public decimal UnitPrice
+        {
+            get { return _unitprice; }
+            set { _unitprice = value; RaisePropertyChanged("UnitPrice"); }
+        }
+        public decimal LastCost
+        {
+            get { return _lastcost; }
+            set { _lastcost = value; RaisePropertyChanged("LastCost"); }
+        }
+        public decimal AverageCost
+        {
+            get { return _averagecost; }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+        }
+        public decimal ReplCost
+        {
+            get { return _replcost; }
+            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
         }
         #endregion
     }

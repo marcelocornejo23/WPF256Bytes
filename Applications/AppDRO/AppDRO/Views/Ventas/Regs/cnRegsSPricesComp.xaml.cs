@@ -14,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256;
 
 namespace AppDRO
 {
@@ -710,16 +711,13 @@ namespace AppDRO
                 {
                     try
                     {
-                        //dtg.ItemsSource=dtgParent.ItemsSource;
-                        //dtg.SelectedIndex = dtgParent.SelectedIndex;
-
-                        //dtg.ItemsSource = "";
+                        DataGridRow row =Wpf256.DataGridHelper.GetSelectedRow(dtgParent);
+                        DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgParent, row, 0);
+                        object value = Wpf256.DataGridHelper.GetBoundValue(row, cell);
+                        int ProductID = Edl256.Helper.ConvertToInt32(value);
                         objReg.Producto.Clear();
-                        objReg.Producto.Add(objReg.Products[dtgParent.SelectedIndex]);
+                        objReg.Producto.AddRange(objReg.Products.Where(x => x.ProductID == ProductID));
                         dtg.ItemsSource = objReg.Producto;
-
-                        //dtg.ItemsSource = objReg.Products;
-                        //dtg.SelectedIndex = dtgParent.SelectedIndex;
                         SetColums(dtg);
                         double ColWidth = (double)0;
                         ColWidth += Convert.ToDouble(dtgParent.Columns[1].Width.ToString());

@@ -16,7 +16,7 @@ Begin
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,
-			doctypeid,doclet,doc,docpto,docnum,
+			doctypeid,doclet,doc,docpto,docnum,daystol,
 			trans,docdate,duedate,daysdue,discdue,findate,daysfin,discfin,
 			spersonid,persale,perpaid,concepto,perserini,perserend,
 			CustomerID,CustPayID,customername,paytypeid,paymethid,daysval,
@@ -96,7 +96,7 @@ Begin
 			Insert Into [sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
-					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
+					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,DaysTol,
 					Concepto,PerSerIni,PerSerEnd,CbteTipo,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
@@ -105,7 +105,7 @@ Begin
 					WorkID,StockID,EventTypeID,AgentID,TemplateID,Printed,TmpPto,TmpNum)
 				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
 					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
-					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
+					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,DaysTol,
 					Concepto,PerSerIni,PerSerEnd,CbteTipo,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
@@ -123,7 +123,7 @@ Begin
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,CbteTipo int,
 						DiscDue smallmoney,DiscFin smallmoney,AsocDocID int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
-						CustomerID int,CustPayID int,Amount money,
+						CustomerID int,CustPayID int,Amount money,DaysTol int,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
 						AmountPIva money,AmountPIBr money,AmountPMun money,
 						AmountIInt money,AmountOTri money,AmountIFac money,
@@ -176,7 +176,7 @@ Begin
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					DocTypeID=x.DocTypeID,DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,
 					Trans=x.Trans,CustomerID=x.CustomerID,CustPayID=x.CustPayID,
-					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
+					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,DaysTol=x.DaysTol,
 					DiscDue=x.DiscDue,DiscFin=x.DiscFin,CbteTipo=x.CbteTipo,
 					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
 					DocDate=x.DocDate,DueDate=x.DueDate,FinDate=x.FinDate,Amount=x.Amount,
@@ -199,7 +199,7 @@ Begin
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
 						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
-						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
+						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysTol int,
 						DiscDue smallmoney,DiscFin smallmoney,CbteTipo int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,

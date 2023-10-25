@@ -453,3 +453,35 @@ Begin
 	End Catch
 End	
 GO
+
+Create or Alter Procedure [pro].[uspGetProductsClip]
+(
+	@ProductID int,@UserLog varchar(20)
+)
+As
+--EXEC [pro].[uspGetProductsClip] 47527,'MC'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.ProductID,ProdCliID=isnull(b.ProdCliID,a.ProductID),
+			ProductName=isnull(c.NOM,''),Units=isnull(c.UNI,1),
+			UnitPrice=isnull(c.PRE,0),LastCost=isnull(c.COS,0),
+			AverageCost=isnull(c.CPR,0),ReplCost=isnull(c.COC,0),
+			LaboratoryName=isnull(d.NOM,''),DrugName=isnull(e.NOM,'')
+		From [pro].[Products] a
+		Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
+		Left Outer Join [256DBF].[dbf].[prdStoBOS] c On isnull(b.ProdCliID,a.ProductID)=c.COD
+		Left Outer Join [256DBF].[dbf].[alfLabBOS] d On c.LAB=d.COD
+		Left Outer Join [256DBF].[dbf].[alfMonBOS] e On c.MON=e.COD
+		Where a.ProductID=@ProductID
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+

@@ -597,6 +597,12 @@ namespace EdlERP.Deudores
         private int _asocdocnum;
         private int _asoccbtetipo;
         private DateTime _asoccbtefch;
+        private int _daystol;
+        public int DaysTol
+        {
+            get { return _daystol; }
+            set { _daystol = value; RaisePropertyChanged("DaysTol"); }
+        }
         public int SPersonID
         {
             get { return _spersonid; }

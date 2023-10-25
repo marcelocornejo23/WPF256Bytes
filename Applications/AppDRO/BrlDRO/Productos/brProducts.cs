@@ -380,6 +380,39 @@ namespace BrlDRO
             }
         }
         #endregion
+
+        #region GetProductPClip
+        public void GetProductPClip(Edl256.FullObservableCollection<EdlDRO.dgProductCli> oCollection, int ProductID, string UserLog)
+        {
+            oCollection.Clear();
+            DalDRO.daProducts oDal = new DalDRO.daProducts();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgProductCli> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductCli>();
+                DataTable dt = oDal.GetProductPClip(ProductID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgProductCli oEntity = new EdlDRO.dgProductCli();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProdCliID = Bdl256.fnHelper.ConvertToInt32(dr["ProdCliID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                    oEntity.LastCost = Bdl256.fnHelper.ConvertToDecimal(dr["LastCost"]);
+                    oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
+                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.ProductName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
     }
 
     public class brDocProducts : Brl256.brDocEnt

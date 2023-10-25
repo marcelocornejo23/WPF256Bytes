@@ -278,8 +278,12 @@ namespace AppDRO
                 {
                     try
                     {
+                        DataGridRow row = Wpf256.DataGridHelper.GetSelectedRow(dtgParent);
+                        DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgParent, row, 0);
+                        object value = Wpf256.DataGridHelper.GetBoundValue(row, cell);
+                        int ProductID = Edl256.Helper.ConvertToInt32(value);
                         objReg.Producto.Clear();
-                        objReg.Producto.Add(objReg.Products[dtgParent.SelectedIndex]);
+                        objReg.Producto.AddRange(objReg.Products.Where(x => x.ProductID == ProductID));
                         dtg.ItemsSource = objReg.Producto;
                     }
                     catch { }

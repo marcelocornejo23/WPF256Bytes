@@ -29,6 +29,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>                                
                             </Grid.RowDefinitions>
                             <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                                 Key="Condicion de Venta:" 
@@ -59,26 +60,36 @@
                             <cc:ccLblTextBox Grid.Row="4" x:Name="DiscountG" 
                                 Key="Bonificacion General:" valBinding="True" 
                                 cntMargin="165,0,0,0" lblWidth="130"
-                                Style="{DynamicResource wpfDisc2DecStyle}"/>
-                            <dro:ccCboSPricesList Grid.Row="5" x:Name="PListID" 
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>                            
+                            <cc:ccLblTextBox Grid.Row="5" x:Name="DaysTol" 
+                                Key="Tolerancia (Dias):" 
+                                cntMargin="20,0,0,0" lblWidth="115"
+                                valBinding="True" valWidth="30" txtMaxLength="3"
+                                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                            <cc:ccLblCheckBox Grid.Row="5" x:Name="Tracking" 
+                                Key="Seguimiento:"
+                                valBinding="True" cntMargin="220,0,0,0"
+                                Style="{DynamicResource LblCheckBoxStyle}"/>                            
+                            <dro:ccCboSPricesList Grid.Row="6" x:Name="PListID" 
                                 Key="Lista de Precio:" valBinding="true" 
                                 cntMargin="20,0,0,0" lblWidth="115"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="6" x:Name="Discount1" 
+                            <cc:ccLblTextBox Grid.Row="7" x:Name="Discount1" 
                                 Key="Desctos Troquel:" 
                                 valBinding="True" 
                                 cntMargin="20,0,0,0" lblWidth="115" 
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="6" x:Name="Discount2" 
+                            <cc:ccLblTextBox Grid.Row="7" x:Name="Discount2" 
                                 Key=" + "  lblWidth="20"   
                                 valBinding="True" cntMargin="180,0,0,0"     
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="7" x:Name="Discount3" 
+                            <cc:ccLblTextBox Grid.Row="8" x:Name="Discount3" 
                                 Key="Desctos Hospitalario:" 
                                 valBinding="True" 
                                 cntMargin="20,0,0,0" lblWidth="115" 
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="7" x:Name="Discount4" 
+                            <cc:ccLblTextBox Grid.Row="8" x:Name="Discount4" 
                                 Key=" + "  lblWidth="20"   
                                 valBinding="True" cntMargin="180,0,0,0"     
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
@@ -414,7 +425,7 @@
                         CanUserDeleteRows="False" 
                         cntCanUserDropRow="true" cntCanUserDuplicateRow="true"
                         Margin="10,10,10,10" cntIsRequired="False" 
-                        Width="460" MinHeight="80" MaxHeight="265" 
+                        Width="460" MinHeight="80" MaxHeight="285" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"   
                         RowDetailsTemplate="{StaticResource droSFacTypeTemplate}" 
@@ -520,11 +531,11 @@
                         cntTabOrder="3" lblWidth="220"
                         valBinding="True" cntMargin="120,0,0,0"     
                         Style="{DynamicResource wpfAmount2DecStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="LimCredDay" 
+                    <!--<cc:ccLblTextBox Grid.Row="10" x:Name="LimCredDay" 
                         cntTabOrder="4" Key="Tolerancia (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>-->
                     <cc:ccLblTextBox Grid.Row="10" x:Name="LimCredVal" 
                         Key="Valores Pendientes de Acreditacion:"     
                         cntTabOrder="5" lblWidth="220"
