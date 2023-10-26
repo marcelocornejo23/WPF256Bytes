@@ -49,7 +49,7 @@ namespace SrvDBF
                 Errors += Process3();
                 Errors += Process4();
                 //Errors += Process5();
-                //Errors += Process6();
+                Errors += Process6();
                 //Errors += Process7();
                 //Errors += Process8();
                 //Errors += Process9();
@@ -190,6 +190,7 @@ namespace SrvDBF
             string Errors = "";
             try
             {
+                Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
                 Errors += ClipperToSql("FACBOS", "[dbf].[uspUpdcomFACBOS]");
             }
             catch (Exception ex)
@@ -272,7 +273,6 @@ namespace SrvDBF
                 //Errors += ClipperToSql("ASPBOS", "[dbf].[uspUpdproASPBOS]");
                 //Errors += ClipperToSql("PROBOS", "[dbf].[uspUpdproPROBOS]");
                 //Errors += ClipperToSql("RUPBOS", "[dbf].[uspUpdproRUPBOS]");
-                //Errors += ClipperToSql("CTPBOS", "[dbf].[uspUpdproCTPBOS]");
                 //Errors += ClipperToSql("CHEBOS", "[dbf].[uspUpdfinCHEBOS]");
 
                 //Errors += ClipperToSql("CFLBOS", "[dbf].[uspUpdconCFLBOS]");

@@ -114,6 +114,7 @@
     <None Include="5-Triggers\tr.Proveedores.sql" />
     <None Include="7-UpdDBF\01-GetValoresPendientes.sql" />
     <None Include="8-UpdSQL\01-UpdCustomers.sql" />
+    <None Include="4-DBF-Sp\zz.Procesos.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-Deploy\256DBF.02.db.sql" />
