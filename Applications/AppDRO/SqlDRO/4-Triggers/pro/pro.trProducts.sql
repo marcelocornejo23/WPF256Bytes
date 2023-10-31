@@ -42,6 +42,14 @@ Begin
 				Where b.AlfaBetaID=0 and b.ProdCliID>0 and a.COD is not null) z
 			Where y.ProductID=z.ProductID
 		-----------------------------------------------------------------------------------------------
+
+		Insert [pro].[ProductGroupsDetail]
+		(GroupID,GroupName,EntityID,Include,UpdUser,UpdDate)
+		Select b.GroupID,b.Name,a.ProductID,Include=1,UpdUser=a.UpdUser,UpdDate=getdate()
+			From Inserted a
+			Left Outer Join [sal].[PriceListTypes] b On b.PListTypeID=1
+			Left Outer Join [pro].[ProductGroupsDetail] c On b.GroupID=c.GroupID  and a.ProductID=c.EntityID
+			Where a.InPriceList=1 and c.EntityID is null
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -236,6 +244,27 @@ Begin
 						and i.DosageID=z.DosageID and i.AMethID=z.AMethID
 						Where z.DrugID Is Null
 					Group By i.DrugID,i.Power,i.MUnitID,i.DosageID,i.AMethID		
+
+		If Update(InPriceList)
+			Begin
+				Insert [pro].[ProductGroupsDetail]
+				(GroupID,GroupName,EntityID,Include,UpdUser,UpdDate)
+				Select b.GroupID,b.Name,a.ProductID,Include=1,UpdUser=a.UpdUser,UpdDate=getdate()
+					From Inserted a
+					Left Outer Join [sal].[PriceListTypes] b On b.PListTypeID=1
+					Left Outer Join [pro].[ProductGroupsDetail] c On b.GroupID=c.GroupID  and a.ProductID=c.EntityID
+					Where a.InPriceList=1 and c.EntityID is null
+
+				Update [pro].[ProductGroupsDetail]
+					Set Include=z.Include
+					From [pro].[ProductGroupsDetail] y,
+					(Select GroupID=c.GroupID,EntityID=c.EntityID,Include=a.InPriceList 
+						From Inserted a
+						Left Outer Join [sal].[PriceListTypes] b On b.PListTypeID=1
+						Left Outer Join [pro].[ProductGroupsDetail] c On b.GroupID=c.GroupID  and a.ProductID=c.EntityID
+						Where a.InPriceList<>c.Include and c.EntityID is not null) z
+					Where y.GroupID=z.GroupID and y.EntityID=z.EntityID
+			End
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
