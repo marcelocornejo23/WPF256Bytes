@@ -615,7 +615,7 @@ Select a.ProductID,a.Name,a.Detail,a.Enabled,a.Active,
 	Left Outer Join [pro].[ProductsErpFox] c On a.ProductID=c.ProductID	
 GO
 
-Create Or Alter Procedure [pro].[uspGetProductsCli]
+Create or Alter Procedure [pro].[uspGetProductsCli]
 (
 	@LaboratoryID int,@DrugID int,
 	@Pendientes bit,@Relacionados bit,
@@ -757,6 +757,33 @@ Begin
 				q.Lis,q.Sto,q.Rev,q.Rec,q.Dec,q.Dev,w.NOM,
 				s.QtyDisp,t.UpdDate,t.DocID,t.Remito,t.Factura,
 				m.UpdDate,m.Factura,m.Proveedor,m.Cantidad,m.Lote
+		UNION
+		--PRODUCTOS NO FACTURADOS EN CLIPPER CODIGOS>70000 Y NO RELACIONADOS EN ERP 
+		--PERO INCLUIDOS EN LA LISTA DE PRECIOS
+		Select ProdCliID=a.cod,ProdCliDesc=a.Nom,
+			CodBarras=isnull(a.Bar,''),
+			Troquel=case when a.tro is null or a.tro=0 then '' else rtrim(str(a.tro)) end,
+			Lista=isnull(a.Lis,''),InfDate='20230101',FacClip='',
+			Proveedor=0,
+			Cantidad=0,Lote='',
+			QtyClip=ISNULL(a.Sto-a.rev+a.rec-a.dec+a.dev,0),
+			LabCliID=a.Lab,LabCliName=isnull(x.Nom,''),
+			DrugCliID=a.mon,DrugCliName=isnull(w.nom,''),
+			ProdFoxID=0,ProdFoxDesc='',
+			ProductID=0,ProductName='',Detail='',
+			InPriceList=case when isnull(a.Lis,'')<>'S' then 0 else 1 end,
+			UnitsCli=isnull(a.uni,1),UnitsFox=0,Units=0,Discontinued=0,
+			HTypeID=0,QtyDisp=0,IngDate='20010101',
+			IngID=0,Remito=0,Factura=0
+			From [256DBF].[dbf].[prdStoBOS] a
+			Left Outer Join [256DBF].[dbf].[alfLabBOS] b on a.LAB=b.cod
+			Left Outer Join [256DRO].[pro].[ProductsErpHos] c On a.cod=c.ProdCliID
+			Left Outer Join [256DBF].[dbf].[alfLabBos] x On a.Lab=x.COD
+			Left Outer Join [256DBF].[dbf].[alfMonBos] w On a.Mon=w.COD
+			Where a.COD>80000 and a.LIS='S' 
+				and c.ProdCliID is null and a.nom is not null
+				and a.cod not in (Select ProductID From  [sal].[InvDesProds] Group By ProductID)
+				and @Pendientes=1
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -765,6 +792,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Or Alter Procedure [pro].[uspUpdProductsHos]
 (
