@@ -213,9 +213,10 @@ namespace AppDRO
         {
             try
             {
+                int Index = 0;
                 string DateFolder = Edl256.Helper.DateToYYYYMMDD(DateTime.Now);
                 EdlDRO.Ventas.ffPricesProd oFile = new EdlDRO.Ventas.ffPricesProd();
-                int Index = 0;
+
                 foreach (EdlDRO.Ventas.cmPricesListProd item in oCollection)
                 {
                     int Renglon = Index + 1;

@@ -7,7 +7,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.PListID,a.ProductID,ProductName=b.Name,b.Detail,b.Units,
+		Select a.PListID,a.ProductID,ProductName=b.Name,b.Detail,
+			Units=case when b.Units=0 then 1 else b.Units end,
 			UnitPrice=b.UPrice,b.ReplCost,b.PAdjPrec,a.Disc1,a.Disc2,
 			ProdClipID=isnull(c.ProdCliID,a.ProductID),
 			ProdClipName=isnull(c.Description,d.NOM),
