@@ -35,6 +35,7 @@ CREATE TABLE [sal].[Invoices](
 	[DiscDue] [smallmoney] NOT NULL DEFAULT(0),
 	[FinDate] [gen].[DocDate] NOT NULL,
 	[DiscFin] [smallmoney] NOT NULL DEFAULT(0),
+	[DaysTol] [int] NOT NULL DEFAULT(0),
 	[Concepto] [tinyint] NULL,	
 	[PerSerIni] [gen].[DocDate] NULL,
 	[PerSerEnd] [gen].[DocDate] NULL,

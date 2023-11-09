@@ -40,7 +40,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION [acc].[ufnGetEntriesDetailCB]
 GO
 
-Create Function [acc].[ufnGetEntriesDetailFV]
+Create or Alter Function [acc].[ufnGetEntriesDetailFV]
 (
 	@DateIni char(8),@DateEnd char(8)
 )
@@ -58,7 +58,7 @@ Return
 		and a.FacItemID=b.FacItemID
 		and a.CustomerID=b.EntityID
 	Left Outer Join [sal].[FacAccounting] c On b.FacAccID=c.FacAccID
-	Left Outer Join [acc].[Accounts] d On c.AccDeuID=d.AccountID
+	Left Outer Join [acc].[Accounts] d On isnull(c.AccDeuID,(Select top 1 AccDeuId From dbo.Parameters))=d.AccountID
 	Left Outer Join [acc].[TaxBook] e On a.DocID=e.DocID
 	Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 	Group By a.DocID,a.Doc,a.Amount,d.AccountID,d.Name

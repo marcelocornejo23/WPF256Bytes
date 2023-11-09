@@ -7,7 +7,7 @@ GO
 Create View [sal].[vInvoices]
 As
 	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,a.facitemid,a.doctypeid,
-		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
+		a.doclet,a.doc,a.docpto,a.docnum,a.trans,a.daystol,
 		a.docdate,a.duedate,a.findate,a.concepto,a.perserini,a.perserend,
 		daysdue=case when a.docdate is not null and a.duedate is not null 
 			then datediff(dd,a.docdate,a.duedate) else 0 end,

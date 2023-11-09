@@ -43,7 +43,7 @@ Begin
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,
-			doctypeid,doclet,doc,docpto,docnum,
+			doctypeid,doclet,doc,docpto,docnum,daystol,
 			trans,docdate,duedate,daysdue,discdue,findate,daysfin,discfin,
 			spersonid,persale,perpaid,concepto,perserini,perserend,
 			CustomerID,CustPayID,customername,paytypeid,paymethid,daysval,
@@ -127,7 +127,7 @@ Begin
 			Insert Into [sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
 					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
-					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
+					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,DaysTol,
 					Concepto,PerSerIni,PerSerEnd,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
@@ -135,7 +135,7 @@ Begin
 					Note,NoteHeader,NoteFooter,Copies,CreUser)
 				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
 					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
-					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
+					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,DaysTol,
 					Concepto,PerSerIni,PerSerEnd,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
@@ -147,7 +147,7 @@ Begin
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DiscDue smallmoney,DiscFin smallmoney,
+						DiscDue smallmoney,DiscFin smallmoney,DaysTol int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
@@ -198,7 +198,7 @@ Begin
 					With (DocID int))
 			Update [sal].[Invoices]
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,
-					FacItemID=x.FacItemID,DocTypeID=x.DocTypeID,
+					FacItemID=x.FacItemID,DocTypeID=x.DocTypeID,DaysTol=x.DaysTol,
 					DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,
 					Trans=x.Trans,CustomerID=x.CustomerID,CustPayID=x.CustPayID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
@@ -221,7 +221,7 @@ Begin
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DiscDue smallmoney,DiscFin smallmoney,
+						DiscDue smallmoney,DiscFin smallmoney,DaysTol int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,

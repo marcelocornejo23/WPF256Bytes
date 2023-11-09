@@ -31,6 +31,7 @@ CREATE TABLE [sal].[FacCommercials](
 	[Discount1] [smallmoney] NOT NULL Default(0),
 	[Discount2] [smallmoney] NOT NULL Default(0),
 	[DiscountG] [smallmoney] NOT NULL Default(0),
+	[DaysTol] [int] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
