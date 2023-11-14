@@ -37,7 +37,7 @@ Begin
 		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
 		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
 		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
-		Where a.PListID=@PListID
+		Where a.PListID=@PListID and e.InPriceList=1
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)
 			and (@PTypeID=0 or @PTypeID=e.PTypeID)
@@ -94,6 +94,7 @@ Begin
 		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
 		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
 		Where (a.PListID=1 or a.PListID=@PListID)
+			and e.InPriceList=1
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)
 			and (@PTypeID=0 or @PTypeID=e.PTypeID)
@@ -150,6 +151,7 @@ Begin
 		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
 		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
 		Where a.PListID In (@PListID1,@PListID2,@PListID3,@PListID4,@PListID5)
+			and e.InPriceList=1
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)
 			and (@PTypeID=0 or @PTypeID=e.PTypeID)
@@ -206,6 +208,7 @@ Begin
 		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
 		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
 		Where (a.PListID=@PListID1 or a.PListID=@PListID2)
+			and e.InPriceList=1
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)
 			and (@PTypeID=0 or @PTypeID=e.PTypeID)

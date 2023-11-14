@@ -917,29 +917,33 @@ namespace EdlDRO.Ventas
                             itep.L1Disc2 = item.Disc2;
                             itep.L1PTope = item.PTope;
                             itep.L1ApplyPTope = item.ApplyPTope;
-                            itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
+
+                            if (item.UPrice > 0)
+                            {
+                                itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                               Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
-                            itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
-                            itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
-                            itep.L1PerUti = item.PerUtiSug;
+                                itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
+                                itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
+                                itep.L1PerUti = item.PerUtiSug;
 
-                            itep.L2PurListID = item.PurListID;
-                            itep.L2Cost = item.Cost;
-                            itep.L2UPrice = item.UPrice;
-                            itep.L2PAdjPrec = item.PAdjPrec;
-                            itep.L2UPriceDate = item.UPriceDate;
-                            itep.L2PTope = item.PTope;
-                            itep.L2ApplyPTope = item.ApplyPTope;
+                                itep.L2PurListID = item.PurListID;
+                                itep.L2Cost = item.Cost;
+                                itep.L2UPrice = item.UPrice;
+                                itep.L2PAdjPrec = item.PAdjPrec;
+                                itep.L2UPriceDate = item.UPriceDate;
+                                itep.L2PTope = item.PTope;
+                                itep.L2ApplyPTope = item.ApplyPTope;
 
-                            itep.L2Price = itep.L2Cost + Math.Round(itep.L2Cost * PerUtiSug / 100, item.Decimals);
-                            itep.L2Disc1 = Math.Round(((itep.L2UPrice - itep.L2Price) / itep.L2UPrice) * 100, 5);
-                            itep.L2Disc2 = 0;
-                            itep.L2Price = item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, item.Decimals) -
-                              Math.Round((item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, 2)) * itep.L2Disc2 / 100, item.Decimals);
+                                itep.L2Price = itep.L2Cost + Math.Round(itep.L2Cost * PerUtiSug / 100, item.Decimals);
+                                itep.L2Disc1 = Math.Round(((itep.L2UPrice - itep.L2Price) / itep.L2UPrice) * 100, 5);
+                                itep.L2Disc2 = 0;
+                                itep.L2Price = item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, item.Decimals) -
+                                  Math.Round((item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, 2)) * itep.L2Disc2 / 100, item.Decimals);
 
-                            itep.L2PriceUni = Math.Round(itep.L2Price / item.Units, item.Decimals);
-                            itep.L2UtiPrice = itep.L2Cost > 0 ? (itep.L2Price * 100 / itep.L2Cost) - 100 : 0;
-                            itep.L2PerUti = item.PerUtiSug;
+                                itep.L2PriceUni = Math.Round(itep.L2Price / item.Units, item.Decimals);
+                                itep.L2UtiPrice = itep.L2Cost > 0 ? (itep.L2Price * 100 / itep.L2Cost) - 100 : 0;
+                                itep.L2PerUti = item.PerUtiSug;
+                            }
                             break;
                         }
                         if (item.PListID == PListID1)
@@ -954,11 +958,14 @@ namespace EdlDRO.Ventas
                             itep.L3Disc2 = item.Disc2;
                             itep.L3PTope = item.PTope;
                             itep.L3ApplyPTope = item.ApplyPTope;
-                            itep.L3Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
+                            if (item.UPrice > 0)
+                            {
+                                itep.L3Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
-                            itep.L3PriceUni = Math.Round(itep.L3Price / item.Units, item.Decimals);
-                            itep.L3UtiPrice = itep.L3Cost > 0 ? (itep.L3Price * 100 / itep.L3Cost) - 100 : 0;
-                            itep.L3PerUti = item.PerUtiSug;
+                                itep.L3PriceUni = Math.Round(itep.L3Price / item.Units, item.Decimals);
+                                itep.L3UtiPrice = itep.L3Cost > 0 ? (itep.L3Price * 100 / itep.L3Cost) - 100 : 0;
+                                itep.L3PerUti = item.PerUtiSug;
+                            }
                             break;
                         }
                     }

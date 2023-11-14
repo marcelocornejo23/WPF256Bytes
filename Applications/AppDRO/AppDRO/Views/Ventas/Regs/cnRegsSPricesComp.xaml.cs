@@ -39,6 +39,9 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.SetUtiCost = true;
+            def.PListID1 = 1;
+            def.PListID2 = 2;
+            def.PListID3 = 3;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegPricesComp)_oEntContext;
@@ -101,8 +104,8 @@ namespace AppDRO
             {
                 if (!SelPListID1) objReg.PListID1 = 0;
                 SelPListID1 = false;
-                objReg.PListID2 = 0;
-                objReg.PListID3 = 0;
+                //objReg.PListID2 = 0;
+                //objReg.PListID3 = 0;
                 objReg.PListID4 = 0;
                 objReg.PListID5 = 0;
                 objReg.GPListID = 0;

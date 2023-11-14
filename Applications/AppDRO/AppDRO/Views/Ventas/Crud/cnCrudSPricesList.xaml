@@ -41,7 +41,7 @@
             Key="Nombre:" cntTabOrder="2"
             cntIsGridQuery="true"     
             valWidth="200" txtCharacterCasing="Upper" 
-            valBinding="True" cntIsReadOnly="True"      
+            valBinding="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <dro:ccCboSPriceListTypes Grid.Row="3" x:Name="PListTypeID" 
             Key="Tipo de Lista:" valBinding="true" 
