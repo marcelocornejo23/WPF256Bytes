@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30611.23
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32929.385
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppERP", "AppERP\AppERP.csproj", "{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}"
 EndProject
@@ -32,6 +32,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalWPF", "..\AppWPF\DalWPF\DalWPF.csproj", "{486F5B32-6F7D-48C2-83B2-030E68CDC4EE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlWPF", "..\AppWPF\EdlWPF\EdlWPF.csproj", "{A1CD251B-EA2B-47F3-82FF-2A0252379080}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipFElect", "..\..\WebServices\WslAfipFElect\WslAfipFElect.csproj", "{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipLogin", "..\..\WebServices\WslAfipLogin\WslAfipLogin.csproj", "{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -101,6 +105,14 @@ Global
 		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A1CD251B-EA2B-47F3-82FF-2A0252379080}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -109,7 +121,7 @@ Global
 		SolutionGuid = {D2B601FC-C828-4DA3-8C06-CA7380AC155C}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 16
+		SccNumberOfProjects = 18
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -158,5 +170,11 @@ Global
 		SccProjectUniqueName15 = SqlERP\\SqlERP.sqlproj
 		SccProjectName15 = SqlERP
 		SccLocalPath15 = SqlERP
+		SccProjectUniqueName16 = ..\\..\\WebServices\\WslAfipFElect\\WslAfipFElect.csproj
+		SccProjectName16 = ../../WebServices/WslAfipFElect
+		SccLocalPath16 = ..\\..\\WebServices\\WslAfipFElect
+		SccProjectUniqueName17 = ..\\..\\WebServices\\WslAfipLogin\\WslAfipLogin.csproj
+		SccProjectName17 = ../../WebServices/WslAfipLogin
+		SccLocalPath17 = ..\\..\\WebServices\\WslAfipLogin
 	EndGlobalSection
 EndGlobal

@@ -201,6 +201,7 @@ namespace EdlERP.Deudores
         public int CustInvID { get; set; }
         public string SubAccount { get; set; }
         public string InvTypeName { get; set; }
+        public int SPersonID { get; set; }
         public string SPersonName { get; set; }
         public string CustTypeName { get; set; }
         public string CityName { get; set; }
@@ -211,7 +212,7 @@ namespace EdlERP.Deudores
         public decimal DiscFinc { get; set; }
         public decimal AmountFin { get; set; }
         public decimal AmountDeu { get; set; }
-    }
+     }
     #endregion
 
     #region rpAccountBal

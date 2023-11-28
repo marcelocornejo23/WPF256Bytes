@@ -19,7 +19,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION [sal].[ufnRepAccountsSum]
 GO
 
-Create Procedure [sal].[uspRepAccountsPen]
+Create Or Alter Procedure [sal].[uspRepAccountsPen]
 (
 	@CustomerID int,
 	@InvTypeID tinyint,@SPersonID tinyint,
@@ -46,7 +46,8 @@ Begin
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -83,7 +84,8 @@ Begin
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -114,7 +116,8 @@ Begin
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -144,7 +147,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepAccountsDue]
+Create Or Alter  Procedure [sal].[uspRepAccountsDue]
 (
 	@CustomerID int,
 	@InvTypeID tinyint,@SPersonID tinyint,
@@ -171,7 +174,8 @@ Begin
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -208,7 +212,8 @@ Begin
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -238,7 +243,8 @@ Begin
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -268,7 +274,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepAccountsTol]
+Create Or Alter  Procedure [sal].[uspRepAccountsTol]
 (
 	@CustomerID int,
 	@InvTypeID tinyint,@SPersonID tinyint,
@@ -295,7 +301,8 @@ Begin
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -332,7 +339,8 @@ Begin
 			CityName=isnull(c.Name,''),	ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -362,7 +370,8 @@ Begin
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),
 			SubAccount=isnull(z.Name,''),CustTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(e.Name,''),SPersonName=isnull(f.Name,'')
+			InvTypeName=isnull(e.Name,''),
+			SPersonID=b.SPersonID,SPersonName=isnull(f.Name,'')
 			From [sal].[Accounts] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID

@@ -36,6 +36,7 @@ namespace BrlERP.Deudores
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                     oEntity.SubAccount = dr["SubAccount"].ToString().Trim();
                     oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
                     oEntity.SPersonName = dr["SPersonName"].ToString().Trim();
                     oEntity.CustTypeName = dr["CustTypeName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
