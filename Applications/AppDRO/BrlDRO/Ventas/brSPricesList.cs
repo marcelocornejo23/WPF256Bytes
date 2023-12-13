@@ -30,6 +30,10 @@ namespace BrlDRO
                     oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
                     oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oEntity.LOferID = Bdl256.fnHelper.ConvertToInt32(dr["LOferID"]);
+                    oEntity.Codigo = Bdl256.fnHelper.ConvertToInt32(dr["Codigo"]);
+                    oEntity.PerHosAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosAdj"]);
+                    oEntity.PerHosMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosMin"]);
+                    oEntity.PerHosSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosSug"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -64,6 +68,10 @@ namespace BrlDRO
                     oEntity.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
                     oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
                     oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
+                    oEntity.Codigo = Bdl256.fnHelper.ConvertToInt32(dr["Codigo"]);
+                    oEntity.PerHosAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosAdj"]);
+                    oEntity.PerHosMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosMin"]);
+                    oEntity.PerHosSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosSug"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -131,6 +139,10 @@ namespace BrlDRO
                     oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oEntity.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
                     oEntity.LOferID = Bdl256.fnHelper.ConvertToInt32(dr["LOferID"]);
+                    oEntity.Codigo = Bdl256.fnHelper.ConvertToInt32(dr["Codigo"]);
+                    oEntity.PerHosAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosAdj"]);
+                    oEntity.PerHosMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosMin"]);
+                    oEntity.PerHosSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosSug"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

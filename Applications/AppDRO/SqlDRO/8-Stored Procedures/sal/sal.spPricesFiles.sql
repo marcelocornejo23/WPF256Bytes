@@ -7,17 +7,19 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.PListID,a.ProductID,ProductName=b.Name,b.Detail,
+		Select PListID=e.Codigo,a.ProductID,ProductName=b.Name,b.Detail,
 			Units=case when b.Units=0 then 1 else b.Units end,
 			UnitPrice=b.UPrice,b.ReplCost,b.PAdjPrec,a.Disc1,a.Disc2,
 			ProdClipID=isnull(c.ProdCliID,a.ProductID),
 			ProdClipName=isnull(c.Description,d.NOM),
-			Relacionado=case when c.ProdCliID is null then 0 else 1 end
+			Relacionado=case when a.ProductID>70000 and c.ProdCliID is null then 0 else 1 end
 			From [sal].[PricesListProducts] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[ProductsErpHos] c On a.ProductID=c.ProductID
-			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On a.ProductID=d.COD
-			Where PListID>0 
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On isnull(c.ProdCliID,a.ProductID)=d.COD
+			Left Outer Join [sal].[PricesList] e On a.PlistID=e.PListID
+			Where a.PListID>0 and e.Codigo>0
+				and case when a.ProductID>70000 and c.ProdCliID is null then 0 else 1 end=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -37,9 +39,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PListID,CustomerID,CustomerName=Name
-			From [sal].[vCustomersBase]
-			Where PListID>0
+		Select PListID=b.Codigo,a.CustomerID,CustomerName=a.Name
+			From [sal].[vCustomersBase] a
+			Left Outer Join [sal].[PricesList] b On a.PlistID=b.PListID
+			Where a.PListID>0
 	End Try
 	Begin Catch
 		Set @Flag=-1

@@ -16,7 +16,11 @@ namespace EdlDRO
         public decimal PerUtiMin { get; set; }
         public decimal PerUtiSug { get; set; }
         public decimal PerUtiAdj { get; set; }
+        public decimal PerHosMin { get; set; }
+        public decimal PerHosSug { get; set; }
+        public decimal PerHosAdj { get; set; }
         public int LOferID { get; set; }
+        public int Codigo { get; set; }
     }
 
     public class cmSPriceList : Edl256.cmCRUD
@@ -33,6 +37,10 @@ namespace EdlDRO
         private decimal _perutisug;
         private decimal _perutiadj;
         private int _loferid;
+        private decimal _perhosmin;
+        private decimal _perhossug;
+        private decimal _perhosadj;
+        private int _codigo;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int PListID
@@ -101,6 +109,27 @@ namespace EdlDRO
         {
             get { return _loferid; }
             set { _loferid = value; RaisePropertyChanged("LOferID"); }
+        }
+
+        public decimal PerHosMin
+        {
+            get { return _perhosmin; }
+            set { _perhosmin = value; RaisePropertyChanged("PerHosMin"); }
+        }
+        public decimal PerHosSug
+        {
+            get { return _perhossug; }
+            set { _perhossug = value; RaisePropertyChanged("PerHosSug"); }
+        }
+        public decimal PerHosAdj
+        {
+            get { return _perhosadj; }
+            set { _perhosadj = value; RaisePropertyChanged("PerHosAdj"); }
+        }
+        public int Codigo
+        {
+            get { return _codigo; }
+            set { _codigo = value; RaisePropertyChanged("Codigo"); }
         }
         public string PListTypeName
         {

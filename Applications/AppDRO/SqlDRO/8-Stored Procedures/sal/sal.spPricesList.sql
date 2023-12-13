@@ -37,7 +37,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue,
-			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID
+			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,
+			PerHosMin,PerHosSug,PerHosAdj,Codigo
 			From [sal].[vPricesList]
 			Where (@EntityID=0 or @EntityID=PListTypeID)
 				and Active=1
@@ -61,7 +62,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue,
-			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID
+			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,
+			PerHosMin,PerHosSug,PerHosAdj,Codigo
 			From [sal].[vPricesList]
 			Where Active=1 and PListTypeID=3
 	End Try
@@ -92,14 +94,18 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[PricesList]
 				(Name,Active,PListTypeID,BasListID,DaysDue,
-					PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,CreUser)
+					PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,
+					PerHosMin,PerHosSug,PerHosAdj,Codigo,CreUser)
 				Select Name,Active,PListTypeID,BasListID,DaysDue,
-					PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,@UserLog
+					PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,
+					PerHosMin,PerHosSug,PerHosAdj,Codigo,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,PListTypeID int,
 						BasListID int,DaysDue int,PerUtiMin smallmoney,
 						PerUtiSug smallmoney,PerUtiAdj smallmoney,
-						LOferID int)
+						LOferID int,PerHosMin smallmoney,
+						PerHosSug smallmoney,PerHosAdj smallmoney,
+						Codigo int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -136,13 +142,16 @@ Begin
 					PListTypeID=x.PListTypeID,BasListID=x.BasListID,
 					DaysDue=x.DaysDue,PerUtiMin=x.PerUtiMin,
 					PerUtiSug=x.PerUtiSug,PerUtiAdj=x.PerUtiAdj,
-					LOferID=x.LOferID,
+					PerHosSug=x.PerHosSug,PerHosAdj=x.PerHosAdj,
+					LOferID=x.LOferID,Codigo=x.Codigo,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[PricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PListID int,Name char(30),Active bit,
 						PListTypeID int,BasListID int,DaysDue int,LOferID int,
-						PerUtiMin smallmoney,PerUtiSug smallmoney,PerUtiAdj smallmoney) x
+						PerUtiMin smallmoney,PerUtiSug smallmoney,PerUtiAdj smallmoney,
+						PerHosMin smallmoney,PerHosSug smallmoney,PerHosAdj smallmoney,
+						Codigo int) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -174,6 +183,7 @@ Begin
 		Set @Columns='PListID,name,active,enabled,
 			PListTypeID,PListTypeName,BasListID,DaysDue,
 			PerUtiMin,PerUtiSug,PerUtiAdj,LOferID,
+			PerHosMin,PerHosSug,PerHosAdj,Codigo,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

@@ -405,7 +405,7 @@ namespace BrlDRO
                     oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderByDescending(x => x.ProductName));
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.ReplCost));
             }
             catch (Exception ex)
             {
