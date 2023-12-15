@@ -7,74 +7,6 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region rgPricesDerv
-    public class rgPricesDerv : Edl256.cmRegs
-    {
-        public bool ValidPList;
-        public bool ValidBList;
-
-        #region Fields
-        private int _plisttypeid;
-        private int _gplistid;
-        private int _plistid;
-        private int _laboratoryid;
-        private int _drugid;
-        private int _ptypeid;
-        private int _htypeid;
-        private int _groupid;
-        private decimal _perutiadj;
-        #endregion
-
-        #region Properties
-        public int PListTypeID
-        {
-            get { return _plisttypeid; }
-            set { _plisttypeid = value; RaisePropertyChanged("PListTypeID"); }
-        }
-        public int GPListID
-        {
-            get { return _gplistid; }
-            set { _gplistid = value; RaisePropertyChanged("GPListID"); }
-        }
-        public int PListID
-        {
-            get { return _plistid; }
-            set { _plistid = value; RaisePropertyChanged("PListID"); }
-        }
-        public int LaboratoryID
-        {
-            get { return _laboratoryid; }
-            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
-        }
-        public int DrugID
-        {
-            get { return _drugid; }
-            set { _drugid = value; RaisePropertyChanged("DrugID"); }
-        }
-        public int PTypeID
-        {
-            get { return _ptypeid; }
-            set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
-        }
-        public int HTypeID
-        {
-            get { return _htypeid; }
-            set { _htypeid = value; RaisePropertyChanged("HTypeID"); }
-        }
-        public int GroupID
-        {
-            get { return _groupid; }
-            set { _groupid = value; RaisePropertyChanged("GroupID"); }
-        }
-        public decimal PerUtiAdj
-        {
-            get { return _perutiadj; }
-            set { _perutiadj = value; RaisePropertyChanged("PerUtiAdj"); }
-        }
-        #endregion
-    }
-    #endregion
-
     #region enProductPricesDerv
     public class enProductPricesDerv
     {
@@ -819,7 +751,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region cmRegPricesDerv
-    public class cmRegPricesDerv : rgPricesDerv
+    public class cmRegPricesDerv : rgPricesBase
     {
         #region Properties
         private bool _setbaslist;

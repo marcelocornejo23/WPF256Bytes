@@ -7,92 +7,6 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region rgPricesBids
-    public class rgPricesBids : Edl256.cmRegs
-    {
-        public bool ValidPList;
-        public bool ValidBList;
-
-        #region Fields
-        private int _plisttypeid;
-        private int _gplistid;
-        private int _plistid1;
-        private int _plistid2;
-        private int _laboratoryid;
-        private int _drugid;
-        private int _ptypeid;
-        private int _htypeid;
-        private int _groupid;
-        private decimal _perutisug;
-        private decimal _perutiadj;
-        private decimal _perutimin;
-        #endregion
-
-        #region Properties
-        public int PListTypeID
-        {
-            get { return _plisttypeid; }
-            set { _plisttypeid = value; RaisePropertyChanged("PListTypeID"); }
-        }
-        public int GPListID
-        {
-            get { return _gplistid; }
-            set { _gplistid = value; RaisePropertyChanged("GPListID"); }
-        }
-        public int PListID1
-        {
-            get { return _plistid1; }
-            set { _plistid1 = value; RaisePropertyChanged("PListID1"); }
-        }
-        public int PListID2
-        {
-            get { return _plistid2; }
-            set { _plistid2 = value; RaisePropertyChanged("PListID2"); }
-        }
-        public int LaboratoryID
-        {
-            get { return _laboratoryid; }
-            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
-        }
-        public int DrugID
-        {
-            get { return _drugid; }
-            set { _drugid = value; RaisePropertyChanged("DrugID"); }
-        }
-        public int PTypeID
-        {
-            get { return _ptypeid; }
-            set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
-        }
-        public int HTypeID
-        {
-            get { return _htypeid; }
-            set { _htypeid = value; RaisePropertyChanged("HTypeID"); }
-        }
-        public int GroupID
-        {
-            get { return _groupid; }
-            set { _groupid = value; RaisePropertyChanged("GroupID"); }
-        }
-        public decimal PerUtiMin
-        {
-            get { return _perutimin; }
-            set { _perutimin = value; RaisePropertyChanged("PerUtiMin"); }
-        }
-        public decimal PerUtiSug
-        {
-            get { return _perutisug; }
-            set { _perutisug = value; RaisePropertyChanged("PerUtiSug"); }
-        }
-        public decimal PerUtiAdj
-        {
-            get { return _perutiadj; }
-            set { _perutiadj = value; RaisePropertyChanged("PerUtiAdj"); }
-        }
-        #endregion
-    }
-    #endregion
-
     #region enProductPricesBids
     public class enProductPricesBids
     {
@@ -837,7 +751,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region cmRegPricesBids
-    public class cmRegPricesBids : rgPricesBids
+    public class cmRegPricesBids : rgPricesBase
     {
         #region Properties
         private bool _setbaslist;

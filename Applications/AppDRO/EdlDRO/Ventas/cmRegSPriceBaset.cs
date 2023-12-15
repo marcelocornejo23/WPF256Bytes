@@ -17,11 +17,23 @@ namespace EdlDRO.Ventas
         private int _plisttypeid;
         private int _gplistid;
         private int _plistid;
+        private int _plistid1;
+        private int _plistid2;
         private int _laboratoryid;
         private int _drugid;
         private int _ptypeid;
         private int _htypeid;
         private int _groupid;
+        private decimal _perutisug;
+        private decimal _perutiadj;
+        private decimal _perutimin;
+        private decimal _perutimis;
+        private decimal _desctotro;
+        private decimal _perhossug;
+        private decimal _perhosadj;
+        private decimal _perhosmin;
+        private decimal _perhosmis;
+        private decimal _desctohos;
         #endregion
 
         #region Properties
@@ -39,6 +51,16 @@ namespace EdlDRO.Ventas
         {
             get { return _plistid; }
             set { _plistid = value; RaisePropertyChanged("PListID"); }
+        }
+        public int PListID1
+        {
+            get { return _plistid1; }
+            set { _plistid1 = value; RaisePropertyChanged("PListID1"); }
+        }
+        public int PListID2
+        {
+            get { return _plistid2; }
+            set { _plistid2 = value; RaisePropertyChanged("PListID2"); }
         }
         public int LaboratoryID
         {
@@ -64,6 +86,56 @@ namespace EdlDRO.Ventas
         {
             get { return _groupid; }
             set { _groupid = value; RaisePropertyChanged("GroupID"); }
+        }
+        public decimal PerUtiMin
+        {
+            get { return _perutimin; }
+            set { _perutimin = value; RaisePropertyChanged("PerUtiMin"); }
+        }
+        public decimal PerUtiMis
+        {
+            get { return _perutimis; }
+            set { _perutimis = value; RaisePropertyChanged("PerUtiMis"); }
+        }
+        public decimal PerUtiSug
+        {
+            get { return _perutisug; }
+            set { _perutisug = value; RaisePropertyChanged("PerUtiSug"); }
+        }
+        public decimal PerUtiAdj
+        {
+            get { return _perutiadj; }
+            set { _perutiadj = value; RaisePropertyChanged("PerUtiAdj"); }
+        }
+        public decimal DesctoTro
+        {
+            get { return _desctotro; }
+            set { _desctotro = value; RaisePropertyChanged("DesctoTro"); }
+        }
+        public decimal PerHosMin
+        {
+            get { return _perhosmin; }
+            set { _perhosmin = value; RaisePropertyChanged("PerHosMin"); }
+        }
+        public decimal PerHosMis
+        {
+            get { return _perhosmis; }
+            set { _perhosmis = value; RaisePropertyChanged("PerHosMis"); }
+        }
+        public decimal PerHosSug
+        {
+            get { return _perhossug; }
+            set { _perhossug = value; RaisePropertyChanged("PerHosSug"); }
+        }
+        public decimal PerHosAdj
+        {
+            get { return _perhosadj; }
+            set { _perhosadj = value; RaisePropertyChanged("PerHosAdj"); }
+        }
+        public decimal DesctoHos
+        {
+            get { return _desctohos; }
+            set { _desctohos = value; RaisePropertyChanged("DesctoHos"); }
         }
         #endregion
     }
@@ -103,6 +175,7 @@ namespace EdlDRO.Ventas
         public int BasListID { get; set; }
         public int PurListID { get; set; }
         public decimal PerUtiSug { get; set; }
+        public decimal PerHosSug { get; set; }
         public bool ApplyPTope { get; set; }
         public decimal Cost { get; set; }
         public decimal UPrice { get; set; }
@@ -613,7 +686,7 @@ namespace EdlDRO.Ventas
                           Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                         itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
                         itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
-                        itep.L1PerUti = item.PerUtiSug;
+                        itep.L1PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                     }
                 }
             }

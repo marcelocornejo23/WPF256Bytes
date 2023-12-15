@@ -8,24 +8,12 @@ using System.Threading.Tasks;
 namespace EdlDRO.Ventas
 {
     #region rgPricesComp
-    public class rgPricesComp : Edl256.cmRegs
+    public class rgPricesComp : rgPricesBase
     {
-        public bool ValidPList;
-        public bool ValidBList;
-
         #region Fields
-        private int _plisttypeid;
-        private int _gplistid;
-        private int _plistid1;
-        private int _plistid2;
         private int _plistid3;
         private int _plistid4;
         private int _plistid5;
-        private int _laboratoryid;
-        private int _drugid;
-        private int _ptypeid;
-        private int _htypeid;
-        private int _groupid;
         private bool _isvisiblel1;
         private bool _isvisiblel2;
         private bool _isvisiblel3;
@@ -34,26 +22,6 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Properties
-        public int PListTypeID
-        {
-            get { return _plisttypeid; }
-            set { _plisttypeid = value; RaisePropertyChanged("PListTypeID"); }
-        }
-        public int GPListID
-        {
-            get { return _gplistid; }
-            set { _gplistid = value; RaisePropertyChanged("GPListID"); }
-        }
-        public int PListID1
-        {
-            get { return _plistid1; }
-            set { _plistid1 = value; RaisePropertyChanged("PListID1"); }
-        }
-        public int PListID2
-        {
-            get { return _plistid2; }
-            set { _plistid2 = value; RaisePropertyChanged("PListID2"); }
-        }
         public int PListID3
         {
             get { return _plistid3; }
@@ -68,31 +36,6 @@ namespace EdlDRO.Ventas
         {
             get { return _plistid5; }
             set { _plistid5 = value; RaisePropertyChanged("PListID5"); }
-        }
-        public int LaboratoryID
-        {
-            get { return _laboratoryid; }
-            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
-        }
-        public int DrugID
-        {
-            get { return _drugid; }
-            set { _drugid = value; RaisePropertyChanged("DrugID"); }
-        }
-        public int PTypeID
-        {
-            get { return _ptypeid; }
-            set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
-        }
-        public int HTypeID
-        {
-            get { return _htypeid; }
-            set { _htypeid = value; RaisePropertyChanged("HTypeID"); }
-        }
-        public int GroupID
-        {
-            get { return _groupid; }
-            set { _groupid = value; RaisePropertyChanged("GroupID"); }
         }
         public bool IsVisibleL1
         {
