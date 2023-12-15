@@ -78,3 +78,6 @@ GO
 Alter Table dbo.Parameters
 	Add DaysBud int not null default(3)
 GO
+Alter Table dbo.Parameters
+	Add [PAdjPrec] [SmallMoney] NOT NULL DEFAULT (0)
+GO

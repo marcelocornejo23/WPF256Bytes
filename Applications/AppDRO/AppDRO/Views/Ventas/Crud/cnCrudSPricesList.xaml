@@ -25,7 +25,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="PListID" 
             cntTabOrder="1"
@@ -62,28 +65,43 @@
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="PerUtiMin" 
-            Key="Utilidad Min Troq:" valBinding="True" 
+        <cc:ccLblTextBox Grid.Row="7" x:Name="DesctoTro" 
+            Key="Descuento Troq:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="PerHosMin" 
-            Key="% Minima Hospitalario:" valBinding="True" 
-            cntMargin="140,0,10,0" lblWidth="120"
-            Style="{DynamicResource wpfDisc2DecStyle}"/>        
-        <cc:ccLblTextBox Grid.Row="8" x:Name="PerUtiSug" 
-            Key="Utilidad Sug.Troq:" valBinding="True" 
-            Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="8" x:Name="PerHosSug" 
-            Key="% Sugerido Hospitalario:" valBinding="True" 
+        <cc:ccLblTextBox Grid.Row="7" x:Name="DesctoHos" 
+            Key="Descuento Hospitalario:" valBinding="True" 
             cntMargin="140,0,10,0" lblWidth="120"
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="9" x:Name="PerUtiAdj" 
+        <cc:ccLblTextBox Grid.Row="8" x:Name="PerUtiAdj" 
             Key="Utilidad Ajus.Troq:" valBinding="True" 
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="9" x:Name="PerHosAdj" 
+        <cc:ccLblTextBox Grid.Row="8" x:Name="PerHosAdj" 
             Key="% Ajuste Hospitalario:" valBinding="True" 
             cntMargin="140,0,10,0" lblWidth="120"
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="10" x:Name="Codigo" 
+        <cc:ccLblTextBox Grid.Row="9" x:Name="PerUtiMis" 
+            Key="Utilidad Sup Troq:" valBinding="True" 
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="9" x:Name="PerHosMis" 
+            Key="% Sup Hospitalario:" valBinding="True" 
+            cntMargin="140,0,10,0" lblWidth="120"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="10" x:Name="PerUtiMin" 
+            Key="Utilidad Min Troq:" valBinding="True" 
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="10" x:Name="PerHosMin" 
+            Key="% Minima Hospitalario:" valBinding="True" 
+            cntMargin="140,0,10,0" lblWidth="120"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="11" x:Name="PerUtiSug" 
+            Key="Utilidad Sug.Troq:" valBinding="True" 
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="11" x:Name="PerHosSug" 
+            Key="% Sugerido Hospitalario:" valBinding="True" 
+            cntMargin="140,0,10,0" lblWidth="120"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+
+        <cc:ccLblTextBox Grid.Row="12" x:Name="Codigo" 
             Key="Codigo Lista Clipper:"
             valBinding="True" valWidth="30" txtMaxLength="2"
             txtStringFormatEnabled="##" txtStringFormatDisabled="##;;##"  

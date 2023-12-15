@@ -6,7 +6,7 @@
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP" 
-             xmlns:dro="clr-namespace:AppERP"         
+             xmlns:dro="clr-namespace:AppDRO"         
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildProc" 
@@ -36,7 +36,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -115,8 +116,12 @@
             Key="Presupuestos (Dias):" 
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
-        <cc:ccLblCheckBox Grid.Row="21" x:Name="StopFacturas" 
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="21" x:Name="PAdjPrec" 
+            Key="Utilidad Precio:" lblWidth="100"
+            valBinding="True" valWidth="45"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="22" x:Name="StopFacturas" 
             Key="Stop Facturacion:" HorizontalAlignment="Left"
             valBinding="True" lblWidth="100"
             Style="{DynamicResource wpfActiveStyle}"/>

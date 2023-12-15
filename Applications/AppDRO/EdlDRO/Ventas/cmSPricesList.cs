@@ -14,11 +14,15 @@ namespace EdlDRO
         public string PListTypeName { get; set; }
         public int DaysDue { get; set; }
         public decimal PerUtiMin { get; set; }
+        public decimal PerUtiMis { get; set; }
         public decimal PerUtiSug { get; set; }
         public decimal PerUtiAdj { get; set; }
         public decimal PerHosMin { get; set; }
+        public decimal PerHosMis { get; set; }
         public decimal PerHosSug { get; set; }
         public decimal PerHosAdj { get; set; }
+        public decimal DesctoTro { get; set; }
+        public decimal DesctoHos { get; set; }
         public int LOferID { get; set; }
         public int Codigo { get; set; }
     }
@@ -33,26 +37,24 @@ namespace EdlDRO
         private string _plisttypename;
         private int _baslistid;
         private int _daysdue;
+        private decimal _perutimis;
         private decimal _perutimin;
         private decimal _perutisug;
         private decimal _perutiadj;
         private int _loferid;
+        private decimal _perhosmis;
         private decimal _perhosmin;
         private decimal _perhossug;
         private decimal _perhosadj;
+        private decimal _desctotro;
+        private decimal _desctohos;
         private int _codigo;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int PListID
         {
             get { return _plistid; }
-            set { _plistid = value;
-                _name = (String.IsNullOrEmpty(_plisttypename) ? "" : _plisttypename.Trim() + " ") +
-                    (_daysdue == 0 ? "" : _daysdue.ToString().Trim() + " DIAS") +
-                    (_plistid == 0 ? "" : " (" + Edl256.Helper.StrZero(_plistid, 3) + ")");
-                RaisePropertyChanged("PListID");
-                RaisePropertyChanged("Name");
-            }
+            set { _plistid = value; RaisePropertyChanged("PListID");}
         }
         public string Name
         {
@@ -82,13 +84,12 @@ namespace EdlDRO
         public int DaysDue
         {
             get { return _daysdue; }
-            set { _daysdue = value;
-                _name = (String.IsNullOrEmpty(_plisttypename) ? "" : _plisttypename.Trim() + " ") +
-                    (_daysdue == 0 ? "" : _daysdue.ToString().Trim() + " DIAS") +
-                    (_plistid == 0 ? "" : " (" + Edl256.Helper.StrZero(_plistid, 3) + ")");
-                RaisePropertyChanged("DaysDue");
-                RaisePropertyChanged("Name");
-            }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
+        }
+        public decimal PerUtiMis
+        {
+            get { return _perutimis; }
+            set { _perutimis = value; RaisePropertyChanged("PerUtiMis"); }
         }
         public decimal PerUtiMin
         {
@@ -105,12 +106,21 @@ namespace EdlDRO
             get { return _perutiadj; }
             set { _perutiadj = value; RaisePropertyChanged("PerUtiAdj"); }
         }
+        public decimal DesctoTro
+        {
+            get { return _desctotro; }
+            set { _desctotro = value; RaisePropertyChanged("DesctoTro"); }
+        }
         public int LOferID
         {
             get { return _loferid; }
             set { _loferid = value; RaisePropertyChanged("LOferID"); }
         }
-
+        public decimal PerHosMis
+        {
+            get { return _perhosmis; }
+            set { _perhosmis = value; RaisePropertyChanged("PerHosMis"); }
+        }
         public decimal PerHosMin
         {
             get { return _perhosmin; }
@@ -126,6 +136,11 @@ namespace EdlDRO
             get { return _perhosadj; }
             set { _perhosadj = value; RaisePropertyChanged("PerHosAdj"); }
         }
+        public decimal DesctoHos
+        {
+            get { return _desctohos; }
+            set { _desctohos = value; RaisePropertyChanged("DesctoHos"); }
+        }
         public int Codigo
         {
             get { return _codigo; }
@@ -134,15 +149,7 @@ namespace EdlDRO
         public string PListTypeName
         {
             get { return _plisttypename; }
-            set
-            {
-                _plisttypename = value;
-                _name = (String.IsNullOrEmpty(_plisttypename) ? "" : _plisttypename.Trim() + " ") +
-                    (_daysdue == 0 ? "" : _daysdue.ToString().Trim() + " DIAS") +
-                    (_plistid == 0 ? "" : " (" + Edl256.Helper.StrZero(_plistid, 3) + ")");
-                RaisePropertyChanged("PListTypeName");
-                RaisePropertyChanged("Name");
-            }
+            set { _plisttypename = value; RaisePropertyChanged("PListTypeName"); }
         }
         public string Flag
         {

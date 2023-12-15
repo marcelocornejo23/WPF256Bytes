@@ -230,6 +230,19 @@ namespace EdlDRO
             get { return _daysbud; }
             set { _daysbud = value; RaisePropertyChanged("DaysBud"); }
         }
+        private decimal _padjprec;
+        public decimal PAdjPrec
+        {
+            get { return _padjprec; }
+            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+        }
+
+        private decimal _pupdprec;
+        public decimal PUpdPrec
+        {
+            get { return _pupdprec; }
+            set { _pupdprec = value; RaisePropertyChanged("PUpdPrec"); }
+        }
     }
     #endregion
 }

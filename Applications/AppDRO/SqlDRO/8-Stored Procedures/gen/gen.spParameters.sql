@@ -60,7 +60,7 @@ Begin
 			a.IvaTasaID,a.IvaTasa,a.wsAfipFElect,a.SirTasa,
 			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 			a.DaysTol,a.PercExp,a.ValDateMin,a.ValDateMax,
-			a.StopFacturas,a.DaysBud,
+			a.StopFacturas,a.DaysBud,a.PAdjPrec,
 			a.AccDeuID,AccDeuName=isnull(f.Name,''),
 			a.AccAcrID,AccAcrName=isnull(g.Name,''),
 			a.AccCheID,AccCheName=isnull(d.Name,''),
@@ -118,7 +118,7 @@ Begin
 					IvaTasa=x.IvaTasa,IdcTasa=x.IdcTasa,
 					SirTasa=x.SirTasa,AccCrgID=x.AccCrgID,
 					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
-					BExpIdcID=x.BExpIdcID,
+					BExpIdcID=x.BExpIdcID,PAdjPrec=x.PAdjPrec,
 					DaysTol=x.DaysTol,PercExp=x.PercExp,
 					ValDateMin=x.ValDateMin,ValDateMax=x.ValDateMax,
 					StopFacturas=x.StopFacturas,DaysBud=x.DaysBud
@@ -134,7 +134,8 @@ Begin
 						BExpCdpID int,BExpCdtID int,BExpIdcID int,
 						DaysTol int,PercExp smallmoney,
 						ValDateMin datetime,ValDateMax datetime,
-						StopFacturas bit,DaysBud int) x
+						StopFacturas bit,DaysBud int,
+						PAdjPrec smallmoney) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -148,3 +149,37 @@ Begin
 End
 GO
 
+Create or Alter Procedure [sal].[uspUpdSPricesProd]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Begin Transaction
+			Declare @PAdjPrec smallmoney,@PUpdPrec smallmoney
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Select @PAdjPrec=PAdjPrec,@PUpdPrec=PUpdPrec 
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (PAdjPrec smallmoney,PUpdPrec smallmoney)
+			Exec sp_xml_removedocument @iDoc
+			Update [pro].[Products] Set PAdjPrec=@PUpdPrec,
+				UPrice=ReplCost+round(ReplCost*@PUpdPrec/100,2),
+				UPriceDate=getdate()
+				Where UpdUPrice=0 and PAdjPrec=@PAdjPrec
+			Update [dbo].[Parameters] Set PAdjPrec=@PUpdPrec
+		Commit Transaction
+	End Try
+	Begin Catch
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO

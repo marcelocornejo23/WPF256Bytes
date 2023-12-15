@@ -114,6 +114,7 @@
     <Compile Include="Productos\cmConservationTemps.cs" />
     <Compile Include="Productos\cmDocs.cs" />
     <Compile Include="Productos\cmDosageComps.cs" />
+    <Compile Include="Productos\cmProcSPrice.cs" />
     <Compile Include="Productos\cmProdSerials.cs" />
     <Compile Include="Productos\cmProdPacks.cs" />
     <Compile Include="Productos\cmProductGroups.cs" />

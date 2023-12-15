@@ -98,6 +98,9 @@ namespace BrlDRO
                     oEntity.ValDateMax = Bdl256.fnHelper.ConvertToDateTime(dr["ValDateMax"]);
                     oEntity.StopFacturas = Bdl256.fnHelper.ConvertToBool(dr["StopFacturas"]);
                     oEntity.DaysBud = Bdl256.fnHelper.ConvertToInt32(dr["DaysBud"]);
+
+                    oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
+                    oEntity.PUpdPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                 }
             }
             catch (Exception ex)
@@ -116,6 +119,23 @@ namespace BrlDRO
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
                 oDal.UpdData(XmlPath, XmlEntity, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region UpdProd
+        public void UpdProd(EdlDRO.cmParameters oEntity, string UserLog)
+        {
+            try
+            {
+                DalDRO.daRegsParameters oDal = new DalDRO.daRegsParameters();
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                oDal.UpdProd(XmlPath, XmlEntity, UserLog);
             }
             catch (Exception ex)
             {

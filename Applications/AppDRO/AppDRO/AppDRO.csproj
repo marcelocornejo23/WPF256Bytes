@@ -1182,6 +1182,9 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSOrderTod.xaml.cs">
       <DependentUpon>cnTempSOrderTod.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Regs\cnRegsSPricesProds.xaml.cs">
+      <DependentUpon>cnRegsSPricesProds.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Proc\cnProcSPricesFiles.xaml.cs">
       <DependentUpon>cnProcSPricesFiles.xaml</DependentUpon>
     </Compile>
@@ -2188,6 +2191,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTempSOrderTod.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Regs\cnRegsSPricesProds.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
