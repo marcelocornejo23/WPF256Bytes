@@ -144,12 +144,22 @@ namespace EdlDRO
         public int Codigo
         {
             get { return _codigo; }
-            set { _codigo = value; RaisePropertyChanged("Codigo"); }
+            set { _codigo = value; RaisePropertyChanged("Codigo");
+                RaisePropertyChanged("Orden");
+            }
         }
         public string PListTypeName
         {
             get { return _plisttypename; }
             set { _plisttypename = value; RaisePropertyChanged("PListTypeName"); }
+        }
+
+        public string Orden
+        {
+            get
+            {
+               return Codigo>0?"X":"";
+            }
         }
         public string Flag
         {

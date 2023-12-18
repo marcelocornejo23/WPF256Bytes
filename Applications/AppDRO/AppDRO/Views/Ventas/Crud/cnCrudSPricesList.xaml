@@ -9,7 +9,7 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="PListID" cntEmptyCondition="PListID NOT IN (999)"
-             cntQueryOrder="PListID" cntAllowBtnState="True"   
+             cntQueryOrder="Orden Desc,Name" cntAllowBtnState="True"   
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

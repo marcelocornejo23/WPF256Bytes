@@ -66,47 +66,6 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region enProductPricesComp
-    public class enProductPricesComp
-    {
-        public int Decimals = 2;
-
-        #region Producto
-        public int ProductID { get; set; }
-        public string ProductName { get; set; }
-        public string Detail { get; set; }
-        public string LaboratoryName { get; set; }
-        public string DrugName { get; set; }
-        public string PTypeName { get; set; }
-        public int HTypeID { get; set; }
-        public int DrugID { get; set; }
-        public int DosageID { get; set; }
-        public string DosageComp { get; set; }
-        public int MUnitID { get; set; }
-        public string Power { get; set; }
-        public bool PriceUnq { get; set; }
-        public int Units { get; set; }
-        public decimal PAdjCost { get; set; }
-        public decimal PAdjPrec { get; set; }
-        #endregion
-
-        #region Lista
-        public int PListID { get; set; }
-        public int DaysDue { get; set; }
-        public int BasListID { get; set; }
-        public int PurListID { get; set; }
-        public decimal PerUtiSug { get; set; }
-        public bool ApplyPTope { get; set; }
-        public decimal Cost { get; set; }
-        public decimal UPrice { get; set; }
-        public DateTime UPriceDate { get; set; }
-        public decimal Disc1 { get; set; }
-        public decimal Disc2 { get; set; }
-        public decimal PTope { get; set; }
-        #endregion
-    }
-    #endregion
-
     #region dgProductPricesComp
     public class dgProductPricesComp : Edl256.dgRow
     {
@@ -1109,7 +1068,7 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        public List<enProductPricesComp> Details = new List<enProductPricesComp>();
+        public List<enProductPricesBase> Details = new List<enProductPricesBase>();
         public Edl256.FullObservableCollection<dgProductPricesComp> Products = new Edl256.FullObservableCollection<dgProductPricesComp>();
         public Edl256.FullObservableCollection<dgProductPricesComp> Producto = new Edl256.FullObservableCollection<dgProductPricesComp>();
 
@@ -1143,7 +1102,7 @@ namespace EdlDRO.Ventas
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
-                foreach (enProductPricesComp item in Details.OrderBy(x => x.DaysDue))
+                foreach (enProductPricesBase item in Details.OrderBy(x => x.DaysDue))
                 {
                     if (PurListID != item.PurListID) ValidPList = false;
                     if (BasListID != item.BasListID) ValidBList = false;
@@ -1164,7 +1123,7 @@ namespace EdlDRO.Ventas
                               Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
                             itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
-                            itep.L1PerUti = item.PerUtiSug;
+                            itep.L1PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                             break;
                         }
                         if (item.PListID == PListID2)
@@ -1183,7 +1142,7 @@ namespace EdlDRO.Ventas
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L2PriceUni = Math.Round(itep.L2Price / item.Units, item.Decimals);
                             itep.L2UtiPrice = itep.L2Cost > 0 ? (itep.L2Price * 100 / itep.L2Cost) - 100 : 0;
-                            itep.L2PerUti = item.PerUtiSug;
+                            itep.L2PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                             break;
                         }
                         if (item.PListID == PListID3)
@@ -1202,7 +1161,7 @@ namespace EdlDRO.Ventas
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L3PriceUni = Math.Round(itep.L3Price / item.Units, item.Decimals);
                             itep.L3UtiPrice = itep.L3Cost > 0 ? (itep.L3Price * 100 / itep.L3Cost) - 100 : 0;
-                            itep.L3PerUti = item.PerUtiSug;
+                            itep.L3PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                             break;
                         }
                         if (item.PListID == PListID4)
@@ -1221,7 +1180,7 @@ namespace EdlDRO.Ventas
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L4PriceUni = Math.Round(itep.L4Price / item.Units, item.Decimals);
                             itep.L4UtiPrice = itep.L4Cost > 0 ? (itep.L4Price * 100 / itep.L4Cost) - 100 : 0;
-                            itep.L4PerUti = item.PerUtiSug;
+                            itep.L4PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                             break;
                         }
                         if (item.PListID == PListID5)
@@ -1240,7 +1199,7 @@ namespace EdlDRO.Ventas
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L5PriceUni = Math.Round(itep.L5Price / item.Units, item.Decimals);
                             itep.L5UtiPrice = itep.L5Cost > 0 ? (itep.L5Price * 100 / itep.L5Cost) - 100 : 0;
-                            itep.L5PerUti = item.PerUtiSug;
+                            itep.L5PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                             break;
                         }
                     }
@@ -1254,7 +1213,7 @@ namespace EdlDRO.Ventas
         {
             foreach (dgProductPricesComp item in Products)
             {
-                foreach (enProductPricesComp ited in Details.Where(x => x.ProductID == item.ProductID))
+                foreach (enProductPricesBase ited in Details.Where(x => x.ProductID == item.ProductID))
                 {
                     if (ited.PListID == PListID1)
                     {

@@ -55,12 +55,12 @@ namespace AppDRO
                 if (oEntities != null)
                     oEntities.Clear();
                 oEntities = oBrl.GetList(PListTypeID, Wpf256.bcApplication._UserLog);
-                oEntities.OrderBy(x => x.PListID).ThenBy(x => x.DaysDue);
+                //oEntities.OrderByDescending(x => x.Codigo>0?1:0).ThenBy(x => x.Name);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.enSPriceList oEntity in oEntities)
+                    foreach (EdlDRO.enSPriceList oEntity in oEntities.OrderByDescending(x => x.Codigo > 0 ? 1 : 0).ThenBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

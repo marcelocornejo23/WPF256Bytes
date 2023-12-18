@@ -22,7 +22,7 @@ namespace BrlDRO.Ventas
                     objReg.HTypeID, objReg.GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Ventas.enProductPricesDerv oItem = new EdlDRO.Ventas.enProductPricesDerv();
+                    EdlDRO.Ventas.enProductPricesBase oItem = new EdlDRO.Ventas.enProductPricesBase();
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oItem.ProductName = dr["ProductName"].ToString().Trim();
                     oItem.Detail = dr["Detail"].ToString().Trim();
@@ -82,7 +82,7 @@ namespace BrlDRO.Ventas
                 obj.SetDetails();
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathProducts = XmlPath + "/Details/enProductPricesDerv";
+                string XmlPathProducts = XmlPath + "/Details/enProductPricesBase";
                 RetVal = oDal.UpdProducts(XmlPath, XmlEntity, XmlPathProducts, UserLog);
             }
             catch (Exception ex)

@@ -7,54 +7,6 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region enProductPricesDerv
-    public class enProductPricesDerv
-    {
-        public int Decimals = 2;
-
-        #region Producto
-        public int ProductID { get; set; }
-        public string ProductName { get; set; }
-        public string Detail { get; set; }
-        public string LaboratoryName { get; set; }
-        public string DrugName { get; set; }
-        public string PTypeName { get; set; }
-        public int HTypeID { get; set; }
-        public int DrugID { get; set; }
-        public int DosageID { get; set; }
-        public string DosageComp { get; set; }
-        public int MUnitID { get; set; }
-        public string Power { get; set; }
-        public bool PriceUnq { get; set; }
-        public int Units { get; set; }
-        public decimal PAdjCost { get; set; }
-        public decimal PAdjPrec { get; set; }
-        public bool UpdUPrice { get; set; }
-        public bool UpdReplCost { get; set; }
-        public DateTime InfDate { get; set; }
-        public string InfNote { get; set; }
-        #endregion
-
-        #region Lista
-        public int PListID { get; set; }
-        public int DaysDue { get; set; }
-        public int BasListID { get; set; }
-        public int PurListID { get; set; }
-        public decimal PerUtiSug { get; set; }
-        public decimal PerUtiAdj { get; set; }
-        public bool ApplyPTope { get; set; }
-        public decimal Cost { get; set; }
-        public decimal UPrice { get; set; }
-        public DateTime UPriceDate { get; set; }
-        public decimal Disc1 { get; set; }
-        public decimal Disc2 { get; set; }
-        public decimal PTope { get; set; }
-        public decimal PDisc1 { get; set; }
-        public decimal PDisc2 { get; set; }
-        #endregion
-    }
-    #endregion
-
     #region dgProductPricesDerv
     public class dgProductPricesDerv : Edl256.dgRow
     {
@@ -774,7 +726,7 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        public List<enProductPricesDerv> Details = new List<enProductPricesDerv>();
+        public List<enProductPricesBase> Details = new List<enProductPricesBase>();
         public Edl256.FullObservableCollection<dgProductPricesDerv> Products = new Edl256.FullObservableCollection<dgProductPricesDerv>();
         public Edl256.FullObservableCollection<dgProductPricesDerv> Producto = new Edl256.FullObservableCollection<dgProductPricesDerv>();
 
@@ -814,7 +766,7 @@ namespace EdlDRO.Ventas
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
-                foreach (enProductPricesDerv item in Details.OrderBy(x => x.DaysDue))
+                foreach (enProductPricesBase item in Details.OrderBy(x => x.DaysDue))
                 {
                     if (PurListID != item.PurListID) ValidPList = false;
                     if (BasListID != item.BasListID) ValidBList = false;
@@ -835,7 +787,7 @@ namespace EdlDRO.Ventas
                               Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                             itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
                             itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
-                            itep.L1PerUti = item.PerUtiSug;
+                            itep.L1PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
 
                             itep.L2PurListID = item.PurListID;
                             itep.L2Cost = item.Cost;
@@ -855,7 +807,7 @@ namespace EdlDRO.Ventas
 
                                 itep.L2PriceUni = Math.Round(itep.L2Price / item.Units, item.Decimals);
                                 itep.L2UtiPrice = itep.L2Cost > 0 ? (itep.L2Price * 100 / itep.L2Cost) - 100 : 0;
-                                itep.L2PerUti = item.PerUtiSug;
+                                itep.L2PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                             }
                             break;
                         }
@@ -877,7 +829,7 @@ namespace EdlDRO.Ventas
                                 Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                                 itep.L3PriceUni = Math.Round(itep.L3Price / item.Units, item.Decimals);
                                 itep.L3UtiPrice = itep.L3Cost > 0 ? (itep.L3Price * 100 / itep.L3Cost) - 100 : 0;
-                                itep.L3PerUti = item.PerUtiSug;
+                                itep.L3PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                             }
                             break;
                         }
@@ -913,7 +865,7 @@ namespace EdlDRO.Ventas
             Details.Clear();
             foreach (dgProductPricesDerv item in Products)
             {
-                enProductPricesDerv ited = new enProductPricesDerv();
+                enProductPricesBase ited = new enProductPricesBase();
                 ited.PListID = PListID;
                 ited.ProductID = item.ProductID;
                 ited.Disc1 = item.L3Disc1;
