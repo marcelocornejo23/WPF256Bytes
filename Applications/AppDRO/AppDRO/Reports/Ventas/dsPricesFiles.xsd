@@ -38,6 +38,25 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
+        <xs:element name="ProductsData" msprop:Generator_RowEvHandlerName="ProductsDataRowChangeEventHandler" msprop:Generator_RowDeletedName="ProductsDataRowDeleted" msprop:Generator_RowDeletingName="ProductsDataRowDeleting" msprop:Generator_RowEvArgName="ProductsDataRowChangeEvent" msprop:Generator_TablePropName="ProductsData" msprop:Generator_RowChangedName="ProductsDataRowChanged" msprop:Generator_UserTableName="ProductsData" msprop:Generator_RowChangingName="ProductsDataRowChanging" msprop:Generator_RowClassName="ProductsDataRow" msprop:Generator_TableClassName="ProductsDataDataTable" msprop:Generator_TableVarName="tableProductsData">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ProductID" msprop:Generator_ColumnPropNameInTable="ProductIDColumn" msprop:Generator_ColumnPropNameInRow="ProductID" msprop:Generator_UserColumnName="ProductID" msprop:Generator_ColumnVarNameInTable="columnProductID" type="xs:int" minOccurs="0" />
+              <xs:element name="ProdClipID" msprop:Generator_ColumnPropNameInTable="ProdClipIDColumn" msprop:Generator_ColumnPropNameInRow="ProdClipID" msprop:Generator_UserColumnName="ProdClipID" msprop:Generator_ColumnVarNameInTable="columnProdClipID" type="xs:int" minOccurs="0" />
+              <xs:element name="Units" msprop:Generator_ColumnPropNameInRow="Units" msprop:Generator_ColumnPropNameInTable="UnitsColumn" msprop:Generator_ColumnVarNameInTable="columnUnits" msprop:Generator_UserColumnName="Units" type="xs:int" minOccurs="0" />
+              <xs:element name="HTypeID" msprop:Generator_ColumnPropNameInTable="HTypeIDColumn" msprop:Generator_ColumnPropNameInRow="HTypeID" msprop:Generator_UserColumnName="HTypeID" msprop:Generator_ColumnVarNameInTable="columnHTypeID" type="xs:int" minOccurs="0" />
+              <xs:element name="UpdUPrice" msprop:Generator_ColumnPropNameInTable="UpdUPriceColumn" msprop:Generator_ColumnPropNameInRow="UpdUPrice" msprop:Generator_UserColumnName="UpdUPrice" msprop:Generator_ColumnVarNameInTable="columnUpdUPrice" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ReplCost" msprop:Generator_ColumnPropNameInRow="ReplCost" msprop:Generator_ColumnPropNameInTable="ReplCostColumn" msprop:Generator_ColumnVarNameInTable="columnReplCost" msprop:Generator_UserColumnName="ReplCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PAdjPrec" msprop:Generator_ColumnPropNameInTable="PAdjPrecColumn" msprop:Generator_ColumnPropNameInRow="PAdjPrec" msprop:Generator_UserColumnName="PAdjPrec" msprop:Generator_ColumnVarNameInTable="columnPAdjPrec" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
       </xs:choice>
     </xs:complexType>
   </xs:element>

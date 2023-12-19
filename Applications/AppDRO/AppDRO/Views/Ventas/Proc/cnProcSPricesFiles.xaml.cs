@@ -268,6 +268,39 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region ProductsData
+        private void ProductsData(bool WriteSchema, string PathFolder, string FileName,
+            List<EdlDRO.Ventas.cmProductData> oCollection,
+            Reports.Ventas.dsPricesFiles.ProductsDataDataTable dt)
+        {
+            try
+            {
+                int Index = 0;
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(DateTime.Now);
+                EdlDRO.Ventas.ffProductsData oFile = new EdlDRO.Ventas.ffProductsData();
+
+                foreach (EdlDRO.Ventas.cmProductData item in oCollection)
+                {
+                    int Renglon = Index + 1;
+                    dt.AddPricesProdRow(item.ProductID, item.ProdClipID,
+                        item.HTypeID, item.UpdUPrice, item.ReplCost, item.PAdjPrec,
+                        item.Disc1, item.Disc2, item.Price, item.PriceUnid, item.PUtiCost);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
     }
 }
 
