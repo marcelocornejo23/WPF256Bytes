@@ -67,5 +67,38 @@ namespace BrlDRO.Ventas
             }
         }
         #endregion
+
+        #region GetProductsData
+        public void GetProductsData(string FileName,
+            List<EdlDRO.Ventas.cmProductData> oCollection, string UserLog)
+        {
+            DalDRO.Ventas.daPricesFiles oDal = new DalDRO.Ventas.daPricesFiles();
+            try
+            {
+                DataTable dt = oDal.GetProductsData(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Ventas.cmProductData oEntity = new EdlDRO.Ventas.cmProductData();
+                    oEntity.FileName = FileName;
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.ProdClipID = Bdl256.fnHelper.ConvertToInt32(dr["ProdClipID"]);
+                    oEntity.ProdClipName = dr["ProdClipName"].ToString().Trim();
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    bool upduprice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
+                    oEntity.UpdUPrice = upduprice ? "S" : "N";
+                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
+                    oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
     }
 }

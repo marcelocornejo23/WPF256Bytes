@@ -78,6 +78,9 @@ namespace AppDRO
                             case 1:
                                 oBrl.GetPricesListCust(item.FileName, obj.PricesListCust, Wpf256.bcApplication._UserLog);
                                 break;
+                            case 2:
+                                oBrl.GetProductsData(item.FileName, obj.ProductsData, Wpf256.bcApplication._UserLog);
+                                break;
                         }
                     }
                 }
@@ -197,6 +200,11 @@ namespace AppDRO
                         PricesCust(obj.WriteSchema, PathFolder, FileName, obj.PricesListCust,
                             new Reports.Ventas.dsPricesFiles.PricesCustDataTable());
                         break;
+                    case "UpdPData":
+                        pgpBegin(obj.ProductsData.Count + 10);
+                        ProductsData(obj.WriteSchema, PathFolder, FileName, obj.ProductsData,
+                            new Reports.Ventas.dsPricesFiles.ProductsDataDataTable());
+                        break;
                 }
             }
             catch (Exception ex)
@@ -283,9 +291,8 @@ namespace AppDRO
                 foreach (EdlDRO.Ventas.cmProductData item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    dt.AddPricesProdRow(item.ProductID, item.ProdClipID,
-                        item.HTypeID, item.UpdUPrice, item.ReplCost, item.PAdjPrec,
-                        item.Disc1, item.Disc2, item.Price, item.PriceUnid, item.PUtiCost);
+                    dt.AddProductsDataRow(item.ProductID, item.ProdClipID, item.Units,
+                        item.HTypeID, item.UpdUPrice, item.ReplCost, item.PAdjPrec);
                     Index++;
                     pgpUpdate(Index);
                 }

@@ -226,9 +226,11 @@ namespace EdlDRO.Ventas
         private string _detail;
         private int _prodclipid;
         private string _prodclipname;
+        private int _units;
         private int _htypeid;
-        private decimal _padjprec;
+        private string _upduprice;
         private decimal _replcost;
+        private decimal _padjprec;
         public string FileName
         {
             get { return _filename; }
@@ -259,20 +261,30 @@ namespace EdlDRO.Ventas
             get { return _prodclipname; }
             set { _prodclipname = value; RaisePropertyChanged("ProdClipName"); }
         }
+        public int Units
+        {
+            get { return _units; }
+            set { _units = value; RaisePropertyChanged("Units"); }
+        }
         public int HTypeID
         {
             get { return _htypeid; }
             set { _htypeid = value; RaisePropertyChanged("HTypeID"); }
         }
-        public decimal PAdjPrec
+        public string UpdUPrice
         {
-            get { return _padjprec; }
-            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+            get { return _upduprice; }
+            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
         }
         public decimal ReplCost
         {
             get { return _replcost; }
             set { _replcost = value; RaisePropertyChanged("ReplCost"); }
+        }
+        public decimal PAdjPrec
+        {
+            get { return _padjprec; }
+            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
         }
     }
     #endregion
@@ -379,6 +391,7 @@ namespace EdlDRO.Ventas
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PListID", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProductID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProdClipID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Units", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "UnitPrice", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ReplCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
@@ -415,6 +428,7 @@ namespace EdlDRO.Ventas
             Separator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProductID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProdClipID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Units", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "HTypeID", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ReplCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });

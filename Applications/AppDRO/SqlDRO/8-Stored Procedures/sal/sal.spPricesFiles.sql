@@ -52,3 +52,33 @@ Begin
 	End Catch
 End	
 GO
+
+Create Or Alter Procedure [sal].[uspGetProductsDataFiles]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.ProductID,ProductName=a.Name,a.Detail,
+			Units=case when a.Units=0 then 1 else a.Units end,
+			a.HTypeID,a.UpdUPrice,a.ReplCost,a.PAdjPrec,
+			ProdClipID=isnull(b.ProdCliID,a.ProductID),
+			ProdClipName=isnull(b.Description,c.NOM),
+			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end
+			From [pro].[Products] a
+			Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] c On isnull(b.ProdCliID,a.ProductID)=c.COD
+			Where a.Active=1 and 
+				case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
