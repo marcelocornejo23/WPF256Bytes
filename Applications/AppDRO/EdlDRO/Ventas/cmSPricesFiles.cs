@@ -71,6 +71,8 @@ namespace EdlDRO.Ventas
         private int _plistid;
         private int _customerid;
         private string _customername;
+        private decimal _dtotro;
+        private decimal _dtohos;
         public string FileName
         {
             get { return _filename; }
@@ -90,6 +92,16 @@ namespace EdlDRO.Ventas
         {
             get { return _customername; }
             set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+        public decimal DtoTro
+        {
+            get { return _dtotro; }
+            set { _dtotro = value; RaisePropertyChanged("DtoTro"); }
+        }
+        public decimal DtoHos
+        {
+            get { return _dtohos; }
+            set { _dtohos = value; RaisePropertyChanged("DtoHos"); }
         }
     }
     #endregion
@@ -414,6 +426,8 @@ namespace EdlDRO.Ventas
             Separator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PListID", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CustomerID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DtoTro", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DtoHos", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
         }
     }
     #endregion

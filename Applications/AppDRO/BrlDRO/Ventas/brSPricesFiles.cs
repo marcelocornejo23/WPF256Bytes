@@ -58,6 +58,8 @@ namespace BrlDRO.Ventas
                     oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
+                    oEntity.DtoTro = Bdl256.fnHelper.ConvertToDecimal(dr["DtoTro"]);
+                    oEntity.DtoHos = Bdl256.fnHelper.ConvertToDecimal(dr["DtoHos"]);
                     oCollection.Add(oEntity);
                 }
             }

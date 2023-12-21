@@ -39,7 +39,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PListID=b.Codigo,a.CustomerID,CustomerName=a.Name
+		Select PListID=b.Codigo,a.CustomerID,CustomerName=a.Name,
+			DtoTro=isnull(b.DesctoTro,0),DtoHos=isnull(b.DesctoHos,0)
 			From [sal].[vCustomersBase] a
 			Left Outer Join [sal].[PricesList] b On a.PlistID=b.PListID
 			Where a.PListID>0

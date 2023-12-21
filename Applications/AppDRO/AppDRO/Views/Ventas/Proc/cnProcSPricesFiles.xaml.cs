@@ -260,7 +260,7 @@ namespace AppDRO
                 foreach (EdlDRO.Ventas.cmPricesListCust item in oCollection)
                 {
                     int Renglon = Index + 1;
-                    dt.AddPricesCustRow(item.PListID, item.CustomerID);
+                    dt.AddPricesCustRow(item.PListID, item.CustomerID, item.DtoTro, item.DtoHos);
                     Index++;
                     pgpUpdate(Index);
                 }
