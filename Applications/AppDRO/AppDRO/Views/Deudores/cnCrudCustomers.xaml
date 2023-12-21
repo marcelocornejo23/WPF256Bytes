@@ -75,7 +75,7 @@
                                 Key="Lista de Precio:" valBinding="true" 
                                 cntMargin="20,0,0,0" lblWidth="115"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="7" x:Name="Discount1" 
+                            <!--<cc:ccLblTextBox Grid.Row="7" x:Name="Discount1" 
                                 Key="Desctos Troquel:" 
                                 valBinding="True" 
                                 cntMargin="20,0,0,0" lblWidth="115" 
@@ -92,7 +92,7 @@
                             <cc:ccLblTextBox Grid.Row="8" x:Name="Discount4" 
                                 Key=" + "  lblWidth="20"   
                                 valBinding="True" cntMargin="180,0,0,0"     
-                                Style="{DynamicResource wpfDisc2DecStyle}"/>
+                                Style="{DynamicResource wpfDisc2DecStyle}"/>-->
                         </Grid>
                     </cc:bcTabItem>
                     <cc:bcTabItem x:Name="grdTab1" Header="Contabilidad"
