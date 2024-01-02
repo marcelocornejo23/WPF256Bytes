@@ -151,6 +151,7 @@
     <Compile Include="Trazabilidad\daAgentTypes.cs" />
     <Compile Include="Trazabilidad\daAnmatDisposiciones.cs" />
     <Compile Include="Trazabilidad\daAnmat.cs" />
+    <Compile Include="Trazabilidad\daDispatchSeries.cs" />
     <Compile Include="Trazabilidad\daErrorTypes.cs" />
     <Compile Include="Trazabilidad\daEventGroups.cs" />
     <Compile Include="Trazabilidad\daEventTypes.cs" />

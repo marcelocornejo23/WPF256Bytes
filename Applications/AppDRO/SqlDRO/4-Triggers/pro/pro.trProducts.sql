@@ -28,10 +28,12 @@ Begin
 		Update [pro].[Products] 
 			Set LastCost=z.LastCost,ReplCost=z.ReplCost,AverageCost=z.AverageCost,
 				PAdjPrec=z.PAdjPrec,PUtiCost=z.PUtiCost,
-				UPrice=case when y.AlfaBetaID=0 and y.HTypeID>1 then 
+				UPrice=case when y.UpdUPrice=0 then 
 					z.ReplCost+round(z.ReplCost*z.PAdjPrec/100,2) else UPrice end
 			From [pro].[Products] y,
-			(Select ProductID=b.ProductID,PAdjPrec=isnull(a.UTI,0),PUtiCost=isnull(a.UTL,0),
+			(Select ProductID=b.ProductID,
+				PAdjPrec=case when isnull(a.UTI,0)=250 then c.PAdjPrec else isnull(a.UTI,0) end,
+				PUtiCost=isnull(a.UTL,0),
 				LastCost=round((case when b.Units=0 then 1 else b.Units end/case when b.UnitsCli=0 then 1 else b.UnitsCli end)*isnull(a.COS,0),2),
 				AverageCost=round((case when b.Units=0 then 1 else b.Units end/case when b.UnitsCli=0 then 1 else b.UnitsCli end)*isnull(a.CPR,0),2),
 				ReplCost=case when round((case when b.Units=0 then 1 else b.Units end/case when b.UnitsCli=0 then 1 else b.UnitsCli end)*isnull(a.COC,0),2)>0
@@ -39,6 +41,7 @@ Begin
 					else round((case when b.Units=0 then 1 else b.Units end/case when b.UnitsCli=0 then 1 else b.UnitsCli end)*isnull(a.COS,0),2) end
 				From Inserted b
 				Left Outer Join [256DBF].[dbf].[prdStoBOS] a On a.COD=b.ProdCliID
+				Left Outer Join [dbo].[Parameters] c On c.ParameterID=1
 				Where b.AlfaBetaID=0 and b.ProdCliID>0 and a.COD is not null) z
 			Where y.ProductID=z.ProductID
 		-----------------------------------------------------------------------------------------------
@@ -71,10 +74,12 @@ Begin
 				Set LastCost=z.LastCost,ReplCost=z.ReplCost,AverageCost=z.AverageCost,
 					PAdjPrec=case when y.AlfaBetaID=0 and y.HTypeID>1 then z.PAdjPrec else 0 end,
 					PUtiCost=z.PUtiCost,
-					UPrice=case when y.AlfaBetaID=0 and y.HTypeID>1 then 
+					UPrice=case when y.UpdUPrice=0 then 
 						z.ReplCost+round(z.ReplCost*z.PAdjPrec/100,2) else y.UPrice end
 				From [pro].[Products] y,
-				(Select ProductID=i.ProductID,PAdjPrec=isnull(b.UTI,0),PUtiCost=isnull(b.UTL,0),
+				(Select ProductID=i.ProductID,
+					PAdjPrec=case when isnull(b.UTI,0)=250 then c.PAdjPrec else isnull(b.UTI,0) end,
+					PUtiCost=isnull(b.UTL,0),
 					LastCost=round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COS,0),2),
 					AverageCost=round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.CPR,0),2),
 					ReplCost=case when round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COC,0),2)>0
@@ -83,6 +88,7 @@ Begin
 					From Inserted i
 					Left Outer Join Deleted d On i.ProductID=d.ProductID
 					Left Outer Join [256DBF].[dbf].[prdStoBOS] b On i.ProdCliID=b.COD
+					Left Outer Join [dbo].[Parameters] c On c.ParameterID=1
 					Where (i.ProdCliID<>d.ProdCliID and i.ProdCliID>0)
 						and b.COD is not null) z
 				Where y.ProductID=z.ProductID

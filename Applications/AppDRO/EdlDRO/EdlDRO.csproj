@@ -155,6 +155,7 @@
     <Compile Include="Trazabilidad\cmAgents.cs" />
     <Compile Include="Trazabilidad\cmAgentTypes.cs" />
     <Compile Include="Trazabilidad\cmAnmat.cs" />
+    <Compile Include="Trazabilidad\cmDispatchSerie.cs" />
     <Compile Include="Trazabilidad\cmErrorTypes.cs" />
     <Compile Include="Trazabilidad\cmEventGroups.cs" />
     <Compile Include="Trazabilidad\cmEventTypes.cs" />

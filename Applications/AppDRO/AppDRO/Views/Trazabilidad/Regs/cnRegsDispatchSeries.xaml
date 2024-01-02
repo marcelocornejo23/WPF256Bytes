@@ -1,0 +1,43 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsDispatchSeries"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP" 
+             xmlns:dro="clr-namespace:AppDRO"         
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <dro:ccCboProdSerials Grid.Row="1" x:Name="SerialID" 
+            cntIsRequired="True"
+            Style="{DynamicResource proProdSerialRepStyle}"/>
+        <erp:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
+            valBinding="true" cntIsRequired="True"
+            Style="{DynamicResource gerCustomerStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DocPto" 
+            valBinding="True" Key="Nº de Remito:"
+            cntIsReadOnly="True"
+            cntIsRequired="True" lblWidth="100"
+            Style="{DynamicResource genDocPtoStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DocNum" 
+            lblWidth="0" Key="Nº de Remito:"
+            cntMargin="150,0,0,0" 
+            valBinding="True" cntIsRequired="True"
+            txtStringFormatDisabled="########"
+            Style="{DynamicResource genDocNumStyle}"/>
+    </Grid>
+</ui:cnRegs>
+  

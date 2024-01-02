@@ -294,7 +294,7 @@ namespace EdlDRO
         {
             get
             {
-                return ProdCliID > 0 ? ProdCliID.ToString() : ProductID.ToString();
+                return ProdCliID > 0 ? ProdCliID.ToString() + ProductID.ToString() : ProductID.ToString();
             }
         }
         #endregion
