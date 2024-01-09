@@ -54,24 +54,11 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, true);
                 }
-
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
-        }
-        #endregion
-
-        #region ValidBeginProcess
-        public override string ValidBeginProcess()
-        {
-            string RetVal = "";
-            if (objReg.SerialID == 0 || objReg.DocPto == 0 || objReg.DocNum == 0)
-            {
-                RetVal = "DEBE COMPLETARSE LA SEIRE Y EL NUMERO DE REMITO";
-            }
-            return RetVal;
         }
         #endregion
 
@@ -83,12 +70,22 @@ namespace AppDRO
             {
                 pgbBegin(5);
                 BrlDRO.Trazabilidad.brDispatchSeries oBiz = new BrlDRO.Trazabilidad.brDispatchSeries();
-                //oBiz.UpdData(objReg, Wpf256.bcApplication._UserLog);
+                RetVal = oBiz.UpdData(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
-                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESO FINALIZADO");
+                if (!string.IsNullOrEmpty(RetVal))
+                {
+                    int b = 0;
+                    int a = 1 / b;
+                }
             }
             catch (Exception exCmd)
             {
+                if (!string.IsNullOrEmpty(RetVal))
+                {
+                    Exception ex = new Exception(RetVal);
+                    throw (ex);
+                }
+                else
                 throw (exCmd);
             }
             return RetVal;

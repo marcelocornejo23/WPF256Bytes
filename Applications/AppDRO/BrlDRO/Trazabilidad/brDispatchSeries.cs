@@ -9,12 +9,13 @@ namespace BrlDRO.Trazabilidad
     public class brDispatchSeries
     {
         #region UpdData
-        public void UpdData(EdlDRO.cmDispachSerie objReg, string UserLog)
+        public string UpdData(EdlDRO.cmDispachSerie objReg, string UserLog)
         {
+            string RetVal = "";
             DalDRO.Trazabilidad.daDispatchSeries oDal = new DalDRO.Trazabilidad.daDispatchSeries();
             try
             {
-                int Flag = oDal.UpdData(objReg.SerialID, objReg.DocPto, objReg.DocNum, UserLog);
+                RetVal = oDal.UpdData(objReg.SerialID, objReg.CustomerID, objReg.DocPto, objReg.DocNum, UserLog);
             }
             catch (Exception ex)
             {
@@ -24,6 +25,7 @@ namespace BrlDRO.Trazabilidad
             {
                 oDal = null;
             }
+            return RetVal;  
         }
         #endregion
     }

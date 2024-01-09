@@ -72,8 +72,10 @@ Begin
 			From [pro].[Products] a
 			Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] c On isnull(b.ProdCliID,a.ProductID)=c.COD
+			Left Outer Join [pro].[Products] d On b.ProductID=d.ProductID
 			Where a.Active=1 and 
 				case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end=1
+				and d.Active=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -83,3 +85,4 @@ Begin
 	End Catch
 End	
 GO
+
