@@ -110,7 +110,7 @@
                     <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                         Key="Forma de Pago:" 
                         valBinding="true" 
-                        valWidth="200" 
+                        valWidth="200" cboMaxItemsCollection="100"
                         cntMargin="40,0,70,0" lblWidth="115"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 

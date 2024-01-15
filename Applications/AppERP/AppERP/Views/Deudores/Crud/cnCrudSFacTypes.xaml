@@ -83,7 +83,7 @@
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                         Key="Forma de Pago:" 
-                        valBinding="true" 
+                        valBinding="true" cboMaxItemsCollection="100"
                         valWidth="200" cntMargin="50,0,0,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="3" x:Name="FDiscount" 

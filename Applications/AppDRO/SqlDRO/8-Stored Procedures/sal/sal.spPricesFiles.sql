@@ -76,6 +76,19 @@ Begin
 			Where a.Active=1 and 
 				case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end=1
 				and d.Active=1
+			Union
+		Select a.ProductID,ProductName=a.Name,a.Detail,
+			Units=case when a.Units=0 then 1 else a.Units end,
+			a.HTypeID,a.UpdUPrice,a.ReplCost,a.PAdjPrec,
+			ProdClipID=isnull(b.ProdCliID,a.ProductID),
+			ProdClipName=isnull(b.Description,c.NOM),
+			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end
+			From [pro].[Products] a
+			Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] c On isnull(b.ProdCliID,a.ProductID)=c.COD
+			Where a.Active=1 and b.ProdCliID is null 
+			--and a.PAdjPrec>0
+				and a.UpdUPrice=0
 	End Try
 	Begin Catch
 		Set @Flag=-1

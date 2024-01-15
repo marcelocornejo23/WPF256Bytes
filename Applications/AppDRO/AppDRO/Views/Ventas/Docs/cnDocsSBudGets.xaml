@@ -91,6 +91,7 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                     Key="Pago:" cntTabOrder="4"
+                    cboMaxItemsCollection="100"
                     valBinding="true" cntIsReadOnly="True"
                     cntMargin="235,0,0,0" lblWidth="60"
                     valWidth="165" cntIsRequired="true"

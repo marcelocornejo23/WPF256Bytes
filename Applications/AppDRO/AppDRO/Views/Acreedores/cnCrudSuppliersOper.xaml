@@ -36,7 +36,7 @@
                                 cntMargin="20,0,70,0" lblWidth="115"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                             <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
-                                Key="Forma de Pago:" 
+                                Key="Forma de Pago:" cboMaxItemsCollection="100"
                                 valBinding="true" cntIsRequired="true"
                                 cntMargin="20,0,0,0" lblWidth="115"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
