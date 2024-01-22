@@ -39,6 +39,13 @@ namespace EdlDRO.Compras
         private string _llistname;
         private string _ptypename;
         private string _plistname;
+        private bool? _lastrecord;
+
+        public bool? LastRecord
+        {
+            get { return _lastrecord; }
+            set { _lastrecord = value; RaisePropertyChanged("LastRecord"); }
+        }
 
         [Edl256.Help(HelpText = "NotQuery")]
         public bool? LabFilter

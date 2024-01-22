@@ -8,7 +8,7 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"  
              xmlns:dro="clr-namespace:AppDRO"
              cntPrimaryKey="DocID"
-             cntQueryOrder="DocDate Desc"           
+             cntQueryOrder="LastRecord Desc,LaboratoryName,DocDate Desc"           
              mc:Ignorable="d" cntAllowBtnAudit="True" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
@@ -39,10 +39,15 @@
                     valWidth="200" lblWidth="60" cntMargin="0,0,0,0"
                     RaiseValueChanged="LaboratoryID_RaiseValueChanged"           
                     Style="{DynamicResource alfLaboratoryStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="LastRecord" 
+                    HorizontalAlignment="Left" cntIsGridQuery="False"
+                    Key="Ultimo Registro:" lblWidth="80"
+                    valBinding="True" cntMargin="0,0,0,0"
+                    Style="{DynamicResource wpfActiveStyle}"/>                
                 <cc:ccLblCheckBox Grid.Row="1" x:Name="LabFilter" 
-                    HorizontalAlignment="Left"
-                    cntTabOrder="9" Key="Filtrar Busqueda de Productos por Laboratorio:"
-                    valBinding="True" lblWidth="245" cntMargin="0,0,0,0"
+                    HorizontalAlignment="Left" cntIsGridQuery="False"
+                    cntTabOrder="9" Key="Productos por Laboratorio:"
+                    valBinding="True" lblWidth="155" cntMargin="90,0,0,0"
                     Style="{DynamicResource wpfActiveStyle}"/>
             </Grid>
             <Grid Grid.Column="1">

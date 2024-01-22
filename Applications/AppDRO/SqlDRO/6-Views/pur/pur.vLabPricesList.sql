@@ -13,7 +13,10 @@ GO
 
 Create Or Alter View [pur].[vLabPricesList]
 As
-Select a.*,LaboratoryName=ISNULL(b.Name,''),
+Select a.*,
+	LastRecord=case when row_number() over (partition by a.LaboratoryID,a.PListID 
+		order by a.laboratoryid,a.plistid,a.docdate desc)=1 then 1 else 0 end,
+	LaboratoryName=ISNULL(b.Name,''),
 	PTypeName=ISNULL(c.Name,''),
 	LListName=ISNULL(d.Name,''),
 	PListName=isnull(e.Name,'')

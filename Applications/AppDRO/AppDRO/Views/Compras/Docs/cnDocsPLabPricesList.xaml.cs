@@ -40,6 +40,7 @@ namespace AppDRO
             _oDefContext = def;
             def.TasIva = (decimal)21;
             def.DiscDrog = (decimal)31.03;
+            //def.LastRecord = true;
             _oEntContext = new EdlDRO.Compras.cmDocPLabPricesList();
             _oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
             InitializeComponent();

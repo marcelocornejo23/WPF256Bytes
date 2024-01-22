@@ -123,6 +123,7 @@ namespace BrlDRO.Compras
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntity.LastRecord = Bdl256.fnHelper.ConvertToBoolean(dr["LastRecord"]);
                     oEntities.Add(oEntity);
                 }
             }
