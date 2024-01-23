@@ -421,6 +421,7 @@ namespace Wpf256
                         else obj.name = ctr.Name;
                         if (AddColumn)
                         {
+                            obj.name = obj.name.Substring(1, 1) == "_" ? obj.name.Substring(2, obj.name.Length - 2) : obj.name;
                             obj.header = obj.name == "Active" || obj.name == "StdId" ? ctr.Key.Substring(0, 1).ToUpper() :
                                 ctr.cntKeyQuery != "" ? ctr.cntKeyQuery.ToUpper() : ctr.Key.Substring(0, ctr.Key.Length - 1).ToUpper();
                             obj.classname = classname;
@@ -471,6 +472,7 @@ namespace Wpf256
             {
                 ecDataGridColumn obj = new ecDataGridColumn();
                 obj.name = colName;
+                obj.name = obj.name.Substring(1, 1) == "_" ? obj.name.Substring(2, obj.name.Length - 2) : obj.name;
                 obj.header = colHeader.ToUpper();
                 obj.width = colWidth;
                 obj.ordnum = colOrder;

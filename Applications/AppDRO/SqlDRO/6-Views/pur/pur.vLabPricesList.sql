@@ -14,18 +14,21 @@ GO
 Create Or Alter View [pur].[vLabPricesList]
 As
 Select a.*,
-	LastRecord=case when row_number() over (partition by a.LaboratoryID,a.PListID 
-		order by a.laboratoryid,a.plistid,a.docdate desc)=1 then 1 else 0 end,
+	LastRecord=case when row_number() over (partition by a.LaboratoryID,d.LTypeID
+		order by a.laboratoryid,d.ltypeid,a.docdate desc)=1 then 1 else 0 end,
 	LaboratoryName=ISNULL(b.Name,''),
 	PTypeName=ISNULL(c.Name,''),
 	LListName=ISNULL(d.Name,''),
-	PListName=isnull(e.Name,'')
+	PListName=isnull(e.Name,''),
+	LTypeName=ISNULL(f.Name,'')
 	From [pur].[LabPricesList] a
 	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 	Left Outer Join [pro].[ProductTypes] c On a.PTypeID=c.PTypeID
 	Left Outer Join [pur].[LabPriceList] d On a.LListID=d.LListID
 	Left Outer Join [pur].[PricesList] e On a.PListID=e.PListID
+	Left Outer Join [pur].[LabListTypes] f On d.LTypeID=f.LTypeID
 GO
+
 
 Create Or Alter View [pur].[vLabPricesListProducts]
 As
