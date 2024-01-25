@@ -404,8 +404,17 @@ namespace BrlDRO.Compras
                                 oEntity.LQtyPay = Bdl256.fnHelper.ConvertToInt32(QtyPay);
                                 if (oEntity.LQtyPay == 0) oEntity.LQtyPay = oEntity.LQtyIng;
                                 break;
+                            case 30:
+                                oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr[ColNro]);
+                                break;
                             case 31:
                                 oEntity.Note = dr[ColNro].ToString().Trim();
+                                break;
+                            case 32:
+                                //discontinuado, no se lee la columna, se carga en la pantalla
+                                break;
+                            case 33:
+                                //iva exento, no se lee la columna, se carga en la pantalla
                                 break;
                             case 34:
                                 oEntity.DatVar1 = dr[ColNro].ToString().Trim();
@@ -413,14 +422,17 @@ namespace BrlDRO.Compras
                             case 35:
                                 oEntity.DatVar2 = dr[ColNro].ToString().Trim();
                                 break;
+                            case 36:
+                                //codigo de producto no se lee, se utiliza codigo laboratorio o de distribuidora
+                                break;
                         }
                     }
                     bool Codigo = false;
                     bool Produc = false;
                     bool Precio = false;
                     if ((!String.IsNullOrEmpty(oEntity.BarCode) ? Edl256.Helper.IsNumeric(oEntity.BarCode) : false) ||
-                        (!String.IsNullOrEmpty(oEntity.LabCode) ? Edl256.Helper.IsNumeric(oEntity.LabCode) : false) ||
-                        (!String.IsNullOrEmpty(oEntity.DisCode) ? Edl256.Helper.IsNumeric(oEntity.DisCode) : false) ||
+                        (!String.IsNullOrEmpty(oEntity.LabCode) ? true : false) ||
+                        (!String.IsNullOrEmpty(oEntity.DisCode) ? true : false) ||
                         (!String.IsNullOrEmpty(oEntity.Gtin) ? Edl256.Helper.IsNumeric(oEntity.Gtin) : false) ||
                         (!String.IsNullOrEmpty(oEntity.Certificate) ? Edl256.Helper.IsNumeric(oEntity.Certificate) : false) ||
                         (!String.IsNullOrEmpty(oEntity.Troquel) ? Edl256.Helper.IsNumeric(oEntity.Troquel) : false) ||

@@ -72,7 +72,7 @@ namespace AppDRO
                 PTypeID.IsEnabled = true;
                 HTypeID.IsEnabled = true;
                 GroupID.IsEnabled = true;
-                btnSearch.IsEnabled = true;
+                //btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
             catch (Exception exCmd)
@@ -104,7 +104,7 @@ namespace AppDRO
                         }
                         LaboratoryID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
-                        btnSearch.IsEnabled = false;
+                        //btnSearch.IsEnabled = false;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);

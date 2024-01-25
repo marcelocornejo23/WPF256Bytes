@@ -132,6 +132,7 @@
     <Compile Include="CustomControls\Deudores\cboSFacTypes.cs" />
     <Compile Include="CustomControls\Deudores\cboSInvTypes.cs" />
     <Compile Include="CustomControls\Deudores\cboSSubAccounts.cs" />
+    <Compile Include="CustomControls\General\ccCboActive.cs" />
     <Compile Include="CustomControls\General\ccCboAdmDocs.cs" />
     <Compile Include="CustomControls\General\ccCboAppDocs.cs" />
     <Compile Include="CustomControls\General\ccCboStates.cs" />

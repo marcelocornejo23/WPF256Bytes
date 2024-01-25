@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"   
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
@@ -16,64 +17,154 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <dro:ccCboLaboratories Grid.Row="0" x:Name="LaboratoryID" 
-            valBinding="true" cntMargin="0,5,0,0"
-            valWidth="220" lblWidth="70" 
-            Style="{DynamicResource alfLaboratoryStyle}"/>
-        <dro:ccCboDrugs Grid.Row="0" x:Name="DrugID" 
-            valBinding="true" cntMargin="300,5,0,0"
-            valWidth="220" lblWidth="70" 
-            Style="{DynamicResource alfDrugStyle}"/>
-        <dro:ccCboProductTypes Grid.Row="0" x:Name="PTypeID" 
-            Key="Tipo de Prod:" valBinding="true" 
-            cboMaxItemsCollection="99"
-            valWidth="220" lblWidth="70" 
-            cntMargin="600,5,0,0"                               
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboProdSaleTypes Grid.Row="0" x:Name="HTypeID" 
-            Key="Tipo de Venta:" valBinding="true" 
-            valWidth="220" lblWidth="70" 
-            cntMargin="900,5,0,0"                                   
-            Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboProductGroups Grid.Row="0" x:Name="GroupID" 
-            Key="Grupo Prod:" valBinding="true" 
-            valWidth="220" lblWidth="70"
-            cntMargin="1200,5,0,0" 
-            Style="{DynamicResource genEntityGroupsStyle}"/>
-
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>                
+                <ColumnDefinition Width="Auto"/>                
+            </Grid.ColumnDefinitions>
+            <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
+                valBinding="true" cntMargin="0,5,0,0"
+                valWidth="200" lblWidth="70" 
+                Style="{DynamicResource alfLaboratoryStyle}"/>
+            <dro:ccCboDrugs Grid.Column="1" x:Name="DrugID" 
+                valBinding="true" cntMargin="0,5,0,0"
+                valWidth="200" lblWidth="50" 
+                Style="{DynamicResource alfDrugStyle}"/>
+            <dro:ccCboProductTypes Grid.Column="2" x:Name="PTypeID" 
+                Key="Tipo de Prod:" valBinding="true" 
+                cboMaxItemsCollection="99"
+                valWidth="200" lblWidth="70" 
+                cntMargin="0,5,0,0"
+                Style="{DynamicResource RbvComboBoxStyle}"/>
+            <dro:ccCboProductGroups Grid.Column="3" x:Name="GroupID" 
+                Key="Grupo Prod:" valBinding="true" 
+                valWidth="200" lblWidth="70"
+                cntMargin="0,5,0,0" 
+                Style="{DynamicResource genEntityGroupsStyle}"/>
+            <dro:ccCboProdSaleTypes Grid.Column="4" x:Name="HTypeID" 
+                Key="Tipo de Venta:" valBinding="true" 
+                valWidth="200" lblWidth="80" 
+                cntMargin="0,5,0,0"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <cc:ccButton  Grid.Column="5" x:Name="btnSearch"  
+                Content="BUSCAR" Height="22"
+                Width="70" Margin="10,-3,0,0"
+                Click="btnSearch_Click"            
+                Style="{DynamicResource ButtonStyle}"/>            
+        </Grid>
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>                
             </Grid.ColumnDefinitions>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="InfNote" 
-                Key="Observaciones:" valBinding="True"
-                lblWidth="70" cntMargin="75,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="StockCri" 
-                Key="Stock Critico:" valBinding="True"
-                lblWidth="70" cntMargin="205,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="TempLack" 
-                Key="Falta Temporal:" valBinding="True"
-                lblWidth="80" cntMargin="370,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="AllowChg" 
-                Key="Permite Canje:" valBinding="True"
-                lblWidth="70" cntMargin="505,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="QuoteReq" 
-                Key="Solicitar Cotizacion:" valBinding="True"
-                lblWidth="110" cntMargin="765,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
-            <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
-                Content="BUSCAR" Height="22"
-                Width="70" Margin="235,-3,0,0"
-                Click="btnSearch_Click"            
-                Style="{DynamicResource ButtonStyle}"/>
+            
+            <erp:ccCboEnabled Grid.Column="0" x:Name="RelLab" 
+                Key="Listas de Laboratorio:" valBinding="true" 
+                valWidth="120" lblWidth="110"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboEnabled Grid.Column="1" x:Name="RelClipper" 
+                Key="Clipper:" valBinding="true" 
+                valWidth="120" lblWidth="50"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboEnabled Grid.Column="2" x:Name="xEnabled" 
+                Key="Act. Precio:" valBinding="true" 
+                valWidth="120" lblWidth="70"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboEnabled Grid.Column="3" x:Name="yEnabled" 
+                Key="Listas de Precios:" valBinding="true" 
+                valWidth="120" lblWidth="80"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboEnabled Grid.Column="4" x:Name="zEnabled" 
+                Key="Dctos de Compra:" valBinding="true" 
+                valWidth="120" lblWidth="90"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>            
+            <erp:ccCboActive Grid.Column="5" x:Name="Active" 
+                Key="Activos:" valBinding="true" 
+                valWidth="120" lblWidth="50"
+                cntMargin="0,0,0,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboEnabled Grid.Column="6" x:Name="Enabled" 
+                Key="Habilitados:" valBinding="true" 
+                valWidth="120" lblWidth="70"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>            
         </Grid>
 
-        <Grid Grid.Row="3" Margin="5,5,5,5">
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>                
+            </Grid.ColumnDefinitions>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="CostDes" 
+                Key="Costos Desactualizados:" valBinding="True"
+                lblWidth="120" cntMargin="0,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="1" x:Name="PriceDes" 
+                Key="Precios Desactualizados:" valBinding="True"
+                lblWidth="120" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="2" x:Name="InfNote" 
+                Key="Observaciones:" valBinding="True"
+                lblWidth="70" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="3" x:Name="StockCri" 
+                Key="Stock Critico:" valBinding="True"
+                lblWidth="70" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+
+            <cc:ccLblCheckBox Grid.Column="4" x:Name="Discontinued" 
+                Key="Discontinuados:" valBinding="True"
+                lblWidth="90" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
+            <cc:ccLblCheckBox Grid.Column="5" x:Name="TempLack" 
+                Key="Falta Temporal:" valBinding="True"
+                lblWidth="80" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="6" x:Name="AllowChg" 
+                Key="Permite Canje:" valBinding="True"
+                lblWidth="80" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="7" x:Name="AllowDev" 
+                Key="Permite Devoluciones:" valBinding="True"
+                lblWidth="110" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
+            <cc:ccLblCheckBox Grid.Column="8" x:Name="QuoteReq" 
+                Key="Solicitar Cotizacion:" valBinding="True"
+                lblWidth="110" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="9" x:Name="AlfaBeta" 
+                Key="Productos de Alfabeta:" valBinding="True"
+                lblWidth="110" cntMargin="10,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
+        </Grid>
+
+        <Grid Grid.Row="4" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
