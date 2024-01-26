@@ -168,10 +168,14 @@ namespace BrlDRO
                     oEntity.PPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["PPriceDate"]);
                     oEntity.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oEntity.UPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
+                    oEntity.UPriceUser = dr["UPriceUser"].ToString().Trim();
+                    oEntity.UPriceUpdID = Bdl256.fnHelper.ConvertToInt32(dr["UPriceUpdID"]);
                     oEntity.LastCost = Bdl256.fnHelper.ConvertToDecimal(dr["LastCost"]);
                     oEntity.LastCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["LastCostDate"]);
                     oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
                     oEntity.ReplCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
+                    oEntity.ReplCostUser = dr["ReplCostUser"].ToString().Trim();
+                    oEntity.ReplCostUpdID = Bdl256.fnHelper.ConvertToInt32(dr["ReplCostUpdID"]);
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.PAdjCost = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjCost"]);
                     oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
@@ -188,6 +192,7 @@ namespace BrlDRO
                     oEntity.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
                     oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);
                     oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
+                    oEntity.AllowDev = Bdl256.fnHelper.ConvertToBool(dr["AllowDev"]);
                     oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
                     oEntity.InfUser = dr["InfUser"].ToString().Trim();
@@ -209,6 +214,7 @@ namespace BrlDRO
                     oEntity.AlfDate = Bdl256.fnHelper.ConvertToDateTime(dr["AlfDate"]);
                     oEntity.ProdFraID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFraID"]);
                     oEntity.ProdFraName = dr["ProdFraName"].ToString().Trim();
+                    oEntity.ClipperCost = Bdl256.fnHelper.ConvertToBool(dr["ClipperCost"]);
                     oEntities.Add(oEntity);
                 }
             }

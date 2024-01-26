@@ -46,4 +46,23 @@ namespace AppERP
         }
         #endregion
     }
+
+    public class ccCboInclude : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, Name = "SI", });
+                val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, Name = "NO", });
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+    }
 }

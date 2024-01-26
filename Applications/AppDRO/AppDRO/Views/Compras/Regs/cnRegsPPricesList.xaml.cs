@@ -32,7 +32,8 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Compras.cmRegPricesList();
             EdlDRO.Compras.cmRegPricesList def = new EdlDRO.Compras.cmRegPricesList();
             Edl256.InpcHelper.ResetProperties(def);
-            def.PListID = 1;
+            def.Active = 1;
+            def.Enabled = 1;    
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -72,7 +73,7 @@ namespace AppDRO
                 PTypeID.IsEnabled = true;
                 HTypeID.IsEnabled = true;
                 GroupID.IsEnabled = true;
-                //btnSearch.IsEnabled = true;
+                btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
             catch (Exception exCmd)
@@ -85,40 +86,32 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (objReg.LaboratoryID != 0 || objReg.DrugID != 0 || objReg.PTypeID != 0 ||
-                objReg.HTypeID != 0 || objReg.GroupID != 0)
+            BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
+            try
             {
-                BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
-                try
+                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+                if (objReg.Products.Count == 0)
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
+                else
                 {
-                    oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
-                    if (objReg.Products.Count == 0)
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
-                    else
+                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                    if (chw != null)
                     {
-                        Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-                        if (chw != null)
-                        {
-                            Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                            ucr.btnEnabled(true, true);
-                        }
-                        LaboratoryID.IsEnabled = false;
-                        PTypeID.IsEnabled = false;
-                        //btnSearch.IsEnabled = false;
-                        dtgParent.IsEnabled = true;
-                        dtgParent.SelectedIndex = 0;
-                        DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
-                        if (FirstCell != null) FirstCell.Focus();
+                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                        ucr.btnEnabled(true, true);
                     }
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                    LaboratoryID.IsEnabled = false;
+                    PTypeID.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                    dtgParent.IsEnabled = true;
+                    dtgParent.SelectedIndex = 0;
+                    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
+                    if (FirstCell != null) FirstCell.Focus();
                 }
             }
-            else
+            catch (Exception exCmd)
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion

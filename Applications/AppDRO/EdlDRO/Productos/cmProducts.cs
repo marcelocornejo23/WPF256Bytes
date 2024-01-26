@@ -331,11 +331,15 @@ namespace EdlDRO
         private DateTime _ppricedate;
         private decimal _uprice;
         private DateTime _upricedate;
+        private string _upriceuser;
+        private int _upriceupdid;
         private decimal _lastcost;
         private DateTime _lastcostdate;
         private decimal _averagecost;
         private decimal _replcost;
         private DateTime _replcostdate;
+        private string _replcostuser;
+        private int _replcostupdid;
         private decimal _padjcost;
         private decimal _padjprec;
         private decimal _puticost;
@@ -353,6 +357,7 @@ namespace EdlDRO
         private int _produpddays;
         private int _stockmin;
         private bool? _allowchg;
+        private bool? _allowdev;
         private bool? _quotereq;
         private string _infnote;
         private string _infuser;
@@ -371,6 +376,7 @@ namespace EdlDRO
         private int _unitsnue;
         private int _prodfraid;
         private string _prodfraname;
+        private bool? _clippercost;
         #endregion
 
         #region Properties
@@ -772,6 +778,18 @@ namespace EdlDRO
             get { return _upricedate; }
             set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public string UPriceUser
+        {
+            get { return _upriceuser; }
+            set { _upriceuser = value; RaisePropertyChanged("UPriceUser"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int UPriceUpdID
+        {
+            get { return _upriceupdid; }
+            set { _upriceupdid = value; RaisePropertyChanged("UPriceUpdID"); }
+        }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal LastCost
@@ -865,6 +883,18 @@ namespace EdlDRO
         {
             get { return _replcostdate; }
             set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public string ReplCostUser
+        {
+            get { return _replcostuser; }
+            set { _replcostuser = value; RaisePropertyChanged("ReplCostUser"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int ReplCostUpdID
+        {
+            get { return _replcostupdid; }
+            set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -979,6 +1009,11 @@ namespace EdlDRO
             get { return _allowchg; }
             set { _allowchg = value; RaisePropertyChanged("AllowChg"); }
         }
+        public bool? AllowDev
+        {
+            get { return _allowdev; }
+            set { _allowdev = value; RaisePropertyChanged("AllowDev"); }
+        }
         public bool? QuoteReq
         {
             get { return _quotereq; }
@@ -1091,6 +1126,12 @@ namespace EdlDRO
         {
             get { return _prodfraname; }
             set { _prodfraname = value; RaisePropertyChanged("ProdFraName"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public bool? ClipperCost
+        {
+            get { return _clippercost; }
+            set { _clippercost = value; RaisePropertyChanged("ClipperCost"); }
         }
         #endregion
     }

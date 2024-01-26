@@ -60,11 +60,15 @@ CREATE TABLE [pro].[Products](
 	[PPriceDate] [date] NULL,
 	[UPrice] [money] NOT NULL DEFAULT (0),
 	[UPriceDate] [date] NULL,
+	[UPriceUser] [dbo].[UpdUser],
+	[UPriceUpdID] [tinyint] NOT NULL DEFAULT (0),
 	[LastCost] [money] NOT NULL DEFAULT (0),
 	[LastCostDate] [date] NULL,
 	[AverageCost] [money] NOT NULL DEFAULT (0),
 	[ReplCost] [money] NOT NULL DEFAULT (0),
 	[ReplCostDate] [date] NULL,
+	[ReplCostUser] [dbo].[UpdUser],
+	[ReplCostUpdID] [tinyint] NOT NULL DEFAULT (0),
 	[PAdjCost] [decimal](19,7) NOT NULL DEFAULT (0),
 	[PAdjPrec] [decimal](19,7) NOT NULL DEFAULT (0),
 	[PUtiCost] [smallmoney] NOT NULL DEFAULT (0),
@@ -85,6 +89,7 @@ CREATE TABLE [pro].[Products](
 	[StockCri] [int] NOT NULL DEFAULT(0),
 	[StockMin] [int] NOT NULL DEFAULT(0),
 	[AllowChg] [bit] NOT NULL DEFAULT(0),
+	[AllowDev] [bit] NOT NULL DEFAULT(0),
 	[QuoteReq] [bit] NOT NULL DEFAULT(0),
 	[InPriceList] [bit] NOT NULL DEFAULT (0),
 	[Discount1] [smallmoney] NOT NULL Default(0),
@@ -100,24 +105,16 @@ CREATE TABLE [pro].[Products](
 	[UnitsCli] [int] NOT NULL DEFAULT (0),
 	[UnitsFox] [int] NOT NULL DEFAULT (0),
 	[ProdFraID] [int] NOT NULL DEFAULT (0),
+	[ClipperCost] [bit] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pro.Products] PRIMARY KEY CLUSTERED 
 ([ProductID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pro.Products] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [pro].[Products] ADD CONSTRAINT [DF_Products_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [pro].[Products]

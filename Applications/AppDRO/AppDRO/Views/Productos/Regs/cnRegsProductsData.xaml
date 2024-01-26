@@ -116,7 +116,7 @@
             <dro:ccCboConservationTemps Grid.Column="0" x:Name="CTempID" 
                 Key="Conservacion:" 
                 valBinding="true" cntMargin="1070,0,0,0"
-                valWidth="120" lblWidth="85"                                          
+                valWidth="120" lblWidth="85"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="0" x:Name="Serialized" 
                 Key="Serializado:" valBinding="True"

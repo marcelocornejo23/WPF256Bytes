@@ -25,7 +25,8 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>                
-                <ColumnDefinition Width="Auto"/>                
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
                 valBinding="true" cntMargin="0,5,0,0"
@@ -41,17 +42,22 @@
                 valWidth="200" lblWidth="70" 
                 cntMargin="0,5,0,0"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-            <dro:ccCboProductGroups Grid.Column="3" x:Name="GroupID" 
+            <dro:ccCboConservationTemps Grid.Column="3" x:Name="CTempID" 
+                Key="Conservacion:" 
+                valBinding="true" cntMargin="0,5,0,0"
+                valWidth="120" lblWidth="75"
+                Style="{DynamicResource LbvComboBoxStyle}"/>            
+            <dro:ccCboProductGroups Grid.Column="4" x:Name="GroupID" 
                 Key="Grupo Prod:" valBinding="true" 
                 valWidth="200" lblWidth="70"
                 cntMargin="0,5,0,0" 
                 Style="{DynamicResource genEntityGroupsStyle}"/>
-            <dro:ccCboProdSaleTypes Grid.Column="4" x:Name="HTypeID" 
+            <dro:ccCboProdSaleTypes Grid.Column="5" x:Name="HTypeID" 
                 Key="Tipo de Venta:" valBinding="true" 
-                valWidth="200" lblWidth="80" 
+                valWidth="130" lblWidth="80" 
                 cntMargin="0,5,0,0"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccButton  Grid.Column="5" x:Name="btnSearch"  
+            <cc:ccButton  Grid.Column="6" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
                 Width="70" Margin="10,-3,0,0"
                 Click="btnSearch_Click"            
@@ -69,27 +75,27 @@
                 <ColumnDefinition Width="Auto"/>                
             </Grid.ColumnDefinitions>
             
-            <erp:ccCboEnabled Grid.Column="0" x:Name="RelLab" 
+            <erp:ccCboInclude Grid.Column="0" x:Name="LabListRel" 
                 Key="Listas de Laboratorio:" valBinding="true" 
                 valWidth="120" lblWidth="110"
                 cntMargin="0,0,10,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboEnabled Grid.Column="1" x:Name="RelClipper" 
-                Key="Clipper:" valBinding="true" 
-                valWidth="120" lblWidth="50"
+            <erp:ccCboInclude Grid.Column="1" x:Name="ClipperRel" 
+                Key="Relacionados Clipper:" valBinding="true" 
+                valWidth="120" lblWidth="110"
                 cntMargin="0,0,10,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboEnabled Grid.Column="2" x:Name="xEnabled" 
+            <erp:ccCboInclude Grid.Column="2" x:Name="UpdUPrice" 
                 Key="Act. Precio:" valBinding="true" 
-                valWidth="120" lblWidth="70"
+                valWidth="120" lblWidth="60"
                 cntMargin="0,0,10,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboEnabled Grid.Column="3" x:Name="yEnabled" 
+            <erp:ccCboInclude Grid.Column="3" x:Name="InPriceList" 
                 Key="Listas de Precios:" valBinding="true" 
                 valWidth="120" lblWidth="80"
                 cntMargin="0,0,10,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboEnabled Grid.Column="4" x:Name="zEnabled" 
+            <erp:ccCboInclude Grid.Column="4" x:Name="UpdReplCost" 
                 Key="Dctos de Compra:" valBinding="true" 
                 valWidth="120" lblWidth="90"
                 cntMargin="0,0,10,0" 
@@ -135,7 +141,7 @@
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="3" x:Name="StockCri" 
                 Key="Stock Critico:" valBinding="True"
-                lblWidth="70" cntMargin="10,0,0,0"
+                lblWidth="70" cntMargin="0,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
 
             <cc:ccLblCheckBox Grid.Column="4" x:Name="Discontinued" 
@@ -152,16 +158,21 @@
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="7" x:Name="AllowDev" 
                 Key="Permite Devoluciones:" valBinding="True"
-                lblWidth="110" cntMargin="10,0,0,0"
+                lblWidth="110" cntMargin="0,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccLblCheckBox Grid.Column="8" x:Name="QuoteReq" 
                 Key="Solicitar Cotizacion:" valBinding="True"
-                lblWidth="110" cntMargin="10,0,0,0"
+                lblWidth="110" cntMargin="0,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="9" x:Name="AlfaBeta" 
                 Key="Productos de Alfabeta:" valBinding="True"
-                lblWidth="110" cntMargin="10,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
+                lblWidth="110" cntMargin="0,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="10" x:Name="ClipperCost" 
+                Key="Act. Costo Clipper:" valBinding="true" 
+                valWidth="120" lblWidth="110"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
         </Grid>
 
         <Grid Grid.Row="4" Margin="5,5,5,5">
@@ -184,7 +195,7 @@
                         Header="LABORATORIO" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DrugName}" 
-                        Header="DROGA" Width="186" IsReadOnly="True"
+                        Header="DROGA" Width="174" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
@@ -376,7 +387,19 @@
                         Header="DEV" Width="30" IsReadOnly="False"/>                    
                     <DataGridCheckBoxColumn Binding="{Binding QuoteReq, UpdateSourceTrigger=PropertyChanged}" 
                         Header="COT" Width="30" IsReadOnly="False"/>
-                    
+                    <DataGridCheckBoxColumn Binding="{Binding InPriceList, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="LIS" Width="30" IsReadOnly="False"/>                    
+                    <DataGridCheckBoxColumn Binding="{Binding LabListRel, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="RLA" Width="30" IsReadOnly="False"/>
+                    <DataGridCheckBoxColumn Binding="{Binding ClipperRel, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="RCL" Width="30" IsReadOnly="False"/>
+                    <DataGridCheckBoxColumn Binding="{Binding ClipperCost, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="CCO" Width="30" IsReadOnly="False"/>
+                    <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="ACT" Width="30" IsReadOnly="False"/>
+                    <DataGridCheckBoxColumn Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="HAB" Width="30" IsReadOnly="False"/>                    
+
                     <DataGridTextColumn Binding="{Binding InfNote}" 
                         Header="OBSERVACIONES" Width="250" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

@@ -4,16 +4,17 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using System.Data.SqlClient;
+using System.Runtime.Remoting;
 
 namespace DalDRO.Compras
 {
     public class daRegPricesList
     {
         #region GetProducts
-        public DataTable GetProducts(int PListID, int LaboratoryID, 
-            int DrugID, int PTypeID, int HTypeID, int GroupID, 
-            bool InfNote, bool InfDays, bool StockCri, bool TempLack, 
-            bool AllowChg, bool QuoteReq, string UserLog)
+        public DataTable GetProducts(int LaboratoryID, int DrugID, int PTypeID, int CTempID, int HTypeID, int GroupID,
+            int LabListRel, int ClipperRel, int UpdUPrice, int InPriceList, int UpdReplCost, int Active, int Enabled,
+            bool CostDes, bool PriceDes, bool InfNote, bool StockCri, bool Discontinued, bool TempLack, bool AllowChg, 
+            bool AllowDev, bool QuoteReq, bool AlfaBeta, int ClipperCost, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -22,18 +23,30 @@ namespace DalDRO.Compras
                 SqlCommand oCmd = new SqlCommand("[pur].[uspGetPricesListProd]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("PListID", SqlDbType.Int).Value = PListID;
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("PTypeID", SqlDbType.Int).Value = PTypeID;
+                oCmd.Parameters.Add("CTempID", SqlDbType.Int).Value = CTempID;
                 oCmd.Parameters.Add("HTypeID", SqlDbType.Int).Value = HTypeID;
                 oCmd.Parameters.Add("GroupID", SqlDbType.Int).Value = GroupID;
+                oCmd.Parameters.Add("LabListRel", SqlDbType.Int).Value = LabListRel;
+                oCmd.Parameters.Add("ClipperRel", SqlDbType.Int).Value = ClipperRel;
+                oCmd.Parameters.Add("UpdUPrice", SqlDbType.Int).Value = UpdUPrice;
+                oCmd.Parameters.Add("InPriceList", SqlDbType.Int).Value = InPriceList;
+                oCmd.Parameters.Add("UpdReplCost", SqlDbType.Int).Value = UpdReplCost;
+                oCmd.Parameters.Add("Active", SqlDbType.Int).Value = Active;
+                oCmd.Parameters.Add("Enabled", SqlDbType.Int).Value = Enabled;
+                oCmd.Parameters.Add("CostDes", SqlDbType.Bit).Value = CostDes;
+                oCmd.Parameters.Add("PriceDes", SqlDbType.Bit).Value = PriceDes;
                 oCmd.Parameters.Add("InfNote", SqlDbType.Bit).Value = InfNote;
-                oCmd.Parameters.Add("InfDays", SqlDbType.Bit).Value = InfDays;
                 oCmd.Parameters.Add("StockCri", SqlDbType.Bit).Value = StockCri;
+                oCmd.Parameters.Add("Discontinued", SqlDbType.Bit).Value = Discontinued;
                 oCmd.Parameters.Add("TempLack", SqlDbType.Bit).Value = TempLack;
                 oCmd.Parameters.Add("AllowChg", SqlDbType.Bit).Value = AllowChg;
+                oCmd.Parameters.Add("AllowDev", SqlDbType.Bit).Value = AllowDev;
                 oCmd.Parameters.Add("QuoteReq", SqlDbType.Bit).Value = QuoteReq;
+                oCmd.Parameters.Add("AlfaBeta", SqlDbType.Bit).Value = AlfaBeta;
+                oCmd.Parameters.Add("ClipperCost", SqlDbType.Int).Value = ClipperCost;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
