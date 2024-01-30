@@ -121,7 +121,7 @@ namespace AppDRO
         {
             int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
             double ActWidth = dtgParentWidth;
-            double AdjWidth = 40;
+            double AdjWidth = 50;
             double MaxWidth = 36;
             double DtgWidth = dtgParent.Width;
             for (int i = 0; i < dtgParent.Columns.Count; i++)
@@ -174,6 +174,7 @@ namespace AppDRO
             }
             dtgParent.Width = DtgWidth;
             double pgbwidth = DtgWidth <= dtgParentWidth ? pgbWidth : pgbWidth + DtgWidth - dtgParentWidth;
+            pgbwidth = pgbwidth - 20;
             pgbSetWidth(pgbwidth);
         }
         #endregion
