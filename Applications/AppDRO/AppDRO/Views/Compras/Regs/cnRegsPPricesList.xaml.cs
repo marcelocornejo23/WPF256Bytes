@@ -50,7 +50,7 @@ namespace AppDRO
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
             pgbWidth = pgbGetWidth();
-            SetResolution();
+            //SetResolution();
             Init();
         }
         #endregion
@@ -117,66 +117,66 @@ namespace AppDRO
         #endregion
 
         #region Resolucion
-        public override void SetResolution()
-        {
-            int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
-            double ActWidth = dtgParentWidth;
-            double AdjWidth = 50;
-            double MaxWidth = 36;
-            double DtgWidth = dtgParent.Width;
-            for (int i = 0; i < dtgParent.Columns.Count; i++)
-            {
-                if (dtgParent.Columns[i].Visibility == Visibility.Visible)
-                    MaxWidth += dtgParent.Columns[i].ActualWidth;
-            }
-            if (ScreenWidth != Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth & MaxWidth < ScreenWidth)
-            {
-                DtgWidth = ActWidth;
-                Wpf256.bcApplication.ScreenResolutionIndex = ScreenIndex;
-            }
-            if (MaxWidth > ScreenWidth - AdjWidth)
-            {
-                if (ChgResolution)
-                {
-                    int index = 0;
-                    for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
-                    {
-                        if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
-                        {
-                            index = i;
-                        }
-                    }
-                    Wpf256.bcApplication.ScreenResolutionIndex = index;
-                }
-                double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
-                DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
-            }
-            else
-            {
-                if (MaxWidth > DtgWidth) DtgWidth = MaxWidth;
-                else
-                {
-                    if (MaxWidth <= DtgWidth)
-                        DtgWidth = MaxWidth > dtgParentWidth ? MaxWidth : dtgParentWidth;
-                }
-            }
-            if (dtgParent.Width > MaxWidth)
-            {
-                double ColAdjWidth = Math.Round((dtgParent.Width - MaxWidth) / 3, 0);
-                dtgParent.Columns[1].Width = Col1Width + ColAdjWidth;
-                dtgParent.Columns[2].Width = Col2Width + ColAdjWidth;
-                dtgParent.Columns[3].Width = Col3Width + dtgParentWidth - MaxWidth - ColAdjWidth - ColAdjWidth;
-            }
-            if (ActScrIndex != Wpf256.bcApplication.ScreenResolutionIndex)
-            {
-                Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
-                Wpf256.ScreenHelper.SetWindowResolution(Win);
-            }
-            dtgParent.Width = DtgWidth;
-            double pgbwidth = DtgWidth <= dtgParentWidth ? pgbWidth : pgbWidth + DtgWidth - dtgParentWidth;
-            pgbwidth = pgbwidth - 20;
-            pgbSetWidth(pgbwidth);
-        }
+        //public override void SetResolution()
+        //{
+        //    int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
+        //    double ActWidth = dtgParentWidth;
+        //    double AdjWidth = 50;
+        //    double MaxWidth = 36;
+        //    double DtgWidth = dtgParent.Width;
+        //    for (int i = 0; i < dtgParent.Columns.Count; i++)
+        //    {
+        //        if (dtgParent.Columns[i].Visibility == Visibility.Visible)
+        //            MaxWidth += dtgParent.Columns[i].ActualWidth;
+        //    }
+        //    if (ScreenWidth != Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth & MaxWidth < ScreenWidth)
+        //    {
+        //        DtgWidth = ActWidth;
+        //        Wpf256.bcApplication.ScreenResolutionIndex = ScreenIndex;
+        //    }
+        //    if (MaxWidth > ScreenWidth - AdjWidth)
+        //    {
+        //        if (ChgResolution)
+        //        {
+        //            int index = 0;
+        //            for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
+        //            {
+        //                if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
+        //                {
+        //                    index = i;
+        //                }
+        //            }
+        //            Wpf256.bcApplication.ScreenResolutionIndex = index;
+        //        }
+        //        double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
+        //        DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
+        //    }
+        //    else
+        //    {
+        //        if (MaxWidth > DtgWidth) DtgWidth = MaxWidth;
+        //        else
+        //        {
+        //            if (MaxWidth <= DtgWidth)
+        //                DtgWidth = MaxWidth > dtgParentWidth ? MaxWidth : dtgParentWidth;
+        //        }
+        //    }
+        //    if (dtgParent.Width > MaxWidth)
+        //    {
+        //        double ColAdjWidth = Math.Round((dtgParent.Width - MaxWidth) / 3, 0);
+        //        dtgParent.Columns[1].Width = Col1Width + ColAdjWidth;
+        //        dtgParent.Columns[2].Width = Col2Width + ColAdjWidth;
+        //        dtgParent.Columns[3].Width = Col3Width + dtgParentWidth - MaxWidth - ColAdjWidth - ColAdjWidth;
+        //    }
+        //    if (ActScrIndex != Wpf256.bcApplication.ScreenResolutionIndex)
+        //    {
+        //        Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
+        //        Wpf256.ScreenHelper.SetWindowResolution(Win);
+        //    }
+        //    dtgParent.Width = DtgWidth;
+        //    double pgbwidth = DtgWidth <= dtgParentWidth ? pgbWidth : pgbWidth + DtgWidth - dtgParentWidth;
+        //    pgbwidth = pgbwidth - 20;
+        //    pgbSetWidth(pgbwidth);
+        //}
         #endregion
 
         #region Process

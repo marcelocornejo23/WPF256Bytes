@@ -50,7 +50,7 @@
                 Style="{DynamicResource LbvComboBoxStyle}"/>            
             <dro:ccCboProductGroups Grid.Column="4" x:Name="GroupID" 
                 Key="Grupo Prod:" valBinding="true" 
-                valWidth="200" lblWidth="70"
+                valWidth="190" lblWidth="70"
                 cntMargin="0,5,0,0" 
                 Style="{DynamicResource genEntityGroupsStyle}"/>
             <cc:ccButton  Grid.Column="6" x:Name="btnSearch"  
@@ -74,17 +74,17 @@
             <erp:ccCboInclude Grid.Column="0" x:Name="LabListRel" 
                 Key="Listas de Laboratorio:" valBinding="true" 
                 valWidth="130" lblWidth="110"
-                cntMargin="0,0,10,0" 
+                cntMargin="0,0,5,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <erp:ccCboInclude Grid.Column="1" x:Name="ClipperRel" 
                 Key="Relacionados Clipper:" valBinding="true" 
                 valWidth="130" lblWidth="110"
-                cntMargin="0,0,10,0" 
+                cntMargin="0,0,5,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <erp:ccCboInclude Grid.Column="2" x:Name="UpdUPrice" 
                 Key="Act. Precio:" valBinding="true" 
                 valWidth="130" lblWidth="70"
-                cntMargin="0,0,10,0" 
+                cntMargin="0,0,5,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <erp:ccCboInclude Grid.Column="3" x:Name="InPriceList" 
                 Key="Listas de Precios:" valBinding="true" 
@@ -198,7 +198,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1395" Height="560" Margin="10,0,10,0"
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1375" Height="560" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="7"
                 Style="{DynamicResource DataGridEditErrorStyle}">
