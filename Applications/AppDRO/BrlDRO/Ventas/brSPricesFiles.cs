@@ -102,5 +102,30 @@ namespace BrlDRO.Ventas
             }
         }
         #endregion
+
+        #region GetProductsAlfa
+        public void GetProductsAlfa(string FileName,
+            List<EdlDRO.Ventas.cmProductAlfa> oCollection, string UserLog)
+        {
+            DalDRO.Ventas.daPricesFiles oDal = new DalDRO.Ventas.daPricesFiles();
+            try
+            {
+                DataTable dt = oDal.GetProductsAlfa(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Ventas.cmProductAlfa oEntity = new EdlDRO.Ventas.cmProductAlfa();
+                    oEntity.FileName = FileName;
+                    oEntity.AlfaBetaID = Bdl256.fnHelper.ConvertToInt32(dr["AlfaBetaID"]);
+                    oEntity.PPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["PPriceDate"]);
+                    oEntity.PPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PPrice"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
     }
 }

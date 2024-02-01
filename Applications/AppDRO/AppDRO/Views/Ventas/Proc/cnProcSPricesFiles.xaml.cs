@@ -81,6 +81,9 @@ namespace AppDRO
                             case 2:
                                 oBrl.GetProductsData(item.FileName, obj.ProductsData, Wpf256.bcApplication._UserLog);
                                 break;
+                            case 3:
+                                oBrl.GetProductsAlfa(item.FileName, obj.ProductsAlfa, Wpf256.bcApplication._UserLog);
+                                break;
                         }
                     }
                 }
@@ -205,6 +208,11 @@ namespace AppDRO
                         ProductsData(obj.WriteSchema, PathFolder, FileName, obj.ProductsData,
                             new Reports.Ventas.dsPricesFiles.ProductsDataDataTable());
                         break;
+                    case "UpdPAlfa":
+                        pgpBegin(obj.ProductsAlfa.Count + 10);
+                        ProductsAlfa(obj.WriteSchema, PathFolder, FileName, obj.ProductsAlfa,
+                            new Reports.Ventas.dsPricesFiles.ProductsAlfaDataTable());
+                        break;
                 }
             }
             catch (Exception ex)
@@ -293,6 +301,37 @@ namespace AppDRO
                     int Renglon = Index + 1;
                     dt.AddProductsDataRow(item.ProductID, item.ProdClipID, item.Units,
                         item.HTypeID, item.UpdUPrice, item.ReplCost, item.PAdjPrec);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region ProductsAlfa
+        private void ProductsAlfa(bool WriteSchema, string PathFolder, string FileName,
+            List<EdlDRO.Ventas.cmProductAlfa> oCollection,
+            Reports.Ventas.dsPricesFiles.ProductsAlfaDataTable dt)
+        {
+            try
+            {
+                int Index = 0;
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(DateTime.Now);
+                EdlDRO.Ventas.ffProductsAlfa oFile = new EdlDRO.Ventas.ffProductsAlfa();
+
+                foreach (EdlDRO.Ventas.cmProductAlfa item in oCollection)
+                {
+                    int Renglon = Index + 1;
+                    dt.AddProductsAlfaRow(item.AlfaBetaID, item.PPriceDate, item.PPrice);
                     Index++;
                     pgpUpdate(Index);
                 }

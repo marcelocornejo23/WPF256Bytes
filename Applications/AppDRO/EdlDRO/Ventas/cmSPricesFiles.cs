@@ -301,6 +301,36 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
+    #region cmProductAlfa
+    public class cmProductAlfa : Edl256.cmBaseINPC
+    {
+        private string _filename;
+        private int _alfabetaid;
+        private DateTime _ppricedate;
+        private decimal _pprice;
+        public string FileName
+        {
+            get { return _filename; }
+            set { _filename = value; RaisePropertyChanged("FileName"); }
+        }
+        public int AlfaBetaID
+        {
+            get { return _alfabetaid; }
+            set { _alfabetaid = value; RaisePropertyChanged("AlfaBetaID"); }
+        }
+        public DateTime PPriceDate
+        {
+            get { return _ppricedate; }
+            set { _ppricedate = value; RaisePropertyChanged("PPriceDate"); }
+        }
+        public decimal PPrice
+        {
+            get { return _pprice; }
+            set { _pprice = value; RaisePropertyChanged("PPrice"); }
+        }
+    }
+    #endregion
+
     public class cmPricesFile : Edl256.cmProc
     {
         private bool _writeschema;
@@ -316,6 +346,7 @@ namespace EdlDRO.Ventas
         public List<cmPricesListProd> PricesListProd = new List<cmPricesListProd>();
         public List<cmPricesListCust> PricesListCust = new List<cmPricesListCust>();
         public List<cmProductData> ProductsData = new List<cmProductData>();
+        public List<cmProductAlfa> ProductsAlfa = new List<cmProductAlfa>();
         #endregion
 
         #region Constructor
@@ -341,6 +372,13 @@ namespace EdlDRO.Ventas
                 FileTypeID = 2,
                 FileTypeName = "DATOS DE PRODUCTOS",
                 FileName = "UpdPData",
+                Process = false
+            });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 3,
+                FileTypeName = "ALFABETA PRECIOS",
+                FileName = "UpdPAlfa",
                 Process = false
             });
         }
@@ -446,6 +484,21 @@ namespace EdlDRO.Ventas
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "HTypeID", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ReplCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+        }
+    }
+    #endregion
+
+    #region ffProductsAlfa
+    public class ffProductsAlfa : Edl256.dtFileFormat
+    {
+        public ffProductsAlfa()
+        {
+            DateFolderType = "";
+            DecimalSeparator = ".";
+            Separator = ",";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "AlfaBetaID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PPriceDate", MaxLength = 8, DecimalPrecision = 0, Format = "D" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PPrice", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
         }
     }
     #endregion
