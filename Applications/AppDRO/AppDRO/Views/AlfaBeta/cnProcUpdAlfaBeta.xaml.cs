@@ -161,7 +161,7 @@ namespace AppDRO
             bool RetVal = false;
             if (FileName.Contains("ACCIOFAR.TXT") || FileName.Contains("BAREXTRA.TXT") ||
                 FileName.Contains("FORMAS.TXT") || FileName.Contains("GTIN1.TXT") ||
-                FileName.Contains("MANEXTRA.TXT") || FileName.Contains("MANUAL.DAT") ||
+                FileName.Contains("MANEXTRA.TXT") || FileName.Contains("MANUAL_NUEVAVERSION.DAT") ||
                 FileName.Contains("MONODRO.TXT") ||
                 FileName.Contains("NUEVADRO.TXT") || FileName.Contains("REGNUEVA.TXT") ||
                 FileName.Contains("TAMANOS.TXT") || FileName.Contains("TIPOUNID") ||
@@ -190,7 +190,7 @@ namespace AppDRO
                     switchAction.AddCase("BAREXTRA.TXT", delegate () { FileProcess(i, FilePath, "BAREXTRA.TXT", SourFile); });
                     switchAction.AddCase("GTIN1.TXT", delegate () { FileProcess(i, FilePath, "GTIN1.TXT", SourFile); });
                     switchAction.AddCase("MANEXTRA.TXT", delegate () { FileProcess(i, FilePath, "MANEXTRA.TXT", SourFile); });
-                    switchAction.AddCase("MANUAL.DAT", delegate () { FileProcess(i, FilePath, "MANUAL.DAT", SourFile); });
+                    switchAction.AddCase("MANUAL_NUEVAVERSION.DAT", delegate () { FileProcess(i, FilePath, "MANUAL_NUEVAVERSION.DAT", SourFile); });
                     switchAction.AddCase("FORMAS.TXT", delegate () { FileProcess(i, FilePath, "FORMAS.TXT", 5, 50); });
                     switchAction.AddCase("MONODRO.TXT", delegate () { FileProcess(i, FilePath, "MONODRO.TXT", 5, 32); });
                     switchAction.AddCase("NUEVADRO.TXT", delegate () { FileProcess(i, FilePath, "NUEVADRO.TXT", 5, 36); });
@@ -340,7 +340,7 @@ namespace AppDRO
                         i = 0;
                         oBiz.UpdManextra(oCol3s, App._UserLog);
                         break;
-                    case "MANUAL.DAT":
+                    case "MANUAL_NUEVAVERSION.DAT":
                         List<EdlDRO.AlfaBeta.enAlfaBetaManualDat> oCol4s = new List<EdlDRO.AlfaBeta.enAlfaBetaManualDat>();
                         while ((line = file.ReadLine()) != null)
                         {
@@ -353,9 +353,9 @@ namespace AppDRO
                             oCol.IomaUso = line.Substring(83, 1);
                             oCol.IomaCobertura = line.Substring(84, 1) == "S" ? true : false;
                             oCol.LaboratoryName = line.Substring(85, 15).ToUpper();
-                            oCol.PPrice = Convert.ToDecimal(line.Substring(100, 10)) / 100;
-                            oCol.PPriceDate = DateTime.ParseExact(line.Substring(110, 8), "yyyyMMdd", null);
-                            switch (line.Substring(118, 1))
+                            oCol.PPrice = Convert.ToDecimal(line.Substring(100, 13)) / 100;
+                            oCol.PPriceDate = DateTime.ParseExact(line.Substring(113, 8), "yyyyMMdd", null);
+                            switch (line.Substring(121, 1))
                             {
                                 case "0":
                                     oCol.CTypeID = 1;
@@ -385,27 +385,92 @@ namespace AppDRO
                                     oCol.CTypeID = 9;
                                     break;
                             }
-                            oCol.Imported = line.Substring(119, 1) == "1" ? true : false;
-                            oCol.STypeID = Convert.ToInt32(line.Substring(120, 1));
-                            oCol.IvaFcia = line.Substring(121, 1) == "1" ? true : false;
-                            oCol.PamiCodigoDcto = line.Substring(122, 1);
-                            oCol.LaboratoryID = Convert.ToInt32(line.Substring(123, 3));
-                            oCol.AlfaBetaID = Convert.ToInt32(line.Substring(126, 5));
-                            oCol.Troquel = oCol.Troquel == "99" + line.Substring(126, 5) ? "" : oCol.Troquel;
-                            oCol.Discontinued = line.Substring(131, 1) == "1" ? true : false;
-                            oCol.BarCode = line.Substring(132, 13);
-                            oCol.Units = Convert.ToInt32(line.Substring(145, 4));
-                            //oCol.ZTypeID= Convert.ToInt32(line.Substring(149, 1)); //provoca un error 
-                            oCol.ZTypeID = line.Substring(149, 1) == "A" ? 10 : Convert.ToInt32(line.Substring(149, 1));
-                            oCol.Cold = line.Substring(150, 1) == "1" ? true : false;
-                            oCol.Sifar = line.Substring(151, 1) == "S" ? true : false;
-                            oCol.Gravamen = line.Substring(153, 1) == "S" ? true : false;
+                            oCol.Imported = line.Substring(122, 1) == "1" ? true : false;
+                            oCol.STypeID = Convert.ToInt32(line.Substring(123, 1));
+                            oCol.IvaFcia = line.Substring(124, 1) == "1" ? true : false;
+                            oCol.PamiCodigoDcto = line.Substring(125, 1);
+                            oCol.LaboratoryID = Convert.ToInt32(line.Substring(126, 3));
+                            oCol.AlfaBetaID = Convert.ToInt32(line.Substring(129, 5));
+                            oCol.Troquel = oCol.Troquel == "99" + line.Substring(129, 5) ? "" : oCol.Troquel;
+                            oCol.Discontinued = line.Substring(134, 1) == "1" ? true : false;
+                            oCol.BarCode = line.Substring(135, 13);
+                            oCol.Units = Convert.ToInt32(line.Substring(148, 4));
+                            oCol.ZTypeID = line.Substring(152, 1) == "A" ? 10 : Convert.ToInt32(line.Substring(152, 1));
+                            oCol.Cold = line.Substring(153, 1) == "1" ? true : false;
+                            oCol.Sifar = line.Substring(154, 1) == "S" ? true : false;
+                            oCol.Gravamen = line.Substring(156, 1) == "S" ? true : false;
                             oCol4s.Add(oCol);
                             i++; if ((decimal)(i % (lines / percent)) == 0) { j++; pgpUpdate(j); }
                         }
                         i = 0;
                         oBiz.AddManualDat(oCol4s, App._UserLog);
                         break;
+                    //case "MANUAL.DAT":
+                    //    List<EdlDRO.AlfaBeta.enAlfaBetaManualDat> oCol4s = new List<EdlDRO.AlfaBeta.enAlfaBetaManualDat>();
+                    //    while ((line = file.ReadLine()) != null)
+                    //    {
+                    //        EdlDRO.AlfaBeta.enAlfaBetaManualDat oCol = new EdlDRO.AlfaBeta.enAlfaBetaManualDat();
+                    //        oCol.FileName = SourFile;
+                    //        oCol.Troquel = line.Substring(0, 7);
+                    //        oCol.Name = line.Substring(7, 44).ToUpper();
+                    //        oCol.Detail = line.Substring(51, 24).ToUpper();
+                    //        oCol.IomaMontoFijo = Convert.ToDecimal(line.Substring(75, 8)) / 100;
+                    //        oCol.IomaUso = line.Substring(83, 1);
+                    //        oCol.IomaCobertura = line.Substring(84, 1) == "S" ? true : false;
+                    //        oCol.LaboratoryName = line.Substring(85, 15).ToUpper();
+                    //        oCol.PPrice = Convert.ToDecimal(line.Substring(100, 10)) / 100;
+                    //        oCol.PPriceDate = DateTime.ParseExact(line.Substring(110, 8), "yyyyMMdd", null);
+                    //        switch (line.Substring(118, 1))
+                    //        {
+                    //            case "0":
+                    //                oCol.CTypeID = 1;
+                    //                break;
+                    //            case "2":
+                    //                oCol.CTypeID = 2;
+                    //                break;
+                    //            case "3":
+                    //                oCol.CTypeID = 3;
+                    //                break;
+                    //            case "4":
+                    //                oCol.CTypeID = 4;
+                    //                break;
+                    //            case "6":
+                    //                oCol.CTypeID = 5;
+                    //                break;
+                    //            case "7":
+                    //                oCol.CTypeID = 6;
+                    //                break;
+                    //            case "8":
+                    //                oCol.CTypeID = 7;
+                    //                break;
+                    //            case "9":
+                    //                oCol.CTypeID = 8;
+                    //                break;
+                    //            case "A":
+                    //                oCol.CTypeID = 9;
+                    //                break;
+                    //        }
+                    //        oCol.Imported = line.Substring(119, 1) == "1" ? true : false;
+                    //        oCol.STypeID = Convert.ToInt32(line.Substring(120, 1));
+                    //        oCol.IvaFcia = line.Substring(121, 1) == "1" ? true : false;
+                    //        oCol.PamiCodigoDcto = line.Substring(122, 1);
+                    //        oCol.LaboratoryID = Convert.ToInt32(line.Substring(123, 3));
+                    //        oCol.AlfaBetaID = Convert.ToInt32(line.Substring(126, 5));
+                    //        oCol.Troquel = oCol.Troquel == "99" + line.Substring(126, 5) ? "" : oCol.Troquel;
+                    //        oCol.Discontinued = line.Substring(131, 1) == "1" ? true : false;
+                    //        oCol.BarCode = line.Substring(132, 13);
+                    //        oCol.Units = Convert.ToInt32(line.Substring(145, 4));
+                    //        //oCol.ZTypeID= Convert.ToInt32(line.Substring(149, 1)); //provoca un error 
+                    //        oCol.ZTypeID = line.Substring(149, 1) == "A" ? 10 : Convert.ToInt32(line.Substring(149, 1));
+                    //        oCol.Cold = line.Substring(150, 1) == "1" ? true : false;
+                    //        oCol.Sifar = line.Substring(151, 1) == "S" ? true : false;
+                    //        oCol.Gravamen = line.Substring(153, 1) == "S" ? true : false;
+                    //        oCol4s.Add(oCol);
+                    //        i++; if ((decimal)(i % (lines / percent)) == 0) { j++; pgpUpdate(j); }
+                    //    }
+                    //    i = 0;
+                    //    oBiz.AddManualDat(oCol4s, App._UserLog);
+                    //    break;
                     case "REGNUEVA.TXT":
                         List<EdlDRO.AlfaBeta.enAlfaBetaRegNueva> oCol5s = new List<EdlDRO.AlfaBeta.enAlfaBetaRegNueva>();
                         while ((line = file.ReadLine()) != null)
