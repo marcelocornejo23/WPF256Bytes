@@ -306,7 +306,7 @@ namespace EdlDRO.Ventas
     {
         private string _filename;
         private int _alfabetaid;
-        private DateTime _ppricedate;
+        private string _ppricedate;
         private decimal _pprice;
         public string FileName
         {
@@ -318,7 +318,7 @@ namespace EdlDRO.Ventas
             get { return _alfabetaid; }
             set { _alfabetaid = value; RaisePropertyChanged("AlfaBetaID"); }
         }
-        public DateTime PPriceDate
+        public string PPriceDate
         {
             get { return _ppricedate; }
             set { _ppricedate = value; RaisePropertyChanged("PPriceDate"); }
@@ -417,6 +417,12 @@ namespace EdlDRO.Ventas
                            {
                                FileName = grupo.Key.FileName,
                            });
+            Files.AddRange(from p in ProductsAlfa
+                           group p by new { p.FileName } into grupo
+                           select new dgFiles()
+                           {
+                               FileName = grupo.Key.FileName,
+                           });
         }
         #endregion
 
@@ -497,7 +503,6 @@ namespace EdlDRO.Ventas
             DecimalSeparator = ".";
             Separator = ",";
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "AlfaBetaID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PPriceDate", MaxLength = 8, DecimalPrecision = 0, Format = "D" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PPrice", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
         }
     }

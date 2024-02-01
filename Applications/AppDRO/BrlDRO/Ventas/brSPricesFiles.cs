@@ -116,7 +116,7 @@ namespace BrlDRO.Ventas
                     EdlDRO.Ventas.cmProductAlfa oEntity = new EdlDRO.Ventas.cmProductAlfa();
                     oEntity.FileName = FileName;
                     oEntity.AlfaBetaID = Bdl256.fnHelper.ConvertToInt32(dr["AlfaBetaID"]);
-                    oEntity.PPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["PPriceDate"]);
+                    oEntity.PPriceDate = Bdl256.fnHelper.ConvertToDD_MM_YYYY(dr["PPriceDate"]);
                     oEntity.PPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PPrice"]);
                     oCollection.Add(oEntity);
                 }

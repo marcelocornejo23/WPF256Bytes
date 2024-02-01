@@ -1506,7 +1506,7 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public ProductsAlfaRow AddProductsAlfaRow(int AlfaBetaID, System.DateTime UPriceDate, decimal UPrice) {
+            public ProductsAlfaRow AddProductsAlfaRow(int AlfaBetaID, string UPriceDate, decimal UPrice) {
                 ProductsAlfaRow rowProductsAlfaRow = ((ProductsAlfaRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         AlfaBetaID,
@@ -1544,10 +1544,11 @@ namespace AppDRO.Reports.Ventas {
             private void InitClass() {
                 this.columnAlfaBetaID = new global::System.Data.DataColumn("AlfaBetaID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAlfaBetaID);
-                this.columnUPriceDate = new global::System.Data.DataColumn("UPriceDate", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                this.columnUPriceDate = new global::System.Data.DataColumn("UPriceDate", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUPriceDate);
                 this.columnUPrice = new global::System.Data.DataColumn("UPrice", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUPrice);
+                this.columnUPriceDate.MaxLength = 10;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2395,10 +2396,10 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public System.DateTime UPriceDate {
+            public string UPriceDate {
                 get {
                     try {
-                        return ((global::System.DateTime)(this[this.tableProductsAlfa.UPriceDateColumn]));
+                        return ((string)(this[this.tableProductsAlfa.UPriceDateColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'UPriceDate\' in table \'ProductsAlfa\' is DBNull.", e);

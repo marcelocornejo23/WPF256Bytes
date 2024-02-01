@@ -99,7 +99,7 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [sal].[uspGetProductsDataFiles]
+Create Or Alter Procedure [sal].[uspGetProductsAlfaFiles]
 (
 	@UserLog varchar(20)
 )
