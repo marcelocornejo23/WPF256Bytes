@@ -1408,9 +1408,9 @@ namespace AppDRO.Reports.Ventas {
             
             private global::System.Data.DataColumn columnAlfaBetaID;
             
-            private global::System.Data.DataColumn columnUPriceDate;
+            private global::System.Data.DataColumn columnPPriceDate;
             
-            private global::System.Data.DataColumn columnUPrice;
+            private global::System.Data.DataColumn columnPPrice;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
@@ -1455,17 +1455,17 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn UPriceDateColumn {
+            public global::System.Data.DataColumn PPriceDateColumn {
                 get {
-                    return this.columnUPriceDate;
+                    return this.columnPPriceDate;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn UPriceColumn {
+            public global::System.Data.DataColumn PPriceColumn {
                 get {
-                    return this.columnUPrice;
+                    return this.columnPPrice;
                 }
             }
             
@@ -1506,12 +1506,12 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public ProductsAlfaRow AddProductsAlfaRow(int AlfaBetaID, string UPriceDate, decimal UPrice) {
+            public ProductsAlfaRow AddProductsAlfaRow(int AlfaBetaID, string PPriceDate, decimal PPrice) {
                 ProductsAlfaRow rowProductsAlfaRow = ((ProductsAlfaRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         AlfaBetaID,
-                        UPriceDate,
-                        UPrice};
+                        PPriceDate,
+                        PPrice};
                 rowProductsAlfaRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowProductsAlfaRow);
                 return rowProductsAlfaRow;
@@ -1535,8 +1535,8 @@ namespace AppDRO.Reports.Ventas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             internal void InitVars() {
                 this.columnAlfaBetaID = base.Columns["AlfaBetaID"];
-                this.columnUPriceDate = base.Columns["UPriceDate"];
-                this.columnUPrice = base.Columns["UPrice"];
+                this.columnPPriceDate = base.Columns["PPriceDate"];
+                this.columnPPrice = base.Columns["PPrice"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1544,11 +1544,11 @@ namespace AppDRO.Reports.Ventas {
             private void InitClass() {
                 this.columnAlfaBetaID = new global::System.Data.DataColumn("AlfaBetaID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAlfaBetaID);
-                this.columnUPriceDate = new global::System.Data.DataColumn("UPriceDate", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnUPriceDate);
-                this.columnUPrice = new global::System.Data.DataColumn("UPrice", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnUPrice);
-                this.columnUPriceDate.MaxLength = 10;
+                this.columnPPriceDate = new global::System.Data.DataColumn("PPriceDate", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPPriceDate);
+                this.columnPPrice = new global::System.Data.DataColumn("PPrice", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPPrice);
+                this.columnPPriceDate.MaxLength = 10;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2396,33 +2396,33 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string UPriceDate {
+            public string PPriceDate {
                 get {
                     try {
-                        return ((string)(this[this.tableProductsAlfa.UPriceDateColumn]));
+                        return ((string)(this[this.tableProductsAlfa.PPriceDateColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'UPriceDate\' in table \'ProductsAlfa\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'PPriceDate\' in table \'ProductsAlfa\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableProductsAlfa.UPriceDateColumn] = value;
+                    this[this.tableProductsAlfa.PPriceDateColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public decimal UPrice {
+            public decimal PPrice {
                 get {
                     try {
-                        return ((decimal)(this[this.tableProductsAlfa.UPriceColumn]));
+                        return ((decimal)(this[this.tableProductsAlfa.PPriceColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'UPrice\' in table \'ProductsAlfa\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'PPrice\' in table \'ProductsAlfa\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableProductsAlfa.UPriceColumn] = value;
+                    this[this.tableProductsAlfa.PPriceColumn] = value;
                 }
             }
             
@@ -2440,26 +2440,26 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsUPriceDateNull() {
-                return this.IsNull(this.tableProductsAlfa.UPriceDateColumn);
+            public bool IsPPriceDateNull() {
+                return this.IsNull(this.tableProductsAlfa.PPriceDateColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetUPriceDateNull() {
-                this[this.tableProductsAlfa.UPriceDateColumn] = global::System.Convert.DBNull;
+            public void SetPPriceDateNull() {
+                this[this.tableProductsAlfa.PPriceDateColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsUPriceNull() {
-                return this.IsNull(this.tableProductsAlfa.UPriceColumn);
+            public bool IsPPriceNull() {
+                return this.IsNull(this.tableProductsAlfa.PPriceColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetUPriceNull() {
-                this[this.tableProductsAlfa.UPriceColumn] = global::System.Convert.DBNull;
+            public void SetPPriceNull() {
+                this[this.tableProductsAlfa.PPriceColumn] = global::System.Convert.DBNull;
             }
         }
         

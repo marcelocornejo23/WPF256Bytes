@@ -94,6 +94,7 @@ CREATE TABLE [pro].[Products](
 	[InPriceList] [bit] NOT NULL DEFAULT (0),
 	[Discount1] [smallmoney] NOT NULL Default(0),
 	[Discount2] [smallmoney] NOT NULL Default(0),
+	[Discount3] [smallmoney] NOT NULL Default(0),
 	[InfDays] [int] NOT NULL DEFAULT(0),
 	[InfNote] [varchar](250) DEFAULT(''),
 	[InfUser] [dbo].[UpdUser],

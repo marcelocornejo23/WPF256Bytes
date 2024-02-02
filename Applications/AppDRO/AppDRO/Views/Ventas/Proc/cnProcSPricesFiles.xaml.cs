@@ -87,17 +87,21 @@ namespace AppDRO
                         }
                     }
                 }
-                if (obj.PricesListProd.Count == 0 & obj.PricesListCust.Count == 0)
-                {
-                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN DATOS EN ESTE PERIODO");
-                }
-                else
-                {
-                    btnSearch.IsEnabled = false;
-                    dtgFileTypes.IsEnabled = false;
-                    obj.SetCollection();
-                    ucParent.btnEnabled(true);
-                }
+                //if (obj.PricesListProd.Count == 0 & obj.PricesListCust.Count == 0)
+                //{
+                //    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN DATOS EN ESTE PERIODO");
+                //}
+                //else
+                //{
+                //    btnSearch.IsEnabled = false;
+                //    dtgFileTypes.IsEnabled = false;
+                //    obj.SetCollection();
+                //    ucParent.btnEnabled(true);
+                //}
+                btnSearch.IsEnabled = false;
+                dtgFileTypes.IsEnabled = false;
+                obj.SetCollection();
+                ucParent.btnEnabled(true);
             }
             catch (Exception exCmd)
             {

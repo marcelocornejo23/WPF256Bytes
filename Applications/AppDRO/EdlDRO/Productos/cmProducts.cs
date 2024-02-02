@@ -368,6 +368,7 @@ namespace EdlDRO
         private bool? _inpricelist;
         private decimal _discount1;
         private decimal _discount2;
+        private decimal _discount3;
         private int _prodcliid;
         private int _prodfoxid;
         private int _prodnueid;
@@ -1080,6 +1081,12 @@ namespace EdlDRO
         {
             get { return _discount2; }
             set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal Discount3
+        {
+            get { return _discount3; }
+            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public int ProdCliID

@@ -154,10 +154,15 @@
                         valBinding="True" valWidth="45"
                         cntMargin="150,0,0,0"
                         Style="{DynamicResource genPrice2DecStyle}"/>
+                <cc:ccLblTextBox Grid.Row="13" x:Name="Discount3" 
+                        Key="+" lblWidth="0"
+                        valBinding="True" valWidth="45"
+                        cntMargin="200,0,0,0"
+                        Style="{DynamicResource genPrice2DecStyle}"/>                
                 <cc:ccLblCheckBox Grid.Row="13" x:Name="UpdReplCost" 
-                        Key="Actualizacion Costo Reposicion:" lblWidth="185"
+                        Key="Actualizacion Costo:" lblWidth="100"
                         valBinding="True"
-                        cntMargin="170,0,1,0" 
+                        cntMargin="255,0,1,0" 
                         Style="{DynamicResource LblCheckBoxStyle}"/>
 
                 <cc:ccLblTextBox Grid.Row="14" x:Name="LastCost" 

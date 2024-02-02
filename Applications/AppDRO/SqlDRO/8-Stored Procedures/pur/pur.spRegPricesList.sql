@@ -17,8 +17,8 @@ Begin
 			ProductName=a.Name,Detail=a.detail,
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
-			a.AllowChg,a.AllowDev,a.QuoteReq,
-			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discount1,a.Discount2,
+			a.AllowChg,a.AllowDev,a.QuoteReq,a.UpdReplCost,a.UpdUPrice,
+			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discount1,a.Discount2,a.Discount3,
 			a.ReplCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
 			a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
 			a.InfDays,a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
@@ -57,7 +57,7 @@ Begin
 			and (@PriceDes=0 or datediff(dd,a.UPriceDate,getdate())>a.InfDays)
 			and (@InfNote=0 or a.InfNote<>'')
 			and (@StockCri=0 or a.StockCri>isnull(z.QtyDisp,0))
-			and (@Discontinued=0 or a.Discontinued=0)
+			and (@Discontinued=0 or a.Discontinued=1)
 			and (@TempLack=0 or a.TempLack=1)
 			and (@AllowChg=0 or a.AllowChg=1)
 			and (@AllowDev=0 or a.AllowDev=1)
@@ -111,7 +111,10 @@ Begin
 					StockMin=x.StockMin,StockCri=x.StockCri,
 					InfDays=x.InfDays,InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,ReplCost money,UPrice money,
+					With (ProductID int,
+						Discount1 smallmoney,Discount2 smallmoney,
+						Active bit,Enabled bit,
+						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,
 						TempLack bit,AllowChg bit,AllowDev bit,
 						QuoteReq bit,ClipperCost bit,
