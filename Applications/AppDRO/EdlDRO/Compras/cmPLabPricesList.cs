@@ -424,7 +424,8 @@ namespace EdlDRO.Compras
                      (String.IsNullOrEmpty(Troquel) ? "" : Troquel) + "*" +
                      (String.IsNullOrEmpty(Gtin) ? "" : Gtin) + "*" +
                      (String.IsNullOrEmpty(LabProduct) ? "" : LabProduct) + "*" +
-                     (String.IsNullOrEmpty(LabDetail) ? "" : LabDetail) + "*";
+                     (String.IsNullOrEmpty(LabDetail) ? "" : LabDetail) + "*" +
+                    (String.IsNullOrEmpty(DatAdic) ? "" : DatAdic) + "*";
             }
         }
         #endregion
@@ -743,8 +744,8 @@ namespace EdlDRO.Compras
             RaisePropertyChanged("SumTotDif");
             for (int i = 0; i < Products.Count; i++)
             {
-                if (Products[i].PricePurCI != 0 || Products[i].PricePurSI != 0 || 
-                    Products[i].PriceUniCI != 0 || Products[i].PriceUniSI != 0 || 
+                if (Products[i].PricePurCI != 0 || Products[i].PricePurSI != 0 ||
+                    Products[i].PriceUniCI != 0 || Products[i].PriceUniSI != 0 ||
                     Products[i].PriceUnlCI != 0 || Products[i].PriceUnlSI != 0)
                 {
 

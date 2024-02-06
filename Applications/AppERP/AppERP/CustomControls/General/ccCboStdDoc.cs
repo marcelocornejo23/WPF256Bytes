@@ -24,20 +24,23 @@ namespace AppERP
                 BrlERP.brStdDoc oBrl = new BrlERP.brStdDoc();
                 try
                 {
-                    List<EdlERP.enStdDoc> oEntities = oBrl.GetList(objDoc.DocTyp, Wpf256.bcApplication._UserLog);
-                    Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                    if (val != null)
+                    if (!String.IsNullOrEmpty(objDoc.DocTyp))
                     {
-                        foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.StdID))
+                        List<EdlERP.enStdDoc> oEntities = oBrl.GetList(objDoc.DocTyp, Wpf256.bcApplication._UserLog);
+                        Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                        if (val != null)
                         {
-                            val._oItems.Add(new Edl256.edComboBox()
+                            foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.StdID))
                             {
-                                IdStr = oEntity.StdID,
-                                Name = oEntity.Name.ToString(),
-                            });
+                                val._oItems.Add(new Edl256.edComboBox()
+                                {
+                                    IdStr = oEntity.StdID,
+                                    Name = oEntity.Name.ToString(),
+                                });
+                            }
+                            val.SelectedValuePath = "IdStr";
+                            val.DisplayMemberPath = "Name";
                         }
-                        val.SelectedValuePath = "IdStr";
-                        val.DisplayMemberPath = "Name";
                     }
                 }
                 catch (Exception exCmd)
