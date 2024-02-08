@@ -370,9 +370,10 @@ namespace AppDRO
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
+            int llistid=obj.LListID;
             if (FormAction != Wpf256.Forms.Action.Query & LaboratoryID.IsEnabled)
                 obj.LListID = 0;
-            LListID.UpdList(obj.LaboratoryID, true);
+            LListID.UpdList(obj.LaboratoryID, llistid, true);
         }
         private void LListID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {

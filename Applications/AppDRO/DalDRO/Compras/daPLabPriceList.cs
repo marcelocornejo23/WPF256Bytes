@@ -156,7 +156,7 @@ namespace DalDRO
         #endregion
 
         #region GetLabPriceListLab
-        public DataTable GetLabPriceListLab(int LaboratoryID)
+        public DataTable GetLabPriceListLab(int LaboratoryID, int LListID)
         {
             DataTable dt = new DataTable();
             try
@@ -166,6 +166,7 @@ namespace DalDRO
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
+                oCmd.Parameters.Add("LListID", SqlDbType.Int).Value = LListID;
                 try
                 {
                     oCon.Open();

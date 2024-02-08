@@ -177,10 +177,17 @@ Begin
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID 
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (ProductID int) x) z
-				Where z.ProductID>0
-					and y.ProductID=z.ProductID
-					and (y.Active=0 or y.Enabled=0)
+					With (ProductID int) x
+					Left Outer Join [pro].[Products] a On x.ProductID=a.ProductID
+					Left Outer Join [pro].[Products] b On a.BarCode=b.BarCode and a.ProductID<>b.ProductID and b.Active=1
+					Left Outer Join [pro].[Products] c On a.Gtin=b.Gtin and a.ProductID<>c.ProductID and c.Active=1
+					Left Outer Join [pro].[Products] d On a.Troquel=c.Troquel and a.ProductID<>d.ProductID and d.Active=1
+					Where x.ProductID>0
+						and (a.Active=0 or a.Enabled=0) 
+						and b.ProductID is null
+						and c.ProductID is null
+						and d.ProductID is null) z
+				Where y.ProductID=z.ProductID
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -196,6 +203,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 

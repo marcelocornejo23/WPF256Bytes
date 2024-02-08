@@ -69,7 +69,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="ListNum" 
                     Key="Nº:" lblWidth="20" valWidth="100"
-                    cntTabOrder="4" valBinding="True" 
+                    cntTabOrder="4" valBinding="True"
                     cntMargin="200,0,0,0" cntIsReadOnly="False"
                     Style="{DynamicResource LbvTextBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Disc1" 
@@ -518,7 +518,7 @@
                     <dro:ucDocViewsPPrice x:Name="DocViewL" Grid.Row="2"
                         Margin="0,5,0,0" cntViewDef="stkViewL"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="DocID" 
-                        Key="Número:" cntIsGridQuery="true"
+                        Key="Número:" 
                         cntTabOrder="1" valBinding="True" 
                         cntMargin="50,10,0,0" lblWidth="50" 
                         Style="{DynamicResource genDocIDStyle}"/>

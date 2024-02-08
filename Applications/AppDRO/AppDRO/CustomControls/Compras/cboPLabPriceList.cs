@@ -297,14 +297,14 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int LaboratoryID, bool UpdList)
+        public void UpdList(int LaboratoryID, int LListID, bool UpdList)
         {
             BrlDRO.brPLabPriceListLab oBrl = new BrlDRO.brPLabPriceListLab();
             try
             {
                 if (oEntities != null)
                     oEntities.Clear();
-                oEntities = oBrl.GetList(LaboratoryID);
+                oEntities = oBrl.GetList(LaboratoryID, LListID);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -341,7 +341,7 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            UpdList(0, false);
+            UpdList(0, 0, false);
         }
         #endregion
     }

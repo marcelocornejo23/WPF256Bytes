@@ -65,7 +65,7 @@ namespace BrlDRO
     public class brPLabPriceListLab
     {
         #region GetList
-        public List<EdlDRO.enPLabPriceListLab> GetList(int LaboratoryID)
+        public List<EdlDRO.enPLabPriceListLab> GetList(int LaboratoryID, int llistid)
         {
             int LListID = 0;
             List<EdlDRO.enPLabPriceListLab> oEntities = new List<EdlDRO.enPLabPriceListLab>();
@@ -74,7 +74,7 @@ namespace BrlDRO
             try
             {
                 DalDRO.daPLabPriceList oDal = new DalDRO.daPLabPriceList();
-                DataTable ds = oDal.GetLabPriceListLab(LaboratoryID);
+                DataTable ds = oDal.GetLabPriceListLab(LaboratoryID, llistid);
                 DataView dv = new DataView(ds);
                 dv.Sort = "LListID";
                 DataTable dt = dv.ToTable();

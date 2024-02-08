@@ -65,9 +65,9 @@ End
 GO
 
 Create Or Alter Procedure [pur].[uspGetDocsLabPriceListLab]
-	(
-		@LaboratoryID int
-	)
+(
+	@LaboratoryID int,@LListID int
+)
 As
 Begin
 	Select a.LListID,a.Name,a.Active,a.ProcFile,a.LTypeID,a.PListID,b.ColID,
@@ -78,6 +78,7 @@ Begin
 		Left Outer Join [pur].[LabPriceListColumns] c On a.LListID=c.LListID
 			and b.ColID=c.ColID
 		Where a.LaboratoryID=@LaboratoryID 
+			and (@LListID=0 or @LListID=a.LListID)
 End	
 GO
 
