@@ -20,6 +20,7 @@ namespace AppDRO
         #region Constants
         private List<EdlDRO.enPLabPriceListCol> ColsDef = new List<EdlDRO.enPLabPriceListCol>();
         private bool ReadFile;
+        private bool ProcFile;
         private int LeftColsWidth = 30 + 40 + 200 + 8;
         private int ColumnListIni = 4;
         private int ColDescOrd = 2;
@@ -88,6 +89,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
+            ProcFile = LListID.oEntity.ProcFile;
             ReadFile = String.IsNullOrWhiteSpace(ucFile.Text.ToString()) || ucFile.Text.ToString() == "Archivo" ? false : true;
             //if (LListID.oEntity.ProcFile & !ReadFile)
             //{
@@ -218,7 +220,7 @@ namespace AppDRO
         private void SetGrid(DataGrid dtgBase, bool SetHeader, List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
         {
             #region Visualizar Columnas
-            bool ColHeaders=false;
+            bool ColHeaders = false;
             if (!SetHeader & ColsHed.Count == 0) ColHeaders = true;
             ScrollBarVisibility HorizontalScroll = ScrollBarVisibility.Hidden;
             double dtgWidth = LeftColsWidth;
@@ -230,7 +232,7 @@ namespace AppDRO
                 //luego al final le cambiara los nombres
                 foreach (var item in dtgBase.Columns)
                 {
-                    item.Header=ColsHed[i].Name; 
+                    item.Header = ColsHed[i].Name;
                     i++;
                 }
                 i = 0;
@@ -238,7 +240,7 @@ namespace AppDRO
             foreach (var item in dtgBase.Columns)
             {
                 string Header = item.Header.ToString().ToLower();
-                if(ColHeaders)
+                if (ColHeaders)
                 {
                     //se carga la collecion que se utilizara para cargar los nombres originales de las columnas
                     ColsHed.Add(new Edl256.enCollectionItems() { Name = Header });
@@ -363,6 +365,18 @@ namespace AppDRO
                 }
             }
             #endregion
+
+            #region Editables Columnas de Precios
+            i = 0;
+            foreach (var item in dtgViewL.Columns)
+            {
+                if (i > 9 & i < 30)
+                {
+                    item.IsReadOnly = ProcFile;
+                }
+                i++;
+            }
+            #endregion
         }
         #endregion
 
@@ -370,7 +384,7 @@ namespace AppDRO
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
-            int llistid=obj.LListID;
+            int llistid = obj.LListID;
             if (FormAction != Wpf256.Forms.Action.Query & LaboratoryID.IsEnabled)
                 obj.LListID = 0;
             LListID.UpdList(obj.LaboratoryID, llistid, true);
@@ -388,7 +402,7 @@ namespace AppDRO
             else
             {
                 obj.PListID = 0;
-                SetGrid(dtgViewL,false, ColsDef, 0);
+                SetGrid(dtgViewL, false, ColsDef, 0);
                 SetGrid(dtgViewH, true, ColsDef, 0);
             }
         }

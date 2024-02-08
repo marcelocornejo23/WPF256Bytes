@@ -234,6 +234,7 @@
                             <DataGridTextColumn Binding="{Binding Gtin}" Visibility="Hidden"
                                 Header="GTIN" Width="100" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            
                             <DataGridTextColumn Binding="{Binding Certificate}" Visibility="Hidden"
                                Header="CERTIF" Width="40" IsReadOnly="True" 
                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -458,6 +459,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
+                            
                             <DataGridTextColumn Binding="{Binding DatAdic}" Visibility="Hidden"
                                Header="DATOS ADICIONALES" Width="150" IsReadOnly="True"
                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
