@@ -68,6 +68,8 @@ namespace EdlDRO.Compras
             get { return _ptypeid; }
             set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int LListID
         {
             get { return _llistid; }
@@ -152,6 +154,7 @@ namespace EdlDRO.Compras
         public string Troquel;
         public string Gtin;
         public string Certificate;
+        public string DatAdic;
     }
     #endregion
 

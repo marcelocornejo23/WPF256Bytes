@@ -187,7 +187,7 @@
                     </cc:bcDataGrid>
                     <cc:ceDataGrid x:Name="dtgViewL" Grid.Row="1" Width="1395" Height="500" Margin="10,0,10,0"
                         DataGridColumnEdit="dtgViewL_DataGridColumnEdit" cntColSetColumnEdit="2"
-                        CanUserAddRows="False" CanUserResizeColumns="True"
+                        CanUserAddRows="False" CanUserResizeColumns="True" CanUserSortColumns="True"
                         FrozenColumnCount="4" ScrollViewer.HorizontalScrollBarVisibility="Visible"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>

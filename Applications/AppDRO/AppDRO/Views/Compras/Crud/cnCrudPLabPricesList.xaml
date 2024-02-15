@@ -32,9 +32,9 @@
                 </Grid.RowDefinitions>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="LListID" 
                     cntTabOrder="1" 
-                    valWidth="30" txtMaxLength="3"
+                    valWidth="35" txtMaxLength="4"
                     cntMargin="10,0,0,0" lblWidth="70"             
-                    txtStringFormatEnabled="##" txtStringFormatDisabled="000;;###"     
+                    txtStringFormatEnabled="##" txtStringFormatDisabled="0000;;####"     
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
                 <cc:ccLblCheckBox Grid.Row="0" x:Name="ProcFile" HorizontalAlignment="Left"
                     cntTabOrder="2" Key="Procesar Archivo:"

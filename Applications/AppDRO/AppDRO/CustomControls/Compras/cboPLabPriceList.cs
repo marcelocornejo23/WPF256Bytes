@@ -309,7 +309,7 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.enPLabPriceListLab oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlDRO.enPLabPriceListLab oEntity in oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -323,7 +323,7 @@ namespace AppDRO
                     if (UpdList)
                     {
                         val.UpdList();
-                        val.SelectedIndex = val._oItems.Count == 1 ? 0 : -1;
+                        val.SelectedIndex = val._oItems.Where(x => x.Active == true).Count() == 1 ? 0 : -1;
                     }
                 }
             }

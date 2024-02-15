@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -142,7 +143,8 @@ namespace AppDRO
                                 BarCode = x.BarCode,
                                 Troquel = x.Troquel,
                                 Gtin = x.Gtin,
-                                Certificate = x.Certificate
+                                Certificate = x.Certificate,
+                                DatAdic = x.DatAdic
                             }).ToList();
                             #endregion
 
@@ -207,6 +209,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDocLabPricesListProds(obj.Products, obj.DocID, Wpf256.bcApplication._UserLog);
+                    obj.LabFilter = true;
                 }
                 catch (Exception exCmd)
                 {
@@ -445,8 +448,8 @@ namespace AppDRO
                     codlis = codlis + obj.Products[i].LabProduct.Trim() + "*";
                 if (obj.Products[i].LabDetail != null)
                     codlis = codlis + obj.Products[i].LabDetail.Trim() + "*";
-                if (obj.Products[i].DatVar1 != null)
-                    codlis = codlis + obj.Products[i].DatVar1.Trim() + "*";
+                if (obj.Products[i].DatAdic != null)
+                    codlis = codlis + obj.Products[i].DatAdic.Trim() + "*";
                 for (int j = i + 1; j < obj.Products.Count; j++)
                 {
                     if (obj.Products[i].ProductID != 0)
@@ -471,8 +474,8 @@ namespace AppDRO
                             codlab = codlab + obj.Products[j].LabProduct.Trim() + "*";
                         if (obj.Products[j].LabDetail != null)
                             codlab = codlab + obj.Products[j].LabDetail.Trim() + "*";
-                        if (obj.Products[j].DatVar1 != null)
-                            codlab = codlab + obj.Products[j].DatVar1.Trim() + "*";
+                        if (obj.Products[j].DatAdic != null)
+                            codlab = codlab + obj.Products[j].DatAdic.Trim() + "*";
                         if (codlis == codlab)
                         {
                             ProRep = ProRep + Wpf256.BaseHelper.StrZero(i + 1, 3) + " " + Wpf256.BaseHelper.StrZero(j + 1, 3) + " " + obj.Products[i].LabProdDesc + Environment.NewLine;

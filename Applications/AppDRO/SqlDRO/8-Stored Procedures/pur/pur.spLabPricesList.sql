@@ -184,6 +184,7 @@ Begin
 					Left Outer Join [pro].[Products] d On a.Troquel=c.Troquel and a.ProductID<>d.ProductID and d.Active=1
 					Where x.ProductID>0
 						and (a.Active=0 or a.Enabled=0) 
+						and a.Discontinued=0
 						and b.ProductID is null
 						and c.ProductID is null
 						and d.ProductID is null) z
@@ -243,6 +244,7 @@ Begin
 	Begin Try	
 		Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		--ASOCIA AUTOMATICAMENTE POR MEDIO DEL CODIGO DE ALFABETA, CODIGO DE BARRAS O GTIN
 		Select a.Item,b.ProductID,ProductName=b.Name,b.Detail,b.Troquel,
 			b.AlfaBetaID,b.BarCode,b.Gtin,b.Certificate,b.Active,b.Units,
 			PriceLis=isnull(e.PriceLis,0),PriceFix=isnull(e.PriceFix,0),
@@ -253,14 +255,14 @@ Begin
 				With (Item int,LaboratoryID int,LabCode varchar(20),DisCode varchar(20),
 					AlfaBetaID int,BarCode varchar(13),Troquel varchar(8),
 					Gtin varchar(14),Certificate varchar(8),
-					LabProduct varchar(100),LabDetail varchar(100)) a
+					LabProduct varchar(100),LabDetail varchar(100),DatAdic varchar(100)) a
 			Left Outer Join [pro].[Products] b On 		
 				case when a.AlfaBetaID<>0 and a.AlfaBetaID=b.AlfaBetaID then 1 else 0 end=1	Or
 				case when b.BarCode<>'' and isnull(a.BarCode,'')=b.BarCode then 1 else 0 end=1 Or
 				case when b.Gtin<>'' and isnull(a.Gtin,'')=b.Gtin then 1 else 0 end=1
 			Left Outer Join [pur].[vPricesListProducts] e On b.ProductID=e.ProductID and e.PListID=@PListID
 			Where b.ProductID is not null	
-		Union
+		Union	--COINCIDE TOTALMENTE CON LOS DATOS GRABADOS EN LISTAS ANTERIORES
 		Select a.Item,d.ProductID,ProductName=d.Name,d.Detail,d.Troquel,
 			d.AlfaBetaID,d.BarCode,d.Gtin,d.Certificate,d.Active,d.Units,
 			PriceLis=isnull(e.PriceLis,0),PriceFix=isnull(e.PriceFix,0),
@@ -271,7 +273,7 @@ Begin
 				With (Item int,LaboratoryID int,LabCode varchar(20),DisCode varchar(20),
 					AlfaBetaID int,BarCode varchar(13),Troquel varchar(8),
 					Gtin varchar(14),Certificate varchar(8),
-					LabProduct varchar(100),LabDetail varchar(100)) a
+					LabProduct varchar(100),LabDetail varchar(100),DatAdic varchar(100)) a
 			Left Outer Join [pro].[Products] b On 		
 				case when a.AlfaBetaID<>0 and a.AlfaBetaID=b.AlfaBetaID then 1 else 0 end=1	Or
 				case when b.BarCode<>'' and isnull(a.BarCode,'')=b.BarCode then 1 else 0 end=1 Or
@@ -288,7 +290,35 @@ Begin
 					and isnull(a.Troquel,'')=c.Troquel 
 					and isnull(a.Gtin,'')=c.Gtin 
 					and ISNULL(a.LabProduct,'')=c.LabProduct 
-					and isnull(a.LabDetail,'')=c.LabDetail))
+					and isnull(a.LabDetail,'')=c.LabDetail
+					and isnull(a.DatAdic,'')=c.DatAdic))
+			Left Outer Join [pro].[Products] d On c.ProductID=d.ProductID
+			Left Outer Join [pur].[vPricesListProducts] e On d.ProductID=e.ProductID and e.PListID=@PListID
+			Where b.ProductID is null and d.ProductID is not null
+		Union	--COINCIDE LA DESCRIPCION DEL PRODUCTO, PERO SON DIFERENTES OTROS CAMPOS
+		Select a.Item,d.ProductID,ProductName=d.Name,d.Detail,d.Troquel,
+			d.AlfaBetaID,d.BarCode,d.Gtin,d.Certificate,d.Active,d.Units,
+			PriceLis=isnull(e.PriceLis,0),PriceFix=isnull(e.PriceFix,0),
+			Disc1=isnull(e.Disc1,0),Disc2=isnull(e.Disc2,0),
+			Disc3=isnull(e.Disc3,0),Disc4=isnull(e.Disc4,0),
+			QtyIng=isnull(e.QtyIng,0),QtyPay=isnull(e.QtyPay,0)
+			From OpenXml (@iDoc,@XmlPath,2) 
+				With (Item int,LaboratoryID int,LabCode varchar(20),DisCode varchar(20),
+					AlfaBetaID int,BarCode varchar(13),Troquel varchar(8),
+					Gtin varchar(14),Certificate varchar(8),
+					LabProduct varchar(100),LabDetail varchar(100),DatAdic varchar(100)) a
+			Left Outer Join [pro].[Products] b On 		
+				case when a.AlfaBetaID<>0 and a.AlfaBetaID=b.AlfaBetaID then 1 else 0 end=1	Or
+				case when b.BarCode<>'' and isnull(a.BarCode,'')=b.BarCode then 1 else 0 end=1 Or
+				case when b.Gtin<>'' and isnull(a.Gtin,'')=b.Gtin then 1 else 0 end=1
+			Left Outer Join [pur].[LabPricesListLabProds] c On c.LaboratoryID=a.LaboratoryID 
+				and replace(rtrim(isnull(a.LabProduct,''))+rtrim(isnull(a.LabDetail,''))+rtrim(isnull(a.DatAdic,'')),' ','')=
+					replace(rtrim(c.LabProduct)+rtrim(c.LabDetail)+rtrim(c.DatAdic),' ','')
+				and (isnull(a.LabCode,'')<>c.LabCode 
+					or isnull(a.DisCode,'')<>c.DisCode 
+					or isnull(a.BarCode,'')<>c.BarCode 
+					or isnull(a.Troquel,'')<>c.Troquel 
+					or isnull(a.Gtin,'')<>c.Gtin)
 			Left Outer Join [pro].[Products] d On c.ProductID=d.ProductID
 			Left Outer Join [pur].[vPricesListProducts] e On d.ProductID=e.ProductID and e.PListID=@PListID
 			Where b.ProductID is null and d.ProductID is not null
@@ -302,6 +332,7 @@ Begin
 	End Catch			
 End
 GO
+
 
 Create or Alter Function [pur].[ufnGetDocsLabPricesListPNote]
 (
