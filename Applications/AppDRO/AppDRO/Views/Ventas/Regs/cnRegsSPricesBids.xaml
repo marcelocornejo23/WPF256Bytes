@@ -515,58 +515,59 @@
         </Grid.RowDefinitions>
         <dro:ccCboSPricesList Grid.Row="0" x:Name="PListID1" 
             Key="Lista:" valBinding="true"
-            valWidth="220" lblWidth="70" 
+            valWidth="200" lblWidth="70" 
             cntMargin="0,0,0,0" 
             RaiseValueChanged="PListID1_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboSPricesList Grid.Row="0" x:Name="PListID2" 
             Key="Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
-            cntMargin="300,0,0,0"
+            cntMargin="280,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>        
         <dro:ccCboSPriceListTypes Grid.Row="0" x:Name="PListTypeID" 
             Key="Tipo de Lista:" valBinding="true"
-            valWidth="220" lblWidth="70" 
-            cntMargin="600,0,0,0" cntIsEnabled="False"
+            valWidth="200" lblWidth="70" 
+            cntMargin="560,0,0,0" cntIsEnabled="False"
             RaiseValueChanged="PListTypeID_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboProductGroups Grid.Row="0"  x:Name="GPListID" 
             Key="Grupo Prod:" valBinding="true" 
-            valWidth="220" lblWidth="70"
-            cntMargin="900,0,0,0" cntIsEnabled="False"
+            valWidth="200" lblWidth="70"
+            cntMargin="840,0,0,0" cntIsEnabled="False"
             Style="{DynamicResource genEntityGroupsStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="PerUtiAdj" 
             Key="% Utilidad (Ajuste):" valBinding="True" lblWidth="100" 
-            cntIsReadOnly="True" cntMargin="1350,5,0,0"
+            cntIsReadOnly="True" cntMargin="970,5,0,0"
             Style="{DynamicResource wpfDisc2DecStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
             Content="BUSCAR" Height="22"
-            Width="70" Margin="1380,5,0,10"
+            Width="70" Margin="1070,5,0,10"
             Click="btnSearch_Click"            
             Style="{DynamicResource ButtonStyle}"/>
+        
         <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
             valBinding="true" cntMargin="0,0,0,0"
-            valWidth="220" lblWidth="70" 
+            valWidth="200" lblWidth="70" 
             Style="{DynamicResource alfLaboratoryStyle}"/>
         <dro:ccCboDrugs Grid.Row="1" x:Name="DrugID" 
-            valBinding="true" cntMargin="300,0,0,0"
-            valWidth="220" lblWidth="70" 
+            valBinding="true" cntMargin="280,0,0,0"
+            valWidth="200" lblWidth="70" 
             Style="{DynamicResource alfDrugStyle}"/>
         <dro:ccCboProductTypes Grid.Row="1" x:Name="PTypeID" 
             Key="Tipo de Prod:" valBinding="true" 
             cboMaxItemsCollection="99"
-            valWidth="220" lblWidth="70" 
-            cntMargin="600,0,0,0"                               
+            valWidth="200" lblWidth="70" 
+            cntMargin="560,0,0,0"                               
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboProdSaleTypes Grid.Row="1" x:Name="HTypeID" 
             Key="Tipo de Venta:" valBinding="true" 
-            valWidth="220" lblWidth="70" 
-            cntMargin="900,0,0,0"                                   
+            valWidth="200" lblWidth="70" 
+            cntMargin="840,0,0,0"                                   
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboProductGroups Grid.Row="1" x:Name="GroupID" 
             Key="Grupo Prod:" valBinding="true" 
-            valWidth="220" lblWidth="70"
-            cntMargin="1200,0,0,0" 
+            valWidth="200" lblWidth="60"
+            cntMargin="1140,0,0,0" 
             Style="{DynamicResource genEntityGroupsStyle}"/>
 
         <Grid Grid.Row="5" Margin="5,5,5,5">
@@ -575,7 +576,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1730" Height="600" 
+                Width="1400" Height="600" 
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="9"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"

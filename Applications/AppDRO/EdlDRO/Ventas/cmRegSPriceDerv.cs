@@ -598,7 +598,9 @@ namespace EdlDRO.Ventas
         public decimal L3Disc1
         {
             get { return _l3disc1; }
-            set { _l3disc1 = value; RaisePropertyChanged("L3Disc1"); }
+            set { _l3disc1 = value; RaisePropertyChanged("L3Disc1");
+                RaisePropertyChanged("Flag");
+            }
         }
         public decimal L3Disc2
         {
@@ -665,13 +667,22 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                string MsgRent = "";
-                string MsgPrec = "";
+                string FlagColor = "";
                 MsgInvalid = "";
-                if (L2Disc1 > L3Disc1 + 1 || L3Disc1 > L2Disc1 + 1)
-                    MsgRent = "MENOR DESCUENTO";
-                MsgInvalid = MsgRent + (String.IsNullOrEmpty(MsgRent) || String.IsNullOrEmpty(MsgPrec) ? "" : ", ") + MsgPrec;
-                return string.IsNullOrEmpty(MsgInvalid) ? "" : "red";
+                if(L2Disc1 > L3Disc1 + 1)
+                {
+                    MsgInvalid = "MENOR DESCUENTO";
+                    FlagColor = "yellow";
+                }
+                else
+                {
+                    if(L3Disc1 > L2Disc1 + 1)
+                    {
+                        MsgInvalid = "MAYOR DESCUENTO";
+                        FlagColor = "red";
+                    }
+                }
+                return FlagColor;
             }
         }
 
