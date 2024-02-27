@@ -28,7 +28,7 @@ namespace AppDRO
         private double pgbWidth = 0;
         private double Col1Width = 270;
         private double Col2Width = 125;
-        private double Col3Width = 186;
+        private double Col3Width = 150;
         EdlDRO.Ventas.cmRegPricesComp objReg;
         EdlDRO.Ventas.dgProductPricesComp objPrev = new EdlDRO.Ventas.dgProductPricesComp();
         EdlDRO.Ventas.dgProductPricesComp objCurr = new EdlDRO.Ventas.dgProductPricesComp();
@@ -230,7 +230,7 @@ namespace AppDRO
         {
             Col1Width = 270;
             Col2Width = 125;
-            Col3Width = 186;
+            Col3Width = 150;
             int Col = 6;
             if (dtg.Name == "dtgParent")
             {
@@ -246,7 +246,7 @@ namespace AppDRO
             dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 4].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtg.Columns[Col + 5].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID2 != 0 ? Visibility.Collapsed : Visibility.Collapsed;
             dtg.Columns[Col + 6].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 7].Visibility = objReg.PListID2 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 8].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -255,7 +255,7 @@ namespace AppDRO
             dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 4].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtg.Columns[Col + 5].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID3 != 0 ? Visibility.Collapsed : Visibility.Collapsed;
             dtg.Columns[Col + 6].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 7].Visibility = objReg.PListID3 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 8].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -264,7 +264,7 @@ namespace AppDRO
             dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 4].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtg.Columns[Col + 5].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID4 != 0 ? Visibility.Collapsed : Visibility.Collapsed;
             dtg.Columns[Col + 6].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 7].Visibility = objReg.PListID4 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 8].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -273,7 +273,7 @@ namespace AppDRO
             dtg.Columns[Col + 2].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 3].Visibility = Visibility.Collapsed;
             dtg.Columns[Col + 4].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            dtg.Columns[Col + 5].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtg.Columns[Col + 5].Visibility = objReg.PListID5 != 0 ? Visibility.Collapsed : Visibility.Collapsed;
             dtg.Columns[Col + 6].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 7].Visibility = objReg.PListID5 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
             dtg.Columns[Col + 8].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -288,57 +288,57 @@ namespace AppDRO
             double AdjWidth = 40;
             double MaxWidth = 36;
             double DtgWidth = dtgParent.Width;
-            for (int i = 0; i < dtgParent.Columns.Count; i++)
-            {
-                if (dtgParent.Columns[i].Visibility == Visibility.Visible)
-                    MaxWidth += dtgParent.Columns[i].ActualWidth;
-            }
-            if (ScreenWidth != Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth & MaxWidth < ScreenWidth)
-            {
-                DtgWidth = ActWidth;
-                Wpf256.bcApplication.ScreenResolutionIndex = ScreenIndex;
-            }
-            else
-            {
-                if (MaxWidth > ScreenWidth)
-                {
-                    if (ChgResolution)
-                    {
-                        int index = 0;
-                        for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
-                        {
-                            if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
-                            {
-                                index = i;
-                            }
-                        }
-                        Wpf256.bcApplication.ScreenResolutionIndex = index;
-                    }
-                    double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
-                    DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
-                }
-                else
-                {
-                    if (MaxWidth > DtgWidth) DtgWidth = MaxWidth;
-                    else
-                    {
-                        if (MaxWidth <= DtgWidth)
-                            DtgWidth = MaxWidth > dtgParentWidth ? MaxWidth : dtgParentWidth;
-                    }
-                }
-            }
-            if (dtgParent.Width > MaxWidth)
-            {
-                double ColAdjWidth = Math.Round((dtgParent.Width - MaxWidth) / 3, 0);
-                dtgParent.Columns[1].Width = Col1Width + ColAdjWidth;
-                dtgParent.Columns[2].Width = Col2Width + ColAdjWidth;
-                dtgParent.Columns[3].Width = Col3Width + dtgParentWidth - MaxWidth - ColAdjWidth - ColAdjWidth;
-            }
-            if (ActScrIndex != Wpf256.bcApplication.ScreenResolutionIndex)
-            {
-                Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
-                Wpf256.ScreenHelper.SetWindowResolution(Win);
-            }
+            //for (int i = 0; i < dtgParent.Columns.Count; i++)
+            //{
+            //    if (dtgParent.Columns[i].Visibility == Visibility.Visible)
+            //        MaxWidth += dtgParent.Columns[i].ActualWidth;
+            //}
+            //if (ScreenWidth != Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth & MaxWidth < ScreenWidth)
+            //{
+            //    DtgWidth = ActWidth;
+            //    Wpf256.bcApplication.ScreenResolutionIndex = ScreenIndex;
+            //}
+            //else
+            //{
+            //    if (MaxWidth > ScreenWidth)
+            //    {
+            //        if (ChgResolution)
+            //        {
+            //            int index = 0;
+            //            for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
+            //            {
+            //                if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
+            //                {
+            //                    index = i;
+            //                }
+            //            }
+            //            Wpf256.bcApplication.ScreenResolutionIndex = index;
+            //        }
+            //        double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
+            //        DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
+            //    }
+            //    else
+            //    {
+            //        if (MaxWidth > DtgWidth) DtgWidth = MaxWidth;
+            //        else
+            //        {
+            //            if (MaxWidth <= DtgWidth)
+            //                DtgWidth = MaxWidth > dtgParentWidth ? MaxWidth : dtgParentWidth;
+            //        }
+            //    }
+            //}
+            //if (dtgParent.Width > MaxWidth)
+            //{
+            //    double ColAdjWidth = Math.Round((dtgParent.Width - MaxWidth) / 3, 0);
+            //    dtgParent.Columns[1].Width = Col1Width + ColAdjWidth;
+            //    dtgParent.Columns[2].Width = Col2Width + ColAdjWidth;
+            //    dtgParent.Columns[3].Width = Col3Width + dtgParentWidth - MaxWidth - ColAdjWidth - ColAdjWidth;
+            //}
+            //if (ActScrIndex != Wpf256.bcApplication.ScreenResolutionIndex)
+            //{
+            //    Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
+            //    Wpf256.ScreenHelper.SetWindowResolution(Win);
+            //}
             dtgParent.Width = DtgWidth;
             double pgbwidth = DtgWidth <= dtgParentWidth ? pgbWidth : pgbWidth + DtgWidth - dtgParentWidth;
             pgbSetWidth(pgbwidth);
