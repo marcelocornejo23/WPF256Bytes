@@ -76,8 +76,6 @@ End
 Return @Flag
 GO
 
-
-
 --FALTA VER QUE VOY A GRABAR
 Create Or Alter Procedure [pur].[uspUpdPricesListProd]
 (

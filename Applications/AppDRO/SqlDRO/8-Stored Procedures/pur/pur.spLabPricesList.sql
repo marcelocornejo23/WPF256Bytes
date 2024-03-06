@@ -620,6 +620,18 @@ Begin
 End	
 GO
 
+Create Or Alter Procedure [pur].[uspGetLabPriceDocsColumns]
+(
+	@DocID int
+)
+As
+Begin
+	Select a.ColID,a.ColNro,a.LabName,a.Note
+		From [pur].[LabPriceDocsColumns] a
+		Where a.DocID=@DocID
+End	
+GO
+
 
 
 
