@@ -389,10 +389,79 @@ Begin
 End	
 GO
 
+Create Or Alter Procedure [pur].[uspGetDocsLabPricesListColsDefs]
+(
+	@DocID int,@UserLog varchar(20)
+)
+As
+--Exec [pur].[uspGetDocsLabPricesListColsDefs] 310,'mc'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.ColID,a.Name,a.Descrip,a.ColWid,
+			ColNro=isnull(b.ColNro,0),ColOrd=isnull(b.ColOrd,0),
+			LabName=isnull(b.LabName,''),Note=isnull(b.Note,'')
+			From [pur].[LabPriceListCols] a
+			Left Outer Join [pur].[LabPricesListColsDefs] b On a.ColID=b.ColID
+			and b.DocID=@DocID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [pur].[uspUpdDocsLabPricesListColsDefs]
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete From [pur].[LabPricesListColsDefs]
+				Where DocID=@DocID
+			Insert Into [pur].[LabPricesListColsDefs]
+				(DocID,ColID,ColNro,ColOrd,LabName,Note)
+				Select @DocID,ColID,ColNro,ColOrd,LabName,Note
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (ColID int,ColNro int,ColOrd int,
+						LabName varchar(50),Note varchar(250))
+					Where ColNro>0
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
 Create Or Alter Procedure [pur].[uspAddDocsLabPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathDetail varchar(100),
+		@XmlPathDetail varchar(100),@XmlPathColDef varchar(100),
 		@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
@@ -421,6 +490,7 @@ Begin
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdDocsLabPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			Exec [pur].[uspUpdDocsLabPricesListColsDefs] @XmlPathColDef,@XmlEntity,@DocID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -441,7 +511,7 @@ GO
 Create Or Alter Procedure [pur].[uspUpdDocsLabPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathDetail varchar(100),
+		@XmlPathDetail varchar(100),@XmlPathColDef varchar(100),
 		@UserLog varchar(20)
 )
 As
@@ -473,6 +543,7 @@ Begin
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdDocsLabPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			Exec [pur].[uspUpdDocsLabPricesListColsDefs] @XmlPathColDef,@XmlEntity,@DocID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -620,17 +691,7 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [pur].[uspGetLabPriceDocsColumns]
-(
-	@DocID int
-)
-As
-Begin
-	Select a.ColID,a.ColNro,a.LabName,a.Note
-		From [pur].[LabPriceDocsColumns] a
-		Where a.DocID=@DocID
-End	
-GO
+
 
 
 

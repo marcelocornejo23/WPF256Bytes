@@ -1,10 +1,7 @@
 ﻿Create Or Alter Procedure [pur].[uspGetPricesListProd]
 (
-	@LaboratoryID int,	@DrugID int,@PTypeID int,@CTempID int,@HTypeID int,@GroupID int,
-	@LabListRel int,@ClipperRel int,@UpdUPrice int,@InPriceList int,@UpdReplCost int,
-	@Active int,@Enabled int,@CostDes bit,@PriceDes bit, @InfNote bit,@StockCri bit,
-	@Discontinued bit,@TempLack bit,@AllowChg bit,@AllowDev bit,@QuoteReq bit,
-	@AlfaBeta bit,@ClipperCost int,	@UserLog varchar(20)
+	@LaboratoryID int,@DrugID int,@PTypeID int,
+	@HTypeID int,@GroupID int, @UserLog varchar(20)
 )
 As
 Begin
@@ -40,30 +37,6 @@ Begin
 			and (@PTypeID=0 or @PTypeID=a.PTypeID)
 			and (@HTypeID=0 or @HTypeID=a.HTypeID)
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
-			and case when @LabListRel=0 then 1 
-				when @LabListRel=1 and case when l.ProductID is null then 0 else 1 end=1 then 1 
-				when @LabListRel=2 and case when l.ProductID is null then 0 else 1 end=0 then 1 
-				else 0 end=1
-			and case when @ClipperRel=0 then 1 
-				when @ClipperRel=1 and case when x.ProductID is not null then 1 when a.AlfaBetaID>0 then 1 else 0 end=1 then 1 
-				when @ClipperRel=2 and case when x.ProductID is not null then 1 when a.AlfaBetaID>0 then 1 else 0 end=0 then 1 
-				else 0 end=1
-			and case when @UpdUprice=0 then 1 when @UpdUPrice=1 and a.UpdUPrice=1 then 1 when @UpdUPrice=2 and a.UpdUPrice=0 then 1 else 0 end=1
-			and case when @InPriceList=0 then 1 when @InPriceList=1 and a.InPriceList=1 then 1 when @InPriceList=2 and a.InPriceList=0 then 1 else 0 end=1
-			and case when @UpdReplCost=0 then 1 when @UpdReplCost=1 and a.UpdReplCost=1 then 1 when @UpdReplCost=2 and a.UpdReplCost=0 then 1 else 0 end=1
-			and case when @Active=3 then 1 when @Active=1 and a.Active=1 then 1 when @Active=2 and a.Active=0 then 1 else 0 end=1
-			and case when @Enabled=3 then 1 when @Enabled=1 and a.Enabled=1 then 1 when @Enabled=2 and a.Enabled=1 then 1 else 0 end=1
-			and (@CostDes=0 or datediff(dd,a.ReplCostDate,getdate())>a.InfDays)
-			and (@PriceDes=0 or datediff(dd,a.UPriceDate,getdate())>a.InfDays)
-			and (@InfNote=0 or a.InfNote<>'')
-			and (@StockCri=0 or a.StockCri>isnull(z.QtyDisp,0))
-			and (@Discontinued=0 or a.Discontinued=1)
-			and (@TempLack=0 or a.TempLack=1)
-			and (@AllowChg=0 or a.AllowChg=1)
-			and (@AllowDev=0 or a.AllowDev=1)
-			and (@QuoteReq=0 or a.QuoteReq=1)
-			and (@AlfaBeta=0 or a.AlfaBetaID>0)
-			and case when @ClipperCost=0 then 1 when @ClipperCost=1 and a.ClipperCost=1 then 1 when @ClipperCost=2 and a.ClipperCost=0 then 1 else 0 end=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

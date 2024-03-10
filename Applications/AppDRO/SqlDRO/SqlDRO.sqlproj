@@ -337,7 +337,7 @@
     <None Include="8-Stored Procedures\sal\sal.spPricesFiles.sql" />
     <None Include="8-Stored Procedures\snt\snt.spDispatchSeries.sql" />
     <None Include="4-Triggers\pur\pur.trLabPricesListProducts.sql" />
-    <None Include="2-Tables\pur\pur.tbLabPriceDocsColumns.sql" />
+    <None Include="2-Tables\pur\pur.tbLabPricesListColsDefs.sql" />
     <None Include="8-Stored Procedures\pur\pur.spRegPricesCost.sql" />
   </ItemGroup>
   <ItemGroup>
@@ -1057,5 +1057,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sto\sto.spTransProd.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pur\pur.spRegPricesProd.sql" />
   </ItemGroup>
 </Project>

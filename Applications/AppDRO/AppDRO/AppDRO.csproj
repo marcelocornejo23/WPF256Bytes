@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>726</ApplicationRevision>
+    <ApplicationRevision>728</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -576,6 +576,9 @@
     <Compile Include="Views\Compras\Docs\Templates\cnTempPTenderDet.xaml.cs">
       <DependentUpon>cnTempPTenderDet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Regs\cnRegsPPricesList.xaml.cs">
+      <DependentUpon>cnRegsPPricesList.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Compras\Regs\cnRegsPPricesCost.xaml.cs">
       <DependentUpon>cnRegsPPricesCost.xaml</DependentUpon>
     </Compile>
@@ -855,8 +858,8 @@
     <Compile Include="Views\Compras\Docs\cnDocsPReceivings.xaml.cs">
       <DependentUpon>cnDocsPReceivings.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Regs\cnRegsPPricesList.xaml.cs">
-      <DependentUpon>cnRegsPPricesList.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Regs\cnRegsPPricesProd.xaml.cs">
+      <DependentUpon>cnRegsPPricesProd.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\Templates\cnTempPTenderDoc.xaml.cs">
       <DependentUpon>cnTempPTenderDoc.xaml</DependentUpon>
@@ -1392,6 +1395,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Compras\Regs\cnRegsPPricesList.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Compras\Regs\cnRegsPPricesCost.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1764,7 +1771,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\Regs\cnRegsPPricesList.xaml">
+    <Page Include="Views\Compras\Regs\cnRegsPPricesProd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

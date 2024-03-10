@@ -17,10 +17,7 @@ namespace BrlDRO.Compras
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesListProduct> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesListProduct>();
-                DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.CTempID, objReg.HTypeID, objReg.GroupID,
-                    objReg.LabListRel, objReg.ClipperRel, objReg.UpdUPrice, objReg.InPriceList, objReg.UpdReplCost, objReg.Active, objReg.Enabled,
-                    objReg.CostDes, objReg.PriceDes, objReg.InfNote, objReg.StockCri,objReg.Discontinued, objReg.TempLack, objReg.AllowChg, 
-                    objReg.AllowDev, objReg.QuoteReq, objReg.AlfaBeta, objReg.ClipperCost, UserLog);  ;
+                DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.HTypeID, objReg.GroupID, UserLog);  ;
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.dgPricesListProduct oEntity = new EdlDRO.Compras.dgPricesListProduct();

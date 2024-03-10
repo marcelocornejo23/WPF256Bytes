@@ -135,14 +135,14 @@ namespace BrlDRO.Compras
         }
         #endregion
 
-        #region GetDocLabPricesListProds
-        public void GetDocLabPricesListProds(Edl256.FullObservableCollection<EdlDRO.Compras.dgLabPricesListProducts> oCollection, int DocID, string UserLog)
+        #region GetDocLabPricesListProducts
+        public void GetDocLabPricesListProducts(Edl256.FullObservableCollection<EdlDRO.Compras.dgLabPricesListProducts> oCollection, int DocID, string UserLog)
         {
             DalDRO.daPLabPricesList oDal = new DalDRO.daPLabPricesList();
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.Compras.dgLabPricesListProducts> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgLabPricesListProducts>();
-                DataTable dt = oDal.GetDocLabPricesListProds(DocID, UserLog);
+                DataTable dt = oDal.GetDocLabPricesListProducts(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.dgLabPricesListProducts oEntity = new EdlDRO.Compras.dgLabPricesListProducts();
@@ -210,6 +210,36 @@ namespace BrlDRO.Compras
         }
         #endregion
 
+        #region GetDocLabPricesListColsDefs
+        public void GetDocLabPricesListColsDefs(List<EdlDRO.enPLabPriceListCol> oCollection, int DocID, string UserLog)
+        {
+            DalDRO.daPLabPricesList oDal = new DalDRO.daPLabPricesList();
+            try
+            {
+                List<EdlDRO.enPLabPriceListCol> oEntities = new List<EdlDRO.enPLabPriceListCol>();
+                DataTable dt = oDal.GetDocLabPricesListColsDefs(DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enPLabPriceListCol oEntity = new EdlDRO.enPLabPriceListCol();
+                    oEntity.ColID = Bdl256.fnHelper.ConvertToInt32(dr["ColID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Descrip = dr["Descrip"].ToString().Trim();
+                    oEntity.LabName = dr["LabName"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.ColWid = Bdl256.fnHelper.ConvertToInt32(dr["ColWid"]);
+                    oEntity.ColOrd = Bdl256.fnHelper.ConvertToInt32(dr["ColOrd"]);
+                    oEntity.ColNro = oEntity.ColOrd != 0 ? oEntity.ColOrd : 0;
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.ColID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
@@ -222,7 +252,8 @@ namespace BrlDRO.Compras
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathDetail = XmlPath + "/Products/dgLabPricesListProducts";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
+                string XmlPathColDef = XmlPath + "/ColsDefs/enPLabPriceListCol";
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathDetail, XmlPathColDef, UserLog);
             }
             catch (Exception ex)
             {
@@ -244,7 +275,8 @@ namespace BrlDRO.Compras
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathDetail = XmlPath + "/Products/dgLabPricesListProducts";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
+                string XmlPathColDef = XmlPath + "/ColsDefs/enPLabPriceListCol";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, XmlPathColDef, UserLog);
             }
             catch (Exception ex)
             {

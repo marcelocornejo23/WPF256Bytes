@@ -726,6 +726,7 @@ namespace EdlDRO.Compras
 
         #region Products
         public Edl256.FullObservableCollection<dgLabPricesListProducts> Products = new Edl256.FullObservableCollection<dgLabPricesListProducts>();
+        public List<EdlDRO.enPLabPriceListCol> ColsDefs = new List<EdlDRO.enPLabPriceListCol>();
 
         public cmDocPLabPricesList()
         {
@@ -816,6 +817,7 @@ namespace EdlDRO.Compras
         public override void ResetList()
         {
             if (Products != null) Products.Clear();
+            if (ColsDefs != null) ColsDefs.Clear();
         }
         #endregion
 

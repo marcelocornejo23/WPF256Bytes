@@ -61,8 +61,8 @@ namespace DalDRO
             spActData = "[pur].[uspActDocsLabPricesList]";
         }
 
-        #region GetDocLabPricesListProds
-        public DataTable GetDocLabPricesListProds(int DocID, string UserLog)
+        #region GetDocLabPricesListProducts
+        public DataTable GetDocLabPricesListProducts(int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -99,8 +99,46 @@ namespace DalDRO
         }
         #endregion
 
+        #region GetDocLabPricesListColsDefs
+        public DataTable GetDocLabPricesListColsDefs(int DocID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetDocsLabPricesListColsDefs]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
         #region AddData
-        public string AddData(string XmlPath, string XmlEntity, string XmlPathDetail, string UserLog)
+        public string AddData(string XmlPath, string XmlEntity, string XmlPathDetail, string XmlPathColDef, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -113,6 +151,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
+                oCmd.Parameters.Add("@XmlPathColDef", SqlDbType.VarChar).Value = XmlPathColDef;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -148,7 +187,7 @@ namespace DalDRO
         #endregion
 
         #region UpdData
-        public int UpdData(string XmlPath, string XmlEntity, string XmlPathDetail, string UserLog)
+        public int UpdData(string XmlPath, string XmlEntity, string XmlPathDetail, string XmlPathColDef, string UserLog)
         {
             int Flag = -1;
             try
@@ -160,6 +199,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
+                oCmd.Parameters.Add("@XmlPathColDef", SqlDbType.VarChar).Value = XmlPathColDef;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
@@ -371,43 +411,6 @@ namespace DalDRO
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
                 oCmd.Parameters.Add("@SearchByID", SqlDbType.Bit).Value = SearchByID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return dt;
-        }
-        #endregion
-
-        #region GetLabPriceDocsColumns
-        public DataTable GetLabPriceDocsColumns(int DocID)
-        {
-            DataTable dt = new DataTable();
-            try
-            {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetLabPriceDocsColumns]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 try
                 {
                     oCon.Open();

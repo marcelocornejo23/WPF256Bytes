@@ -19,7 +19,7 @@ namespace AppDRO
     public partial class cnDocsPLabPricesList : Wpf256.cnDocs
     {
         #region Constants
-        private List<EdlDRO.enPLabPriceListCol> ColsDef = new List<EdlDRO.enPLabPriceListCol>();
+        private List<EdlDRO.enPLabPriceListCol> ColsDefs = new List<EdlDRO.enPLabPriceListCol>();
         private bool ReadFile;
         private bool ProcFile;
         private int LeftColsWidth = 30 + 40 + 200 + 8;
@@ -34,6 +34,8 @@ namespace AppDRO
         private List<Edl256.enCollectionItems> ColsHed = new List<Edl256.enCollectionItems>();
         #endregion
 
+        private EdlDRO.Compras.cmDocPLabPricesList objDoc;
+
         public cnDocsPLabPricesList()
         {
             _IsCnDocs = true;
@@ -46,9 +48,9 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Compras.cmDocPLabPricesList();
             _oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
             InitializeComponent();
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
-            dtgViewL.ItemsSource = obj.Products;
-            dtgViewP.ItemsSource = obj.Products;
+            objDoc = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
+            dtgViewL.ItemsSource = objDoc.Products;
+            dtgViewP.ItemsSource = objDoc.Products;
             Loaded += OnLoaded;
         }
 
@@ -58,9 +60,9 @@ namespace AppDRO
             try
             {
                 BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
-                oBrl.GetLabPricesListCols(ColsDef);
-                SetGrid(dtgViewL, false, ColsDef, 0);
-                SetGrid(dtgViewH, true, ColsDef, 0);
+                oBrl.GetLabPricesListCols(ColsDefs);
+                SetGrid(dtgViewL, false, ColsDefs, 0);
+                SetGrid(dtgViewH, true, ColsDefs, 0);
             }
             catch (Exception exCmd)
             {
@@ -97,14 +99,13 @@ namespace AppDRO
             //    Wpf256.CustomControls.TaskDialog.ShowWarning("SE REQUIERE QUE SELECCIONE UN ARCHIVO PARA PROCESAR");
             //    return;
             //}
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
-            if (obj.DocDate == new DateTime(2001, 01, 01))
+            if (objDoc.DocDate == new DateTime(2001, 01, 01))
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE INGRESAR LA FECHA DE VIGENCIA DE LA LISTA DE PRECIOS");
             }
             else
             {
-                if (ReadFile & obj.LListID == 0 & ReadFile)
+                if (ReadFile & objDoc.LListID == 0 & ReadFile)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE ESPECIFICAR EL TIPO DE LISTA QUE VA A PROCESAR");
                 }
@@ -122,18 +123,18 @@ namespace AppDRO
                     {
                         if (!ReadFile)
                         {
-                            obj.PListID = obj.LListID == 0 ? 1 : obj.PListID;
-                            oBrl.GetLabPricesListProds(obj.Products, obj.LaboratoryID, obj.PListID);
+                            objDoc.PListID = objDoc.LListID == 0 ? 1 : objDoc.PListID;
+                            oBrl.GetLabPricesListProds(objDoc.Products, objDoc.LaboratoryID, objDoc.PListID);
                         }
                         else
                         {
                             #region Leer Excel
                             pgbProcess.Update(10);
-                            oBrl.GetLabPricesListExcel(obj.Products, ucFile.Text.ToString(),
+                            oBrl.GetLabPricesListExcel(objDoc.Products, ucFile.Text.ToString(),
                                 LListID.oEntity.Cols.Where(x => x.ColNro != 0).ToList());
-                            List<EdlDRO.Compras.enLabPricesListLab> oLabPricesListLab = obj.Products.Select(x => new EdlDRO.Compras.enLabPricesListLab
+                            List<EdlDRO.Compras.enLabPricesListLab> oLabPricesListLab = objDoc.Products.Select(x => new EdlDRO.Compras.enLabPricesListLab
                             {
-                                LaboratoryID = obj.LaboratoryID,
+                                LaboratoryID = objDoc.LaboratoryID,
                                 Item = x.Item,
                                 LabCode = x.LabCode,
                                 DisCode = x.DisCode,
@@ -152,36 +153,36 @@ namespace AppDRO
 
                             #region Identificar Productos
                             pgbProcess.Update(20);
-                            List<EdlDRO.Compras.enLabPricesListProd> oLabPricesListProd = oBrl.GetLabPricesListPFile(obj.PListID, oLabPricesListLab);
+                            List<EdlDRO.Compras.enLabPricesListProd> oLabPricesListProd = oBrl.GetLabPricesListPFile(objDoc.PListID, oLabPricesListLab);
                             for (int y = 0; y < oLabPricesListProd.Count; y++)
                             {
-                                for (int z = 0; z < obj.Products.Count; z++)
+                                for (int z = 0; z < objDoc.Products.Count; z++)
                                 {
-                                    if (oLabPricesListProd[y].Item == obj.Products[z].Item)
+                                    if (oLabPricesListProd[y].Item == objDoc.Products[z].Item)
                                     {
-                                        obj.Products[z].LabProdID = oLabPricesListProd[y].ProductID;
-                                        obj.Products[z].ProductID = oLabPricesListProd[y].ProductID;
-                                        obj.Products[z].ProductName = oLabPricesListProd[y].ProductName;
-                                        obj.Products[z].Detail = oLabPricesListProd[y].Detail;
-                                        obj.Products[z].Units = oLabPricesListProd[y].Units;
-                                        obj.Products[z].PPriceLis = oLabPricesListProd[y].PriceLis;
-                                        obj.Products[z].PDisc1 = oLabPricesListProd[y].Disc1;
-                                        obj.Products[z].PDisc2 = oLabPricesListProd[y].Disc2;
-                                        obj.Products[z].PDisc3 = oLabPricesListProd[y].Disc3;
-                                        obj.Products[z].PDisc4 = oLabPricesListProd[y].Disc4;
-                                        obj.Products[z].PQtyIng = oLabPricesListProd[y].QtyIng;
-                                        obj.Products[z].PQtyPay = oLabPricesListProd[y].QtyPay;
-                                        obj.Products[z].PPriceFix = oLabPricesListProd[y].PriceFix;
+                                        objDoc.Products[z].LabProdID = oLabPricesListProd[y].ProductID;
+                                        objDoc.Products[z].ProductID = oLabPricesListProd[y].ProductID;
+                                        objDoc.Products[z].ProductName = oLabPricesListProd[y].ProductName;
+                                        objDoc.Products[z].Detail = oLabPricesListProd[y].Detail;
+                                        objDoc.Products[z].Units = oLabPricesListProd[y].Units;
+                                        objDoc.Products[z].PPriceLis = oLabPricesListProd[y].PriceLis;
+                                        objDoc.Products[z].PDisc1 = oLabPricesListProd[y].Disc1;
+                                        objDoc.Products[z].PDisc2 = oLabPricesListProd[y].Disc2;
+                                        objDoc.Products[z].PDisc3 = oLabPricesListProd[y].Disc3;
+                                        objDoc.Products[z].PDisc4 = oLabPricesListProd[y].Disc4;
+                                        objDoc.Products[z].PQtyIng = oLabPricesListProd[y].QtyIng;
+                                        objDoc.Products[z].PQtyPay = oLabPricesListProd[y].QtyPay;
+                                        objDoc.Products[z].PPriceFix = oLabPricesListProd[y].PriceFix;
                                         break;
                                     }
                                 }
                             }
-                            obj.UpdPriceLis();
+                            objDoc.UpdPriceLis();
                             pgbProcess.Update(30);
                             #endregion
 
                             #region Note
-                            oBrl.GetLabPricesListPNote(obj.LaboratoryID, obj.LListID, obj.Products, Wpf256.bcApplication._UserLog);
+                            oBrl.GetLabPricesListPNote(objDoc.LaboratoryID, objDoc.LListID, objDoc.Products, Wpf256.bcApplication._UserLog);
                             #endregion
                         }
                     }
@@ -202,14 +203,18 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
                 try
                 {
-                    oBrl.GetDocLabPricesListProds(obj.Products, obj.DocID, Wpf256.bcApplication._UserLog);
-                    obj.LabFilter = true;
+                    oBrl.GetDocLabPricesListProducts(objDoc.Products, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocLabPricesListColsDefs(objDoc.ColsDefs, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    ColsDefs.Clear();
+                    ColsDefs.AddRange(objDoc.ColsDefs);
+                    SetGrid(dtgViewL, false, objDoc.ColsDefs, objDoc.DocID);
+                    SetGrid(dtgViewH, true, objDoc.ColsDefs, objDoc.DocID);
+                    objDoc.LabFilter = true;
                 }
                 catch (Exception exCmd)
                 {
@@ -252,7 +257,7 @@ namespace AppDRO
                 {
                     int ColID = i - (ColumnListIni - 1);
                     int ColNro = Cols.Where(x => x.ColID == ColID).Select(x => x.ColNro).First();
-                    int ColWid = ColsDef.Where(x => x.ColID == ColID).Select(x => x.ColWid).First();
+                    int ColWid = ColsDefs.Where(x => x.ColID == ColID).Select(x => x.ColWid).First();
                     item.Width = ColWid;
                     if (ColNro != 0 || Header == "dis" || Header == "observaciones")
                     {
@@ -299,7 +304,6 @@ namespace AppDRO
             }
             double adjprod = adjdesc / 2;
             double adjpres = adjdesc / 2;
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             i = 0;
             foreach (var item in dtgBase.Columns)
             {
@@ -386,27 +390,28 @@ namespace AppDRO
         #region GetEntity
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
-            int llistid = obj.LListID;
+            int llistid = objDoc.LListID;
             if (FormAction != Wpf256.Forms.Action.Query & LaboratoryID.IsEnabled)
-                obj.LListID = 0;
-            LListID.UpdList(obj.LaboratoryID, llistid, true);
+                objDoc.LListID = 0;
+            LListID.UpdList(objDoc.LaboratoryID, llistid, true);
         }
         private void LListID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             dtgViewL.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
-            if (LListID.oEntity.LListID != 0)
+            if (objDoc.DocID == 0)
             {
-                obj.PListID = LListID.oEntity.PListID;
-                SetGrid(dtgViewL, false, LListID.oEntity.Cols, LListID.oEntity.LListID);
-                SetGrid(dtgViewH, true, LListID.oEntity.Cols, LListID.oEntity.LListID);
-            }
-            else
-            {
-                obj.PListID = 0;
-                SetGrid(dtgViewL, false, ColsDef, 0);
-                SetGrid(dtgViewH, true, ColsDef, 0);
+                if (LListID.oEntity.LListID != 0)
+                {
+                    objDoc.PListID = LListID.oEntity.PListID;
+                    SetGrid(dtgViewL, false, LListID.oEntity.Cols, LListID.oEntity.LListID);
+                    SetGrid(dtgViewH, true, LListID.oEntity.Cols, LListID.oEntity.LListID);
+                }
+                else
+                {
+                    objDoc.PListID = 0;
+                    SetGrid(dtgViewL, false, ColsDefs, 0);
+                    SetGrid(dtgViewH, true, ColsDefs, 0);
+                }
             }
         }
         #endregion
@@ -416,10 +421,8 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlDRO.Compras.dgLabPricesListProducts obj = (EdlDRO.Compras.dgLabPricesListProducts)dtgViewL.Items[dtgViewL.SelectedIndex];
                 dtgViewL.Columns[ColDescOrd].IsReadOnly = false;
-                EdlDRO.Compras.cmDocPLabPricesList objParent = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
-                objParent.UpdPriceLis();
+                objDoc.UpdPriceLis();
             }
         }
         #endregion
@@ -427,58 +430,62 @@ namespace AppDRO
         #region ValidFormSave FileAttachment
         public override string ValidFormSave()
         {
+            if (objDoc.DocID == 0)
+            {
+                objDoc.ColsDefs.Clear();
+                objDoc.ColsDefs.AddRange(ColsDefs);
+            }
             string RetVal = "";
             string ProRep = "";
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
-            for (int i = 0; i < obj.Products.Count; i++)
+            for (int i = 0; i < objDoc.Products.Count; i++)
             {
-                int productid = obj.Products[i].ProductID;
-                string codlis = obj.Products[i].AlfaBetaID.ToString().Trim() + "*";
-                if (obj.Products[i].LabCode != null)
-                    codlis = codlis + obj.Products[i].LabCode.Trim() + "*";
-                if (obj.Products[i].DisCode != null)
-                    codlis = codlis + obj.Products[i].DisCode.Trim() + "*";
-                if (obj.Products[i].BarCode != null)
-                    codlis = codlis + obj.Products[i].BarCode.Trim() + "*";
-                if (obj.Products[i].Troquel != null)
-                    codlis = codlis + obj.Products[i].Troquel.Trim() + "*";
-                if (obj.Products[i].Gtin != null)
-                    codlis = codlis + obj.Products[i].Gtin.Trim() + "*";
-                if (obj.Products[i].LabProduct != null)
-                    codlis = codlis + obj.Products[i].LabProduct.Trim() + "*";
-                if (obj.Products[i].LabDetail != null)
-                    codlis = codlis + obj.Products[i].LabDetail.Trim() + "*";
-                if (obj.Products[i].DatAdic != null)
-                    codlis = codlis + obj.Products[i].DatAdic.Trim() + "*";
-                for (int j = i + 1; j < obj.Products.Count; j++)
+                int productid = objDoc.Products[i].ProductID;
+                string codlis = objDoc.Products[i].AlfaBetaID.ToString().Trim() + "*";
+                if (objDoc.Products[i].LabCode != null)
+                    codlis = codlis + objDoc.Products[i].LabCode.Trim() + "*";
+                if (objDoc.Products[i].DisCode != null)
+                    codlis = codlis + objDoc.Products[i].DisCode.Trim() + "*";
+                if (objDoc.Products[i].BarCode != null)
+                    codlis = codlis + objDoc.Products[i].BarCode.Trim() + "*";
+                if (objDoc.Products[i].Troquel != null)
+                    codlis = codlis + objDoc.Products[i].Troquel.Trim() + "*";
+                if (objDoc.Products[i].Gtin != null)
+                    codlis = codlis + objDoc.Products[i].Gtin.Trim() + "*";
+                if (objDoc.Products[i].LabProduct != null)
+                    codlis = codlis + objDoc.Products[i].LabProduct.Trim() + "*";
+                if (objDoc.Products[i].LabDetail != null)
+                    codlis = codlis + objDoc.Products[i].LabDetail.Trim() + "*";
+                if (objDoc.Products[i].DatAdic != null)
+                    codlis = codlis + objDoc.Products[i].DatAdic.Trim() + "*";
+                for (int j = i + 1; j < objDoc.Products.Count; j++)
                 {
-                    if (obj.Products[i].ProductID != 0)
+                    if (objDoc.Products[i].ProductID != 0)
                     {
-                        if (obj.Products[i].ProductID == obj.Products[j].ProductID)
-                            ProRep = ProRep + Wpf256.BaseHelper.StrZero(i + 1, 3) + " " + Wpf256.BaseHelper.StrZero(j + 1, 3) + " " + obj.Products[i].ProdDesc + Environment.NewLine;
+                        if (objDoc.Products[i].ProductID == objDoc.Products[j].ProductID)
+                            ProRep = ProRep + Wpf256.BaseHelper.StrZero(i + 1, 3) + " " + Wpf256.BaseHelper.StrZero(j + 1, 3) + " " + objDoc.Products[i].ProdDesc + Environment.NewLine;
                     }
                     else
                     {
-                        string codlab = obj.Products[j].AlfaBetaID.ToString().Trim() + "*";
-                        if (obj.Products[j].LabCode != null)
-                            codlab = codlab + obj.Products[j].LabCode.Trim() + "*";
-                        if (obj.Products[j].DisCode != null)
-                            codlab = codlab + obj.Products[j].DisCode.Trim() + "*";
-                        if (obj.Products[j].BarCode != null)
-                            codlab = codlab + obj.Products[j].BarCode.Trim() + "*";
-                        if (obj.Products[j].Troquel != null)
-                            codlab = codlab + obj.Products[j].Troquel.Trim() + "*";
-                        if (obj.Products[j].Gtin != null)
-                            codlab = codlab + obj.Products[j].Gtin.Trim() + "*";
-                        if (obj.Products[j].LabProduct != null)
-                            codlab = codlab + obj.Products[j].LabProduct.Trim() + "*";
-                        if (obj.Products[j].LabDetail != null)
-                            codlab = codlab + obj.Products[j].LabDetail.Trim() + "*";
-                        if (obj.Products[j].DatAdic != null)
-                            codlab = codlab + obj.Products[j].DatAdic.Trim() + "*";
+                        string codlab = objDoc.Products[j].AlfaBetaID.ToString().Trim() + "*";
+                        if (objDoc.Products[j].LabCode != null)
+                            codlab = codlab + objDoc.Products[j].LabCode.Trim() + "*";
+                        if (objDoc.Products[j].DisCode != null)
+                            codlab = codlab + objDoc.Products[j].DisCode.Trim() + "*";
+                        if (objDoc.Products[j].BarCode != null)
+                            codlab = codlab + objDoc.Products[j].BarCode.Trim() + "*";
+                        if (objDoc.Products[j].Troquel != null)
+                            codlab = codlab + objDoc.Products[j].Troquel.Trim() + "*";
+                        if (objDoc.Products[j].Gtin != null)
+                            codlab = codlab + objDoc.Products[j].Gtin.Trim() + "*";
+                        if (objDoc.Products[j].LabProduct != null)
+                            codlab = codlab + objDoc.Products[j].LabProduct.Trim() + "*";
+                        if (objDoc.Products[j].LabDetail != null)
+                            codlab = codlab + objDoc.Products[j].LabDetail.Trim() + "*";
+                        if (objDoc.Products[j].DatAdic != null)
+                            codlab = codlab + objDoc.Products[j].DatAdic.Trim() + "*";
                         if (codlis == codlab)
                         {
-                            ProRep = ProRep + Wpf256.BaseHelper.StrZero(i + 1, 3) + " " + Wpf256.BaseHelper.StrZero(j + 1, 3) + " " + obj.Products[i].LabProdDesc + Environment.NewLine;
+                            ProRep = ProRep + Wpf256.BaseHelper.StrZero(i + 1, 3) + " " + Wpf256.BaseHelper.StrZero(j + 1, 3) + " " + objDoc.Products[i].LabProdDesc + Environment.NewLine;
                         }
                     }
                 }
@@ -503,7 +510,6 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
-            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
         }
     }
 }
