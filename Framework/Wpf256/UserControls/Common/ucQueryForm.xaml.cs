@@ -169,6 +169,15 @@ namespace Wpf256
                                                 chf._MdiFormVisible = false;
                                             }
                                         }
+                                        foreach (UserControl cnf in ControlsHelper.FindVisualChildren<UserControl>(chw))
+                                        {
+                                            if (cnf is cnRegs)
+                                            {
+                                                cnRegs cnr = (cnRegs)cnf;
+                                                cnr.QueryClose(dtgQuery.SelectedIndex);
+                                            }
+                                        }
+
                                     }
                                 }
                             }
@@ -198,6 +207,7 @@ namespace Wpf256
             //if(!_firstime)
             Edl256.cmBaseINPC item = (Edl256.cmBaseINPC)dataGrid.Items[dataGrid.SelectedIndex];
             QueryShow(item.Index - 1);
+
             //QueryShow(dataGrid.SelectedIndex);
             //_firstime = false;
         }

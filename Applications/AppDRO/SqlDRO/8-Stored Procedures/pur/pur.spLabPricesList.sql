@@ -436,7 +436,8 @@ Begin
 				Where DocID=@DocID
 			Insert Into [pur].[LabPricesListColsDefs]
 				(DocID,ColID,ColNro,ColOrd,LabName,Note)
-				Select @DocID,ColID,ColNro,ColOrd,LabName,Note
+				Select @DocID,ColID,ColNro,ColOrd,
+					isnull(LabName,''),isnull(Note,'')
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ColID int,ColNro int,ColOrd int,
 						LabName varchar(50),Note varchar(250))

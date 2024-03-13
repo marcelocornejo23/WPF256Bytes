@@ -20,6 +20,7 @@ GO
 
 CREATE TABLE [pur].[LabPricesList](
 	[DocID] [int] IDENTITY(1,1) NOT NULL,
+	[DocTyp] [gen].[DocTyp] NOT NULL default('LL'),
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
 	[PTypeID] [pro].[PTypeID] NOT NULL,
 	[LListID] [int] NOT NULL,

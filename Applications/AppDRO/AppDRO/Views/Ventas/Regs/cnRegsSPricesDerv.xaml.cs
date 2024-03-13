@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlDRO.Ventas;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
 
 namespace AppDRO
 {
@@ -69,7 +71,10 @@ namespace AppDRO
                 GroupID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
+                btnTroq.IsEnabled = false;
+                btnHosp.IsEnabled = false;
                 objReg.PerUtiAdj = 0;
+                objReg.PerHosAdj = 0;
             }
             catch (Exception exCmd)
             {
@@ -137,6 +142,8 @@ namespace AppDRO
                         HTypeID.IsEnabled = false;
                         GroupID.IsEnabled = false;
                         btnSearch.IsEnabled = false;
+                        btnTroq.IsEnabled = true;
+                        btnHosp.IsEnabled = true;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
@@ -156,6 +163,38 @@ namespace AppDRO
                 finally
                 {
                     pgbEnd();
+                }
+            }
+        }
+        #endregion
+
+        #region btnTroq
+        private void btnTroq_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS ETICOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x=>x.HTypeID==1))
+                {
+                    item.L3PerUti = item.L2PerUti;
+                    item.L3Disc1 = item.L2Disc1;
+                    item.L3Price = item.L2Price;
+                    item.L3UtiPrice = item.L2UtiPrice;
+                }
+            }    
+        }
+        #endregion
+
+        #region btnHosp
+        private void btnHosp_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS HOSPITALARIOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID != 1))
+                {
+                    item.L3PerUti = item.L2PerUti;
+                    item.L3Disc1 = item.L2Disc1;
+                    item.L3Price = item.L2Price;
+                    item.L3UtiPrice = item.L2UtiPrice;  
                 }
             }
         }

@@ -9,7 +9,7 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
-    <Grid x:Name="grdChildProc" 
+    <Grid x:Name="grdChildForm" 
         Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -18,6 +18,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="LaboratoryName" 
+            Key="Laboratorio:" cntTabOrder="8" Visibility="Collapsed" 
+            valWidth="200" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -30,22 +34,46 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
-                valBinding="true" cntMargin="0,5,0,0"
+                valBinding="true" cntMargin="0,0,0,0"
                 valWidth="200" lblWidth="70" 
                 Style="{DynamicResource alfLaboratoryStyle}"/>
-            <cc:ccLblTextBox Grid.Column="2" x:Name="Disc1" 
+            <cc:ccLblDatePicker Grid.Column="1" x:Name="DocDate" 
+                Key="Fecha de Vigencia:" lblWidth="100" 
+                cntKeyQuery="Vigencia"
+                cntTabOrder="2" cntIsGridQuery="true" 
+                valBinding="True" cntMargin="0,0,0,0" 
+                Style="{DynamicResource wpfDateStyle}"/>
+            <cc:ccLblTextBox Grid.Column="2" x:Name="ListNum" 
+                Key="Nº:" lblWidth="20" valWidth="100"
+                cntTabOrder="4" valBinding="True"
+                cntMargin="0,0,0,0" cntIsReadOnly="False"
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Column="3" x:Name="Disc1" 
                 Key="Descuentos:" 
                 lblWidth="100" valWidth="40"   
                 valBinding="True" cntMargin="0,0,0,0"             
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Column="2" x:Name="Disc2" 
+            <cc:ccLblTextBox Grid.Column="3" x:Name="Disc2" 
                 Key=" + "  lblWidth="20" valWidth="40"  
                 valBinding="True" cntMargin="140,0,0,0"     
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Column="2" x:Name="Disc3" 
+            <cc:ccLblTextBox Grid.Column="3" x:Name="Disc3" 
                 Key=" + "  lblWidth="20" valWidth="40"  
                 valBinding="True" cntMargin="200,0,0,0"     
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
+            <cc:ccLblTextBox Grid.Column="4" x:Name="DocID" 
+                Key="ID:" cntIsGridQuery="False" 
+                cntTabOrder="1" valBinding="True" 
+                cntMargin="200,0,0,0" lblWidth="25" 
+                Style="{DynamicResource genDocIDStyle}"/>
+
+            <erp:ccCboStdDoc Grid.Column="5" x:Name="StdID" 
+                Key="Estado:" valBinding="True"
+                lblWidth="40" valWidth="100"
+                cntMargin="20,0,0,0"
+                cboSelectedValuePath="IdStr"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+
             <cc:ccButton  Grid.Column="6" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
                 Width="70" Margin="10,-3,0,0"

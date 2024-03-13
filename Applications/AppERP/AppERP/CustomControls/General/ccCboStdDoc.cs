@@ -17,7 +17,7 @@ namespace AppERP
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
+            Wpf256.cnChildForm ucParent = Wpf256.ControlsHelper.FindParentcnChildForm(this);
             if (ucParent != null)
             {
                 Edl256.cmDocs objDoc = (Edl256.cmDocs)ucParent._oEntContext;

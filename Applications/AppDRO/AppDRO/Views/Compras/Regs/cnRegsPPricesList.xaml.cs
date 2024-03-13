@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing.Text;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -13,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256;
 
 namespace AppDRO
 {
@@ -22,15 +24,15 @@ namespace AppDRO
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
+        List<EdlDRO.Compras.cmPLabPricesList> oCollection = new List<EdlDRO.Compras.cmPLabPricesList>();
         EdlDRO.Compras.cmRegPricesList objReg;
         public cnRegsPPricesList()
         {
             _oEntContext = new EdlDRO.Compras.cmRegPricesList();
             EdlDRO.Compras.cmRegPricesList def = new EdlDRO.Compras.cmRegPricesList();
             Edl256.InpcHelper.ResetProperties(def);
-            def.Active = 1;
-            def.Enabled = 1;    
             _oDefContext = def;
+            def.StdID = " ";
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
@@ -46,7 +48,6 @@ namespace AppDRO
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
             pgbWidth = pgbGetWidth();
-            //SetResolution();
             Init();
         }
         #endregion
@@ -81,11 +82,26 @@ namespace AppDRO
             BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
             try
             {
-                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
-                if (objReg.Products.Count == 0)
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
+                int ItemCount = oBrl.GetPricesList(objReg, oCollection, Wpf256.bcApplication._UserLog);
+                _oEntCollection.Clear();
+                _oEntCollection.AddRange(oCollection);
+                if (ItemCount == 0)
+                {
+                    if (String.IsNullOrEmpty(objReg.StdID))
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUNA LISTA PENDIENTE DE CONTROL");
+                    else
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUNA LISTA");
+                }
                 else
                 {
+                    if (ItemCount > 1)
+                    {
+                        QueryShow(ItemCount);
+                    }
+                    else
+                    {
+                        QueryClose(0);   
+                    }
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
@@ -95,9 +111,12 @@ namespace AppDRO
                     LaboratoryID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
-                    dtgParent.SelectedIndex = 0;
-                    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
-                    if (FirstCell != null) FirstCell.Focus();
+                    if (objReg.Products.Count > 0)
+                    {
+                        dtgParent.SelectedIndex = 0;
+                        DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
+                        if (FirstCell != null) FirstCell.Focus();
+                    }
                 }
             }
             catch (Exception exCmd)
@@ -124,6 +143,25 @@ namespace AppDRO
                 throw (exCmd);
             }
             return RetVal;
+        }
+        #endregion
+
+        #region QueryClose
+        public override void QueryClose(int Item)
+        {
+            objReg.DocID = oCollection[Item].DocID;
+            objReg.StdID = oCollection[Item].StdID;
+            objReg.LaboratoryID = oCollection[Item].LaboratoryID;
+            Edl256.InpcHelper.CopyObject(oCollection[Item], _oEntContext);
+            BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
+            try
+            {
+                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
     }

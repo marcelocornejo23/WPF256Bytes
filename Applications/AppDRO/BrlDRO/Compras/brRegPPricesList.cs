@@ -10,6 +10,69 @@ namespace BrlDRO.Compras
 {
     public class brRegPricesList
     {
+        #region GetPricesList
+        public int GetPricesList(EdlDRO.Compras.cmRegPricesList objReg, 
+            List<EdlDRO.Compras.cmPLabPricesList> oCollection, string UserLog)
+        {
+            try
+            {
+                oCollection.Clear();
+                string Condition = "StdID='" + objReg.StdID +"'";
+                if (objReg.DocID != 0)
+                {
+                    if (String.IsNullOrEmpty(Condition))
+                        Condition += " and ";
+                    Condition = "DocID=" + objReg.DocID.ToString().Trim();
+                }
+                if (objReg.LaboratoryID != 0)
+                {
+                    if (String.IsNullOrEmpty(Condition))
+                        Condition += " and ";
+                    Condition = "LaboratoryID=" + objReg.LaboratoryID.ToString().Trim();
+                }
+                List<EdlDRO.Compras.cmPLabPricesList> oEntities = new List<EdlDRO.Compras.cmPLabPricesList>();
+                DalDRO.daPLabPricesList oDal = new DalDRO.daPLabPricesList();
+                DataTable dt = oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Compras.cmPLabPricesList oEntity = new EdlDRO.Compras.cmPLabPricesList();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.ListNum = dr["ListNum"].ToString().Trim();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.LListID = Bdl256.fnHelper.ConvertToInt32(dr["LListID"]);
+                    oEntity.LListName = dr["LListName"].ToString().Trim();
+                    oEntity.PTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PTypeID"]);
+                    oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
+                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.PListName = dr["PListName"].ToString().Trim();
+                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                    oEntity.Disc3 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc3"]);
+                    oEntity.Disc4 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc4"]);
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
+                    oEntity.StdNote = dr["StdNote"].ToString().Trim();
+                    oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntity.LastRecord = Bdl256.fnHelper.ConvertToBoolean(dr["LastRecord"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.LaboratoryName).ThenBy(x => x.DocDate));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection.Count;
+        }
+        #endregion
+
         #region GetProducts
         public void GetProducts(EdlDRO.Compras.cmRegPricesList objReg, string UserLog)
         {
@@ -17,7 +80,7 @@ namespace BrlDRO.Compras
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesListProduct> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesListProduct>();
-                DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.HTypeID, objReg.GroupID, UserLog);  ;
+                DataTable dt = oDal.GetProducts(objReg.DocID, UserLog);  ;
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.dgPricesListProduct oEntity = new EdlDRO.Compras.dgPricesListProduct();

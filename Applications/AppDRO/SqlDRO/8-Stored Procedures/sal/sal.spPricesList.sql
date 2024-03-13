@@ -214,7 +214,7 @@ Begin
 					DaysDue=x.DaysDue,
 					PerUtiMis=x.PerUtiMis,PerUtiMin=x.PerUtiMin,
 					PerUtiSug=x.PerUtiSug,PerUtiAdj=x.PerUtiAdj,
-					DesctoTro=x.DesctoTro,
+					DesctoTro=x.DesctoTro,DesctoHos=x.DesctoHos,
 					PerHosMis=x.PerHosMis,PerHosMin=x.PerHosMin,
 					PerHosSug=x.PerHosSug,PerHosAdj=x.PerHosAdj,
 					LOferID=x.LOferID,Codigo=x.Codigo,
@@ -225,11 +225,10 @@ Begin
 						BasListID int,DaysDue int,
 						PerUtiMis smallmoney,PerUtiMin smallmoney,
 						PerUtiSug smallmoney,PerUtiAdj smallmoney,
-						DesctoTro smallmoney,
+						DesctoTro smallmoney,DesctoHos smallmoney,
 						LOferID int,Codigo int,
 						PerHosMis smallmoney,PerHosMin smallmoney,
-						PerHosSug smallmoney,PerHosAdj smallmoney,
-						DesctoHos smallmoney) x
+						PerHosSug smallmoney,PerHosAdj smallmoney) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

@@ -22,6 +22,11 @@ namespace EdlDRO.Compras
     #region cmPLabPricesList
     public class cmPLabPricesList : EdlDRO.Compras.cmDocPur
     {
+        public override void Init()
+        {
+            DocTyp = "LL";
+        }
+
         public decimal TasIva;
         public decimal DiscDrog;
         private bool? _labfilter;
@@ -719,11 +724,6 @@ namespace EdlDRO.Compras
     #region cmDocPLabPricesList
     public class cmDocPLabPricesList : cmPLabPricesList
     {
-        public override void Init()
-        {
-            DocTyp = "PL";
-        }
-
         #region Products
         public Edl256.FullObservableCollection<dgLabPricesListProducts> Products = new Edl256.FullObservableCollection<dgLabPricesListProducts>();
         public List<EdlDRO.enPLabPriceListCol> ColsDefs = new List<EdlDRO.enPLabPriceListCol>();

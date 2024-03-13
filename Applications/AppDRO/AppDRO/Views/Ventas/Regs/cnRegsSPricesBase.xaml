@@ -530,10 +530,30 @@
             valWidth="200" lblWidth="70"
             cntMargin="560,5,0,0" cntIsEnabled="False"
             Style="{DynamicResource genEntityGroupsStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="DesctoTro" 
+            Key="% Descuento Troq:" valBinding="True" 
+            lblWidth="120" 
+            cntIsEnabled="False" cntMargin="860,5,0,0"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="DesctoHos" 
+            Key=" Hosp:"  lblWidth="50" valWidth="40"  
+            valBinding="True" 
+            cntIsEnabled="False" cntMargin="1020,5,0,0"     
+            Style="{DynamicResource wpfDisc2DecStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
             Content="BUSCAR" Height="22"
-            Width="70" Margin="490,10,0,10"
+            Width="70" Margin="1080,5,0,10"
             Click="btnSearch_Click"            
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton Grid.Row="0" x:Name="btnTroq"  
+            Content="TROQ" Height="22"
+            Width="50" Margin="1230,5,0,10"
+            Click="btnTroq_Click"            
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton Grid.Row="0" x:Name="btnHosp"  
+            Content="HOSP" Height="22"
+            Width="50" Margin="1340,5,0,10"
+            Click="btnHosp_Click"            
             Style="{DynamicResource ButtonStyle}"/>
         <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
             valBinding="true" cntMargin="0,0,0,0"
