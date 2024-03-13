@@ -53,7 +53,7 @@ CREATE NONCLUSTERED INDEX IX_purFacTypesEnt_ID_PERIOD_COLUMNS
    ON his.purFacTypesEnt (ValidFrom, ValidTo, EntityID, FacTypeID, FacItemID);   
 GO
 
---CK
+--CK-------BORRE ESTA RESTRICCION
 IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
 	OBJECT_ID(N'[pur].[CK_pur.FacTypesEnt]') 
 	AND parent_object_id = OBJECT_ID(N'[pur].[FacTypesEnt]'))

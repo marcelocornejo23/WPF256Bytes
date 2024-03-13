@@ -56,7 +56,7 @@ CREATE NONCLUSTERED INDEX IX_salFacTypesEnt_ID_PERIOD_COLUMNS
 GO
 
 
---CK
+--CK-------BORRE ESTA RESTRICCION
 IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
 	OBJECT_ID(N'[sal].[CK_sal.FacTypesEnt]') 
 	AND parent_object_id = OBJECT_ID(N'[sal].[FacTypesEnt]'))
