@@ -598,7 +598,9 @@ namespace EdlDRO.Ventas
         public decimal L3Disc1
         {
             get { return _l3disc1; }
-            set { _l3disc1 = value; RaisePropertyChanged("L3Disc1");
+            set
+            {
+                _l3disc1 = value; RaisePropertyChanged("L3Disc1");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -669,14 +671,14 @@ namespace EdlDRO.Ventas
             {
                 string FlagColor = "";
                 MsgInvalid = "";
-                if(L2Disc1 > L3Disc1 + 1)
+                if (L2Disc1 > L3Disc1 + 1 || (L2Disc1 < 0 & L2Disc1 != L3Disc1))
                 {
                     MsgInvalid = "MENOR DESCUENTO";
                     FlagColor = "yellow";
                 }
                 else
                 {
-                    if(L3Disc1 > L2Disc1 + 1)
+                    if (L3Disc1 > L2Disc1 + 1)
                     {
                         MsgInvalid = "MAYOR DESCUENTO";
                         FlagColor = "red";
@@ -810,7 +812,7 @@ namespace EdlDRO.Ventas
 
                             if (item.UPrice > 0)
                             {
-                                itep.L2Price = itep.L1Price + Math.Round(itep.L1Price * (itep.HTypeID == 1 ? PerUtiAdj: PerHosAdj) / 100, item.Decimals);
+                                itep.L2Price = itep.L1Price + Math.Round(itep.L1Price * (itep.HTypeID == 1 ? PerUtiAdj : PerHosAdj) / 100, item.Decimals);
                                 itep.L2Disc1 = Math.Round((-100 * (itep.L2Price - itep.L1UPrice)) / itep.L1UPrice, 0);
                                 itep.L2Disc2 = 0;
                                 itep.L2Price = item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, item.Decimals) -

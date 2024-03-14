@@ -1,7 +1,6 @@
 ﻿Create Or Alter Procedure [pur].[uspGetPricesListProd]
 (
-	@LaboratoryID int,@DrugID int,@PTypeID int,
-	@HTypeID int,@GroupID int, @UserLog varchar(20)
+	@DocID int, @UserLog varchar(20)
 )
 As
 Begin

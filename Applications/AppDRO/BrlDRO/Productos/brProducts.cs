@@ -216,6 +216,10 @@ namespace BrlDRO
                     oEntity.ProdFraID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFraID"]);
                     oEntity.ProdFraName = dr["ProdFraName"].ToString().Trim();
                     oEntity.ClipperCost = Bdl256.fnHelper.ConvertToBool(dr["ClipperCost"]);
+                    if((bool)oEntity.UpdUPrice)
+                    {
+                        oEntity.PAdjPrec = oEntity.ReplCost > 0 ? (100 * oEntity.UPrice / oEntity.ReplCost) - 100 : 0;
+                    }
                     oEntities.Add(oEntity);
                 }
             }
