@@ -7,35 +7,22 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.ProductID,a.Active,a.Enabled,a.Units,a.AlfaBetaID,a.InPriceList,
-			a.Serialized,a.Labelled,a.SntInf,a.CTempID,a.CTypeID,
-			a.HTypeID,a.DrugID,a.DosageID,a.Power,a.MUnitID,a.PriceUnq,
-			ProductName=a.Name,Detail=a.detail,
-			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
-			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
-			a.AllowChg,a.AllowDev,a.QuoteReq,a.UpdReplCost,a.UpdUPrice,
-			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discount1,a.Discount2,a.Discount3,
-			a.ReplCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
-			a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
-			a.InfDays,a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
-			LaboratoryName=isnull(b.Name,''),DrugName=isnull(c.Name,''),
-			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
-			LabListRel=case when l.ProductID is null then 0 else 1 end,
-			ClipperRel=case when x.ProductID is not null then 1 when a.AlfaBetaID>0 then 1 else 0 end
-			From [pro].[Products] a
-			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
-			Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
-			Left Outer Join [pro].[ConservationTemps] e On a.CTempID=e.CTempID
-			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
-				and z.StockID=1
-			Left Outer Join (Select ProductID From [pur].[LabPricesListLabProds] Group By ProductID) l On a.ProductID=l.ProductID
-			Left Outer Join (Select ProductID From [pro].[ProductsErpHos] Group By ProductID) x On a.ProductID=x.productid 
-			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
-			and (@DrugID=0 or @DrugID=a.DrugID)
-			and (@PTypeID=0 or @PTypeID=a.PTypeID)
-			and (@HTypeID=0 or @HTypeID=a.HTypeID)
-			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
+		Select a.DocID,a.Item,a.ProductID,Units=isnull(b.Units,0),
+			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
+			a.LabProdID,a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,
+			a.Troquel,a.Gtin,a.Certificate,a.LabProduct,a.LabDetail,
+			a.PriceDroSI,a.PriceDroCI,a.PricePubSI,a.PricePubCI,
+			a.PricePurSI,a.PricePurCI,a.PriceUniSI,a.PriceUniCI,
+			a.PriceUnlSI,a.PriceUnlCI,a.UnitPack,
+			a.Iva,a.ImpInt,a.Note,a.DatAdic,a.DatVar1,a.DatVar2,
+			a.Discontinued,a.TempLack,a.IvaExento,
+			a.PPriceLis,a.PDisc1,a.PDisc2,a.PDisc3,a.PDisc4,
+			a.PQtyIng,a.PQtyPay,a.PPriceFix,
+			a.LPriceLis,a.LDisc1,a.LDisc2,a.LDisc3,a.LDisc4,
+			a.LQtyIng,a.LQtyPay,a.LPriceFix,a.UpdPrice
+			From [pur].[LabPricesListProducts] a
+			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+			Where a.DocID=@DocID and a.ProductID>0
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

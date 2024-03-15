@@ -344,7 +344,8 @@ namespace AppDRO
                     {
                         if (ColID + ColumnListIni - 1 == k)
                         {
-                            item.DisplayIndex = ColOrd + ColumnListIni - 1;
+                            //item.DisplayIndex = ColOrd + ColumnListIni - 1;
+                            item.DisplayIndex = ColID + ColumnListIni - 1;
                         }
                         k++;
                     }

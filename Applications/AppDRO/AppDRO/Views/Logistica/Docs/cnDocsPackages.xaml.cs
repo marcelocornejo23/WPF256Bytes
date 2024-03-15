@@ -23,7 +23,7 @@ namespace AppDRO
     {
         private EdlDRO.cmDocPackage objDoc;
         int DocPtoRV = 2;
-        int DocPtoRX = 4;
+        int DocPtoRX = 5;
         public cnDocsPackages()
         {
             _UpdateTabDetail = true;

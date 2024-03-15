@@ -156,7 +156,7 @@ namespace AppDRO
             BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
             try
             {
-                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+                //oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
