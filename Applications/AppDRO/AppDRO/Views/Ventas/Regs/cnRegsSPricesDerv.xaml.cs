@@ -173,7 +173,7 @@ namespace AppDRO
         {
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS ETICOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
-                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID == 1 & x.L2Disc2 >= 0))
+                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID == 1 & x.L2Disc1 >= 0))
                 {
                     item.L3PerUti = item.L2PerUti;
                     item.L3Disc1 = item.L2Disc1;
@@ -189,7 +189,8 @@ namespace AppDRO
         {
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS HOSPITALARIOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
-                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID != 1 & x.L2Disc2 >= 0))
+
+                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID != 1 & x.L2Disc1 >= 0))
                 {
                     item.L3PerUti = item.L2PerUti;
                     item.L3Disc1 = item.L2Disc1;

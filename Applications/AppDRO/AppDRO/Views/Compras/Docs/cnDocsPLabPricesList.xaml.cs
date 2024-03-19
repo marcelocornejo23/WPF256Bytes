@@ -333,19 +333,22 @@ namespace AppDRO
 
             #region Ordenar Columnas
             var SortedList = Cols.OrderBy(x => x.ColOrd).ToList();
+            int ColOrden = 0;
             for (int j = 0; j < SortedList.Count; j++)
             {
                 int ColID = SortedList[j].ColID;
                 int ColOrd = SortedList[j].ColOrd;
                 if (ColOrd != 0)
                 {
+                    ColOrden += 1;
                     int k = 0;
                     foreach (var item in dtgBase.Columns)
                     {
                         if (ColID + ColumnListIni - 1 == k)
                         {
                             //item.DisplayIndex = ColOrd + ColumnListIni - 1;
-                            item.DisplayIndex = ColID + ColumnListIni - 1;
+                            //item.DisplayIndex = ColID + ColumnListIni - 1;
+                            item.DisplayIndex = ColOrden + ColumnListIni - 1;
                         }
                         k++;
                     }
