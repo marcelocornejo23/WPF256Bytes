@@ -69,6 +69,7 @@ namespace AppDRO
                 {
                     if (Index > _oEntCollection.Count - 1)
                     {
+                        GridSort();
                         _AddRetVal = oBrl.AddData(_oEntContext, Wpf256.bcApplication._UserLog);
                         AfterAddItem();
                         Type type = _oEntContext.GetType();

@@ -205,9 +205,6 @@ End
 Return @Flag
 GO
 
-
-
-
 Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProds]
 (
 	@LaboratoryID int,@PListID int

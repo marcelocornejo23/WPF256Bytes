@@ -7,7 +7,7 @@ Begin
 				BarCode+'*'+Troquel+'*'+Gtin+'*'+LabProduct+'*'+LabDetail+'*'+DatAdic In 
 				(Select Convert(char(5),AlfaBetaID)+'*'+LabCode+'*'+DisCode+'*'+
 					BarCode+'*'+Troquel+'*'+Gtin+'*'+LabProduct+'*'+LabDetail+'*'+DatAdic
-					From Deleted Where ProductID=0)
+					From Inserted Where ProductID=0)
 		Update [pur].[LabPricesListLabProds]
 			Set AlfaBetaID=case when z.AlfaBetaID=0 then y.AlfaBetaID else z.AlfaBetaID end,
 				LabCode=case when z.LabCode='' then y.LabCode else z.LabCode end,
@@ -43,6 +43,26 @@ Begin
 				Group By b.LaboratoryID,a.ProductID,a.AlfaBetaID,
 					a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,
 					a.LabProduct,a.LabDetail,a.DatAdic
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [pur].[fdLabPricesListProducts] On [pur].[LabPricesListProducts] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [pur].[LabPricesListLabProds]
+			Where Convert(char(5),AlfaBetaID)+'*'+LabCode+'*'+DisCode+'*'+
+				BarCode+'*'+Troquel+'*'+Gtin+'*'+LabProduct+'*'+LabDetail+'*'+DatAdic In 
+				(Select Convert(char(5),AlfaBetaID)+'*'+LabCode+'*'+DisCode+'*'+
+					BarCode+'*'+Troquel+'*'+Gtin+'*'+LabProduct+'*'+LabDetail+'*'+DatAdic
+					From Deleted Where ProductID=0)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

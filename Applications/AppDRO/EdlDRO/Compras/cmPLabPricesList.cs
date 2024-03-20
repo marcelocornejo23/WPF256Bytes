@@ -190,6 +190,7 @@ namespace EdlDRO.Compras
     #region dgLabPricesListProducts
     public class dgLabPricesListProducts : EdlDRO.dgProductDetail
     {
+        #region Fields
         private int _labprodid;
         private int _alfabetaid;
         private string _labcode;
@@ -215,6 +216,7 @@ namespace EdlDRO.Compras
         private string _datvar2;
         private bool _templack;
         private bool _ivaexento;
+        #endregion
 
         #region Properties
         public override void UpdateProductID()
