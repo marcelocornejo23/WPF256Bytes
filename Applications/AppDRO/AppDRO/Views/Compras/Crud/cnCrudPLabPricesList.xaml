@@ -59,7 +59,7 @@
                     cntIsGridQuery="true" valBinding="True"   
                     cntMargin="10,0,0,0" lblWidth="70"
                     valWidth="230" txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
+                    cntIsRequired="true" valQueryWidth="180"    
                     Style="{DynamicResource LbvTextBoxStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
@@ -73,13 +73,15 @@
                     Key="Tipo de Costo:" cntTabOrder="4" 
                     valBinding="true" valWidth="230"
                     cntMargin="10,0,0,0" lblWidth="70"
-                    cntIsRequired="true" cntIsGridQuery="true"
+                    cntIsRequired="true" 
+                    cntIsGridQuery="true" valQueryWidth="120"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboPLabListTypes Grid.Row="1" x:Name="LTypeID" 
                     Key="Tipo de Lista:" cntTabOrder="4" 
                     valBinding="true" valWidth="230"
                     cntMargin="10,0,0,0" lblWidth="70"
-                    cntIsRequired="true" cntIsGridQuery="true"
+                    cntIsRequired="true" 
+                    cntIsGridQuery="true" valQueryWidth="120"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="2" x:Name="Formula" 
                     Key="Formula:" valBinding="True"   

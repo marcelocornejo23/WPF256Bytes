@@ -118,6 +118,24 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pur].[LabPricesListLabProds] Set ProductID=0
+				From [pur].[LabPricesListLabProds] y,
+				(Select AlfaBetaID,LabCode,DisCode,BarCode,
+					Troquel,Gtin,LabProduct,LabDetail,DataAdic
+				From OpenXml (@iDoc,@XmlPath,2) 
+					With (ItemID int,ProductID int,AlfaBetaID int,
+						LabCode varchar(20),DisCode varchar(20),
+						BarCode varchar(13),Troquel varchar(8),
+						Gtin varchar(14),
+						LabProduct varchar(100),LabDetail varchar(100),
+						DatAdic varchar(100))
+					Where ProductID=0) z
+				Where y.DocID=@DocID and y.AlfaBetaID=z.AlfaBetaID
+					and y.LabCode=z.LabCode and y.DisCode=z.DisCode
+					and y.BarCode=z.BarCode and y.Troquel=z.Troquel
+					and y.Gtin=z.Gtin and y.LabProduct=z.LabProduct
+					and y.LabDetail=z.LabDetail	
+					and y.DatAdic=z.DatAdic
 			Delete From [pur].[LabPricesListProducts]
 				Where DocID=@DocID
 			Insert Into [pur].[LabPricesListProducts]
