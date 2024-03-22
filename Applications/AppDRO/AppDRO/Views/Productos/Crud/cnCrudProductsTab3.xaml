@@ -190,7 +190,10 @@
                         txtStringFormatDisabled="###,###,##0.00;;#" 
                         cntMargin="200,0,0,0" 
                         Style="{DynamicResource LbvTextBlockNumericStyle}"/>
-
+                <cc:ccLblTextBox Grid.Row="15" x:Name="ReplCostUpdDays" 
+                        Key="Act.Dias:" lblWidth="50"
+                        valBinding="true" cntMargin="285,0,0,0"
+                        Style="{DynamicResource proUnitItemStyle}"/>
 
                 <cc:ccLblTextBox Grid.Row="16" x:Name="ReplCost" 
                         Key="Costo Reposicion:" lblWidth="100"

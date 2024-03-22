@@ -224,6 +224,7 @@ namespace EdlDRO
         }
         #endregion
 
+        #region DRO
         private int _daysbud;
         public int DaysBud
         {
@@ -243,6 +244,26 @@ namespace EdlDRO
             get { return _pupdprec; }
             set { _pupdprec = value; RaisePropertyChanged("PUpdPrec"); }
         }
+
+        private decimal _discdrog;
+        public decimal DiscDrog
+        {
+            get { return _discdrog; }
+            set { _discdrog = value; RaisePropertyChanged("DiscDrog"); }
+        }
+        private int _daysupdcosttroq;
+        public int DaysUpdCostTroq
+        {
+            get { return _daysupdcosttroq; }
+            set { _daysupdcosttroq = value; RaisePropertyChanged("DaysUpdCostTroq"); }
+        }
+        private int _daysupdcosthosp;
+        public int DaysUpdCostHosp
+        {
+            get { return _daysupdcosthosp; }
+            set { _daysupdcosthosp = value; RaisePropertyChanged("DaysUpdCostHosp"); }
+        }
+        #endregion
     }
     #endregion
 }

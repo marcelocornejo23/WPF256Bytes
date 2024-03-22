@@ -329,6 +329,7 @@ Begin
 			Left Outer Join [pur].[LabPricesListLabProds] c On c.LaboratoryID=a.LaboratoryID 
 				and replace(rtrim(isnull(a.LabProduct,''))+rtrim(isnull(a.LabDetail,''))+rtrim(isnull(a.DatAdic,'')),' ','')=
 					replace(rtrim(c.LabProduct)+rtrim(c.LabDetail)+rtrim(c.DatAdic),' ','')
+				and isnull(a.DatAdic,'')<>'' -----------------
 				and (isnull(a.LabCode,'')<>c.LabCode 
 					or isnull(a.DisCode,'')<>c.DisCode 
 					or isnull(a.BarCode,'')<>c.BarCode 

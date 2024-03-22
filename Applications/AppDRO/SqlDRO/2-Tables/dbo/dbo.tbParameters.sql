@@ -81,3 +81,10 @@ GO
 Alter Table dbo.Parameters
 	Add [PAdjPrec] [SmallMoney] NOT NULL DEFAULT (0)
 GO
+Alter Table dbo.Parameters
+	Add [DiscDrog] [SmallMoney] NOT NULL DEFAULT (0)
+Alter Table dbo.Parameters
+	Add [DaysUpdCostTroq] [int] NOT NULL DEFAULT (0)
+Alter Table dbo.Parameters
+	Add [DaysUpdCostHosp] [int] NOT NULL DEFAULT (0)
+GO

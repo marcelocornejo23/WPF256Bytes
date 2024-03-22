@@ -17,6 +17,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="LaboratoryID" 
                     cntTabOrder="1"
@@ -36,7 +37,18 @@
                     cntIsRequired="true" txtMaxLength="40"      
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="3" 
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysUpdCostTroq" 
+            Key="Act.Costos Troq/Hosp (Dias):" 
+            lblWidth="140" cntMargin="100,0,0,0"
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysUpdCostHosp" 
+            Key=""  lblWidth="0" cntMargin="280,0,0,0"
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="4" 
             Margin="10,10,10,10" CanUserAddRows="False" cntIsRequired="False"
             Width="400" Height="180" CanUserDeleteRows="False"
             Style="{DynamicResource DataGridEditErrorStyle}">

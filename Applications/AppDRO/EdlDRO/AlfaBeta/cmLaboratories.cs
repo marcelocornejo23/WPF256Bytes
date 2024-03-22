@@ -69,6 +69,19 @@ namespace EdlDRO.AlfaBeta
             get { return _suppinvid; }
             set { _suppinvid = value; RaisePropertyChanged("SuppInvID"); }
         }
+
+        private int _daysupdcosttroq;
+        public int DaysUpdCostTroq
+        {
+            get { return _daysupdcosttroq; }
+            set { _daysupdcosttroq = value; RaisePropertyChanged("DaysUpdCostTroq"); }
+        }
+        private int _daysupdcosthosp;
+        public int DaysUpdCostHosp
+        {
+            get { return _daysupdcosthosp; }
+            set { _daysupdcosthosp = value; RaisePropertyChanged("DaysUpdCostHosp"); }
+        }
     }
     #endregion
 

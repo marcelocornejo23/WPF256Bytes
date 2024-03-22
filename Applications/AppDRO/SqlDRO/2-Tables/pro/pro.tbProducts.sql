@@ -69,6 +69,7 @@ CREATE TABLE [pro].[Products](
 	[ReplCostDate] [date] NULL,
 	[ReplCostUser] [dbo].[UpdUser],
 	[ReplCostUpdID] [tinyint] NOT NULL DEFAULT (0),
+	[ReplCostUpdDays] [int] NOT NULL DEFAULT (0),
 	[PAdjCost] [decimal](19,7) NOT NULL DEFAULT (0),
 	[PAdjPrec] [decimal](19,7) NOT NULL DEFAULT (0),
 	[PUtiCost] [smallmoney] NOT NULL DEFAULT (0),

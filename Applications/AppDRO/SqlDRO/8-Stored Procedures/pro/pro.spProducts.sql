@@ -100,7 +100,7 @@ Begin
 			Discount1,Discount2,Discount3,
 			InfNote,InfUser,InfDate,Revision,RevUser,RevDate,
 			ProdFraID,ProdFraName,ProdCliID,ProdFoxID,ProdNueID,ClipperCost,
-			UnitsCli,UnitsFox,UnitsNue,UpdUPrice,UpdReplCost,
+			UnitsCli,UnitsFox,UnitsNue,UpdUPrice,UpdReplCost,ReplCostUpdDays,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -143,7 +143,7 @@ Begin
 					UPrice,UPriceDate,UPriceUser,UPriceUpdID,
 					LastCost,LastCostDate,AverageCost,Discontinued,
 					ReplCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
-					PAdjCost,PAdjPrec,PUtiCost,
+					ReplCostUpdDays,PAdjCost,PAdjPrec,PUtiCost,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					TasaIva,TasaImpInt,ExpMinMonth,
@@ -163,7 +163,7 @@ Begin
 					UPrice,UPriceDate,UPriceUser,UPriceUpdID,
 					LastCost,LastCostDate,AverageCost,Discontinued,
 					ReplCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
-					PAdjCost,PAdjPrec,PUtiCost,
+					ReplCostUpdDays,PAdjCost,PAdjPrec,PUtiCost,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					TasaIva,TasaImpInt,ExpMinMonth,
@@ -195,7 +195,8 @@ Begin
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,Discount3 smallmoney,
-						StockCri int,InfDays int,StockMin int,UpdUPrice bit,UpdReplCost bit,
+						StockCri int,InfDays int,StockMin int,UpdUPrice bit,
+						UpdReplCost bit,ReplCostUpdDays int,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime,Revision bit,ClipperCost bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -249,6 +250,7 @@ Begin
 					LastCost=x.LastCost,LastCostDate=x.LastCostDate,
 					ReplCost=x.ReplCost,ReplCostDate=x.ReplCostDate,
 					ReplCostUser=x.ReplCostUser,ReplCostUpdID=x.ReplCostUpdID,
+					ReplCostUpdDays=x.ReplCostUpdDays,
 					PAdjCost=x.PAdjCost,PAdjPrec=x.PAdjPrec,
 					PUtiCost=x.PUtiCost,PriceUnq=x.PriceUnq,
 					Discontinued=x.Discontinued,TempLack=x.TempLack,
@@ -291,7 +293,8 @@ Begin
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,Discount3 smallmoney,
-						StockCri int,InfDays int,StockMin int,UpdUPrice bit,UpdReplCost bit,
+						StockCri int,InfDays int,StockMin int,UpdUPrice bit,
+						UpdReplCost bit,ReplCostUpdDays int,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime,Revision bit,ClipperCost bit) x
 				Where a.ProductID=x.ProductID	

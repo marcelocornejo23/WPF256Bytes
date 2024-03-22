@@ -79,95 +79,6 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [alf].[uspAddCrudLaboratories]
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathLabPriceList varchar(50),
-		@UserLog varchar(20),
-		@RetVal Varchar(100) output
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @Flag=1
-		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
-			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [alf].[Laboratories]
-				(Name,Active,SupplierID,SuppInvID,CreUser)
-				Select Name,Active,SupplierID,SuppInvID,@UserLog
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50),Active bit,
-					SupplierID int,SuppInvID int)
-			Declare @EntityID int=(Select Scope_Identity())
-			Set @RetVal=Convert(varchar(100),@EntityID)
-			Exec sp_xml_removedocument @iDoc
-			Exec [alf].[uspUpdCrudLabPriceList] @XmlPathLabPriceList,@XmlEntity,@EntityID,@UserLog
-		Commit Transaction
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Begin Try
-			Exec sp_xml_removedocument @idoc
-		End Try	Begin Catch	End Catch
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [alf].[uspUpdCrudLaboratories]
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathLabPriceList varchar(50),
-		@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @Flag=1
-		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [alf].[Laboratories]
-				Set Name=x.Name,Active=x.Active,
-					SupplierID=x.SupplierID,SuppInvID=x.SuppInvID,
-					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [alf].[Laboratories] a,
-				OpenXml (@iDoc,@XmlPath,2) 
-					With (LaboratoryID int,Active bit,Name varchar(50),
-					SupplierID int,SuppInvID int) x
-				Where a.LaboratoryID=x.LaboratoryID	
-			Set @Flag=@@Rowcount
-			Declare @EntityID int=(Select LaboratoryID 
-				From OpenXml (@iDoc,@XmlPath,2) With (LaboratoryID int))
-			Exec sp_xml_removedocument @iDoc
-			Exec [alf].[uspUpdCrudLabPriceList] @XmlPathLabPriceList,@XmlEntity,@EntityID,@UserLog
-		Commit Transaction
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Begin Try
-			Exec sp_xml_removedocument @idoc
-		End Try	Begin Catch	End Catch
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
 Create Or Alter Procedure [alf].[uspDelCrudLaboratories] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -236,6 +147,103 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [alf].[uspAddCrudLaboratories]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathLabPriceList varchar(50),
+		@UserLog varchar(20),
+		@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Insert Into [alf].[Laboratories]
+				(Name,Active,SupplierID,SuppInvID,
+					DaysUpdCostTroq,DaysUpdCostHosp,CreUser)
+				Select Name,Active,SupplierID,SuppInvID,
+					DaysUpdCostTroq,DaysUpdCostHosp,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Name varchar(50),Active bit,
+					SupplierID int,SuppInvID int,
+					DaysUpdCostTroq int,
+					DaysUpdCostHosp int)
+			Declare @EntityID int=(Select Scope_Identity())
+			Set @RetVal=Convert(varchar(100),@EntityID)
+			Exec sp_xml_removedocument @iDoc
+			Exec [alf].[uspUpdCrudLabPriceList] @XmlPathLabPriceList,@XmlEntity,@EntityID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [alf].[uspUpdCrudLaboratories]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathLabPriceList varchar(50),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [alf].[Laboratories]
+				Set Name=x.Name,Active=x.Active,
+					SupplierID=x.SupplierID,SuppInvID=x.SuppInvID,
+					DaysUpdCostTroq=x.DaysUpdCostTroq,
+					DaysUpdCostHosp=x.DaysUpdCostHosp,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [alf].[Laboratories] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (LaboratoryID int,Active bit,Name varchar(50),
+					SupplierID int,SuppInvID int,
+					DaysUpdCostTroq int,
+					DaysUpdCostHosp int) x
+				Where a.LaboratoryID=x.LaboratoryID	
+			Set @Flag=@@Rowcount
+			Declare @EntityID int=(Select LaboratoryID 
+				From OpenXml (@iDoc,@XmlPath,2) With (LaboratoryID int))
+			Exec sp_xml_removedocument @iDoc
+			Exec [alf].[uspUpdCrudLabPriceList] @XmlPathLabPriceList,@XmlEntity,@EntityID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [alf].[uspGetCrudLaboratories] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
@@ -248,7 +256,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[alf].[Laboratories]'
 		Set @Columns='LaboratoryID,name,active,enabled,supplierid,suppinvid,
-			upduser,upddate,creuser,credate' 
+			DaysUpdCostTroq,DaysUpdCostHosp,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

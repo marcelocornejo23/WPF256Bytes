@@ -340,6 +340,7 @@ namespace EdlDRO
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
+        private int _replcostupddays;
         private decimal _padjcost;
         private decimal _padjprec;
         private decimal _puticost;
@@ -896,6 +897,12 @@ namespace EdlDRO
         {
             get { return _replcostupdid; }
             set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int ReplCostUpdDays
+        {
+            get { return _replcostupddays; }
+            set { _replcostupddays = value; RaisePropertyChanged("ReplCostUpdDays"); }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]

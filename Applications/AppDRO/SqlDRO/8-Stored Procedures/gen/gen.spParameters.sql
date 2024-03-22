@@ -61,6 +61,7 @@ Begin
 			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 			a.DaysTol,a.PercExp,a.ValDateMin,a.ValDateMax,
 			a.StopFacturas,a.DaysBud,a.PAdjPrec,
+			a.DiscDrog,a.DaysUpdCostTroq,a.DaysUpdCostHosp,
 			a.AccDeuID,AccDeuName=isnull(f.Name,''),
 			a.AccAcrID,AccAcrName=isnull(g.Name,''),
 			a.AccCheID,AccCheName=isnull(d.Name,''),
@@ -119,6 +120,9 @@ Begin
 					SirTasa=x.SirTasa,AccCrgID=x.AccCrgID,
 					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
 					BExpIdcID=x.BExpIdcID,PAdjPrec=x.PAdjPrec,
+					DiscDrog=x.DiscDrog,
+					DaysUpdCostTroq=x.DaysUpdCostTroq,
+					DaysUpdCostHosp=x.DaysUpdCostHosp,
 					DaysTol=x.DaysTol,PercExp=x.PercExp,
 					ValDateMin=x.ValDateMin,ValDateMax=x.ValDateMax,
 					StopFacturas=x.StopFacturas,DaysBud=x.DaysBud
@@ -135,7 +139,8 @@ Begin
 						DaysTol int,PercExp smallmoney,
 						ValDateMin datetime,ValDateMax datetime,
 						StopFacturas bit,DaysBud int,
-						PAdjPrec smallmoney) x
+						PAdjPrec smallmoney,DiscDrog smallmoney,
+						DaysUpdCostTroq int,DaysUpdCostHosp int) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
