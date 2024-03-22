@@ -121,6 +121,7 @@
     <Compile Include="Productos\cmProdPacks.cs" />
     <Compile Include="Productos\cmProductGroups.cs" />
     <Compile Include="Productos\cmProducts.cs" />
+    <Compile Include="Productos\cmReplCostUpdTypes.cs" />
     <Compile Include="Productos\cmProductTypes.cs" />
     <Compile Include="AlfaBeta\cmSaleTypes.cs" />
     <Compile Include="AlfaBeta\cmSizeTypes.cs" />

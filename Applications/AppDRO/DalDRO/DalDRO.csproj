@@ -118,6 +118,7 @@
     <Compile Include="Productos\daProductGroupsAccess.cs" />
     <Compile Include="Productos\daProductGroupsTypes.cs" />
     <Compile Include="Productos\daProducts.cs" />
+    <Compile Include="Productos\daReplCostUpdTypes.cs" />
     <Compile Include="Productos\daRegProductsData.cs" />
     <Compile Include="Productos\daRegProductsHosp.cs" />
     <Compile Include="Productos\daProductsSer.cs" />

@@ -93,6 +93,7 @@
     <Compile Include="Planificacion\brOrdProcess.cs" />
     <Compile Include="Productos\brDosageComps.cs" />
     <Compile Include="Productos\brProductGroupsTypes.cs" />
+    <Compile Include="Productos\brReplCostUpdTypes.cs" />
     <Compile Include="Productos\brRegProductsData.cs" />
     <Compile Include="Productos\brRegProductsHosp.cs" />
     <Compile Include="Stock\brDocDestruccion.cs" />

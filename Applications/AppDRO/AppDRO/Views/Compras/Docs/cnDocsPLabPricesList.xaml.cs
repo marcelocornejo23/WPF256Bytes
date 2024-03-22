@@ -391,7 +391,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region GetEntity
+        #region LaboratoryID_RaiseValueChanged
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             int llistid = objDoc.LListID;
@@ -399,6 +399,9 @@ namespace AppDRO
                 objDoc.LListID = 0;
             LListID.UpdList(objDoc.LaboratoryID, llistid, true);
         }
+        #endregion
+
+        #region LListID_RaiseValueChanged
         private void LListID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             dtgViewL.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
@@ -437,7 +440,7 @@ namespace AppDRO
             if (objDoc.DocID == 0)
             {
                 objDoc.ColsDefs.Clear();
-                objDoc.ColsDefs.AddRange(ColsDefs);
+                objDoc.ColsDefs.AddRange(LListID.oEntity.Cols);
             }
             string RetVal = "";
             string ProRep = "";

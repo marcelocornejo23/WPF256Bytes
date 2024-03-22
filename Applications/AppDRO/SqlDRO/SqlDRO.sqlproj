@@ -339,6 +339,8 @@
     <None Include="4-Triggers\pur\pur.trLabPricesListProducts.sql" />
     <None Include="2-Tables\pur\pur.tbLabPricesListColsDefs.sql" />
     <None Include="8-Stored Procedures\pur\pur.spRegPricesCost.sql" />
+    <None Include="2-Tables\pro\pro.tblReplCostUpdTypes.sql" />
+    <None Include="8-Stored Procedures\pro\pro.spReplCostUpdTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
