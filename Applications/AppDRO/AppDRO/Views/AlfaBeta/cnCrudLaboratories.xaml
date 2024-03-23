@@ -18,25 +18,27 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="LaboratoryID" 
-                    cntTabOrder="1"
-                    valWidth="40" txtMaxLength="4"
-                    txtStringFormatEnabled="####" txtStringFormatDisabled="0000;;####"     
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            cntTabOrder="1"
+            valWidth="40" txtMaxLength="4"
+            txtStringFormatEnabled="####" txtStringFormatDisabled="0000;;####"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
-                    cntTabOrder="2" 
-                    cntMargin="290,0,10,0"
-                    valBinding="True"
-                    cntIsGridQuery="true"         
-                    Style="{DynamicResource wpfActiveStyle}"/>
+            cntTabOrder="2" 
+            cntMargin="290,0,10,0"
+            valBinding="True"
+            cntIsGridQuery="true"         
+            Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
-                    Key="Nombre:" cntTabOrder="2"
-                    cntIsGridQuery="true"     
-                    valWidth="250" txtCharacterCasing="Upper" 
-                    cntIsRequired="true" txtMaxLength="40"      
-                    valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxStyle}"/>
+            Key="Nombre:" cntTabOrder="2"
+            cntIsGridQuery="true"     
+            valWidth="250" txtCharacterCasing="Upper" 
+            cntIsRequired="true" txtMaxLength="40"      
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="3" x:Name="DaysUpdCostTroq" 
             Key="Act.Costos Troq/Hosp (Dias):" 
             lblWidth="140" cntMargin="100,0,0,0"
@@ -47,8 +49,22 @@
             Key=""  lblWidth="0" cntMargin="280,0,0,0"
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
-        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="4" 
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="Disc1" 
+            Key="Desctos.de Compra:" lblWidth="100"
+            valBinding="True" valWidth="45"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="Disc2" 
+            Key="+" lblWidth="0"
+            valBinding="True" valWidth="45"
+            cntMargin="150,0,0,0"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="Disc3" 
+            Key="+" lblWidth="0"
+            valBinding="True" valWidth="45"
+            cntMargin="200,0,0,0"
+            Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="5" 
             Margin="10,10,10,10" CanUserAddRows="False" cntIsRequired="False"
             Width="400" Height="180" CanUserDeleteRows="False"
             Style="{DynamicResource DataGridEditErrorStyle}">

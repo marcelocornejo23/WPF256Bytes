@@ -24,6 +24,9 @@ namespace EdlDRO.AlfaBeta
         private bool? _enabled;
         private int  _supplierid;
         private int _suppinvid;
+        private decimal _disc1;
+        private decimal _disc2;
+        private decimal _disc3;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int LaboratoryID
@@ -81,6 +84,30 @@ namespace EdlDRO.AlfaBeta
         {
             get { return _daysupdcosthosp; }
             set { _daysupdcosthosp = value; RaisePropertyChanged("DaysUpdCostHosp"); }
+        }
+        public decimal Disc1
+        {
+            get { return _disc1; }
+            set
+            {
+                _disc1 = value; RaisePropertyChanged("Disc1");
+            }
+        }
+        public decimal Disc2
+        {
+            get { return _disc2; }
+            set
+            {
+                _disc2 = value; RaisePropertyChanged("Disc2");
+            }
+        }
+        public decimal Disc3
+        {
+            get { return _disc3; }
+            set
+            {
+                _disc3 = value; RaisePropertyChanged("Disc3");
+            }
         }
     }
     #endregion

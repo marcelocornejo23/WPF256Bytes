@@ -47,8 +47,9 @@ GO
 
 Create or Alter View [pur].[vLabPriceListValues]
 As
-Select a.DocID,a.DocDate,a.LastRecord,e.IvaTasa,e.DiscDrog,
-	LaboratoryName=b.Name,a.LListID,c.LTypeID,LTypeName=d.Name,
+Select a.DocID,a.DocDate,a.LastRecord,a.StdID,
+	a.LListID,a.LaboratoryID,a.LaboratoryName,
+	a.PTypeName,a.LTypeName,a.PListName,b.IvaTasa,b.DiscDrog,
 	PricePubCI=case when l0.ColID is null then 0 else 1 end,
 	PricePubSI=case when l1.ColID is null then 0 else 1 end,
 	PriceDroCI=case when l2.ColID is null then 0 else 1 end,
@@ -63,11 +64,8 @@ Select a.DocID,a.DocDate,a.LastRecord,e.IvaTasa,e.DiscDrog,
 	LDisc2=case when d2.ColID is null then 0 else 1 end,
 	LDisc3=case when d3.ColID is null then 0 else 1 end,
 	LDisc4=case when d4.ColID is null then 0 else 1 end
-From pur.vLabPricesList a
-Left Outer Join alf.Laboratories b On a.LaboratoryID=b.LaboratoryID
-Left Outer Join pur.LabPriceList c On a.LListID=c.LListID
-Left Outer Join pur.LabListTypes d ON c.LTypeID=d.LTypeID
-Left Outer Join dbo.Parameters e On e.ParameterID=1
+From [pur].[vLabPricesList] a
+Left Outer Join dbo.Parameters b On b.ParameterID=1
 Left Outer Join [pur].[vLabPricesListColsDefs] l0 On a.DocID=l0.DocID
 	and l0.Field='PricePubCI'
 Left Outer Join [pur].[vLabPricesListColsDefs] l1 On a.DocID=l1.DocID
@@ -101,7 +99,10 @@ GO
 Create or Alter View [pur].[vLabPricesListProducts]
 As
 Select a.DocID,b.LListID,a.ProductID,a.LabProduct,a.LabDetail,
-	PricePub=b.PricePubCI,
+	b.PricePubCI,b.PricePubSI,b.PriceDroCI,b.PriceDroSI,
+	b.PricePurCI,b.PricePurSI,b.PriceUnlCi,b.PriceUnlSI,
+	b.PriceUniCI,b.PriceUniSi,
+	b.LDisc1,b.LDisc2,b.LDisc3,b.LDisc4,
 	PriceBase=case 
 		when b.PricePubCI=1 then round(a.PricePubCI,2)
 		when b.PricePubSI=1 then round(a.PricePubSI+(a.PricePubSI*b.IvaTasa/100),2)

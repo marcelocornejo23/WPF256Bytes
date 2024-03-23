@@ -39,12 +39,12 @@ namespace EdlDRO.Compras
         private decimal _disc1;
         private decimal _disc2;
         private decimal _disc3;
-        private decimal _disc4;
         private string _formula;
         private string _llistname;
         private string _ptypename;
         private string _plistname;
         private bool? _lastrecord;
+        private string _llistnote;
 
         public bool? LastRecord
         {
@@ -110,6 +110,11 @@ namespace EdlDRO.Compras
             get { return _llistname; }
             set { _llistname = value; RaisePropertyChanged("LListName"); }
         }
+        public string LListNote
+        {
+            get { return _llistnote; }
+            set { _llistnote = value; RaisePropertyChanged("LListNote"); }
+        }
         public decimal Disc1
         {
             get { return _disc1; }
@@ -132,14 +137,6 @@ namespace EdlDRO.Compras
             set
             {
                 _disc3 = value; RaisePropertyChanged("Disc3");
-            }
-        }
-        public decimal Disc4
-        {
-            get { return _disc4; }
-            set
-            {
-                _disc4 = value; RaisePropertyChanged("Disc4");
             }
         }
     }

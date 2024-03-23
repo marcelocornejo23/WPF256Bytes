@@ -107,6 +107,8 @@ namespace BrlDRO
                         oEntity = new EdlDRO.enPLabPriceListLab();
                         oEntity.LListID = Bdl256.fnHelper.ConvertToInt32(dr["LListID"]);
                         oEntity.Name = dr["Name"].ToString().Trim();
+                        oEntity.Formula = dr["Formula"].ToString().Trim();
+                        oEntity.LListNote = dr["LListNote"].ToString().Trim();
                         oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                         oEntity.ProcFile = Bdl256.fnHelper.ConvertToBool(dr["ProcFile"]);
                         oEntity.LTypeID = Bdl256.fnHelper.ConvertToInt32(dr["LTypeID"]);

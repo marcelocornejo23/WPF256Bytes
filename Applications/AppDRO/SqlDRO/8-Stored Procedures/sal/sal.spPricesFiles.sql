@@ -110,7 +110,15 @@ Begin
 	Begin Try
 		Select a.AlfaBetaID,a.PPriceDate,a.PPrice
 			From [pro].[Products] a
-			Where a.AlfaBetaID>0
+			Where a.AlfaBetaID>0 and a.PPriceDate>'20240101'
+		Union
+		Select AlfaBetaID=b.ProdCliID,a.PPriceDate,a.PPrice
+			From [pro].[Products] a
+			Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
+			Where a.AlfaBetaID>0 and a.PPriceDate>'20240101' 
+				and b.ProdCliID is not null
+				and a.AlfaBetaID<>b.ProdCliID
+				and a.UpdUPrice=1
 	End Try
 	Begin Catch
 		Set @Flag=-1

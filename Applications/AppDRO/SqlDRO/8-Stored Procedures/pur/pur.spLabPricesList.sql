@@ -493,16 +493,15 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[LabPricesList]
-				(LaboratoryID,PTypeID,LListID,PListID,DocDate,ListNum,
-					Disc1,Disc2,Disc3,Disc4,Formula,Note,CreUser)
-				Select LaboratoryID,PTypeID,LListID,PListID,DocDate,ListNum,
-					Disc1,Disc2,Disc3,Disc4,Formula,Note,@UserLog
+				(LaboratoryID,PTypeID,LListID,PListID,DocDate,
+					ListNum,Formula,LListNote,Note,CreUser)
+				Select LaboratoryID,PTypeID,LListID,PListID,DocDate,
+					ListNum,Formula,LListNote,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (LaboratoryID int,PTypeID int,LListID int,
 						PListID int,DocDate date,ListNum varchar(20),
-						Disc1 smallmoney,Disc2 smallmoney,
-						Disc3 smallmoney,Disc4 smallmoney,
-						Formula varchar(250),Note varchar(250))		
+						Formula varchar(250),LListNote varchar(20),
+						Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -546,16 +545,14 @@ Begin
 			Update [pur].[LabPricesList]
 				Set LaboratoryID=x.LaboratoryID,PTypeID=x.PTypeID,
 					LListID=x.LListID,PListID=x.PListID,DocDate=x.DocDate,
-					Disc1=x.Disc1,Disc2=x.Disc2,Disc3=x.Disc3,Disc4=x.Disc4,
-					Formula=x.Formula,Note=x.Note,
+					Formula=x.Formula,LListNote=x.LListNote,Note=x.Note,
 					StdID=x.StdID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[LabPricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,LaboratoryID int,PTypeID int,LListID int,
 						PListID int,DocDate date,ListNum varchar(20),
-						Disc1 smallmoney,Disc2 smallmoney,
-						Disc3 smallmoney,Disc4 smallmoney,
-						StdID char(1),Formula varchar(250),Note varchar(250))  x
+						StdID char(1),Formula varchar(250),
+						LListNote varchar(20),Note varchar(250))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -572,6 +569,31 @@ Begin
 		Declare @ErrorID int,@RaisError bit=1
 		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [pur].[uspGetDocsLabPricesList] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Sql varchar(1000)
+		Set @Source='[pur].[vLabPricesList]'
+		Set @Sql='Select * From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -602,31 +624,6 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [pur].[uspGetDocsLabPricesList] 
-(
-	@Condition varchar(200),@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Sql varchar(1000)
-		Set @Source='[pur].[vLabPricesList]'
-		Set @Sql='Select * From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

@@ -165,14 +165,18 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [alf].[Laboratories]
 				(Name,Active,SupplierID,SuppInvID,
-					DaysUpdCostTroq,DaysUpdCostHosp,CreUser)
+					DaysUpdCostTroq,DaysUpdCostHosp,
+					Disc1,Disc2,Disc3,CreUser)
 				Select Name,Active,SupplierID,SuppInvID,
-					DaysUpdCostTroq,DaysUpdCostHosp,@UserLog
+					DaysUpdCostTroq,DaysUpdCostHosp,
+					Disc1,Disc2,Disc3,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,
 					SupplierID int,SuppInvID int,
 					DaysUpdCostTroq int,
-					DaysUpdCostHosp int)
+					DaysUpdCostHosp int,
+					Disc1 smallmoney,Disc2 smallmoney,
+					Disc3 smallmoney)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -214,13 +218,16 @@ Begin
 					SupplierID=x.SupplierID,SuppInvID=x.SuppInvID,
 					DaysUpdCostTroq=x.DaysUpdCostTroq,
 					DaysUpdCostHosp=x.DaysUpdCostHosp,
+					Disc1=x.Disc1,Disc2=x.Disc2,Disc3=x.Disc3,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [alf].[Laboratories] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (LaboratoryID int,Active bit,Name varchar(50),
 					SupplierID int,SuppInvID int,
 					DaysUpdCostTroq int,
-					DaysUpdCostHosp int) x
+					DaysUpdCostHosp int,
+					Disc1 smallmoney,Disc2 smallmoney,
+					Disc3 smallmoney) x
 				Where a.LaboratoryID=x.LaboratoryID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select LaboratoryID 
@@ -256,7 +263,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[alf].[Laboratories]'
 		Set @Columns='LaboratoryID,name,active,enabled,supplierid,suppinvid,
-			DaysUpdCostTroq,DaysUpdCostHosp,upduser,upddate,creuser,credate' 
+			DaysUpdCostTroq,DaysUpdCostHosp,Disc1,Disc2,Disc3,
+			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

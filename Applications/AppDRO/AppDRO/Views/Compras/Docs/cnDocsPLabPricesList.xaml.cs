@@ -410,6 +410,8 @@ namespace AppDRO
                 if (LListID.oEntity.LListID != 0)
                 {
                     objDoc.PListID = LListID.oEntity.PListID;
+                    objDoc.Formula = LListID.oEntity.Formula;
+                    objDoc.LListNote = LListID.oEntity.LListNote;
                     SetGrid(dtgViewL, false, LListID.oEntity.Cols, LListID.oEntity.LListID);
                     SetGrid(dtgViewH, true, LListID.oEntity.Cols, LListID.oEntity.LListID);
                 }

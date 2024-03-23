@@ -785,11 +785,6 @@ namespace EdlDRO.Ventas
                     if (BasListID != item.BasListID) ValidBList = false;
                     foreach (dgProductPricesDerv itep in Products.Where(x => x.ProductID == item.ProductID))
                     {
-                        if(item.ProductID==50910)
-                        {
-                            int sulti = 1;
-                        }
-
                         if (item.PListID == 1)
                         {
                             itep.L1PurListID = item.PurListID;

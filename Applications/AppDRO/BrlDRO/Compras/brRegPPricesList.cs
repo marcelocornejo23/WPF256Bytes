@@ -50,7 +50,7 @@ namespace BrlDRO.Compras
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oEntity.Disc3 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc3"]);
-                    oEntity.Disc4 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc4"]);
+
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
                     oEntity.StdNote = dr["StdNote"].ToString().Trim();

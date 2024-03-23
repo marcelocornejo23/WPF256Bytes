@@ -70,7 +70,8 @@ Create Or Alter Procedure [pur].[uspGetDocsLabPriceListLab]
 )
 As
 Begin
-	Select a.LListID,a.Name,a.Active,a.ProcFile,a.LTypeID,a.PListID,b.ColID,
+	Select a.LListID,a.Name,a.Active,a.ProcFile,a.LTypeID,
+		a.Formula,LListNote=a.Note,a.PListID,b.ColID,
 		ColNro=ISNULL(c.ColNro,0),ColOrd=ISNULL(c.ColOrd,0),
 		LabName=isnull(c.LabName,''),Note=isnull(c.Note,'')
 		From [pur].[LabPriceList] a

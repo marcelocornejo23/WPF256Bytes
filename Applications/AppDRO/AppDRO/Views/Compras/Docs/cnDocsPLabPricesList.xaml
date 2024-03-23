@@ -25,7 +25,7 @@
             valWidth="40" txtMaxLength="4" cntIsGridQuery="true"
             txtStringFormatEnabled="####" txtStringFormatDisabled="0000;;####"     
             Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>        
-        <Grid Grid.Row="0" Margin="10,5,10,5">
+        <Grid Grid.Row="0" Margin="10,5,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -66,28 +66,13 @@
                     cntTabOrder="2" cntIsRequired="True" cntIsGridQuery="true" 
                     valBinding="True" cntMargin="0,0,0,0" 
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblTextBox Grid.Row="0" x:Name="ListNum" 
-                    Key="Nº:" lblWidth="20" valWidth="100"
+                <cc:ccLblTextBox Grid.Row="1" x:Name="ListNum" 
+                    Key="Número:" lblWidth="100" 
+                    valWidth="75"
                     cntTabOrder="4" valBinding="True"
-                    cntMargin="200,0,0,0" cntIsReadOnly="False"
+                    cntMargin="0,0,0,0" cntIsReadOnly="False"
                     Style="{DynamicResource LbvTextBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="Disc1" 
-                    Key="Descuentos:" 
-                    lblWidth="100" valWidth="40"   
-                    valBinding="True" cntMargin="0,0,0,0"             
-                    Style="{DynamicResource wpfDisc2DecStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="Disc2" 
-                    Key=" + "  lblWidth="20" valWidth="40"  
-                    valBinding="True" cntMargin="140,0,0,0"     
-                    Style="{DynamicResource wpfDisc2DecStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="Disc3" 
-                    Key=" + "  lblWidth="20" valWidth="40"  
-                    valBinding="True" cntMargin="200,0,0,0"     
-                    Style="{DynamicResource wpfDisc2DecStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="Disc4" 
-                    Key=" + "  lblWidth="20" valWidth="40"  
-                    valBinding="True" cntMargin="260,0,0,0"     
-                    Style="{DynamicResource wpfDisc2DecStyle}"/>                
+              
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
@@ -97,7 +82,7 @@
                 <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
                     cntTabOrder="7" valBinding="True" 
                     Key="Obs:" lblWidth="25"
-                    valWidth="160" txtHeight="50"      
+                    valWidth="300" txtHeight="50"      
                     cntMargin="10,0,0,0"             
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
@@ -111,12 +96,12 @@
                 <dro:ccCboPLabPriceListLab Grid.Row="1" x:Name="LListID" 
                     Key="Lista de Precio:" cntTabOrder="1" valQueryWidth="150"
                     valBinding="true" cboActiveOnly="True" cntIsGridQuery="true" 
-                    valWidth="260" lblWidth="75" cntMargin="10,0,10,0"
+                    valWidth="260" lblWidth="75" cntMargin="10,0,0,0"
                     RaiseValueChanged="LListID_RaiseValueChanged"  
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  
                     Content="BUSCAR" Height="22"
-                    Width="50"  Margin="360,-3,10,0" 
+                    Width="50"  Margin="360,-3,0,0" 
                     Click="btnSearch_Click"            
                     Style="{DynamicResource ButtonStyle}"/>
             </Grid>
@@ -129,7 +114,13 @@
                 VerticalAlignment="Top"/>
         </Grid>
 
-        <Grid Grid.Row="2" Margin="0,0,0,5">
+        <cc:ccLblTextBox Grid.Row="1" x:Name="LListNote" 
+            Key="Observacion Lista:" valBinding="True" 
+            valWidth="1300" txtHeight="20"      
+            cntMargin="0,0,0,0" cntIsReadOnly="True"            
+            Style="{DynamicResource genNoteStyle}"/>
+
+        <Grid Grid.Row="2" Margin="0,5,0,5">
             <ui:bcStackPanel x:Name="stkViewL">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -184,7 +175,7 @@
                             <DataGridTextColumn Header="DATOS VARIOS 2" Width="200" Visibility="Hidden"/>                            
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
-                    <cc:ceDataGrid x:Name="dtgViewL" Grid.Row="1" Width="1395" Height="500" Margin="10,0,10,0"
+                    <cc:ceDataGrid x:Name="dtgViewL" Grid.Row="1" Width="1395" Height="480" Margin="10,0,10,0"
                         DataGridColumnEdit="dtgViewL_DataGridColumnEdit" cntColSetColumnEdit="2"
                         CanUserAddRows="False" CanUserResizeColumns="True" CanUserSortColumns="True"
                         FrozenColumnCount="4" ScrollViewer.HorizontalScrollBarVisibility="Visible"

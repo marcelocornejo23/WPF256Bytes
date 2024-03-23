@@ -18,6 +18,8 @@ namespace EdlDRO
         public string LTypeName { get; set; }
         public int PListID { get; set; }
         public string PListName { get; set; }
+        public string Formula { get; set; }
+        public string LListNote { get; set; }
     }
     #endregion
 
