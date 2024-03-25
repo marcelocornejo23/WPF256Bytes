@@ -8,11 +8,18 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.DocDate,a.StdID,a.LaboratoryID,a.LListID,a.ListNum,
-			LaboratoryName=ISNULL(b.Name,''),LListName=ISNULL(c.Name,'')
-			From [pur].[LabPricesList] a
+		Select a.DocID,a.DocDate,a.StdID,a.LaboratoryID,
+			a.LListID,a.ListNum,a.LListNote,a.Formula,a.Note,
+			a.LaboratoryName,a.LListName,
+			Disc1=case when a.StdID='' then b.Disc1 else a.Disc1 end,
+			Disc2=case when a.StdID='' then b.Disc2 else a.Disc2 end,
+			Disc3=case when a.StdID='' then b.Disc3 else a.Disc3 end,
+			a.PricePubCI,a.PricePubSI,a.PriceDroCI,a.PriceDroSI,
+			a.PricePurCI,a.PricePurSI,a.PriceUnlCi,a.PriceUnlSI,
+			a.PriceUniCI,a.PriceUniSi,
+			a.LDisc1,a.LDisc2,a.LDisc3
+			From [pur].[vLabPriceListValues] a
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-			Left Outer Join [pur].[LabPriceList] c On a.LListID=c.LListID
 			Where (a.DocID=@DocID or @DocID=0)
 				and (a.LaboratoryID=@LaboratoryID or @LaboratoryID=0)
 				and a.StdID=@StdID
@@ -28,32 +35,17 @@ End
 Return @Flag
 GO
 
-
-Create Or Alter Procedure [pur].[uspGetPricesListProd]
+Create or Alter Procedure [pur].[uspGetPricesListCtrl] 
 (
-	@DocID int, @UserLog varchar(20)
+	@DocID int,@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,Units=isnull(b.Units,0),
-			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
-			a.LabProdID,a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,
-			a.Troquel,a.Gtin,a.Certificate,a.LabProduct,a.LabDetail,
-			a.PriceDroSI,a.PriceDroCI,a.PricePubSI,a.PricePubCI,
-			a.PricePurSI,a.PricePurCI,a.PriceUniSI,a.PriceUniCI,
-			a.PriceUnlSI,a.PriceUnlCI,a.UnitPack,
-			a.Iva,a.ImpInt,a.Note,a.DatAdic,a.DatVar1,a.DatVar2,
-			a.Discontinued,a.TempLack,a.IvaExento,
-			a.PPriceLis,a.PDisc1,a.PDisc2,a.PDisc3,a.PDisc4,
-			a.PQtyIng,a.PQtyPay,a.PPriceFix,
-			a.LPriceLis,a.LDisc1,a.LDisc2,a.LDisc3,a.LDisc4,
-			a.LQtyIng,a.LQtyPay,a.LPriceFix,a.UpdPrice
-			From [pur].[LabPricesListProducts] a
-			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
-			Where a.DocID=@DocID and a.ProductID>0
+		Select a.*
+			From [pur].[vLabPricesListProducts] a
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -66,8 +58,9 @@ End
 Return @Flag
 GO
 
+
 --FALTA VER QUE VOY A GRABAR
-Create Or Alter Procedure [pur].[uspUpdPricesListProd]
+Create Or Alter Procedure [pur].[uspUpdPricesListCtrl]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathProducts varchar(100),

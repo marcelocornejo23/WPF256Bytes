@@ -114,12 +114,13 @@
                     <DataGridTextColumn Binding="{Binding Detail}"
                         Header="PRESENTACION" Width="185" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding LaboratoryName}" 
-                        Header="LABORATORIO" Width="120" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding DrugName}" 
-                        Header="DROGA" Width="200" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>                    
                     <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -131,32 +132,12 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding UpdCostTypeName}" 
-                        Header="TIPO ACT" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Style="{DynamicResource TextBlockReplCostDateStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgDatePickerColumn>
-                    <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="E" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>
-                    
+                 
                     
                     <cc:dgTemplateColumn Header="PRECIO" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding UPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                <TextBlock Text="{Binding LPriceBase, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <!--<DataGridTemplateColumn.CellEditingTemplate>
@@ -208,71 +189,18 @@
                     <cc:dgTemplateColumn Header="COSTO COMPRA" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding ReplCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                <TextBlock Text="{Binding LReplCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <cc:dgTextBoxDecimal Text="{Binding Path=ReplCost, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="COSTO X UNID" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding CostUnit, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                <TextBlock Text="{Binding LReplCostUnit, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>     
-                    
-                    <cc:dgTemplateColumn Header="STOCK" Width="50">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding StockMin, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <cc:dgTextBoxInteger MaxLength="5"   
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                    Text="{Binding Path=StockMin, StringFormat={}{0:0;;#}, 
-                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                
-
-                    <DataGridTextColumn Binding="{Binding InfNote}" 
-                        Header="OBSERVACIONES" Width="250" 
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="ACT" Width="30">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding InfDays, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <cc:dgTextBoxInteger MaxLength="3"   
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                    Text="{Binding Path=InfDays, StringFormat={}{0:0;;#}, 
-                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding InfUser}" 
-                        Header="USUARIO" Width="130" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgDatePickerColumn Header="FECHA" Width="100">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Style="{DynamicResource TextBlockInfDateStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgDatePickerColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>

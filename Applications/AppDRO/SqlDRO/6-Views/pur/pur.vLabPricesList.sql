@@ -47,9 +47,12 @@ GO
 
 Create or Alter View [pur].[vLabPriceListValues]
 As
-Select a.DocID,a.DocDate,a.LastRecord,a.StdID,
-	a.LListID,a.LaboratoryID,a.LaboratoryName,
-	a.PTypeName,a.LTypeName,a.PListName,b.IvaTasa,b.DiscDrog,
+Select a.DocID,a.DocDate,a.ListNum,a.LastRecord,a.StdID,
+	a.LListID,a.LListName,a.LListNote,a.Formula,
+	a.LaboratoryID,a.LaboratoryName,
+	a.PTypeName,a.LTypeName,a.PListName,a.Note,
+	a.Disc1,a.Disc2,a.Disc3,
+	b.IvaTasa,b.DiscDrog,
 	PricePubCI=case when l0.ColID is null then 0 else 1 end,
 	PricePubSI=case when l1.ColID is null then 0 else 1 end,
 	PriceDroCI=case when l2.ColID is null then 0 else 1 end,
@@ -62,8 +65,7 @@ Select a.DocID,a.DocDate,a.LastRecord,a.StdID,
 	PriceUnlSI=case when l9.ColID is null then 0 else 1 end,
 	LDisc1=case when d1.ColID is null then 0 else 1 end,
 	LDisc2=case when d2.ColID is null then 0 else 1 end,
-	LDisc3=case when d3.ColID is null then 0 else 1 end,
-	LDisc4=case when d4.ColID is null then 0 else 1 end
+	LDisc3=case when d3.ColID is null then 0 else 1 end
 From [pur].[vLabPricesList] a
 Left Outer Join dbo.Parameters b On b.ParameterID=1
 Left Outer Join [pur].[vLabPricesListColsDefs] l0 On a.DocID=l0.DocID
@@ -98,12 +100,9 @@ GO
 
 Create or Alter View [pur].[vLabPricesListProducts]
 As
-Select a.DocID,b.LListID,a.ProductID,a.LabProduct,a.LabDetail,
-	b.PricePubCI,b.PricePubSI,b.PriceDroCI,b.PriceDroSI,
-	b.PricePurCI,b.PricePurSI,b.PriceUnlCi,b.PriceUnlSI,
-	b.PriceUniCI,b.PriceUniSi,
-	b.LDisc1,b.LDisc2,b.LDisc3,b.LDisc4,
-	PriceBase=case 
+Select a.DocID,b.DocDate,a.ProductID,a.LabProduct,a.LabDetail,
+	b.PricePubCI,b.PricePubSi,
+	LPriceBase=case 
 		when b.PricePubCI=1 then round(a.PricePubCI,2)
 		when b.PricePubSI=1 then round(a.PricePubSI+(a.PricePubSI*b.IvaTasa/100),2)
 		when b.PriceDROCI=1 then round(a.PriceDroCI*100/(100-b.DiscDrog),2)
@@ -118,16 +117,23 @@ Select a.DocID,b.LListID,a.ProductID,a.LabProduct,a.LabDetail,
 	Disc1=case when b.LDisc1=1 then a.LDisc1 else 0 end,
 	Disc2=case when b.LDisc2=1 then a.LDisc2 else 0 end,
 	Disc3=case when b.LDisc3=1 then a.LDisc3 else 0 end,
-	Disc4=case when b.LDisc4=1 then a.LDisc4 else 0 end,
-	ProductName=c.Name,c.Detail,
+	ProductName=c.Name,c.Detail,c.Active,
 	c.Units,c.HTypeID,c.AlfaBetaID,
-	c.UpdUPrice,c.UPrice,c.UPriceDate,
+	c.PPrice,c.PPriceDate,c.PAdjCost,c.PAdjPrec,
+	c.UpdUPrice,c.UPrice,c.UPriceDate,UPriceUser,
+	UPriceUpdID,UPriceType=isnull(e.Name,''),
 	c.Discount1,c.Discount2,c.Discount3,
 	c.ReplCost,c.ReplCostDate,c.ReplCostUser,
 	c.ReplCostUpdID,c.UpdReplCost,
-	ReplCostUpdType=isnull(d.Name,'')
+	ReplCostUpdType=isnull(d.Name,''),
+	PrecioPub=case when b.PricePubCI=1 or b.PricePubSI=1 then 1 else 0 end,
+	IvaExento=case when c.IvaTasaID>1 then 1 else 0 end
 From [pur].[LabPricesListProducts] a
 Left Outer Join [pur].[vLabPriceListValues] b On a.DocID=b.DocID
 Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
 Left Outer Join [pro].[ReplCostUpdTypes] d On c.ReplCostUpdID=d.ReplCostUpdID
+Left Outer Join [pro].[ReplCostUpdTypes] e On c.UPriceUpdID=e.ReplCostUpdID
+Where a.ProductID>0
 GO
+
+

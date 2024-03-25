@@ -24,7 +24,7 @@ namespace AppDRO
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
-        List<EdlDRO.Compras.cmPLabPricesList> oCollection = new List<EdlDRO.Compras.cmPLabPricesList>();
+        List<EdlDRO.Compras.cmRLabPricesList> oCollection = new List<EdlDRO.Compras.cmRLabPricesList>();
         EdlDRO.Compras.cmRegPricesList objReg;
         private List<EdlDRO.Compras.dgPricesListProduct> oColProds = new List<EdlDRO.Compras.dgPricesListProduct>();
         private bool ApplyDtos = false;
@@ -198,7 +198,7 @@ namespace AppDRO
             BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
             try
             {
-                //oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {

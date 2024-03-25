@@ -10,68 +10,90 @@ namespace EdlDRO.Compras
     public class dgPricesListProduct : EdlDRO.dgProductDetail
     {
         #region Fields
-        private bool _enabled;
-        private string _ptypename;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discount3;
-        private decimal _replcost;
-        private DateTime _replcostdate;
-        private string _replcostuser;
-        private int _replcostupdid;
+        private DateTime _docdate;
+        private string _labproduct;
+        private string _labdetail;
+        public decimal _pricebase;
+        private int _alfabetaid;
+        public decimal _pprice;
+        public DateTime _ppricedate;
+        private bool _upduprice;
         private decimal _uprice;
         private DateTime _upricedate;
         private string _upriceuser;
         private int _upriceupdid;
+        private string _upricetype;
+        private decimal _replcost;
+        private DateTime _replcostdate;
+        private string _replcostuser;
+        private int _replcostupdid;
+        private string _replcosttype;
         private decimal _padjcost;
         private decimal _padjprec;
-        private decimal _puticost;
-        private int _stockmin;
-        private int _stockcri;
-        private int _stockdis;
-        private bool _inpricelist;
-        private bool _templack;
-        private bool _allowchg;
-        private bool _allowdev;
-        private bool _quotereq;
-        private string _infnote;
-        private int _infdays;
-        private string _infuser;
-        private DateTime _infdate;
-        private bool _lablistrel;
-        private bool _clipperrel;
-        private bool _clippercost;
+        private bool _preciopub;
+        private bool _ivaexento;
         #endregion
 
         #region Properties
-        public bool Enabled
+        public DateTime DocDate
         {
-            get { return _enabled; }
-            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
-        public string PTypeName
+        public string LabProduct
         {
-            get { return _ptypename; }
-            set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
+            get { return _labproduct; }
+            set { _labproduct = value; RaisePropertyChanged("LabProduct"); }
         }
-        public override void UpdateProductID()
+        public string LabDetail
         {
-            RaisePropertyChanged("UniqueID");
+            get { return _labdetail; }
+            set { _labdetail = value; RaisePropertyChanged("LabDetail"); }
         }
-        public decimal Discount1
+        public int AlfaBetaID
         {
-            get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+            get { return _alfabetaid; }
+            set { _alfabetaid = value; RaisePropertyChanged("AlfaBetaID"); }
         }
-        public decimal Discount2
+        public decimal PPrice
         {
-            get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+            get { return _pprice; }
+            set { _pprice = value; RaisePropertyChanged("PPrice"); }
         }
-        public decimal Discount3
+        public DateTime PPriceDate
         {
-            get { return _discount3; }
-            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+            get { return _ppricedate; }
+            set { _ppricedate = value; RaisePropertyChanged("PPriceDate"); }
+        }
+        public bool UpdUPrice
+        {
+            get { return _upduprice; }
+            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
+        }
+        public decimal UPrice
+        {
+            get { return _uprice; }
+            set { _uprice = value; RaisePropertyChanged("UPrice"); }
+        }
+        public DateTime UPriceDate
+        {
+            get { return _upricedate; }
+            set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
+        }
+        public string UPriceUser
+        {
+            get { return _upriceuser; }
+            set { _upriceuser = value; RaisePropertyChanged("UPriceUser"); }
+        }
+        public string UPriceType
+        {
+            get { return _upricetype; }
+            set { _upricetype = value; RaisePropertyChanged("UPriceType"); }
+        }
+        public int UPriceUpdID
+        {
+            get { return _upriceupdid; }
+            set { _upriceupdid = value; RaisePropertyChanged("UPriceUpdID"); }
         }
         public decimal ReplCost
         {
@@ -93,25 +115,10 @@ namespace EdlDRO.Compras
             get { return _replcostupdid; }
             set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
         }
-        public decimal UPrice
+        public string ReplCostType
         {
-            get { return _uprice; }
-            set { _uprice= value; RaisePropertyChanged("UPrice"); }
-        }
-        public DateTime UPriceDate
-        {
-            get { return _upricedate; }
-            set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
-        }
-        public string UPriceUser
-        {
-            get { return _upriceuser; }
-            set { _upriceuser = value; RaisePropertyChanged("UPriceUser"); }
-        }
-        public int UPriceUpdID
-        {
-            get { return _upriceupdid; }
-            set { _upriceupdid = value; RaisePropertyChanged("UPriceUpdID"); }
+            get { return _replcosttype; }
+            set { _replcosttype = value; RaisePropertyChanged("ReplCostType"); }
         }
         public decimal PAdjCost
         {
@@ -123,101 +130,114 @@ namespace EdlDRO.Compras
             get { return _padjprec; }
             set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
         }
-        public decimal PUtiCost
+        public bool PrecioPub
         {
-            get { return _puticost; }
-            set { _puticost = value; RaisePropertyChanged("PUtiCost"); }
+            get { return _preciopub; }
+            set { _preciopub = value; RaisePropertyChanged("PrecioPub"); }
         }
-        public decimal CostBase
+        public bool IvaExento
         {
-            get 
+            get { return _ivaexento; }
+            set { _ivaexento = value; RaisePropertyChanged("IvaExento"); }
+        }
+        #endregion
+
+        #region LPrice
+        private decimal _lpricebase;
+        private decimal _discount1;
+        private decimal _discount2;
+        private decimal _discount3;
+        public decimal LPriceBase
+        {
+            get { return _lpricebase; }
+            set
             {
-                return ReplCost + Math.Round(ReplCost * PAdjCost / 100, 2);
+                _lpricebase = value; RaisePropertyChanged("LPriceBase");
+                RaisePropertyChanged("LPPrice");
+                RaisePropertyChanged("LPriceUpd");
+                RaisePropertyChanged("LReplCost");
+                RaisePropertyChanged("LReplCostUnit");
+                RaisePropertyChanged("LReplCostUpd");
+                RaisePropertyChanged("LUPrice");
+                RaisePropertyChanged("LUPriceUnit");
+                RaisePropertyChanged("LUPriceUpd");
             }
         }
-        public decimal CostUnit
+        public decimal Discount1
         {
-            get
+            get { return _discount1; }
+            set
             {
-                return Math.Round((ReplCost + Math.Round(ReplCost * PAdjCost / 100, 2)) / Units, 2);
+                _discount1 = value; RaisePropertyChanged("Discount1");
+                RaisePropertyChanged("LPPrice");
+                RaisePropertyChanged("LPriceUpd");
+                RaisePropertyChanged("LReplCost");
+                RaisePropertyChanged("LReplCostUnit");
+                RaisePropertyChanged("LReplCostUpd");
+                RaisePropertyChanged("LUPrice");
+                RaisePropertyChanged("LUPriceUnit");
+                RaisePropertyChanged("LUPriceUpd");
+            }
+        }
+        public decimal Discount2
+        {
+            get { return _discount2; }
+            set
+            {
+                _discount2 = value; RaisePropertyChanged("Discount2");
+                RaisePropertyChanged("LPPrice");
+                RaisePropertyChanged("LPriceUpd");
+                RaisePropertyChanged("LReplCost");
+                RaisePropertyChanged("LReplCostUnit");
+                RaisePropertyChanged("LReplCostUpd");
+                RaisePropertyChanged("LUPrice");
+                RaisePropertyChanged("LUPriceUnit");
+                RaisePropertyChanged("LUPriceUpd");
+            }
+        }
+        public decimal Discount3
+        {
+            get { return _discount3; }
+            set
+            {
+                _discount3 = value; RaisePropertyChanged("Discount3");
+                RaisePropertyChanged("LPPrice");
+                RaisePropertyChanged("LPriceUpd");
+                RaisePropertyChanged("LReplCost");
+                RaisePropertyChanged("LReplCostUnit");
+                RaisePropertyChanged("LReplCostUpd");
+                RaisePropertyChanged("LUPrice");
+                RaisePropertyChanged("LUPriceUnit");
+                RaisePropertyChanged("LUPriceUpd");
             }
         }
 
-        public int StockMin
+        public decimal LReplCost
         {
-            get { return _stockmin; }
-            set { _stockmin = value; RaisePropertyChanged("StockMin"); }
+            get
+            {
+                decimal retval = 0;
+                retval = LPriceBase - Math.Round(LPriceBase * Discount1 / 100, 2);
+                retval = retval - Math.Round(retval * Discount2 / 100, 2);
+                retval = retval - Math.Round(retval * Discount3 / 100, 2);
+                return retval;
+            }
         }
-        public int StockCri
+        public decimal LReplCostUnit
         {
-            get { return _stockcri; }
-            set { _stockcri = value; RaisePropertyChanged("StockCri"); }
+            get
+            {
+                decimal retval = 0;
+                retval = LPriceBase - Math.Round(LPriceBase * Discount1 / 100, 2);
+                retval = retval - Math.Round(retval * Discount2 / 100, 2);
+                retval = retval - Math.Round(retval * Discount3 / 100, 2);
+                retval = Math.Round(retval / Units, 2);
+                return retval;
+            }
         }
-        public int StockDis
-        {
-            get { return _stockdis; }
-            set { _stockdis = value; RaisePropertyChanged("StockDis"); }
-        }
-        public bool InPriceList
-        {
-            get { return _inpricelist; }
-            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
-        }
-        public bool TempLack
-        {
-            get { return _templack; }
-            set { _templack = value; RaisePropertyChanged("TempLack"); }
-        }
-        public bool AllowChg
-        {
-            get { return _allowchg; }
-            set { _allowchg = value; RaisePropertyChanged("AllowChg"); }
-        }
-        public bool AllowDev
-        {
-            get { return _allowdev; }
-            set { _allowdev = value; RaisePropertyChanged("AllowDev"); }
-        }
-        public bool QuoteReq
-        {
-            get { return _quotereq; }
-            set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
-        }
-        public string InfNote
-        {
-            get { return _infnote; }
-            set { _infnote = value; RaisePropertyChanged("InfNote"); }
-        }
-        public int InfDays
-        {
-            get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays"); }
-        }
-        public string InfUser
-        {
-            get { return _infuser; }
-            set { _infuser = value; RaisePropertyChanged("InfUser"); }
-        }
-        public DateTime InfDate
-        {
-            get { return _infdate; }
-            set { _infdate = value; RaisePropertyChanged("InfDate"); }
-        }
-        public bool LabListRel
-        {
-            get { return _lablistrel; }
-            set { _lablistrel = value; RaisePropertyChanged("LabListRel"); }
-        }
-        public bool ClipperRel
-        {
-            get { return _clipperrel; }
-            set { _clipperrel = value; RaisePropertyChanged("ClipperRel"); }
-        }
-        public bool ClipperCost
-        {
-            get { return _clippercost; }
-            set { _clippercost = value; RaisePropertyChanged("ClipperCost"); }
-        }
+        #endregion
+
+        #region Flag
         public string Flag
         {
             get
@@ -249,79 +269,93 @@ namespace EdlDRO.Compras
             }
         }
         #endregion
+    }
+    #endregion
 
-        #region Fields Similar
-        private int _dosageid;
-        private string _dosagecomp;
-        private int _munitid;
-        private string _power;
-        private bool _priceunq;
+    #region cmRLabPricesList
+    public class cmRLabPricesList : cmPLabPricesList
+    {
+        #region Fields
+        private bool _pricepubsi;
+        private bool _pricepubci;
+        private bool _pricedrosi;
+        private bool _pricedroci;
+        private bool _pricepursi;
+        private bool _pricepurci;
+        private bool _priceunisi;
+        private bool _priceunici;
+        private bool _priceunlsi;
+        private bool _priceunlci;
+        private bool _ldisc1;
+        private bool _ldisc2;
+        private bool _ldisc3;
         #endregion
 
-        #region Properties Similar
-        public int DosageID
+        #region Properties
+        public bool PricePubSI
         {
-            get { return _dosageid; }
-            set
-            {
-                _dosageid = value; RaisePropertyChanged("DosageID");
-                RaisePropertyChanged("Similar");
-            }
+            get { return _pricepubsi; }
+            set { _pricepubsi = value; RaisePropertyChanged("PricePubSI"); }
         }
-        public string DosageComp
+        public bool PricePubCI
         {
-            get { return _dosagecomp; }
-            set
-            {
-                _dosagecomp = value; RaisePropertyChanged("DosageComp");
-                RaisePropertyChanged("Similar");
-            }
+            get { return _pricepubci; }
+            set { _pricepubci = value; RaisePropertyChanged("PricePubCI"); }
         }
-        public int MUnitID
+        public bool PriceDroSI
         {
-            get { return _munitid; }
-            set
-            {
-                _munitid = value; RaisePropertyChanged("MUnitID");
-                RaisePropertyChanged("Similar");
-            }
+            get { return _pricedrosi; }
+            set { _pricedrosi = value; RaisePropertyChanged("PriceDroSI"); }
         }
-        public string Power
+        public bool PriceDroCI
         {
-            get { return _power; }
-            set
-            {
-                _power = value; RaisePropertyChanged("Power");
-                RaisePropertyChanged("Similar");
-            }
+            get { return _pricedroci; }
+            set { _pricedroci = value; RaisePropertyChanged("PriceDroCI"); }
         }
-        public bool PriceUnq
+        public bool PricePurSI
         {
-            get { return _priceunq; }
-            set
-            {
-                _priceunq = value; RaisePropertyChanged("PriceUnq");
-                RaisePropertyChanged("Similar");
-            }
+            get { return _pricepursi; }
+            set { _pricepursi = value; RaisePropertyChanged("PricePurSI"); }
         }
-
-        //este campo tiene el mismo valor en todos los productos
-        //hospitalarios o institucionales que contienen la misma
-        //droga, forma farmaceutica, potencia y medida
-        //sus costos y precios deben ser iguales salvo que la 
-        //excepcion priceunq indique lo contrario
-        public string Similar
+        public bool PricePurCI
         {
-            get
-            {
-                if (HTypeID == 1 || PriceUnq)
-                    return ProductID.ToString();
-                else
-                    return DrugID.ToString() + "*" +
-                        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
-                        MUnitID.ToString() + "*" +
-                        Power;
-            }
+            get { return _pricepurci; }
+            set { _pricepurci = value; RaisePropertyChanged("PricePurCI"); }
+        }
+        public bool PriceUniSI
+        {
+            get { return _priceunisi; }
+            set { _priceunisi = value; RaisePropertyChanged("PriceUniSI"); }
+        }
+        public bool PriceUniCI
+        {
+            get { return _priceunici; }
+            set { _priceunici = value; RaisePropertyChanged("PriceUniCI"); }
+        }
+        public bool PriceUnlSI
+        {
+            get { return _priceunlsi; }
+            set { _priceunlsi = value; RaisePropertyChanged("PriceUnlSI"); }
+        }
+        public bool PriceUnlCI
+        {
+            get { return _priceunlci; }
+            set { _priceunlci = value; RaisePropertyChanged("PriceUnlCI"); }
+        }
+        public bool LDisc1
+        {
+            get { return _ldisc1; }
+            set { _ldisc1 = value; RaisePropertyChanged("LDisc1"); }
+        }
+        public bool LDisc2
+        {
+            get { return _ldisc2; }
+            set { _ldisc2 = value; RaisePropertyChanged("LDisc2"); }
+        }
+        public bool LDisc3
+        {
+            get { return _ldisc3; }
+            set { _ldisc3 = value; RaisePropertyChanged("LDisc3"); }
         }
         #endregion
     }

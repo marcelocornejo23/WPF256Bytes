@@ -50,14 +50,14 @@ namespace DalDRO.Compras
         }
         #endregion
 
-        #region GetProducts
-        public DataTable GetProducts(int DocID, string UserLog)
+        #region GetPricesProd
+        public DataTable GetPricesProd(int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetPricesListProd]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetPricesListCtrl]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
@@ -88,15 +88,15 @@ namespace DalDRO.Compras
         }
         #endregion
 
-        #region UpdProducts
-        public int UpdProducts(string XmlPath, string XmlEntity,
+        #region UpdPricesProd
+        public int UpdPricesProd(string XmlPath, string XmlEntity,
             string XmlPathProducts, string UserLog)
         {
             int Flag = -1;
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspUpdPricesListProd]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspUpdPricesListCtrl]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
