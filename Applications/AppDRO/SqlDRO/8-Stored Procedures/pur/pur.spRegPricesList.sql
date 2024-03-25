@@ -1,4 +1,35 @@
-﻿Create Or Alter Procedure [pur].[uspGetPricesListProd]
+﻿Create Or Alter Procedure [pur].[uspGetPricesListCtrl] 
+(
+	@DocID int,@LaboratoryID int,
+	@StdID char(1),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.DocDate,a.StdID,a.LaboratoryID,a.LListID,a.ListNum,
+			LaboratoryName=ISNULL(b.Name,''),LListName=ISNULL(c.Name,'')
+			From [pur].[LabPricesList] a
+			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+			Left Outer Join [pur].[LabPriceList] c On a.LListID=c.LListID
+			Where (a.DocID=@DocID or @DocID=0)
+				and (a.LaboratoryID=@LaboratoryID or @LaboratoryID=0)
+				and a.StdID=@StdID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+Create Or Alter Procedure [pur].[uspGetPricesListProd]
 (
 	@DocID int, @UserLog varchar(20)
 )

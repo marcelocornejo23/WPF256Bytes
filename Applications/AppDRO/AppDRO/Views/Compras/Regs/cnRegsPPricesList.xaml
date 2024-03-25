@@ -34,7 +34,7 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
-                valBinding="true" cntMargin="0,0,0,0"
+                valBinding="True" cntMargin="0,0,0,0"
                 valWidth="200" lblWidth="70" 
                 Style="{DynamicResource alfLaboratoryStyle}"/>
             <cc:ccLblDatePicker Grid.Column="1" x:Name="DocDate" 
@@ -44,42 +44,56 @@
                 valBinding="True" cntMargin="0,0,0,0" 
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccLblTextBox Grid.Column="2" x:Name="ListNum" 
-                Key="Nº:" lblWidth="20" valWidth="100"
+                Key="Nº:" lblWidth="20" valWidth="75"
                 cntTabOrder="4" valBinding="True"
                 cntMargin="0,0,0,0" cntIsReadOnly="False"
                 Style="{DynamicResource LbvTextBoxStyle}"/>
             <cc:ccLblTextBox Grid.Column="3" x:Name="Disc1" 
                 Key="Descuentos:" 
-                lblWidth="100" valWidth="40"   
+                lblWidth="70" valWidth="40"   
                 valBinding="True" cntMargin="0,0,0,0"             
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
             <cc:ccLblTextBox Grid.Column="3" x:Name="Disc2" 
                 Key=" + "  lblWidth="20" valWidth="40"  
-                valBinding="True" cntMargin="140,0,0,0"     
+                valBinding="True" cntMargin="115,0,0,0"     
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
             <cc:ccLblTextBox Grid.Column="3" x:Name="Disc3" 
                 Key=" + "  lblWidth="20" valWidth="40"  
-                valBinding="True" cntMargin="200,0,0,0"     
+                valBinding="True" cntMargin="175,0,0,0"     
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Column="4" x:Name="DocID" 
+
+            <cc:ccButton  Grid.Column="4" x:Name="btnApply"  
+                Content="DTOS" Height="22"
+                Width="50" Margin="10,-3,0,0"
+                Click="btnApply_Click"            
+                Style="{DynamicResource ButtonStyle}"/>
+
+            <cc:ccLblTextBox Grid.Column="5" x:Name="DocID" 
                 Key="ID:" cntIsGridQuery="False" 
                 cntTabOrder="1" valBinding="True" 
                 cntMargin="200,0,0,0" lblWidth="25" 
                 Style="{DynamicResource genDocIDStyle}"/>
 
-            <erp:ccCboStdDoc Grid.Column="5" x:Name="StdID" 
+            <erp:ccCboStdDoc Grid.Column="6" x:Name="StdID" 
                 Key="Estado:" valBinding="True"
                 lblWidth="40" valWidth="100"
                 cntMargin="20,0,0,0"
                 cboSelectedValuePath="IdStr"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
 
-            <cc:ccButton  Grid.Column="6" x:Name="btnSearch"  
+            <cc:ccButton  Grid.Column="7" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
                 Width="70" Margin="10,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>            
         </Grid>
+
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Formula" 
+            Key="Formula:" lblWidth="70" 
+            valBinding="True" cntIsEnabled="False"
+            valWidth="1320" txtHeight="20"      
+            cntMargin="0,0,0,0" cntIsReadOnly="True"
+            Style="{DynamicResource genNoteStyle}"/>
 
         <Grid Grid.Row="4" Margin="5,5,5,5">
             <Grid.RowDefinitions>

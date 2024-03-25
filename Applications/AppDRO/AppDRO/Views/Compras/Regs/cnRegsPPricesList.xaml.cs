@@ -26,6 +26,8 @@ namespace AppDRO
         private double pgbWidth = 0;
         List<EdlDRO.Compras.cmPLabPricesList> oCollection = new List<EdlDRO.Compras.cmPLabPricesList>();
         EdlDRO.Compras.cmRegPricesList objReg;
+        private List<EdlDRO.Compras.dgPricesListProduct> oColProds = new List<EdlDRO.Compras.dgPricesListProduct>();
+        private bool ApplyDtos = false;
         public cnRegsPPricesList()
         {
             _oEntContext = new EdlDRO.Compras.cmRegPricesList();
@@ -66,12 +68,40 @@ namespace AppDRO
                 //    ucr.btnEnabled(false, false);
                 //}
                 LaboratoryID.IsEnabled = true;
+                btnApply.IsEnabled = false;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region btnApply
+        private void btnApply_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA APLICAR LOS DESCUENTOS") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
+                {
+                    if (!ApplyDtos)
+                    {
+                        item.Discount1 = objReg.Disc1;
+                        item.Discount2 = objReg.Disc2;
+                        item.Discount3 = objReg.Disc3;
+                    }
+                    else
+                    {
+                        foreach (EdlDRO.Compras.dgPricesListProduct itep in oColProds.Where(x => x.Index == item.Index).ToList())
+                        {
+                            item.Discount1 = itep.Discount1;
+                            item.Discount2 = itep.Discount2;
+                            item.Discount3 = itep.Discount3;
+                        }
+                    }
+                }
             }
         }
         #endregion
@@ -100,7 +130,7 @@ namespace AppDRO
                     }
                     else
                     {
-                        QueryClose(0);   
+                        QueryClose(0);
                     }
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
@@ -109,10 +139,13 @@ namespace AppDRO
                         ucr.btnEnabled(true, true);
                     }
                     LaboratoryID.IsEnabled = false;
+                    btnApply.IsEnabled = true;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     if (objReg.Products.Count > 0)
                     {
+                        oColProds.Clear();
+                        oColProds.AddRange(objReg.Products);
                         dtgParent.SelectedIndex = 0;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();
@@ -151,7 +184,16 @@ namespace AppDRO
         {
             objReg.DocID = oCollection[Item].DocID;
             objReg.StdID = oCollection[Item].StdID;
+            objReg.DocDate = oCollection[Item].DocDate;
             objReg.LaboratoryID = oCollection[Item].LaboratoryID;
+            objReg.LaboratoryName = oCollection[Item].LaboratoryName;
+            objReg.ListNum = oCollection[Item].ListNum;
+            objReg.LListName = oCollection[Item].LListName;
+            objReg.LListNote = oCollection[Item].LListNote;
+            objReg.Disc1 = oCollection[Item].Disc1;
+            objReg.Disc2 = oCollection[Item].Disc2;
+            objReg.Disc3 = oCollection[Item].Disc3;
+            LaboratoryID.UpdList(objReg.LaboratoryID);
             Edl256.InpcHelper.CopyObject(oCollection[Item], _oEntContext);
             BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
             try
@@ -164,5 +206,9 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }

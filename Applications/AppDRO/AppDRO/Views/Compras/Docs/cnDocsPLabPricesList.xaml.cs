@@ -182,7 +182,9 @@ namespace AppDRO
                             #endregion
 
                             #region Note
-                            oBrl.GetLabPricesListPNote(objDoc.LaboratoryID, objDoc.LListID, objDoc.Products, Wpf256.bcApplication._UserLog);
+                            //LO ANULE EL 25/03/24////
+                            //oBrl.GetLabPricesListPNote(objDoc.LaboratoryID, objDoc.LListID, objDoc.Products, Wpf256.bcApplication._UserLog);
+                            /////////////////////////
                             #endregion
                         }
                     }
@@ -259,7 +261,7 @@ namespace AppDRO
                     int ColNro = Cols.Where(x => x.ColID == ColID).Select(x => x.ColNro).First();
                     int ColWid = ColsDefs.Where(x => x.ColID == ColID).Select(x => x.ColWid).First();
                     item.Width = ColWid;
-                    if (ColNro != 0 || Header == "dis" || Header == "observaciones")
+                    if (ColNro != 0 || Header == "observaciones")
                     {
                         item.Visibility = Visibility.Visible;
                         if (!Header.Contains("datos varios"))

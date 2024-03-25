@@ -117,7 +117,7 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="LListNote" 
             Key="Observacion Lista:" valBinding="True" 
             valWidth="1300" txtHeight="20"      
-            cntMargin="0,0,0,0" cntIsReadOnly="True"            
+            cntMargin="0,0,0,0" cntIsReadOnly="True"
             Style="{DynamicResource genNoteStyle}"/>
 
         <Grid Grid.Row="2" Margin="0,5,0,5">

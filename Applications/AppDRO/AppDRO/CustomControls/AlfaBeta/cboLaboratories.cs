@@ -63,6 +63,42 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region UpdList
+        public override void UpdList(int EntityID)
+        {
+            BrlDRO.AlfaBeta.brLaboratories oBrl = new BrlDRO.AlfaBeta.brLaboratories();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val.SearchText = EntityID.ToString();
+                    val.SearchByID = true;
+                    val._oItems.Clear();
+                    List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    val._oItems.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    {
+                        IdInt = y.LaboratoryID,
+                        Name = y.Name.ToString(),
+                        Active = y.Active,
+                    }).ToList());
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                    val.UpdList();
+                    val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
     }
 
     public class dgCboLaboratories : Wpf256.CustomControls.dgComboBox

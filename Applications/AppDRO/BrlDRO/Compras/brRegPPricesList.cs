@@ -17,22 +17,9 @@ namespace BrlDRO.Compras
             try
             {
                 oCollection.Clear();
-                string Condition = "StdID='" + objReg.StdID +"'";
-                if (objReg.DocID != 0)
-                {
-                    if (String.IsNullOrEmpty(Condition))
-                        Condition += " and ";
-                    Condition = "DocID=" + objReg.DocID.ToString().Trim();
-                }
-                if (objReg.LaboratoryID != 0)
-                {
-                    if (String.IsNullOrEmpty(Condition))
-                        Condition += " and ";
-                    Condition = "LaboratoryID=" + objReg.LaboratoryID.ToString().Trim();
-                }
                 List<EdlDRO.Compras.cmPLabPricesList> oEntities = new List<EdlDRO.Compras.cmPLabPricesList>();
-                DalDRO.daPLabPricesList oDal = new DalDRO.daPLabPricesList();
-                DataTable dt = oDal.GetData(Condition, UserLog);
+                DalDRO.Compras.daRegPricesList oDal = new DalDRO.Compras.daRegPricesList();
+                DataTable dt = oDal.GetPricesList(objReg.DocID, objReg.LaboratoryID, objReg.StdID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.cmPLabPricesList oEntity = new EdlDRO.Compras.cmPLabPricesList();
