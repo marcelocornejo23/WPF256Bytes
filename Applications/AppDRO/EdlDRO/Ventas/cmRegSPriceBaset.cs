@@ -688,6 +688,7 @@ namespace EdlDRO.Ventas
                     ited.UPrice = item.L1UPrice;
                     ited.Disc1 = item.L1Disc1;
                     ited.Disc2 = item.L1Disc2;
+                    ited.SaleType = item.SaleType;
                 }
             }
         }

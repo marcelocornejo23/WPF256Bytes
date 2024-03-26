@@ -626,8 +626,11 @@
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding SaleType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                    Style="{DynamicResource dgTemplateTextBoxAlignToCenterStyle}"/>
+                                <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="SaleType" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                    </TextBox.Text>
+                                </cc:dgTextBox>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
