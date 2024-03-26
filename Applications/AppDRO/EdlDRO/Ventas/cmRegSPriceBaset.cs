@@ -167,6 +167,7 @@ namespace EdlDRO.Ventas
         public bool UpdReplCost { get; set; }
         public DateTime InfDate { get; set; }
         public string InfNote { get; set; }
+        public string SaleType { get; set; }
         #endregion
 
         #region Lista
@@ -207,6 +208,7 @@ namespace EdlDRO.Ventas
         private bool _upduprice;
         private string _infnote;
         private bool _updreplcost;
+        private string _saletype;
         #endregion
 
         #region Fields Similar
@@ -330,7 +332,6 @@ namespace EdlDRO.Ventas
             {
                 _htypeid = value;
                 RaisePropertyChanged("HTypeID");
-                RaisePropertyChanged("SaleType");
                 RaisePropertyChanged("Similar");
             }
         }
@@ -409,26 +410,8 @@ namespace EdlDRO.Ventas
         }
         public string SaleType
         {
-            get
-            {
-                string RetVal = "";
-                switch (_htypeid)
-                {
-                    case 1:
-                        RetVal = "E";
-                        break;
-                    case 2:
-                        RetVal = "H";
-                        break;
-                    case 3:
-                        RetVal = "I";
-                        break;
-                    case 4:
-                        RetVal = "F";
-                        break;
-                }
-                return RetVal;
-            }
+            get { return _saletype; }
+            set { _saletype = value; RaisePropertyChanged("SaleType"); }
         }
         public int Units
         {
@@ -664,6 +647,7 @@ namespace EdlDRO.Ventas
                         UpdUPrice=y.First().UpdUPrice,
                         InfDate = y.First().InfDate,
                         InfNote = y.First().InfNote,    
+                        SaleType = y.First().SaleType,  
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());

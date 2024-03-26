@@ -60,7 +60,7 @@ Begin
 			a.IvaTasaID,a.IvaTasa,a.wsAfipFElect,a.SirTasa,
 			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 			a.DaysTol,a.PercExp,a.ValDateMin,a.ValDateMax,
-			a.StopFacturas,a.DaysBud,a.PAdjPrec,
+			a.StopFacturas,a.DaysBud,a.PAdjPrec,a.PerVarPrice,
 			a.DiscDrog,a.DaysUpdCostTroq,a.DaysUpdCostHosp,
 			a.AccDeuID,AccDeuName=isnull(f.Name,''),
 			a.AccAcrID,AccAcrName=isnull(g.Name,''),
@@ -120,7 +120,7 @@ Begin
 					SirTasa=x.SirTasa,AccCrgID=x.AccCrgID,
 					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
 					BExpIdcID=x.BExpIdcID,PAdjPrec=x.PAdjPrec,
-					DiscDrog=x.DiscDrog,
+					DiscDrog=x.DiscDrog,PerVarPrice=x.PerVarPrice,
 					DaysUpdCostTroq=x.DaysUpdCostTroq,
 					DaysUpdCostHosp=x.DaysUpdCostHosp,
 					DaysTol=x.DaysTol,PercExp=x.PercExp,
@@ -139,6 +139,7 @@ Begin
 						DaysTol int,PercExp smallmoney,
 						ValDateMin datetime,ValDateMax datetime,
 						StopFacturas bit,DaysBud int,
+						PerVarPrice int,
 						PAdjPrec smallmoney,DiscDrog smallmoney,
 						DaysUpdCostTroq int,DaysUpdCostHosp int) x
 			Exec sp_xml_removedocument @iDoc

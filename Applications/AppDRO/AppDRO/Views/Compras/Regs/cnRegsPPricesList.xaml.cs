@@ -73,6 +73,8 @@ namespace AppDRO
                 btnApplyPro.IsEnabled = false;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
+                ApplyDtoLab = false;
+                ApplyDtoPro = false;
             }
             catch (Exception exCmd)
             {
@@ -197,6 +199,16 @@ namespace AppDRO
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
+        }
+        #endregion
+
+        #region ValidBeginProcess
+        public override string ValidBeginProcess()
+        {
+            string RetVal = "";
+            if (!ApplyDtoLab || !ApplyDtoPro)
+                RetVal = "*NO SE APLICARON LOS DESCUENTOS";
+            return RetVal;
         }
         #endregion
 

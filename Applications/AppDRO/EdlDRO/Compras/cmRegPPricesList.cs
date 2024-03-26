@@ -10,13 +10,10 @@ namespace EdlDRO.Compras
     public class dgPricesListProduct : EdlDRO.dgProductDetail
     {
         #region Fields
-        private DateTime _docdate;
         private string _labproduct;
         private string _labdetail;
         public decimal _pricebase;
-        private int _alfabetaid;
         public decimal _pprice;
-        public DateTime _ppricedate;
         private bool _upduprice;
         private decimal _uprice;
         private DateTime _upricedate;
@@ -24,13 +21,11 @@ namespace EdlDRO.Compras
         private int _upriceupdid;
         private string _upricetype;
         private decimal _replcost;
-        private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
         private string _replcostupdtype;
         private decimal _padjcost;
         private decimal _padjprec;
-        private bool _preciopub;
         private bool _ivaexento;
         private decimal _discount1;
         private decimal _discount2;
@@ -38,11 +33,7 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Properties
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
-        }
+
         public string LabProduct
         {
             get { return _labproduct; }
@@ -53,20 +44,10 @@ namespace EdlDRO.Compras
             get { return _labdetail; }
             set { _labdetail = value; RaisePropertyChanged("LabDetail"); }
         }
-        public int AlfaBetaID
-        {
-            get { return _alfabetaid; }
-            set { _alfabetaid = value; RaisePropertyChanged("AlfaBetaID"); }
-        }
         public decimal PPrice
         {
             get { return _pprice; }
             set { _pprice = value; RaisePropertyChanged("PPrice"); }
-        }
-        public DateTime PPriceDate
-        {
-            get { return _ppricedate; }
-            set { _ppricedate = value; RaisePropertyChanged("PPriceDate"); }
         }
         public bool UpdUPrice
         {
@@ -103,11 +84,6 @@ namespace EdlDRO.Compras
             get { return _replcost; }
             set { _replcost = value; RaisePropertyChanged("ReplCost"); }
         }
-        public DateTime ReplCostDate
-        {
-            get { return _replcostdate; }
-            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
-        }
         public string ReplCostUser
         {
             get { return _replcostuser; }
@@ -133,11 +109,6 @@ namespace EdlDRO.Compras
             get { return _padjprec; }
             set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
         }
-        public bool PrecioPub
-        {
-            get { return _preciopub; }
-            set { _preciopub = value; RaisePropertyChanged("PrecioPub"); }
-        }
         public bool IvaExento
         {
             get { return _ivaexento; }
@@ -161,10 +132,76 @@ namespace EdlDRO.Compras
         #endregion
 
         #region LPrice
+        private DateTime _docdate;
+        private int _alfabetaid;
+        public DateTime _ppricedate;
+        private bool _preciopub;
+        private DateTime _replcostdate;
         private decimal _lpricebase;
         private decimal _ldisc1;
         private decimal _ldisc2;
         private decimal _ldisc3;
+        private decimal _pervarprice;
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set
+            {
+                _docdate = value; RaisePropertyChanged("DocDate");
+                RaisePropertyChanged("UpdPPrice");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int AlfaBetaID
+        {
+            get { return _alfabetaid; }
+            set
+            {
+                _alfabetaid = value; RaisePropertyChanged("AlfaBetaID");
+                RaisePropertyChanged("UpdPPrice");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public DateTime PPriceDate
+        {
+            get { return _ppricedate; }
+            set
+            {
+                _ppricedate = value; RaisePropertyChanged("PPriceDate");
+                RaisePropertyChanged("UpdPPrice");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public bool PrecioPub
+        {
+            get { return _preciopub; }
+            set
+            {
+                _preciopub = value; RaisePropertyChanged("PrecioPub");
+                RaisePropertyChanged("UpdPPrice");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public DateTime ReplCostDate
+        {
+            get { return _replcostdate; }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerReplCost");
+            }
+        }
         public decimal LPriceBase
         {
             get { return _lpricebase; }
@@ -179,6 +216,11 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LUPrice");
                 RaisePropertyChanged("LUPriceUnit");
                 RaisePropertyChanged("LUPriceUpd");
+                RaisePropertyChanged("UpdPPrice");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
             }
         }
         public decimal LDisc1
@@ -195,6 +237,10 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LUPrice");
                 RaisePropertyChanged("LUPriceUnit");
                 RaisePropertyChanged("LUPriceUpd");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
             }
         }
         public decimal LDisc2
@@ -211,6 +257,10 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LUPrice");
                 RaisePropertyChanged("LUPriceUnit");
                 RaisePropertyChanged("LUPriceUpd");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
             }
         }
         public decimal LDisc3
@@ -227,6 +277,22 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LUPrice");
                 RaisePropertyChanged("LUPriceUnit");
                 RaisePropertyChanged("LUPriceUpd");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("PerPPrice");
+                RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("Flag");
+            }
+        }
+
+        public decimal PerVarPrice
+        {
+            get { return _pervarprice; }
+            set
+            {
+                _pervarprice = value; RaisePropertyChanged("PerVarPrice");
+                RaisePropertyChanged("UpdPPrice");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("Flag");
             }
         }
 
@@ -253,6 +319,61 @@ namespace EdlDRO.Compras
                 return retval;
             }
         }
+
+        public decimal PerPPrice
+        {
+            get
+            {
+                decimal retval = 0;
+                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate & PPrice>0)
+                {
+                    retval = (LPriceBase * 100 / PPrice) - 100;
+                }
+                return retval;
+            }
+        }
+
+        public bool UpdPPrice
+        {
+            get
+            {
+                bool retval = false;
+                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
+                {
+                    decimal PerVar = PPrice == 0 ? 0 : (LPriceBase * 100 / PPrice) - 100;
+                    PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
+                    retval = PerVar > PerVarPrice ? false : true;
+                }
+                return retval;
+            }
+        }
+
+        public decimal PerReplCost
+        {
+            get
+            {
+                decimal retval = 0;
+                if ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate) & ReplCost > 0)
+                {
+                    retval = (LReplCost * 100 / ReplCost) - 100;
+                }
+                return retval;
+            }
+        }
+        public bool UpdReplCost
+        {
+            get
+            {
+                bool retval = false;
+                if ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate))
+                {
+                    decimal PerVar = ReplCost == 0 ? 0 : (LReplCost * 100 / ReplCost) - 100;
+                    PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
+                    retval = PerVar > PerVarPrice ? false : true;
+                }
+                return retval;
+            }
+        }
         #endregion
 
         #region Flag
@@ -261,18 +382,22 @@ namespace EdlDRO.Compras
             get
             {
                 string retval = "";
-                //if (Item != 0)
-                //{
-                //    if (ProductID == 0)
-                //        retval = "red";
-                //    else
-                //    {
-                //        if (LabProdID == 0)
-                //        {
-                //            retval = "green";
-                //        }
-                //    }
-                //}
+                decimal PerVar = 0;
+                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
+                {
+                    PerVar = (LPriceBase * 100 / PPrice) - 100;
+                    PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
+                    retval = PerVar > PerVarPrice ? "red" : "";
+                }
+                if(string.IsNullOrEmpty(retval))
+                {
+                    if ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate))
+                    {
+                        PerVar = (ReplCost * 100 / LReplCost) - 100;
+                        PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
+                        retval = PerVar > PerVarPrice ? "red" : "";
+                    }
+                }
                 return retval;
             }
         }
@@ -308,6 +433,7 @@ namespace EdlDRO.Compras
         private bool _ldisc2;
         private bool _ldisc3;
         private bool _preciopub;
+        private decimal _pervarprice;
         #endregion
 
         #region Properties
@@ -324,14 +450,18 @@ namespace EdlDRO.Compras
         public bool PriceDroSI
         {
             get { return _pricedrosi; }
-            set { _pricedrosi = value; RaisePropertyChanged("PriceDroSI");
+            set
+            {
+                _pricedrosi = value; RaisePropertyChanged("PriceDroSI");
                 RaisePropertyChanged("PrecioPub");
             }
         }
         public bool PriceDroCI
         {
             get { return _pricedroci; }
-            set { _pricedroci = value; RaisePropertyChanged("PriceDroCI");
+            set
+            {
+                _pricedroci = value; RaisePropertyChanged("PriceDroCI");
                 RaisePropertyChanged("PrecioPub");
             }
         }
@@ -386,6 +516,11 @@ namespace EdlDRO.Compras
         {
             get { return PricePubSI || PricePubCI ? true : false; }
             set { _preciopub = value; RaisePropertyChanged("PrecioPub"); }
+        }
+        public decimal PerVarPrice
+        {
+            get { return _pervarprice; }
+            set { _pervarprice = value; RaisePropertyChanged("PerVarPrice"); }
         }
         #endregion
     }

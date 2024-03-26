@@ -52,7 +52,7 @@ Select a.DocID,a.DocDate,a.ListNum,a.LastRecord,a.StdID,
 	a.LaboratoryID,a.LaboratoryName,
 	a.PTypeName,a.LTypeName,a.PListName,a.Note,
 	a.Disc1,a.Disc2,a.Disc3,
-	b.IvaTasa,b.DiscDrog,
+	b.IvaTasa,b.DiscDrog,b.PerVarPrice,
 	PricePubCI=case when l0.ColID is null then 0 else 1 end,
 	PricePubSI=case when l1.ColID is null then 0 else 1 end,
 	PriceDroCI=case when l2.ColID is null then 0 else 1 end,
@@ -101,7 +101,7 @@ GO
 Create or Alter View [pur].[vLabPricesListProducts]
 As
 Select a.DocID,b.DocDate,a.ProductID,a.LabProduct,a.LabDetail,
-	b.PricePubCI,b.PricePubSi,
+	b.PricePubCI,b.PricePubSi,b.PerVarPrice,
 	LPriceBase=case 
 		when b.PricePubCI=1 then round(a.PricePubCI,2)
 		when b.PricePubSI=1 then round(a.PricePubSI+(a.PricePubSI*b.IvaTasa/100),2)

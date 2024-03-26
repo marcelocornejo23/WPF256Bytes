@@ -108,9 +108,17 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="Formula" 
             Key="Formula:" lblWidth="70" 
             valBinding="True" cntIsEnabled="False"
-            valWidth="1180" txtHeight="20"      
+            valWidth="1040" txtHeight="20"      
             cntMargin="0,0,0,0" cntIsReadOnly="True"
             Style="{DynamicResource genNoteStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="PerVarPrice" 
+            Key="% Variacion:" lblWidth="60" 
+            valBinding="True" valWidth="40"
+            cntMargin="1145,0,0,0" 
+            cntIsEnabled="False" txtMaxLength="4"
+            txtStringFormatEnabled="0;0;#"
+            txtStringFormatDisabled="0;0;#"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="PrecioPub" 
             Key="Act.Precio Publico:" lblWidth="100"
             valBinding="True" cntMargin="1270,0,0,0"
@@ -124,7 +132,7 @@
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1375" Height="560" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
-                HorizontalScrollBarVisibility="Auto" FrozenColumnCount="7"
+                HorizontalScrollBarVisibility="Auto" 
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
@@ -206,7 +214,7 @@
                     </cc:dgTemplateColumn>
 
                     <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="True"
-                     Binding="{Binding UpdPPrice, UpdateSourceTrigger=PropertyChanged}"/>
+                     Binding="{Binding UpdPPrice, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
 
                     <cc:dgTemplateColumn Header="PRECIO" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
@@ -269,10 +277,24 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="True"
-                     Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}"/>
+                     Binding="{Binding UpdReplCost, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
                         Header="E" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>                    
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    <cc:dgTemplateColumn Header="%PUB" Width="60">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding PerPPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="%COS" Width="60">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding PerReplCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>

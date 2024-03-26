@@ -610,9 +610,29 @@
                     <DataGridTextColumn Binding="{Binding DrugName}" 
                         Header="DROGA" Width="176" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding SaleType}" 
+                    <!--<DataGridTextColumn Binding="{Binding SaleType}" 
                         Header="T" Width="20" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>-->
+
+                    <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding SaleType}" 
+                                    HorizontalAlignment="Center" Width="20"
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"
+                                    Background="LightGray"
+                                    Foreground="Black"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding SaleType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                    Style="{DynamicResource dgTemplateTextBoxAlignToCenterStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+
+
                     <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

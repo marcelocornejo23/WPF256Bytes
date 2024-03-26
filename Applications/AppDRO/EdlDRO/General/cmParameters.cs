@@ -263,6 +263,12 @@ namespace EdlDRO
             get { return _daysupdcosthosp; }
             set { _daysupdcosthosp = value; RaisePropertyChanged("DaysUpdCostHosp"); }
         }
+        private decimal _pervarprice;
+        public decimal PerVarPrice
+        {
+            get { return _pervarprice; }
+            set { _pervarprice = value; RaisePropertyChanged("PerVarPrice"); }
+        }
         #endregion
     }
     #endregion

@@ -243,6 +243,21 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
+				Set HTypeID=z.HTypeID
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,
+					HTypeID=case when upper(SaleType)='E' then 1
+						when upper(SaleType)='H' then 2
+						when upper(SaleType)='I' then 3
+						when upper(SaleType)='F' then 4
+						when upper(SaleType)='X' then 5 else 0 end
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,SaleType char(1)) x
+					Group By x.ProductID,x.SaleType) z
+				Where y.ProductID=z.ProductID 
+					and z.HTypeID>0
+					and y.HTypeID<>Z.HTypeID 
+			Update [pro].[Products]
 				Set UPrice=z.UPrice,PAdjPrec=z.PAdjPrec
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,UPrice=x.UPrice,PAdjPrec=x.PAdjPrec

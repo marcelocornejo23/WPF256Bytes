@@ -550,6 +550,9 @@ namespace EdlDRO
                     case 4:
                         RetVal = "F";
                         break;
+                    case 5:
+                        RetVal = "X";
+                        break;
                 }
                 return RetVal;
             }
@@ -1673,6 +1676,9 @@ namespace EdlDRO
                         break;
                     case 4:
                         RetVal = "F";
+                        break;
+                    case 5:
+                        RetVal = "X";
                         break;
                 }
                 return RetVal;

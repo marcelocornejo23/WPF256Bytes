@@ -501,6 +501,9 @@ namespace EdlDRO
                     case 4:
                         RetVal = "F";
                         break;
+                    case 5:
+                        RetVal = "X";
+                        break;
                 }
                 return RetVal;
             }

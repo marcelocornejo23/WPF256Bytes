@@ -87,4 +87,6 @@ Alter Table dbo.Parameters
 	Add [DaysUpdCostTroq] [int] NOT NULL DEFAULT (0)
 Alter Table dbo.Parameters
 	Add [DaysUpdCostHosp] [int] NOT NULL DEFAULT (0)
+Alter Table dbo.Parameters
+	Add [PerVarPrice] [int] NOT NULL DEFAULT (0)
 GO

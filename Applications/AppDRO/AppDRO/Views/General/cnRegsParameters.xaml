@@ -40,6 +40,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -130,7 +131,7 @@
         <cc:ccLblTextBox Grid.Row="23" x:Name="DiscDrog" 
             Key="Descto.Drogueria:" lblWidth="100"
             valBinding="True" valWidth="45"
-            Style="{DynamicResource genPrice2DecStyle}"/>        
+            Style="{DynamicResource genPrice2DecStyle}"/>   
         <cc:ccLblTextBox Grid.Row="24" x:Name="DaysUpdCostTroq" 
             Key="Act.Costos Troq/Hosp (Dias):" lblWidth="200"
             valBinding="True" valWidth="30" txtMaxLength="3"
@@ -141,6 +142,11 @@
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="25" x:Name="PerVarPrice" 
+            Key="% Variacion Precios:" lblWidth="110"
+            valBinding="True" valWidth="40" txtMaxLength="4"
+            txtStringFormatEnabled="####" txtStringFormatDisabled="####;;####"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
     </Grid>
 </ui:cnRegs>
   
