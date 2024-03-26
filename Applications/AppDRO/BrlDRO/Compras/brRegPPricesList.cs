@@ -97,7 +97,7 @@ namespace BrlDRO.Compras
                     oEntity.ReplCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
                     oEntity.ReplCostUser = dr["ReplCostUser"].ToString().Trim();
                     oEntity.ReplCostUpdID = Bdl256.fnHelper.ConvertToInt32(dr["ReplCostUpdID"]);
-                    oEntity.ReplCostType = dr["ReplCostType"].ToString().Trim();
+                    oEntity.ReplCostUpdType = dr["ReplCostUpdType"].ToString().Trim();
                     oEntity.PAdjCost = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjCost"]);
                     oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                     oEntity.LPriceBase = Bdl256.fnHelper.ConvertToDecimal(dr["LPriceBase"]);
@@ -117,8 +117,8 @@ namespace BrlDRO.Compras
         }
         #endregion
 
-        #region UpdPricesProd
-        public string UpdPricesProd(Edl256.cmBaseINPC oEntity, string UserLog)
+        #region UpdPricesList
+        public string UpdPricesList(Edl256.cmBaseINPC oEntity, string UserLog)
         {
             DalDRO.Compras.daRegPricesList oDal = new DalDRO.Compras.daRegPricesList();
             int RetVal = 0;
@@ -128,7 +128,7 @@ namespace BrlDRO.Compras
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathProducts = XmlPath + "/Products/dgPricesListProduct";
-                RetVal = oDal.UpdPricesProd(XmlPath, XmlEntity, XmlPathProducts, UserLog);
+                RetVal = oDal.UpdPricesList(XmlPath, XmlEntity, XmlPathProducts, UserLog);
             }
             catch (Exception ex)
             {

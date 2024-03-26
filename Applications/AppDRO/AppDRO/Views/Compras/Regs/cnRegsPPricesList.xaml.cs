@@ -88,17 +88,17 @@ namespace AppDRO
                 {
                     if (!ApplyDtos)
                     {
-                        item.Discount1 = objReg.Disc1;
-                        item.Discount2 = objReg.Disc2;
-                        item.Discount3 = objReg.Disc3;
+                        item.LDisc1 = objReg.Disc1;
+                        item.LDisc2 = objReg.Disc2;
+                        item.LDisc3 = objReg.Disc3;
                     }
                     else
                     {
                         foreach (EdlDRO.Compras.dgPricesListProduct itep in oColProds.Where(x => x.Index == item.Index).ToList())
                         {
-                            item.Discount1 = itep.Discount1;
-                            item.Discount2 = itep.Discount2;
-                            item.Discount3 = itep.Discount3;
+                            item.LDisc1 = itep.Discount1;
+                            item.LDisc2 = itep.Discount2;
+                            item.LDisc3 = itep.Discount3;
                         }
                     }
                 }
@@ -168,7 +168,7 @@ namespace AppDRO
                 pgbBegin(10);
                 pgbUpdate(5);
                 BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
-                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
+                RetVal = oBrl.UpdPricesList(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -198,7 +198,7 @@ namespace AppDRO
             BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
             try
             {
-                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+                oBrl.GetPricesProd(objReg, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {

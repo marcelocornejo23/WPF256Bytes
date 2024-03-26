@@ -57,7 +57,7 @@ namespace DalDRO.Compras
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetPricesListCtrl]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetPricesProdCtrl]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
@@ -88,8 +88,8 @@ namespace DalDRO.Compras
         }
         #endregion
 
-        #region UpdPricesProd
-        public int UpdPricesProd(string XmlPath, string XmlEntity,
+        #region UpdPricesList
+        public int UpdPricesList(string XmlPath, string XmlEntity,
             string XmlPathProducts, string UserLog)
         {
             int Flag = -1;

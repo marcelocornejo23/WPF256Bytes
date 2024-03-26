@@ -27,11 +27,14 @@ namespace EdlDRO.Compras
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
-        private string _replcosttype;
+        private string _replcostupdtype;
         private decimal _padjcost;
         private decimal _padjprec;
         private bool _preciopub;
         private bool _ivaexento;
+        private decimal _discount1;
+        private decimal _discount2;
+        private decimal _discount3;
         #endregion
 
         #region Properties
@@ -115,10 +118,10 @@ namespace EdlDRO.Compras
             get { return _replcostupdid; }
             set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
         }
-        public string ReplCostType
+        public string ReplCostUpdType
         {
-            get { return _replcosttype; }
-            set { _replcosttype = value; RaisePropertyChanged("ReplCostType"); }
+            get { return _replcostupdtype; }
+            set { _replcostupdtype = value; RaisePropertyChanged("ReplCostUpdType"); }
         }
         public decimal PAdjCost
         {
@@ -140,13 +143,28 @@ namespace EdlDRO.Compras
             get { return _ivaexento; }
             set { _ivaexento = value; RaisePropertyChanged("IvaExento"); }
         }
+        public decimal Discount1
+        {
+            get { return _discount1; }
+            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+        }
+        public decimal Discount2
+        {
+            get { return _discount2; }
+            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+        }
+        public decimal Discount3
+        {
+            get { return _discount3; }
+            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+        }
         #endregion
 
         #region LPrice
         private decimal _lpricebase;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discount3;
+        private decimal _ldisc1;
+        private decimal _ldisc2;
+        private decimal _ldisc3;
         public decimal LPriceBase
         {
             get { return _lpricebase; }
@@ -163,12 +181,12 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LUPriceUpd");
             }
         }
-        public decimal Discount1
+        public decimal LDisc1
         {
-            get { return _discount1; }
+            get { return _ldisc1; }
             set
             {
-                _discount1 = value; RaisePropertyChanged("Discount1");
+                _ldisc1 = value; RaisePropertyChanged("LDisc1");
                 RaisePropertyChanged("LPPrice");
                 RaisePropertyChanged("LPriceUpd");
                 RaisePropertyChanged("LReplCost");
@@ -179,12 +197,12 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LUPriceUpd");
             }
         }
-        public decimal Discount2
+        public decimal LDisc2
         {
-            get { return _discount2; }
+            get { return _ldisc2; }
             set
             {
-                _discount2 = value; RaisePropertyChanged("Discount2");
+                _ldisc2 = value; RaisePropertyChanged("LDisc2");
                 RaisePropertyChanged("LPPrice");
                 RaisePropertyChanged("LPriceUpd");
                 RaisePropertyChanged("LReplCost");
@@ -195,12 +213,12 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LUPriceUpd");
             }
         }
-        public decimal Discount3
+        public decimal LDisc3
         {
-            get { return _discount3; }
+            get { return _ldisc3; }
             set
             {
-                _discount3 = value; RaisePropertyChanged("Discount3");
+                _ldisc3 = value; RaisePropertyChanged("LDisc3");
                 RaisePropertyChanged("LPPrice");
                 RaisePropertyChanged("LPriceUpd");
                 RaisePropertyChanged("LReplCost");
@@ -217,9 +235,9 @@ namespace EdlDRO.Compras
             get
             {
                 decimal retval = 0;
-                retval = LPriceBase - Math.Round(LPriceBase * Discount1 / 100, 2);
-                retval = retval - Math.Round(retval * Discount2 / 100, 2);
-                retval = retval - Math.Round(retval * Discount3 / 100, 2);
+                retval = LPriceBase - Math.Round(LPriceBase * LDisc1 / 100, 2);
+                retval = retval - Math.Round(retval * LDisc2 / 100, 2);
+                retval = retval - Math.Round(retval * LDisc3 / 100, 2);
                 return retval;
             }
         }
@@ -228,9 +246,9 @@ namespace EdlDRO.Compras
             get
             {
                 decimal retval = 0;
-                retval = LPriceBase - Math.Round(LPriceBase * Discount1 / 100, 2);
-                retval = retval - Math.Round(retval * Discount2 / 100, 2);
-                retval = retval - Math.Round(retval * Discount3 / 100, 2);
+                retval = LPriceBase - Math.Round(LPriceBase * LDisc1 / 100, 2);
+                retval = retval - Math.Round(retval * LDisc2 / 100, 2);
+                retval = retval - Math.Round(retval * LDisc3 / 100, 2);
                 retval = Math.Round(retval / Units, 2);
                 return retval;
             }
@@ -362,7 +380,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region cmRegPricesList
-    public class cmRegPricesList : cmPLabPricesList
+    public class cmRegPricesList : cmRLabPricesList
     {
         public Edl256.FullObservableCollection<dgPricesListProduct> Products = new Edl256.FullObservableCollection<dgPricesListProduct>();
 
@@ -370,22 +388,6 @@ namespace EdlDRO.Compras
         public override void ResetList()
         {
             if (Products != null) Products.Clear();
-        }
-        #endregion
-
-        #region SetSimilar
-        public void SetSimilar(int ProductID, string Similar)
-        {
-            foreach (dgPricesListProduct item in Products.Where(x => x.ProductID == ProductID))
-            {
-                foreach (dgPricesListProduct itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
-                {
-                    itep.PAdjCost = item.PAdjCost;
-                    itep.Discount1 = item.Discount1;
-                    itep.Discount2 = item.Discount2;
-                    itep.Discount3 = item.Discount3;
-                }
-            }
         }
         #endregion
     }

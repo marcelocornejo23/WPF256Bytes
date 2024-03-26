@@ -35,7 +35,7 @@ End
 Return @Flag
 GO
 
-Create or Alter Procedure [pur].[uspGetPricesListCtrl] 
+Create or Alter Procedure [pur].[uspGetPricesProdCtrl] 
 (
 	@DocID int,@UserLog varchar(20)
 )
@@ -46,6 +46,8 @@ Begin
 	Begin Try
 		Select a.*
 			From [pur].[vLabPricesListProducts] a
+			Where a.DocID=@DocID
+				and a.LPriceBase>0
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -57,7 +59,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 --FALTA VER QUE VOY A GRABAR
 Create Or Alter Procedure [pur].[uspUpdPricesListCtrl]
