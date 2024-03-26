@@ -307,6 +307,7 @@ namespace EdlDRO.Compras
         private bool _ldisc1;
         private bool _ldisc2;
         private bool _ldisc3;
+        private bool _preciopub;
         #endregion
 
         #region Properties
@@ -323,12 +324,16 @@ namespace EdlDRO.Compras
         public bool PriceDroSI
         {
             get { return _pricedrosi; }
-            set { _pricedrosi = value; RaisePropertyChanged("PriceDroSI"); }
+            set { _pricedrosi = value; RaisePropertyChanged("PriceDroSI");
+                RaisePropertyChanged("PrecioPub");
+            }
         }
         public bool PriceDroCI
         {
             get { return _pricedroci; }
-            set { _pricedroci = value; RaisePropertyChanged("PriceDroCI"); }
+            set { _pricedroci = value; RaisePropertyChanged("PriceDroCI");
+                RaisePropertyChanged("PrecioPub");
+            }
         }
         public bool PricePurSI
         {
@@ -374,6 +379,13 @@ namespace EdlDRO.Compras
         {
             get { return _ldisc3; }
             set { _ldisc3 = value; RaisePropertyChanged("LDisc3"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool PrecioPub
+        {
+            get { return PricePubSI || PricePubCI ? true : false; }
+            set { _preciopub = value; RaisePropertyChanged("PrecioPub"); }
         }
         #endregion
     }

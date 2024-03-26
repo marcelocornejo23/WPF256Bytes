@@ -37,6 +37,8 @@
                 <ColumnDefinition Width="Auto"/>                
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>                
             </Grid.ColumnDefinitions>
             <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
                 valBinding="True" cntMargin="0,0,0,0"
@@ -53,38 +55,50 @@
                 cntTabOrder="4" valBinding="True"
                 cntMargin="0,0,0,0" cntIsReadOnly="False"
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Column="3" x:Name="Disc1" 
-                Key="Descuentos:" 
-                lblWidth="70" valWidth="40"   
+            <cc:ccLblTextBox Grid.Column="3" x:Name="LListName" 
+                Key="" lblWidth="0" valWidth="190"
+                cntTabOrder="4" valBinding="True"
+                cntMargin="0,0,0,0" cntIsReadOnly="False"
+                Style="{DynamicResource LbvTextBoxStyle}"/>            
+            <cc:ccLblTextBox Grid.Column="4" x:Name="Disc1" 
+                Key="Dctos:" 
+                lblWidth="50" valWidth="40"   
                 valBinding="True" cntMargin="0,0,0,0"             
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Column="3" x:Name="Disc2" 
+            <cc:ccLblTextBox Grid.Column="4" x:Name="Disc2" 
                 Key=" + "  lblWidth="20" valWidth="40"  
-                valBinding="True" cntMargin="115,0,0,0"     
+                valBinding="True" cntMargin="95,0,0,0"     
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Column="3" x:Name="Disc3" 
+            <cc:ccLblTextBox Grid.Column="4" x:Name="Disc3" 
                 Key=" + "  lblWidth="20" valWidth="40"  
-                valBinding="True" cntMargin="175,0,0,0"     
+                valBinding="True" cntMargin="155,0,0,0"     
                 Style="{DynamicResource wpfDisc2DecStyle}"/>
-            <cc:ccButton  Grid.Column="4" x:Name="btnApply"  
+            <cc:ccButton  Grid.Column="5" x:Name="btnApplyLab"  
                 Content="DTOS" Height="22"
-                Width="50" Margin="10,-3,0,0"
-                Click="btnApply_Click"            
+                Width="40" Margin="10,-3,0,0"
+                Click="btnApplyLab_Click"   
+                ToolTip="DESCUENTOS DE LABORATORIOS"
                 Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccLblTextBox Grid.Column="5" x:Name="DocID" 
+            <cc:ccLblTextBox Grid.Column="6" x:Name="DocID" 
                 Key="ID:" cntIsGridQuery="False" 
                 cntTabOrder="1" valBinding="True" 
-                cntMargin="200,0,0,0" lblWidth="25" 
+                cntMargin="0,0,0,0" lblWidth="25" 
                 txtStringFormatEnabled="0;0;#"
                 txtStringFormatDisabled="0;0;#"
                 Style="{DynamicResource genDocIDStyle}"/>
-            <erp:ccCboStdDoc Grid.Column="6" x:Name="StdID" 
+            <cc:ccButton  Grid.Column="7" x:Name="btnApplyPro"  
+                Content="DTOS" Height="22"
+                Width="40" Margin="10,-3,0,0"
+                Click="btnApplyPro_Click"          
+                ToolTip="DESCUENTOS DE PRODUCTOS"
+                Style="{DynamicResource ButtonStyle}"/>            
+            <erp:ccCboStdDoc Grid.Column="8" x:Name="StdID" 
                 Key="Estado:" valBinding="True"
                 lblWidth="40" valWidth="100"
-                cntMargin="20,0,0,0"
+                cntMargin="0,0,0,0"
                 cboSelectedValuePath="IdStr"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccButton  Grid.Column="7" x:Name="btnSearch"  
+            <cc:ccButton  Grid.Column="9" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
                 Width="70" Margin="10,-3,0,0"
                 Click="btnSearch_Click"            
@@ -94,9 +108,14 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="Formula" 
             Key="Formula:" lblWidth="70" 
             valBinding="True" cntIsEnabled="False"
-            valWidth="1320" txtHeight="20"      
+            valWidth="1180" txtHeight="20"      
             cntMargin="0,0,0,0" cntIsReadOnly="True"
             Style="{DynamicResource genNoteStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="PrecioPub" 
+            Key="Act.Precio Publico:" lblWidth="100"
+            valBinding="True" cntMargin="1270,0,0,0"
+            cntIsReadOnly="True" cntIsEnabled="False"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
 
         <Grid Grid.Row="4" Margin="5,5,5,5">
             <Grid.RowDefinitions>
@@ -112,10 +131,10 @@
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ProductName}" 
-                        Header="PRODUCTO" Width="170" IsReadOnly="True"
+                        Header="PRODUCTO" Width="210" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Detail}"
-                        Header="PRESENTACION" Width="185" IsReadOnly="True"
+                        Header="PRESENTACION" Width="202" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
@@ -124,7 +143,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-
+                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockPPriceDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>
                     <cc:dgTemplateColumn Header="PRECIO" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -160,6 +185,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
+                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockReplCostDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>                    
 
                     <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
@@ -172,8 +204,10 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                 
-                    
+
+                    <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="True"
+                     Binding="{Binding UpdPPrice, UpdateSourceTrigger=PropertyChanged}"/>
+
                     <cc:dgTemplateColumn Header="PRECIO" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -233,7 +267,12 @@
                                 <TextBlock Text="{Binding LReplCostUnit, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>     
+                    </cc:dgTemplateColumn>
+                    <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="True"
+                     Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="E" IsReadOnly="True" 
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
