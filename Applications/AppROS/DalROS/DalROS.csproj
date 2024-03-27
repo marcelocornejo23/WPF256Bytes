@@ -49,7 +49,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="daActivia.cs" />
+    <Compile Include="daRemitosElectronicas.cs" />
+    <Compile Include="daRecetasElectronicas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Ventas\daPedidosArchivos.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Testing\" />

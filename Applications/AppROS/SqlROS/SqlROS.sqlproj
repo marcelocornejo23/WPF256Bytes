@@ -74,6 +74,9 @@
     <Folder Include="z-Deploy\00-Wpf256" />
     <Folder Include="z-Deploy\01-AppWPF" />
     <Folder Include="z-Deploy\02-AppRos" />
+    <Folder Include="2-Tables\Osde" />
+    <Folder Include="9-Data\Osde" />
+    <Folder Include="8-Stored Procedures\Osde" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
@@ -86,11 +89,20 @@
     <None Include="2-Tables\09-autDatos.sql" />
     <None Include="2-Tables\91-autIPS.sql" />
     <None Include="0-Data Base\01-Scripts.sql" />
-    <None Include="8-Stored Procedures\91-soc.spGetAfiliados.sql" />
+    <None Include="8-Stored Procedures\90-soc.spGetAfiliados.sql" />
     <None Include="2-Tables\81-socRespuesta.sql" />
-    <None Include="8-Stored Procedures\92-soc.spUpdTransaction03S.sql" />
+    <None Include="8-Stored Procedures\91-soc.spUpdTransaction03S.sql" />
     <None Include="1-User Defined Types\Defaults.sql" />
     <None Include="8-Stored Procedures\01-dbo.spErrorLog.sql" />
+    <None Include="8-Stored Procedures\81-soc.spOrdenesProvision.sql" />
+    <None Include="2-Tables\82-socRemitos.sql" />
+    <None Include="8-Stored Procedures\82-soc.spRemitosOrdenes.sql" />
+    <None Include="2-Tables\83-soc.tblRecetas.sql" />
+    <None Include="2-Tables\83-soc.updRecetas.sql" />
+    <None Include="2-Tables\Osde\01-soc.tblOsde.sql" />
+    <None Include="9-Data\Osde\soc.dtOsde.sql" />
+    <None Include="2-Tables\Osde\02-soc.tbArchivosPedidosOsde.sql" />
+    <None Include="8-Stored Procedures\Osde\01-soc.spUpdArchivosPedidosOsde.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
@@ -102,5 +114,8 @@
     <None Include="z-Deploy\00-Wpf256\256ROS-08-sp.sql" />
     <None Include="z-Deploy\00-Wpf256\256ROS-09-tt.sql" />
     <None Include="z-Deploy\00-Wpf256\256ROS-10-dt.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\92-soc.spUpdTransaction02F.sql" />
   </ItemGroup>
 </Project>

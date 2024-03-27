@@ -2,16 +2,38 @@
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Administradoras' AND TABLE_SCHEMA = 'soc')
+    DROP TABLE  [soc].[Administradoras]
+GO
+
+CREATE TABLE [soc].[Administradoras](
+	[AdmID] [int] IDENTITY(1,1)  NOT NULL,
+	[Name] [varchar](50) NOT NULL,
+	[Active] [dbo].[Active] NOT NULL,
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+ CONSTRAINT [PK_soc.Administradoras] PRIMARY KEY CLUSTERED 
+(	[AdmID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'ObrasSociales' AND TABLE_SCHEMA = 'soc')
     DROP TABLE  [soc].[ObrasSociales]
 GO
 
 CREATE TABLE [soc].[ObrasSociales](
-	[OSocID] [int] IDENTITY(1,1) NOT NULL,
+	[OSocID] [int]  NOT NULL,
 	[Name] [varchar](50) NOT NULL,
-	[Description] [varchar](150) NOT NULL,
+	[Description] [varchar](250) NOT NULL,
+	[Acronym] [varchar](20) NOT NULL,
 	[Active] [dbo].[Active] NOT NULL,
 	[RNOS] [varchar](10) NOT NULL,
+	[AdmID] [int]  NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

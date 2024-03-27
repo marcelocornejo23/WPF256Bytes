@@ -14,25 +14,27 @@
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
     <PublishUrl>C:\256Bytes\Deploy\AppROS\</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
+    <Install>false</Install>
+    <InstallFrom>Unc</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
     <UpdateMode>Foreground</UpdateMode>
     <UpdateInterval>7</UpdateInterval>
     <UpdateIntervalUnits>Days</UpdateIntervalUnits>
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <InstallUrl>\\rosfar\NETLOGON\Aplicaciones\AppROS\</InstallUrl>
+    <ApplicationRevision>6</ApplicationRevision>
+    <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <SccProjectName>SAK</SccProjectName>
-    <SccLocalPath>SAK</SccLocalPath>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccProvider>SAK</SccProvider>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -55,6 +57,18 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>rojo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>55B53D28FC20D2A96C0BF1B27B74442EB90183AD</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>AppROS_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="AppWPF">
@@ -115,8 +129,41 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service.cs" />
+    <Compile Include="Views\cnProcPedidosArchOsde.xaml.cs">
+      <DependentUpon>cnProcPedidosArchOsde.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\cmRegsPedidosArchOsde.xaml.cs">
+      <DependentUpon>cmRegsPedidosArchOsde.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\cmRegsPedidosArchivos.xaml.cs">
+      <DependentUpon>cmRegsPedidosArchivos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\cmRegsRemitosElectronicas.xaml.cs">
+      <DependentUpon>cmRegsRemitosElectronicas.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\cmRegsRecetasElectronicas.xaml.cs">
+      <DependentUpon>cmRegsRecetasElectronicas.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\cnRegsPedidosFilesAnn.xaml.cs">
+      <DependentUpon>cnRegsPedidosFilesAnn.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\cnRegsPedidosFilesDev.xaml.cs">
+      <DependentUpon>cnRegsPedidosFilesDev.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\cnRegsPedidosFilesOrd.xaml.cs">
+      <DependentUpon>cnRegsPedidosFilesOrd.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\cnRegsPedidosFilesGen.xaml.cs">
+      <DependentUpon>cnRegsPedidosFilesGen.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\cnRegsPedidosFilesMar.xaml.cs">
+      <DependentUpon>cnRegsPedidosFilesMar.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Testing\ucTesting0.xaml.cs">
       <DependentUpon>ucTesting0.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Testing\ucTesting1.xaml.cs">
+      <DependentUpon>ucTesting1.xaml</DependentUpon>
     </Compile>
     <Compile Include="Web References\ar.com.activiaweb.wsconectado\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -135,7 +182,51 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\cnProcPedidosArchOsde.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\cmRegsPedidosArchOsde.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\cmRegsPedidosArchivos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\cmRegsRemitosElectronicas.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\cmRegsRecetasElectronicas.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Ventas\cnRegsPedidosFilesAnn.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\cnRegsPedidosFilesDev.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\cnRegsPedidosFilesOrd.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\cnRegsPedidosFilesGen.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\cnRegsPedidosFilesMar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\Testing\ucTesting0.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Testing\ucTesting1.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -158,6 +249,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="AppROS_TemporaryKey.pfx" />
     <None Include="Connected Services\srvActivia\WSActiviaC.wsdl" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -184,7 +276,7 @@
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
       <Visible>False</Visible>
-      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 y x64%29</ProductName>
       <Install>true</Install>
     </BootstrapperPackage>
     <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">

@@ -5,5 +5,8 @@
     <Setting Name="BrlROS_ar_com_activiaweb_wsconectado_WSActiviaC" Type="(Web Service URL)" Scope="Application">
       <Value Profile="(Default)">https://wsconectado.activiaweb.com.ar/WSActiviaC.asmx</Value>
     </Setting>
+    <Setting Name="BrlROS_ar_com_activiaweb_homologaciones_HomologacionMediadorWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">https://homologaciones.activiaweb.com.ar/WSActiviaC.asmx</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

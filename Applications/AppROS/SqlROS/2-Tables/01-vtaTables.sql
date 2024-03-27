@@ -8,6 +8,7 @@ GO
 
 CREATE TABLE [vta].[Pedidos](
 	[DocID] [int] IDENTITY(1,1) NOT NULL,
+	[PedidoID] [varchar](50) NOT NULL,
 	[CustomerID] [int] NOT NULL,
 	[AgentID] [int] NOT NULL,
 	[InvTypeID] [int] NOT NULL,
@@ -16,6 +17,7 @@ CREATE TABLE [vta].[Pedidos](
 	[DesID] [int] NOT NULL,
 	[DispensaDate] [date] NOT NULL,
 	[PriceType] [tinyint] NOT NULL Default(2),
+	[FileID] [int] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
@@ -37,6 +39,7 @@ CREATE TABLE [vta].[PedidosProductos](
 	[ProductID] [int] NOT NULL,
 	[Quantity] [int] NOT NULL,
 	[APE] [bit] NOT NULL Default(0),
+	[Cobertura] [decimal](6, 2) NOT NULL Default(0),
 	[UnitPrice] [money] NOT NULL Default(0),
 	[Disc1] [decimal](19, 7) NOT NULL Default(0),
 	[Disc2] [decimal](9, 2) NOT NULL Default(0),

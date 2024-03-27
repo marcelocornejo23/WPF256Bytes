@@ -35,6 +35,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Bdl256, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\AppROS\bin\Debug\Bdl256.dll</HintPath>
+    </Reference>
     <Reference Include="Brl256">
       <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Brl256.dll</HintPath>
     </Reference>
@@ -57,6 +61,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="brActivia.cs" />
+    <Compile Include="brHomologaciones.cs" />
+    <Compile Include="brRemitosElectronicas.cs" />
+    <Compile Include="brRecetasElectronicas.cs" />
     <Compile Include="Connected Services\srvActivia\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -67,6 +74,12 @@
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Ventas\brPedidosArchivos.cs" />
+    <Compile Include="Web References\ar.com.activiaweb.homologaciones\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
     </Compile>
     <Compile Include="Web References\ar.com.activiaweb.wsconectado\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -97,6 +110,11 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="Web References\ar.com.activiaweb.homologaciones\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ar.com.activiaweb.homologaciones\WSActiviaC.wsdl" />
     <None Include="Web References\ar.com.activiaweb.wsconectado\Reference.map">
       <Generator>MSDiscoCodeGenerator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -125,6 +143,17 @@
     <WebReferences Include="Web References\" />
   </ItemGroup>
   <ItemGroup>
+    <WebReferenceUrl Include="https://homologaciones.activiaweb.com.ar/">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ar.com.activiaweb.homologaciones\</RelPath>
+      <UpdateFromURL>https://homologaciones.activiaweb.com.ar/</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>BrlROS_ar_com_activiaweb_homologaciones_HomologacionMediadorWS</CachedSettingsPropName>
+    </WebReferenceUrl>
     <WebReferenceUrl Include="https://wsconectado.activiaweb.com.ar/">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\ar.com.activiaweb.wsconectado\</RelPath>
@@ -139,6 +168,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Web References\ar.com.activiaweb.wsconectado\WSActiviaC.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\ar.com.activiaweb.homologaciones\WSActiviaC.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

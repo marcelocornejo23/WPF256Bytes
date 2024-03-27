@@ -48,12 +48,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="cmRemitosElectronicas.cs" />
+    <Compile Include="cmRecetasElectronicas.cs" />
     <Compile Include="enRecetas.cs" />
-    <Compile Include="Testing\Xml02Fxml.cs" />
-    <Compile Include="Testing\Xml03Rxml.cs" />
-    <Compile Include="Testing\enTesting0.cs" />
+    <Compile Include="Testing\en02F.cs" />
+    <Compile Include="Testing\Xml02F.cs" />
+    <Compile Include="Testing\Xml03R.cs" />
+    <Compile Include="Testing\en03R.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Testing\Xml03S.cs" />
+    <Compile Include="Ventas\cmFilePedidosOsde.cs" />
+    <Compile Include="Ventas\cmRegPedidosFiles.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
