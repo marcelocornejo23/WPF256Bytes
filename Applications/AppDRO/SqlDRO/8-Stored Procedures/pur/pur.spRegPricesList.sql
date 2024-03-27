@@ -10,7 +10,8 @@ Begin
 	Begin Try
 		Select a.DocID,a.DocDate,a.StdID,a.LaboratoryID,
 			a.LListID,a.ListNum,a.LListNote,a.Formula,a.Note,
-			a.LaboratoryName,a.LListName,a.PerVarPrice,
+			a.LaboratoryName,a.LListName,
+			a.PerVarPrice,a.DayVarPrice,
 			Disc1=case when a.StdID='' then b.Disc1 else a.Disc1 end,
 			Disc2=case when a.StdID='' then b.Disc2 else a.Disc2 end,
 			Disc3=case when a.StdID='' then b.Disc3 else a.Disc3 end,

@@ -269,6 +269,12 @@ namespace EdlDRO
             get { return _pervarprice; }
             set { _pervarprice = value; RaisePropertyChanged("PerVarPrice"); }
         }
+        private int _dayvarprice;
+        public int DayVarPrice
+        {
+            get { return _dayvarprice; }
+            set { _dayvarprice = value; RaisePropertyChanged("DayVarPrice"); }
+        }
         #endregion
     }
     #endregion

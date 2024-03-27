@@ -142,6 +142,7 @@ namespace EdlDRO.Compras
         private decimal _ldisc2;
         private decimal _ldisc3;
         private decimal _pervarprice;
+        private int _dayvarprice;
         public DateTime DocDate
         {
             get { return _docdate; }
@@ -197,7 +198,9 @@ namespace EdlDRO.Compras
         public DateTime ReplCostDate
         {
             get { return _replcostdate; }
-            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
+            set
+            {
+                _replcostdate = value; RaisePropertyChanged("ReplCostDate");
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerReplCost");
             }
@@ -296,6 +299,18 @@ namespace EdlDRO.Compras
             }
         }
 
+        public int DayVarPrice
+        {
+            get { return _dayvarprice; }
+            set
+            {
+                _dayvarprice = value; RaisePropertyChanged("DayVarPrice");
+                RaisePropertyChanged("UpdPPrice");
+                RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("Flag");
+            }
+        }
+
         public decimal LReplCost
         {
             get
@@ -325,7 +340,7 @@ namespace EdlDRO.Compras
             get
             {
                 decimal retval = 0;
-                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate & PPrice>0)
+                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate & PPrice > 0)
                 {
                     retval = (LPriceBase * 100 / PPrice) - 100;
                 }
@@ -341,8 +356,10 @@ namespace EdlDRO.Compras
                 if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
                 {
                     decimal PerVar = PPrice == 0 ? 0 : (LPriceBase * 100 / PPrice) - 100;
-                    PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
+                    PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
                     retval = PerVar > PerVarPrice ? false : true;
+                    if (!retval & DocDate > PPriceDate.AddDays(DayVarPrice))
+                        retval = true;
                 }
                 return retval;
             }
@@ -365,11 +382,18 @@ namespace EdlDRO.Compras
             get
             {
                 bool retval = false;
-                if ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate))
+                if (AlfaBetaID > 0 & PrecioPub & DocDate < PPriceDate)
+                { }
+                else
                 {
-                    decimal PerVar = ReplCost == 0 ? 0 : (LReplCost * 100 / ReplCost) - 100;
-                    PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
-                    retval = PerVar > PerVarPrice ? false : true;
+                    if (DocDate > ReplCostDate)
+                    {
+                        decimal PerVar = ReplCost == 0 ? 0 : (LReplCost * 100 / ReplCost) - 100;
+                        PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
+                        retval = PerVar > PerVarPrice ? false : true;
+                        if (!retval & DocDate > ReplCostDate.AddDays(DayVarPrice))
+                            retval = true;
+                    }
                 }
                 return retval;
             }
@@ -383,19 +407,30 @@ namespace EdlDRO.Compras
             {
                 string retval = "";
                 decimal PerVar = 0;
-                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
+                if (AlfaBetaID > 0 & PrecioPub & DocDate < PPriceDate)
                 {
-                    PerVar = (LPriceBase * 100 / PPrice) - 100;
-                    PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
-                    retval = PerVar > PerVarPrice ? "red" : "";
+                    retval = "red";
                 }
-                if(string.IsNullOrEmpty(retval))
+                else
                 {
-                    if ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate))
+                    if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
                     {
-                        PerVar = (ReplCost * 100 / LReplCost) - 100;
-                        PerVar = PerVar < 0 ? PerVar = PerVar * -1 : PerVar;
+                        PerVar = PPrice == 0 ? 0 : (LPriceBase * 100 / PPrice) - 100;
+                        PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
                         retval = PerVar > PerVarPrice ? "red" : "";
+                        if (retval == "red" & DocDate > PPriceDate.AddDays(DayVarPrice))
+                            retval = "yellow";
+                    }
+                    if (string.IsNullOrEmpty(retval))
+                    {
+                        if ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate))
+                        {
+                            PerVar = ReplCost == 0 ? 0 : (ReplCost * 100 / LReplCost) - 100;
+                            PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
+                            retval = PerVar > PerVarPrice ? "red" : "";
+                            if (retval == "red" & DocDate > ReplCostDate.AddDays(DayVarPrice))
+                                retval = "yellow";
+                        }
                     }
                 }
                 return retval;
@@ -434,6 +469,7 @@ namespace EdlDRO.Compras
         private bool _ldisc3;
         private bool _preciopub;
         private decimal _pervarprice;
+        private int _dayvarprice;
         #endregion
 
         #region Properties
@@ -521,6 +557,11 @@ namespace EdlDRO.Compras
         {
             get { return _pervarprice; }
             set { _pervarprice = value; RaisePropertyChanged("PerVarPrice"); }
+        }
+        public int DayVarPrice
+        {
+            get { return _dayvarprice; }
+            set { _dayvarprice = value; RaisePropertyChanged("DayVarPrice"); }
         }
         #endregion
     }

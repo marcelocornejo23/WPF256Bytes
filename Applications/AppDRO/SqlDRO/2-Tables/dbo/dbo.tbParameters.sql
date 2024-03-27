@@ -90,3 +90,6 @@ Alter Table dbo.Parameters
 Alter Table dbo.Parameters
 	Add [PerVarPrice] [int] NOT NULL DEFAULT (0)
 GO
+Alter Table dbo.Parameters
+	Add [DayVarPrice] [int] NOT NULL DEFAULT (0)
+GO

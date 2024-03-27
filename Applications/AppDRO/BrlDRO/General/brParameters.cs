@@ -105,6 +105,7 @@ namespace BrlDRO
                     oEntity.DaysUpdCostTroq = Bdl256.fnHelper.ConvertToInt32(dr["DaysUpdCostTroq"]);
                     oEntity.DaysUpdCostHosp = Bdl256.fnHelper.ConvertToInt32(dr["DaysUpdCostHosp"]);
                     oEntity.PerVarPrice = Bdl256.fnHelper.ConvertToInt32(dr["PerVarPrice"]);
+                    oEntity.DayVarPrice = Bdl256.fnHelper.ConvertToInt32(dr["DayVarPrice"]);
                 }
             }
             catch (Exception ex)

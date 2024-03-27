@@ -51,6 +51,7 @@ namespace BrlDRO.Compras
                     oEntity.LDisc2 = Bdl256.fnHelper.ConvertToBool(dr["LDisc2"]);
                     oEntity.LDisc3 = Bdl256.fnHelper.ConvertToBool(dr["LDisc3"]);
                     oEntity.PerVarPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PerVarPrice"]);
+                    oEntity.DayVarPrice = Bdl256.fnHelper.ConvertToInt32(dr["DayVarPrice"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.LaboratoryName).ThenBy(x => x.DocDate));
@@ -108,6 +109,7 @@ namespace BrlDRO.Compras
                     oEntity.PrecioPub = Bdl256.fnHelper.ConvertToBool(dr["PrecioPub"]);
                     oEntity.IvaExento = Bdl256.fnHelper.ConvertToBool(dr["IvaExento"]);
                     oEntity.PerVarPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PerVarPrice"]);
+                    oEntity.DayVarPrice = Bdl256.fnHelper.ConvertToInt32(dr["DayVarPrice"]);
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x=>x.Detail));

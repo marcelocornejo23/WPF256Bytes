@@ -146,7 +146,12 @@
             Key="% Variacion Precios:" lblWidth="110"
             valBinding="True" valWidth="40" txtMaxLength="4"
             txtStringFormatEnabled="####" txtStringFormatDisabled="####;;####"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="25" x:Name="DayVarPrice" 
+            Key="(Dias):" lblWidth="40" cntMargin="145,0,0,0"
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
     </Grid>
 </ui:cnRegs>
   
