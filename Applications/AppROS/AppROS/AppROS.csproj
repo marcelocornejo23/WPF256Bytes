@@ -132,9 +132,6 @@
     <Compile Include="Views\cnProcPedidosArchOsde.xaml.cs">
       <DependentUpon>cnProcPedidosArchOsde.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\cmRegsPedidosArchOsde.xaml.cs">
-      <DependentUpon>cmRegsPedidosArchOsde.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\Ventas\cmRegsPedidosArchivos.xaml.cs">
       <DependentUpon>cmRegsPedidosArchivos.xaml</DependentUpon>
     </Compile>
@@ -185,10 +182,6 @@
     <Page Include="Views\cnProcPedidosArchOsde.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\cmRegsPedidosArchOsde.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\cmRegsPedidosArchivos.xaml">
       <Generator>MSBuild:Compile</Generator>
