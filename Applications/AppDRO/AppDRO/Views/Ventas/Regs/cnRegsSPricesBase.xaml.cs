@@ -192,7 +192,7 @@ namespace AppDRO
         {
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS HOSPITALARIOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
-                foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID != 1))
+                foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID > 1 & x.HTypeID < 6))
                 {
                     item.L1Disc1 = objReg.DesctoHos;
                     item.L1Disc2 = 0;

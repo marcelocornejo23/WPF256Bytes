@@ -250,7 +250,11 @@ Begin
 						when upper(SaleType)='H' then 2
 						when upper(SaleType)='I' then 3
 						when upper(SaleType)='F' then 4
-						when upper(SaleType)='X' then 5 else 0 end
+						when upper(SaleType)='X' then 5 
+						when upper(SaleType)='S' then 6
+						when upper(SaleType)='Y' then 7
+						when upper(SaleType)='Z' then 8 
+						else 0 end
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,SaleType char(1)) x
 					Group By x.ProductID,x.SaleType) z

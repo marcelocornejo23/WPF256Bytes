@@ -127,15 +127,12 @@ namespace WslAfipFElect
                     if (item.Concepto > 1 || Facturas.Cab.FCE)
                     {
                         //ASI DEBE SER EN FacEClip
-                        ////if ((Facturas.Cab.FCE && Facturas.Cab.Comprobante != "FC"))
-                        ////    item.FchVtoPago = null;
-                        ////else
-                        //    item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
-
                         if ((Facturas.Cab.FCE && Facturas.Cab.Comprobante != "FC"))
                             item.FchVtoPago = null;
                         else
+                        {
                             item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
+                        }
                     }
                     item.MonId = Facturas.Det[i].MonId;
                     item.MonCotiz = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].MonCotiz, 10, 6);

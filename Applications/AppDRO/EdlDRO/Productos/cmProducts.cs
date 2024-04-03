@@ -535,26 +535,7 @@ namespace EdlDRO
         {
             get
             {
-                string RetVal = "";
-                switch (_htypeid)
-                {
-                    //case 1:
-                    //    RetVal = "E";
-                    //    break;
-                    case 2:
-                        RetVal = "H";
-                        break;
-                    case 3:
-                        RetVal = "I";
-                        break;
-                    case 4:
-                        RetVal = "F";
-                        break;
-                    case 5:
-                        RetVal = "X";
-                        break;
-                }
-                return RetVal;
+                return Edl256.Helper.GetSaleType(_htypeid, false);
             }
         }
         public int CTempID
@@ -1662,26 +1643,7 @@ namespace EdlDRO
         {
             get
             {
-                string RetVal = "";
-                switch (_htypeid)
-                {
-                    case 1:
-                        RetVal = "E";
-                        break;
-                    case 2:
-                        RetVal = "H";
-                        break;
-                    case 3:
-                        RetVal = "I";
-                        break;
-                    case 4:
-                        RetVal = "F";
-                        break;
-                    case 5:
-                        RetVal = "X";
-                        break;
-                }
-                return RetVal;
+                return Edl256.Helper.GetSaleType(_htypeid);
             }
         }
 
@@ -2849,13 +2811,8 @@ namespace EdlDRO
         {
             get
             {
-                if (HTypeID == 1 || PriceUnq)
-                    return ProductID.ToString();
-                else
-                    return DrugID.ToString() + "*" +
-                        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
-                        MUnitID.ToString() + "*" +
-                        Power;
+                return Edl256.Helper.GetSimilar(HTypeID, PriceUnq,
+                    ProductID, DrugID, DosageComp, MUnitID, Power);
             }
         }
     }

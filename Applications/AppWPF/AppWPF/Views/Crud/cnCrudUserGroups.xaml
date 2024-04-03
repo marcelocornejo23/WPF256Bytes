@@ -41,6 +41,7 @@
             Style="{DynamicResource LbvComboBoxStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgPrinterForms" Grid.Row="6" 
+            cntIsRequired="False"
             Margin="10,10,10,10" Width="520" Height="200"
             CanUserAddRows="False" CanUserDeleteRows="False"
             Style="{DynamicResource DataGridEditErrorStyle}">

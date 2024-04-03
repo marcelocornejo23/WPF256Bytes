@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Drawing;
 using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Windows.Media.Imaging;
+using System.Drawing.Imaging;
 
 namespace Edl256
 {
@@ -261,9 +262,9 @@ namespace Edl256
             try
             {
                 string gs1Code = GS1Code(LabelCode, SerieLength, BatchLength);
-                if(!String.IsNullOrEmpty(gs1Code))
+                if (!String.IsNullOrEmpty(gs1Code))
                 {
-                    string Serie = gs1Code.Substring(gs1Code.IndexOf("(21)")+5, SerieLength);
+                    string Serie = gs1Code.Substring(gs1Code.IndexOf("(21)") + 5, SerieLength);
                     Result = LabelCode.Substring(0, 16) + "21" + Serie;
                 }
             }
@@ -791,6 +792,59 @@ namespace Edl256
         }
         #endregion
 
+        #region GetSaleType
+        public static string GetSaleType(int HTypeID, bool Eticos = true)
+        {
+            string RetVal = "";
+            switch (HTypeID)
+            {
+                case 1:
+                    RetVal = Eticos ? "E" : "";
+                    break;
+                case 2:
+                    RetVal = "H";
+                    break;
+                case 3:
+                    RetVal = "I";
+                    break;
+                case 4:
+                    RetVal = "F";
+                    break;
+                case 5:
+                    RetVal = "X";
+                    break;
+                case 6:
+                    RetVal = "S";
+                    break;
+                case 7:
+                    RetVal = "Y";
+                    break;
+                case 8:
+                    RetVal = "Z";
+                    break;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetSimilar
+        public static string GetSimilar(int HTypeID, bool PriceUnq, int ProductID,
+            int DrugID, string DosageComp, int MUnitID, string Power,
+            decimal ReplCost = 0)
+        {
+            string RetVal = "";
+            //ETICOS GENERALES, ETICOS ESPECIALES, SEVORANE
+            if (HTypeID == 1 || HTypeID == 5 || HTypeID == 6 || PriceUnq)
+                RetVal = ProductID.ToString();
+            else
+                RetVal = DrugID.ToString() + "*" +
+                    (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
+                    MUnitID.ToString() + "*" +
+                    Power + ReplCost.ToString() + "*";
+            return RetVal;
+        }
+        #endregion
+
         #region GetDocLet
         public static string GetDocLet(int EmpresaIvaID, int TaxGroupID, int IvaID)
         {
@@ -1011,7 +1065,7 @@ namespace Edl256
                             break;
                     }
                 }
-                if(item.Name == "Active") item.SetValue(obj, true);
+                if (item.Name == "Active") item.SetValue(obj, true);
             }
         }
         #endregion

@@ -58,25 +58,7 @@ namespace BrlDRO.Ventas
                     oItem.UpdUPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
                     oItem.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
                     oItem.InfNote = dr["InfNote"].ToString().Trim();
-                    oItem.SaleType = "";
-                    switch (oItem.HTypeID)
-                    {
-                        case 1:
-                            oItem.SaleType = "E";
-                            break;
-                        case 2:
-                            oItem.SaleType = "H";
-                            break;
-                        case 3:
-                            oItem.SaleType = "I";
-                            break;
-                        case 4:
-                            oItem.SaleType = "F";
-                            break;
-                        case 5:
-                            oItem.SaleType = "X";
-                            break;
-                    }
+                    oItem.SaleType = Edl256.Helper.GetSaleType(oItem.HTypeID);
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();

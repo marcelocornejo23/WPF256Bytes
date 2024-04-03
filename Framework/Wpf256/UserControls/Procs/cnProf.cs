@@ -56,14 +56,18 @@ namespace Wpf256
                 if (oFiles.Count > 0)
                 {
                     MoveFiles();
-                    FilesHelper.FolderClear(FolderUnZip);
+                    if (!String.IsNullOrWhiteSpace(FolderUnZip))
+                        FilesHelper.FolderClear(FolderUnZip);
                 }
                 Dispatcher.Invoke(() =>
                 {
                     if (oProcRun.Count == 1)
                         pgbEnd();
                     else
-                        pgp.End();
+                    {
+                        if (pgp != null)
+                            pgp.End();
+                    }
                 });
             }
             catch (Exception exCmd)
@@ -284,8 +288,8 @@ namespace Wpf256
                     }
                     if (errfiles > 0)
                     {
-                        errmsg = errfiles == 1 ? "SE PRODUJO UN ERRORR AL INTENTAR MOVER UN ARCHIVO" : 
-                            ("SE PRODUJERON ERRORES AL INTENTAR MOVER " + errfiles.ToString().Trim() + 
+                        errmsg = errfiles == 1 ? "SE PRODUJO UN ERRORR AL INTENTAR MOVER UN ARCHIVO" :
+                            ("SE PRODUJERON ERRORES AL INTENTAR MOVER " + errfiles.ToString().Trim() +
                             " ARCHIVOS") + errmsg;
                         throw new Exception(errmsg);
                     }

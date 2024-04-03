@@ -25,6 +25,7 @@ namespace EdlDRO.Ventas
         private bool _upduprice;
         private string _infnote;
         private bool _updreplcost;
+        private decimal _replcost;
         #endregion
 
         #region Fields Similar
@@ -227,6 +228,7 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Similar");
             }
         }
+
         public bool PriceUnq
         {
             get { return _priceunq; }
@@ -236,49 +238,36 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Similar");
             }
         }
+        public decimal ReplCost
+        {
+            get { return _replcost; }
+            set
+            {
+                _replcost = value;
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("Similar");
+            }
+        }
 
         //este campo tiene el mismo valor en todos los productos
         //hospitalarios o institucionales que contienen la misma
-        //droga, forma farmaceutica, potencia y medida
-        //sus costos y precios deben ser iguales salvo que la 
+        //droga, forma farmaceutica, potencia y medida y costos
+        //sus precios deben ser iguales salvo que la 
         //excepcion priceunq indique lo contrario
         public string Similar
         {
             get
             {
-                if (HTypeID == 1 || PriceUnq)
-                    return ProductID.ToString();
-                else
-                    return DrugID.ToString() + "*" +
-                        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
-                        MUnitID.ToString() + "*" +
-                        Power;
+                return Edl256.Helper.GetSimilar(HTypeID, PriceUnq,
+                    ProductID, DrugID, DosageComp, MUnitID, Power,
+                    ReplCost);
             }
         }
         public string SaleType
         {
             get
             {
-                string RetVal = "";
-                switch (_htypeid)
-                {
-                    case 1:
-                        RetVal = "E";
-                        break;
-                    case 2:
-                        RetVal = "H";
-                        break;
-                    case 3:
-                        RetVal = "I";
-                        break;
-                    case 4:
-                        RetVal = "F";
-                        break;
-                    case 5:
-                        RetVal = "X";
-                        break;
-                }
-                return RetVal;
+                return Edl256.Helper.GetSaleType(_htypeid);
             }
         }
         public int Units
@@ -766,6 +755,7 @@ namespace EdlDRO.Ventas
                         UpdUPrice = y.First().UpdUPrice,
                         InfDate = y.First().InfDate,
                         InfNote = y.First().InfNote,
+                        ReplCost = y.First().Cost,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());

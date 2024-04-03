@@ -402,10 +402,10 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                if (objDoc.ShipTypeID == 1)
-                {
-                    RetVal = ValidGLN();
-                }
+                //if (objDoc.ShipTypeID == 1)
+                //{
+                //    RetVal = ValidGLN();
+                //}
                 if (!string.IsNullOrEmpty(RetVal))
                 {
                     BrlDRO.brPackages oBrl = new BrlDRO.brPackages();

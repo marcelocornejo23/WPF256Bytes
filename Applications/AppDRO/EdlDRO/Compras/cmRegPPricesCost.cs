@@ -257,7 +257,7 @@ namespace EdlDRO.Compras
         public decimal UPrice
         {
             get { return _uprice; }
-            set { _uprice= value; RaisePropertyChanged("UPrice"); }
+            set { _uprice = value; RaisePropertyChanged("UPrice"); }
         }
         public DateTime UPriceDate
         {
@@ -291,7 +291,7 @@ namespace EdlDRO.Compras
         }
         public decimal CostBase
         {
-            get 
+            get
             {
                 return ReplCost + Math.Round(ReplCost * PAdjCost / 100, 2);
             }
@@ -475,13 +475,8 @@ namespace EdlDRO.Compras
         {
             get
             {
-                if (HTypeID == 1 || PriceUnq)
-                    return ProductID.ToString();
-                else
-                    return DrugID.ToString() + "*" +
-                        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
-                        MUnitID.ToString() + "*" +
-                        Power;
+                return Edl256.Helper.GetSimilar(HTypeID, PriceUnq, 
+                    ProductID, DrugID, DosageComp, MUnitID, Power);
             }
         }
         #endregion

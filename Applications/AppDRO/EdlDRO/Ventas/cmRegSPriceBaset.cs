@@ -165,6 +165,7 @@ namespace EdlDRO.Ventas
         public decimal PAdjPrec { get; set; }
         public bool UpdUPrice { get; set; }
         public bool UpdReplCost { get; set; }
+        public decimal Cost { get; set; }
         public DateTime InfDate { get; set; }
         public string InfNote { get; set; }
         public string SaleType { get; set; }
@@ -178,7 +179,6 @@ namespace EdlDRO.Ventas
         public decimal PerUtiSug { get; set; }
         public decimal PerHosSug { get; set; }
         public bool ApplyPTope { get; set; }
-        public decimal Cost { get; set; }
         public decimal UPrice { get; set; }
         public DateTime UPriceDate { get; set; }
         public decimal Disc1 { get; set; }
@@ -209,6 +209,7 @@ namespace EdlDRO.Ventas
         private string _infnote;
         private bool _updreplcost;
         private string _saletype;
+        private decimal _replcost;
         #endregion
 
         #region Fields Similar
@@ -390,22 +391,29 @@ namespace EdlDRO.Ventas
             }
         }
 
+        public decimal ReplCost
+        {
+            get { return _replcost; }
+            set
+            {
+                _replcost = value;
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("Similar");
+            }
+        }
+
         //este campo tiene el mismo valor en todos los productos
         //hospitalarios o institucionales que contienen la misma
-        //droga, forma farmaceutica, potencia y medida
-        //sus costos y precios deben ser iguales salvo que la 
+        //droga, forma farmaceutica, potencia y medida y costos
+        //sus precios deben ser iguales salvo que la 
         //excepcion priceunq indique lo contrario
         public string Similar
         {
             get
             {
-                if (HTypeID == 1 || PriceUnq)
-                    return ProductID.ToString();
-                else
-                    return DrugID.ToString() + "*" +
-                        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
-                        MUnitID.ToString() + "*" +
-                        Power;
+                return Edl256.Helper.GetSimilar(HTypeID, PriceUnq,
+                    ProductID, DrugID, DosageComp, MUnitID, Power,
+                    ReplCost);
             }
         }
         public string SaleType
@@ -647,7 +655,8 @@ namespace EdlDRO.Ventas
                         UpdUPrice=y.First().UpdUPrice,
                         InfDate = y.First().InfDate,
                         InfNote = y.First().InfNote,    
-                        SaleType = y.First().SaleType,  
+                        SaleType = y.First().SaleType,
+                        ReplCost = y.First().Cost,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());

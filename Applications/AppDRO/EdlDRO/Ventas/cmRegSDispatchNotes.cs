@@ -368,26 +368,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                string RetVal = "";
-                switch (_htypeid)
-                {
-                    case 1:
-                        RetVal = "E";
-                        break;
-                    case 2:
-                        RetVal = "H";
-                        break;
-                    case 3:
-                        RetVal = "I";
-                        break;
-                    case 4:
-                        RetVal = "F";
-                        break;
-                    case 5:
-                        RetVal = "X";
-                        break;
-                }
-                return RetVal;
+                return Edl256.Helper.GetSaleType(_htypeid);
             }
         }
 
