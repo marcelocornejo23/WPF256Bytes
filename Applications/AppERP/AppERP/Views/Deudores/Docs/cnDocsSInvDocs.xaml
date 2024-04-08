@@ -150,7 +150,7 @@
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccLblCheckBox Grid.Row="1" x:Name="FCE" 
                 Key="FacCred:" valBinding="True"  
-                cntMargin="175,0,10,0" lblWidth="55"
+                cntMargin="180,0,10,0" lblWidth="55"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
 
             <cc:ccLblDatePicker Grid.Row="1" x:Name="DueDate" 
@@ -159,8 +159,8 @@
                 valBinding="True" cntIsRequired="True" 
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccLblCheckBox Grid.Row="2" x:Name="Tracking" 
-                Key="Seguimiento:" valBinding="True"  
-                cntMargin="180,0,10,0" lblWidth="80"
+                Key="Segto:" valBinding="True"  
+                cntMargin="180,0,10,0" lblWidth="55"
                 Style="{DynamicResource LblCheckBoxStyle}"/>            
 
             <cc:ccLblTextBox Grid.Row="2" x:Name="Amount" 
@@ -168,12 +168,17 @@
                 cntTabOrder="11" valBinding="True" 
                 cntIsGridQuery="true" cntIsRequired="True"           
                 Style="{DynamicResource wpfAmount2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Row="2" x:Name="DaysTol" 
+            <!--<cc:ccLblTextBox Grid.Row="2" x:Name="DaysTol" 
                 cntTabOrder="4" Key="Tolerancia (Dias):" 
                 cntMargin="270,0,0,0"
                 valBinding="True" valWidth="30" txtMaxLength="3"
                 txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>-->
+            <cc:ccLblDatePicker Grid.Row="2" x:Name="FinDate" 
+                Key="Tolerancia:" lblWidth="80"
+                cntTabOrder="7" cntMargin="244,0,0,0"
+                valBinding="True" cntIsRequired="True" 
+                Style="{DynamicResource wpfDateStyle}"/>            
 
         </Grid>
 

@@ -153,7 +153,7 @@ namespace SntDRO
         }
 
         #region InfData
-        public void InfData(string ProcType, List<dgTransmission> objTrans,
+        public void InfData(string ProcType, bool Continuo, List<dgTransmission> objTrans,
         bool Testing, string UserLog)
         {
             string[] Result = new string[2];
@@ -252,7 +252,8 @@ namespace SntDRO
             }
             catch (Exception exCmd)
             {
-                throw (exCmd);
+                if(!Continuo)
+                    throw (exCmd);
             }
         }
         #endregion

@@ -30,6 +30,7 @@ namespace EdlDRO.Trazabilidad
         private int _errorid;
         private int _transtypeid;
         private int _maxtransmits;
+        private bool _continuo;
         #endregion
 
         #region Properties
@@ -148,6 +149,11 @@ namespace EdlDRO.Trazabilidad
         {
             get { return _maxtransmits; }
             set { _maxtransmits = value; RaisePropertyChanged("MaxTransmits"); }
+        }
+        public bool Continuo
+        {
+            get { return _continuo; }
+            set { _continuo = value; RaisePropertyChanged("Continuo"); }
         }
         #endregion
 

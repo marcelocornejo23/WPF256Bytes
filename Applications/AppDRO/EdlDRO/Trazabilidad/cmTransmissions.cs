@@ -15,7 +15,7 @@ namespace EdlDRO.Trazabilidad
         private int _transtypeid;
         private int _eventgroupid;
         private int _maxtransmits;
-
+        private bool _continuo;
         #region Properties
         public DateTime DateIni
         {
@@ -46,6 +46,11 @@ namespace EdlDRO.Trazabilidad
         {
             get { return _maxtransmits; }
             set { _maxtransmits = value; RaisePropertyChanged("MaxTransmits"); }
+        }
+        public bool Continuo
+        {
+            get { return _continuo; }
+            set { _continuo = value; RaisePropertyChanged("Continuo"); }
         }
         #endregion
     }

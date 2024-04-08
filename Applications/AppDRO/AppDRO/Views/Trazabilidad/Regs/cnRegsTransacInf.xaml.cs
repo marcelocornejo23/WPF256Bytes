@@ -37,6 +37,7 @@ namespace AppDRO
             def.DateIni = oParameters.SNTDateIni;
             def.DateEnd = DateTime.Now;
             def.CreDate = DateTime.Now;
+            def.Continuo = true;
             _oDefContext = def;
             ShowErrPassword = true;
             EnabledErrProcess = false;
@@ -234,7 +235,7 @@ namespace AppDRO
                 if (objTrans.Count > 0)
                 {
                     SntDRO.brTransUpd oBrl = new SntDRO.brTransUpd();
-                    oBrl.InfData("I",objTrans, Wpf256.bcApplication.AppTesting, Wpf256.bcApplication._UserLog);
+                    oBrl.InfData("I", objReg.Continuo, objTrans, Wpf256.bcApplication.AppTesting, Wpf256.bcApplication._UserLog);
                     for (int i = 0; i < objTrans.Count; i++)
                     {
                         objReg.Detail.Where(x => x.Doc == objTrans[i].Doc &

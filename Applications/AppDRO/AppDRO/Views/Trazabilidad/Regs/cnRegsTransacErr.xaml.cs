@@ -34,6 +34,7 @@ namespace AppDRO
             def.TransTypeID = 2;
             def.MaxTransmits = 1000;
             def.ErrTransDate = DateTime.Now;
+            def.Continuo = false;
             EnabledErrProcess = false;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -173,7 +174,7 @@ namespace AppDRO
                 if (objTrans.Count > 0)
                 {
                     SntDRO.brTransUpd oBrl = new SntDRO.brTransUpd();
-                    oBrl.InfData(ProcType, objTrans, Wpf256.bcApplication.AppTesting, Wpf256.bcApplication._UserLog);
+                    oBrl.InfData(ProcType, objReg.Continuo, objTrans, Wpf256.bcApplication.AppTesting, Wpf256.bcApplication._UserLog);
                     for (int i = 0; i < objTrans.Count; i++)
                     {
                         objReg.Detail.Where(x => x.Doc == objTrans[i].Doc &
