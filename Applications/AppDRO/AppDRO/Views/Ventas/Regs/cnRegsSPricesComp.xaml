@@ -649,7 +649,7 @@
                     <DataGridTextColumn Binding="{Binding DrugName}" 
                         Header="DROGA" Width="150" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="True" SortMemberPath="SaleType">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding SaleType}" 
@@ -660,7 +660,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True" SortMemberPath="Units">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -670,7 +670,7 @@
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
                         Header="E" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
-                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True" SortMemberPath="L1Cost">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1Cost, 
@@ -679,7 +679,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%BASE" Width="45">
+                    <cc:dgTemplateColumn Header="%BASE" Width="45" SortMemberPath="L1PAdjPrec">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L1PAdjPrec, StringFormat={}{0:0.00;;#}}" 
@@ -693,7 +693,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True" SortMemberPath="L1UPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1UPrice, 
@@ -702,8 +702,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    
-                    <cc:dgTemplateColumn Header="% DTO" Width="40">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" SortMemberPath="L1Disc1">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L1Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -716,7 +715,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed" SortMemberPath="L1Disc2">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -729,7 +728,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="1-PRECIO FINAL" Width="80">
+                    <cc:dgTemplateColumn Header="1-PRECIO FINAL" Width="80" SortMemberPath="L1Price">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1Price, 
@@ -747,7 +746,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="1-PRECIO UNID" Width="80">
+                    <cc:dgTemplateColumn Header="1-PRECIO UNID" Width="80" SortMemberPath="L1PriceUni">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1PriceUni, 
@@ -765,7 +764,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%UTI" Width="45">
+                    <cc:dgTemplateColumn Header="%UTI" Width="45" SortMemberPath="L1UtiPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L1UtiPrice, 
@@ -782,10 +781,9 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>                        
-                    </cc:dgTemplateColumn>                    
-
-
-                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                    </cc:dgTemplateColumn>
+                    
+                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True" SortMemberPath="L2Cost">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2Cost, 
@@ -794,7 +792,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%BASE" Width="45">
+                    <cc:dgTemplateColumn Header="%BASE" Width="45" SortMemberPath="L2PAdjPrec">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L2PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -806,8 +804,8 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True" SortMemberPath="L2UPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2UPrice, 
@@ -816,7 +814,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" SortMemberPath="L2Disc1">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L2Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -829,7 +827,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed" SortMemberPath="L2Disc2">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -842,7 +840,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="2-PRECIO FINAL" Width="80">
+                    <cc:dgTemplateColumn Header="2-PRECIO FINAL" Width="80" SortMemberPath="L2Price">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2Price, 
@@ -860,7 +858,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="2-PRECIO UNID" Width="80">
+                    <cc:dgTemplateColumn Header="2-PRECIO UNID" Width="80" SortMemberPath="L2PriceUni">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2PriceUni, 
@@ -878,7 +876,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%UTI" Width="45">
+                    <cc:dgTemplateColumn Header="%UTI" Width="45" SortMemberPath="L2UtiPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L2UtiPrice, 
@@ -895,9 +893,9 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-
-                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                    </cc:dgTemplateColumn>
+                    
+                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True" SortMemberPath="L3Cost">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3Cost, 
@@ -906,7 +904,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%BASE" Width="45">
+                    <cc:dgTemplateColumn Header="%BASE" Width="45" SortMemberPath="L3PAdjPrec">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L3PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -918,8 +916,8 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True" SortMemberPath="L3UPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3UPrice, 
@@ -928,7 +926,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" SortMemberPath="L3Disc1">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L3Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -941,7 +939,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed" SortMemberPath="L3Disc2">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -954,7 +952,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="3-PRECIO FINAL" Width="80">
+                    <cc:dgTemplateColumn Header="3-PRECIO FINAL" Width="80" SortMemberPath="L3Price">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3Price, 
@@ -972,7 +970,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="3-PRECIO UNID" Width="80">
+                    <cc:dgTemplateColumn Header="3-PRECIO UNID" Width="80" SortMemberPath="L3PriceUni">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3PriceUni, 
@@ -990,7 +988,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%UTI" Width="45">
+                    <cc:dgTemplateColumn Header="%UTI" Width="45" SortMemberPath="L3UtiPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L3UtiPrice, 
@@ -1007,9 +1005,9 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
+                    </cc:dgTemplateColumn>
 
-                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True" SortMemberPath="L4Cost">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4Cost, 
@@ -1018,7 +1016,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%BASE" Width="45">
+                    <cc:dgTemplateColumn Header="%BASE" Width="45" SortMemberPath="L4PAdjPrec">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L4PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -1030,8 +1028,8 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True" SortMemberPath="L4UPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4UPrice, 
@@ -1040,7 +1038,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" SortMemberPath="L4Disc1">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L4Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -1053,7 +1051,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed" SortMemberPath="L4Disc2">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -1066,7 +1064,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="4-PRECIO FINAL" Width="80">
+                    <cc:dgTemplateColumn Header="4-PRECIO FINAL" Width="80" SortMemberPath="L4Price">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4Price, 
@@ -1084,7 +1082,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="4-PRECIO UNID" Width="80">
+                    <cc:dgTemplateColumn Header="4-PRECIO UNID" Width="80" SortMemberPath="L4PriceUni">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4PriceUni, 
@@ -1102,7 +1100,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%UTI" Width="45">
+                    <cc:dgTemplateColumn Header="%UTI" Width="45" SortMemberPath="L4UtiPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L4UtiPrice, 
@@ -1119,9 +1117,9 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
+                    </cc:dgTemplateColumn>
 
-                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True" SortMemberPath="L5Cost">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5Cost, 
@@ -1130,7 +1128,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%BASE" Width="45">
+                    <cc:dgTemplateColumn Header="%BASE" Width="45" SortMemberPath="L5PAdjPrec">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L5PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -1142,8 +1140,8 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True" SortMemberPath="L5UPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5UPrice, 
@@ -1152,7 +1150,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" SortMemberPath="L5Disc1">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L5Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -1165,7 +1163,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed">
+                    <cc:dgTemplateColumn Header="% DTO" Width="40" Visibility="Collapsed" SortMemberPath="L5Disc2">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -1178,7 +1176,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="5-PRECIO FINAL" Width="80">
+                    <cc:dgTemplateColumn Header="5-PRECIO FINAL" Width="80" SortMemberPath="L5Price">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5Price, 
@@ -1196,7 +1194,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="5-PRECIO UNID" Width="80">
+                    <cc:dgTemplateColumn Header="5-PRECIO UNID" Width="80" SortMemberPath="L5PriceUni">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5PriceUni, 
@@ -1214,7 +1212,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="%UTI" Width="45">
+                    <cc:dgTemplateColumn Header="%UTI" Width="45" SortMemberPath="L5UtiPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L5UtiPrice, 

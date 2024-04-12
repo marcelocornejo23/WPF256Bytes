@@ -602,8 +602,8 @@
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding SaleType}" 
                         Header="T" Width="20" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
-                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True" SortMemberPath="Units">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -631,7 +631,6 @@
                     <DataGridTextColumn Binding="{Binding L1UtiPrice, StringFormat={}{0:0.00;;#}}" 
                         Header="UTI" Width="50" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-
                     <DataGridTextColumn Binding="{Binding L2Disc1, StringFormat={}{0:0.00;;#}}" 
                         Header="%DTO1" Width="40" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightAlertCellStyle}"/>
@@ -644,15 +643,10 @@
                     <DataGridTextColumn Binding="{Binding L2UtiPrice, StringFormat={}{0:0.00;;#}}" 
                         Header="UTI" Width="50" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
                         Header="E" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
-
-                    <!--<DataGridTextColumn Binding="{Binding L3Disc1, StringFormat={}{0:0.00;;#}}" 
-                        Header="%DTO1" Width="40" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightAlertCellStyle}"/>-->
-                    <cc:dgTemplateColumn Header="%DTO1" Width="40">
+                    <cc:dgTemplateColumn Header="%DTO1" Width="40" SortMemberPath="L3Disc1">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L3Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -665,7 +659,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80">
+                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" SortMemberPath="L3Price">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L3Price, StringFormat={}{0:0.00;;#}}" 
@@ -680,7 +674,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO UNID" Width="80">
+                    <cc:dgTemplateColumn Header="PRECIO UNID" Width="80" SortMemberPath="L3PriceUni">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
                                 <TextBlock Text="{Binding L3PriceUni, StringFormat={}{0:0.00;;#}}" 
@@ -695,7 +689,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="UTIL" Width="40">
+                    <cc:dgTemplateColumn Header="UTIL" Width="40" SortMemberPath="L3UtiPrice">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -708,27 +702,9 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-
                     <DataGridTextColumn Binding="{Binding InfNote}" 
                         Header="OBSERVACIONES" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <!--<DataGridCheckBoxColumn Header="PRE" Width="30" IsReadOnly="False"
-                     Binding="{Binding UpdUPrice, UpdateSourceTrigger=PropertyChanged}"/>
-                    <DataGridCheckBoxColumn Header="COS" Width="30" IsReadOnly="False"
-                     Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}"/>                    
-                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Style="{DynamicResource TextBlockIfoDateStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgDatePickerColumn>
-                    <DataGridTextColumn Binding="{Binding PDisc1, StringFormat={}{0:0.00;;#}}" 
-                        Header="%DTO1" Width="40" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding PDisc2, StringFormat={}{0:0.00;;#}}" 
-                        Header="%DTO2" Width="40" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>-->
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
