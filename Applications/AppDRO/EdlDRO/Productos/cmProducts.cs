@@ -293,6 +293,7 @@ namespace EdlDRO
         private int _htypeid;
         private int _alfabetaid;
         private bool? _upduprice;
+        private bool? _updlprice;
         private bool? _updreplcost;
         private int _amethid;
         private int _dosageid;
@@ -331,6 +332,8 @@ namespace EdlDRO
         private DateTime _ppricedate;
         private decimal _uprice;
         private DateTime _upricedate;
+        private decimal _lprice;
+        private DateTime _lpricedate;
         private string _upriceuser;
         private int _upriceupdid;
         private decimal _lastcost;
@@ -459,6 +462,11 @@ namespace EdlDRO
         {
             get { return _upduprice; }
             set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
+        }
+        public bool? UpdLPrice
+        {
+            get { return _updlprice; }
+            set { _updlprice = value; RaisePropertyChanged("UpdLPrice"); }
         }
         public bool? UpdReplCost
         {
@@ -764,6 +772,20 @@ namespace EdlDRO
             get { return _upricedate; }
             set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal LPrice
+        {
+            get { return _lprice; }
+            set { _lprice = value; RaisePropertyChanged("LPrice"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public DateTime LPriceDate
+        {
+            get { return _lpricedate; }
+            set { _lpricedate = value; RaisePropertyChanged("LPriceDate"); }
+        }
+
         [Edl256.Help(HelpText = "NotDuplicate")]
         public string UPriceUser
         {

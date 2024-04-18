@@ -143,6 +143,7 @@ namespace BrlDRO
                     oEntity.Imported = Bdl256.fnHelper.ConvertToBool(dr["Imported"]);
                     oEntity.AlfaBetaID = Bdl256.fnHelper.ConvertToInt32(dr["AlfabetaID"]);
                     oEntity.UpdUPrice = Bdl256.fnHelper.ConvertToBoolean(dr["UpdUPrice"]);
+                    oEntity.UpdLPrice = Bdl256.fnHelper.ConvertToBoolean(dr["UpdLPrice"]);
                     oEntity.UpdReplCost = Bdl256.fnHelper.ConvertToBoolean(dr["UpdReplCost"]);
                     oEntity.AMethID = Bdl256.fnHelper.ConvertToInt32(dr["AMethID"]);
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
@@ -168,6 +169,8 @@ namespace BrlDRO
                     oEntity.PPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["PPriceDate"]);
                     oEntity.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oEntity.UPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
+                    oEntity.LPrice = Bdl256.fnHelper.ConvertToDecimal(dr["LPrice"]);
+                    oEntity.LPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["LPriceDate"]);
                     oEntity.UPriceUser = dr["UPriceUser"].ToString().Trim();
                     oEntity.UPriceUpdID = Bdl256.fnHelper.ConvertToInt32(dr["UPriceUpdID"]);
                     oEntity.LastCost = Bdl256.fnHelper.ConvertToDecimal(dr["LastCost"]);

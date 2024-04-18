@@ -29,7 +29,8 @@ Begin
 			Set LastCost=z.LastCost,ReplCost=z.ReplCost,AverageCost=z.AverageCost,
 				PAdjPrec=z.PAdjPrec,PUtiCost=z.PUtiCost,
 				UPrice=case when y.UpdUPrice=0 then 
-					z.ReplCost+round(z.ReplCost*z.PAdjPrec/100,2) else UPrice end
+					z.ReplCost+round(z.ReplCost*z.PAdjPrec/100,2) else UPrice end,
+				LPrice=case when y.UpdLPrice=0 then LPrice else UPrice end
 			From [pro].[Products] y,
 			(Select ProductID=b.ProductID,
 				PAdjPrec=case when isnull(a.UTI,0)=250 then c.PAdjPrec else isnull(a.UTI,0) end,
@@ -75,7 +76,8 @@ Begin
 					PAdjPrec=case when y.AlfaBetaID=0 and y.HTypeID>1 then z.PAdjPrec else 0 end,
 					PUtiCost=z.PUtiCost,
 					UPrice=case when y.UpdUPrice=0 then 
-						z.ReplCost+round(z.ReplCost*z.PAdjPrec/100,2) else y.UPrice end
+						z.ReplCost+round(z.ReplCost*z.PAdjPrec/100,2) else y.UPrice end,
+					LPrice=case when y.UpdLPrice=0 then y.LPrice else y.UPrice end
 				From [pro].[Products] y,
 				(Select ProductID=i.ProductID,
 					PAdjPrec=case when isnull(b.UTI,0)=250 then c.PAdjPrec else isnull(b.UTI,0) end,

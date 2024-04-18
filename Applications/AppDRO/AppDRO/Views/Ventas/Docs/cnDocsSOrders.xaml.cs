@@ -480,7 +480,8 @@ namespace AppDRO
                     RetVal = oBrl.GetDisNum(objDoc.DocID, objDoc.DisNum, objDoc.DisDate, Wpf256.bcApplication._UserLog);
                     if (String.IsNullOrEmpty(RetVal))
                     {
-                        string ValidGln = ValidGLN();
+                        string ValidGln = "";
+                            //ValidGLN();
                         if (!string.IsNullOrEmpty(ValidGln))
                         {
                             if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln, "DESEA GRABAR EL PEDIDO QUEDANDO RETENIDO") == MessageBoxResult.Yes)
