@@ -87,6 +87,8 @@ namespace BrlDRO.Compras
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     if (oEntity.Units < 1) oEntity.Units = 1;
                     oEntity.AlfaBetaID = Bdl256.fnHelper.ConvertToInt32(dr["AlfaBetaID"]);
+                    oEntity.LPrice = Bdl256.fnHelper.ConvertToDecimal(dr["LPrice"]);
+                    oEntity.LPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["LPriceDate"]);
                     oEntity.PPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PPrice"]);
                     oEntity.PPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["PPriceDate"]);
                     oEntity.UpdUPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);

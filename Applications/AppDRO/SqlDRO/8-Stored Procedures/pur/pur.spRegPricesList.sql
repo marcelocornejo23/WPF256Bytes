@@ -61,7 +61,6 @@ End
 Return @Flag
 GO
 
---FALTA VER QUE VOY A GRABAR
 Create Or Alter Procedure [pur].[uspUpdPricesListCtrl]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -79,40 +78,34 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set ReplCost=z.ReplCost,PAdjCost=z.PAdjCost,
-					Discontinued=z.Discontinued,TempLack=z.TempLack,
-					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
-					QuoteReq=z.QuoteReq,ClipperCost=z.ClipperCost,
-					StockMin=z.StockMin,StockCri=z.StockCri,
-					InfNote=z.InfNote,InfDays=z.InfDays,
-					InfUser=@UserLog,InfDate=getdate()
+				Set UPriceUpdID=3,
+					PPrice=z.LPriceBase,PPriceDate=getdate()
 				From [pro].[Products] y,
-				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,
-					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
-					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
-					QuoteReq=x.QuoteReq,ClipperCost=x.ClipperCost,
-					StockMin=x.StockMin,StockCri=x.StockCri,
-					InfDays=x.InfDays,InfNote=x.InfNote
+				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
+					UpdPPrice=x.UpdPPrice
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,
-						Discount1 smallmoney,Discount2 smallmoney,
-						Active bit,Enabled bit,
-						ReplCost money,UPrice money,
-						PAdjCost decimal(19,7),Discontinued bit,
-						TempLack bit,AllowChg bit,AllowDev bit,
-						QuoteReq bit,ClipperCost bit,
-						StockMin int,StockCri int,
-						InfDays int,InfNote varchar(250)) x) z
-				Where y.ProductID=z.ProductID and
-					(y.ReplCost<>z.ReplCost 
-						or y.PAdjCost<>z.PAdjCost 
-						or y.Discontinued<>z.Discontinued
-						or y.TempLack<>z.TempLack
-						or y.AllowChg<>z.AllowChg
-						or y.StockMin<>z.StockMin
-						or y.StockCri<>z.StockCri
-						or y.InfDays<>z.InfDays
-						or y.InfNote<>z.InfNote)
+					With (ProductID int,LPriceBase money,
+						UpdPPrice bit) x) z
+				Where y.ProductID=z.ProductID 
+					and z.UpdPPrice=1
+			Update [pro].[Products]
+				Set ReplCost=z.LReplCost,ReplCostUpdID=3,
+					Discount1=z.LDisc1,
+					Discount2=z.LDisc2,Discount3=z.LDisc3,
+					ReplCostUser=@UserLog,ReplCostDate=getdate(),
+					LPrice=z.LPriceBase,LPriceDate=getdate()
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
+					LReplCost=x.LReplCost,LDisc1=x.LDisc1,
+					LDisc2=x.LDisc2,LDisc3=x.LDisc3,
+					UpdReplCost=x.UpdReplCost
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,LPriceBase money,
+						LReplCost money,LDisc1 smallmoney,
+						LDisc2 smallmoney,LDisc3 smallmoney,
+						UpdReplCost bit) x) z
+				Where y.ProductID=z.ProductID 
+					and z.UpdReplCost=1
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

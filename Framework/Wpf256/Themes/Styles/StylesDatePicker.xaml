@@ -264,6 +264,11 @@
         <Setter Property="Text" Value="{Binding PPriceDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
+    <Style x:Key="TextBlockLPriceDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding LPriceDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+    </Style>
+
     <Style x:Key="TextBlockReplCostDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding ReplCostDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>

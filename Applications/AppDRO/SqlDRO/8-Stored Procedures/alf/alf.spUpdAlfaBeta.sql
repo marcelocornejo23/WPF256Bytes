@@ -574,151 +574,6 @@ End
 Return @Flag
 GO
 
---Create Or ALTER Procedure [alf].[uspAddProcManualDat]
---(
---	@XmlPath varchar(50),@XmlCollection nvarchar(max),
---		@UserLog varchar(20)
---)
---As
---Begin
---	Set Xact_Abort, NoCount On
---	Declare @Flag int
---	Declare @iDoc int,@XmlDoc varchar(max)	
---	Begin Try
---		Set @Flag=1
---		Begin Transaction
---			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
---			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
---			Declare @AlfDate date=(Select Top 1 substring(FileName,1,8)
---				From OpenXml (@iDoc,@XmlPath,2)	With (FileName varchar(50)))
---			Insert Into [alf].[UpdPrices]
---				(AlfaBetaID,PPriceDate,PPrice,FileName,UpdUser,UpdDate)
---				Select a.AlfaBetaID,a.PPriceDate,a.PPrice,a.FileName,@UserLog,@AlfDate
---					From OpenXml (@iDoc,@XmlPath,2) 
---					With (AlfaBetaID int,PPrice money,PPriceDate date,FileName varchar(50)) a
---					Left Outer Join [alf].[UpdPrices] b 
---						On a.AlfaBetaID=b.AlfaBetaID and a.PPriceDate=b.PPriceDate
---					Where b.AlfaBetaID Is Null and a.PPrice>0
---			Update [pro].[Products]
---				Set Troquel=case when RTRIM(a.Troquel)='' then b.Troquel else b.Troquel end,
---					BarCode=case when RTRIM(a.BarCode)='' then b.BarCode else a.BarCode end,
---					CTypeID=case when a.CTypeID=0 then b.CTypeID else a.CTypeID end,
---					STypeID=case when a.STypeID=0 then b.STypeID else a.STypeID end,
---					ZTypeID=case when a.ZTypeID=0 then case when b.ZTypeID=0 then 10 
---						when b.ZTypeID=9 then 11 else b.ZTypeID end else a.ZTypeID end,
---					HTypeID=case when a.HTypeID=0 then case when b.ZTypeID=11 then 2 
---						when b.ZTypeID=9 then 2 else 1 end else a.HTypeID end,
---					PPrice=case when a.PPriceDate<=b.PPriceDate then b.PPrice else a.PPrice end,
---					PPriceDate=case when a.PPriceDate<b.PPriceDate then b.PPriceDate else a.PPriceDate end,
---					--UPrice=case when a.UpdUPrice=1 and a.UPriceDate<=b.PPriceDate 
---					--	then b.PPrice else a.UPrice end,
---					--UPriceDate=case when a.UpdUPrice=1 and a.UPriceDate<=b.PPriceDate
---					--	then b.PPriceDate else a.UPriceDate end,
---					--ReplCost=case when a.UpdReplCost=1 and a.UPriceDate<=b.PPriceDate 
---					--	then a.UPrice-round(a.UPrice*a.Discount1/100,2)-
---					--		round((a.UPrice-round(a.UPrice*a.Discount1/100,2))*a.Discount2/100,2)
---					--		else a.ReplCost end,
---					--ReplCostDate=case when a.UpdReplCost=1 and a.UPriceDate<=b.PPriceDate
---					--	then b.PPriceDate else a.ReplCostDate end,
---					CTempID=b.CTempID,Imported=b.Imported,Discontinued=b.Discontinued,
---					AlfUser=@UserLog,AlfDate=@AlfDate
---				From [pro].[Products] a,
---				(Select AlfaBetaID=a.AlfaBetaID,a.Name,a.Detail,
---					PPrice=a.PPrice,PPriceDate=a.PPriceDate,
---					CTypeID=a.CTypeID,Imported=a.Imported,STypeID=a.STypeID,
---					IvaTasaID=case when a.IvaFcia=0 then 1 when a.Imported=1 then 3 else 2 end,
---					a.LaboratoryID,Discontinued=a.Discontinued,a.Units,ZTypeID=a.ZTypeID,
---					CTempID=case when a.Cold=0 then 1 else 2 end,
---					Troquel=case when y.AlfaBetaID Is Not Null then '' else a.Troquel end,
---					BarCode=case when x.AlfaBetaID Is Not Null then '' else a.BarCode end
---					From OpenXml (@iDoc,@XmlPath,2) 
---					With (AlfaBetaID int,Troquel char(7),
---						Name char(44),Detail char(24),
---						PPrice money,PPriceDate datetime,
---						CTypeID int,Imported bit,STypeID int,
---						IvaFcia bit,LaboratoryID int,Discontinued bit,
---						BarCode char(13),Units int,ZTypeID int,Cold bit) a
---					Left Outer Join [pro].[Products] x On rtrim(a.BarCode)<>'' and a.BarCode=x.BarCode and a.AlfaBetaID<>x.AlfaBetaID
---					Left Outer Join [pro].[Products] y On rtrim(a.Troquel)<>'' and a.Troquel=y.Troquel and a.AlfaBetaID<>y.AlfaBetaID) b
---				Where a.AlfaBetaID=b.AlfaBetaID	and b.PPrice>0		
-			
---			--LO USO PARA CORREGIR LOS ACENTOS PROCESANDO MANUALSINACENTOS.DAT
---			--Update [pro].[Products]
---			--	Set Name=b.Name,Detail=b.Detail
---			--	From [pro].[Products] a,
---			--	OpenXml (@iDoc,@XmlPath,2) 
---			--		With (AlfaBetaID int,Name char(44),Detail char(24)) b
---			--	Where a.AlfaBetaID=b.AlfaBetaID	
-
---			--Update [alf].[Laboratories]
---			--	Set Name=x.LaboratoryName
---			--	From [alf].[Laboratories] a,
---			--	OpenXml (@iDoc,@XmlPath,2) 
---			--		With (LaboratoryID int,LaboratoryName char(16)) x
---			--	Where a.LaboratoryID=x.LaboratoryID
-
-
---			Set Identity_Insert [alf].[Laboratories] On
---			Insert Into [alf].[Laboratories]
---				(LaboratoryID,Name,Active)
---				Select a.LaboratoryID,a.LaboratoryName,1
---					From OpenXml (@iDoc,@XmlPath,2) 
---					With (LaboratoryID int,LaboratoryName char(16)) a
---					Left Outer Join [alf].[Laboratories] b
---						On a.LaboratoryID=b.LaboratoryID
---					Where b.LaboratoryID is null
---					Group By a.LaboratoryID,a.LaboratoryName
---			Set Identity_Insert [alf].[Laboratories] Off				
-			
---			Set Identity_Insert [pro].[Products] On						
---			Insert Into [pro].[Products]
---				(ProductID,AlfaBetaID,Name,Detail,HTypeID,
---					PPrice,PPriceDate,UPrice,UPriceDate,
---					CTypeID,Imported,STypeID,UpdUPrice,
---					IvaTasaID,LaboratoryID,Discontinued,
---					Units,ZTypeID,CTempID,Troquel,BarCode)
---				Select ProductID=a.AlfaBetaID,
---					a.AlfaBetaID,a.Name,a.Detail,
---					HTypeID=case when b.ZTypeID=11 then 2 
---						when b.ZTypeID=9 then 2 else 1 end,
---					a.PPrice,a.PPriceDate,
---					UPrice=a.PPrice,UPriceDate=a.PPriceDate,
---					a.CTypeID,a.Imported,a.STypeID,
---					IvaTasaID=case when a.IvaFcia=0 then 1 
---						when a.Imported=1 then 3 else 2 end,
---					a.LaboratoryID,a.Discontinued,
---					a.Units,a.ZTypeID,UpdUPrice=1,
---					CTempID=case when a.Cold=0 then 1 else 2 end,
---					Troquel=case when y.AlfaBetaID Is Not Null then '' else a.Troquel end,
---					BarCode=case when x.AlfaBetaID Is Not Null then '' else a.BarCode end					
---					From OpenXml (@iDoc,@XmlPath,2) 
---					With (AlfaBetaID int,Troquel char(7),
---						Name char(44),Detail char(24),
---						PPrice money,PPriceDate datetime,
---						CTypeID int,Imported bit,STypeID int,
---						IvaFcia bit,LaboratoryID int,Discontinued bit,
---						BarCode char(13),Units int,ZTypeID int,Cold bit) a
---					Left Outer Join [pro].[Products] b 	On a.AlfaBetaID=b.AlfaBetaID 
---					Left Outer Join [pro].[Products] x On rtrim(a.BarCode)<>'' and a.BarCode=x.BarCode and a.AlfaBetaID<>x.AlfaBetaID
---					Left Outer Join [pro].[Products] y On rtrim(a.Troquel)<>'' and a.Troquel=y.Troquel and a.AlfaBetaID<>y.AlfaBetaID
---					Where b.AlfaBetaID is null
---			Set @Flag=@@Rowcount
---			Set Identity_Insert [pro].[Products] On
---			Exec sp_xml_removedocument @iDoc
---		Commit Transaction
---	End Try
---	Begin Catch
---		Set @Flag=-1
---		If @idoc is not null Exec sp_xml_removedocument @idoc
---		If @@Trancount>0 Rollback Transaction
---		Declare @ErrorID int,@RaisError bit=1
---		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
---		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
---	End Catch
---End
---Return @Flag
---GO
-
 Create Or ALTER Procedure [alf].[uspAddProcManualDat]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -755,10 +610,16 @@ Begin
 						when b.ZTypeID=9 then 2 else 1 end else a.HTypeID end,
 					PPrice=case when a.PPriceDate<=b.PPriceDate then b.PPrice else a.PPrice end,
 					PPriceDate=case when a.PPriceDate<b.PPriceDate then b.PPriceDate else a.PPriceDate end,
+					UPriceUpdID=case when a.UpdUPrice=1 and a.UPriceDate<=b.PPriceDate 
+						then a.UPriceUpdID else 2 end,
 					UPrice=case when a.UpdUPrice=1 and a.UPriceDate<=b.PPriceDate 
 						then b.PPrice else a.UPrice end,
 					UPriceDate=case when a.UpdUPrice=1 and a.UPriceDate<=b.PPriceDate
 						then b.PPriceDate else a.UPriceDate end,
+					LPrice=case when a.UpdLPrice=1 and a.LPriceDate<=b.PPriceDate 
+						then b.PPrice else a.LPrice end,
+					LPriceDate=case when a.UpdLPrice=1 and a.LPriceDate<=b.PPriceDate
+						then b.PPriceDate else a.LPriceDate end,
 					CTempID=b.CTempID,Imported=b.Imported,Discontinued=b.Discontinued,
 					AlfUser=@UserLog,AlfDate=@AlfDate
 				From [pro].[Products] a,
@@ -857,6 +718,3 @@ Begin
 End
 Return @Flag
 GO
-
-
-

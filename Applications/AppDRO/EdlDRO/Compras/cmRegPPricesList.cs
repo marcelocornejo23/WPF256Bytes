@@ -20,6 +20,8 @@ namespace EdlDRO.Compras
         private string _upriceuser;
         private int _upriceupdid;
         private string _upricetype;
+        private decimal _lprice;
+        private DateTime _lpricedate;
         private decimal _replcost;
         private string _replcostuser;
         private int _replcostupdid;
@@ -168,6 +170,16 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("PerReplCost");
                 RaisePropertyChanged("Flag");
             }
+        }
+        public DateTime LPriceDate
+        {
+            get { return _lpricedate; }
+            set { _lpricedate = value; RaisePropertyChanged("LPriceDate"); }
+        }
+        public decimal LPrice
+        {
+            get { return _lprice; }
+            set { _lprice = value; RaisePropertyChanged("LPrice"); }
         }
         public DateTime PPriceDate
         {
