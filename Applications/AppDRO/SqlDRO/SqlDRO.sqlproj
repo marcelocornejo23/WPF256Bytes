@@ -1064,4 +1064,7 @@
   <ItemGroup>
     <None Include="8-Stored Procedures\pur\pur.spRegPricesProd.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\stt\stt.spRepPProducts.sql" />
+  </ItemGroup>
 </Project>

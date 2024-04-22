@@ -1,8 +1,10 @@
 ﻿Create Or Alter View [pro].[vProducts]
 As
 	Select a.*,
+		ProdDesc=rtrim(a.name)+' '+rtrim(a.detail),
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
+		PTypeName=isnull(f.name,''),
 		DosageName=isnull(d.name,''),
 		DosageUnit=case when isnull(d.unitname,'')='' then isnull(d.name,'') else d.unitname end,
 		DosageComp=case when isnull(d.DosageComp,'')='' then 
@@ -16,6 +18,7 @@ As
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 		Left Outer Join [alf].[DosageForms] d On a.DosageID=d.DosageID
 		Left Outer Join [alf].[UnitsOfMeasurement] e On a.MUnitID=e.MUnitID
+		Left Outer Join [pro].[ProductTypes] f On a.PTypeID=f.PTypeID
 		Left Outer Join [pro].[ConservationTemps] g On a.CTempID=g.CTempID
 		Left Outer Join [pro].[Products] h On a.ProdFraID=h.ProductID
 GO
