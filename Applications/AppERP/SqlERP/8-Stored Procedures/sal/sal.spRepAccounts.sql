@@ -286,8 +286,8 @@ Create Or Alter  Procedure [sal].[uspRepAccountsTol]
 As
 Begin
 	Begin Try
-		Select a.Doc,Note=a.State,a.DocDate,DueDate=a.DueDate+b.LimCredDay,
-			DueDays=datediff(day,a.DueDate+b.LimCredDay,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,
+			DueDate=x.FinDate,DueDays=datediff(day,x.FinDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -313,7 +313,7 @@ Begin
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
-			Where a.DueDate+b.LimCredDay>=@DateIni and a.DueDate+b.LimCredDay<dateadd(dd,1,@DateEnd)
+			Where x.FinDate>=@DateIni and x.FinDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
@@ -324,8 +324,8 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,DueDate=a.DueDate+b.LimCredDay,
-			DueDays=datediff(day,a.DueDate+b.LimCredDay,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,
+			DueDate=a.DueDate,DueDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -350,7 +350,7 @@ Begin
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
 			Left Outer Join [sal].[Customers] z On x.CustomerID=z.CustomerID
 				and x.CustomerID<>a.CustomerID
-			Where a.DueDate+b.LimCredDay>=@DateIni and a.DueDate+b.LimCredDay<dateadd(dd,1,@DateEnd)
+			Where a.DueDate>=@DateIni and a.DueDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
@@ -360,8 +360,7 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			DueDays=0,
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,DueDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
