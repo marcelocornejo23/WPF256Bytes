@@ -21,8 +21,8 @@ Begin
 			a.InfDays,a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
 			LaboratoryName=isnull(b.Name,''),DrugName=isnull(c.Name,''),
 			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
-			LabListRel=case when l.ProductID is null then 0 else 1 end,
-			ClipperRel=case when x.ProductID is not null then 1 when a.AlfaBetaID>0 then 1 else 0 end
+			ProdClipID=isnull(y.COD,0),ProdClipName=isnull(y.NOM,''),
+			ClipUnits=isnull(y.UNI,0),ClipCost=isnull(y.COC,0)
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -30,13 +30,14 @@ Begin
 			Left Outer Join [pro].[ConservationTemps] e On a.CTempID=e.CTempID
 			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 				and z.StockID=1
-			Left Outer Join (Select ProductID From [pur].[LabPricesListLabProds] Group By ProductID) l On a.ProductID=l.ProductID
-			Left Outer Join (Select ProductID From [pro].[ProductsErpHos] Group By ProductID) x On a.ProductID=x.productid 
+			Left Outer Join [pro].[ProductsErpHos] x On a.ProductID=x.ProductID
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end)=y.COD
 			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
 			and (@DrugID=0 or @DrugID=a.DrugID)
 			and (@PTypeID=0 or @PTypeID=a.PTypeID)
 			and (@HTypeID=0 or @HTypeID=a.HTypeID)
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
+			and a.Enabled=1 and a.Active=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

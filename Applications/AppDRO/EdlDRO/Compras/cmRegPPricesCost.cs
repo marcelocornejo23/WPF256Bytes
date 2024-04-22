@@ -199,9 +199,11 @@ namespace EdlDRO.Compras
         private int _infdays;
         private string _infuser;
         private DateTime _infdate;
-        private bool _lablistrel;
-        private bool _clipperrel;
         private bool _clippercost;
+        private int _prodclipid;
+        private string _prodclipname;
+        private int _clipunits;
+        private decimal _clipcost;
         #endregion
 
         #region Properties
@@ -364,15 +366,25 @@ namespace EdlDRO.Compras
             get { return _infdate; }
             set { _infdate = value; RaisePropertyChanged("InfDate"); }
         }
-        public bool LabListRel
+        public int ProdClipID
         {
-            get { return _lablistrel; }
-            set { _lablistrel = value; RaisePropertyChanged("LabListRel"); }
+            get { return _prodclipid; }
+            set { _prodclipid = value; RaisePropertyChanged("ProdClipID"); }
         }
-        public bool ClipperRel
+        public string ProdClipName
         {
-            get { return _clipperrel; }
-            set { _clipperrel = value; RaisePropertyChanged("ClipperRel"); }
+            get { return _prodclipname; }
+            set { _prodclipname = value; RaisePropertyChanged("ProdClipName"); }
+        }
+        public int ClipUnits
+        {
+            get { return _clipunits; }
+            set { _clipunits = value; RaisePropertyChanged("ClipUnits"); }
+        }
+        public decimal ClipCost
+        {
+            get { return _clipcost; }
+            set { _clipcost = value; RaisePropertyChanged("ClipCost"); }
         }
         public bool ClipperCost
         {
