@@ -14,15 +14,18 @@ Begin
 			ProductName=a.Name,Detail=a.detail,
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
-			a.AllowChg,a.AllowDev,a.QuoteReq,a.UpdReplCost,a.UpdUPrice,
-			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discount1,a.Discount2,a.Discount3,
-			a.ReplCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
-			a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
+			a.AllowChg,a.AllowDev,a.QuoteReq,
+			a.PAdjCost,a.PAdjPrec,a.PUtiCost,
+			a.Discount1,a.Discount2,a.Discount3,
+			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
+			a.LPrice,a.LPriceDate,a.UpdLPrice,a.UpdUPrice,a.UpdReplCost,
 			a.InfDays,a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
 			LaboratoryName=isnull(b.Name,''),DrugName=isnull(c.Name,''),
 			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
 			ProdClipID=isnull(y.COD,0),ProdClipName=isnull(y.NOM,''),
-			ClipUnits=isnull(y.UNI,0),ClipCost=isnull(y.COC,0)
+			ClipUnits=isnull(y.UNI,0),ClipCost=isnull(y.COC,0),
+			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
+				-isnull(y.REV,0)-isnull(y.DEC,0)
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
