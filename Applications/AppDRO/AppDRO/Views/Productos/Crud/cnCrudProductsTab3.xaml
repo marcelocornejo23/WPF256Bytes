@@ -187,7 +187,7 @@
 
                 <cc:ccLblTextBlock Grid.Row="14" x:Name="CompCost" 
                         valBinding="True" valWidth="85" 
-                        Key="Costo Compra:" lblWidth="100"
+                        Key="Costo Reposicion:" lblWidth="100"
                         txtStringFormatDisabled="###,###,##0.00;;#" 
                         Style="{DynamicResource LbvTextBlockNumericStyle}"/>                
                 <cc:ccLblTextBlock Grid.Row="14" x:Name="CompCostUnit" 
@@ -204,7 +204,7 @@
                 
                 
                 <cc:ccLblTextBox Grid.Row="15" x:Name="ReplCost" 
-                        Key="Costo Reposicion:" lblWidth="100"
+                        Key="Costo Base:" lblWidth="100"
                         valBinding="True" valWidth="85"
                         Style="{DynamicResource genPrice2DecStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="15" x:Name="ReplCostUnit" 
