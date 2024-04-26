@@ -290,11 +290,11 @@ namespace EdlDRO
                 if (totser > 0)
                 {
                     if (totact == 0)
-                        retval = "l";
+                        retval = "lightgray";
                     else
                     {
                         if (totact < totser)
-                            retval = "y";
+                            retval = "yellow";
                     }
                 }
                 return retval;

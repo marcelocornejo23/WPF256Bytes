@@ -40,31 +40,38 @@ namespace Wpf256.CustomControls
         public override void OnApplyTemplate()
         {
             base.OnApplyTemplate();
-            bcTextBlock val = this.Template.FindName("txt", this) as bcTextBlock;
-            if (val != null)
+            try
             {
-                if (valBinding)
+                bcTextBlock val = this.Template.FindName("txt", this) as bcTextBlock;
+                if (val != null)
                 {
-                    /// se utiliza para poder usar la misma fuente de datos en mas de un cursor 
-                    /// en el mismo formulario, ej: 1_Name, 2_Name, x_Name
-                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
-                    Binding myBinding = new Binding();
-                    myBinding.Path = new PropertyPath(pathName);
-                    myBinding.Mode = BindingMode.OneWay;
-                    myBinding.StringFormat = txtStringFormatDisabled;
-                    BindingOperations.SetBinding(val, TextBlock.TextProperty, myBinding);
+                    if (valBinding)
+                    {
+                        /// se utiliza para poder usar la misma fuente de datos en mas de un cursor 
+                        /// en el mismo formulario, ej: 1_Name, 2_Name, x_Name
+                        string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
+                        Binding myBinding = new Binding();
+                        myBinding.Path = new PropertyPath(pathName);
+                        myBinding.Mode = BindingMode.OneWay;
+                        myBinding.StringFormat = txtStringFormatDisabled;
+                        BindingOperations.SetBinding(val, TextBlock.TextProperty, myBinding);
+                    }
+                    val.IsEnabled = cntIsEnabled;
+                    val.FontSize = valFontSize;
+                    val.Width = valWidth;
+                    val.Height = txtHeight;
+                    val.OriginalWidth = val.Width;
+                    val.OriginalFont = val.FontSize;
+                    //// soluciona el error que sucede cuando la longitud
+                    val.TextWrapping = TextWrapping.Wrap;
+                    //// del texto es mayor que width
+                    val.TextAlignment = txtTextAlignment;
+                    val.FontWeight = txtFontWeight;
                 }
-                val.IsEnabled = cntIsEnabled;
-                val.FontSize = valFontSize;
-                val.Width = valWidth;
-                val.Height = txtHeight;
-                val.OriginalWidth = val.Width;
-                val.OriginalFont = val.FontSize;
-                //// soluciona el error que sucede cuando la longitud
-                val.TextWrapping = TextWrapping.Wrap;
-                //// del texto es mayor que width
-                val.TextAlignment = txtTextAlignment;
-                val.FontWeight = txtFontWeight;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
             }
         }
         #endregion

@@ -53,11 +53,12 @@
                     txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
 
-                <cc:ccLblTextBox Grid.Row="0" x:Name="LimCredInv" 
-                    Key="Límite de Crédito Global:"     
-                    cntTabOrder="3" lblWidth="200"
-                    valBinding="True" cntMargin="60,0,20,0"     
-                    Style="{DynamicResource wpfAmount2DecStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="0" x:Name="LimCredInv" 
+                    Key="Límite de Crédito Global:" lblWidth="200"
+                    valBinding="True" cntMargin="60,0,20,0"  
+                    txtTextAlignment="Right" valWidth="90"
+                    txtStringFormatDisabled="###,###,##0.00;;#" 
+                    Style="{DynamicResource LbvTextBlockStyle}"/>               
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="LimCredDis" 
                     Key="Crédito Disponible:" lblWidth="200"
                     valBinding="True" cntMargin="60,0,20,0"  

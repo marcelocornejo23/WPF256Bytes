@@ -770,18 +770,30 @@
     
     <Style x:Key="TextFlagActStyle" TargetType="{x:Type TextBlock}">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding FlagAct}" Value="w">
+            <DataTrigger Binding="{Binding FlagAct}" Value="white">
                 <Setter Property="Background" Value="White"/>
-                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Foreground" Value="white"/>
             </DataTrigger>
-            <DataTrigger Binding="{Binding FlagAct}" Value="y">
+            <DataTrigger Binding="{Binding FlagAct}" Value="yellow">
                 <Setter Property="Background" Value="Yellow" />
                 <Setter Property="Foreground" Value="Yellow"/>
             </DataTrigger>
-            <DataTrigger Binding="{Binding FlagAct}" Value="l">
+            <DataTrigger Binding="{Binding FlagAct}" Value="lightgray">
                 <Setter Property="Background" Value="LightGray"/>
                 <Setter Property="Foreground" Value="LightGray"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding FlagAct}" Value="gray">
+                <Setter Property="Background" Value="Gray"/>
+                <Setter Property="Foreground" Value="Gray"/>
+            </DataTrigger>            
+            <DataTrigger Binding="{Binding FlagAct}" Value="red">
+                <Setter Property="Background" Value="Red" />
+                <Setter Property="Foreground" Value="Red"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagAct}" Value="green">
+                <Setter Property="Background" Value="Green"/>
+                <Setter Property="Foreground" Value="Green"/>
+            </DataTrigger>            
         </Style.Triggers>
     </Style>
 
@@ -789,7 +801,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>
-        <Setter Property="valWidth" Value="7"/>
+        <Setter Property="valWidth" Value="8"/>
         <Setter Property="lblBackground" Value="#FF688CAF"/>
         <Setter Property="Template">
             <Setter.Value>

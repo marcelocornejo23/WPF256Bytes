@@ -19,7 +19,6 @@ namespace AppDRO
 {
     public partial class cnRegsProductsData : Wpf256.cnRegs
     {
-        private bool Revision = false;
 
         EdlDRO.cmRegProductsData objReg;
         public cnRegsProductsData()
@@ -66,8 +65,6 @@ namespace AppDRO
                 TClassID.IsEnabled = true;
                 CTempID.IsEnabled = true;
                 Facturados.IsEnabled = true;
-                Revisar.IsEnabled = true;
-                Revisado.IsEnabled = true;
                 Serialized.IsEnabled = true;
                 Labelled.IsEnabled = true;
                 Active.IsEnabled = true;
@@ -106,8 +103,6 @@ namespace AppDRO
                     TClassID.IsEnabled = false;
                     CTempID.IsEnabled = false;
                     Facturados.IsEnabled = false;
-                    Revisar.IsEnabled = false;
-                    Revisado.IsEnabled = false;
                     Serialized.IsEnabled = false;
                     Labelled.IsEnabled = false;
                     Active.IsEnabled = false;
@@ -140,30 +135,6 @@ namespace AppDRO
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             objReg.UpdTotal();
-        }
-        #endregion
-
-        #region dtgParent_MouseDoubleClick
-        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep == null)
-                return;
-            if (dep is DataGridColumnHeader)
-            {
-                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                int IndexCol = columnHeader.DisplayIndex;
-                if (IndexCol == 12)
-                {
-                    Revision = !Revision;
-                    objReg.Products.Update(x => x.Revision = Revision);
-                    objReg.UpdTotal();
-                }
-            }
         }
         #endregion
 

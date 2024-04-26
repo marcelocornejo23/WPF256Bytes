@@ -21,8 +21,6 @@ namespace EdlDRO
         private int _tclassid;
         private int _ctempid;
         private bool _facturados;
-        private bool _revisar;
-        private bool _revisado;
         private bool _serialized;
         private bool _labelled;
         private bool _active;
@@ -85,16 +83,6 @@ namespace EdlDRO
             get { return _facturados; }
             set { _facturados = value; RaisePropertyChanged("Facturados"); }
         }
-        public bool Revisar
-        {
-            get { return _revisar; }
-            set { _revisar = value; RaisePropertyChanged("Revisar"); }
-        }
-        public bool Revisado
-        {
-            get { return _revisado; }
-            set { _revisado = value; RaisePropertyChanged("Revisado"); }
-        }
         public bool Serialized
         {
             get { return _serialized; }
@@ -125,10 +113,6 @@ namespace EdlDRO
         #region Fields
         public bool _inpricelist;
         public bool _enabled;
-        //private bool _discontinued;
-        private bool _revision;
-        private string _revuser;
-        private DateTime _revdate;
         private int _ptypeid;
         private string _ptypename;
         private int _amethid;
@@ -148,11 +132,7 @@ namespace EdlDRO
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
-        //public bool Discontinued
-        //{
-        //    get { return _discontinued; }
-        //    set { _discontinued = value; RaisePropertyChanged("Discontinued");}
-        //}
+
         public int PTypeID
         {
             get { return _ptypeid; }
@@ -183,30 +163,11 @@ namespace EdlDRO
             get { return _tclassname; }
             set { _tclassname = value; RaisePropertyChanged("TClassName"); }
         }
-        public bool Revision
-        {
-            get { return _revision; }
-            set
-            {
-                _revision = value; RaisePropertyChanged("Revision");
-                RaisePropertyChanged("Flag");
-            }
-        }
-        public string RevUser
-        {
-            get { return _revuser; }
-            set { _revuser = value; RaisePropertyChanged("RevUser"); }
-        }
-        public DateTime RevDate
-        {
-            get { return _revdate; }
-            set { _revdate = value; RaisePropertyChanged("RevDate"); }
-        }
         public string Flag
         {
             get
             {
-                return Revision ? "green" : "white";
+                return "";
             }
         }
         #endregion
@@ -311,28 +272,12 @@ namespace EdlDRO
         public void UpdTotal()
         {
             RaisePropertyChanged("SubQtyTot");
-            RaisePropertyChanged("SubQtyRev");
-            RaisePropertyChanged("SubQtyPen");
         }
         public int SubQtyTot
         {
             get
             {
                 return Products.Count();
-            }
-        }
-        public int SubQtyRev
-        {
-            get
-            {
-                return Products.Where(x => x.Revision).Count();
-            }
-        }
-        public int SubQtyPen
-        {
-            get
-            {
-                return Products.Where(x => !x.Revision).Count();
             }
         }
         #endregion
@@ -380,8 +325,7 @@ namespace EdlDRO
                     (Products[i].SNTInf != ProdBase[i].SNTInf) ||
                     (Products[i].Discontinued != ProdBase[i].Discontinued) ||
                     (Products[i].Active != ProdBase[i].Active) ||
-                    (Products[i].Enabled != ProdBase[i].Enabled) ||
-                    (Products[i].Revision != ProdBase[i].Revision))
+                    (Products[i].Enabled != ProdBase[i].Enabled))
                 {
                     RetVal = true;
                     if (Valid)

@@ -13,7 +13,7 @@ namespace DalDRO.Compras
         #region GetProducts
         public DataTable GetProducts(int LaboratoryID, int DrugID, int PTypeID, int CTempID, int HTypeID, int GroupID,
             int LabListRel, int ClipperRel, int UpdUPrice, int InPriceList, int UpdReplCost, int Active, int Enabled,
-            bool CostDes, bool PriceDes, bool InfNote, bool StockCri, bool Discontinued, bool TempLack, bool AllowChg, 
+            bool InfNote, bool StockCri, bool Discontinued, bool TempLack, bool AllowChg, 
             bool AllowDev, bool QuoteReq, bool AlfaBeta, int ClipperCost, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -36,8 +36,6 @@ namespace DalDRO.Compras
                 oCmd.Parameters.Add("UpdReplCost", SqlDbType.Int).Value = UpdReplCost;
                 oCmd.Parameters.Add("Active", SqlDbType.Int).Value = Active;
                 oCmd.Parameters.Add("Enabled", SqlDbType.Int).Value = Enabled;
-                oCmd.Parameters.Add("CostDes", SqlDbType.Bit).Value = CostDes;
-                oCmd.Parameters.Add("PriceDes", SqlDbType.Bit).Value = PriceDes;
                 oCmd.Parameters.Add("InfNote", SqlDbType.Bit).Value = InfNote;
                 oCmd.Parameters.Add("StockCri", SqlDbType.Bit).Value = StockCri;
                 oCmd.Parameters.Add("Discontinued", SqlDbType.Bit).Value = Discontinued;

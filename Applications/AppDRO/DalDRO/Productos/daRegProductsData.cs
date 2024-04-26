@@ -13,7 +13,7 @@ namespace DalDRO
         #region GetProductsDat
         public DataTable GetProductsDat(int LaboratoryID, int DrugID, int PTypeID, int DosageID, 
             int HTypeID, int AMethID, int CTypeID, int STypeID, int TClassID, int CTempID, 
-            bool Facturados, bool Revisar, bool Revisado, bool Serialized, bool Labelled, 
+            bool Facturados, bool Serialized, bool Labelled, 
             bool Active, bool SNTInf, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -34,8 +34,6 @@ namespace DalDRO
                 oCmd.Parameters.Add("TClassID", SqlDbType.Int).Value = TClassID;
                 oCmd.Parameters.Add("CTempID", SqlDbType.Int).Value = CTempID;
                 oCmd.Parameters.Add("Facturados", SqlDbType.Bit).Value = Facturados;
-                oCmd.Parameters.Add("Revisado", SqlDbType.Bit).Value = Revisado;
-                oCmd.Parameters.Add("Revisar", SqlDbType.Bit).Value = Revisar;
                 oCmd.Parameters.Add("Serialized", SqlDbType.Bit).Value = Serialized;
                 oCmd.Parameters.Add("Labelled", SqlDbType.Bit).Value = Labelled;
                 oCmd.Parameters.Add("Active", SqlDbType.Bit).Value = Active;

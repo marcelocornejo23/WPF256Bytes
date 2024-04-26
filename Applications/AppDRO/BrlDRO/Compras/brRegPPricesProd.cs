@@ -19,7 +19,7 @@ namespace BrlDRO.Compras
                 Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesProdProduct> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesProdProduct>();
                 DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.CTempID, objReg.HTypeID, objReg.GroupID,
                     objReg.LabListRel, objReg.ClipperRel, objReg.UpdUPrice, objReg.InPriceList, objReg.UpdReplCost, objReg.Active, objReg.Enabled,
-                    objReg.CostDes, objReg.PriceDes, objReg.InfNote, objReg.StockCri,objReg.Discontinued, objReg.TempLack, objReg.AllowChg, 
+                    objReg.InfNote, objReg.StockCri,objReg.Discontinued, objReg.TempLack, objReg.AllowChg, 
                     objReg.AllowDev, objReg.QuoteReq, objReg.AlfaBeta, objReg.ClipperCost, UserLog);  ;
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -73,7 +73,6 @@ namespace BrlDRO.Compras
                     oEntity.AllowDev = Bdl256.fnHelper.ConvertToBool(dr["AllowDev"]);
                     oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
-                    oEntity.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
                     oEntity.InfUser = dr["InfUser"].ToString().Trim();
                     oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
                     oEntity.LabListRel = Bdl256.fnHelper.ConvertToBool(dr["LabListRel"]);

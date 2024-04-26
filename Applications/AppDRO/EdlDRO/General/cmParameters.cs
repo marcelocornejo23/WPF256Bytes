@@ -11,7 +11,6 @@ namespace EdlDRO
     {
         public DateTime SntDateIni { get; set; }
         public int StockCri { get; set; }
-        public int InfDays { get; set; }
         public string RevLet { get; set; }
         public int RevPto { get; set; }
         public int FavPto { get; set; }

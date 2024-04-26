@@ -19,9 +19,8 @@ namespace BrlDRO
                 DataTable dt = oDal.GetProductsDat(objReg.LaboratoryID, objReg.DrugID, 
                     objReg.PTypeID, objReg.DosageID, objReg.HTypeID, objReg.AMethID, 
                     objReg.CTypeID, objReg.STypeID, objReg.TClassID, objReg.CTempID, 
-                    objReg.Facturados, objReg.Revisar, objReg.Revisado, 
-                    objReg.Serialized, objReg.Labelled, objReg.Active, 
-                    objReg.SNTInf, UserLog);
+                    objReg.Facturados, objReg.Serialized, objReg.Labelled, 
+                    objReg.Active, objReg.SNTInf, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgProductData oEntity = new EdlDRO.dgProductData();
@@ -45,9 +44,6 @@ namespace BrlDRO
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
                     oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
-                    oEntity.Revision = Bdl256.fnHelper.ConvertToBool(dr["Revision"]);
-                    oEntity.RevUser = dr["RevUser"].ToString().Trim();
-                    oEntity.RevDate = Bdl256.fnHelper.ConvertToDateTime(dr["RevDate"]);
                     oEntity.Power = dr["Power"].ToString().Trim();
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);

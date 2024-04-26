@@ -73,14 +73,6 @@
                 Key="Facturados:" valBinding="True"
                 lblWidth="70" cntMargin="1275,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="Revisado" 
-                Key="Revisado:" valBinding="True"
-                lblWidth="65" cntMargin="1360,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="Revisar" 
-                Key="Revisar:" valBinding="True"
-                lblWidth="45" cntMargin="1440,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
                 Width="55" Margin="5,-3,0,0"
@@ -146,7 +138,6 @@
                 Width="1560" Height="560" CanUserDeleteRows="False"
                 CanUserResizeColumns="True" CanUserAddRows="False"
                 CanUserSortColumns="False" HorizontalScrollBarVisibility="Auto"
-                MouseDoubleClick="dtgParent_MouseDoubleClick"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
                 cntMsgRequired="EXISTEN DATOS INCOMPLETOS EN LA GRILLA"
                 RowStyle="{StaticResource DataGridRowBaseStyle}"
@@ -324,8 +315,6 @@
                     <DataGridTextColumn Binding="{Binding SaleType}" 
                         Header="T" Width="20" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <DataGridCheckBoxColumn Header="REV" Width="20" IsReadOnly="False"
-                        Binding="{Binding Revision, UpdateSourceTrigger=PropertyChanged}"/>
                     <cc:dgTemplateColumn Header="TROQUEL" Width="55">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -528,27 +517,9 @@
                         Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
                     <DataGridCheckBoxColumn Header="HAB" Width="25" IsReadOnly="False"
                         Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}"/>
-                    <DataGridTextColumn Binding="{Binding RevUser}" 
-                        Header="USUARIO" Width="130" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgDatePickerColumn Header="FECHA" Width="100">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Style="{DynamicResource TextBlockRevDateStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgDatePickerColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
-                valWidth="60" cntMargin="1360,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0;;#"                   
-                Style="{DynamicResource LbvDGTotRightStyle}"/>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyRev" 
-                valWidth="60" cntMargin="1420,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0;;#"                   
-                Style="{DynamicResource LbvDGTotRightStyle}"/>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
                 valWidth="60" cntMargin="1480,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            

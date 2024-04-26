@@ -291,11 +291,6 @@
         <Setter Property="Text" Value="{Binding InfDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
     </Style>
 
-    <Style x:Key="TextBlockRevDateStyle" TargetType="{x:Type TextBlock}">
-        <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding RevDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
-    </Style>
-
     <Style x:Key="TextBlockCreDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding CreDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>

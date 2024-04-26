@@ -122,9 +122,6 @@ namespace AppDRO
                     obj.Remito = "";
                     obj.Factura = "";
                 }
-                if (obj.Units == 0) obj.UnitsFox = 0;
-                if (obj.ProdFoxID > 0 & obj.Units > 0 & obj.UnitsFox < obj.Units)
-                    obj.UnitsFox = obj.Units;
                 if (obj.ProdCliID > 0 & obj.UnitsCli < 0)
                     obj.UnitsCli = 0;
             }

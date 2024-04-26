@@ -68,9 +68,7 @@ GO
 
 Alter Table [dbo].[Parameters]
 	Add [StockCri] [int] NOT NULL DEFAULT(0)
-Alter Table [dbo].[Parameters]
-	Add [InfDays] [int] NOT NULL DEFAULT(0)
-GO
+
 
 Update dbo.Parameters Set StockCri=10,ProUpdDays=30
 GO

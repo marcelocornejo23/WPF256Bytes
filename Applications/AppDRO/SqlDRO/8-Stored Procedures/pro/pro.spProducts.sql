@@ -96,12 +96,12 @@ Begin
 			Discontinued,TempLack,Labelled,Serialized,PriceUnq,
 			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
 			laboratoryname,drugname,dosagename,dosagecomp,dosageunit,munitname,
-			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,InfDays,
+			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,
 			StockMin,AllowChg,AllowDev,QuoteReq,InPriceList,
 			Discount1,Discount2,Discount3,
-			InfNote,InfUser,InfDate,Revision,RevUser,RevDate,
-			ProdFraID,ProdFraName,ProdCliID,ProdFoxID,ProdNueID,ClipperCost,
-			UnitsCli,UnitsFox,UnitsNue,UpdUPrice,UpdReplCost,ReplCostUpdDays,
+			InfDays,InfNote,InfUser,InfDate,
+			ProdFraID,ProdFraName,ProdCliID,ClipperCost,
+			UnitsCli,UpdUPrice,UpdBaseCost,UpdReplCost,ReplCostUpdDays,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -145,39 +145,43 @@ Begin
 					LPrice,LPriceDate,UpdLPrice,
 					LastCost,LastCostDate,AverageCost,Discontinued,
 					ReplCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
-					ReplCostUpdDays,PAdjCost,PAdjPrec,PUtiCost,
+					PAdjCost,PAdjPrec,PUtiCost,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					TasaIva,TasaImpInt,ExpMinMonth,
-					StockCri,InfDays,StockMin,PriceUnq,
+					StockCri,StockMin,PriceUnq,
 					InPriceList,Discount1,Discount2,Discount3,
 					AllowChg,AllowDev,QuoteReq,InfNote,InfUser,InfDate,
-					Revision,RevUser,RevDate,UpdUPrice,UpdReplCost,
-					ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,
+					UpdUPrice,UpdReplCost,UpdBaseCost,ReplCostUpdDays,
+					ProdCliID,UnitsCli,
 					ProdFraID,ClipperCost,CreUser)
-				Select Name,Detail,UnitName,Active,Troquel,BarCode,Gtin,
-					Certificate,AlfaBetaID,LaboratoryID,DrugID,
-					DosageID,AMethID,TClassID,MUnitID,CTypeID,
-					STypeID,UTypeID,ZTypeID,Power,CTempID,
-					CTempNote,Units,UnitPack,UnitItem,
-					DisposicionID,SNTInf,IvaTasaID,PriceList,
-					PPrice,PPriceDate,
-					UPrice,UPriceDate,UPriceUser,UPriceUpdID,
-					LPrice,LPriceDate,UpdLPrice,
-					LastCost,LastCostDate,AverageCost,Discontinued,
-					ReplCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
-					ReplCostUpdDays,PAdjCost,PAdjPrec,PUtiCost,
-					TempLack,Labelled,Serialized,Imported,PTypeID,
-					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
-					TasaIva,TasaImpInt,ExpMinMonth,
-					StockCri,InfDays,StockMin,PriceUnq,
-					InPriceList,Discount1,Discount2,Discount3,
-					AllowChg,AllowDev,QuoteReq,InfNote,InfUser,InfDate,
-					Revision,RevUser=case when Revision=1 then @UserLog else '' end,
-					RevDate=case when Revision=1 then getdate() else null end,
-					UpdUPrice,UpdReplCost,
-					ProdCliID,ProdFoxID,ProdNueID,UnitsCli,UnitsFox,UnitsNue,
-					ProdFraID,ClipperCost,@UserLog
+				Select x.Name,x.Detail,x.UnitName,x.Active,x.Troquel,x.BarCode,x.Gtin,
+					x.Certificate,x.AlfaBetaID,x.LaboratoryID,x.DrugID,
+					x.DosageID,x.AMethID,x.TClassID,x.MUnitID,x.CTypeID,
+					x.STypeID,x.UTypeID,x.ZTypeID,x.Power,x.CTempID,
+					x.CTempNote,x.Units,x.UnitPack,x.UnitItem,
+					x.DisposicionID,x.SNTInf,x.IvaTasaID,x.PriceList,
+					x.PPrice,x.PPriceDate,
+					x.UPrice,x.UPriceDate,x.UPriceUser,x.UPriceUpdID,
+					x.LPrice,x.LPriceDate,x.UpdLPrice,
+					x.LastCost,x.LastCostDate,x.AverageCost,x.Discontinued,
+					x.ReplCost,x.ReplCostDate,x.ReplCostUser,x.ReplCostUpdID,
+					x.PAdjCost,x.PAdjPrec,x.PUtiCost,
+					x.TempLack,x.Labelled,x.Serialized,x.Imported,x.PTypeID,
+					x.SizeHeight,x.SizeLength,x.SizeWeight,x.SizeWidth,x.HTypeID,
+					x.TasaIva,x.TasaImpInt,x.ExpMinMonth,
+					x.StockCri,x.StockMin,x.PriceUnq,
+					x.InPriceList,x.Discount1,x.Discount2,x.Discount3,
+					x.AllowChg,x.AllowDev,x.QuoteReq,x.InfNote,x.InfUser,x.InfDate,
+					x.UpdUPrice,x.UpdReplCost,x.UpdBaseCost,
+					ReplCostUpdDays=case 
+						when x.HTypeID=1 and x.InfDays=l.DaysUpdCostTroq then 0
+						when x.HTypeID<>1 and x.InfDays=l.DaysUpdCostHosp then 0
+						when x.HTypeID=1 and x.InfDays=p.DaysUpdCostTroq then 0
+						when x.HTypeID<>1 and x.InfDays=p.DaysUpdCostHosp then 0
+						else x.InfDays end,
+					x.ProdCliID,x.UnitsCli,
+					x.ProdFraID,x.ClipperCost,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -195,14 +199,16 @@ Begin
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						AverageCost money,Discontinued bit,TempLack bit,
 						Labelled bit,Serialized bit,Imported bit,ExpMinMonth int,
-						ProdCliID int,ProdFoxID int,ProdNueID int,UnitsCli int,UnitsFox int,UnitsNue int,
+						ProdCliID int,UnitsCli int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,Discount3 smallmoney,
-						StockCri int,InfDays int,StockMin int,UpdUPrice bit,
-						UpdReplCost bit,ReplCostUpdDays int,
+						StockCri int,StockMin int,UpdUPrice bit,
+						UpdBaseCost bit,UpdReplCost bit,ReplCostUpdDays int,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
-						InfUser varchar(20),InfDate datetime,Revision bit,ClipperCost bit)
+						InfDays int,InfUser varchar(20),InfDate datetime,ClipperCost bit) x
+					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
+					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -255,7 +261,12 @@ Begin
 					LastCost=x.LastCost,LastCostDate=x.LastCostDate,
 					ReplCost=x.ReplCost,ReplCostDate=x.ReplCostDate,
 					ReplCostUser=x.ReplCostUser,ReplCostUpdID=x.ReplCostUpdID,
-					ReplCostUpdDays=x.ReplCostUpdDays,
+					ReplCostUpdDays=case 
+						when x.HTypeID=1 and x.InfDays=l.DaysUpdCostTroq then 0
+						when x.HTypeID<>1 and x.InfDays=l.DaysUpdCostHosp then 0
+						when x.HTypeID=1 and x.InfDays=p.DaysUpdCostTroq then 0
+						when x.HTypeID<>1 and x.InfDays=p.DaysUpdCostHosp then 0
+						else x.InfDays end,
 					PAdjCost=x.PAdjCost,PAdjPrec=x.PAdjPrec,
 					PUtiCost=x.PUtiCost,PriceUnq=x.PriceUnq,
 					Discontinued=x.Discontinued,TempLack=x.TempLack,
@@ -265,15 +276,12 @@ Begin
 					ExpMinMonth=x.ExpMinMonth,
 					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,InPriceList=x.InPriceList,
 					Discount1=x.Discount1,Discount2=x.Discount2,Discount3=x.Discount3,
-					StockCri=x.StockCri,InfDays=x.InfDays,
+					StockCri=x.StockCri,
 					StockMin=x.StockMin,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
 					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
-					Revision=x.Revision,UpdUPrice=x.UpdUPrice,UpdReplCost=x.UpdReplCost,
-					RevUser=case when x.Revision=1 and a.Revision=0 then @UserLog else '' end,
-					RevDate=case when x.Revision=1 and a.Revision=0 then getdate() else null end,
-					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,ProdNueID=x.ProdNueID,
-					UnitsCli=x.UnitsCli,UnitsFox=x.UnitsFox,UnitsNue=x.UnitsNue,
+					UpdUPrice=x.UpdUPrice,UpdBaseCost=x.UpdBaseCost,UpdReplCost=x.UpdReplCost,
+					ProdCliID=x.ProdCliID,UnitsCli=x.UnitsCli,
 					ProdFraID=x.ProdFraID,ClipperCost=x.ClipperCost,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
@@ -291,7 +299,7 @@ Begin
 						PriceList bit,PPrice money,PPriceDate date,
 						UPrice money,UPriceDate date,UPriceUser varchar(20),UPriceUpdID int,
 						LPrice money,LPriceDate date,UpdLPrice bit,
-						ProdCliID int,ProdFoxID int,ProdNueID int,UnitsCli int,UnitsFox int,UnitsNue int,
+						ProdCliID int,UnitsCli int,
 						LastCost money,LastCostDate date,ExpMinMonth int,HTypeID int,
 						ReplCost money,ReplCostDate date,ReplCostUser varchar(20),ReplCostUpdID int,
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
@@ -299,10 +307,12 @@ Begin
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,Discount3 smallmoney,
-						StockCri int,InfDays int,StockMin int,UpdUPrice bit,
-						UpdReplCost bit,ReplCostUpdDays int,
-						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
-						InfUser varchar(20),InfDate datetime,Revision bit,ClipperCost bit) x
+						StockCri int,StockMin int,UpdUPrice bit,
+						UpdBaseCost bit,UpdReplCost bit,ReplCostUpdDays int,
+						AllowChg bit,AllowDev bit,QuoteReq bit,InfDays int,InfNote varchar(250),
+						InfUser varchar(20),InfDate datetime,ClipperCost bit) x
+					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
+					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 				Where a.ProductID=x.ProductID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

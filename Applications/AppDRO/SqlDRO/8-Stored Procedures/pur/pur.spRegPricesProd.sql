@@ -1,8 +1,8 @@
 ﻿Create Or Alter Procedure [pur].[uspGetPricesProdProd]
 (
-	@LaboratoryID int,	@DrugID int,@PTypeID int,@CTempID int,@HTypeID int,@GroupID int,
+	@LaboratoryID int,@DrugID int,@PTypeID int,@CTempID int,@HTypeID int,@GroupID int,
 	@LabListRel int,@ClipperRel int,@UpdUPrice int,@InPriceList int,@UpdReplCost int,
-	@Active int,@Enabled int,@CostDes bit,@PriceDes bit, @InfNote bit,@StockCri bit,
+	@Active int,@Enabled int,@InfNote bit,@StockCri bit,
 	@Discontinued bit,@TempLack bit,@AllowChg bit,@AllowDev bit,@QuoteReq bit,
 	@AlfaBeta bit,@ClipperCost int,	@UserLog varchar(20)
 )
@@ -21,7 +21,7 @@ Begin
 			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discount1,a.Discount2,a.Discount3,
 			a.ReplCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
 			a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
-			a.InfDays,a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
+			a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
 			LaboratoryName=isnull(b.Name,''),DrugName=isnull(c.Name,''),
 			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
 			LabListRel=case when l.ProductID is null then 0 else 1 end,
@@ -53,8 +53,6 @@ Begin
 			and case when @UpdReplCost=0 then 1 when @UpdReplCost=1 and a.UpdReplCost=1 then 1 when @UpdReplCost=2 and a.UpdReplCost=0 then 1 else 0 end=1
 			and case when @Active=3 then 1 when @Active=1 and a.Active=1 then 1 when @Active=2 and a.Active=0 then 1 else 0 end=1
 			and case when @Enabled=3 then 1 when @Enabled=1 and a.Enabled=1 then 1 when @Enabled=2 and a.Enabled=1 then 1 else 0 end=1
-			and (@CostDes=0 or datediff(dd,a.ReplCostDate,getdate())>a.InfDays)
-			and (@PriceDes=0 or datediff(dd,a.UPriceDate,getdate())>a.InfDays)
 			and (@InfNote=0 or a.InfNote<>'')
 			and (@StockCri=0 or a.StockCri>isnull(z.QtyDisp,0))
 			and (@Discontinued=0 or a.Discontinued=1)
@@ -99,7 +97,7 @@ Begin
 					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
 					QuoteReq=z.QuoteReq,ClipperCost=z.ClipperCost,
 					StockMin=z.StockMin,StockCri=z.StockCri,
-					InfNote=z.InfNote,InfDays=z.InfDays,
+					InfNote=z.InfNote,
 					InfUser=@UserLog,InfDate=getdate()
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,
@@ -107,7 +105,7 @@ Begin
 					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
 					QuoteReq=x.QuoteReq,ClipperCost=x.ClipperCost,
 					StockMin=x.StockMin,StockCri=x.StockCri,
-					InfDays=x.InfDays,InfNote=x.InfNote
+					InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,
 						Discount1 smallmoney,Discount2 smallmoney,
@@ -117,7 +115,7 @@ Begin
 						TempLack bit,AllowChg bit,AllowDev bit,
 						QuoteReq bit,ClipperCost bit,
 						StockMin int,StockCri int,
-						InfDays int,InfNote varchar(250)) x) z
+						InfNote varchar(250)) x) z
 				Where y.ProductID=z.ProductID and
 					(y.ReplCost<>z.ReplCost 
 						or y.PAdjCost<>z.PAdjCost 
@@ -126,7 +124,6 @@ Begin
 						or y.AllowChg<>z.AllowChg
 						or y.StockMin<>z.StockMin
 						or y.StockCri<>z.StockCri
-						or y.InfDays<>z.InfDays
 						or y.InfNote<>z.InfNote)
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

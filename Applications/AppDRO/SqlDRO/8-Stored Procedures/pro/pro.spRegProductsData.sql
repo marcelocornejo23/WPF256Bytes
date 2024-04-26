@@ -3,7 +3,7 @@
 	@LaboratoryID int,@DrugID int,@PTypeID int,
 	@DosageID int,@HTypeID int,@AMethID int,
 	@CTypeID int,@STypeID int,@TClassID int,
-	@CTempID int,@Facturados bit,@Revisado bit,@Revisar bit,
+	@CTempID int,@Facturados bit,
 	@Serialized bit,@Labelled bit,@Active bit,@SNTInf bit,
 	@UserLog varchar(20)
 )
@@ -16,7 +16,6 @@ Begin
 			a.HTypeID,HTypeName=isnull(m.Name,''),a.InPriceList,
 			a.CTempID,CTempName=isnull(l.Name,''),a.CTempNote,
 			a.Serialized,a.Labelled,a.SNTInf,a.Discontinued,
-			a.Revision,a.RevUser,a.RevDate,
 			a.LaboratoryID,LaboratoryName=isnull(b.Name,''),
 			a.DrugID,DrugName=isnull(c.Name,''),
 			a.PTypeID,PTypeName=isnull(d.Name,''),
@@ -62,8 +61,6 @@ Begin
 					(a.ProductID>80000 or a.ProductID in 
 						(Select ProductID From [sal].[InvDesProds] 
 							Where ProductID<80000 Group By ProductID))))
-				and (@Revisado=0 or (@Revisado=1 and a.Revision=1))
-				and (@Revisar=0 or (@Revisar=1 and a.Revision=0))
 				and (@Serialized=a.Serialized or @Serialized=0)
 				and (@Labelled=a.Labelled or @Labelled=0)
 				and (@SNTInf=a.SNTInf or @SNTInf=0)
@@ -101,10 +98,7 @@ Begin
 					LaboratoryID=z.LaboratoryID,DrugID=z.DrugID,PTypeID=z.PTypeID,
 					DosageID=z.DosageID,MUnitID=z.MUnitID,UTypeID=z.UTypeID,
 					AMethID=z.AMethID,CTypeID=z.CTypeID,STypeID=z.STypeID,
-					TClassID=z.TClassID,
-					RevUser=case when z.Revision=1 then @UserLog else y.RevUser end,
-					RevDate=case when z.Revision=1 then getdate() else y.RevDate end,
-					Revision=z.Revision,UpdUser=@UserLog,UpdDate=getdate()
+					TClassID=z.TClassID,UpdUser=@UserLog,UpdDate=getdate()
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,ProductName=x.ProductName,
 					Detail=x.Detail,UnitName=x.UnitName,Active=x.Active,
@@ -118,8 +112,7 @@ Begin
 					PTypeID=x.PTypeID,DosageID=x.DosageID,
 					MUnitID=x.MUnitID,UTypeID=x.UTypeID,
 					AMethID=x.AMethID,CTypeID=x.CTypeID,
-					STypeID=x.STypeID,TClassID=x.TClassID,
-					Revision=x.Revision
+					STypeID=x.STypeID,TClassID=x.TClassID
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,ProductName varchar(50),
 						Detail varchar(50),UnitName varchar(100),
@@ -131,7 +124,7 @@ Begin
 						Units int,LaboratoryID int,DrugID int,
 						PTypeID int,DosageID int,MUnitID int,
 						UTypeID int,AMethID int,CTypeID int,
-						STypeID int,TClassID int,Revision bit) x) z
+						STypeID int,TClassID int) x) z
 				Where y.ProductID=z.ProductID
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

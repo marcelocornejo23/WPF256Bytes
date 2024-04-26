@@ -94,9 +94,6 @@ namespace EdlDRO
         private int _drugcliid;
         private int _unitscli;
         private string _drugcliname;
-        private int _prodfoxid;
-        private string _prodfoxdesc;
-        private int _unitsfox;
         private bool _inpricelist;
         private string _lista;
         private string _codbarras;
@@ -129,7 +126,7 @@ namespace EdlDRO
                 int RetVal = 0;
                 if (ProdCliID == 0)
                 {
-                    RetVal = ProdFoxID > 0 ? 1 : 2;
+                    RetVal = 2;
                 }
                 return RetVal;
             }
@@ -171,25 +168,6 @@ namespace EdlDRO
         public bool Revision
         {
             get { return ProdCliID > 0 & UnitsCli == 0 ? true : false; }
-        }
-        public int ProdFoxID
-        {
-            get { return _prodfoxid; }
-            set
-            {
-                _prodfoxid = value; RaisePropertyChanged("ProdFoxID");
-                RaisePropertyChanged("Revprodcli");
-            }
-        }
-        public string ProdFoxDesc
-        {
-            get { return _prodfoxdesc; }
-            set { _prodfoxdesc = value; RaisePropertyChanged("ProdFoxDesc"); }
-        }
-        public int UnitsFox
-        {
-            get { return _unitsfox; }
-            set { _unitsfox = value; RaisePropertyChanged("UnitsFox"); }
         }
         public bool InPriceList
         {
@@ -271,21 +249,6 @@ namespace EdlDRO
             {
                 return Discontinued ? "gray" : "white";
             }
-        }
-        #endregion
-
-        #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "UntisFox":
-                    if (UnitsFox == 0 & ProdFoxID > 0)
-                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO FOXPRO DEBE SER MAYOR QUE CERO";
-                    break;
-            }
-            return ErrorMsg;
         }
         #endregion
 

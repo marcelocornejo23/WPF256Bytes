@@ -294,6 +294,7 @@ namespace EdlDRO
         private int _alfabetaid;
         private bool? _upduprice;
         private bool? _updlprice;
+        private bool? _updbasecost;
         private bool? _updreplcost;
         private int _amethid;
         private int _dosageid;
@@ -358,27 +359,20 @@ namespace EdlDRO
         private decimal _tasaimpint;
         private int _expminmonth;
         private int _stockcri;
-        private int _produpddays;
         private int _stockmin;
         private bool? _allowchg;
         private bool? _allowdev;
         private bool? _quotereq;
+        private int _infdays;
         private string _infnote;
         private string _infuser;
         private DateTime _infdate;
-        private bool? _revision;
-        private string _revuser;
-        private DateTime _revdate;
         private bool? _inpricelist;
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discount3;
         private int _prodcliid;
-        private int _prodfoxid;
-        private int _prodnueid;
         private int _unitscli;
-        private int _unitsfox;
-        private int _unitsnue;
         private int _prodfraid;
         private string _prodfraname;
         private bool? _clippercost;
@@ -467,6 +461,11 @@ namespace EdlDRO
         {
             get { return _updlprice; }
             set { _updlprice = value; RaisePropertyChanged("UpdLPrice"); }
+        }
+        public bool? UpdBaseCost
+        {
+            get { return _updbasecost; }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
         }
         public bool? UpdReplCost
         {
@@ -777,7 +776,12 @@ namespace EdlDRO
         public decimal LPrice
         {
             get { return _lprice; }
-            set { _lprice = value; RaisePropertyChanged("LPrice"); }
+            set
+            {
+                _lprice = value; RaisePropertyChanged("LPrice");
+                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("CompCostUnit");
+            }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime LPriceDate
@@ -890,7 +894,11 @@ namespace EdlDRO
         public DateTime ReplCostDate
         {
             get { return _replcostdate; }
-            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
+            set
+            {
+                _replcostdate = value; RaisePropertyChanged("ReplCostDate");
+                RaisePropertyChanged("FlagAct");
+            }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public string ReplCostUser
@@ -1008,11 +1016,6 @@ namespace EdlDRO
             get { return _stockcri; }
             set { _stockcri = value; RaisePropertyChanged("StockCri"); }
         }
-        public int InfDays
-        {
-            get { return _produpddays; }
-            set { _produpddays = value; RaisePropertyChanged("InfDays"); }
-        }
         public int StockMin
         {
             get { return _stockmin; }
@@ -1034,6 +1037,14 @@ namespace EdlDRO
             set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
+        public int InfDays
+        {
+            get { return _infdays; }
+            set { _infdays = value; RaisePropertyChanged("InfDays");
+                RaisePropertyChanged("FlagAct");
+            }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string InfNote
         {
             get { return _infnote; }
@@ -1053,31 +1064,6 @@ namespace EdlDRO
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
-        public string RevUser
-        {
-            get { return _revuser; }
-            set
-            {
-                _revuser = value; RaisePropertyChanged("RevUser");
-                RaisePropertyChanged("Revision");
-            }
-        }
-
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public bool? Revision
-        {
-            get { return _revision; }
-            set { _revision = value; RaisePropertyChanged("Revision"); }
-        }
-
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public DateTime RevDate
-        {
-            get { return _revdate; }
-            set { _revdate = value; RaisePropertyChanged("RevDate"); }
-        }
-
-        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? InPriceList
         {
             get { return _inpricelist; }
@@ -1087,20 +1073,62 @@ namespace EdlDRO
         public decimal Discount1
         {
             get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+            set
+            {
+                _discount1 = value; RaisePropertyChanged("Discount1");
+                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("CompCostUnit");
+            }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal Discount2
         {
             get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+            set
+            {
+                _discount2 = value; RaisePropertyChanged("Discount2");
+                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("CompCostUnit");
+            }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal Discount3
         {
             get { return _discount3; }
-            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+            set
+            {
+                _discount3 = value; RaisePropertyChanged("Discount3");
+                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("CompCostUnit");
+            }
         }
+
+        public decimal CompCost
+        {
+            get
+            {
+                decimal RetVal;
+                RetVal = LPrice;
+                RetVal -= Math.Round(RetVal * Discount1 / 100, 2);
+                RetVal -= Math.Round(RetVal * Discount2 / 100, 2);
+                RetVal -= Math.Round(RetVal * Discount3 / 100, 2);
+                return RetVal;
+            }
+        }
+        public decimal CompCostUnit
+        {
+            get
+            {
+                decimal RetVal;
+                RetVal = LPrice;
+                RetVal -= Math.Round(RetVal * Discount1 / 100, 2);
+                RetVal -= Math.Round(RetVal * Discount2 / 100, 2);
+                RetVal -= Math.Round(RetVal * Discount3 / 100, 2);
+                RetVal = Math.Round(RetVal / (Units == 0 ? 1 : Units), 2);
+                return RetVal;
+            }
+        }
+
         [Edl256.Help(HelpText = "NotDuplicate")]
         public int ProdCliID
         {
@@ -1108,34 +1136,10 @@ namespace EdlDRO
             set { _prodcliid = value; RaisePropertyChanged("ProdCliID"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
-        public int ProdFoxID
-        {
-            get { return _prodfoxid; }
-            set { _prodfoxid = value; RaisePropertyChanged("ProdFoxID"); }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public int ProdNueID
-        {
-            get { return _prodnueid; }
-            set { _prodnueid = value; RaisePropertyChanged("ProdNueID"); }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
         public int UnitsCli
         {
             get { return _unitscli; }
             set { _unitscli = value; RaisePropertyChanged("UnitsCli"); }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public int UnitsFox
-        {
-            get { return _unitsfox; }
-            set { _unitsfox = value; RaisePropertyChanged("UnitsFox"); }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public int UnitsNue
-        {
-            get { return _unitsnue; }
-            set { _unitsnue = value; RaisePropertyChanged("UnitsNue"); }
         }
         public int ProdFraID
         {
@@ -1154,6 +1158,37 @@ namespace EdlDRO
             set { _clippercost = value; RaisePropertyChanged("ClipperCost"); }
         }
         #endregion
+
+        public string FlagAct
+        {
+            get
+            {
+                string retval = "white";
+                if (ProductID != 0 && Active != null)
+                {
+                    DateTime Hoy = DateTime.Today;
+                    if (!(bool)Active || (bool)Discontinued)
+                        retval = "gray";
+                    else
+                    {
+                        if (ReplCost <= 0) retval = "red";
+                        else
+                        {
+                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                                retval = "green";
+                            else
+                            {
+                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                    retval = "red";
+                                else
+                                    retval = "yellow";
+                            }
+                        }
+                    }
+                }
+                return retval;
+            }
+        }
     }
     #endregion
 
@@ -3063,7 +3098,7 @@ namespace EdlDRO
                 _putil = value;
                 RaisePropertyChanged("PUtil");
                 Price = Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PUtil, DecPrice);
-                PriceUnid= Units > 0 ? Math.Round(Price / Units, DecPrice) : 0;
+                PriceUnid = Units > 0 ? Math.Round(Price / Units, DecPrice) : 0;
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("PriceUnix");

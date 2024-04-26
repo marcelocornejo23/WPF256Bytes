@@ -26,7 +26,6 @@ namespace EdlDRO.Compras
         private int _active;
         private int _enabled;
         private bool _costdes;
-        private bool _pricedes;
         private bool _infnote;
         private bool _infdays;
         private bool _stockcri;
@@ -114,11 +113,6 @@ namespace EdlDRO.Compras
             get { return _costdes; }
             set { _costdes = value; RaisePropertyChanged("CostDes"); }
         }
-        public bool PriceDes
-        {
-            get { return _pricedes; }
-            set { _pricedes = value; RaisePropertyChanged("PriceDes"); }
-        }
         public bool InfNote
         {
             get { return _infnote; }
@@ -177,6 +171,7 @@ namespace EdlDRO.Compras
         private bool _upduprice;
         private bool _updlprice;
         private bool _updreplcost;
+        private bool _updbasecost;
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discount3;
@@ -258,6 +253,11 @@ namespace EdlDRO.Compras
         {
             get { return _updreplcost; }
             set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
+        }
+        public bool UpdBaseCost
+        {
+            get { return _updbasecost; }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
         }
         public decimal Discount1
         {

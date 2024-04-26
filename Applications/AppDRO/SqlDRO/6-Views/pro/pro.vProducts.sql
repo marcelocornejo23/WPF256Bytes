@@ -12,7 +12,12 @@ As
 		MUnitName=isnull(e.name,''),
 		CTempName=isnull(g.Name,''),
 		ProdFraName=case when h.ProductID is null then '' else
-			rtrim(h.name)+' '+rtrim(h.detail) end
+			rtrim(h.name)+' '+rtrim(h.detail) end,
+		InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
+			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
+			when a.HTypeID=1 then p.DaysUpdCostTroq
+			when a.HTypeID<>1 then p.DaysUpdCostHosp end
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -21,12 +26,14 @@ As
 		Left Outer Join [pro].[ProductTypes] f On a.PTypeID=f.PTypeID
 		Left Outer Join [pro].[ConservationTemps] g On a.CTempID=g.CTempID
 		Left Outer Join [pro].[Products] h On a.ProdFraID=h.ProductID
+		Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 GO
 
 Create Or Alter View [pro].[vProductsInf]
 As
 	Select a.ProductID,ProductName=a.Name,a.Detail,a.UnitName,a.Active,a.Enabled,
-		a.BarCode,a.Troquel,a.Gtin,a.Certificate,a.UpdUPrice,a.UpdReplCost,
+		a.BarCode,a.Troquel,a.Gtin,a.Certificate,
+		a.UpdUPrice,a.UpdLPrice,a.UpdBaseCost,a.UpdReplCost,
 		a.Units,a.Power,a.ExpMinMonth,a.PPrice,
 		a.SNTInf,a.Serialized,a.Labelled,
 		a.TempLack,a.Fragile,y.PDrugID,

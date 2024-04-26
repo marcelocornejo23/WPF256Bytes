@@ -118,14 +118,6 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>                
             </Grid.ColumnDefinitions>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="CostDes" 
-                Key="Costos Desactualizados:" valBinding="True"
-                lblWidth="120" cntMargin="0,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="1" x:Name="PriceDes" 
-                Key="Precios Desactualizados:" valBinding="True"
-                lblWidth="120" cntMargin="10,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="2" x:Name="InfNote" 
                 Key="Observaciones:" valBinding="True"
                 lblWidth="70" cntMargin="10,0,0,0"
@@ -432,22 +424,6 @@
                     <DataGridTextColumn Binding="{Binding InfNote}" 
                         Header="OBSERVACIONES" Width="250" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="ACT" Width="30">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding InfDays, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <cc:dgTextBoxInteger MaxLength="3"   
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                    Text="{Binding Path=InfDays, StringFormat={}{0:0;;#}, 
-                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>
                     <DataGridTextColumn Binding="{Binding InfUser}" 
                         Header="USUARIO" Width="130" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

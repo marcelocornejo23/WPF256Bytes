@@ -24,10 +24,7 @@ namespace EdlDRO.Compras
         private int _inpricelist;
         private int _active;
         private int _enabled;
-        private bool _costdes;
-        private bool _pricedes;
         private bool _infnote;
-        private bool _infdays;
         private bool _stockcri;
         private bool _discontinued;
         private bool _templack;
@@ -108,25 +105,10 @@ namespace EdlDRO.Compras
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
-        public bool CostDes
-        {
-            get { return _costdes; }
-            set { _costdes = value; RaisePropertyChanged("CostDes"); }
-        }
-        public bool PriceDes
-        {
-            get { return _pricedes; }
-            set { _pricedes = value; RaisePropertyChanged("PriceDes"); }
-        }
         public bool InfNote
         {
             get { return _infnote; }
             set { _infnote = value; RaisePropertyChanged("InfNote"); }
-        }
-        public bool InfDays
-        {
-            get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays"); }
         }
         public bool StockCri
         {
@@ -196,7 +178,6 @@ namespace EdlDRO.Compras
         private bool _allowdev;
         private bool _quotereq;
         private string _infnote;
-        private int _infdays;
         private string _infuser;
         private DateTime _infdate;
         private bool _lablistrel;
@@ -348,11 +329,6 @@ namespace EdlDRO.Compras
         {
             get { return _infnote; }
             set { _infnote = value; RaisePropertyChanged("InfNote"); }
-        }
-        public int InfDays
-        {
-            get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays"); }
         }
         public string InfUser
         {
