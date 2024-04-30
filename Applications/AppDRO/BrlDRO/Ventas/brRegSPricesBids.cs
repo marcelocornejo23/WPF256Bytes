@@ -44,7 +44,7 @@ namespace BrlDRO.Ventas
                     oItem.BasListID = Bdl256.fnHelper.ConvertToInt32(dr["BasListID"]);
                     oItem.PurListID = Bdl256.fnHelper.ConvertToInt32(dr["PurListID"]);
                     oItem.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
-                    oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["Cost"]);
+                    oItem.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
                     oItem.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oItem.UPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
                     oItem.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
@@ -52,11 +52,6 @@ namespace BrlDRO.Ventas
                     oItem.PTope = Bdl256.fnHelper.ConvertToDecimal(dr["PTope"]);
                     oItem.ApplyPTope = Bdl256.fnHelper.ConvertToBool(dr["ApplyPTope"]);
                     oItem.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
-                    oItem.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
-                    oItem.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
-                    oItem.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
-                    oItem.UpdUPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
-                    oItem.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
                     oItem.InfNote = dr["InfNote"].ToString().Trim();
                     objReg.Details.Add(oItem);
                     if (oItem.PListID == objReg.PListID1 & objReg.PerUtiAdj == 0)

@@ -180,7 +180,7 @@ namespace AppDRO
                     item.L1Price = item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, item.Decimals) -
                                               Math.Round((item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, 2)) * item.L1Disc2 / 100, item.Decimals);
                     item.L1PriceUni = Math.Round(item.L1Price / item.Units, item.Decimals);
-                    item.L1UtiPrice = item.L1Cost > 0 ? (item.L1Price * 100 / item.L1Cost) - 100 : 0;
+                    item.L1UtiPrice = item.BaseCost > 0 ? (item.L1Price * 100 / item.BaseCost) - 100 : 0;
                     item.L1PerUti = item.HTypeID == 1 ? objReg.PerUtiSug : objReg.PerHosSug;
                 }
             }
@@ -199,7 +199,7 @@ namespace AppDRO
                     item.L1Price = item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, item.Decimals) -
                                               Math.Round((item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, 2)) * item.L1Disc2 / 100, item.Decimals);
                     item.L1PriceUni = Math.Round(item.L1Price / item.Units, item.Decimals);
-                    item.L1UtiPrice = item.L1Cost > 0 ? (item.L1Price * 100 / item.L1Cost) - 100 : 0;
+                    item.L1UtiPrice = item.BaseCost > 0 ? (item.L1Price * 100 / item.BaseCost) - 100 : 0;
                     item.L1PerUti = item.HTypeID == 1 ? objReg.PerUtiSug : objReg.PerHosSug;
                 }
             }
@@ -238,11 +238,11 @@ namespace AppDRO
                 {
                     if (objPrev.L1PAdjPrec != objCurr.L1PAdjPrec)
                     {
-                        objCurr.L1UPrice = objCurr.L1Cost + Math.Round(objCurr.L1Cost * objCurr.L1PAdjPrec / 100, 2);
+                        objCurr.L1UPrice = objCurr.BaseCost + Math.Round(objCurr.BaseCost * objCurr.L1PAdjPrec / 100, 2);
                         objCurr.L1Price = objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, objCurr.Decimals) -
                             Math.Round((objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, 2)) * objCurr.L1Disc2 / 100, objCurr.Decimals);
                         objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
-                        objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
+                        objCurr.L1UtiPrice = objCurr.BaseCost > 0 ? (objCurr.L1Price * 100 / objCurr.BaseCost) - 100 : 0;
                     }
                     else
                     {
@@ -251,7 +251,7 @@ namespace AppDRO
                             objCurr.L1Price = objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, objCurr.Decimals) -
                                 Math.Round((objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, 2)) * objCurr.L1Disc2 / 100, objCurr.Decimals);
                             objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
-                            objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
+                            objCurr.L1UtiPrice = objCurr.BaseCost > 0 ? (objCurr.L1Price * 100 / objCurr.BaseCost) - 100 : 0;
                         }
                         else
                         {
@@ -260,14 +260,14 @@ namespace AppDRO
                                 objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
                                 objCurr.L1Disc2 = 0;
                                 objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
-                                objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
+                                objCurr.L1UtiPrice = objCurr.BaseCost > 0 ? (objCurr.L1Price * 100 / objCurr.BaseCost) - 100 : 0;
                             }
                             else
                             {
                                 if (objPrev.L1PriceUni != objCurr.L1PriceUni)
                                 {
                                     objCurr.L1Price = Math.Round(objCurr.L1PriceUni * objCurr.Units, objCurr.Decimals);
-                                    objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? (objCurr.L1Price * 100 / objCurr.L1Cost) - 100 : 0;
+                                    objCurr.L1UtiPrice = objCurr.BaseCost > 0 ? (objCurr.L1Price * 100 / objCurr.BaseCost) - 100 : 0;
                                     objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
                                     objCurr.L1Disc2 = 0;
                                 }
@@ -275,7 +275,7 @@ namespace AppDRO
                                 {
                                     if (objPrev.L1UtiPrice != objCurr.L1UtiPrice)
                                     {
-                                        objCurr.L1Price = objCurr.L1Cost + Math.Round(objCurr.L1Cost * objCurr.L1UtiPrice / 100, objCurr.Decimals);
+                                        objCurr.L1Price = objCurr.BaseCost + Math.Round(objCurr.BaseCost * objCurr.L1UtiPrice / 100, objCurr.Decimals);
                                         objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
                                         objCurr.L1Disc2 = 0;
                                         objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);

@@ -18,8 +18,14 @@ Begin
 			a.PAdjCost,a.PAdjPrec,a.PUtiCost,
 			a.Discount1,a.Discount2,a.Discount3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
-			a.LPrice,a.LPriceDate,a.UpdLPrice,a.UpdUPrice,a.UpdReplCost,
-			a.InfDays,a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
+			a.LPrice,a.LPriceDate,a.UpdLPrice,
+			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
+			a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
+			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
+			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
+			when a.HTypeID=1 then p.DaysUpdCostTroq
+			when a.HTypeID<>1 then p.DaysUpdCostHosp end,
 			LaboratoryName=isnull(b.Name,''),DrugName=isnull(c.Name,''),
 			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
 			ProdClipID=isnull(y.COD,0),ProdClipName=isnull(y.NOM,''),
@@ -35,6 +41,7 @@ Begin
 				and z.StockID=1
 			Left Outer Join [pro].[ProductsErpHos] x On a.ProductID=x.ProductID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end)=y.COD
+			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
 			and (@DrugID=0 or @DrugID=a.DrugID)
 			and (@PTypeID=0 or @PTypeID=a.PTypeID)

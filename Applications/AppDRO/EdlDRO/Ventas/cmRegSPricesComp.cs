@@ -78,6 +78,7 @@ namespace EdlDRO.Ventas
         private string _laboratoryname;
         private string _drugname;
         private string _ptypename;
+        private decimal _basecost;
         #endregion
 
         #region Fields Similar
@@ -89,7 +90,6 @@ namespace EdlDRO.Ventas
         private string _power;
         private bool _priceunq;
         private int _units;
-        private decimal _replcost;
         #endregion
 
         #region Fields Listas
@@ -223,6 +223,13 @@ namespace EdlDRO.Ventas
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
         }
+        public decimal BaseCost
+        {
+            get { return _basecost; }
+            set { _basecost = value; RaisePropertyChanged("BaseCost");
+                RaisePropertyChanged("Similar");
+            }
+        }
         #endregion
 
         #region Properties Similar
@@ -292,16 +299,7 @@ namespace EdlDRO.Ventas
             }
         }
 
-        public decimal ReplCost
-        {
-            get { return _replcost; }
-            set
-            {
-                _replcost = value;
-                RaisePropertyChanged("ReplCost");
-                RaisePropertyChanged("Similar");
-            }
-        }
+
 
         //este campo tiene el mismo valor en todos los productos
         //hospitalarios o institucionales que contienen la misma
@@ -314,7 +312,7 @@ namespace EdlDRO.Ventas
             {
                 return Edl256.Helper.GetSimilar(HTypeID, PriceUnq,
                     ProductID, DrugID, DosageComp, MUnitID, Power,
-                    ReplCost);
+                    BaseCost);
             }
         }
         public string SaleType
@@ -1091,7 +1089,7 @@ namespace EdlDRO.Ventas
                         Power = y.First().Power,
                         PriceUnq = y.First().PriceUnq,
                         Units = y.First().Units,
-                        ReplCost = y.First().Cost,
+                        BaseCost = y.First().BaseCost,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
@@ -1104,7 +1102,7 @@ namespace EdlDRO.Ventas
                         if (item.PListID == PListID1)
                         {
                             itep.L1PurListID = item.PurListID;
-                            itep.L1Cost = item.Cost;
+                            itep.L1Cost = item.BaseCost;
                             itep.L1UPrice = item.UPrice;
                             itep.L1PAdjPrec = item.PAdjPrec;
                             itep.L1UPriceDate = item.UPriceDate;
@@ -1123,7 +1121,7 @@ namespace EdlDRO.Ventas
                         {
                             itep.L2PurListID = item.PurListID;
                             itep.L2ProductID = item.ProductID;
-                            itep.L2Cost = item.Cost;
+                            itep.L2Cost = item.BaseCost;
                             itep.L2UPrice = item.UPrice;
                             itep.L2PAdjPrec = item.PAdjPrec;
                             itep.L2UPriceDate = item.UPriceDate;
@@ -1142,7 +1140,7 @@ namespace EdlDRO.Ventas
                         {
                             itep.L3PurListID = item.PurListID;
                             itep.L3ProductID = item.ProductID;
-                            itep.L3Cost = item.Cost;
+                            itep.L3Cost = item.BaseCost;
                             itep.L3UPrice = item.UPrice;
                             itep.L3PAdjPrec = item.PAdjPrec;
                             itep.L3UPriceDate = item.UPriceDate;
@@ -1161,7 +1159,7 @@ namespace EdlDRO.Ventas
                         {
                             itep.L4PurListID = item.PurListID;
                             itep.L4ProductID = item.ProductID;
-                            itep.L4Cost = item.Cost;
+                            itep.L4Cost = item.BaseCost;
                             itep.L4UPrice = item.UPrice;
                             itep.L4PAdjPrec = item.PAdjPrec;
                             itep.L4UPriceDate = item.UPriceDate;
@@ -1180,7 +1178,7 @@ namespace EdlDRO.Ventas
                         {
                             itep.L5PurListID = item.PurListID;
                             itep.L5ProductID = item.ProductID;
-                            itep.L5Cost = item.Cost;
+                            itep.L5Cost = item.BaseCost;
                             itep.L5UPrice = item.UPrice;
                             itep.L5PAdjPrec = item.PAdjPrec;
                             itep.L5UPriceDate = item.UPriceDate;

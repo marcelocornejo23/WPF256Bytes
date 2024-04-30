@@ -318,7 +318,9 @@ namespace EdlDRO.Compras
         public DateTime ReplCostDate
         {
             get { return _replcostdate; }
-            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
+                RaisePropertyChanged("Flag");
+            }
         }
         public string ReplCostUser
         {
@@ -394,7 +396,9 @@ namespace EdlDRO.Compras
         public int InfDays
         {
             get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays"); }
+            set { _infdays = value; RaisePropertyChanged("InfDays");
+                RaisePropertyChanged("Flag");
+            }
         }
         public string InfUser
         {
@@ -440,19 +444,29 @@ namespace EdlDRO.Compras
         {
             get
             {
-                string retval = "";
-                //if (Item != 0)
-                //{
-                //    if (ProductID == 0)
-                //        retval = "red";
-                //    else
-                //    {
-                //        if (LabProdID == 0)
-                //        {
-                //            retval = "green";
-                //        }
-                //    }
-                //}
+                string retval = "white";
+                if (ProductID != 0)
+                {
+                    DateTime Hoy = DateTime.Today;
+                    if (!(bool)Active || (bool)Discontinued)
+                        retval = "gray";
+                    else
+                    {
+                        if (ReplCost <= 0) retval = "red";
+                        else
+                        {
+                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                                retval = "green";
+                            else
+                            {
+                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                    retval = "red";
+                                else
+                                    retval = "yellow";
+                            }
+                        }
+                    }
+                }
                 return retval;
             }
         }

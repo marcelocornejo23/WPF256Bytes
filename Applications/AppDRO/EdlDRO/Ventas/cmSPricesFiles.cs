@@ -117,8 +117,8 @@ namespace EdlDRO.Ventas
         private int _prodclipid;
         private string _prodclipname;
         private int _units;
+        private decimal _basecost;
         private decimal _padjprec;
-        private decimal _replcost;
         private decimal _unitprice;
         private decimal _disc1;
         private decimal _disc2;
@@ -173,10 +173,10 @@ namespace EdlDRO.Ventas
             get { return _unitprice; }
             set { _unitprice = value; RaisePropertyChanged("UnitPrice"); }
         }
-        public decimal ReplCost
+        public decimal BaseCost
         {
-            get { return _replcost; }
-            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
+            get { return _basecost; }
+            set { _basecost = value; RaisePropertyChanged("BaseCost"); }
         }
         public decimal Disc1
         {
@@ -223,7 +223,7 @@ namespace EdlDRO.Ventas
             {
                 decimal price = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, Decimals) -
                     Math.Round((UnitPrice - Math.Round(UnitPrice * Disc1 / 100, 2)) * Disc2 / 100, Decimals);
-                return ReplCost > 0 ? Math.Round((price * 100 / ReplCost) - 100, Decimals) : 0;
+                return BaseCost > 0 ? Math.Round((price * 100 / BaseCost) - 100, Decimals) : 0;
             }
         }
     }
@@ -241,8 +241,8 @@ namespace EdlDRO.Ventas
         private int _units;
         private int _htypeid;
         private string _upduprice;
-        private decimal _replcost;
         private decimal _padjprec;
+        private decimal _basecost;
         public string FileName
         {
             get { return _filename; }
@@ -288,10 +288,10 @@ namespace EdlDRO.Ventas
             get { return _upduprice; }
             set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
         }
-        public decimal ReplCost
+        public decimal BaseCost
         {
-            get { return _replcost; }
-            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
+            get { return _basecost; }
+            set { _basecost = value; RaisePropertyChanged("BaseCost"); }
         }
         public decimal PAdjPrec
         {

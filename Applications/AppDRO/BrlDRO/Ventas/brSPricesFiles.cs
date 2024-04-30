@@ -29,7 +29,7 @@ namespace BrlDRO.Ventas
                     oEntity.ProdClipName = dr["ProdClipName"].ToString().Trim();
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
-                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
+                    oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
                     oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
@@ -91,7 +91,7 @@ namespace BrlDRO.Ventas
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     bool upduprice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
                     oEntity.UpdUPrice = upduprice ? "S" : "N";
-                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
+                    oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
                     oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                     oCollection.Add(oEntity);
                 }

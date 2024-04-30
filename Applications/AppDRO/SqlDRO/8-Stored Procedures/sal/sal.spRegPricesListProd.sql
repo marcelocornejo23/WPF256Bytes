@@ -20,12 +20,17 @@ Begin
 				Right('000'+Convert(varchar(3),e.DosageID),3) else i.DosageComp end,
 			e.UPrice,e.UPriceDate,e.Units,e.PAdjCost,e.PAdjPrec,
 			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
-			PTypeName=isnull(h.Name,''),
+			PTypeName=isnull(h.Name,''),PurListID=b.PListID,
+			e.Active,e.Discontinued,e.InPriceList,
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
-			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,Cost=e.ReplCost,
-			PDisc1=e.Discount1,PDisc2=e.Discount2,
-			e.UpdUPrice,e.UpdReplCost,e.ReplCostDate,e.InfNote
+			PTope=isnull(d.PTope,0),b.ApplyPTope,e.LPrice,
+			PDisc1=e.Discount1,PDisc2=e.Discount2,PDisc3=e.Discount3,
+			BaseCost=e.ReplCost,e.UpdBaseCost,e.ReplCostDate,e.InfNote,
+			InfDays=case when e.ReplCostUpdDays>0 then e.ReplCostUpdDays
+				when e.HTypeID=1 and f.DaysUpdCostTroq>0 then f.DaysUpdCostTroq
+				when e.HTypeID<>1 and f.DaysUpdCostHosp>0 then f.DaysUpdCostHosp
+				when e.HTypeID=1 then p.DaysUpdCostTroq
+				when e.HTypeID<>1 then p.DaysUpdCostHosp end
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -37,6 +42,7 @@ Begin
 		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
 		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
 		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
+		Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 		Where a.PListID=@PListID and e.InPriceList=1
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)
@@ -77,12 +83,10 @@ Begin
 				Right('000'+Convert(varchar(3),e.DosageID),3) else i.DosageComp end,
 			e.UPrice,e.UPriceDate,e.Units,e.PAdjCost,e.PAdjPrec,
 			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
-			PTypeName=isnull(h.Name,''),
+			PTypeName=isnull(h.Name,''),e.InfNote,
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,Cost=e.ReplCost,
-			PDisc1=e.Discount1,PDisc2=e.Discount2,
-			e.UpdUPrice,e.UpdReplCost,e.ReplCostDate,e.InfNote
+			PurListID=b.PListID,BaseCost=e.ReplCost
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -139,7 +143,7 @@ Begin
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,Cost=e.ReplCost
+			PurListID=b.PListID,BaseCost=e.ReplCost
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -194,9 +198,8 @@ Begin
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,Cost=e.ReplCost,
-			PDisc1=e.Discount1,PDisc2=e.Discount2,
-			e.UpdUPrice,e.UpdReplCost,e.ReplCostDate,e.InfNote,a.PerUtiAdj
+			PurListID=b.PListID,BaseCost=e.ReplCost,
+			e.InfNote,a.PerUtiAdj
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -262,11 +265,13 @@ Begin
 					and z.HTypeID>0
 					and y.HTypeID<>Z.HTypeID 
 			Update [pro].[Products]
-				Set UPrice=z.UPrice,PAdjPrec=z.PAdjPrec
+				Set UPrice=z.UPrice,PAdjPrec=z.PAdjPrec,
+					InPriceList=z.InPriceList
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,UPrice=x.UPrice,PAdjPrec=x.PAdjPrec
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,UPrice money,PAdjPrec decimal(19,7)) x
+					With (ProductID int,InPriceList bit,
+						UPrice money,PAdjPrec decimal(19,7)) x
 					Group By x.ProductID,x.UPrice,x.PAdjPrec) z
 				Where y.ProductID=z.ProductID and y.HTypeID>1 
 					and (y.UPrice<>z.UPrice or y.PAdjPrec<>z.PAdjPrec)

@@ -19,13 +19,8 @@ namespace EdlDRO.Ventas
         private string _laboratoryname;
         private string _drugname;
         private string _ptypename;
-        private decimal _pdisc1;
-        private decimal _pdisc2;
-        private DateTime _infdate;
-        private bool _upduprice;
+        private decimal _basecost;
         private string _infnote;
-        private bool _updreplcost;
-        private decimal _replcost;
         #endregion
 
         #region Fields Similar
@@ -139,31 +134,6 @@ namespace EdlDRO.Ventas
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
         }
-        public decimal PDisc1
-        {
-            get { return _pdisc1; }
-            set { _pdisc1 = value; RaisePropertyChanged("PDisc1"); }
-        }
-        public decimal PDisc2
-        {
-            get { return _pdisc2; }
-            set { _pdisc2 = value; RaisePropertyChanged("PDisc2"); }
-        }
-        public DateTime InfDate
-        {
-            get { return _infdate; }
-            set { _infdate = value; RaisePropertyChanged("InfDate"); }
-        }
-        public bool UpdUPrice
-        {
-            get { return _upduprice; }
-            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
-        }
-        public bool UpdReplCost
-        {
-            get { return _updreplcost; }
-            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
-        }
         public string InfNote
         {
             get { return _infnote; }
@@ -238,13 +208,13 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Similar");
             }
         }
-        public decimal ReplCost
+        public decimal BaseCost
         {
-            get { return _replcost; }
+            get { return _basecost; }
             set
             {
-                _replcost = value;
-                RaisePropertyChanged("ReplCost");
+                _basecost = value;
+                RaisePropertyChanged("BaseCost");
                 RaisePropertyChanged("Similar");
             }
         }
@@ -260,7 +230,7 @@ namespace EdlDRO.Ventas
             {
                 return Edl256.Helper.GetSimilar(HTypeID, PriceUnq,
                     ProductID, DrugID, DosageComp, MUnitID, Power,
-                    ReplCost);
+                    BaseCost);
             }
         }
         public string SaleType
@@ -749,13 +719,8 @@ namespace EdlDRO.Ventas
                         Power = y.First().Power,
                         PriceUnq = y.First().PriceUnq,
                         Units = y.First().Units,
-                        PDisc1 = y.First().PDisc1,
-                        PDisc2 = y.First().PDisc2,
-                        UpdReplCost = y.First().UpdReplCost,
-                        UpdUPrice = y.First().UpdUPrice,
-                        InfDate = y.First().InfDate,
                         InfNote = y.First().InfNote,
-                        ReplCost = y.First().Cost,
+                        BaseCost = y.First().BaseCost,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
@@ -768,7 +733,7 @@ namespace EdlDRO.Ventas
                         if (item.PListID == PListID2)
                         {
                             itep.L1PurListID = item.PurListID;
-                            itep.L1Cost = item.Cost;
+                            itep.L1Cost = item.BaseCost;
                             itep.L1UPrice = item.UPrice;
                             itep.L1PAdjPrec = item.PAdjPrec;
                             itep.L1UPriceDate = item.UPriceDate;
@@ -786,7 +751,7 @@ namespace EdlDRO.Ventas
                                 itep.L1PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
 
                                 itep.L2PurListID = item.PurListID;
-                                itep.L2Cost = item.Cost;
+                                itep.L2Cost = item.BaseCost;
                                 itep.L2UPrice = item.UPrice;
                                 itep.L2PAdjPrec = item.PAdjPrec;
                                 itep.L2UPriceDate = item.UPriceDate;
@@ -809,7 +774,7 @@ namespace EdlDRO.Ventas
                         {
                             itep.L3PurListID = item.PurListID;
                             itep.L3ProductID = item.ProductID;
-                            itep.L3Cost = item.Cost;
+                            itep.L3Cost = item.BaseCost;
                             itep.L3UPrice = item.UPrice;
                             itep.L3PAdjPrec = item.PAdjPrec;
                             itep.L3UPriceDate = item.UPriceDate;

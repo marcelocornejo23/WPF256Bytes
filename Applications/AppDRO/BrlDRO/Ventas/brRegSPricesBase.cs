@@ -44,7 +44,8 @@ namespace BrlDRO.Ventas
                     oItem.BasListID = Bdl256.fnHelper.ConvertToInt32(dr["BasListID"]);
                     oItem.PurListID = Bdl256.fnHelper.ConvertToInt32(dr["PurListID"]);
                     oItem.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
-                    oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["Cost"]);
+                    oItem.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
+                    oItem.LPrice = Bdl256.fnHelper.ConvertToDecimal(dr["LPrice"]);
                     oItem.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oItem.UPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
                     oItem.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
@@ -54,11 +55,15 @@ namespace BrlDRO.Ventas
                     oItem.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oItem.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
                     oItem.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
-                    oItem.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
-                    oItem.UpdUPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
-                    oItem.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
+                    oItem.PDisc3 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc3"]);
+                    oItem.ReplCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
+                    oItem.UpdBaseCost = Bdl256.fnHelper.ConvertToBool(dr["UpdBaseCost"]);
+                    oItem.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oItem.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
+                    oItem.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
                     oItem.InfNote = dr["InfNote"].ToString().Trim();
                     oItem.SaleType = Edl256.Helper.GetSaleType(oItem.HTypeID);
+                    oItem.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();

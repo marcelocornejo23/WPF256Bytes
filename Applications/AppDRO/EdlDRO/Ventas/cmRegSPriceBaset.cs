@@ -163,12 +163,15 @@ namespace EdlDRO.Ventas
         public int Units { get; set; }
         public decimal PAdjCost { get; set; }
         public decimal PAdjPrec { get; set; }
-        public bool UpdUPrice { get; set; }
-        public bool UpdReplCost { get; set; }
-        public decimal Cost { get; set; }
-        public DateTime InfDate { get; set; }
+        public bool UpdBaseCost { get; set; }
+        public bool Active { get; set; }
+        public bool Discontinued { get; set; }
+        public bool InPriceList { get; set; }
+        public decimal BaseCost { get; set; }
+        public DateTime ReplCostDate { get; set; }
         public string InfNote { get; set; }
         public string SaleType { get; set; }
+        public int InfDays { get; set; }
         #endregion
 
         #region Lista
@@ -184,8 +187,10 @@ namespace EdlDRO.Ventas
         public decimal Disc1 { get; set; }
         public decimal Disc2 { get; set; }
         public decimal PTope { get; set; }
+        public decimal LPrice { get; set; }
         public decimal PDisc1 { get; set; }
         public decimal PDisc2 { get; set; }
+        public decimal PDisc3 { get; set; }
         #endregion
     }
     #endregion
@@ -202,14 +207,19 @@ namespace EdlDRO.Ventas
         private string _laboratoryname;
         private string _drugname;
         private string _ptypename;
+        private decimal _basecost;
+        private decimal _lprice;
         private decimal _pdisc1;
         private decimal _pdisc2;
-        private DateTime _infdate;
-        private bool _upduprice;
+        private decimal _pdisc3;
+        private DateTime _replcostdate;
         private string _infnote;
-        private bool _updreplcost;
+        private bool _updbasecost;
+        private bool _active;
+        private bool _discontinued;
+        private bool _inpricelist;
         private string _saletype;
-        private decimal _replcost;
+        private int _infdays;
         #endregion
 
         #region Fields Similar
@@ -226,7 +236,6 @@ namespace EdlDRO.Ventas
         #region Fields Listas
         private int _l1purlistid;
         private decimal _l1peruti;
-        private decimal _l1cost;
         private decimal _l1padjprec;
         private decimal _l1utiprice;
         private decimal _l1uprice;
@@ -293,35 +302,95 @@ namespace EdlDRO.Ventas
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
         }
+        public decimal BaseCost
+        {
+            get { return _basecost; }
+            set { _basecost = value; RaisePropertyChanged("BaseCost");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public decimal LPrice
+        {
+            get { return _lprice; }
+            set { _lprice = value; RaisePropertyChanged("LPrice");
+                RaisePropertyChanged("CompCost");
+            }
+        }
         public decimal PDisc1
         {
             get { return _pdisc1; }
-            set { _pdisc1 = value; RaisePropertyChanged("PDisc1"); }
+            set { _pdisc1 = value; RaisePropertyChanged("PDisc1");
+                RaisePropertyChanged("CompCost");
+            }
         }
         public decimal PDisc2
         {
             get { return _pdisc2; }
-            set { _pdisc2 = value; RaisePropertyChanged("PDisc2"); }
+            set { _pdisc2 = value; RaisePropertyChanged("PDisc2");
+                RaisePropertyChanged("CompCost");
+            }
         }
-        public DateTime InfDate
+        public decimal PDisc3
         {
-            get { return _infdate; }
-            set { _infdate = value; RaisePropertyChanged("InfDate"); }
+            get { return _pdisc3; }
+            set { _pdisc3 = value; RaisePropertyChanged("PDisc3");
+                RaisePropertyChanged("CompCost");
+            }
         }
-        public bool UpdUPrice
+        public decimal ReplCost
         {
-            get { return _upduprice; }
-            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
+            get
+            {
+                decimal RetVal;
+                RetVal = LPrice;
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
+                return RetVal;
+            }
         }
-        public bool UpdReplCost
+        public DateTime ReplCostDate
         {
-            get { return _updreplcost; }
-            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
+            get { return _replcostdate; }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
+                RaisePropertyChanged("FlagAct");
+            }
+        }
+        public bool UpdBaseCost
+        {
+            get { return _updbasecost; }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
+        }
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active");
+                RaisePropertyChanged("FlagAct");
+            }
+        }
+        public bool Discontinued
+        {
+            get { return _discontinued; }
+            set { _discontinued = value; RaisePropertyChanged("Discontinued");
+                RaisePropertyChanged("FlagAct");
+            }
+        }
+        public bool InPriceList
+        {
+            get { return _inpricelist; }
+            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
         }
         public string InfNote
         {
             get { return _infnote; }
             set { _infnote = value; RaisePropertyChanged("InfNote"); }
+        }
+        public int InfDays
+        {
+            get { return _infdays; }
+            set { _infdays = value; RaisePropertyChanged("InfDays");
+                RaisePropertyChanged("FlagAct");
+            }
         }
         #endregion
 
@@ -391,16 +460,6 @@ namespace EdlDRO.Ventas
             }
         }
 
-        public decimal ReplCost
-        {
-            get { return _replcost; }
-            set
-            {
-                _replcost = value;
-                RaisePropertyChanged("ReplCost");
-                RaisePropertyChanged("Similar");
-            }
-        }
 
         //este campo tiene el mismo valor en todos los productos
         //hospitalarios o institucionales que contienen la misma
@@ -413,7 +472,7 @@ namespace EdlDRO.Ventas
             {
                 return Edl256.Helper.GetSimilar(HTypeID, PriceUnq,
                     ProductID, DrugID, DosageComp, MUnitID, Power,
-                    ReplCost);
+                    BaseCost);
             }
         }
         public string SaleType
@@ -445,11 +504,6 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("L1LisPrice");
                 RaisePropertyChanged("L1LisPriceUni");
             }
-        }
-        public decimal L1Cost
-        {
-            get { return _l1cost; }
-            set { _l1cost = value; RaisePropertyChanged("L1Cost"); }
         }
         public decimal L1UPrice
         {
@@ -517,7 +571,7 @@ namespace EdlDRO.Ventas
             {
                 string retval = "";
                 if (L1Price > 0)
-                    retval = L1Disc1 != ((L1UPrice - (L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals))) / L1UPrice) * 100 ? "red" : "";
+                    retval = L1Disc1 != ((L1UPrice - (BaseCost + Math.Round(BaseCost * L1PerUti / 100, Decimals))) / L1UPrice) * 100 ? "red" : "";
                 return retval;
             }
         }
@@ -529,7 +583,7 @@ namespace EdlDRO.Ventas
                 //D = ((P - F) / P) * 100
                 decimal retval = 0;
                 if (L1Price > 0)
-                    retval = ((L1UPrice - (L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals))) / L1UPrice) * 100;
+                    retval = ((L1UPrice - (BaseCost + Math.Round(BaseCost * L1PerUti / 100, Decimals))) / L1UPrice) * 100;
                 return retval;
             }
         }
@@ -538,7 +592,7 @@ namespace EdlDRO.Ventas
             get
             {
                 decimal retval = 0;
-                retval = L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals);
+                retval = BaseCost + Math.Round(BaseCost * L1PerUti / 100, Decimals);
                 return retval;
             }
         }
@@ -547,12 +601,13 @@ namespace EdlDRO.Ventas
             get
             {
                 decimal retval = 0;
-                retval = Math.Round((L1Cost + Math.Round(L1Cost * L1PerUti / 100, Decimals)) / Units, Decimals);
+                retval = Math.Round((BaseCost + Math.Round(BaseCost * L1PerUti / 100, Decimals)) / Units, Decimals);
                 return retval;
             }
         }
         #endregion
 
+        #region Flag
         public string Flag
         {
             get
@@ -560,12 +615,50 @@ namespace EdlDRO.Ventas
                 string MsgRent = "";
                 string MsgPrec = "";
                 MsgInvalid = "";
-                if (L1Cost == 0)
+                if (BaseCost == 0)
                     MsgRent = "COSTO CERO";
                 MsgInvalid = MsgRent + (String.IsNullOrEmpty(MsgRent) || String.IsNullOrEmpty(MsgPrec) ? "" : ", ") + MsgPrec;
                 return string.IsNullOrEmpty(MsgInvalid) ? "" : "red";
             }
         }
+        public string FlagColor1
+        {
+            get
+            {
+                string retval = "white";
+                if (ProductID != 0)
+                {
+                    DateTime Hoy = DateTime.Today;
+                    if (!(bool)Active || (bool)Discontinued)
+                        retval = "gray";
+                    else
+                    {
+                        if (BaseCost <= 0) retval = "red";
+                        else
+                        {
+                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                                retval = "green";
+                            else
+                            {
+                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                    retval = "red";
+                                else
+                                    retval = "yellow";
+                            }
+                        }
+                    }
+                }
+                return retval;
+            }
+        }
+        public string FlagColor2
+        {
+            get
+            {
+                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 2) == ReplCost ? "" : "yellow");
+            }
+        }
+        #endregion
 
         #region Validation Unique
         public override string UniqueID
@@ -649,14 +742,19 @@ namespace EdlDRO.Ventas
                         Power = y.First().Power,
                         PriceUnq = y.First().PriceUnq,
                         Units = y.First().Units,
+                        LPrice = y.First().LPrice,
                         PDisc1 = y.First().PDisc1,
                         PDisc2 = y.First().PDisc2,
-                        UpdReplCost = y.First().UpdReplCost,    
-                        UpdUPrice=y.First().UpdUPrice,
-                        InfDate = y.First().InfDate,
+                        PDisc3 = y.First().PDisc3,
+                        UpdBaseCost = y.First().UpdBaseCost,
+                        ReplCostDate = y.First().ReplCostDate,
                         InfNote = y.First().InfNote,    
                         SaleType = y.First().SaleType,
-                        ReplCost = y.First().Cost,
+                        BaseCost = y.First().BaseCost,
+                        InfDays = y.First().InfDays,
+                        Active=y.First().Active,
+                        Discontinued=y.First().Discontinued,
+                        InPriceList = y.First().InPriceList,    
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
@@ -667,7 +765,6 @@ namespace EdlDRO.Ventas
                     foreach (dgProductPricesBase itep in Products.Where(x => x.ProductID == item.ProductID))
                     {
                         itep.L1PurListID = item.PurListID;
-                        itep.L1Cost = item.Cost;
                         itep.L1UPrice = item.UPrice;
                         itep.L1PAdjPrec = item.PAdjPrec;
                         itep.L1UPriceDate = item.UPriceDate;
@@ -678,7 +775,7 @@ namespace EdlDRO.Ventas
                         itep.L1Price = item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, item.Decimals) -
                           Math.Round((item.UPrice - Math.Round(item.UPrice * item.Disc1 / 100, 2)) * item.Disc2 / 100, item.Decimals);
                         itep.L1PriceUni = Math.Round(itep.L1Price / item.Units, item.Decimals);
-                        itep.L1UtiPrice = itep.L1Cost > 0 ? (itep.L1Price * 100 / itep.L1Cost) - 100 : 0;
+                        itep.L1UtiPrice = itep.BaseCost > 0 ? (itep.L1Price * 100 / itep.BaseCost) - 100 : 0;
                         itep.L1PerUti = itep.HTypeID == 1 ? item.PerUtiSug : item.PerHosSug;
                     }
                 }
@@ -718,7 +815,7 @@ namespace EdlDRO.Ventas
                         itep.L1Price = itep.L1UPrice - Math.Round(itep.L1UPrice * itep.L1Disc1 / 100, itep.Decimals) -
                             Math.Round((itep.L1UPrice - Math.Round(itep.L1UPrice * itep.L1Disc1 / 100, 2)) * itep.L1Disc2 / 100, itep.Decimals);
                         itep.L1PriceUni = Math.Round(itep.L1Price / itep.Units, itep.Decimals);
-                        itep.L1UtiPrice = itep.L1Cost > 0 ? 100 + (itep.L1Price * 100 / itep.L1Cost) : 0;
+                        itep.L1UtiPrice = itep.BaseCost > 0 ? 100 + (itep.L1Price * 100 / itep.BaseCost) : 0;
                     }
                 }
             }

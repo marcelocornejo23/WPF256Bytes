@@ -44,7 +44,7 @@ namespace BrlDRO.Ventas
                     oItem.BasListID = Bdl256.fnHelper.ConvertToInt32(dr["BasListID"]);
                     oItem.PurListID = Bdl256.fnHelper.ConvertToInt32(dr["PurListID"]);
                     oItem.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
-                    oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["Cost"]);
+                    oItem.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
                     oItem.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oItem.UPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
                     oItem.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
