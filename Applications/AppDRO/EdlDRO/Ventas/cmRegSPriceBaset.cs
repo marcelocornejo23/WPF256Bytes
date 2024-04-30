@@ -313,28 +313,28 @@ namespace EdlDRO.Ventas
         {
             get { return _lprice; }
             set { _lprice = value; RaisePropertyChanged("LPrice");
-                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("ReplCost");
             }
         }
         public decimal PDisc1
         {
             get { return _pdisc1; }
             set { _pdisc1 = value; RaisePropertyChanged("PDisc1");
-                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("ReplCost");
             }
         }
         public decimal PDisc2
         {
             get { return _pdisc2; }
             set { _pdisc2 = value; RaisePropertyChanged("PDisc2");
-                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("ReplCost");
             }
         }
         public decimal PDisc3
         {
             get { return _pdisc3; }
             set { _pdisc3 = value; RaisePropertyChanged("PDisc3");
-                RaisePropertyChanged("CompCost");
+                RaisePropertyChanged("ReplCost");
             }
         }
         public decimal ReplCost

@@ -340,7 +340,7 @@ namespace EdlDRO
         private decimal _lastcost;
         private DateTime _lastcostdate;
         private decimal _averagecost;
-        private decimal _replcost;
+        private decimal _basecost;
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
@@ -779,8 +779,8 @@ namespace EdlDRO
             set
             {
                 _lprice = value; RaisePropertyChanged("LPrice");
-                RaisePropertyChanged("CompCost");
-                RaisePropertyChanged("CompCostUnit");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
             }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -811,11 +811,11 @@ namespace EdlDRO
             {
                 _lastcost = value; RaisePropertyChanged("LastCost");
                 RaisePropertyChanged("LastCostUnit");
-                if (_replcost == 0)
+                if (_basecost == 0)
                 {
-                    _replcost = _lastcost;
-                    RaisePropertyChanged("ReplCost");
-                    RaisePropertyChanged("ReplCostUnit");
+                    _basecost = _lastcost;
+                    RaisePropertyChanged("BaseCost");
+                    RaisePropertyChanged("BaseCostUnit");
                 }
             }
         }
@@ -835,16 +835,16 @@ namespace EdlDRO
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
-        public decimal ReplCost
+        public decimal BaseCost
         {
-            get { return _replcost; }
+            get { return _basecost; }
             set
             {
-                _replcost = value; RaisePropertyChanged("ReplCost");
-                RaisePropertyChanged("ReplCostUnit");
+                _basecost = value; RaisePropertyChanged("BaseCost");
+                RaisePropertyChanged("BaseCostUnit");
                 if (_upduprice != null && (bool)_upduprice == false)
                 {
-                    _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
+                    _uprice = _basecost + Math.Round(_basecost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
                     RaisePropertyChanged("UPriceUnit");
                 }
@@ -862,7 +862,7 @@ namespace EdlDRO
                 _padjprec = value; RaisePropertyChanged("PAdjPrec");
                 if (_upduprice != null && (bool)_upduprice == false)
                 {
-                    _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
+                    _uprice = _basecost + Math.Round(_basecost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
                     RaisePropertyChanged("UPriceUnit");
                 }
@@ -872,21 +872,21 @@ namespace EdlDRO
         {
             get
             {
-                return _replcost + Math.Round(_replcost * _puticost / 100, 2);
+                return _basecost + Math.Round(_basecost * _puticost / 100, 2);
             }
         }
         public decimal PricePUtiCostUnit
         {
             get
             {
-                return Math.Round((_replcost + Math.Round(_replcost * _puticost / 100, 2)) / (_units == 0 ? 1 : _units), 2);
+                return Math.Round((_basecost + Math.Round(_basecost * _puticost / 100, 2)) / (_units == 0 ? 1 : _units), 2);
             }
         }
-        public decimal ReplCostUnit
+        public decimal BaseCostUnit
         {
             get
             {
-                return Units > 0 ? Math.Round(ReplCost / Units, 2) : 0;
+                return Units > 0 ? Math.Round(BaseCost / Units, 2) : 0;
             }
         }
 
@@ -1076,8 +1076,8 @@ namespace EdlDRO
             set
             {
                 _discount1 = value; RaisePropertyChanged("Discount1");
-                RaisePropertyChanged("CompCost");
-                RaisePropertyChanged("CompCostUnit");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
             }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -1087,8 +1087,8 @@ namespace EdlDRO
             set
             {
                 _discount2 = value; RaisePropertyChanged("Discount2");
-                RaisePropertyChanged("CompCost");
-                RaisePropertyChanged("CompCostUnit");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
             }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -1098,12 +1098,12 @@ namespace EdlDRO
             set
             {
                 _discount3 = value; RaisePropertyChanged("Discount3");
-                RaisePropertyChanged("CompCost");
-                RaisePropertyChanged("CompCostUnit");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
             }
         }
 
-        public decimal CompCost
+        public decimal ReplCost
         {
             get
             {
@@ -1115,7 +1115,7 @@ namespace EdlDRO
                 return RetVal;
             }
         }
-        public decimal CompCostUnit
+        public decimal ReplCostUnit
         {
             get
             {
@@ -3310,7 +3310,7 @@ namespace EdlDRO
         private decimal _unitprice;
         private decimal _lastcost;
         private decimal _averagecost;
-        private decimal _replcost;
+        private decimal _basecost;
         #endregion
 
         #region Properties
@@ -3376,10 +3376,10 @@ namespace EdlDRO
             get { return _averagecost; }
             set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
         }
-        public decimal ReplCost
+        public decimal BaseCost
         {
-            get { return _replcost; }
-            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
+            get { return _basecost; }
+            set { _basecost = value; RaisePropertyChanged("BaseCost"); }
         }
         #endregion
     }

@@ -91,7 +91,7 @@ Begin
 			UPrice,UPriceDate,UPriceUser,UPriceUpdID,
 			LPrice,LPriceDate,UpdLPrice,
 			LastCost,LastCostDate,AverageCost,
-			ReplCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
+			BaseCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
 			PAdjCost,PAdjPrec,PUtiCost,
 			Discontinued,TempLack,Labelled,Serialized,PriceUnq,
 			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
@@ -144,7 +144,7 @@ Begin
 					UPrice,UPriceDate,UPriceUser,UPriceUpdID,
 					LPrice,LPriceDate,UpdLPrice,
 					LastCost,LastCostDate,AverageCost,Discontinued,
-					ReplCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
+					BaseCost,ReplCostDate,ReplCostUser,ReplCostUpdID,
 					PAdjCost,PAdjPrec,PUtiCost,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
@@ -165,7 +165,7 @@ Begin
 					x.UPrice,x.UPriceDate,x.UPriceUser,x.UPriceUpdID,
 					x.LPrice,x.LPriceDate,x.UpdLPrice,
 					x.LastCost,x.LastCostDate,x.AverageCost,x.Discontinued,
-					x.ReplCost,x.ReplCostDate,x.ReplCostUser,x.ReplCostUpdID,
+					x.BaseCost,x.ReplCostDate,x.ReplCostUser,x.ReplCostUpdID,
 					x.PAdjCost,x.PAdjPrec,x.PUtiCost,
 					x.TempLack,x.Labelled,x.Serialized,x.Imported,x.PTypeID,
 					x.SizeHeight,x.SizeLength,x.SizeWeight,x.SizeWidth,x.HTypeID,
@@ -195,7 +195,7 @@ Begin
 						UPrice money,UPriceDate date,UPriceUser varchar(20),UPriceUpdID int,
 						LPrice money,LPriceDate date,UpdLPrice bit,
 						HTypeID int,LastCost money,LastCostDate date,PTypeID int,
-						ReplCost money,ReplCostDate date,ReplCostUser varchar(20),ReplCostUpdID int,
+						BaseCost money,ReplCostDate date,ReplCostUser varchar(20),ReplCostUpdID int,
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						AverageCost money,Discontinued bit,TempLack bit,
 						Labelled bit,Serialized bit,Imported bit,ExpMinMonth int,
@@ -259,7 +259,7 @@ Begin
 					UPriceUser=x.UPriceUser,UPriceUpdID=x.UPriceUpdID,
 					LPrice=x.LPrice,LPriceDate=x.LPriceDate,UpdLPrice=x.UpdLPrice,
 					LastCost=x.LastCost,LastCostDate=x.LastCostDate,
-					ReplCost=x.ReplCost,ReplCostDate=x.ReplCostDate,
+					BaseCost=x.BaseCost,ReplCostDate=x.ReplCostDate,
 					ReplCostUser=x.ReplCostUser,ReplCostUpdID=x.ReplCostUpdID,
 					ReplCostUpdDays=case 
 						when x.HTypeID=1 and x.InfDays=l.DaysUpdCostTroq then 0
@@ -301,7 +301,7 @@ Begin
 						LPrice money,LPriceDate date,UpdLPrice bit,
 						ProdCliID int,UnitsCli int,
 						LastCost money,LastCostDate date,ExpMinMonth int,HTypeID int,
-						ReplCost money,ReplCostDate date,ReplCostUser varchar(20),ReplCostUpdID int,
+						BaseCost money,ReplCostDate date,ReplCostUser varchar(20),ReplCostUpdID int,
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
@@ -497,7 +497,7 @@ Begin
 		Select a.ProductID,ProdCliID=isnull(b.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end),
 			ProductName=isnull(c.NOM,''),Units=isnull(c.UNI,0),
 			UnitPrice=isnull(c.PRE,0),LastCost=isnull(c.COS,0),
-			AverageCost=isnull(c.CPR,0),ReplCost=isnull(c.COC,0),
+			AverageCost=isnull(c.CPR,0),BaseCost=isnull(c.COC,0),
 			LaboratoryName=isnull(d.NOM,''),DrugName=isnull(e.NOM,'')
 		From [pro].[Products] a
 		Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID

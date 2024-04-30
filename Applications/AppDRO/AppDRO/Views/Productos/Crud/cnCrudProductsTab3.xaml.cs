@@ -50,7 +50,7 @@ namespace AppDRO
             {
                 objDat.AverageCost = Math.Round(objFra.AverageCost * objDat.Units / objFra.Units, 2);
                 objDat.LastCost = Math.Round(objFra.LastCost * objDat.Units / objFra.Units, 2);
-                objDat.ReplCost = Math.Round(objFra.ReplCost * objDat.Units / objFra.Units, 2);
+                objDat.BaseCost = Math.Round(objFra.BaseCost * objDat.Units / objFra.Units, 2);
                 objDat.UPrice = Math.Round(objFra.UPrice * objDat.Units / objFra.Units, 2);
                 objDat.PUtiCost = objFra.PUtiCost;
                 objDat.PAdjPrec = objFra.PAdjPrec;

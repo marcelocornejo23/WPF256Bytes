@@ -89,8 +89,8 @@ Begin
 				Where y.ProductID=z.ProductID 
 					and z.UpdPPrice=1
 			Update [pro].[Products]
-				Set ReplCost=z.LReplCost,ReplCostUpdID=3,
-					Discount1=z.LDisc1,
+				Set BaseCost=case when y.UpdBaseCost=1 then z.LReplCost else y.BaseCost end,
+					ReplCostUpdID=3,Discount1=z.LDisc1,
 					Discount2=z.LDisc2,Discount3=z.LDisc3,
 					ReplCostUser=@UserLog,ReplCostDate=getdate(),
 					LPrice=z.LPriceBase,LPriceDate=getdate()

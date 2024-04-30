@@ -9,7 +9,7 @@ Begin
 	Begin Try
 		Select PListID=e.Codigo,a.ProductID,ProductName=b.Name,b.Detail,
 			Units=case when b.Units=0 then 1 else b.Units end,
-			UnitPrice=b.UPrice,b.ReplCost,b.PAdjPrec,a.Disc1,a.Disc2,
+			UnitPrice=b.UPrice,b.BaseCost,b.PAdjPrec,a.Disc1,a.Disc2,
 			ProdClipID=isnull(c.ProdCliID,a.ProductID),
 			ProdClipName=isnull(c.Description,d.NOM),
 			Relacionado=case when a.ProductID>70000 and c.ProdCliID is null then 0 else 1 end
@@ -65,7 +65,7 @@ Begin
 	Begin Try
 		Select a.ProductID,ProductName=a.Name,a.Detail,
 			Units=case when a.Units=0 then 1 else a.Units end,
-			a.HTypeID,a.UpdUPrice,a.ReplCost,a.PAdjPrec,
+			a.HTypeID,a.UpdUPrice,a.BaseCost,a.PAdjPrec,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
 			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end
@@ -79,7 +79,7 @@ Begin
 			Union
 		Select a.ProductID,ProductName=a.Name,a.Detail,
 			Units=case when a.Units=0 then 1 else a.Units end,
-			a.HTypeID,a.UpdUPrice,a.ReplCost,a.PAdjPrec,
+			a.HTypeID,a.UpdUPrice,a.BaseCost,a.PAdjPrec,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
 			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end

@@ -78,7 +78,8 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set ReplCost=z.ReplCost,PAdjCost=z.PAdjCost,
+				Set BaseCost=case when y.UpdBaseCost=1 then z.ReplCost else y.BaseCost end,
+					PAdjCost=z.PAdjCost,
 					Discontinued=z.Discontinued,TempLack=z.TempLack,
 					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
 					QuoteReq=z.QuoteReq,ClipperCost=z.ClipperCost,

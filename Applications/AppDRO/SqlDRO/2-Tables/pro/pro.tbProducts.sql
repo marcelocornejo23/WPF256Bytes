@@ -69,7 +69,7 @@ CREATE TABLE [pro].[Products](
 	[LastCost] [money] NOT NULL DEFAULT (0),
 	[LastCostDate] [date] NULL,
 	[AverageCost] [money] NOT NULL DEFAULT (0),
-	[ReplCost] [money] NOT NULL DEFAULT (0),
+	[BaseCost] [money] NOT NULL DEFAULT (0),
 	[ReplCostDate] [date] NULL,
 	[ReplCostUser] [dbo].[UpdUser],
 	[ReplCostUpdID] [tinyint] NOT NULL DEFAULT (0),
@@ -135,21 +135,21 @@ GO
 
 EXEC sys.sp_addextendedproperty 
   @name=N'MS_Description'
- ,@value=N'Representa el Porcentaje de Distorsion entre el Ultimo Costo (LastCost) y el Costo de Reposicion (ReplCost)'
+ ,@value=N'Representa el Porcentaje de Distorsion entre el Ultimo Costo (LastCost) y el Costo Base (BaseCost)'
  ,@level0type=N'SCHEMA',@level0name=N'pro'
  ,@level1type=N'TABLE',@level1name=N'Products' 
  ,@level2type=N'COLUMN',@level2name=N'PAdjCost'
 GO
 EXEC sys.sp_addextendedproperty 
   @name=N'MS_Description'
- ,@value=N'Representa el Porcentaje de Distorsion entre el Costo de Reposicion (ReplCost) y el Precio Unitario Base (UPrice)'
+ ,@value=N'Representa el Porcentaje de Distorsion entre el Costo Base (BaseCost) y el Precio Unitario Base (UPrice)'
  ,@level0type=N'SCHEMA',@level0name=N'pro'
  ,@level1type=N'TABLE',@level1name=N'Products' 
  ,@level2type=N'COLUMN',@level2name=N'PAdjPrec'
 GO
 EXEC sys.sp_addextendedproperty 
   @name=N'MS_Description'
- ,@value=N'Representa el Porcentaje de Utilidad que se Aplica sobre el Costo de Reposicion (ReplCost) para Obtener el Precio Final de Venta'
+ ,@value=N'Representa el Porcentaje de Utilidad que se Aplica sobre el Costo Base (BaseCost) para Obtener el Precio Final de Venta'
  ,@level0type=N'SCHEMA',@level0name=N'pro'
  ,@level1type=N'TABLE',@level1name=N'Products' 
  ,@level2type=N'COLUMN',@level2name=N'PUtiCost'

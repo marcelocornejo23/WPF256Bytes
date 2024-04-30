@@ -81,8 +81,8 @@ Select a.ProductID,a.CostType,a.PriceType,a.UnitPCost,a.UnitPrice,a.DecPrice,a.U
 			when u.ProductID is not null then u.UnitPCost
 			when v.ProductID is not null then v.UnitPCost
 			when w.ProductID is not null and w.FixPrice=1 then w.UnitPCost
-			else a.ReplCost end,
-		a.ReplCost,a.HTypeID,e.PListTypeID,e.PerUtiSug,
+			else a.BaseCost end,
+		a.BaseCost,a.HTypeID,e.PListTypeID,e.PerUtiSug,
 		UnitPrice=case 
 			when v.ProductID is not null then v.UnitPrice
 			when w.ProductID is not null and w.FixPrice=1 then w.UnitPrice
@@ -111,13 +111,13 @@ Select a.ProductID,a.CostType,a.PriceType,a.UnitPCost,a.UnitPrice,a.DecPrice,a.U
 			when u.ProductID is not null then u.UnitPCost
 			when v.ProductID is not null then v.UnitPCost
 			when w.ProductID is not null and w.FixPrice=1 then w.UnitPCost
-			else a.ReplCost end+round(
+			else a.BaseCost end+round(
 			case
 			when t.ProductID is not null then t.UnitPCost
 			when u.ProductID is not null then u.UnitPCost
 			when v.ProductID is not null then v.UnitPCost
 			when w.ProductID is not null and w.FixPrice=1 then w.UnitPCost
-			else a.ReplCost end*case when @PerUtiSug>0 then @PerUtiSug else e.PerUtiSug end/100,isnull(c.DecPrice,2))
+			else a.BaseCost end*case when @PerUtiSug>0 then @PerUtiSug else e.PerUtiSug end/100,isnull(c.DecPrice,2))
 		From [pro].[Products] a
 		Left Outer Join [sal].[FacTypesEnt] b On 
 			b.EntityID=@EntityID and b.FacTypeID=@FacTypeID

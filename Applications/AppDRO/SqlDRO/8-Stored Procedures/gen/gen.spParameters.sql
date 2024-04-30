@@ -176,7 +176,7 @@ Begin
 				With (PAdjPrec smallmoney,PUpdPrec smallmoney)
 			Exec sp_xml_removedocument @iDoc
 			Update [pro].[Products] Set PAdjPrec=@PUpdPrec,
-				UPrice=ReplCost+round(ReplCost*@PUpdPrec/100,2),
+				UPrice=BaseCost+round(BaseCost*@PUpdPrec/100,2),
 				UPriceDate=getdate()
 				Where UpdUPrice=0 and PAdjPrec=@PAdjPrec
 			Update [dbo].[Parameters] Set PAdjPrec=@PUpdPrec

@@ -20,7 +20,7 @@
               <xs:element name="ProdClipID" msprop:Generator_ColumnPropNameInTable="ProdClipIDColumn" msprop:Generator_ColumnPropNameInRow="ProdClipID" msprop:Generator_UserColumnName="ProdClipID" msprop:Generator_ColumnVarNameInTable="columnProdClipID" type="xs:int" minOccurs="0" />
               <xs:element name="Units" msprop:Generator_ColumnPropNameInTable="UnitsColumn" msprop:Generator_ColumnPropNameInRow="Units" msprop:Generator_UserColumnName="Units" msprop:Generator_ColumnVarNameInTable="columnUnits" type="xs:int" minOccurs="0" />
               <xs:element name="UnitPrice" msprop:Generator_ColumnPropNameInTable="UnitPriceColumn" msprop:Generator_ColumnPropNameInRow="UnitPrice" msprop:Generator_UserColumnName="UnitPrice" msprop:Generator_ColumnVarNameInTable="columnUnitPrice" type="xs:decimal" minOccurs="0" />
-              <xs:element name="ReplCost" msprop:Generator_ColumnPropNameInTable="ReplCostColumn" msprop:Generator_ColumnPropNameInRow="ReplCost" msprop:Generator_UserColumnName="ReplCost" msprop:Generator_ColumnVarNameInTable="columnReplCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="BaseCost" msprop:Generator_ColumnPropNameInTable="BaseCostColumn" msprop:Generator_ColumnPropNameInRow="BaseCost" msprop:Generator_UserColumnName="BaseCost" msprop:Generator_ColumnVarNameInTable="columnBaseCost" type="xs:decimal" minOccurs="0" />
               <xs:element name="PAdjPrec" msprop:Generator_ColumnPropNameInTable="PAdjPrecColumn" msprop:Generator_ColumnPropNameInRow="PAdjPrec" msprop:Generator_UserColumnName="PAdjPrec" msprop:Generator_ColumnVarNameInTable="columnPAdjPrec" type="xs:decimal" minOccurs="0" />
               <xs:element name="Disc1" msprop:Generator_ColumnPropNameInTable="Disc1Column" msprop:Generator_ColumnPropNameInRow="Disc1" msprop:Generator_UserColumnName="Disc1" msprop:Generator_ColumnVarNameInTable="columnDisc1" type="xs:decimal" minOccurs="0" />
               <xs:element name="Disc2" msprop:Generator_ColumnPropNameInTable="Disc2Column" msprop:Generator_ColumnPropNameInRow="Disc2" msprop:Generator_UserColumnName="Disc2" msprop:Generator_ColumnVarNameInTable="columnDisc2" type="xs:decimal" minOccurs="0" />
@@ -54,7 +54,7 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="ReplCost" msprop:Generator_ColumnPropNameInTable="ReplCostColumn" msprop:Generator_ColumnPropNameInRow="ReplCost" msprop:Generator_UserColumnName="ReplCost" msprop:Generator_ColumnVarNameInTable="columnReplCost" type="xs:decimal" minOccurs="0" />
+              <xs:element name="BaseCost" msprop:Generator_ColumnPropNameInTable="BaseCostColumn" msprop:Generator_ColumnPropNameInRow="BaseCost" msprop:Generator_UserColumnName="BaseCost" msprop:Generator_ColumnVarNameInTable="columnBaseCost" type="xs:decimal" minOccurs="0" />
               <xs:element name="PAdjPrec" msprop:Generator_ColumnPropNameInTable="PAdjPrecColumn" msprop:Generator_ColumnPropNameInRow="PAdjPrec" msprop:Generator_UserColumnName="PAdjPrec" msprop:Generator_ColumnVarNameInTable="columnPAdjPrec" type="xs:decimal" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>

@@ -1,6 +1,22 @@
 ﻿Create Or Alter View [pro].[vProducts]
 As
-	Select a.*,
+	Select 
+		a.Productid,a.Name,a.Detail,a.UnitName,a.Active,a.Enabled,a.Troquel,a.BarCode,a.Gtin,
+		a.Certificate,a.AlfaBetaID,a.LaboratoryID,a.DrugID,a.DosageID,a.AMethID,
+		a.TClassID,a.MUnitID,a.CTypeID,a.STypeID,a.UTypeID,a.ZTypeID,a.Power,a.CTempID,
+		a.CTempNote,a.Units,a.UnitItem,a.UnitPack,a.DisposicionID,a.SNTInf,a.IvaTasaID,
+		a.PriceList,a.PPrice,a.PPriceDate,a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
+		a.LPrice,a.LPriceDate,a.UpdLPrice,a.LastCost,a.LastCostDate,a.AverageCost,
+		a.BaseCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
+		a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discontinued,a.TempLack,
+		a.Labelled,a.Serialized,a.PriceUnq,a.Imported,
+		a.SizeHeight,a.SizeLength,a.SizeWeight,a.SizeWidth,
+		a.PTypeID,a.CodeLab,a.CodeDis,a.Tasaiva,a.tasaimpint,a.HTypeID,a.ExpMinMonth,
+		a.StockCri,a.StockMin,a.AllowChg,a.AllowDev,a.QuoteReq,a.InPriceList,
+		a.Discount1,a.Discount2,a.Discount3,
+		a.InfNote,a.InfUser,a.InfDate,a.ProdFraID,a.ProdCliID,
+		a.ClipperCost,a.UnitsCli,a.UpdUPrice,a.UpdBaseCost,a.UpdReplCost,
+		a.ReplCostUpdDays,a.alfuser,a.alfdate,a.upduser,a.upddate,a.creuser,a.credate,
 		ProdDesc=rtrim(a.name)+' '+rtrim(a.detail),
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
@@ -51,7 +67,7 @@ As
 			Right('000'+Convert(varchar(3),a.DosageID),3) else i.DosageComp end,
 		a.UTypeID,UTypeName=isnull(j.Name,''),
 		UTypeUnit=isnull(j.unitname,''),
-		a.UPrice,a.UPriceDate,a.LastCost,a.AverageCost,a.ReplCost,
+		a.UPrice,a.UPriceDate,a.LastCost,a.AverageCost,a.BaseCost,
 		a.AllowChg,a.QuoteReq,a.InfNote,a.PriceUnq,a.Discontinued
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID

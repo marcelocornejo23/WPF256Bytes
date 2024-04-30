@@ -38,7 +38,7 @@ Begin
 				Left Outer Join OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (ProductID int) z On y.ProductID=z.ProductID
 				Where z.ProductID is null 
-					and y.Active=1 and y.Discontinued=0 and y.ReplCost>0
+					and y.Active=1 and y.Discontinued=0 and y.BaseCost>0
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 	End Try
