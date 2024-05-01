@@ -20,7 +20,7 @@ Begin
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
 			a.LPrice,a.LPriceDate,a.UpdLPrice,
 			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
-			a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
+			a.InfNote,a.InfUser,a.InfDate,a.UCostCli,
 			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
@@ -78,15 +78,14 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set BaseCost=case when y.UpdBaseCost=1 then z.ReplCost else y.BaseCost end,
-					PAdjCost=z.PAdjCost,
+				Set PAdjCost=z.PAdjCost,
 					Discontinued=z.Discontinued,TempLack=z.TempLack,
 					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
 					QuoteReq=z.QuoteReq,UCostCli=z.UCostCli,
 					StockMin=z.StockMin,StockCri=z.StockCri,
 					InfNote=z.InfNote,InfUser=@UserLog,InfDate=getdate()
 				From [pro].[Products] y,
-				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,
+				(Select ProductID=x.ProductID,
 					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
 					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
 					QuoteReq=x.QuoteReq,UCostCli=x.UCostCli,
@@ -94,17 +93,14 @@ Begin
 					InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,
-						Discount1 smallmoney,Discount2 smallmoney,
 						Active bit,Enabled bit,
-						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,
 						TempLack bit,AllowChg bit,AllowDev bit,
 						QuoteReq bit,UCostCli bit,
 						StockMin int,StockCri int,
 						InfNote varchar(250)) x) z
 				Where y.ProductID=z.ProductID and
-					(y.ReplCost<>z.ReplCost 
-						or y.PAdjCost<>z.PAdjCost 
+					(y.PAdjCost<>z.PAdjCost 
 						or y.Discontinued<>z.Discontinued
 						or y.TempLack<>z.TempLack
 						or y.AllowChg<>z.AllowChg
@@ -128,3 +124,4 @@ Begin
 End
 Return @Flag
 GO
+

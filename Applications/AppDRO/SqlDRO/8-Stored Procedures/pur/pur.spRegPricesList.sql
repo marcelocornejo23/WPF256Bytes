@@ -90,7 +90,7 @@ Begin
 					and z.UpdPPrice=1
 			Update [pro].[Products]
 				Set BaseCost=case when y.UpdBaseCost=1 then z.LReplCost else y.BaseCost end,
-					ReplCostUpdID=3,PDisc=z.LDisc1,
+					ReplCostUpdID=3,PDisc1=z.LDisc1,
 					PDisc2=z.LDisc2,PDisc3=z.LDisc3,
 					ReplCostUser=@UserLog,ReplCostDate=getdate(),
 					LPrice=z.LPriceBase,LPriceDate=getdate()

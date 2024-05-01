@@ -24,7 +24,7 @@ Begin
 			e.Active,e.Discontinued,e.InPriceList,
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,e.LPrice,
-			e.PDis1,e.PDisc2,e.PDisc3,
+			e.PDisc1,e.PDisc2,e.PDisc3,
 			e.BaseCost,e.UpdBaseCost,e.ReplCostDate,e.InfNote,
 			InfDays=case when e.ReplCostUpdDays>0 then e.ReplCostUpdDays
 				when e.HTypeID=1 and f.DaysUpdCostTroq>0 then f.DaysUpdCostTroq
@@ -198,8 +198,7 @@ Begin
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,e.BaseCost
-			e.InfNote,a.PerUtiAdj
+			PurListID=b.PListID,e.BaseCost,e.InfNote,a.PerUtiAdj
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -273,7 +272,8 @@ Begin
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,InPriceList bit,
 						UPrice money,PAdjPrec decimal(19,7)) x
-					Group By x.ProductID,x.UPrice,x.PAdjPrec) z
+					Group By x.ProductID,x.UPrice,
+						x.PAdjPrec,x.InPriceList) z
 				Where y.ProductID=z.ProductID and y.HTypeID>1 
 					and (y.UPrice<>z.UPrice or y.PAdjPrec<>z.PAdjPrec)
 			Update [sal].[PricesListProducts]

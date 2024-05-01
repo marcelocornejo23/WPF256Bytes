@@ -96,7 +96,7 @@ Begin
 					PAdjCost=z.PAdjCost,
 					Discontinued=z.Discontinued,TempLack=z.TempLack,
 					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
-					QuoteReq=z.QuoteReq,ClipperCost=z.ClipperCost,
+					QuoteReq=z.QuoteReq,UCostCli=z.UCostCli,
 					StockMin=z.StockMin,StockCri=z.StockCri,
 					InfNote=z.InfNote,
 					InfUser=@UserLog,InfDate=getdate()
@@ -104,7 +104,7 @@ Begin
 				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,
 					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
 					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
-					QuoteReq=x.QuoteReq,ClipperCost=x.ClipperCost,
+					QuoteReq=x.QuoteReq,UCostCli=x.UCostCli,
 					StockMin=x.StockMin,StockCri=x.StockCri,
 					InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
@@ -114,11 +114,11 @@ Begin
 						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,
 						TempLack bit,AllowChg bit,AllowDev bit,
-						QuoteReq bit,ClipperCost bit,
+						QuoteReq bit,UCostCli bit,
 						StockMin int,StockCri int,
 						InfNote varchar(250)) x) z
 				Where y.ProductID=z.ProductID and
-					(y.ReplCost<>z.ReplCost 
+					(y.BaseCost<>z.ReplCost 
 						or y.PAdjCost<>z.PAdjCost 
 						or y.Discontinued<>z.Discontinued
 						or y.TempLack<>z.TempLack
@@ -143,3 +143,4 @@ Begin
 End
 Return @Flag
 GO
+
