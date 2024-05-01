@@ -196,7 +196,7 @@ namespace EdlDRO.Compras
         private int _infdays;
         private string _infuser;
         private DateTime _infdate;
-        private bool _clippercost;
+        private bool _ucostcli;
         private int _prodclipid;
         private string _prodclipname;
         private int _clipunits;
@@ -434,10 +434,10 @@ namespace EdlDRO.Compras
             get { return _clipstock; }
             set { _clipstock = value; RaisePropertyChanged("ClipStock"); }
         }
-        public bool ClipperCost
+        public bool UCostCli
         {
-            get { return _clippercost; }
-            set { _clippercost = value; RaisePropertyChanged("ClipperCost"); }
+            get { return _ucostcli; }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
         }
         public string Flag
         {
