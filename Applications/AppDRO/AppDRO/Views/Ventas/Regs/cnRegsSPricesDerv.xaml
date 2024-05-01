@@ -33,7 +33,7 @@
                         <DataGridTextColumn Header="UNID"  Visibility="Hidden"/>
                         <DataGridTextColumn Header="E"
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
-                        <cc:dgTemplateColumn Header="COSTO" Width="80">
+                        <cc:dgTemplateColumn Header="COSTO BASE" Width="80">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding L1Cost, 

@@ -120,9 +120,9 @@ namespace AppDRO
                 {
                     if (!ApplyDtoPro)
                     {
-                        item.LDisc1 = item.Discount1;
-                        item.LDisc2 = item.Discount2;
-                        item.LDisc3 = item.Discount3;
+                        item.LDisc1 = item.PDisc1;
+                        item.LDisc2 = item.PDisc2;
+                        item.LDisc3 = item.PDisc3;
                     }
                     else
                     {

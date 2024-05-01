@@ -1033,7 +1033,9 @@ namespace EdlDRO
         public int InfDays
         {
             get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays");
+            set
+            {
+                _infdays = value; RaisePropertyChanged("InfDays");
                 RaisePropertyChanged("FlagAct");
             }
         }
@@ -1119,7 +1121,8 @@ namespace EdlDRO
                 RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
-                RetVal = Math.Round(RetVal / Units, 2);
+                if (Units > 0)
+                    RetVal = Math.Round(RetVal / Units, 2);
                 return RetVal;
             }
         }

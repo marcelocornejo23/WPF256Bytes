@@ -212,7 +212,7 @@ namespace BrlDRO
                     oEntity.AlfDate = Bdl256.fnHelper.ConvertToDateTime(dr["AlfDate"]);
                     oEntity.ProdFraID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFraID"]);
                     oEntity.ProdFraName = dr["ProdFraName"].ToString().Trim();
-                    oEntity.ClipperCost = Bdl256.fnHelper.ConvertToBool(dr["ClipperCost"]);
+                    oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     if((bool)oEntity.UpdUPrice)
                     {
                         oEntity.PAdjPrec = oEntity.ReplCost > 0 ? (100 * oEntity.UPrice / oEntity.ReplCost) - 100 : 0;

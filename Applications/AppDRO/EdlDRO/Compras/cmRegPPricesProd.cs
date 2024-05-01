@@ -479,9 +479,9 @@ namespace EdlDRO.Compras
                 foreach (dgPricesProdProduct itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
                 {
                     itep.PAdjCost = item.PAdjCost;
-                    itep.Discount1 = item.Discount1;
-                    itep.Discount2 = item.Discount2;
-                    itep.Discount3 = item.Discount3;
+                    itep.PDisc1 = item.PDisc1;
+                    itep.PDisc2 = item.PDisc2;
+                    itep.PDisc3 = item.PDisc3;
                 }
             }
         }

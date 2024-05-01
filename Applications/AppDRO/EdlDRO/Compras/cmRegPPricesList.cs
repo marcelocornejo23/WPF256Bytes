@@ -342,7 +342,8 @@ namespace EdlDRO.Compras
                 retval = LPriceBase - Math.Round(LPriceBase * LDisc1 / 100, 2);
                 retval = retval - Math.Round(retval * LDisc2 / 100, 2);
                 retval = retval - Math.Round(retval * LDisc3 / 100, 2);
-                retval = Math.Round(retval / Units, 2);
+                if (Units > 0)
+                    retval = Math.Round(retval / Units, 2);
                 return retval;
             }
         }
