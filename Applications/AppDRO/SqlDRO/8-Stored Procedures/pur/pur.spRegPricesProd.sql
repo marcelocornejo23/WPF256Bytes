@@ -18,7 +18,7 @@ Begin
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
 			a.AllowChg,a.AllowDev,a.QuoteReq,a.UpdReplCost,a.UpdUPrice,
-			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discount1,a.Discount2,a.Discount3,
+			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
 			a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
 			a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
@@ -74,7 +74,6 @@ End
 Return @Flag
 GO
 
---FALTA VER QUE VOY A GRABAR
 Create Or Alter Procedure [pur].[uspUpdPricesProdProd]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -82,6 +81,7 @@ Create Or Alter Procedure [pur].[uspUpdPricesProdProd]
 		@UserLog varchar(20)
 )
 As
+--FALTA VER QUE VOY A GRABAR
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -108,8 +108,8 @@ Begin
 					StockMin=x.StockMin,StockCri=x.StockCri,
 					InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,
-						Discount1 smallmoney,Discount2 smallmoney,
+					With (ProductID int,PDisc1 smallmoney,
+						PDisc2 smallmoney,PDisc3 smallmoney,
 						Active bit,Enabled bit,
 						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,

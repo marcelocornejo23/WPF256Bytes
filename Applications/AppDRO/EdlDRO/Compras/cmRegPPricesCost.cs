@@ -172,9 +172,9 @@ namespace EdlDRO.Compras
         private bool _updlprice;
         private bool _updreplcost;
         private bool _updbasecost;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discount3;
+        private decimal _pdisc1;
+        private decimal _pdisc2;
+        private decimal _pdisc3;
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
@@ -259,46 +259,45 @@ namespace EdlDRO.Compras
             get { return _updbasecost; }
             set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
         }
-        public decimal Discount1
+        public decimal PDisc1
         {
-            get { return _discount1; }
+            get { return _pdisc1; }
             set
             {
-                _discount1 = value; RaisePropertyChanged("Discount1");
+                _pdisc1 = value; RaisePropertyChanged("PDisc1");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
             }
         }
-        public decimal Discount2
+        public decimal PDisc2
         {
-            get { return _discount2; }
+            get { return _pdisc2; }
             set
             {
-                _discount2 = value; RaisePropertyChanged("Discount2");
+                _pdisc2 = value; RaisePropertyChanged("PDisc2");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
             }
         }
-        public decimal Discount3
+        public decimal PDisc3
         {
-            get { return _discount3; }
+            get { return _pdisc3; }
             set
             {
-                _discount3 = value; RaisePropertyChanged("Discount3");
+                _pdisc3 = value; RaisePropertyChanged("PDisc3");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
             }
         }
-
         public decimal ReplCost
         {
             get
             {
                 decimal RetVal;
                 RetVal = LPrice;
-                RetVal -= Math.Round(RetVal * Discount1 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount2 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount3 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
                 return RetVal;
             }
         }
@@ -308,9 +307,9 @@ namespace EdlDRO.Compras
             {
                 decimal RetVal;
                 RetVal = LPrice;
-                RetVal -= Math.Round(RetVal * Discount1 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount2 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount3 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
                 RetVal = Math.Round(RetVal / Units, 2);
                 return RetVal;
             }

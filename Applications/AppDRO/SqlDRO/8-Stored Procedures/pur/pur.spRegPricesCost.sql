@@ -16,7 +16,7 @@ Begin
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
 			a.AllowChg,a.AllowDev,a.QuoteReq,
 			a.PAdjCost,a.PAdjPrec,a.PUtiCost,
-			a.Discount1,a.Discount2,a.Discount3,
+			a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
 			a.LPrice,a.LPriceDate,a.UpdLPrice,
 			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
@@ -60,7 +60,6 @@ End
 Return @Flag
 GO
 
---FALTA VER QUE VOY A GRABAR
 Create Or Alter Procedure [pur].[uspUpdPricesCostProd]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -68,6 +67,7 @@ Create Or Alter Procedure [pur].[uspUpdPricesCostProd]
 		@UserLog varchar(20)
 )
 As
+--FALTA VER QUE VOY A GRABAR
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -82,17 +82,16 @@ Begin
 					PAdjCost=z.PAdjCost,
 					Discontinued=z.Discontinued,TempLack=z.TempLack,
 					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
-					QuoteReq=z.QuoteReq,ClipperCost=z.ClipperCost,
+					QuoteReq=z.QuoteReq,UCostCli=z.UCostCli,
 					StockMin=z.StockMin,StockCri=z.StockCri,
-					InfNote=z.InfNote,InfDays=z.InfDays,
-					InfUser=@UserLog,InfDate=getdate()
+					InfNote=z.InfNote,InfUser=@UserLog,InfDate=getdate()
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,
 					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
 					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
-					QuoteReq=x.QuoteReq,ClipperCost=x.ClipperCost,
+					QuoteReq=x.QuoteReq,UCostCli=x.UCostCli,
 					StockMin=x.StockMin,StockCri=x.StockCri,
-					InfDays=x.InfDays,InfNote=x.InfNote
+					InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,
 						Discount1 smallmoney,Discount2 smallmoney,
@@ -100,9 +99,9 @@ Begin
 						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,
 						TempLack bit,AllowChg bit,AllowDev bit,
-						QuoteReq bit,ClipperCost bit,
+						QuoteReq bit,UCostCli bit,
 						StockMin int,StockCri int,
-						InfDays int,InfNote varchar(250)) x) z
+						InfNote varchar(250)) x) z
 				Where y.ProductID=z.ProductID and
 					(y.ReplCost<>z.ReplCost 
 						or y.PAdjCost<>z.PAdjCost 
@@ -111,7 +110,6 @@ Begin
 						or y.AllowChg<>z.AllowChg
 						or y.StockMin<>z.StockMin
 						or y.StockCri<>z.StockCri
-						or y.InfDays<>z.InfDays
 						or y.InfNote<>z.InfNote)
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

@@ -162,16 +162,16 @@
                         cntMargin="175,0,10,0"      
                         Style="{DynamicResource wpfDateStyle}"/>
 
-                <cc:ccLblTextBox Grid.Row="13" x:Name="Discount1" 
+                <cc:ccLblTextBox Grid.Row="13" x:Name="PDisc1" 
                         Key="Desctos.de Compra:" lblWidth="100"
                         valBinding="True" valWidth="45"
                         Style="{DynamicResource genPrice2DecStyle}"/>
-                <cc:ccLblTextBox Grid.Row="13" x:Name="Discount2" 
+                <cc:ccLblTextBox Grid.Row="13" x:Name="PDisc2" 
                         Key="+" lblWidth="0"
                         valBinding="True" valWidth="45"
                         cntMargin="150,0,0,0"
                         Style="{DynamicResource genPrice2DecStyle}"/>
-                <cc:ccLblTextBox Grid.Row="13" x:Name="Discount3" 
+                <cc:ccLblTextBox Grid.Row="13" x:Name="PDisc3" 
                         Key="+" lblWidth="0"
                         valBinding="True" valWidth="45"
                         cntMargin="200,0,0,0"

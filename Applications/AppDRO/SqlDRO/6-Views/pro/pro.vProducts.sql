@@ -13,10 +13,10 @@ As
 		a.SizeHeight,a.SizeLength,a.SizeWeight,a.SizeWidth,
 		a.PTypeID,a.CodeLab,a.CodeDis,a.Tasaiva,a.tasaimpint,a.HTypeID,a.ExpMinMonth,
 		a.StockCri,a.StockMin,a.AllowChg,a.AllowDev,a.QuoteReq,a.InPriceList,
-		a.Discount1,a.Discount2,a.Discount3,
-		a.InfNote,a.InfUser,a.InfDate,a.ProdFraID,a.ProdCliID,
-		a.ClipperCost,a.UnitsCli,a.UpdUPrice,a.UpdBaseCost,a.UpdReplCost,
-		a.ReplCostUpdDays,a.alfuser,a.alfdate,a.upduser,a.upddate,a.creuser,a.credate,
+		a.PDisc1,a.PDisc2,a.PDisc3,
+		a.InfNote,a.InfUser,a.InfDate,a.ProdFraID,
+		a.UpdUPrice,a.UpdBaseCost,a.UpdReplCost,
+		a.alfuser,a.alfdate,a.upduser,a.upddate,a.creuser,a.credate,
 		ProdDesc=rtrim(a.name)+' '+rtrim(a.detail),
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
@@ -29,6 +29,7 @@ As
 		CTempName=isnull(g.Name,''),
 		ProdFraName=case when h.ProductID is null then '' else
 			rtrim(h.name)+' '+rtrim(h.detail) end,
+		a.ProdCliID,a.UnitsCli,a.UCostCli,
 		InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp

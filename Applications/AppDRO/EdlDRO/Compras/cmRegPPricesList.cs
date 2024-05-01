@@ -29,9 +29,9 @@ namespace EdlDRO.Compras
         private decimal _padjcost;
         private decimal _padjprec;
         private bool _ivaexento;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discount3;
+        private decimal _pdisc1;
+        private decimal _pdisc2;
+        private decimal _pdisc3;
         #endregion
 
         #region Properties
@@ -116,20 +116,20 @@ namespace EdlDRO.Compras
             get { return _ivaexento; }
             set { _ivaexento = value; RaisePropertyChanged("IvaExento"); }
         }
-        public decimal Discount1
+        public decimal PDisc1
         {
-            get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+            get { return _pdisc1; }
+            set { _pdisc1 = value; RaisePropertyChanged("PDisc1"); }
         }
-        public decimal Discount2
+        public decimal PDisc2
         {
-            get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+            get { return _pdisc2; }
+            set { _pdisc2 = value; RaisePropertyChanged("PDisc2"); }
         }
-        public decimal Discount3
+        public decimal PDisc3
         {
-            get { return _discount3; }
-            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+            get { return _pdisc3; }
+            set { _pdisc3 = value; RaisePropertyChanged("PDisc3"); }
         }
         #endregion
 

@@ -24,7 +24,7 @@ Begin
 			e.Active,e.Discontinued,e.InPriceList,
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,e.LPrice,
-			PDisc1=e.Discount1,PDisc2=e.Discount2,PDisc3=e.Discount3,
+			e.PDis1,e.PDisc2,e.PDisc3,
 			e.BaseCost,e.UpdBaseCost,e.ReplCostDate,e.InfNote,
 			InfDays=case when e.ReplCostUpdDays>0 then e.ReplCostUpdDays
 				when e.HTypeID=1 and f.DaysUpdCostTroq>0 then f.DaysUpdCostTroq
@@ -198,7 +198,7 @@ Begin
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,e.BaseCost,
+			PurListID=b.PListID,e.BaseCost
 			e.InfNote,a.PerUtiAdj
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
@@ -268,7 +268,8 @@ Begin
 				Set UPrice=z.UPrice,PAdjPrec=z.PAdjPrec,
 					InPriceList=z.InPriceList
 				From [pro].[Products] y,
-				(Select ProductID=x.ProductID,UPrice=x.UPrice,PAdjPrec=x.PAdjPrec
+				(Select ProductID=x.ProductID,UPrice=x.UPrice,
+					PAdjPrec=x.PAdjPrec,InPriceList=x.InPriceList
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,InPriceList bit,
 						UPrice money,PAdjPrec decimal(19,7)) x

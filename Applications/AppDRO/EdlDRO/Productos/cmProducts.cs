@@ -344,7 +344,7 @@ namespace EdlDRO
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
-        private int _replcostupddays;
+        private int _infdays;
         private decimal _padjcost;
         private decimal _padjprec;
         private decimal _puticost;
@@ -363,19 +363,18 @@ namespace EdlDRO
         private bool? _allowchg;
         private bool? _allowdev;
         private bool? _quotereq;
-        private int _infdays;
         private string _infnote;
         private string _infuser;
         private DateTime _infdate;
         private bool? _inpricelist;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discount3;
+        private decimal _pdisc1;
+        private decimal _pdisc2;
+        private decimal _pdisc3;
         private int _prodcliid;
         private int _unitscli;
+        private bool? _ucostcli;
         private int _prodfraid;
         private string _prodfraname;
-        private bool? _clippercost;
         #endregion
 
         #region Properties
@@ -912,12 +911,6 @@ namespace EdlDRO
             get { return _replcostupdid; }
             set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
         }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public int ReplCostUpdDays
-        {
-            get { return _replcostupddays; }
-            set { _replcostupddays = value; RaisePropertyChanged("ReplCostUpdDays"); }
-        }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal AverageCost
@@ -1069,49 +1062,51 @@ namespace EdlDRO
             get { return _inpricelist; }
             set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
         }
+
         [Edl256.Help(HelpText = "NotDuplicate")]
-        public decimal Discount1
+        public decimal PDisc1
         {
-            get { return _discount1; }
+            get { return _pdisc1; }
             set
             {
-                _discount1 = value; RaisePropertyChanged("Discount1");
-                RaisePropertyChanged("ReplCost");
-                RaisePropertyChanged("ReplCostUnit");
-            }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public decimal Discount2
-        {
-            get { return _discount2; }
-            set
-            {
-                _discount2 = value; RaisePropertyChanged("Discount2");
-                RaisePropertyChanged("ReplCost");
-                RaisePropertyChanged("ReplCostUnit");
-            }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public decimal Discount3
-        {
-            get { return _discount3; }
-            set
-            {
-                _discount3 = value; RaisePropertyChanged("Discount3");
+                _pdisc1 = value; RaisePropertyChanged("PDisc1");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
             }
         }
 
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal PDisc2
+        {
+            get { return _pdisc2; }
+            set
+            {
+                _pdisc2 = value; RaisePropertyChanged("PDisc2");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal PDisc3
+        {
+            get { return _pdisc3; }
+            set
+            {
+                _pdisc3 = value; RaisePropertyChanged("PDisc3");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
         public decimal ReplCost
         {
             get
             {
                 decimal RetVal;
                 RetVal = LPrice;
-                RetVal -= Math.Round(RetVal * Discount1 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount2 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount3 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
                 return RetVal;
             }
         }
@@ -1121,10 +1116,10 @@ namespace EdlDRO
             {
                 decimal RetVal;
                 RetVal = LPrice;
-                RetVal -= Math.Round(RetVal * Discount1 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount2 / 100, 2);
-                RetVal -= Math.Round(RetVal * Discount3 / 100, 2);
-                RetVal = Math.Round(RetVal / (Units == 0 ? 1 : Units), 2);
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
+                RetVal = Math.Round(RetVal / Units, 2);
                 return RetVal;
             }
         }
@@ -1152,10 +1147,10 @@ namespace EdlDRO
             set { _prodfraname = value; RaisePropertyChanged("ProdFraName"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
-        public bool? ClipperCost
+        public bool? UCostCli
         {
-            get { return _clippercost; }
-            set { _clippercost = value; RaisePropertyChanged("ClipperCost"); }
+            get { return _ucostcli; }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
         }
         #endregion
 

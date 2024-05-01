@@ -98,10 +98,11 @@ Begin
 			laboratoryname,drugname,dosagename,dosagecomp,dosageunit,munitname,
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,
 			StockMin,AllowChg,AllowDev,QuoteReq,InPriceList,
-			Discount1,Discount2,Discount3,
+			PDisc1,PDisc2,PDisc3,
 			InfDays,InfNote,InfUser,InfDate,
-			ProdFraID,ProdFraName,ProdCliID,ClipperCost,
-			UnitsCli,UpdUPrice,UpdBaseCost,UpdReplCost,ReplCostUpdDays,
+			ProdFraID,ProdFraName,
+			ProdCliID,UCostCli,UnitsCli,
+			UpdUPrice,UpdBaseCost,UpdReplCost,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -150,11 +151,10 @@ Begin
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					TasaIva,TasaImpInt,ExpMinMonth,
 					StockCri,StockMin,PriceUnq,
-					InPriceList,Discount1,Discount2,Discount3,
+					InPriceList,PDisc1,PDisc2,PDisc3,
 					AllowChg,AllowDev,QuoteReq,InfNote,InfUser,InfDate,
 					UpdUPrice,UpdReplCost,UpdBaseCost,ReplCostUpdDays,
-					ProdCliID,UnitsCli,
-					ProdFraID,ClipperCost,CreUser)
+					ProdCliID,UnitsCli,UCostCli,ProdFraID,CreUser)
 				Select x.Name,x.Detail,x.UnitName,x.Active,x.Troquel,x.BarCode,x.Gtin,
 					x.Certificate,x.AlfaBetaID,x.LaboratoryID,x.DrugID,
 					x.DosageID,x.AMethID,x.TClassID,x.MUnitID,x.CTypeID,
@@ -171,7 +171,7 @@ Begin
 					x.SizeHeight,x.SizeLength,x.SizeWeight,x.SizeWidth,x.HTypeID,
 					x.TasaIva,x.TasaImpInt,x.ExpMinMonth,
 					x.StockCri,x.StockMin,x.PriceUnq,
-					x.InPriceList,x.Discount1,x.Discount2,x.Discount3,
+					x.InPriceList,x.PDisc1,x.PDisc2,x.PDisc3,
 					x.AllowChg,x.AllowDev,x.QuoteReq,x.InfNote,x.InfUser,x.InfDate,
 					x.UpdUPrice,x.UpdReplCost,x.UpdBaseCost,
 					ReplCostUpdDays=case 
@@ -180,8 +180,7 @@ Begin
 						when x.HTypeID=1 and x.InfDays=p.DaysUpdCostTroq then 0
 						when x.HTypeID<>1 and x.InfDays=p.DaysUpdCostHosp then 0
 						else x.InfDays end,
-					x.ProdCliID,x.UnitsCli,
-					x.ProdFraID,x.ClipperCost,@UserLog
+					x.ProdCliID,x.UnitsCli,x.UCostCli,x.ProdFraID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -199,14 +198,14 @@ Begin
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						AverageCost money,Discontinued bit,TempLack bit,
 						Labelled bit,Serialized bit,Imported bit,ExpMinMonth int,
-						ProdCliID int,UnitsCli int,
+						ProdCliID int,UnitsCli int,UCostCli bit,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
-						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,Discount3 smallmoney,
+						InPriceList bit,PDisc1 smallmoney,PDisc2 smallmoney,PDisc3 smallmoney,
 						StockCri int,StockMin int,UpdUPrice bit,
 						UpdBaseCost bit,UpdReplCost bit,ReplCostUpdDays int,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
-						InfDays int,InfUser varchar(20),InfDate datetime,ClipperCost bit) x
+						InfDays int,InfUser varchar(20),InfDate datetime) x
 					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
 					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -275,15 +274,14 @@ Begin
 					SizeWeight=x.SizeWeight,SizeWidth=x.SizeWidth,
 					ExpMinMonth=x.ExpMinMonth,
 					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,InPriceList=x.InPriceList,
-					Discount1=x.Discount1,Discount2=x.Discount2,Discount3=x.Discount3,
+					PDisc1=x.PDisc1,PDisc2=x.PDisc2,PDisc3=x.PDisc3,
 					StockCri=x.StockCri,
 					StockMin=x.StockMin,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
 					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
 					UpdUPrice=x.UpdUPrice,UpdBaseCost=x.UpdBaseCost,UpdReplCost=x.UpdReplCost,
-					ProdCliID=x.ProdCliID,UnitsCli=x.UnitsCli,
-					ProdFraID=x.ProdFraID,ClipperCost=x.ClipperCost,
-					UpdUser=@UserLog,UpdDate=GETDATE()
+					ProdCliID=x.ProdCliID,UnitsCli=x.UnitsCli,UCostCli=x.UCostCli,
+					ProdFraID=x.ProdFraID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
 				    OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,Name varchar(50),Detail varchar(50),
@@ -299,18 +297,18 @@ Begin
 						PriceList bit,PPrice money,PPriceDate date,
 						UPrice money,UPriceDate date,UPriceUser varchar(20),UPriceUpdID int,
 						LPrice money,LPriceDate date,UpdLPrice bit,
-						ProdCliID int,UnitsCli int,
+						ProdCliID int,UnitsCli int,UCostCli bit,
 						LastCost money,LastCostDate date,ExpMinMonth int,HTypeID int,
 						BaseCost money,ReplCostDate date,ReplCostUser varchar(20),ReplCostUpdID int,
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
-						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,Discount3 smallmoney,
+						InPriceList bit,PDisc1 smallmoney,PDisc2 smallmoney,PDisc3 smallmoney,
 						StockCri int,StockMin int,UpdUPrice bit,
-						UpdBaseCost bit,UpdReplCost bit,ReplCostUpdDays int,
-						AllowChg bit,AllowDev bit,QuoteReq bit,InfDays int,InfNote varchar(250),
-						InfUser varchar(20),InfDate datetime,ClipperCost bit) x
+						UpdBaseCost bit,UpdReplCost bit,
+						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
+						InfDays int,InfUser varchar(20),InfDate datetime) x
 					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
 					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 				Where a.ProductID=x.ProductID	
