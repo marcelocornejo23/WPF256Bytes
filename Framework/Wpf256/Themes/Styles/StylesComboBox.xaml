@@ -207,7 +207,7 @@
         </Setter>
     </Style>
 
-    
+
     <!--En PART_EditableTextBox HorizontalAlignment=Stretch hace que el texto llene el control cuando el mismo se expande
     si tuviese otro valor al redimensionar el control no se veria el texto, Margin 0,3,20,3 hace que el textbox no
     pase sobre la flecha togglebutton, si no estuviese el margin 20 a la derecha taparia el boton y no se podria usar-->

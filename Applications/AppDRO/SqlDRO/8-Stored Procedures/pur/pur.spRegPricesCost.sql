@@ -1,24 +1,26 @@
 ﻿Create Or Alter Procedure [pur].[uspGetPricesCostProd]
 (
 	@LaboratoryID int,@DrugID int,@PTypeID int,
-	@HTypeID int,@GroupID int, @UserLog varchar(20)
+	@HTypeID int,@GroupID int,
+	@CostDesc bit,@Active int,@Enabled int,
+	@UCostCli bit,@RelErpCli bit,
+	@UpdUPrice bit,@UpdLPrice bit,
+	@UpdBaseCost bit,@UpdReplCost bit,
+	@UserLog varchar(20)
 )
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.ProductID,a.Active,a.Enabled,a.Units,a.AlfaBetaID,a.InPriceList,
+		Select a.ProductID,a.Active,a.Enabled,a.Units,a.AlfaBetaID,
 			a.Serialized,a.Labelled,a.SntInf,a.CTempID,a.CTypeID,
 			a.HTypeID,a.DrugID,a.DosageID,a.Power,a.MUnitID,a.PriceUnq,
 			ProductName=a.Name,Detail=a.detail,
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
-			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
-			a.AllowChg,a.AllowDev,a.QuoteReq,
-			a.PAdjCost,a.PAdjPrec,a.PUtiCost,
-			a.PDisc1,a.PDisc2,a.PDisc3,
+			a.Discontinued,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
-			a.LPrice,a.LPriceDate,a.UpdLPrice,
+			a.BaseCost,a.LPrice,a.LPriceDate,a.UpdLPrice,
 			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
 			a.InfNote,a.InfUser,a.InfDate,a.UCostCli,
 			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
@@ -47,6 +49,33 @@ Begin
 			and (@PTypeID=0 or @PTypeID=a.PTypeID)
 			and (@HTypeID=0 or @HTypeID=a.HTypeID)
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
+			and case when @CostDesc=0 then 1 
+					when @CostDesc=1 and a.UpdReplCost=0 then 0
+					when @CostDesc=1 and dateadd(dd,
+					case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+					when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
+					when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
+					when a.HTypeID=1 then p.DaysUpdCostTroq
+					when a.HTypeID<>1 then p.DaysUpdCostHosp end,a.ReplCostDate)<convert(date,getdate()) then 1 
+					when @CostDesc=2 and a.UpdReplCost=0 then 1
+					when @CostDesc=2 and dateadd(dd,
+					case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+					when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
+					when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
+					when a.HTypeID=1 then p.DaysUpdCostTroq
+					when a.HTypeID<>1 then p.DaysUpdCostHosp end,a.ReplCostDate)>=convert(date,getdate()) then 1
+				else 0 end=1
+			and case when @Active=0 then 1 when @Active=1 and a.Active=1 then 1 when @Active=2 and a.Active=0 then 1 else 0 end=1
+			and case when @Enabled=0 then 1 when @Enabled=1 and a.Enabled=1 then 1 when @Enabled=2 and a.Enabled=1 then 1 else 0 end=1
+			and case when @UCostCli=0 then 1 when @UCostCli=1 and a.UCostcli=1 then 1 when @UCostCli=2 and a.UCostcli=0 then 1 else 0 end=1
+			and case when @RelErpCli=0 then 1 
+				when @RelErpCli=1 and case when x.ProductID is not null then 1 when a.AlfaBetaID>0 then 1 else 0 end=1 then 1 
+				when @RelErpCli=2 and case when x.ProductID is not null then 1 when a.AlfaBetaID>0 then 1 else 0 end=0 then 1 
+				else 0 end=1
+			and case when @UpdUprice=0 then 1 when @UpdUPrice=1 and a.UpdUPrice=1 then 1 when @UpdUPrice=2 and a.UpdUPrice=0 then 1 else 0 end=1
+			and case when @UpdUprice=0 then 1 when @UpdUPrice=1 and a.UpdUPrice=1 then 1 when @UpdUPrice=2 and a.UpdUPrice=0 then 1 else 0 end=1
+			and case when @UpdBaseCost=0 then 1 when @UpdBaseCost=1 and a.UpdBaseCost=1 then 1 when @UpdBaseCost=2 and a.UpdBaseCost=0 then 1 else 0 end=1
+			and case when @UpdReplCost=0 then 1 when @UpdReplCost=1 and a.UpdReplCost=1 then 1 when @UpdReplCost=2 and a.UpdReplCost=0 then 1 else 0 end=1
 			and a.Enabled=1 and a.Active=1
 		Set @Flag=@@Rowcount
 	End Try

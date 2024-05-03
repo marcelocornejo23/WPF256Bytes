@@ -17,24 +17,15 @@ namespace EdlDRO.Compras
         private int _ptypeid;
         private int _htypeid;
         private int _groupid;
-        private int _lablistrel;
-        private int _clipperrel;
-        private int _upduprice;
-        private int _updreplcost;
-        private int _clippercost;
-        private int _inpricelist;
+        private int _costdesc;
         private int _active;
         private int _enabled;
-        private bool _costdes;
-        private bool _infnote;
-        private bool _infdays;
-        private bool _stockcri;
-        private bool _discontinued;
-        private bool _templack;
-        private bool _allowchg;
-        private bool _allowdev;
-        private bool _quotereq;
-        private bool _alfabeta;
+        private int _ucostcli;
+        private int _relerpcli;
+        private int _upduprice;
+        private int _updlprice;
+        private int _updbasecost;
+        private int _updreplcost;
         #endregion
 
         #region Properties
@@ -68,35 +59,10 @@ namespace EdlDRO.Compras
             get { return _groupid; }
             set { _groupid = value; RaisePropertyChanged("GroupID"); }
         }
-        public int LabListRel
+        public int CostDesc
         {
-            get { return _lablistrel; }
-            set { _lablistrel = value; RaisePropertyChanged("LabListRel"); }
-        }
-        public int ClipperRel
-        {
-            get { return _clipperrel; }
-            set { _clipperrel = value; RaisePropertyChanged("ClipperRel"); }
-        }
-        public int UpdUPrice
-        {
-            get { return _upduprice; }
-            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
-        }
-        public int UpdReplCost
-        {
-            get { return _updreplcost; }
-            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
-        }
-        public int ClipperCost
-        {
-            get { return _clippercost; }
-            set { _clippercost = value; RaisePropertyChanged("ClipperCost"); }
-        }
-        public int InPriceList
-        {
-            get { return _inpricelist; }
-            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
+            get { return _costdesc; }
+            set { _costdesc = value; RaisePropertyChanged("CostDesc"); }
         }
         public int Active
         {
@@ -108,55 +74,35 @@ namespace EdlDRO.Compras
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
-        public bool CostDes
+        public int UCostCli
         {
-            get { return _costdes; }
-            set { _costdes = value; RaisePropertyChanged("CostDes"); }
+            get { return _ucostcli; }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
         }
-        public bool InfNote
+        public int RelErpCli
         {
-            get { return _infnote; }
-            set { _infnote = value; RaisePropertyChanged("InfNote"); }
+            get { return _relerpcli; }
+            set { _relerpcli = value; RaisePropertyChanged("RelErpCli"); }
         }
-        public bool InfDays
+        public int UpdUPrice
         {
-            get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays"); }
+            get { return _upduprice; }
+            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
         }
-        public bool StockCri
+        public int UpdLPrice
         {
-            get { return _stockcri; }
-            set { _stockcri = value; RaisePropertyChanged("StockCri"); }
+            get { return _updlprice; }
+            set { _updlprice = value; RaisePropertyChanged("UpdLPrice"); }
         }
-        public bool TempLack
+        public int UpdBaseCost
         {
-            get { return _templack; }
-            set { _templack = value; RaisePropertyChanged("TempLack"); }
+            get { return _updbasecost; }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
         }
-        public bool AllowChg
+        public int UpdReplCost
         {
-            get { return _allowchg; }
-            set { _allowchg = value; RaisePropertyChanged("AllowChg"); }
-        }
-        public bool AllowDev
-        {
-            get { return _allowdev; }
-            set { _allowdev = value; RaisePropertyChanged("AllowDev"); }
-        }
-        public bool Discontinued
-        {
-            get { return _discontinued; }
-            set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
-        }
-        public bool QuoteReq
-        {
-            get { return _quotereq; }
-            set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
-        }
-        public bool AlfaBeta
-        {
-            get { return _alfabeta; }
-            set { _alfabeta = value; RaisePropertyChanged("AlfaBeta"); }
+            get { return _updreplcost; }
+            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
         }
         #endregion
     }
@@ -180,18 +126,8 @@ namespace EdlDRO.Compras
         private int _replcostupdid;
         private decimal _uprice;
         private decimal _lprice;
+        private decimal _basecost;
         private DateTime _lpricedate;
-        private decimal _padjcost;
-        private decimal _padjprec;
-        private decimal _puticost;
-        private int _stockmin;
-        private int _stockcri;
-        private int _stockdis;
-        private bool _inpricelist;
-        private bool _templack;
-        private bool _allowchg;
-        private bool _allowdev;
-        private bool _quotereq;
         private string _infnote;
         private int _infdays;
         private string _infuser;
@@ -257,7 +193,9 @@ namespace EdlDRO.Compras
         public bool UpdBaseCost
         {
             get { return _updbasecost; }
-            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
+                RaisePropertyChanged("FlagColor2");
+            }
         }
         public decimal PDisc1
         {
@@ -318,7 +256,7 @@ namespace EdlDRO.Compras
         {
             get { return _replcostdate; }
             set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
-                RaisePropertyChanged("Flag");
+                RaisePropertyChanged("FlagColor1");
             }
         }
         public string ReplCostUser
@@ -331,61 +269,23 @@ namespace EdlDRO.Compras
             get { return _replcostupdid; }
             set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
         }
-        public decimal PAdjCost
+        public decimal BaseCost
         {
-            get { return _padjcost; }
-            set { _padjcost = value; RaisePropertyChanged("PAdjCost"); }
+            get { return _basecost; }
+            set
+            {
+                _basecost = value; RaisePropertyChanged("BaseCost");
+                RaisePropertyChanged("BaseCostUnits");
+                RaisePropertyChanged("Similar");
+                RaisePropertyChanged("FlagColor2");
+            }
         }
-        public decimal PAdjPrec
+        public decimal BaseCostUnit
         {
-            get { return _padjprec; }
-            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
-        }
-        public decimal PUtiCost
-        {
-            get { return _puticost; }
-            set { _puticost = value; RaisePropertyChanged("PUtiCost"); }
-        }
-
-        public int StockMin
-        {
-            get { return _stockmin; }
-            set { _stockmin = value; RaisePropertyChanged("StockMin"); }
-        }
-        public int StockCri
-        {
-            get { return _stockcri; }
-            set { _stockcri = value; RaisePropertyChanged("StockCri"); }
-        }
-        public int StockDis
-        {
-            get { return _stockdis; }
-            set { _stockdis = value; RaisePropertyChanged("StockDis"); }
-        }
-        public bool InPriceList
-        {
-            get { return _inpricelist; }
-            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
-        }
-        public bool TempLack
-        {
-            get { return _templack; }
-            set { _templack = value; RaisePropertyChanged("TempLack"); }
-        }
-        public bool AllowChg
-        {
-            get { return _allowchg; }
-            set { _allowchg = value; RaisePropertyChanged("AllowChg"); }
-        }
-        public bool AllowDev
-        {
-            get { return _allowdev; }
-            set { _allowdev = value; RaisePropertyChanged("AllowDev"); }
-        }
-        public bool QuoteReq
-        {
-            get { return _quotereq; }
-            set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
+            get
+            {
+                return Math.Round(BaseCost / Units, 2);
+            }
         }
         public string InfNote
         {
@@ -396,7 +296,7 @@ namespace EdlDRO.Compras
         {
             get { return _infdays; }
             set { _infdays = value; RaisePropertyChanged("InfDays");
-                RaisePropertyChanged("Flag");
+                RaisePropertyChanged("FlagColor1");
             }
         }
         public string InfUser
@@ -439,7 +339,10 @@ namespace EdlDRO.Compras
             get { return _ucostcli; }
             set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
         }
-        public string Flag
+        #endregion
+
+        #region Flag
+        public string FlagColor1
         {
             get
             {
@@ -451,7 +354,7 @@ namespace EdlDRO.Compras
                         retval = "gray";
                     else
                     {
-                        if (ReplCost <= 0) retval = "red";
+                        if (BaseCost <= 0) retval = "red";
                         else
                         {
                             if (ReplCostDate.AddDays(InfDays) >= Hoy)
@@ -467,6 +370,13 @@ namespace EdlDRO.Compras
                     }
                 }
                 return retval;
+            }
+        }
+        public string FlagColor2
+        {
+            get
+            {
+                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 2) == ReplCost ? "" : "yellow");
             }
         }
         #endregion
@@ -546,7 +456,8 @@ namespace EdlDRO.Compras
             get
             {
                 return Edl256.Helper.GetSimilar(HTypeID, PriceUnq,
-                    ProductID, DrugID, DosageComp, MUnitID, Power);
+                    ProductID, DrugID, DosageComp, MUnitID, Power,
+                    BaseCost);
             }
         }
         #endregion
@@ -572,7 +483,6 @@ namespace EdlDRO.Compras
             {
                 foreach (dgPricesCostProduct itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
                 {
-                    itep.PAdjCost = item.PAdjCost;
                     itep.PDisc1 = item.PDisc1;
                     itep.PDisc2 = item.PDisc2;
                     itep.PDisc3 = item.PDisc3;

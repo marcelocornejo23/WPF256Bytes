@@ -155,10 +155,11 @@ namespace EdlDRO.Compras
         #region Fields
         private bool _enabled;
         private string _ptypename;
+        private decimal _lprice;
         private decimal _pdisc1;
         private decimal _pdisc2;
         private decimal _pdisc3;
-        private decimal _replcost;
+        private decimal _basecost;
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
@@ -182,7 +183,7 @@ namespace EdlDRO.Compras
         private DateTime _infdate;
         private bool _lablistrel;
         private bool _clipperrel;
-        private bool _clippercost;
+        private bool _ucostcli;
         #endregion
 
         #region Properties
@@ -200,25 +201,82 @@ namespace EdlDRO.Compras
         {
             RaisePropertyChanged("UniqueID");
         }
+        public decimal LPrice
+        {
+            get { return _lprice; }
+            set
+            {
+                _lprice = value; RaisePropertyChanged("LPrice");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
         public decimal PDisc1
         {
             get { return _pdisc1; }
-            set { _pdisc1 = value; RaisePropertyChanged("PDisc1"); }
+            set
+            {
+                _pdisc1 = value; RaisePropertyChanged("PDisc1");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
         }
         public decimal PDisc2
         {
             get { return _pdisc2; }
-            set { _pdisc2 = value; RaisePropertyChanged("PDisc2"); }
+            set
+            {
+                _pdisc2 = value; RaisePropertyChanged("PDisc2");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
         }
         public decimal PDisc3
         {
             get { return _pdisc3; }
-            set { _pdisc3 = value; RaisePropertyChanged("PDisc3"); }
+            set
+            {
+                _pdisc3 = value; RaisePropertyChanged("PDisc3");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
         }
         public decimal ReplCost
         {
-            get { return _replcost; }
-            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
+            get
+            {
+                decimal RetVal;
+                RetVal = LPrice;
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
+                return RetVal;
+            }
+        }
+        public decimal ReplCostUnit
+        {
+            get
+            {
+                decimal RetVal;
+                RetVal = LPrice;
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
+                RetVal = Math.Round(RetVal / Units, 2);
+                return RetVal;
+            }
+        }
+        public decimal BaseCost
+        {
+            get { return _basecost; }
+            set { _basecost = value; RaisePropertyChanged("BaseCost"); }
+        }
+        public decimal BaseCostUnit
+        {
+            get
+            {
+                return Math.Round(BaseCost / Units, 2);
+            }
         }
         public DateTime ReplCostDate
         {
@@ -269,20 +327,6 @@ namespace EdlDRO.Compras
         {
             get { return _puticost; }
             set { _puticost = value; RaisePropertyChanged("PUtiCost"); }
-        }
-        public decimal CostBase
-        {
-            get 
-            {
-                return ReplCost + Math.Round(ReplCost * PAdjCost / 100, 2);
-            }
-        }
-        public decimal CostUnit
-        {
-            get
-            {
-                return Math.Round((ReplCost + Math.Round(ReplCost * PAdjCost / 100, 2)) / Units, 2);
-            }
         }
 
         public int StockMin
@@ -350,10 +394,10 @@ namespace EdlDRO.Compras
             get { return _clipperrel; }
             set { _clipperrel = value; RaisePropertyChanged("ClipperRel"); }
         }
-        public bool ClipperCost
+        public bool UCostCli
         {
-            get { return _clippercost; }
-            set { _clippercost = value; RaisePropertyChanged("ClipperCost"); }
+            get { return _ucostcli; }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
         }
         public string Flag
         {

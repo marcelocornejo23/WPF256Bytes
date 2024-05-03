@@ -48,10 +48,11 @@ namespace BrlDRO.Compras
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.LPrice = Bdl256.fnHelper.ConvertToDecimal(dr["LPrice"]);
                     oEntity.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
                     oEntity.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
                     oEntity.PDisc3 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc3"]);
-                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
+                    oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
                     oEntity.ReplCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
                     oEntity.ReplCostUser = dr["ReplCostUser"].ToString().Trim();
                     oEntity.ReplCostUpdID = Bdl256.fnHelper.ConvertToInt32(dr["ReplCostUpdID"]);
@@ -76,7 +77,7 @@ namespace BrlDRO.Compras
                     oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
                     oEntity.LabListRel = Bdl256.fnHelper.ConvertToBool(dr["LabListRel"]);
                     oEntity.ClipperRel = Bdl256.fnHelper.ConvertToBool(dr["ClipperRel"]);
-                    oEntity.ClipperCost = Bdl256.fnHelper.ConvertToBool(dr["ClipperCost"]);
+                    oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x=>x.Detail));

@@ -19,9 +19,9 @@ Begin
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
 			a.AllowChg,a.AllowDev,a.QuoteReq,a.UpdReplCost,a.UpdUPrice,
 			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
-			a.ReplCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
+			a.BaseCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
 			a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
-			a.InfNote,a.InfUser,a.InfDate,a.ClipperCost,
+			a.InfNote,a.InfUser,a.InfDate,a.UCostCli,a.LPrice,
 			LaboratoryName=isnull(b.Name,''),DrugName=isnull(c.Name,''),
 			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
 			LabListRel=case when l.ProductID is null then 0 else 1 end,
@@ -61,7 +61,7 @@ Begin
 			and (@AllowDev=0 or a.AllowDev=1)
 			and (@QuoteReq=0 or a.QuoteReq=1)
 			and (@AlfaBeta=0 or a.AlfaBetaID>0)
-			and case when @ClipperCost=0 then 1 when @ClipperCost=1 and a.ClipperCost=1 then 1 when @ClipperCost=2 and a.ClipperCost=0 then 1 else 0 end=1
+			and case when @ClipperCost=0 then 1 when @ClipperCost=1 and a.UCostcli=1 then 1 when @ClipperCost=2 and a.UCostcli=0 then 1 else 0 end=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

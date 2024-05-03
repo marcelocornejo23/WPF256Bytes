@@ -599,7 +599,7 @@
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
-                        Header="COD" Width="45" IsReadOnly="True"  
+                        Header="COD" Width="40" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ProdDesc}" 
                         Header="PRODUCTO" Width="243" IsReadOnly="True"
@@ -608,7 +608,7 @@
                         Header="LABORATORIO" Width="70" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DrugName}" 
-                        Header="DROGA" Width="80" IsReadOnly="True"
+                        Header="DROGA" Width="85" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <cc:dgTemplateColumn Header="T" Width="15" IsReadOnly="False" SortMemberPath="SaleType">
                         <DataGridTemplateColumn.CellTemplate>
@@ -639,9 +639,9 @@
                     </cc:dgTemplateColumn>
                     <DataGridCheckBoxColumn Binding="{Binding InPriceList, UpdateSourceTrigger=PropertyChanged}" 
                         Header="LIS" Width="30" IsReadOnly="False"/>
-                    <DataGridTextColumn Binding="{Binding FlagAct, UpdateSourceTrigger=PropertyChanged}" 
+                    <DataGridTextColumn Binding="{Binding FlagColor1, UpdateSourceTrigger=PropertyChanged}" 
                         Header="A" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                        CellStyle="{StaticResource DataGridFlagColor1Style}"/>
                     <cc:dgDatePickerColumn Header="FECHA" Width="55">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -664,9 +664,9 @@
                     <DataGridTextColumn Binding="{Binding ReplCost, StringFormat={}{0:0.00;;#}}" 
                         Header="COSTO REPOS" Width="80" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding FlagUpdBaseCost, UpdateSourceTrigger=PropertyChanged}" 
+                    <DataGridTextColumn Binding="{Binding FlagColor2, UpdateSourceTrigger=PropertyChanged}" 
                         Header="C" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                        CellStyle="{StaticResource DataGridFlagColor2Style}"/>
                     <DataGridTextColumn Binding="{Binding BaseCost, StringFormat={}{0:0.00;;#}}" 
                         Header="COSTO BASE" Width="80" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>

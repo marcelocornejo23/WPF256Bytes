@@ -17,7 +17,9 @@ namespace BrlDRO.Compras
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesCostProduct> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesCostProduct>();
-                DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.HTypeID, objReg.GroupID, UserLog);  ;
+                DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.HTypeID, objReg.GroupID,
+                    objReg.CostDesc, objReg.Active, objReg.Enabled, objReg.UCostCli, objReg.RelErpCli,
+                    objReg.UpdUPrice, objReg.UpdLPrice, objReg.UpdBaseCost, objReg.UpdReplCost, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.dgPricesCostProduct oEntity = new EdlDRO.Compras.dgPricesCostProduct();
@@ -52,24 +54,14 @@ namespace BrlDRO.Compras
                     oEntity.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
                     oEntity.UpdBaseCost = Bdl256.fnHelper.ConvertToBool(dr["UpdBaseCost"]);
                     oEntity.LPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["LPriceDate"]);
+                    oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
                     oEntity.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
                     oEntity.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
                     oEntity.PDisc3 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc3"]);
                     oEntity.ReplCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
                     oEntity.ReplCostUser = dr["ReplCostUser"].ToString().Trim();
                     oEntity.ReplCostUpdID = Bdl256.fnHelper.ConvertToInt32(dr["ReplCostUpdID"]);
-                    oEntity.PAdjCost = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjCost"]);
-                    oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
-                    oEntity.PUtiCost = Bdl256.fnHelper.ConvertToDecimal(dr["PUtiCost"]);
-                    oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);
-                    oEntity.StockCri = Bdl256.fnHelper.ConvertToInt32(dr["StockCri"]);
-                    oEntity.StockDis = Bdl256.fnHelper.ConvertToInt32(dr["StockDis"]);
-                    oEntity.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
                     oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
-                    oEntity.TempLack = Bdl256.fnHelper.ConvertToBool(dr["TempLack"]);
-                    oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
-                    oEntity.AllowDev = Bdl256.fnHelper.ConvertToBool(dr["AllowDev"]);
-                    oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
                     oEntity.InfUser = dr["InfUser"].ToString().Trim();

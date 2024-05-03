@@ -306,7 +306,16 @@ namespace EdlDRO.Ventas
         {
             get { return _basecost; }
             set { _basecost = value; RaisePropertyChanged("BaseCost");
+                RaisePropertyChanged("BaseCostUnits");
                 RaisePropertyChanged("Similar");
+                RaisePropertyChanged("FlagColor2");
+            }
+        }
+        public decimal BaseCostUnit
+        {
+            get
+            {
+                return Math.Round(BaseCost / Units, 2);
             }
         }
         public decimal LPrice
@@ -353,7 +362,7 @@ namespace EdlDRO.Ventas
         {
             get { return _replcostdate; }
             set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
-                RaisePropertyChanged("FlagAct");
+                RaisePropertyChanged("FlagColor1");
             }
         }
         public bool UpdBaseCost
@@ -365,14 +374,14 @@ namespace EdlDRO.Ventas
         {
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active");
-                RaisePropertyChanged("FlagAct");
+                RaisePropertyChanged("FlagColor1");
             }
         }
         public bool Discontinued
         {
             get { return _discontinued; }
             set { _discontinued = value; RaisePropertyChanged("Discontinued");
-                RaisePropertyChanged("FlagAct");
+                RaisePropertyChanged("FlagColor1");
             }
         }
         public bool InPriceList
@@ -389,7 +398,7 @@ namespace EdlDRO.Ventas
         {
             get { return _infdays; }
             set { _infdays = value; RaisePropertyChanged("InfDays");
-                RaisePropertyChanged("FlagAct");
+                RaisePropertyChanged("FlagColor1");
             }
         }
         #endregion

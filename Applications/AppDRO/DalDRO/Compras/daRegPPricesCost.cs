@@ -11,7 +11,9 @@ namespace DalDRO.Compras
     public class daRegPricesCost
     {
         #region GetProducts
-        public DataTable GetProducts(int LaboratoryID, int DrugID, int PTypeID, int HTypeID, int GroupID, string UserLog)
+        public DataTable GetProducts(int LaboratoryID, int DrugID, int PTypeID, int HTypeID, int GroupID, 
+            int CostDesc, int Active, int Enabled, int UCostCli, int RelErpCli, 
+            int UpdUPrice, int UpdLPrice, int UpdBaseCost, int UpdReplCost, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -25,6 +27,15 @@ namespace DalDRO.Compras
                 oCmd.Parameters.Add("PTypeID", SqlDbType.Int).Value = PTypeID;
                 oCmd.Parameters.Add("HTypeID", SqlDbType.Int).Value = HTypeID;
                 oCmd.Parameters.Add("GroupID", SqlDbType.Int).Value = GroupID;
+                oCmd.Parameters.Add("CostDesc", SqlDbType.Int).Value = CostDesc;
+                oCmd.Parameters.Add("Active", SqlDbType.Int).Value = Active;
+                oCmd.Parameters.Add("Enabled", SqlDbType.Int).Value = Enabled;
+                oCmd.Parameters.Add("UCostCli", SqlDbType.Int).Value = UCostCli;
+                oCmd.Parameters.Add("RelErpCli", SqlDbType.Int).Value = RelErpCli;
+                oCmd.Parameters.Add("UpdUPrice", SqlDbType.Int).Value = UpdUPrice;
+                oCmd.Parameters.Add("UpdLPrice", SqlDbType.Int).Value = UpdLPrice;
+                oCmd.Parameters.Add("UpdBaseCost", SqlDbType.Int).Value = UpdBaseCost;
+                oCmd.Parameters.Add("UpdReplCost", SqlDbType.Int).Value = UpdReplCost;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

@@ -85,7 +85,7 @@
         <Setter Property="lblWidth" Value="50"/>
         <Setter Property="valWidth" Value="320"/>
         <Setter Property="txtMaxLength" Value="200"/>
-        <Setter Property="txtValidationRule" Value="EmailValidationRule"/>
+        <!--<Setter Property="txtValidationRule" Value="EmailValidationRule"/>-->
     </Style>
 
     <Style x:Key="genNoteStyle" TargetType="{x:Type cc:ccLblTextBox}" 

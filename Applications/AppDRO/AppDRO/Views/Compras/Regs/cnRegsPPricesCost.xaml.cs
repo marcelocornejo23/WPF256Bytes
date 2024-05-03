@@ -29,7 +29,7 @@ namespace AppDRO
             EdlDRO.Compras.cmRegPricesCost def = new EdlDRO.Compras.cmRegPricesCost();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = 1;
-            def.Enabled = 1;    
+            def.Enabled = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -69,6 +69,15 @@ namespace AppDRO
                 PTypeID.IsEnabled = true;
                 HTypeID.IsEnabled = true;
                 GroupID.IsEnabled = true;
+                CostDesc.IsEnabled = true;
+                Active.IsEnabled = true;    
+                Enabled.IsEnabled = true;   
+                UCostCli.IsEnabled = true;  
+                RelErpCli.IsEnabled = true; 
+                UpdUPrice.IsEnabled = true;
+                UpdLPrice.IsEnabled = true;
+                UpdBaseCost.IsEnabled = true;
+                UpdReplCost.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
@@ -97,7 +106,19 @@ namespace AppDRO
                         ucr.btnEnabled(true, true);
                     }
                     LaboratoryID.IsEnabled = false;
+                    DrugID.IsEnabled = false;
                     PTypeID.IsEnabled = false;
+                    HTypeID.IsEnabled = false;
+                    GroupID.IsEnabled = false;
+                    CostDesc.IsEnabled = false;
+                    Active.IsEnabled = false;
+                    Enabled.IsEnabled = false;
+                    UCostCli.IsEnabled = false;
+                    RelErpCli.IsEnabled = false;
+                    UpdUPrice.IsEnabled = false;
+                    UpdLPrice.IsEnabled = false;
+                    UpdBaseCost.IsEnabled = false;
+                    UpdReplCost.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;

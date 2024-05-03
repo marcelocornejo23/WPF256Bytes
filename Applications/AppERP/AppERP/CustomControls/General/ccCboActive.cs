@@ -55,8 +55,8 @@ namespace AppERP
             try
             {
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, Name = "SI", });
-                val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, Name = "NO", });
+                val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, Name = "  SI", });
+                val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, Name = "  NO", });
             }
             catch (Exception exCmd)
             {
