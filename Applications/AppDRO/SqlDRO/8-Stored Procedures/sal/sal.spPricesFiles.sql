@@ -64,31 +64,46 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.ProductID,ProductName=a.Name,a.Detail,
+			a.Active,a.UCostCli,a.ReplCostDate,
 			Units=case when a.Units=0 then 1 else a.Units end,
 			a.HTypeID,a.UpdUPrice,a.BaseCost,a.PAdjPrec,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
-			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end
+			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end,
+			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+				when a.HTypeID=1 and l.DaysUpdCostTroq>0 then l.DaysUpdCostTroq
+				when a.HTypeID<>1 and l.DaysUpdCostHosp>0 then l.DaysUpdCostHosp
+				when a.HTypeID=1 then p.DaysUpdCostTroq
+				when a.HTypeID<>1 then p.DaysUpdCostHosp end
 			From [pro].[Products] a
 			Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] c On isnull(b.ProdCliID,a.ProductID)=c.COD
 			Left Outer Join [pro].[Products] d On b.ProductID=d.ProductID
+			Left Outer Join [alf].[Laboratories] l On a.LaboratoryID=l.LaboratoryID
+			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where a.Active=1 and 
 				case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end=1
 				and d.Active=1
 			Union
 		Select a.ProductID,ProductName=a.Name,a.Detail,
+			a.Active,a.UCostCli,a.ReplCostDate,
 			Units=case when a.Units=0 then 1 else a.Units end,
 			a.HTypeID,a.UpdUPrice,a.BaseCost,a.PAdjPrec,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
-			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end
+			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end,
+			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+				when a.HTypeID=1 and l.DaysUpdCostTroq>0 then l.DaysUpdCostTroq
+				when a.HTypeID<>1 and l.DaysUpdCostHosp>0 then l.DaysUpdCostHosp
+				when a.HTypeID=1 then p.DaysUpdCostTroq
+				when a.HTypeID<>1 then p.DaysUpdCostHosp end
 			From [pro].[Products] a
 			Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] c On isnull(b.ProdCliID,a.ProductID)=c.COD
+			Left Outer Join [alf].[Laboratories] l On a.LaboratoryID=l.LaboratoryID
+			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where a.Active=1 and b.ProdCliID is null 
-			--and a.PAdjPrec>0
-				and a.UpdUPrice=0
+				and (a.UpdUPrice=0 or a.UCostCli=1)
 	End Try
 	Begin Catch
 		Set @Flag=-1

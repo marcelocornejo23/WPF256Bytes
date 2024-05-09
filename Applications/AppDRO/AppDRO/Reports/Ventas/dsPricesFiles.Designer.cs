@@ -1088,6 +1088,10 @@ namespace AppDRO.Reports.Ventas {
             
             private global::System.Data.DataColumn columnPAdjPrec;
             
+            private global::System.Data.DataColumn columnFecCos;
+            
+            private global::System.Data.DataColumn columnErpCos;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public ProductsDataDataTable() {
@@ -1179,6 +1183,22 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn FecCosColumn {
+                get {
+                    return this.columnFecCos;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ErpCosColumn {
+                get {
+                    return this.columnErpCos;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -1214,7 +1234,7 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public ProductsDataRow AddProductsDataRow(int ProductID, int ProdClipID, int Units, int HTypeID, string UpdUPrice, decimal BaseCost, decimal PAdjPrec) {
+            public ProductsDataRow AddProductsDataRow(int ProductID, int ProdClipID, int Units, int HTypeID, string UpdUPrice, decimal BaseCost, decimal PAdjPrec, string FecCos, string ErpCos) {
                 ProductsDataRow rowProductsDataRow = ((ProductsDataRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ProductID,
@@ -1223,7 +1243,9 @@ namespace AppDRO.Reports.Ventas {
                         HTypeID,
                         UpdUPrice,
                         BaseCost,
-                        PAdjPrec};
+                        PAdjPrec,
+                        FecCos,
+                        ErpCos};
                 rowProductsDataRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowProductsDataRow);
                 return rowProductsDataRow;
@@ -1253,6 +1275,8 @@ namespace AppDRO.Reports.Ventas {
                 this.columnUpdUPrice = base.Columns["UpdUPrice"];
                 this.columnBaseCost = base.Columns["BaseCost"];
                 this.columnPAdjPrec = base.Columns["PAdjPrec"];
+                this.columnFecCos = base.Columns["FecCos"];
+                this.columnErpCos = base.Columns["ErpCos"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -1272,7 +1296,13 @@ namespace AppDRO.Reports.Ventas {
                 base.Columns.Add(this.columnBaseCost);
                 this.columnPAdjPrec = new global::System.Data.DataColumn("PAdjPrec", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPAdjPrec);
+                this.columnFecCos = new global::System.Data.DataColumn("FecCos", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFecCos);
+                this.columnErpCos = new global::System.Data.DataColumn("ErpCos", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnErpCos);
                 this.columnUpdUPrice.MaxLength = 1;
+                this.columnFecCos.MaxLength = 10;
+                this.columnErpCos.MaxLength = 1;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2281,6 +2311,38 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string FecCos {
+                get {
+                    try {
+                        return ((string)(this[this.tableProductsData.FecCosColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FecCos\' in table \'ProductsData\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableProductsData.FecCosColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string ErpCos {
+                get {
+                    try {
+                        return ((string)(this[this.tableProductsData.ErpCosColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ErpCos\' in table \'ProductsData\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableProductsData.ErpCosColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public bool IsProductIDNull() {
                 return this.IsNull(this.tableProductsData.ProductIDColumn);
             }
@@ -2361,6 +2423,30 @@ namespace AppDRO.Reports.Ventas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetPAdjPrecNull() {
                 this[this.tableProductsData.PAdjPrecColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsFecCosNull() {
+                return this.IsNull(this.tableProductsData.FecCosColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetFecCosNull() {
+                this[this.tableProductsData.FecCosColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsErpCosNull() {
+                return this.IsNull(this.tableProductsData.ErpCosColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetErpCosNull() {
+                this[this.tableProductsData.ErpCosColumn] = global::System.Convert.DBNull;
             }
         }
         

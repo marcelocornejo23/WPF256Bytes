@@ -516,7 +516,7 @@
                     Header="CODIGO" Width="50" IsReadOnly="True"  
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ProductName}" 
-                    Header="PRODUCTO" Width="213" IsReadOnly="True"
+                    Header="PRODUCTO" Width="193" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding LaboratoryName}" 
                     Header="LABORATORIO" Width="100" IsReadOnly="True"
@@ -564,6 +564,8 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Binding="{Binding UCostCli, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="ACT" Width="20" IsReadOnly="True"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>

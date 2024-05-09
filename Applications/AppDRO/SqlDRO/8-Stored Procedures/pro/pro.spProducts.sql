@@ -492,7 +492,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.ProductID,ProdCliID=isnull(b.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end),
+		Select a.ProductID,a.UCostCli,
+			ProdCliID=isnull(b.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end),
 			ProductName=isnull(c.NOM,''),Units=isnull(c.UNI,0),
 			UnitPrice=isnull(c.PRE,0),LastCost=isnull(c.COS,0),
 			AverageCost=isnull(c.CPR,0),BaseCost=isnull(c.COC,0),

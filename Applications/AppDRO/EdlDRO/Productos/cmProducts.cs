@@ -1169,7 +1169,7 @@ namespace EdlDRO
                         retval = "gray";
                     else
                     {
-                        if (ReplCost <= 0) retval = "red";
+                        if (BaseCost <= 0) retval = "red";
                         else
                         {
                             if (ReplCostDate.AddDays(InfDays) >= Hoy)
@@ -3309,6 +3309,7 @@ namespace EdlDRO
         private decimal _lastcost;
         private decimal _averagecost;
         private decimal _basecost;
+        private bool _ucostcli;
         #endregion
 
         #region Properties
@@ -3378,6 +3379,11 @@ namespace EdlDRO
         {
             get { return _basecost; }
             set { _basecost = value; RaisePropertyChanged("BaseCost"); }
+        }
+        public bool UCostCli
+        {
+            get { return _ucostcli; }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
         }
         #endregion
     }

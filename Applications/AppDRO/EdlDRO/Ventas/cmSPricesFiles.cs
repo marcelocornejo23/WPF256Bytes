@@ -1,4 +1,5 @@
-﻿using EdlDRO.Compras;
+﻿using Edl256;
+using EdlDRO.Compras;
 using EdlERP.Contabilidad;
 using System;
 using System.Collections.Generic;
@@ -233,6 +234,8 @@ namespace EdlDRO.Ventas
     public class cmProductData : Edl256.cmBaseINPC
     {
         private string _filename;
+        private bool _active;
+        private int _infdays;
         private int _productid;
         private string _productname;
         private string _detail;
@@ -243,6 +246,8 @@ namespace EdlDRO.Ventas
         private string _upduprice;
         private decimal _padjprec;
         private decimal _basecost;
+        private DateTime _replcostdate;
+        private bool _ucostcli;
         public string FileName
         {
             get { return _filename; }
@@ -251,7 +256,9 @@ namespace EdlDRO.Ventas
         public int ProductID
         {
             get { return _productid; }
-            set { _productid = value; RaisePropertyChanged("ProductID"); }
+            set { _productid = value; RaisePropertyChanged("ProductID");
+                RaisePropertyChanged("ErpCos");
+            }
         }
         public string ProductName
         {
@@ -297,6 +304,77 @@ namespace EdlDRO.Ventas
         {
             get { return _padjprec; }
             set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+        }
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active");
+                RaisePropertyChanged("ErpCos");
+            }
+        }
+        public DateTime ReplCostDate
+        {
+            get { return _replcostdate; }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
+                RaisePropertyChanged("FecCos");
+                RaisePropertyChanged("ErpCos");
+            }
+        }
+        public bool UCostCli
+        {
+            get { return _ucostcli; }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli");
+                RaisePropertyChanged("ErpCos");
+            }
+        }
+        public int InfDays
+        {
+            get { return _infdays; }
+            set
+            {
+                _infdays = value; RaisePropertyChanged("InfDays");
+                RaisePropertyChanged("ErpCos");
+            }
+        }
+
+        public string FecCos
+        {
+            get
+            {
+                string retval = "";
+                retval = Helper.ConvertToDD_MM_YYYY(ReplCostDate);
+                return retval;
+            }
+        }
+        public string ErpCos
+        {
+            get
+            {
+                string retval = "N";
+                if (ProductID != 0 & UCostCli)
+                {
+                    DateTime Hoy = DateTime.Today;
+                    if (!Active)
+                        retval = "G";
+                    else
+                    {
+                        if (BaseCost <= 0) retval = "R";
+                        else
+                        {
+                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                                retval = "V";
+                            else
+                            {
+                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                    retval = "R";
+                                else
+                                    retval = "A";
+                            }
+                        }
+                    }
+                }
+                return retval;
+            }
         }
     }
     #endregion

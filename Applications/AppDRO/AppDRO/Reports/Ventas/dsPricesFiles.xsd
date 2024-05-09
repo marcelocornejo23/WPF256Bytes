@@ -56,6 +56,20 @@
               </xs:element>
               <xs:element name="BaseCost" msprop:Generator_ColumnPropNameInTable="BaseCostColumn" msprop:Generator_ColumnPropNameInRow="BaseCost" msprop:Generator_UserColumnName="BaseCost" msprop:Generator_ColumnVarNameInTable="columnBaseCost" type="xs:decimal" minOccurs="0" />
               <xs:element name="PAdjPrec" msprop:Generator_ColumnPropNameInTable="PAdjPrecColumn" msprop:Generator_ColumnPropNameInRow="PAdjPrec" msprop:Generator_UserColumnName="PAdjPrec" msprop:Generator_ColumnVarNameInTable="columnPAdjPrec" type="xs:decimal" minOccurs="0" />
+              <xs:element name="FecCos" msprop:Generator_ColumnPropNameInTable="FecCosColumn" msprop:Generator_ColumnPropNameInRow="FecCos" msprop:Generator_UserColumnName="FecCos" msprop:Generator_ColumnVarNameInTable="columnFecCos" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="ErpCos" msprop:Generator_ColumnPropNameInTable="ErpCosColumn" msprop:Generator_ColumnPropNameInRow="ErpCos" msprop:Generator_UserColumnName="ErpCos" msprop:Generator_ColumnVarNameInTable="columnErpCos" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="1" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
