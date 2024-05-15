@@ -152,5 +152,28 @@ namespace AppDRO
             return RetVal;
         }
         #endregion
+
+        #region CheckIsCustom
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+        private void dgCboUserLevels_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+        private void dgCboTemplates_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+        private void CheckIsCustom()
+        {
+            int i = dtgParent.SelectedIndex;
+            if (i > -1)
+            {
+
+            }
+        }
+        #endregion
     }
 }

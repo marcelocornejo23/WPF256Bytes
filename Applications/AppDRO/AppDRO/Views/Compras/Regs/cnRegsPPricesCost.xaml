@@ -237,9 +237,16 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridCheckBoxColumn Binding="{Binding UCostCli, UpdateSourceTrigger=PropertyChanged}" 
-                            CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
-                            Header="ACT" Width="30"/>
+
+                    <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False"
+                     Binding="{Binding UCostCli, UpdateSourceTrigger=PropertyChanged}">
+                        <DataGridCheckBoxColumn.CellStyle>
+                            <Style>
+                                <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.CellStyle>
+                    </DataGridCheckBoxColumn>
+
                     <DataGridTextColumn Binding="{Binding ProdClipID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
