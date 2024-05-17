@@ -126,7 +126,8 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1375" Height="520" Margin="10,0,10,0"
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
+                Width="1375" Height="520" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="5"
@@ -169,10 +170,34 @@
                     <DataGridTextColumn Binding="{Binding FlagColor1, UpdateSourceTrigger=PropertyChanged}" 
                         Header="A" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagColor1Style}"/>
-                    <cc:dgTemplateColumn Header="PRECIO" Width="80" IsReadOnly="True" SortMemberPath="UPrice">
+                    <cc:dgTemplateColumn Header="PRECIO" Width="80" SortMemberPath="LPrice">
+                        <cc:dgTemplateColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                <Setter Property="MinHeight" Value="20"/>
+                                <Setter Property="Height" Value="Auto"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="FontSize" Value="10"/>
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRECIO ALFABETA-NO EDITABLE O PRECIO DE LISTA DE LABORATORIO EDITABLE" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </cc:dgTemplateColumn.HeaderStyle>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding LPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                <TextBlock Text="{Binding LPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -221,16 +246,24 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding ReplCost, StringFormat={}{0:0.00;;#}}" 
-                        Header="COSTO REPOS" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
+                    <cc:dgTemplateColumn Header="COSTO REPOS" Width="80" IsReadOnly="True" SortMemberPath="ReplCost">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ReplCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>                    
                     <DataGridTextColumn Binding="{Binding FlagColor2, UpdateSourceTrigger=PropertyChanged}" 
                         Header="C" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagColor2Style}"/>
-                    <DataGridTextColumn Binding="{Binding BaseCost, StringFormat={}{0:0.00;;#}}" 
-                        Header="COSTO BASE" Width="80" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
-                    <cc:dgTemplateColumn Header="COSTO X UNID" Width="80" IsReadOnly="True" SortMemberPath="ReplCostUnit">
+                    <cc:dgTemplateColumn Header="COSTO BASE" Width="80" IsReadOnly="True" SortMemberPath="BaseCost">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding BaseCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>                    
+                    <cc:dgTemplateColumn Header="COSTO X UNID" Width="80" IsReadOnly="True" SortMemberPath="BaseCostUnit">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding BaseCostUnit, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
@@ -240,6 +273,29 @@
 
                     <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False"
                      Binding="{Binding UCostCli, UpdateSourceTrigger=PropertyChanged}">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                <Setter Property="MinHeight" Value="20"/>
+                                <Setter Property="Height" Value="Auto"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="FontSize" Value="10"/>
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="ACTUALIZA COSTO EN SISTEMA CLIPPER" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>                        
                         <DataGridCheckBoxColumn.CellStyle>
                             <Style>
                                 <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
@@ -292,7 +348,23 @@
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
 
                     <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ACT" Width="30" IsReadOnly="False"/>
+                        Header="ACT" Width="30" IsReadOnly="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO ACTIVO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" 
                         Header="HAB" Width="30" IsReadOnly="False"/>
                     <DataGridCheckBoxColumn Binding="{Binding UpdUPrice, UpdateSourceTrigger=PropertyChanged}" 
