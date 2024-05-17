@@ -169,24 +169,32 @@
                     </cc:dgDatePickerColumn>
                     <DataGridTextColumn Binding="{Binding FlagColor1, UpdateSourceTrigger=PropertyChanged}" 
                         Header="A" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagColor1Style}"/>
-                    <cc:dgTemplateColumn Header="PRECIO" Width="80" SortMemberPath="LPrice">
-                        <cc:dgTemplateColumn.HeaderStyle>
-                            <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}"/>
-                                <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}"/>
-                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                                <Setter Property="VerticalContentAlignment" Value="Center"/>
-                                <Setter Property="MinHeight" Value="20"/>
-                                <Setter Property="Height" Value="Auto"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="FontSize" Value="10"/>
+                        CellStyle="{StaticResource DataGridFlagColor1Style}">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
                                     <Setter.Value>
                                         <DataTemplate>
                                             <ContentControl Content="{Binding}">
                                                 <ToolTipService.ToolTip>
-                                                    <ToolTip Content="PRECIO ALFABETA-NO EDITABLE O PRECIO DE LISTA DE LABORATORIO EDITABLE" />
+                                                    <ToolTip Content="VERDE-COSTO ACTUALIZADO&#10;AMARILLO COSTO DESACTUALIZADO&#10;ROJO COSTO MUY DESACTUALIZADO"/>
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>                        
+                    </DataGridTextColumn>
+                    <cc:dgTemplateColumn Header="PRECIO LISTA" Width="80" SortMemberPath="LPrice">
+                        <cc:dgTemplateColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="ESTE VALOR REPRESENTA EL PRECIO DE LISTA DEL LABORATORIO,&#10;SIENDO NORMALMENTE EL PRECIO PUBLICO PARA LOS PRODUCTOS ETICOS&#10;O EL PRECIO DE LISTA QUE OFRECE EL LABORATORIO EN PRODUCTOS HOSPITALARIOS&#10;&#10;PRECIO ALFABETA-NO EDITABLE&#10;PRECIO DE LISTA DE LABORATORIO EDITABLE"/>
                                                 </ToolTipService.ToolTip>
                                             </ContentControl>
                                         </DataTemplate>
@@ -358,13 +366,77 @@
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="HAB" Width="30" IsReadOnly="False"/>
+                        Header="HAB" Width="30" IsReadOnly="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO HABILITADO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>                        
                     <DataGridCheckBoxColumn Binding="{Binding UpdUPrice, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ABP" Width="30" IsReadOnly="False"/>
+                        Header="ABP" Width="30" IsReadOnly="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="CUANDO SE ACTUALIZA EL PRECIO DE ALFABETA SE ACTUALIZA EL PRECIO BASE DE VENTA" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>                        
                     <DataGridCheckBoxColumn Binding="{Binding UpdLPrice, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ABL" Width="30" IsReadOnly="False"/>
+                        Header="ABL" Width="30" IsReadOnly="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="CUANDO SE ACTUALIZA EL PRECIO DE ALFABETA SE ACTUALIZA EL PRECIO DE LISTA DEL LABORATORIO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>                        
                     <DataGridCheckBoxColumn Binding="{Binding UpdBaseCost, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ACB" Width="30" IsReadOnly="False"/>
+                        Header="ACB" Width="30" IsReadOnly="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="CUANDO SE ACTUALIZA EL COSTO DE REPOSICION SE ACTUALIZA EL COSTO BASE DEL PRODUCTO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>                        
                     <DataGridCheckBoxColumn Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}" 
                         Header="CTR" Width="30" IsReadOnly="False"/>
 
