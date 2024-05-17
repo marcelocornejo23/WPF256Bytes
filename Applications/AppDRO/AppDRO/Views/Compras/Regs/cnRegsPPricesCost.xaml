@@ -274,15 +274,7 @@
                     <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False"
                      Binding="{Binding UCostCli, UpdateSourceTrigger=PropertyChanged}">
                         <DataGridCheckBoxColumn.HeaderStyle>
-                            <Style TargetType="DataGridColumnHeader">
-                                <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}"/>
-                                <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}"/>
-                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
-                                <Setter Property="VerticalContentAlignment" Value="Center"/>
-                                <Setter Property="MinHeight" Value="20"/>
-                                <Setter Property="Height" Value="Auto"/>
-                                <Setter Property="FontWeight" Value="Bold"/>
-                                <Setter Property="FontSize" Value="10"/>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
                                     <Setter.Value>
                                         <DataTemplate>
