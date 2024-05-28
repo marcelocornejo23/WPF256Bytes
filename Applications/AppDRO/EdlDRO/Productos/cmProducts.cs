@@ -345,6 +345,9 @@ namespace EdlDRO
         private string _replcostuser;
         private int _replcostupdid;
         private int _infdays;
+        private string _costctrlnote;
+        private string _costctrluser;
+        private DateTime _costctrldate;
         private decimal _padjcost;
         private decimal _padjprec;
         private decimal _puticost;
@@ -1039,6 +1042,26 @@ namespace EdlDRO
                 RaisePropertyChanged("FlagAct");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public string CostCtrlNote
+        {
+            get { return _costctrlnote; }
+            set { _costctrlnote = value; RaisePropertyChanged("CostCtrlNote"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public string CostCtrlUser
+        {
+            get { return _costctrluser; }
+            set { _costctrluser = value; RaisePropertyChanged("CostCtrlUser"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public DateTime CostCtrlDate
+        {
+            get { return _costctrldate; }
+            set { _costctrldate = value; RaisePropertyChanged("CostCtrlDate"); }
+        }
+
         [Edl256.Help(HelpText = "NotDuplicate")]
         public string InfNote
         {

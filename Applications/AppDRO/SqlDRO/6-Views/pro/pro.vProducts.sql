@@ -8,6 +8,7 @@ As
 		a.PriceList,a.PPrice,a.PPriceDate,a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
 		a.LPrice,a.LPriceDate,a.UpdLPrice,a.LastCost,a.LastCostDate,a.AverageCost,
 		a.BaseCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
+		a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,
 		a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discontinued,a.TempLack,
 		a.Labelled,a.Serialized,a.PriceUnq,a.Imported,
 		a.SizeHeight,a.SizeLength,a.SizeWeight,a.SizeWidth,

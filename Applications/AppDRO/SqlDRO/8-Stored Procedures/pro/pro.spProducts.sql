@@ -100,6 +100,7 @@ Begin
 			StockMin,AllowChg,AllowDev,QuoteReq,InPriceList,
 			PDisc1,PDisc2,PDisc3,
 			InfDays,InfNote,InfUser,InfDate,
+			CostCtrlNote,CostCtrlUser,CostCrtlDate,
 			ProdFraID,ProdFraName,
 			ProdCliID,UCostCli,UnitsCli,
 			UpdUPrice,UpdBaseCost,UpdReplCost,
@@ -153,6 +154,7 @@ Begin
 					StockCri,StockMin,PriceUnq,
 					InPriceList,PDisc1,PDisc2,PDisc3,
 					AllowChg,AllowDev,QuoteReq,InfNote,InfUser,InfDate,
+					CostCtrlNote,CostCtrlUser,CostCrtlDate,
 					UpdUPrice,UpdReplCost,UpdBaseCost,ReplCostUpdDays,
 					ProdCliID,UnitsCli,UCostCli,ProdFraID,CreUser)
 				Select x.Name,x.Detail,x.UnitName,x.Active,x.Troquel,x.BarCode,x.Gtin,
@@ -173,6 +175,7 @@ Begin
 					x.StockCri,x.StockMin,x.PriceUnq,
 					x.InPriceList,x.PDisc1,x.PDisc2,x.PDisc3,
 					x.AllowChg,x.AllowDev,x.QuoteReq,x.InfNote,x.InfUser,x.InfDate,
+					x.CostCtrlNote,x.CostCtrlUser,x.CostCrtlDate,
 					x.UpdUPrice,x.UpdReplCost,x.UpdBaseCost,
 					ReplCostUpdDays=case 
 						when x.HTypeID=1 and x.InfDays=l.DaysUpdCostTroq then 0
@@ -205,7 +208,8 @@ Begin
 						StockCri int,StockMin int,UpdUPrice bit,
 						UpdBaseCost bit,UpdReplCost bit,ReplCostUpdDays int,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
-						InfDays int,InfUser varchar(20),InfDate datetime) x
+						InfDays int,InfUser varchar(20),InfDate datetime,
+						CostCtrlNote varchar(250),CostCtrlUser varchar(20),CostCrtlDate datetime) x
 					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
 					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -279,6 +283,7 @@ Begin
 					StockMin=x.StockMin,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
 					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
+					CostCtrlNote=x.CostCtrlNote,CostCtrlUser=x.CostCtrlUser,CostCrtlDate=x.CostCtrlDate,
 					UpdUPrice=x.UpdUPrice,UpdBaseCost=x.UpdBaseCost,UpdReplCost=x.UpdReplCost,
 					ProdCliID=x.ProdCliID,UnitsCli=x.UnitsCli,UCostCli=x.UCostCli,
 					ProdFraID=x.ProdFraID,UpdUser=@UserLog,UpdDate=GETDATE()
@@ -308,7 +313,8 @@ Begin
 						StockCri int,StockMin int,UpdUPrice bit,
 						UpdBaseCost bit,UpdReplCost bit,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
-						InfDays int,InfUser varchar(20),InfDate datetime) x
+						InfDays int,InfUser varchar(20),InfDate datetime,
+						CostCtrlNote varchar(250),CostCtrlUser varchar(20),CostCrtlDate datetime) x
 					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
 					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 				Where a.ProductID=x.ProductID	

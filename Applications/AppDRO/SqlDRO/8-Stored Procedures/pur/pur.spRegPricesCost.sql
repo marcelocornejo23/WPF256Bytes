@@ -22,7 +22,7 @@ Begin
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
 			a.BaseCost,a.LPrice,a.LPriceDate,a.UpdLPrice,
 			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
-			a.InfNote,a.InfUser,a.InfDate,a.UCostCli,
+			a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,a.UCostCli,
 			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
@@ -56,14 +56,14 @@ Begin
 					when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 					when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
 					when a.HTypeID=1 then p.DaysUpdCostTroq
-					when a.HTypeID<>1 then p.DaysUpdCostHosp end,a.ReplCostDate)<convert(date,getdate()) then 1 
+					when a.HTypeID<>1 then p.DaysUpdCostHosp end,a.CostCtrlDate)<convert(date,getdate()) then 1 
 					when @CostDesc=2 and a.UpdReplCost=0 then 1
 					when @CostDesc=2 and dateadd(dd,
 					case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 					when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 					when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
 					when a.HTypeID=1 then p.DaysUpdCostTroq
-					when a.HTypeID<>1 then p.DaysUpdCostHosp end,a.ReplCostDate)>=convert(date,getdate()) then 1
+					when a.HTypeID<>1 then p.DaysUpdCostHosp end,a.CostCtrlDate)>=convert(date,getdate()) then 1
 				else 0 end=1
 			and case when @Active=0 then 1 when @Active=1 and a.Active=1 then 1 when @Active=2 and a.Active=0 then 1 else 0 end=1
 			and case when @Enabled=0 then 1 when @Enabled=1 and a.Enabled=1 then 1 when @Enabled=2 and a.Enabled=1 then 1 else 0 end=1
