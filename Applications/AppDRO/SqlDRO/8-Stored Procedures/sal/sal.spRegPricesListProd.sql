@@ -26,7 +26,7 @@ Begin
 			PTope=isnull(d.PTope,0),b.ApplyPTope,e.LPrice,
 			e.PDisc1,e.PDisc2,e.PDisc3,
 			e.BaseCost,e.UpdBaseCost,e.ReplCostDate,e.InfNote,
-			InfDays=case when e.ReplCostUpdDays>0 then e.ReplCostUpdDays
+			CostCtrlDays=case when e.ReplCostUpdDays>0 then e.ReplCostUpdDays
 				when e.HTypeID=1 and f.DaysUpdCostTroq>0 then f.DaysUpdCostTroq
 				when e.HTypeID<>1 and f.DaysUpdCostHosp>0 then f.DaysUpdCostHosp
 				when e.HTypeID=1 then p.DaysUpdCostTroq

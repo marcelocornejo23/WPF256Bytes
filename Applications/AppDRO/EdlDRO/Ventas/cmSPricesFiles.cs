@@ -235,7 +235,7 @@ namespace EdlDRO.Ventas
     {
         private string _filename;
         private bool _active;
-        private int _infdays;
+        private int _costctrldays;
         private int _productid;
         private string _productname;
         private string _detail;
@@ -327,12 +327,12 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("ErpCos");
             }
         }
-        public int InfDays
+        public int CostCtrlDays
         {
-            get { return _infdays; }
+            get { return _costctrldays; }
             set
             {
-                _infdays = value; RaisePropertyChanged("InfDays");
+                _costctrldays = value; RaisePropertyChanged("CostCtrlDays");
                 RaisePropertyChanged("ErpCos");
             }
         }
@@ -361,11 +361,11 @@ namespace EdlDRO.Ventas
                         if (BaseCost <= 0) retval = "R";
                         else
                         {
-                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "V";
                             else
                             {
-                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "R";
                                 else
                                     retval = "A";

@@ -198,7 +198,7 @@ namespace BrlDRO
                     oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
                     oEntity.AllowDev = Bdl256.fnHelper.ConvertToBool(dr["AllowDev"]);
                     oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
-                    oEntity.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
+                    oEntity.CostCtrlDays = Bdl256.fnHelper.ConvertToInt32(dr["CostCtrlDays"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
                     oEntity.InfUser = dr["InfUser"].ToString().Trim();
                     oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);

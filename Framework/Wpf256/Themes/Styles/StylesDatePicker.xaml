@@ -282,13 +282,23 @@
     <Style x:Key="TextBlockIfoDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding InfDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
-    </Style>    
+    </Style>
+
+    <Style x:Key="TextBlockCoskCtrlDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding CostCtrlDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+    </Style>
 
     <ui:DateTimeConverter x:Key="myDateTimeConverter"/>
 
     <Style x:Key="TextBlockInfDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding InfDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
+    </Style>
+
+    <Style x:Key="TextBlockCostCtrlDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding CostCtrlDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
     </Style>
 
     <Style x:Key="TextBlockCreDateStyle" TargetType="{x:Type TextBlock}">

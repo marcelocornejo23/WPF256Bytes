@@ -128,10 +128,10 @@ namespace EdlDRO.Compras
         private decimal _lprice;
         private decimal _basecost;
         private DateTime _lpricedate;
-        private string _infnote;
-        private int _infdays;
-        private string _infuser;
-        private DateTime _infdate;
+        private string _costctrlnote;
+        private int _costctrldays;
+        private string _costctrluser;
+        private DateTime _costctrldate;
         private bool _ucostcli;
         private int _prodclipid;
         private string _prodclipname;
@@ -287,27 +287,27 @@ namespace EdlDRO.Compras
                 return Math.Round(BaseCost / Units, 2);
             }
         }
-        public string InfNote
+        public string CostCtrlNote
         {
-            get { return _infnote; }
-            set { _infnote = value; RaisePropertyChanged("InfNote"); }
+            get { return _costctrlnote; }
+            set { _costctrlnote = value; RaisePropertyChanged("CostCtrlNote"); }
         }
-        public int InfDays
+        public int CostCtrlDays
         {
-            get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays");
+            get { return _costctrldays; }
+            set { _costctrldays = value; RaisePropertyChanged("CostCtrlDays");
                 RaisePropertyChanged("FlagColor1");
             }
         }
-        public string InfUser
+        public string CostCtrlUser
         {
-            get { return _infuser; }
-            set { _infuser = value; RaisePropertyChanged("InfUser"); }
+            get { return _costctrluser; }
+            set { _costctrluser = value; RaisePropertyChanged("CostCtrlUser"); }
         }
-        public DateTime InfDate
+        public DateTime CostCtrlDate
         {
-            get { return _infdate; }
-            set { _infdate = value; RaisePropertyChanged("InfDate"); }
+            get { return _costctrldate; }
+            set { _costctrldate = value; RaisePropertyChanged("CostCtrlDate"); }
         }
         public int ProdClipID
         {
@@ -357,11 +357,11 @@ namespace EdlDRO.Compras
                         if (BaseCost <= 0) retval = "red";
                         else
                         {
-                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "green";
                             else
                             {
-                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "red";
                                 else
                                     retval = "yellow";

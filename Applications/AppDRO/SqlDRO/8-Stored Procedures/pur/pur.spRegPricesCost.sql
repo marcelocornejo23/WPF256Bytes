@@ -23,7 +23,7 @@ Begin
 			a.BaseCost,a.LPrice,a.LPriceDate,a.UpdLPrice,
 			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
 			a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,a.UCostCli,
-			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
 			when a.HTypeID=1 then p.DaysUpdCostTroq

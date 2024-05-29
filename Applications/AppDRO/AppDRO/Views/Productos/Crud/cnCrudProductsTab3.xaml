@@ -177,7 +177,7 @@
                         cntMargin="200,0,0,0"
                         Style="{DynamicResource genPrice2DecStyle}"/>
 
-                <cc:ccLblTextBox Grid.Row="13" x:Name="InfDays" 
+                <cc:ccLblTextBox Grid.Row="13" x:Name="CostCtrlDays" 
                         Key="Act.Dias:" lblWidth="50"
                         valBinding="true" cntMargin="270,0,0,0"
                         Style="{DynamicResource proUnitItemStyle}"/>

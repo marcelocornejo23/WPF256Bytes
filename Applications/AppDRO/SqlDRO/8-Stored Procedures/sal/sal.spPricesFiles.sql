@@ -70,7 +70,7 @@ Begin
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
 			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end,
-			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 				when a.HTypeID=1 and l.DaysUpdCostTroq>0 then l.DaysUpdCostTroq
 				when a.HTypeID<>1 and l.DaysUpdCostHosp>0 then l.DaysUpdCostHosp
 				when a.HTypeID=1 then p.DaysUpdCostTroq
@@ -92,7 +92,7 @@ Begin
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
 			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end,
-			InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 				when a.HTypeID=1 and l.DaysUpdCostTroq>0 then l.DaysUpdCostTroq
 				when a.HTypeID<>1 and l.DaysUpdCostHosp>0 then l.DaysUpdCostHosp
 				when a.HTypeID=1 then p.DaysUpdCostTroq

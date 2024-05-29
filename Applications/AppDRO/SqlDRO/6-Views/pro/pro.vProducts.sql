@@ -31,7 +31,7 @@ As
 		ProdFraName=case when h.ProductID is null then '' else
 			rtrim(h.name)+' '+rtrim(h.detail) end,
 		a.ProdCliID,a.UnitsCli,a.UCostCli,
-		InfDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+		CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
 			when a.HTypeID=1 then p.DaysUpdCostTroq

@@ -344,7 +344,7 @@ namespace EdlDRO
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
-        private int _infdays;
+        private int _costctrldays;
         private string _costctrlnote;
         private string _costctrluser;
         private DateTime _costctrldate;
@@ -1033,12 +1033,12 @@ namespace EdlDRO
             set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
-        public int InfDays
+        public int CostCtrlDays
         {
-            get { return _infdays; }
+            get { return _costctrldays; }
             set
             {
-                _infdays = value; RaisePropertyChanged("InfDays");
+                _costctrldays = value; RaisePropertyChanged("CostCtrlDays");
                 RaisePropertyChanged("FlagAct");
             }
         }
@@ -1195,11 +1195,11 @@ namespace EdlDRO
                         if (BaseCost <= 0) retval = "red";
                         else
                         {
-                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "green";
                             else
                             {
-                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "red";
                                 else
                                     retval = "yellow";

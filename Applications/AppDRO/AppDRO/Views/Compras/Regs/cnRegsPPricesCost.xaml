@@ -440,13 +440,13 @@
                     <DataGridCheckBoxColumn Binding="{Binding UpdReplCost, UpdateSourceTrigger=PropertyChanged}" 
                         Header="CTR" Width="30" IsReadOnly="False"/>
 
-                    <DataGridTextColumn Binding="{Binding InfNote}" 
+                    <DataGridTextColumn Binding="{Binding CostCtrlNote}" 
                         Header="OBSERVACIONES" Width="250" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="ACT" Width="30" SortMemberPath="InfDays">
+                    <cc:dgTemplateColumn Header="ACT" Width="30" SortMemberPath="CostCtrlDays">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding InfDays, StringFormat={}{0:0;;#}}" 
+                                <TextBlock Text="{Binding CostCtrlDays, StringFormat={}{0:0;;#}}" 
                                     Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
@@ -454,15 +454,15 @@
                             <DataTemplate>
                                 <cc:dgTextBoxInteger MaxLength="3"   
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                    Text="{Binding Path=InfDays, StringFormat={}{0:0;;#}, 
+                                    Text="{Binding Path=CostCtrlDays, StringFormat={}{0:0;;#}, 
                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding InfUser}" 
+                    <DataGridTextColumn Binding="{Binding CostCtrlUser}" 
                         Header="USUARIO" Width="130" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgDatePickerColumn Header="FECHA" Width="100" SortMemberPath="InfDate">
+                    <cc:dgDatePickerColumn Header="FECHA" Width="100" SortMemberPath="CostCtrlDate">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Style="{DynamicResource TextBlockInfDateStyle}"/>

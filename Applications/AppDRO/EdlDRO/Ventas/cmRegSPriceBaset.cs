@@ -171,7 +171,7 @@ namespace EdlDRO.Ventas
         public DateTime ReplCostDate { get; set; }
         public string InfNote { get; set; }
         public string SaleType { get; set; }
-        public int InfDays { get; set; }
+        public int CostCtrlDays { get; set; }
         #endregion
 
         #region Lista
@@ -219,7 +219,7 @@ namespace EdlDRO.Ventas
         private bool _discontinued;
         private bool _inpricelist;
         private string _saletype;
-        private int _infdays;
+        private int _costctrldays;
         #endregion
 
         #region Fields Similar
@@ -394,10 +394,10 @@ namespace EdlDRO.Ventas
             get { return _infnote; }
             set { _infnote = value; RaisePropertyChanged("InfNote"); }
         }
-        public int InfDays
+        public int CostCtrlDays
         {
-            get { return _infdays; }
-            set { _infdays = value; RaisePropertyChanged("InfDays");
+            get { return _costctrldays; }
+            set { _costctrldays = value; RaisePropertyChanged("CostCtrlDays");
                 RaisePropertyChanged("FlagColor1");
             }
         }
@@ -645,11 +645,11 @@ namespace EdlDRO.Ventas
                         if (BaseCost <= 0) retval = "red";
                         else
                         {
-                            if (ReplCostDate.AddDays(InfDays) >= Hoy)
+                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "green";
                             else
                             {
-                                if (ReplCostDate.AddDays(InfDays + InfDays) <= Hoy)
+                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "red";
                                 else
                                     retval = "yellow";
@@ -760,7 +760,7 @@ namespace EdlDRO.Ventas
                         InfNote = y.First().InfNote,    
                         SaleType = y.First().SaleType,
                         BaseCost = y.First().BaseCost,
-                        InfDays = y.First().InfDays,
+                        CostCtrlDays = y.First().CostCtrlDays,
                         Active=y.First().Active,
                         Discontinued=y.First().Discontinued,
                         InPriceList = y.First().InPriceList,    

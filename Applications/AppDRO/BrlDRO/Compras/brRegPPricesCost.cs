@@ -62,10 +62,10 @@ namespace BrlDRO.Compras
                     oEntity.ReplCostUser = dr["ReplCostUser"].ToString().Trim();
                     oEntity.ReplCostUpdID = Bdl256.fnHelper.ConvertToInt32(dr["ReplCostUpdID"]);
                     oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
-                    oEntity.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
-                    oEntity.InfNote = dr["InfNote"].ToString().Trim();
-                    oEntity.InfUser = dr["InfUser"].ToString().Trim();
-                    oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
+                    oEntity.CostCtrlDays = Bdl256.fnHelper.ConvertToInt32(dr["CostCtrlDays"]);
+                    oEntity.CostCtrlNote = dr["CostCtrlNote"].ToString().Trim();
+                    oEntity.CostCtrlUser = dr["CostCtrlUser"].ToString().Trim();
+                    oEntity.CostCtrlDate = Bdl256.fnHelper.ConvertToDateTime(dr["CostCtrlDate"]);
                     oEntity.ProdClipID = Bdl256.fnHelper.ConvertToInt32(dr["ProdClipID"]);
                     oEntity.ProdClipName = dr["ProdClipName"].ToString().Trim();
                     oEntity.ClipUnits = Bdl256.fnHelper.ConvertToInt32(dr["ClipUnits"]);

@@ -63,7 +63,7 @@ namespace BrlDRO.Ventas
                     oItem.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
                     oItem.InfNote = dr["InfNote"].ToString().Trim();
                     oItem.SaleType = Edl256.Helper.GetSaleType(oItem.HTypeID);
-                    oItem.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
+                    oItem.CostCtrlDays = Bdl256.fnHelper.ConvertToInt32(dr["CostCtrlDays"]);
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();
