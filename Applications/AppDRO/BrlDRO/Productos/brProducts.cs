@@ -215,7 +215,7 @@ namespace BrlDRO
                     oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     if((bool)oEntity.UpdUPrice)
                     {
-                        oEntity.PAdjPrec = oEntity.ReplCost > 0 ? (100 * oEntity.UPrice / oEntity.ReplCost) - 100 : 0;
+                        oEntity.PAdjPrec = oEntity.BaseCost > 0 ? (100 * oEntity.UPrice / oEntity.BaseCost) - 100 : 0;
                     }
                     oEntities.Add(oEntity);
                 }

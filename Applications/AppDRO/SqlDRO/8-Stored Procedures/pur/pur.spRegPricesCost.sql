@@ -18,9 +18,13 @@ Begin
 			a.HTypeID,a.DrugID,a.DosageID,a.Power,a.MUnitID,a.PriceUnq,
 			ProductName=a.Name,Detail=a.detail,
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
-			a.Discontinued,a.PDisc1,a.PDisc2,a.PDisc3,
+			a.Discontinued,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
-			a.BaseCost,a.LPrice,a.LPriceDate,a.UpdLPrice,
+			a.BaseCost,a.UpdLPrice,
+			LPrice=case when a.UpdLPrice=1 and a.LPrice<>a.PPrice 
+				then a.PPrice else a.LPrice end,
+			LPriceDate=case when a.UpdLPrice=1 and a.LPriceDate<>a.PPriceDate 
+				then a.PPriceDate else a.LPriceDate end,
 			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
 			a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,a.UCostCli,
 			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
@@ -96,7 +100,6 @@ Create Or Alter Procedure [pur].[uspUpdPricesCostProd]
 		@UserLog varchar(20)
 )
 As
---FALTA VER QUE VOY A GRABAR
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -107,35 +110,63 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set PAdjCost=z.PAdjCost,
-					Discontinued=z.Discontinued,TempLack=z.TempLack,
-					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
-					QuoteReq=z.QuoteReq,UCostCli=z.UCostCli,
-					StockMin=z.StockMin,StockCri=z.StockCri,
-					InfNote=z.InfNote,InfUser=@UserLog,InfDate=getdate()
+				Set UCostCli=z.UCostCli,UpdReplCost=z.UpdReplCost,
+					LPrice=z.LPrice,LPriceDate=z.LPriceDate,
+					BaseCost=z.BaseCost,
+					ReplCostDate=z.ReplCostDate,
+					ReplCostUser=z.ReplCostUser,
+					PAdjPrec=z.PAdjPrec,PUtiCost=z.PUtiCost,
+					PDisc1=z.PDisc1,PDisc2=z.PDisc2,
+					PDisc3=z.PDisc3,CostCtrlNote=z.CostCtrlNote,
+					CostCtrlUser=z.CostCtrlUser,
+					CostCtrlDate=z.CostCtrlDate
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,
-					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
-					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
-					QuoteReq=x.QuoteReq,UCostCli=x.UCostCli,
-					StockMin=x.StockMin,StockCri=x.StockCri,
-					InfNote=x.InfNote
+					UCostCli=x.UCostCli,UpdReplCost=x.UpdReplCost,
+					LPrice=x.LPrice,LPriceDate=x.LPriceDate,
+					BaseCost=x.BaseCost,ReplCostUser=x.ReplCostUser,
+					ReplCostDate=x.ReplCostDate,
+					PAdjPrec=x.PAdjPrec,PUtiCost=x.PUtiCost,
+					PDisc1=x.PDisc1,PDisc2=x.PDisc2,PDisc3=x.PDisc3,
+					CostCtrlNote=x.CostCtrlNote,
+					CostCtrlUser=x.CostCtrlUser,
+					CostCtrlDate=x.CostCtrlDate
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,
-						Active bit,Enabled bit,
-						PAdjCost decimal(19,7),Discontinued bit,
-						TempLack bit,AllowChg bit,AllowDev bit,
-						QuoteReq bit,UCostCli bit,
-						StockMin int,StockCri int,
-						InfNote varchar(250)) x) z
+					With (ProductID int,UpdateCost bit,
+						UCostCli bit,UpdReplCost bit,
+						LPrice money,BaseCost money,
+						LPriceDate datetime,
+						ReplCostDate datetime,ReplCostUser varchar(20),
+						PAdjPrec decimal(19,7),PUtiCost smallmoney,
+						PDisc1 smallmoney,PDisc2 smallmoney,
+						PDisc3 smallmoney,CostCtrlNote varchar(250),
+						CostCtrlUser varchar(20),CostCtrlDate datetime) x 
+					Where x.UpdateCost=1) z
+				Where y.ProductID=z.ProductID
+			Update [pro].[Products]
+				Set Active=z.Active,Enabled=z.Enabled,
+					UpdUPrice=z.UpdUPrice,
+					UpdLPrice=z.UpdLPrice,
+					UpdBaseCost=z.UpdBaseCost,
+					Discontinued=z.Discontinued
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,
+					Active=x.Active,Enabled=x.Enabled,
+					UpdUPrice=x.UpdUPrice,
+					UpdLPrice=x.UpdLPrice,
+					UpdBaseCost=x.UpdBaseCost,
+					Discontinued=x.Discontinued
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,Active bit,Enabled bit,
+						UpdUPrice bit,UpdLPrice bit,
+						UpdBaseCost bit,Discontinued bit) x) z
 				Where y.ProductID=z.ProductID and
-					(y.PAdjCost<>z.PAdjCost 
-						or y.Discontinued<>z.Discontinued
-						or y.TempLack<>z.TempLack
-						or y.AllowChg<>z.AllowChg
-						or y.StockMin<>z.StockMin
-						or y.StockCri<>z.StockCri
-						or y.InfNote<>z.InfNote)
+					(y.Enabled<>z.Enabled
+						or y.Active<>z.Active
+						or y.UpdUPrice<>z.UpdUPrice
+						or y.UpdLPrice<>z.UpdLPrice
+						or y.UpdBaseCost<>z.UpdBaseCost
+						or y.Discontinued<>z.Discontinued)
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

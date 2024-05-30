@@ -24,8 +24,8 @@ Begin
 			e.Active,e.Discontinued,e.InPriceList,
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,e.LPrice,
-			e.PDisc1,e.PDisc2,e.PDisc3,
-			e.BaseCost,e.UpdBaseCost,e.ReplCostDate,e.InfNote,
+			e.PDisc1,e.PDisc2,e.PDisc3,e.UCostCli,
+			e.BaseCost,e.UpdBaseCost,e.ReplCostDate,e.InfNote,e.CostCtrlDate,
 			CostCtrlDays=case when e.ReplCostUpdDays>0 then e.ReplCostUpdDays
 				when e.HTypeID=1 and f.DaysUpdCostTroq>0 then f.DaysUpdCostTroq
 				when e.HTypeID<>1 and f.DaysUpdCostHosp>0 then f.DaysUpdCostHosp

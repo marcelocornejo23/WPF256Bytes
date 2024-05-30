@@ -64,7 +64,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.ProductID,ProductName=a.Name,a.Detail,
-			a.Active,a.UCostCli,a.ReplCostDate,
+			a.Active,a.UCostCli,a.ReplCostDate,a.CostCtrlDate,
 			Units=case when a.Units=0 then 1 else a.Units end,
 			a.HTypeID,a.UpdUPrice,a.BaseCost,a.PAdjPrec,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
@@ -86,7 +86,7 @@ Begin
 				and d.Active=1
 			Union
 		Select a.ProductID,ProductName=a.Name,a.Detail,
-			a.Active,a.UCostCli,a.ReplCostDate,
+			a.Active,a.UCostCli,a.ReplCostDate,a.CostCtrlDate,
 			Units=case when a.Units=0 then 1 else a.Units end,
 			a.HTypeID,a.UpdUPrice,a.BaseCost,a.PAdjPrec,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),

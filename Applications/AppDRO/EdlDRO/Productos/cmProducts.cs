@@ -1195,11 +1195,11 @@ namespace EdlDRO
                         if (BaseCost <= 0) retval = "red";
                         else
                         {
-                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
+                            if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "green";
                             else
                             {
-                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "red";
                                 else
                                     retval = "yellow";

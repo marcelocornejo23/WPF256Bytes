@@ -247,6 +247,7 @@ namespace EdlDRO.Ventas
         private decimal _padjprec;
         private decimal _basecost;
         private DateTime _replcostdate;
+        private DateTime _costctrldate;
         private bool _ucostcli;
         public string FileName
         {
@@ -317,6 +318,14 @@ namespace EdlDRO.Ventas
             get { return _replcostdate; }
             set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
                 RaisePropertyChanged("FecCos");
+            }
+        }
+        public DateTime CostCtrlDate
+        {
+            get { return _costctrldate; }
+            set
+            {
+                _costctrldate = value; RaisePropertyChanged("CostCtrDate");
                 RaisePropertyChanged("ErpCos");
             }
         }
@@ -361,11 +370,11 @@ namespace EdlDRO.Ventas
                         if (BaseCost <= 0) retval = "R";
                         else
                         {
-                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
+                            if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "V";
                             else
                             {
-                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "R";
                                 else
                                     retval = "A";

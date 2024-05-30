@@ -171,6 +171,7 @@ namespace EdlDRO.Ventas
         public DateTime ReplCostDate { get; set; }
         public string InfNote { get; set; }
         public string SaleType { get; set; }
+        public DateTime CostCtrlDate { get; set; }
         public int CostCtrlDays { get; set; }
         #endregion
 
@@ -219,6 +220,7 @@ namespace EdlDRO.Ventas
         private bool _discontinued;
         private bool _inpricelist;
         private string _saletype;
+        private DateTime _costctrldate;
         private int _costctrldays;
         #endregion
 
@@ -306,7 +308,7 @@ namespace EdlDRO.Ventas
         {
             get { return _basecost; }
             set { _basecost = value; RaisePropertyChanged("BaseCost");
-                RaisePropertyChanged("BaseCostUnits");
+                RaisePropertyChanged("BaseCostUnit");
                 RaisePropertyChanged("Similar");
                 RaisePropertyChanged("FlagColor2");
             }
@@ -361,9 +363,7 @@ namespace EdlDRO.Ventas
         public DateTime ReplCostDate
         {
             get { return _replcostdate; }
-            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
-                RaisePropertyChanged("FlagColor1");
-            }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");}
         }
         public bool UpdBaseCost
         {
@@ -393,6 +393,15 @@ namespace EdlDRO.Ventas
         {
             get { return _infnote; }
             set { _infnote = value; RaisePropertyChanged("InfNote"); }
+        }
+        public DateTime CostCtrlDate
+        {
+            get { return _costctrldate; }
+            set
+            {
+                _costctrldate = value; RaisePropertyChanged("CostCtrlDate");
+                RaisePropertyChanged("FlagColor1");
+            }
         }
         public int CostCtrlDays
         {
@@ -645,11 +654,11 @@ namespace EdlDRO.Ventas
                         if (BaseCost <= 0) retval = "red";
                         else
                         {
-                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
+                            if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "green";
                             else
                             {
-                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "red";
                                 else
                                     retval = "yellow";

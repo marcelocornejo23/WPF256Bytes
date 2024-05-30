@@ -1,7 +1,9 @@
-﻿using System;
+﻿using EdlERP;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
+using System.Runtime.Remoting;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -122,22 +124,33 @@ namespace EdlDRO.Compras
         private decimal _pdisc2;
         private decimal _pdisc3;
         private DateTime _replcostdate;
+        private DateTime _replcostdateprev;
         private string _replcostuser;
         private int _replcostupdid;
         private decimal _uprice;
         private decimal _lprice;
+        private decimal _basecostprev;
         private decimal _basecost;
         private DateTime _lpricedate;
+        private DateTime _lpricedateprev;
         private string _costctrlnote;
         private int _costctrldays;
         private string _costctrluser;
         private DateTime _costctrldate;
+        private string _costctrluserprev;
+        private DateTime _costctrldateprev;
         private bool _ucostcli;
+        private bool _ucostcliprev;
+        private decimal _padjprec;
+        private decimal _padjprecprev;
+        private decimal _puticost;
+        private decimal _puticostprev;  
         private int _prodclipid;
         private string _prodclipname;
         private int _clipunits;
         private decimal _clipcost;
         private int _clipstock;
+        private bool _updatecost;
         #endregion
 
         #region Properties
@@ -174,6 +187,11 @@ namespace EdlDRO.Compras
         {
             get { return _lpricedate; }
             set { _lpricedate = value; RaisePropertyChanged("LPriceDate"); }
+        }
+        public DateTime LPriceDatePrev
+        {
+            get { return _lpricedateprev; }
+            set { _lpricedateprev = value; RaisePropertyChanged("LPriceDatePrev"); }
         }
         public bool UpdLPrice
         {
@@ -255,9 +273,12 @@ namespace EdlDRO.Compras
         public DateTime ReplCostDate
         {
             get { return _replcostdate; }
-            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
-                RaisePropertyChanged("FlagColor1");
-            }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
+        }
+        public DateTime ReplCostDatePrev
+        {
+            get { return _replcostdateprev; }
+            set { _replcostdateprev = value; RaisePropertyChanged("ReplCostDatePrev"); }
         }
         public string ReplCostUser
         {
@@ -269,13 +290,19 @@ namespace EdlDRO.Compras
             get { return _replcostupdid; }
             set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
         }
+
+        public decimal BaseCostPrev
+        {
+            get { return _basecostprev; }
+            set { _basecostprev = value; RaisePropertyChanged("BaseCostPrev"); }
+        }
         public decimal BaseCost
         {
             get { return _basecost; }
             set
             {
                 _basecost = value; RaisePropertyChanged("BaseCost");
-                RaisePropertyChanged("BaseCostUnits");
+                RaisePropertyChanged("BaseCostUnit");
                 RaisePropertyChanged("Similar");
                 RaisePropertyChanged("FlagColor2");
             }
@@ -304,10 +331,42 @@ namespace EdlDRO.Compras
             get { return _costctrluser; }
             set { _costctrluser = value; RaisePropertyChanged("CostCtrlUser"); }
         }
+        public string CostCtrlUserPrev
+        {
+            get { return _costctrluserprev; }
+            set { _costctrluserprev = value; RaisePropertyChanged("CostCtrlUserPrev"); }
+        }
         public DateTime CostCtrlDate
         {
             get { return _costctrldate; }
-            set { _costctrldate = value; RaisePropertyChanged("CostCtrlDate"); }
+            set { _costctrldate = value; RaisePropertyChanged("CostCtrlDate");
+                RaisePropertyChanged("FlagColor1");
+            }
+        }
+        public DateTime CostCtrlDatePrev
+        {
+            get { return _costctrldateprev; }
+            set { _costctrldateprev = value; RaisePropertyChanged("CostCtrlDatePrev"); }
+        }
+        public decimal PAdjPrec
+        {
+            get { return _padjprec; }
+            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+        }
+        public decimal PAdjPrecPrev
+        {
+            get { return _padjprecprev; }
+            set { _padjprecprev = value; RaisePropertyChanged("PAdjPrecPrev"); }
+        }
+        public decimal PUtiCost
+        {
+            get { return _puticost; }
+            set { _puticost = value; RaisePropertyChanged("PUtiCost"); }
+        }
+        public decimal PUtiCostPrev
+        {
+            get { return _puticostprev; }
+            set { _puticostprev = value; RaisePropertyChanged("PUtiCostPrev"); }
         }
         public int ProdClipID
         {
@@ -337,7 +396,19 @@ namespace EdlDRO.Compras
         public bool UCostCli
         {
             get { return _ucostcli; }
-            set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli");
+                RaisePropertyChanged("FlagColor3");
+            }
+        }
+        public bool UCostCliPrev
+        {
+            get { return _ucostcliprev; }
+            set { _ucostcliprev = value; RaisePropertyChanged("UCostCliPrev"); }
+        }
+        public bool UpdateCost
+        {
+            get { return _updatecost; }
+            set { _updatecost = value; RaisePropertyChanged("UpdateCost"); }
         }
         #endregion
 
@@ -357,11 +428,11 @@ namespace EdlDRO.Compras
                         if (BaseCost <= 0) retval = "red";
                         else
                         {
-                            if (ReplCostDate.AddDays(CostCtrlDays) >= Hoy)
+                            if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
                                 retval = "green";
                             else
                             {
-                                if (ReplCostDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
                                     retval = "red";
                                 else
                                     retval = "yellow";
@@ -377,6 +448,13 @@ namespace EdlDRO.Compras
             get
             {
                 return !_updbasecost ? "gray" : (Math.Round(BaseCost, 2) == ReplCost ? "" : "yellow");
+            }
+        }
+        public string FlagColor3
+        {
+            get
+            {
+                return UCostCli ? "green" : "";
             }
         }
         #endregion
@@ -488,6 +566,43 @@ namespace EdlDRO.Compras
                     itep.PDisc3 = item.PDisc3;
                 }
             }
+        }
+        #endregion
+
+        #region UpdateCost
+        public void UpdateCost(EdlDRO.Compras.dgPricesCostProduct item, string UserLog)
+        {
+            if (item.UpdateCost & item.Active & !item.Discontinued)
+            {
+                item.BaseCost = item.ReplCost;
+                item.UCostCli = true;
+                item.CostCtrlUser = UserLog;
+                item.CostCtrlDate = DateTime.Now;
+                if (item.LPriceDate == DateTime.ParseExact("20010101", "yyyyMMdd", null))
+                {
+                    item.LPriceDate = item.CostCtrlDate;
+                }
+                if (item.ReplCostDate== DateTime.ParseExact("20010101", "yyyyMMdd", null))
+                {
+                    item.ReplCostDate = item.LPriceDate;
+                }
+                if (item.UpdUPrice)
+                {
+                    item.PAdjPrec = item.BaseCost > 0 ? (100 * item.UPrice / item.BaseCost) - 100 : 0;
+                }
+            }
+            else
+            {
+                item.BaseCost = item.BaseCostPrev;
+                item.UCostCli = item.UCostCliPrev;
+                item.CostCtrlUser = item.CostCtrlUserPrev;
+                item.CostCtrlDate = item.CostCtrlDatePrev;
+                item.LPriceDate = item.LPriceDatePrev;
+                item.ReplCostDate = item.ReplCostDatePrev;
+                item.PAdjPrec= item.PAdjPrecPrev;   
+                item.PUtiCost= item.PUtiCostPrev;   
+            }
+            item.UpdReplCost = item.UCostCli;
         }
         #endregion
     }

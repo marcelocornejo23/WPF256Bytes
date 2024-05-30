@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -22,6 +23,7 @@ namespace AppDRO
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
+        private bool UpdateCost;
         EdlDRO.Compras.cmRegPricesCost objReg;
         public cnRegsPPricesCost()
         {
@@ -46,7 +48,6 @@ namespace AppDRO
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
             pgbWidth = pgbGetWidth();
-            //SetResolution();
             Init();
         }
         #endregion
@@ -56,14 +57,6 @@ namespace AppDRO
         {
             try
             {
-                //Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-                //if (chw != null)
-                //{
-                //    chw._oPermission.IsEnabledI = false;
-                //    Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                //    ucr.SetButtons();
-                //    ucr.btnEnabled(false, false);
-                //}
                 LaboratoryID.IsEnabled = true;
                 DrugID.IsEnabled = true;
                 PTypeID.IsEnabled = true;
@@ -91,6 +84,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
+            UpdateCost = false;
             BrlDRO.Compras.brRegPricesCost oBrl = new BrlDRO.Compras.brRegPricesCost();
             try
             {
@@ -153,27 +147,61 @@ namespace AppDRO
         }
         #endregion
 
-        #region CheckIsCustom
-        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        #region dtgParent_MouseClick
+        private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
-            CheckIsCustom();
+            dtgParent_MouseClick(e, false);
         }
-        private void dgCboUserLevels_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            CheckIsCustom();
-        }
-        private void dgCboTemplates_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            CheckIsCustom();
-        }
-        private void CheckIsCustom()
-        {
-            int i = dtgParent.SelectedIndex;
-            if (i > -1)
-            {
 
+        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, true);
+        }
+
+        private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if (IndexCol == 12)
+                {
+                    UpdateCost = !UpdateCost;
+                    foreach  (EdlDRO.Compras.dgPricesCostProduct item in objReg.Products)
+                    {
+                        item.UpdateCost = !item.Active || item.Discontinued ? false : UpdateCost;
+                        objReg.UpdateCost(item, App._UserLog);
+                    }
+                }
             }
         }
         #endregion
+
+        #region CheckIsCustom
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            if (dtgParent.SelectedItem != null)
+            {
+                EdlDRO.Compras.dgPricesCostProduct item = (EdlDRO.Compras.dgPricesCostProduct)dtgParent.SelectedItem;
+                if (!item.Active || item.Discontinued)
+                {
+                    item.UpdateCost = false;
+                }
+                objReg.UpdateCost(item, App._UserLog);
+            }
+        }
+
+        #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }
