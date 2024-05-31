@@ -896,11 +896,7 @@ namespace EdlDRO
         public DateTime ReplCostDate
         {
             get { return _replcostdate; }
-            set
-            {
-                _replcostdate = value; RaisePropertyChanged("ReplCostDate");
-                RaisePropertyChanged("FlagAct");
-            }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public string ReplCostUser
@@ -1059,7 +1055,9 @@ namespace EdlDRO
         public DateTime CostCtrlDate
         {
             get { return _costctrldate; }
-            set { _costctrldate = value; RaisePropertyChanged("CostCtrlDate"); }
+            set { _costctrldate = value; RaisePropertyChanged("CostCtrlDate");
+                RaisePropertyChanged("FlagAct");
+            }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]

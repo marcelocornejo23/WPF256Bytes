@@ -54,6 +54,9 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
+              <xs:element name="PDisc1" msprop:Generator_ColumnPropNameInRow="PDisc1" msprop:Generator_ColumnPropNameInTable="PDisc1Column" msprop:Generator_ColumnVarNameInTable="columnPDisc1" msprop:Generator_UserColumnName="PDisc1" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PDisc2" msprop:Generator_ColumnPropNameInRow="PDisc2" msprop:Generator_ColumnPropNameInTable="PDisc2Column" msprop:Generator_ColumnVarNameInTable="columnPDisc2" msprop:Generator_UserColumnName="PDisc2" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PDisc3" msprop:Generator_ColumnPropNameInRow="PDisc3" msprop:Generator_ColumnPropNameInTable="PDisc3Column" msprop:Generator_ColumnVarNameInTable="columnPDisc3" msprop:Generator_UserColumnName="PDisc3" type="xs:decimal" minOccurs="0" />
               <xs:element name="BaseCost" msprop:Generator_ColumnPropNameInTable="BaseCostColumn" msprop:Generator_ColumnPropNameInRow="BaseCost" msprop:Generator_UserColumnName="BaseCost" msprop:Generator_ColumnVarNameInTable="columnBaseCost" type="xs:decimal" minOccurs="0" />
               <xs:element name="PAdjPrec" msprop:Generator_ColumnPropNameInTable="PAdjPrecColumn" msprop:Generator_ColumnPropNameInRow="PAdjPrec" msprop:Generator_UserColumnName="PAdjPrec" msprop:Generator_ColumnVarNameInTable="columnPAdjPrec" type="xs:decimal" minOccurs="0" />
               <xs:element name="FecCos" msprop:Generator_ColumnPropNameInTable="FecCosColumn" msprop:Generator_ColumnPropNameInRow="FecCos" msprop:Generator_UserColumnName="FecCos" msprop:Generator_ColumnVarNameInTable="columnFecCos" minOccurs="0">

@@ -244,6 +244,9 @@ namespace EdlDRO.Ventas
         private int _units;
         private int _htypeid;
         private string _upduprice;
+        private decimal _pdisc1;
+        private decimal _pdisc2;    
+        private decimal _pdisc3;    
         private decimal _padjprec;
         private decimal _basecost;
         private DateTime _replcostdate;
@@ -295,6 +298,21 @@ namespace EdlDRO.Ventas
         {
             get { return _upduprice; }
             set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
+        }
+        public decimal PDisc1
+        {
+            get { return _pdisc1; }
+            set { _pdisc1 = value; RaisePropertyChanged("PDisc1"); }
+        }
+        public decimal PDisc2
+        {
+            get { return _pdisc2; }
+            set { _pdisc2 = value; RaisePropertyChanged("PDisc2"); }
+        }
+        public decimal PDisc3
+        {
+            get { return _pdisc3; }
+            set { _pdisc3 = value; RaisePropertyChanged("PDisc3"); }
         }
         public decimal BaseCost
         {
@@ -575,6 +593,9 @@ namespace EdlDRO.Ventas
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProdClipID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Units", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "HTypeID", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc1", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc2", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc3", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "BaseCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
         }

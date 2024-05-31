@@ -304,8 +304,8 @@ namespace AppDRO
                 {
                     int Renglon = Index + 1;
                     dt.AddProductsDataRow(item.ProductID, item.ProdClipID, item.Units,
-                        item.HTypeID, item.UpdUPrice, item.BaseCost, item.PAdjPrec,
-                        item.FecCos, item.ErpCos);
+                        item.HTypeID, item.UpdUPrice, item.PDisc1, item.PDisc2, item.PDisc3, 
+                        item.BaseCost, item.PAdjPrec, item.FecCos, item.ErpCos);
                     Index++;
                     pgpUpdate(Index);
                 }
