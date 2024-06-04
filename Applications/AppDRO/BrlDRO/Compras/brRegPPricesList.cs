@@ -97,7 +97,6 @@ namespace BrlDRO.Compras
                     oEntity.UPriceUser = dr["UPriceUser"].ToString().Trim();
                     oEntity.UPriceUpdID = Bdl256.fnHelper.ConvertToInt32(dr["UPriceUpdID"]);
                     oEntity.UPriceType = dr["UPriceType"].ToString().Trim();
-                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
                     oEntity.ReplCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
                     oEntity.ReplCostUser = dr["ReplCostUser"].ToString().Trim();
                     oEntity.ReplCostUpdID = Bdl256.fnHelper.ConvertToInt32(dr["ReplCostUpdID"]);

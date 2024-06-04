@@ -113,34 +113,37 @@ Begin
 				Set UCostCli=z.UCostCli,UpdReplCost=z.UpdReplCost,
 					LPrice=z.LPrice,LPriceDate=z.LPriceDate,
 					BaseCost=z.BaseCost,
-					ReplCostDate=z.ReplCostDate,
+					ReplCostDate=case 
+						when isnull(y.ReplCostDate,'20010101')='20010101' 
+						then getdate() else y.ReplCostDate end,
 					ReplCostUser=z.ReplCostUser,
 					PAdjPrec=z.PAdjPrec,PUtiCost=z.PUtiCost,
 					PDisc1=z.PDisc1,PDisc2=z.PDisc2,
 					PDisc3=z.PDisc3,CostCtrlNote=z.CostCtrlNote,
 					CostCtrlUser=z.CostCtrlUser,
-					CostCtrlDate=z.CostCtrlDate
+					CostCtrlDate=z.CostCtrlDate,
+					UPrice=case when y.UpdUPrice=1 then UPrice else
+						z.BaseCost+round(z.BaseCost*z.PAdjPrec/100,2) end
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,
 					UCostCli=x.UCostCli,UpdReplCost=x.UpdReplCost,
 					LPrice=x.LPrice,LPriceDate=x.LPriceDate,
 					BaseCost=x.BaseCost,ReplCostUser=x.ReplCostUser,
-					ReplCostDate=x.ReplCostDate,
 					PAdjPrec=x.PAdjPrec,PUtiCost=x.PUtiCost,
 					PDisc1=x.PDisc1,PDisc2=x.PDisc2,PDisc3=x.PDisc3,
 					CostCtrlNote=x.CostCtrlNote,
 					CostCtrlUser=x.CostCtrlUser,
-					CostCtrlDate=x.CostCtrlDate
+					CostCtrlDate=getdate()
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,UpdateCost bit,
 						UCostCli bit,UpdReplCost bit,
 						LPrice money,BaseCost money,
 						LPriceDate datetime,
-						ReplCostDate datetime,ReplCostUser varchar(20),
+						ReplCostUser varchar(20),
 						PAdjPrec decimal(19,7),PUtiCost smallmoney,
-						PDisc1 smallmoney,PDisc2 smallmoney,
+						PDisc1 decimal(19,7),PDisc2 decimal(19,7),
 						PDisc3 smallmoney,CostCtrlNote varchar(250),
-						CostCtrlUser varchar(20),CostCtrlDate datetime) x 
+						CostCtrlUser varchar(20)) x 
 					Where x.UpdateCost=1) z
 				Where y.ProductID=z.ProductID
 			Update [pro].[Products]
@@ -184,4 +187,6 @@ Begin
 End
 Return @Flag
 GO
+
+
 

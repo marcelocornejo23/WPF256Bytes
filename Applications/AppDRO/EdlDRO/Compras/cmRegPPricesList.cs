@@ -22,7 +22,6 @@ namespace EdlDRO.Compras
         private string _upricetype;
         private decimal _lprice;
         private DateTime _lpricedate;
-        private decimal _replcost;
         private string _replcostuser;
         private int _replcostupdid;
         private string _replcostupdtype;
@@ -81,11 +80,6 @@ namespace EdlDRO.Compras
             get { return _upriceupdid; }
             set { _upriceupdid = value; RaisePropertyChanged("UPriceUpdID"); }
         }
-        public decimal ReplCost
-        {
-            get { return _replcost; }
-            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
-        }
         public string ReplCostUser
         {
             get { return _replcostuser; }
@@ -119,17 +113,34 @@ namespace EdlDRO.Compras
         public decimal PDisc1
         {
             get { return _pdisc1; }
-            set { _pdisc1 = value; RaisePropertyChanged("PDisc1"); }
+            set { _pdisc1 = value; RaisePropertyChanged("PDisc1");
+                RaisePropertyChanged("ReplCost");
+            }
         }
         public decimal PDisc2
         {
             get { return _pdisc2; }
-            set { _pdisc2 = value; RaisePropertyChanged("PDisc2"); }
+            set { _pdisc2 = value; RaisePropertyChanged("PDisc2");
+                RaisePropertyChanged("ReplCost");
+            }
         }
         public decimal PDisc3
         {
             get { return _pdisc3; }
-            set { _pdisc3 = value; RaisePropertyChanged("PDisc3"); }
+            set { _pdisc3 = value; RaisePropertyChanged("PDisc3");
+                RaisePropertyChanged("ReplCost");
+            }
+        }
+        public decimal ReplCost
+        {
+            get
+            {
+                decimal retval = 0;
+                retval = LPriceBase - Math.Round(LPriceBase * PDisc1 / 100, 2);
+                retval = retval - Math.Round(retval * PDisc2 / 100, 2);
+                retval = retval - Math.Round(retval * PDisc3 / 100, 2);
+                return retval;
+            }
         }
         #endregion
 
@@ -179,7 +190,9 @@ namespace EdlDRO.Compras
         public decimal LPrice
         {
             get { return _lprice; }
-            set { _lprice = value; RaisePropertyChanged("LPrice"); }
+            set { _lprice = value; RaisePropertyChanged("LPrice");
+                RaisePropertyChanged("ReplCost");
+            }
         }
         public DateTime PPriceDate
         {

@@ -85,6 +85,8 @@ namespace EdlDRO.Compras
             get { return _filename; }
             set { _filename = value; RaisePropertyChanged("FileName"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public string Formula
         {
             get { return _formula; }
@@ -110,6 +112,8 @@ namespace EdlDRO.Compras
             get { return _llistname; }
             set { _llistname = value; RaisePropertyChanged("LListName"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public string LListNote
         {
             get { return _llistnote; }

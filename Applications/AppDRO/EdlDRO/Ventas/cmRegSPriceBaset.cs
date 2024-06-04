@@ -770,6 +770,7 @@ namespace EdlDRO.Ventas
                         SaleType = y.First().SaleType,
                         BaseCost = y.First().BaseCost,
                         CostCtrlDays = y.First().CostCtrlDays,
+                        CostCtrlDate = y.First().CostCtrlDate,
                         Active=y.First().Active,
                         Discontinued=y.First().Discontinued,
                         InPriceList = y.First().InPriceList,    

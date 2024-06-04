@@ -108,8 +108,8 @@ Begin
 					StockMin=x.StockMin,StockCri=x.StockCri,
 					InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,PDisc1 smallmoney,
-						PDisc2 smallmoney,PDisc3 smallmoney,
+					With (ProductID int,PDisc1 decimal(19,7),
+						PDisc2 decimal(19,7),PDisc3 smallmoney,
 						Active bit,Enabled bit,
 						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,

@@ -28,6 +28,7 @@ namespace EdlDRO.Compras
         private int _updlprice;
         private int _updbasecost;
         private int _updreplcost;
+        private decimal _discdrog;
         #endregion
 
         #region Properties
@@ -106,6 +107,11 @@ namespace EdlDRO.Compras
             get { return _updreplcost; }
             set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
         }
+        public decimal DiscDrog
+        {
+            get { return _discdrog; }
+            set { _discdrog = value; RaisePropertyChanged("DiscDrog"); }
+        }
         #endregion
     }
     #endregion
@@ -126,6 +132,7 @@ namespace EdlDRO.Compras
         private DateTime _replcostdate;
         private DateTime _replcostdateprev;
         private string _replcostuser;
+        private decimal _replcostedit;
         private int _replcostupdid;
         private decimal _uprice;
         private decimal _lprice;
@@ -243,6 +250,24 @@ namespace EdlDRO.Compras
                 _pdisc3 = value; RaisePropertyChanged("PDisc3");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
+            }
+        }
+
+        public decimal ReplCostEdit
+        {
+            get { return _replcostedit; }
+            set { _replcostedit = value; RaisePropertyChanged("ReplCostEdit"); 
+                if(_replcostedit!=ReplCost & _replcostedit!=0)
+                {
+                    PDisc2 = 0;
+                    PDisc3 = 0;
+                    if (PDisc1 != DiscDrog)
+                        PDisc1 = Math.Round(100 - (100 * _replcostedit / LPrice), 7);
+                    else
+                    {
+                        PDisc2 = Math.Round(100 - ((10000 * _replcostedit) / (LPrice * (100 - PDisc1))), 7);
+                    }
+                }
             }
         }
         public decimal ReplCost
@@ -539,6 +564,8 @@ namespace EdlDRO.Compras
             }
         }
         #endregion
+
+        public decimal DiscDrog;
     }
     #endregion
 

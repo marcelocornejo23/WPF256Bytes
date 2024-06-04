@@ -32,6 +32,7 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = 1;
             def.Enabled = 1;
+            def.DiscDrog = (decimal)31.03;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

@@ -84,6 +84,8 @@ namespace BrlDRO.Compras
                     oEntity.ClipStock = Bdl256.fnHelper.ConvertToInt32(dr["ClipStock"]);
                     oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     oEntity.UCostCliPrev = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
+                    oEntity.DiscDrog = objReg.DiscDrog;
+                    oEntity.ReplCostEdit = oEntity.ReplCost;
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x=>x.Detail));
