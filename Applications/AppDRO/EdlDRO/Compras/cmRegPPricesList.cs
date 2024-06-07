@@ -31,6 +31,7 @@ namespace EdlDRO.Compras
         private decimal _pdisc1;
         private decimal _pdisc2;
         private decimal _pdisc3;
+        private bool _upddata;
         #endregion
 
         #region Properties
@@ -113,21 +114,27 @@ namespace EdlDRO.Compras
         public decimal PDisc1
         {
             get { return _pdisc1; }
-            set { _pdisc1 = value; RaisePropertyChanged("PDisc1");
+            set
+            {
+                _pdisc1 = value; RaisePropertyChanged("PDisc1");
                 RaisePropertyChanged("ReplCost");
             }
         }
         public decimal PDisc2
         {
             get { return _pdisc2; }
-            set { _pdisc2 = value; RaisePropertyChanged("PDisc2");
+            set
+            {
+                _pdisc2 = value; RaisePropertyChanged("PDisc2");
                 RaisePropertyChanged("ReplCost");
             }
         }
         public decimal PDisc3
         {
             get { return _pdisc3; }
-            set { _pdisc3 = value; RaisePropertyChanged("PDisc3");
+            set
+            {
+                _pdisc3 = value; RaisePropertyChanged("PDisc3");
                 RaisePropertyChanged("ReplCost");
             }
         }
@@ -141,6 +148,11 @@ namespace EdlDRO.Compras
                 retval = retval - Math.Round(retval * PDisc3 / 100, 2);
                 return retval;
             }
+        }
+        public bool UpdData
+        {
+            get { return _upddata; }
+            set { _upddata = !UpdPPrice & !UpdReplCost ? false : value; RaisePropertyChanged("UpdData"); }
         }
         #endregion
 
@@ -166,6 +178,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -179,6 +193,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -190,7 +206,9 @@ namespace EdlDRO.Compras
         public decimal LPrice
         {
             get { return _lprice; }
-            set { _lprice = value; RaisePropertyChanged("LPrice");
+            set
+            {
+                _lprice = value; RaisePropertyChanged("LPrice");
                 RaisePropertyChanged("ReplCost");
             }
         }
@@ -204,6 +222,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -217,6 +237,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -248,6 +270,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -268,6 +292,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -288,6 +314,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -308,6 +336,8 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("PerPPrice");
                 RaisePropertyChanged("PerReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -320,6 +350,10 @@ namespace EdlDRO.Compras
                 _pervarprice = value; RaisePropertyChanged("PerVarPrice");
                 RaisePropertyChanged("UpdPPrice");
                 RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -332,6 +366,8 @@ namespace EdlDRO.Compras
                 _dayvarprice = value; RaisePropertyChanged("DayVarPrice");
                 RaisePropertyChanged("UpdPPrice");
                 RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor2");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -427,6 +463,43 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Flag
+        public string FlagColor1
+        {
+            get
+            {
+                bool retval = false;
+                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
+                {
+                    decimal PerVar = PPrice == 0 ? 0 : (LPriceBase * 100 / PPrice) - 100;
+                    PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
+                    retval = PerVar > PerVarPrice ? false : true;
+                    if (!retval & DocDate > PPriceDate.AddDays(DayVarPrice))
+                        retval = true;
+                }
+                return retval ? "green" : "";
+            }
+        }
+        public string FlagColor2
+        {
+            get
+            {
+                bool retval = false;
+                if (AlfaBetaID > 0 & PrecioPub & DocDate < PPriceDate)
+                { }
+                else
+                {
+                    if (DocDate > ReplCostDate)
+                    {
+                        decimal PerVar = ReplCost == 0 ? 0 : (LReplCost * 100 / ReplCost) - 100;
+                        PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
+                        retval = PerVar > PerVarPrice ? false : true;
+                        if (!retval & DocDate > ReplCostDate.AddDays(DayVarPrice))
+                            retval = true;
+                    }
+                }
+                return retval ? "green" : "";
+            }
+        }
         public string Flag
         {
             get

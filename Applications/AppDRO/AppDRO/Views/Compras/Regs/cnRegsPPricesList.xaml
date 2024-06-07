@@ -218,8 +218,24 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
 
-                    <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="True"
-                     Binding="{Binding UpdPPrice, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridCheckBoxColumn Binding="{Binding UpdPPrice, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="APP" Width="30" IsReadOnly="True">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="ACTUALIZARA EL PRECIO PUBLICO SI ES UN PRODUCTO DE ALFABETA Y LA FECHA DE LA LISTA ES SUPERIOR A LA FECHA DE LA ULTIMA ACTUALIZACION DE ALFABETA" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
 
                     <cc:dgTemplateColumn Header="PRECIO" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
@@ -281,8 +297,51 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="True"
-                     Binding="{Binding UpdReplCost, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    
+                    <DataGridCheckBoxColumn Binding="{Binding UpdReplCost, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="ACR" Width="30" IsReadOnly="True">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="ACTUALIZARA EL COSTO DE REPOSICION" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
+
+                    <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False" CanUserSort="False"
+                     Binding="{Binding UpdData, UpdateSourceTrigger=PropertyChanged}">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="ACTUALIZA EL PRODUCTO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                        <DataGridCheckBoxColumn.CellStyle>
+                            <Style>
+                                <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                                <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.CellStyle>
+                    </DataGridCheckBoxColumn>
+
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
                         Header="E" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>

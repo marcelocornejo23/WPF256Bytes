@@ -79,21 +79,21 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
 				Set UPriceUpdID=3,
-					PPrice=z.LPriceBase,PPriceDate=getdate()
+					PPrice=z.LPriceBase,PPriceDate=x.DocDate
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
 					UpdPPrice=x.UpdPPrice
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,LPriceBase money,
-						UpdPPrice bit) x) z
+						UpdPPrice bit,DocDate date) x) z
 				Where y.ProductID=z.ProductID 
 					and z.UpdPPrice=1
 			Update [pro].[Products]
 				Set BaseCost=case when y.UpdBaseCost=1 then z.LReplCost else y.BaseCost end,
 					ReplCostUpdID=3,PDisc1=z.LDisc1,
 					PDisc2=z.LDisc2,PDisc3=z.LDisc3,
-					ReplCostUser=@UserLog,ReplCostDate=getdate(),
-					LPrice=z.LPriceBase,LPriceDate=getdate()
+					ReplCostUser=@UserLog,ReplCostDate=x.DocDate,
+					LPrice=z.LPriceBase,LPriceDate=x.DocDate
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
 					LReplCost=x.LReplCost,LDisc1=x.LDisc1,
@@ -103,7 +103,7 @@ Begin
 					With (ProductID int,LPriceBase money,
 						LReplCost money,LDisc1 smallmoney,
 						LDisc2 smallmoney,LDisc3 smallmoney,
-						UpdReplCost bit) x) z
+						UpdReplCost bit,DocDate date) x) z
 				Where y.ProductID=z.ProductID 
 					and z.UpdReplCost=1
 			Exec sp_xml_removedocument @iDoc
