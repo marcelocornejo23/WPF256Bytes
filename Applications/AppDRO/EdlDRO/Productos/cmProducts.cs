@@ -467,7 +467,9 @@ namespace EdlDRO
         public bool? UpdBaseCost
         {
             get { return _updbasecost; }
-            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
+                RaisePropertyChanged("BaseCost");
+            }
         }
         public bool? UpdReplCost
         {
@@ -783,6 +785,7 @@ namespace EdlDRO
                 _lprice = value; RaisePropertyChanged("LPrice");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
+                RaisePropertyChanged("BaseCost");
             }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -1095,6 +1098,7 @@ namespace EdlDRO
                 _pdisc1 = value; RaisePropertyChanged("PDisc1");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
+                RaisePropertyChanged("BaseCost");
             }
         }
 
@@ -1107,6 +1111,7 @@ namespace EdlDRO
                 _pdisc2 = value; RaisePropertyChanged("PDisc2");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
+                RaisePropertyChanged("BaseCost");
             }
         }
 
@@ -1119,6 +1124,7 @@ namespace EdlDRO
                 _pdisc3 = value; RaisePropertyChanged("PDisc3");
                 RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
+                RaisePropertyChanged("BaseCost");
             }
         }
         public decimal ReplCost
@@ -1130,6 +1136,10 @@ namespace EdlDRO
                 RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
+                if(UpdBaseCost!=null && (bool)UpdBaseCost)
+                {
+                    BaseCost = RetVal;
+                }
                 return RetVal;
             }
         }

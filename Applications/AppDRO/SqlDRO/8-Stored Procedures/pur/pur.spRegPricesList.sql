@@ -23,7 +23,7 @@ Begin
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Where (a.DocID=@DocID or @DocID=0)
 				and (a.LaboratoryID=@LaboratoryID or @LaboratoryID=0)
-				and a.StdID=@StdID
+				and (a.StdID=@StdID or a.DocID=@DocID)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

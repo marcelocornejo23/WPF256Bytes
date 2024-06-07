@@ -12,7 +12,6 @@ namespace EdlDRO.Compras
         #region Fields
         private string _labproduct;
         private string _labdetail;
-        public decimal _pricebase;
         public decimal _pprice;
         private bool _upduprice;
         private decimal _uprice;
@@ -31,6 +30,8 @@ namespace EdlDRO.Compras
         private decimal _pdisc1;
         private decimal _pdisc2;
         private decimal _pdisc3;
+        private bool _updpprice;
+        private bool _updreplcost;
         private bool _upddata;
         private bool _ucostcli;
         #endregion
@@ -174,6 +175,7 @@ namespace EdlDRO.Compras
         private decimal _ldisc1;
         private decimal _ldisc2;
         private decimal _ldisc3;
+        private decimal _lreplcost;
         private decimal _pervarprice;
         private int _dayvarprice;
         public DateTime DocDate
@@ -390,6 +392,15 @@ namespace EdlDRO.Compras
                 retval = retval - Math.Round(retval * LDisc3 / 100, 2);
                 return retval;
             }
+            set
+            {
+                decimal retval = 0;
+                retval = LPriceBase - Math.Round(LPriceBase * LDisc1 / 100, 2);
+                retval = retval - Math.Round(retval * LDisc2 / 100, 2);
+                retval = retval - Math.Round(retval * LDisc3 / 100, 2);
+                _lreplcost = retval;
+                RaisePropertyChanged("LReplCost");
+            }
         }
         public decimal LReplCostUnit
         {
@@ -433,6 +444,20 @@ namespace EdlDRO.Compras
                 }
                 return retval;
             }
+            set
+            {
+                bool retval = false;
+                if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
+                {
+                    decimal PerVar = PPrice == 0 ? 0 : (LPriceBase * 100 / PPrice) - 100;
+                    PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
+                    retval = PerVar > PerVarPrice ? false : true;
+                    if (!retval & DocDate > PPriceDate.AddDays(DayVarPrice))
+                        retval = true;
+                }
+                _updpprice = retval; 
+                RaisePropertyChanged("UpdPPrice");
+            }
         }
 
         public decimal PerReplCost
@@ -466,6 +491,25 @@ namespace EdlDRO.Compras
                     }
                 }
                 return retval;
+            }
+            set
+            {
+                bool retval = false;
+                if (AlfaBetaID > 0 & PrecioPub & DocDate < PPriceDate)
+                { }
+                else
+                {
+                    if (DocDate > ReplCostDate)
+                    {
+                        decimal PerVar = ReplCost == 0 ? 0 : (LReplCost * 100 / ReplCost) - 100;
+                        PerVar = PerVar < 0 ? PerVar * -1 : PerVar;
+                        retval = PerVar > PerVarPrice ? false : true;
+                        if (!retval & DocDate > ReplCostDate.AddDays(DayVarPrice))
+                            retval = true;
+                    }
+                }
+                _updreplcost = retval;
+                RaisePropertyChanged("UpdReplCost");
             }
         }
         #endregion
