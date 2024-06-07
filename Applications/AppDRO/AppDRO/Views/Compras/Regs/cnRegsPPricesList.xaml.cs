@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -29,6 +30,7 @@ namespace AppDRO
         private List<EdlDRO.Compras.dgPricesListProduct> oColProds = new List<EdlDRO.Compras.dgPricesListProduct>();
         private bool ApplyDtoLab = false;
         private bool ApplyDtoPro = false;
+        private bool UpdData;
         public cnRegsPPricesList()
         {
             _oEntContext = new EdlDRO.Compras.cmRegPricesList();
@@ -86,7 +88,7 @@ namespace AppDRO
         #region btnApplyLab
         private void btnApplyLab_Click(object sender, RoutedEventArgs e)
         {
-            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESCUENTOS LABORATORIOS", !ApplyDtoLab?"DESEA APLICAR LOS DESCUENTOS":"DESEA QUITAR LOS DESCUENTOS") == MessageBoxResult.Yes)
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESCUENTOS LABORATORIOS", !ApplyDtoLab ? "DESEA APLICAR LOS DESCUENTOS" : "DESEA QUITAR LOS DESCUENTOS") == MessageBoxResult.Yes)
             {
                 foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
                 {
@@ -206,8 +208,13 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (!ApplyDtoLab || !ApplyDtoPro)
-                RetVal = "*NO SE APLICARON LOS DESCUENTOS";
+            if (objReg.Products.Where(x => x.UpdData).Count() == 0)
+            { RetVal = "NO SE SELECCIONO NINGUN PRODUCTO"; }
+            if (string.IsNullOrEmpty(RetVal))
+            {
+                if (objReg.Products.Where(x => x.UpdData & x.LDisc1 > 0).Count() == 0)
+                    RetVal = "*NO SE APLICARON LOS DESCUENTOS";
+            }
             return RetVal;
         }
         #endregion
@@ -260,6 +267,56 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgParent_MouseClick
+        private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, false);
+        }
+
+        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, true);
+        }
+
+        private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if (IndexCol == 20)
+                {
+                    UpdData = !UpdData;
+                    foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products.Where(x => x.UCostCli))
+                    {
+                        item.UpdData = !item.UpdPPrice & !item.UpdReplCost ? false : UpdData;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region CheckIsCustom
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            if (dtgParent.SelectedItem != null)
+            {
+                EdlDRO.Compras.dgPricesListProduct item = (EdlDRO.Compras.dgPricesListProduct)dtgParent.SelectedItem;
+                if (!item.UCostCli || (!item.UpdPPrice & !item.UpdReplCost))
+                {
+                    item.UpdData = false;
+                }
+            }
+        }
+
+        #endregion
         public override void Debug()
         {
         }

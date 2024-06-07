@@ -111,6 +111,7 @@ namespace BrlDRO.Compras
                     oEntity.IvaExento = Bdl256.fnHelper.ConvertToBool(dr["IvaExento"]);
                     oEntity.PerVarPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PerVarPrice"]);
                     oEntity.DayVarPrice = Bdl256.fnHelper.ConvertToInt32(dr["DayVarPrice"]);
+                    oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x=>x.Detail));

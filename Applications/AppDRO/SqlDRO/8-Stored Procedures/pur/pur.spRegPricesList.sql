@@ -77,35 +77,50 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pur].[LabPricesList]
+				Set StdID='X'
+				Where DocID=(Select DocID 
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int))
 			Update [pro].[Products]
 				Set UPriceUpdID=3,
-					PPrice=z.LPriceBase,PPriceDate=x.DocDate
+					PPrice=z.LPriceBase,PPriceDate=z.DocDate
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
-					UpdPPrice=x.UpdPPrice
+					DocDate=x.DocDate,
+					UpdPPrice=x.UpdPPrice,UpdData=x.UpdData
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,LPriceBase money,
-						UpdPPrice bit,DocDate date) x) z
+						UpdPPrice bit,UpdData bit,
+						DocDate date) x) z
 				Where y.ProductID=z.ProductID 
-					and z.UpdPPrice=1
+					and z.UpdPPrice=1 and z.UpdData=1
 			Update [pro].[Products]
 				Set BaseCost=case when y.UpdBaseCost=1 then z.LReplCost else y.BaseCost end,
+					UPrice=case when y.UpdUPrice=0 then 
+						(case when y.UpdBaseCost=1 then z.LReplCost else y.BaseCost end)+
+							round((case when y.UpdBaseCost=1 then z.LReplCost else y.BaseCost end)*y.PAdjPrec/100,2)
+						else y.UPrice end,
+					UPriceDate=case when y.UpdUPrice=0 then z.DocDate else y.UPriceDate end,
 					ReplCostUpdID=3,PDisc1=z.LDisc1,
 					PDisc2=z.LDisc2,PDisc3=z.LDisc3,
-					ReplCostUser=@UserLog,ReplCostDate=x.DocDate,
-					LPrice=z.LPriceBase,LPriceDate=x.DocDate
+					ReplCostUser=@UserLog,ReplCostDate=z.DocDate,
+					LPrice=z.LPriceBase,LPriceDate=z.DocDate,
+					CostCtrlUser=@UserLog,CostCtrlDate=getdate()
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
 					LReplCost=x.LReplCost,LDisc1=x.LDisc1,
 					LDisc2=x.LDisc2,LDisc3=x.LDisc3,
-					UpdReplCost=x.UpdReplCost
+					DocDate=x.DocDate,
+					UpdReplCost=x.UpdReplCost,UpdData=x.UpdData
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,LPriceBase money,
 						LReplCost money,LDisc1 smallmoney,
 						LDisc2 smallmoney,LDisc3 smallmoney,
-						UpdReplCost bit,DocDate date) x) z
+						UpdReplCost bit,UpdData bit,
+						DocDate date) x) z
 				Where y.ProductID=z.ProductID 
-					and z.UpdReplCost=1
+					and z.UpdReplCost=1 and z.UpdData=1
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
