@@ -294,7 +294,8 @@ namespace AppDRO
                 if (IndexCol == 20)
                 {
                     UpdData = !UpdData;
-                    foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products.Where(x => x.UCostCli))
+                    //foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products.Where(x => x.UCostCli))
+                    foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
                     {
                         item.UpdData = !item.UpdPPrice & !item.UpdReplCost ? false : UpdData;
                     }
@@ -309,7 +310,11 @@ namespace AppDRO
             if (dtgParent.SelectedItem != null)
             {
                 EdlDRO.Compras.dgPricesListProduct item = (EdlDRO.Compras.dgPricesListProduct)dtgParent.SelectedItem;
-                if (!item.UCostCli || (!item.UpdPPrice & !item.UpdReplCost))
+                //if (!item.UCostCli || (!item.UpdPPrice & !item.UpdReplCost))
+                //{
+                //    item.UpdData = false;
+                //}
+                if (!item.UpdPPrice & !item.UpdReplCost)
                 {
                     item.UpdData = false;
                 }

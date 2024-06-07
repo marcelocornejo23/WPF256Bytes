@@ -181,6 +181,33 @@ namespace AppDRO
                         objReg.UpdateCost(item, App._UserLog);
                     }
                 }
+                else
+                {
+                    foreach (EdlDRO.Compras.dgPricesCostProduct item in objReg.Products)
+                    {
+                        switch(IndexCol)
+                        {
+                            case 24:
+                                item.Active = Enabled;
+                                break;
+                            case 25:
+                                item.Enabled = Enabled;
+                                break;
+                            case 26:
+                                item.UpdUPrice = Enabled;
+                                break;
+                            case 27:
+                                item.UpdLPrice = Enabled;
+                                break;
+                            case 28:
+                                item.UpdBaseCost = Enabled;
+                                break;
+                            case 29:
+                                item.Discontinued = Enabled;
+                                break;
+                        }
+                    }
+                }
             }
         }
         #endregion

@@ -23,7 +23,7 @@ Begin
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Where (a.DocID=@DocID or @DocID=0)
 				and (a.LaboratoryID=@LaboratoryID or @LaboratoryID=0)
-				and (a.StdID=@StdID or a.DocID=@DocID)
+				and (a.StdID=@StdID or @StdID='')
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -106,7 +106,8 @@ Begin
 					PDisc2=z.LDisc2,PDisc3=z.LDisc3,
 					ReplCostUser=@UserLog,ReplCostDate=z.DocDate,
 					LPrice=z.LPriceBase,LPriceDate=z.DocDate,
-					CostCtrlUser=@UserLog,CostCtrlDate=getdate()
+					CostCtrlUser=@UserLog,CostCtrlDate=getdate(),
+					UpdReplCost=1,UCostCli=1
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
 					LReplCost=x.LReplCost,LDisc1=x.LDisc1,

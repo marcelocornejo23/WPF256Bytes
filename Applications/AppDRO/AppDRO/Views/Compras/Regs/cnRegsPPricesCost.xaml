@@ -144,12 +144,18 @@
                     <DataGridTextColumn Binding="{Binding Detail}"
                         Header="PRESENTACION" Width="163" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True" SortMemberPath="Units">
+                    <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="False" SortMemberPath="Units">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxDecimal Text="{Binding Path=Units, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                            </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="True" SortMemberPath="SaleType">
                         <DataGridTemplateColumn.CellTemplate>
@@ -285,13 +291,6 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>                    
-                    <!--<cc:dgTemplateColumn Header="COSTO REPOS" Width="80" IsReadOnly="True" SortMemberPath="ReplCost">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding ReplCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>-->
                     <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False" CanUserSort="False"
                      Binding="{Binding UpdateCost, UpdateSourceTrigger=PropertyChanged}">
                         <DataGridCheckBoxColumn.HeaderStyle>
@@ -382,7 +381,7 @@
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
 
                     <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ACT" Width="30" IsReadOnly="False">
+                        Header="ACT" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
@@ -400,7 +399,7 @@
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="HAB" Width="30" IsReadOnly="False">
+                        Header="HAB" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
@@ -418,7 +417,7 @@
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>                        
                     <DataGridCheckBoxColumn Binding="{Binding UpdUPrice, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ABP" Width="30" IsReadOnly="False">
+                        Header="ABP" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
@@ -436,7 +435,7 @@
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>                        
                     <DataGridCheckBoxColumn Binding="{Binding UpdLPrice, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ABL" Width="30" IsReadOnly="False">
+                        Header="ABL" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
@@ -454,7 +453,7 @@
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>                        
                     <DataGridCheckBoxColumn Binding="{Binding UpdBaseCost, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ACB" Width="30" IsReadOnly="False">
+                        Header="ACB" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
@@ -472,7 +471,7 @@
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding Discontinued, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="DIS" Width="30" IsReadOnly="False">
+                        Header="DIS" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
