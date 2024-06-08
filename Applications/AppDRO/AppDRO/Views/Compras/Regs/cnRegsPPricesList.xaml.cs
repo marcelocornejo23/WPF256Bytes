@@ -30,6 +30,9 @@ namespace AppDRO
         private List<EdlDRO.Compras.dgPricesListProduct> oColProds = new List<EdlDRO.Compras.dgPricesListProduct>();
         private bool ApplyDtoLab = false;
         private bool ApplyDtoPro = false;
+        private bool ApplyDt1Lab = false;
+        private bool ApplyDt2Lab = false;
+        private bool ApplyDt3Lab = false;
         private bool UpdData;
         public cnRegsPPricesList()
         {
@@ -73,10 +76,16 @@ namespace AppDRO
                 LaboratoryID.IsEnabled = true;
                 btnApplyLab.IsEnabled = false;
                 btnApplyPro.IsEnabled = false;
+                btnApplyDt1.IsEnabled = false;
+                btnApplyDt2.IsEnabled = false;
+                btnApplyDt3.IsEnabled = false;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 ApplyDtoLab = false;
                 ApplyDtoPro = false;
+                ApplyDt1Lab = false;
+                ApplyDt2Lab = false;
+                ApplyDt3Lab = false;
             }
             catch (Exception exCmd)
             {
@@ -88,25 +97,13 @@ namespace AppDRO
         #region btnApplyLab
         private void btnApplyLab_Click(object sender, RoutedEventArgs e)
         {
-            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESCUENTOS LABORATORIOS", !ApplyDtoLab ? "DESEA APLICAR LOS DESCUENTOS" : "DESEA QUITAR LOS DESCUENTOS") == MessageBoxResult.Yes)
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESCUENTOS LABORATORIO", !ApplyDtoLab ? "DESEA APLICAR LOS DESCUENTOS" : "DESEA QUITAR LOS DESCUENTOS") == MessageBoxResult.Yes)
             {
                 foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
                 {
-                    if (!ApplyDtoLab)
-                    {
-                        item.LDisc1 = objReg.Disc1;
-                        item.LDisc2 = objReg.Disc2;
-                        item.LDisc3 = objReg.Disc3;
-                    }
-                    else
-                    {
-                        foreach (EdlDRO.Compras.dgPricesListProduct itep in oColProds.Where(x => x.Index == item.Index).ToList())
-                        {
-                            item.LDisc1 = itep.LDisc1;
-                            item.LDisc2 = itep.LDisc2;
-                            item.LDisc3 = itep.LDisc3;
-                        }
-                    }
+                    item.LDisc1 = !ApplyDtoLab ? objReg.Disc1 : 0;
+                    item.LDisc2 = !ApplyDtoLab ? objReg.Disc2 : 0;
+                    item.LDisc3 = !ApplyDtoLab ? objReg.Disc3 : 0;
                 }
                 ApplyDtoLab = !ApplyDtoLab;
             }
@@ -116,27 +113,57 @@ namespace AppDRO
         #region btnApplyPro
         private void btnApplyPro_Click(object sender, RoutedEventArgs e)
         {
-            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESCUENTOS PRODUCTOS", !ApplyDtoLab ? "DESEA APLICAR LOS DESCUENTOS" : "DESEA QUITAR LOS DESCUENTOS") == MessageBoxResult.Yes)
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESCUENTOS PRODUCTOS", !ApplyDtoPro ? "DESEA APLICAR LOS DESCUENTOS" : "DESEA QUITAR LOS DESCUENTOS") == MessageBoxResult.Yes)
             {
                 foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
                 {
-                    if (!ApplyDtoPro)
-                    {
-                        item.LDisc1 = item.PDisc1;
-                        item.LDisc2 = item.PDisc2;
-                        item.LDisc3 = item.PDisc3;
-                    }
-                    else
-                    {
-                        foreach (EdlDRO.Compras.dgPricesListProduct itep in oColProds.Where(x => x.Index == item.Index).ToList())
-                        {
-                            item.LDisc1 = itep.LDisc1;
-                            item.LDisc2 = itep.LDisc2;
-                            item.LDisc3 = itep.LDisc3;
-                        }
-                    }
+                    item.LDisc1 = !ApplyDtoPro ? item.PDisc1 : 0;
+                    item.LDisc2 = !ApplyDtoPro ? item.PDisc2 : 0;
+                    item.LDisc3 = !ApplyDtoPro ? item.PDisc3 : 0;
                 }
                 ApplyDtoPro = !ApplyDtoPro;
+            }
+        }
+        #endregion
+
+        #region btnApplyDt1
+        private void btnApplyDt1_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRIMER DESCUENTO LABORATORIO", !ApplyDt1Lab ? "DESEA APLICAR EL DESCUENTO" : "DESEA QUITAR EL DESCUENTO") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
+                {
+                    item.LDisc1 = !ApplyDt1Lab ? objReg.Disc1 : 0;
+                }
+                ApplyDt1Lab = !ApplyDt1Lab;
+            }
+        }
+        #endregion
+
+        #region btnApplyDt2
+        private void btnApplyDt2_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("SEGUNDO DESCUENTO LABORATORIO", !ApplyDt2Lab ? "DESEA APLICAR EL DESCUENTO" : "DESEA QUITAR EL DESCUENTO") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
+                {
+                    item.LDisc2 = !ApplyDt2Lab ? objReg.Disc2 : 0;
+                }
+                ApplyDt2Lab = !ApplyDt2Lab;
+            }
+        }
+        #endregion
+
+        #region btnApplyDt3
+        private void btnApplyDt3_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("TERDER DESCUENTO LABORATORIO", !ApplyDt3Lab ? "DESEA APLICAR EL DESCUENTO" : "DESEA QUITAR EL DESCUENTO") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
+                {
+                    item.LDisc3 = !ApplyDt3Lab ? objReg.Disc3 : 0;
+                }
+                ApplyDt3Lab = !ApplyDt3Lab;
             }
         }
         #endregion
@@ -176,6 +203,9 @@ namespace AppDRO
                     LaboratoryID.IsEnabled = false;
                     btnApplyLab.IsEnabled = true;
                     btnApplyPro.IsEnabled = true;
+                    btnApplyDt1.IsEnabled = true;
+                    btnApplyDt2.IsEnabled = true;
+                    btnApplyDt3.IsEnabled = true;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     if (objReg.Products.Count > 0)

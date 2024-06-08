@@ -34,11 +34,11 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>                
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>                
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
                 valBinding="True" cntMargin="0,0,0,0"
@@ -105,31 +105,57 @@
                 Style="{DynamicResource ButtonStyle}"/>            
         </Grid>
 
-        <cc:ccLblTextBox Grid.Row="1" x:Name="Formula" 
-            Key="Formula:" lblWidth="70" 
-            valBinding="True" cntIsEnabled="False"
-            valWidth="960" txtHeight="20"      
-            cntMargin="0,0,0,0" cntIsReadOnly="True"
-            Style="{DynamicResource genNoteStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="PerVarPrice" 
-            Key="% Variacion:" lblWidth="60" 
-            valBinding="True" valWidth="40"
-            cntMargin="1060,0,0,0" 
-            cntIsEnabled="False" txtMaxLength="4"
-            txtStringFormatEnabled="0;0;#"
-            txtStringFormatDisabled="0;0;#"
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="DayVarPrice" 
-            Key="(Dias):" lblWidth="40" cntMargin="1165,0,0,0"
-            valBinding="True" valWidth="30" 
-            cntIsEnabled="False" txtMaxLength="3"
-            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="PrecioPub" 
-            Key="Act.Precio Publico:" lblWidth="100"
-            valBinding="True" cntMargin="1270,0,0,0"
-            cntIsReadOnly="True" cntIsEnabled="False"
-            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <cc:ccLblTextBox Grid.Column="0" x:Name="Formula" 
+                Key="Formula:" lblWidth="70" 
+                valBinding="True" cntIsEnabled="False"
+                valWidth="680" txtHeight="20"      
+                cntMargin="0,0,0,0" cntIsReadOnly="True"
+                Style="{DynamicResource genNoteStyle}"/>
+            <cc:ccButton Grid.Column="1" x:Name="btnApplyDt1"  
+                Content="DTO" Height="22"
+                Width="40" Margin="-70,0,0,0"  
+                Click="btnApplyDt1_Click"          
+                ToolTip="PRIMER DESCUENTO"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Column="1" x:Name="btnApplyDt2"  
+                Content="DTO" Height="22"
+                Width="40" Margin="60,0,0,0"  
+                Click="btnApplyDt2_Click"          
+                ToolTip="SEGUNDO DESCUENTO"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Column="1" x:Name="btnApplyDt3"  
+                Content="DTO" Height="22"
+                Width="40" Margin="180,0,0,0"  
+                Click="btnApplyDt3_Click"          
+                ToolTip="TERCER DESCUENTO"
+                Style="{DynamicResource ButtonStyle}"/>
+
+            <cc:ccLblTextBox Grid.Column="2" x:Name="PerVarPrice" 
+                Key="% Variacion:" lblWidth="60" 
+                valBinding="True" valWidth="40"
+                cntMargin="95,0,0,0" 
+                cntIsEnabled="False" txtMaxLength="4"
+                txtStringFormatEnabled="0;0;#"
+                txtStringFormatDisabled="0;0;#"
+                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+            <cc:ccLblTextBox Grid.Column="2" x:Name="DayVarPrice" 
+                Key="(Dias):" lblWidth="40" cntMargin="210,0,0,0"
+                valBinding="True" valWidth="30" 
+                cntIsEnabled="False" txtMaxLength="3"
+                txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="2" x:Name="PrecioPub" 
+                Key="Act.Precio Publico:" lblWidth="100"
+                valBinding="True" cntMargin="290,0,0,0"
+                cntIsReadOnly="True" cntIsEnabled="False"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+        </Grid>
 
         <Grid Grid.Row="4" Margin="5,5,5,5">
             <Grid.RowDefinitions>
