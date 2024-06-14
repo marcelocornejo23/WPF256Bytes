@@ -27,6 +27,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.AlfaBeta.cmDrug();
             _oBrl = new BrlDRO.AlfaBeta.brCrudDrugs();
             InitializeComponent();
+            objDat = (EdlDRO.AlfaBeta.cmDrug)_oEntContext;
         }
 
         #region SetQuery 

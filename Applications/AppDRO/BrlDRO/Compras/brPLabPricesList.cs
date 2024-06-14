@@ -470,7 +470,8 @@ namespace BrlDRO.Compras
                     {
                         Codigo = true;
                     }
-                    if (!string.IsNullOrEmpty(oEntity.LabProduct) & !string.IsNullOrEmpty(oEntity.LabDetail))
+                    //if (!string.IsNullOrEmpty(oEntity.LabProduct) & !string.IsNullOrEmpty(oEntity.LabDetail))
+                    if (!string.IsNullOrEmpty(oEntity.LabProduct))
                     {
                         Produc = true;
                     }

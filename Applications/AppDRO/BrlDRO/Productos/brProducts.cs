@@ -147,14 +147,17 @@ namespace BrlDRO
                     oEntity.UpdBaseCost = Bdl256.fnHelper.ConvertToBoolean(dr["UpdBaseCost"]);
                     oEntity.UpdReplCost = Bdl256.fnHelper.ConvertToBoolean(dr["UpdReplCost"]);
                     oEntity.AMethID = Bdl256.fnHelper.ConvertToInt32(dr["AMethID"]);
+                    oEntity.AMethName = dr["AMethName"].ToString().Trim();
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.DosageName = dr["DosageName"].ToString().Trim();
                     oEntity.DosageComp = dr["DosageComp"].ToString().Trim();
                     oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
                     oEntity.TClassID = Bdl256.fnHelper.ConvertToInt32(dr["TClassID"]);
+                    oEntity.TClassName = dr["TClassName"].ToString().Trim();
                     oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
                     oEntity.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
                     oEntity.UTypeID = Bdl256.fnHelper.ConvertToInt32(dr["UTypeID"]);
+                    oEntity.UTypeName = dr["UTypeName"].ToString().Trim();
                     oEntity.ZTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ZTypeID"]);
                     oEntity.Power = dr["Power"].ToString().Trim();
                     oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
@@ -177,6 +180,7 @@ namespace BrlDRO
                     oEntity.LastCost = Bdl256.fnHelper.ConvertToDecimal(dr["LastCost"]);
                     oEntity.LastCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["LastCostDate"]);
                     oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
+                    oEntity.BaseCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["BaseCostDate"]);
                     oEntity.ReplCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["ReplCostDate"]);
                     oEntity.ReplCostUser = dr["ReplCostUser"].ToString().Trim();
                     oEntity.ReplCostUpdID = Bdl256.fnHelper.ConvertToInt32(dr["ReplCostUpdID"]);

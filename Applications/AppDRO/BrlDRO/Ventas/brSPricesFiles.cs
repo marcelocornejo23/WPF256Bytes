@@ -91,9 +91,16 @@ namespace BrlDRO.Ventas
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     bool upduprice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
                     oEntity.UpdUPrice = upduprice ? "S" : "N";
+                    bool updlprice = Bdl256.fnHelper.ConvertToBool(dr["UpdLPrice"]);
+                    oEntity.UpdLPrice = updlprice ? "S" : "N";
+                    oEntity.LPrice = Bdl256.fnHelper.ConvertToDecimal(dr["LPrice"]);
+                    oEntity.LPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["LPriceDate"]);
                     oEntity.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
                     oEntity.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
                     oEntity.PDisc3 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc3"]);
+                    oEntity.BaseCostDate = Bdl256.fnHelper.ConvertToDateTime(dr["BaseCostDate"]);
+                    bool updbasecost = Bdl256.fnHelper.ConvertToBool(dr["UpdBaseCost"]);
+                    oEntity.UpdBaseCost = updbasecost ? "S" : "N";
                     oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
                     oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);

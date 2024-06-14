@@ -103,10 +103,13 @@ namespace BrlDRO.Compras
                     oEntity.ReplCostUpdType = dr["ReplCostUpdType"].ToString().Trim();
                     oEntity.PAdjCost = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjCost"]);
                     oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
-                    oEntity.LPriceBase = Bdl256.fnHelper.ConvertToDecimal(dr["LPriceBase"]);
                     oEntity.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
                     oEntity.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
                     oEntity.PDisc3 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc3"]);
+                    oEntity.LPriceBase = Bdl256.fnHelper.ConvertToDecimal(dr["LPriceBase"]);
+                    oEntity.LDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["LDisc1"]);
+                    oEntity.LDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["LDisc2"]);
+                    oEntity.LDisc3 = Bdl256.fnHelper.ConvertToDecimal(dr["LDisc3"]);
                     oEntity.PrecioPub = Bdl256.fnHelper.ConvertToBool(dr["PrecioPub"]);
                     oEntity.IvaExento = Bdl256.fnHelper.ConvertToBool(dr["IvaExento"]);
                     oEntity.PerVarPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PerVarPrice"]);

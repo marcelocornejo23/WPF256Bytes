@@ -48,7 +48,8 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>                    
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="ProductID" 
                         cntTabOrder="1" cntIsGridQuery="false"
@@ -176,14 +177,12 @@
                         valBinding="True" valWidth="45"
                         cntMargin="200,0,0,0"
                         Style="{DynamicResource genPrice2DecStyle}"/>
-
-                <cc:ccLblTextBox Grid.Row="13" x:Name="CostCtrlDays" 
-                        Key="Act.Dias:" lblWidth="50"
-                        valBinding="true" cntMargin="270,0,0,0"
-                        Style="{DynamicResource proUnitItemStyle}"/>
-                <cc:ccLblTextBlock Grid.Row="13" x:Name="FlagAct" 
-                    cntMargin="364,0,0,0" valBinding="True"
-                    Style="{DynamicResource LbvDGFlagActStyle}"/>                
+                <cc:ccLblCheckBox Grid.Row="13" x:Name="UpdBaseCost" 
+                        Key="Act.C.Base:" lblWidth="60"
+                        valBinding="True"
+                        cntMargin="295,0,1,0" 
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+             
 
                 <cc:ccLblTextBlock Grid.Row="14" x:Name="ReplCost" 
                         valBinding="True" valWidth="85" 
@@ -196,11 +195,11 @@
                         txtStringFormatDisabled="###,###,##0.00;;#" 
                         cntMargin="200,0,0,0" 
                         Style="{DynamicResource LbvTextBlockNumericStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="14" x:Name="UpdBaseCost" 
-                        Key="Act.C.Base:" lblWidth="60"
-                        valBinding="True"
-                        cntMargin="295,0,1,0" 
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblDatePicker Grid.Row="14" x:Name="ReplCostDate" 
+                        Key="Fecha:" lblWidth="0"
+                        valBinding="True" cntMargin="295,0,10,0"      
+                        Style="{DynamicResource wpfDateStyle}"/>                
+
                 
                 
                 <cc:ccLblTextBox Grid.Row="15" x:Name="BaseCost" 
@@ -213,10 +212,11 @@
                         txtStringFormatDisabled="###,###,##0.00;;#" 
                         cntMargin="200,0,0,0" 
                         Style="{DynamicResource LbvTextBlockNumericStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="15" x:Name="ReplCostDate" 
+                <cc:ccLblDatePicker Grid.Row="15" x:Name="BaseCostDate" 
                         Key="Fecha:" lblWidth="0"
                         valBinding="True" cntMargin="295,0,10,0"      
                         Style="{DynamicResource wpfDateStyle}"/>
+
 
                 <cc:ccLblTextBox Grid.Row="16" x:Name="PAdjPrec" 
                         Key="Utilidad Precio:" lblWidth="90"
@@ -254,7 +254,21 @@
                         Key="Fecha:" lblWidth="0"
                         valBinding="True" cntMargin="295,0,10,0"      
                         Style="{DynamicResource wpfDateStyle}"/>
-                
+
+                <cc:ccLblTextBox Grid.Row="18" x:Name="CostCtrlDays" 
+                    Key="Act.Dias:" lblWidth="50"
+                    valBinding="true" 
+                    Style="{DynamicResource proUnitItemStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="18" x:Name="FlagAct" 
+                    cntMargin="180,0,0,0" valBinding="True"
+                    Style="{DynamicResource LbvDGFlagActStyle}"/>
+                <cc:ccLblDatePicker Grid.Row="18" x:Name="CostCtrlDate" 
+                    Key="Fecha de Control:" lblWidth="120"
+                    cntTabOrder="2" cntIsReadOnly="True"
+                    valBinding="True"
+                    cntMargin="175,0,10,0"      
+                    Style="{DynamicResource wpfDateStyle}"/>                
+
             </Grid>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -303,23 +317,17 @@
                         cntIsRequired="true"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 <local:ccCboDosageForms Grid.Row="3" x:Name="DosageID" 
-                        Key="Pres.Farmaceutica:" cntTabOrder="1"
-                        valBinding="true" 
-                        cntIsRequired="true"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                        valBinding="true" cntIsRequired="true"
+                        Style="{DynamicResource alfDosageFormStyle}"/>
                 <local:ccCboUnitTypes Grid.Row="4" x:Name="UTypeID" 
-                        Key="Tipos de Unidades:" cntTabOrder="3"
-                        valBinding="true" 
-                        cntIsRequired="true"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                        valBinding="true" cntIsRequired="true"
+                        Style="{DynamicResource alfUnitTypeStyle}"/>
                 <local:ccCboAdministrationMethods Grid.Row="5" x:Name="AMethID" 
-                        Key="Vias de Adminis:" cntTabOrder="2"
                         valBinding="true" 
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                        Style="{DynamicResource alfAdministrationMethodStyle}"/>
                 <local:ccCboTherapeuticClass Grid.Row="6" x:Name="TClassID" 
-                        Key="Acc.Terapeutica:" cntTabOrder="3"
                         valBinding="true" 
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                        Style="{DynamicResource alfTherapeuticClassStyle}"/>
                 <local:ccCboControlTypes Grid.Row="7" x:Name="CTypeID" 
                         Key="Tipos de Control:" cntTabOrder="3"
                         valBinding="true" 

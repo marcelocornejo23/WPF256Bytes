@@ -297,6 +297,7 @@ namespace EdlDRO
         private bool? _updbasecost;
         private bool? _updreplcost;
         private int _amethid;
+        private string _amethname;
         private int _dosageid;
         private string _dosagename;
         private string _dosagecomp;
@@ -313,6 +314,7 @@ namespace EdlDRO
         private string _munitname;
         private bool? _priceunq;
         private int _tclassid;
+        private string _tclassname;
         private int _ctempid;
         private string _ctempname;
         private string _ctempnote;
@@ -341,6 +343,7 @@ namespace EdlDRO
         private DateTime _lastcostdate;
         private decimal _averagecost;
         private decimal _basecost;
+        private DateTime _basecostdate;
         private DateTime _replcostdate;
         private string _replcostuser;
         private int _replcostupdid;
@@ -569,10 +572,20 @@ namespace EdlDRO
             get { return _amethid; }
             set { _amethid = value; RaisePropertyChanged("AMethID"); }
         }
+        public string AMethName
+        {
+            get { return _amethname; }
+            set { _amethname = value; RaisePropertyChanged("AMethName"); }
+        }
         public int TClassID
         {
             get { return _tclassid; }
             set { _tclassid = value; RaisePropertyChanged("TClassID"); }
+        }
+        public string TClassName
+        {
+            get { return _tclassname; }
+            set { _tclassname = value; RaisePropertyChanged("TClassName"); }
         }
         public int DosageID
         {
@@ -667,6 +680,7 @@ namespace EdlDRO
                 RaisePropertyChanged("LastCostUnit");
                 RaisePropertyChanged("ReplCostUnit");
                 RaisePropertyChanged("AverageCostUnit");
+                RaisePropertyChanged("BaseCostUnit");
                 RaisePropertyChanged("UPriceUnit");
             }
         }
@@ -856,6 +870,13 @@ namespace EdlDRO
                 RaisePropertyChanged("PricePUtiCost");
                 RaisePropertyChanged("PricePUtiCostUnit");
             }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public DateTime BaseCostDate
+        {
+            get { return _basecostdate; }
+            set { _basecostdate = value; RaisePropertyChanged("BaseCostDate"); }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]

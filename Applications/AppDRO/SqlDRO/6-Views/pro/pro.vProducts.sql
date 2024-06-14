@@ -7,7 +7,7 @@ As
 		a.CTempNote,a.Units,a.UnitItem,a.UnitPack,a.DisposicionID,a.SNTInf,a.IvaTasaID,
 		a.PriceList,a.PPrice,a.PPriceDate,a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
 		a.LPrice,a.LPriceDate,a.UpdLPrice,a.LastCost,a.LastCostDate,a.AverageCost,
-		a.BaseCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
+		a.BaseCost,a.BaseCostDate,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
 		a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,
 		a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discontinued,a.TempLack,
 		a.Labelled,a.Serialized,a.PriceUnq,a.Imported,
@@ -28,6 +28,9 @@ As
 			Right('000'+Convert(varchar(3),a.DosageID),3) else d.DosageComp end,
 		MUnitName=isnull(e.name,''),
 		CTempName=isnull(g.Name,''),
+		UTypeName=isnull(i.Name,''),
+		TClassName=isnull(j.Name,''),
+		AMethName=isnull(k.Name,''),
 		ProdFraName=case when h.ProductID is null then '' else
 			rtrim(h.name)+' '+rtrim(h.detail) end,
 		a.ProdCliID,a.UnitsCli,a.UCostCli,
@@ -44,9 +47,11 @@ As
 		Left Outer Join [pro].[ProductTypes] f On a.PTypeID=f.PTypeID
 		Left Outer Join [pro].[ConservationTemps] g On a.CTempID=g.CTempID
 		Left Outer Join [pro].[Products] h On a.ProdFraID=h.ProductID
+		Left Outer Join [alf].[UnitTypes] i On a.UTypeID=i.UTypeID
+		Left Outer Join [alf].[TherapeuticClass] j On a.TClassID=j.TClassID
+		Left Outer Join [alf].[AdministrationMethods] k On a.AMethID=k.AMethID
 		Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 GO
-
 Create Or Alter View [pro].[vProductsInf]
 As
 	Select a.ProductID,ProductName=a.Name,a.Detail,a.UnitName,a.Active,a.Enabled,

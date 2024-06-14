@@ -242,12 +242,18 @@ namespace EdlDRO.Ventas
         private int _prodclipid;
         private string _prodclipname;
         private int _units;
+        private string _updunits;
         private int _htypeid;
         private string _upduprice;
+        private string _updlprice;
+        private DateTime _lpricedate;
+        private decimal _lprice;
         private decimal _pdisc1;
         private decimal _pdisc2;    
         private decimal _pdisc3;    
         private decimal _padjprec;
+        private string _updbasecost;
+        private DateTime _basecostdate;
         private decimal _basecost;
         private DateTime _replcostdate;
         private DateTime _costctrldate;
@@ -262,6 +268,7 @@ namespace EdlDRO.Ventas
             get { return _productid; }
             set { _productid = value; RaisePropertyChanged("ProductID");
                 RaisePropertyChanged("ErpCos");
+                RaisePropertyChanged("UpdUnits");
             }
         }
         public string ProductName
@@ -277,7 +284,9 @@ namespace EdlDRO.Ventas
         public int ProdClipID
         {
             get { return _prodclipid; }
-            set { _prodclipid = value; RaisePropertyChanged("ProdClipID"); }
+            set { _prodclipid = value; RaisePropertyChanged("ProdClipID");
+                RaisePropertyChanged("UpdUnits");
+            }
         }
         public string ProdClipName
         {
@@ -299,6 +308,21 @@ namespace EdlDRO.Ventas
             get { return _upduprice; }
             set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
         }
+        public string UpdLPrice
+        {
+            get { return _updlprice; }
+            set { _updlprice = value; RaisePropertyChanged("UpdLPrice"); }
+        }
+        public decimal LPrice
+        {
+            get { return _lprice; }
+            set { _lprice = value; RaisePropertyChanged("LPrice"); }
+        }
+        public DateTime LPriceDate
+        {
+            get { return _lpricedate; }
+            set { _lpricedate = value; RaisePropertyChanged("LPriceDate"); }
+        }
         public decimal PDisc1
         {
             get { return _pdisc1; }
@@ -314,10 +338,20 @@ namespace EdlDRO.Ventas
             get { return _pdisc3; }
             set { _pdisc3 = value; RaisePropertyChanged("PDisc3"); }
         }
+        public string UpdBaseCost
+        {
+            get { return _updbasecost; }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
+        }
         public decimal BaseCost
         {
             get { return _basecost; }
             set { _basecost = value; RaisePropertyChanged("BaseCost"); }
+        }
+        public DateTime BaseCostDate
+        {
+            get { return _basecostdate; }
+            set { _basecostdate = value; RaisePropertyChanged("BaseCostDate"); }
         }
         public decimal PAdjPrec
         {
@@ -364,15 +398,14 @@ namespace EdlDRO.Ventas
             }
         }
 
-        public string FecCos
+        public string UpdUnits
         {
             get
             {
-                string retval = "";
-                retval = Helper.ConvertToDD_MM_YYYY(ReplCostDate);
-                return retval;
+                return ProductID == ProdClipID ? "S" : "N";
             }
         }
+
         public string ErpCos
         {
             get
@@ -593,6 +626,7 @@ namespace EdlDRO.Ventas
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ProdClipID", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Units", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "HTypeID", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "LPrice", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc1", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc2", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc3", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });

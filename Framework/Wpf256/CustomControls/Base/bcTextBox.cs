@@ -207,6 +207,7 @@ namespace Wpf256.CustomControls
         #region OnKeyDown
         private void OnKeyUp(object sender, KeyEventArgs e)
         {
+            //Tipeando 12* => 0.12, Tipeando 5* => 0.05
             if (e.Key == Key.Multiply)
             {
                 var txt = sender as TextBox;

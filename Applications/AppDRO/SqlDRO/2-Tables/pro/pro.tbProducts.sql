@@ -70,6 +70,7 @@ CREATE TABLE [pro].[Products](
 	[LastCostDate] [date] NULL,
 	[AverageCost] [money] NOT NULL DEFAULT (0),
 	[BaseCost] [money] NOT NULL DEFAULT (0),
+	[BaseCostDate] [date] NULL,
 	[ReplCostDate] [date] NULL,
 	[ReplCostUser] [dbo].[UpdUser],
 	[ReplCostUpdID] [tinyint] NOT NULL DEFAULT (0),

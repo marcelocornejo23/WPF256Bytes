@@ -10,13 +10,13 @@ namespace BrlDRO.AlfaBeta
     public class brUnitTypes
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enUnitType> GetList(string UserLog)
+        public List<EdlDRO.AlfaBeta.enUnitType> GetList(string SearchText, bool SearchByID, string UserLog)
         {
             List<EdlDRO.AlfaBeta.enUnitType> oEntities = new List<EdlDRO.AlfaBeta.enUnitType>();
             try
             {
                 DalDRO.AlfaBeta.daUnitTypes oDal = new DalDRO.AlfaBeta.daUnitTypes();
-                DataTable dt = oDal.GetList(UserLog);
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enUnitType oEntity = new EdlDRO.AlfaBeta.enUnitType();
@@ -31,6 +31,27 @@ namespace BrlDRO.AlfaBeta
             }
             return oEntities;
         }
+        //public List<EdlDRO.AlfaBeta.enUnitType> GetList(string UserLog)
+        //{
+        //    List<EdlDRO.AlfaBeta.enUnitType> oEntities = new List<EdlDRO.AlfaBeta.enUnitType>();
+        //    try
+        //    {
+        //        DalDRO.AlfaBeta.daUnitTypes oDal = new DalDRO.AlfaBeta.daUnitTypes();
+        //        DataTable dt = oDal.GetList(UserLog);
+        //        foreach (DataRow dr in dt.Rows)
+        //        {
+        //            EdlDRO.AlfaBeta.enUnitType oEntity = new EdlDRO.AlfaBeta.enUnitType();
+        //            oEntity.UTypeID = Bdl256.fnHelper.ConvertToInt32(dr["UTypeID"]);
+        //            oEntity.Name = dr["Name"].ToString().Trim();
+        //            oEntities.Add(oEntity);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    return oEntities;
+        //}
         #endregion
     }
 

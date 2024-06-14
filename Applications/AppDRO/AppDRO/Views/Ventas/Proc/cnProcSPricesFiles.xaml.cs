@@ -1,4 +1,5 @@
 ﻿using CrystalDecisions.CrystalReports.Engine;
+using Edl256;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -304,8 +305,16 @@ namespace AppDRO
                 {
                     int Renglon = Index + 1;
                     dt.AddProductsDataRow(item.ProductID, item.ProdClipID, item.Units,
-                        item.HTypeID, item.UpdUPrice, item.PDisc1, item.PDisc2, item.PDisc3, 
-                        item.BaseCost, item.PAdjPrec, item.FecCos, item.ErpCos);
+                        item.HTypeID, item.UpdUPrice, item.UpdLPrice, item.LPrice, 
+                        Helper.ConvertToDD_MM_YYYY(item.LPriceDate), 
+                        item.PDisc1, item.PDisc2, item.PDisc3, 
+                        item.UpdBaseCost, item.BaseCost, 
+                        Helper.ConvertToDD_MM_YYYY(item.BaseCostDate),
+                        item.PAdjPrec,
+                        Helper.ConvertToDD_MM_YYYY(item.ReplCostDate),
+                        item.ErpCos,
+                        Helper.ConvertToDD_MM_YYYY(item.CostCtrlDate), 
+                        item.UpdUnits);
                     Index++;
                     pgpUpdate(Index);
                 }

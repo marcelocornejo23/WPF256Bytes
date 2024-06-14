@@ -19,17 +19,20 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brUnitTypes oBrl = new BrlDRO.AlfaBeta.brUnitTypes();
             try
             {
-                List<EdlDRO.AlfaBeta.enUnitType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.AlfaBeta.enUnitType oEntity in oEntities.OrderBy(x => x.Name))
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        val._oItems.Add(new Edl256.edComboBox()
+                        List<EdlDRO.AlfaBeta.enUnitType> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.AlfaBeta.enUnitType oEntity in oEntities.OrderBy(x => x.Name))
                         {
-                            IdInt = oEntity.UTypeID,
-                            Name = oEntity.Name.ToString(),
-                        });
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdInt = oEntity.UTypeID,
+                                Name = oEntity.Name.ToString(),
+                            });
+                        }
                     }
                 }
             }
@@ -53,7 +56,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brUnitTypes oBrl = new BrlDRO.AlfaBeta.brUnitTypes();
             try
             {
-                List<EdlDRO.AlfaBeta.enUnitType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlDRO.AlfaBeta.enUnitType> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.AlfaBeta.enUnitType oEntity in SortedList)
                 {
