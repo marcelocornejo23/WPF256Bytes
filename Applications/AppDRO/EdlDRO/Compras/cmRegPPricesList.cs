@@ -580,7 +580,7 @@ namespace EdlDRO.Compras
                         }
                         if (string.IsNullOrEmpty(retval))
                         {
-                            if ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate))
+                            if (LReplCost>0 && ((AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate) || (DocDate > ReplCostDate)))
                             {
                                 PerVar = ReplCost == 0 ? 0 : (ReplCost * 100 / LReplCost) - 100;
                                 PerVar = PerVar < 0 ? PerVar * -1 : PerVar;

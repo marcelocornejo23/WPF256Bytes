@@ -48,7 +48,7 @@ Begin
 		Select a.*
 			From [pur].[vLabPricesListProducts] a
 			Where a.DocID=@DocID
-				and a.LPriceBase>0
+				and (a.LPriceBase>0 or a.LDisc1>0)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -107,6 +107,7 @@ Begin
 					ReplCostUser=@UserLog,ReplCostDate=z.DocDate,
 					LPrice=z.LPriceBase,LPriceDate=z.DocDate,
 					CostCtrlUser=@UserLog,CostCtrlDate=getdate(),
+					PAdjPrec=case when y.UpdUrice=0 then y.PAdjPrec else z.PAdjPrec end,
 					UpdReplCost=1,UCostCli=1
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
@@ -119,7 +120,7 @@ Begin
 						LReplCost money,LDisc1 smallmoney,
 						LDisc2 smallmoney,LDisc3 smallmoney,
 						UpdReplCost bit,UpdData bit,
-						DocDate date) x) z
+						DocDate date,PAdjPrec decimal(19,7)) x) z
 				Where y.ProductID=z.ProductID 
 					and z.UpdReplCost=1 and z.UpdData=1
 			Exec sp_xml_removedocument @iDoc

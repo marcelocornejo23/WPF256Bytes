@@ -366,14 +366,21 @@ namespace BrlDRO.Compras
                                 oEntity.PriceUnlCI = Bdl256.fnHelper.ConvertToDecimal(dr[ColNro]);
                                 break;
                             case 21:
-                                oEntity.LDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr[ColNro]);
-                                if (oEntity.LDisc1 > 0 & oEntity.LDisc1 < 1)
+                                if (ListCols[i].Note == "31.03")
                                 {
-                                    oEntity.LDisc1 = oEntity.LDisc1 * 100;
+                                    oEntity.LDisc1 = (decimal)31.03;
                                 }
-                                if (oEntity.LDisc1 < 0)
+                                else
                                 {
-                                    oEntity.LDisc1 = oEntity.LDisc1 * -1;
+                                    oEntity.LDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr[ColNro]);
+                                    if (oEntity.LDisc1 > 0 & oEntity.LDisc1 < 1)
+                                    {
+                                        oEntity.LDisc1 = oEntity.LDisc1 * 100;
+                                    }
+                                    if (oEntity.LDisc1 < 0)
+                                    {
+                                        oEntity.LDisc1 = oEntity.LDisc1 * -1;
+                                    }
                                 }
                                 break;
                             case 22:
@@ -470,8 +477,8 @@ namespace BrlDRO.Compras
                     {
                         Codigo = true;
                     }
-                    //if (!string.IsNullOrEmpty(oEntity.LabProduct) & !string.IsNullOrEmpty(oEntity.LabDetail))
-                    if (!string.IsNullOrEmpty(oEntity.LabProduct))
+                    //NOTA EXIGE NOMBRE Y PRESENTACION DEL PRODUCTO ANTE AUSENCIA DE CODIGOS
+                    if (!string.IsNullOrEmpty(oEntity.LabProduct) & !string.IsNullOrEmpty(oEntity.LabDetail))
                     {
                         Produc = true;
                     }

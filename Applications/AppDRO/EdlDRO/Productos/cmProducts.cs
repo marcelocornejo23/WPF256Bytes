@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace EdlDRO
 {
@@ -460,17 +461,25 @@ namespace EdlDRO
         public bool? UpdUPrice
         {
             get { return _upduprice; }
-            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
+            set
+            {
+                _upduprice = value; RaisePropertyChanged("UpdUPrice");
+            }
         }
         public bool? UpdLPrice
         {
             get { return _updlprice; }
-            set { _updlprice = value; RaisePropertyChanged("UpdLPrice"); }
+            set
+            {
+                _updlprice = value; RaisePropertyChanged("UpdLPrice");
+            }
         }
         public bool? UpdBaseCost
         {
             get { return _updbasecost; }
-            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
+            set
+            {
+                _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
                 RaisePropertyChanged("BaseCost");
             }
         }
@@ -756,7 +765,10 @@ namespace EdlDRO
         public decimal PPrice
         {
             get { return _pprice; }
-            set { _pprice = value; RaisePropertyChanged("PPrice"); }
+            set
+            {
+                _pprice = value; RaisePropertyChanged("PPrice");
+            }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime PPriceDate
@@ -1079,7 +1091,9 @@ namespace EdlDRO
         public DateTime CostCtrlDate
         {
             get { return _costctrldate; }
-            set { _costctrldate = value; RaisePropertyChanged("CostCtrlDate");
+            set
+            {
+                _costctrldate = value; RaisePropertyChanged("CostCtrlDate");
                 RaisePropertyChanged("FlagAct");
             }
         }
@@ -1157,7 +1171,7 @@ namespace EdlDRO
                 RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
-                if(UpdBaseCost!=null && (bool)UpdBaseCost)
+                if (UpdBaseCost != null && (bool)UpdBaseCost)
                 {
                     BaseCost = RetVal;
                 }
@@ -1209,6 +1223,56 @@ namespace EdlDRO
         }
         #endregion
 
+        #region SetRule
+        public void SetRule()
+        {
+            if (ProductID > 0 && UpdUPrice != null && UpdLPrice != null && UpdBaseCost != null)
+            {
+                if (AlfaBetaID > 0)
+                {
+                    if ((bool)UpdUPrice && (PPrice != UPrice || PPriceDate != UPriceDate))
+                    {
+                        UPrice = PPrice;
+                        UPriceDate = PPriceDate;
+                        RaisePropertyChanged("UPrice");
+                        RaisePropertyChanged("UPriceUnit");
+                        RaisePropertyChanged("UPriceDate");
+                    }
+                    if ((bool)UpdLPrice && (PPrice != LPrice || PPriceDate != LPriceDate))
+                    {
+                        LPrice = PPrice;
+                        LPriceDate = PPriceDate;
+                        RaisePropertyChanged("LPrice");
+                        RaisePropertyChanged("LPriceUnit");
+                        RaisePropertyChanged("LPriceDate");
+                    }
+                }
+                if ((bool)UpdBaseCost && ReplCost != BaseCost)
+                {
+                    BaseCost = ReplCost;
+                    BaseCostDate = ReplCostDate;
+                    RaisePropertyChanged("BaseCost");
+                    RaisePropertyChanged("BaseCostUnit");
+                    RaisePropertyChanged("BaseCostDate");
+                }
+                if (!(bool)UpdUPrice && UPrice != BaseCost + Math.Round(BaseCost * PAdjPrec / 100, 2))
+                {
+                    UPrice = BaseCost + Math.Round(BaseCost * PAdjPrec / 100, 2);
+                    UPriceDate = BaseCostDate;
+                    RaisePropertyChanged("UPrice");
+                    RaisePropertyChanged("UPriceUnit");
+                    RaisePropertyChanged("UPriceDate");
+                }
+                if (PAdjPrec != (BaseCost > 0 ? (100 * UPrice / BaseCost) - 100 : 0))
+                {
+                    PAdjPrec = BaseCost > 0 ? (100 * UPrice / BaseCost) - 100 : 0;
+                    RaisePropertyChanged("PAdjPrec");
+                }
+            }
+        }
+        #endregion
+
+        #region Flags
         public string FlagAct
         {
             get
@@ -1239,6 +1303,7 @@ namespace EdlDRO
                 return retval;
             }
         }
+        #endregion
     }
     #endregion
 

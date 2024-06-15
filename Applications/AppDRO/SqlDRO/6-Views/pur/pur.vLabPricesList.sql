@@ -113,7 +113,7 @@ Select a.DocID,b.DocDate,a.ProductID,a.LabProduct,a.LabDetail,
 		when b.PriceUnlSI=1 then round(a.PriceUnlSI+(a.PriceUnlSI*b.IvaTasa/100),2)
 		when b.PriceUniCI=1 then round(a.PriceUniCI*c.Units,2)
 		when b.PriceUniSI=1 then round((a.PriceUniSI+(a.PriceUniSI*b.IvaTasa/100))*c.Units,2)
-		else 0 end,
+		else c.LPrice end,
 	Disc1=case when b.LDisc1=1 then a.LDisc1 else 0 end,
 	Disc2=case when b.LDisc2=1 then a.LDisc2 else 0 end,
 	Disc3=case when b.LDisc3=1 then a.LDisc3 else 0 end,
