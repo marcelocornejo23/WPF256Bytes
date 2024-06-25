@@ -689,7 +689,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 2) != ReplCost & UCostCli ? "yellow" : "");
+                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 0) != Math.Round(ReplCost, 0) & UCostCli ? "yellow" : "");
             }
         }
         #endregion
@@ -831,6 +831,7 @@ namespace EdlDRO.Ventas
                     ited.Disc1 = item.L1Disc1;
                     ited.Disc2 = item.L1Disc2;
                     ited.SaleType = item.SaleType;
+                    ited.InPriceList = item.InPriceList;    
                 }
             }
         }

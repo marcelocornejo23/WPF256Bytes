@@ -173,6 +173,17 @@ Begin
 						or y.UpdBaseCost<>z.UpdBaseCost
 						or y.Discontinued<>z.Discontinued
 						or y.Units<>z.Units)
+		    --deja de controlar el producto
+			Update [pro].[Products]
+				Set UCostCli=0,UpdReplCost=0
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,
+					Controlled=x.Controlled
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,UpdateCost bit,Controlled bit) x
+					Where x.UpdateCost=0 and x.Controlled=0) z
+				Where y.ProductID=z.ProductID 
+					and y.UCostCli=1
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
