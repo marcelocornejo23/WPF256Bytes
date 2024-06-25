@@ -793,7 +793,11 @@
             <DataTrigger Binding="{Binding FlagAct}" Value="green">
                 <Setter Property="Background" Value="Green"/>
                 <Setter Property="Foreground" Value="Green"/>
-            </DataTrigger>            
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagAct}" Value="greenyellow">
+                <Setter Property="Background" Value="GreenYellow"/>
+                <Setter Property="Foreground" Value="GreenYellow"/>
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 

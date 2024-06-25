@@ -109,7 +109,7 @@ Begin
 			Left Outer Join [alf].[Laboratories] l On a.LaboratoryID=l.LaboratoryID
 			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where a.Active=1 and b.ProdCliID is null 
-				and (a.UpdUPrice=0 or a.UCostCli=1)
+				and (a.UpdUPrice=0 or a.UCostCli=1 or a.CostCtrlDate>'20240101')
 	End Try
 	Begin Catch
 		Set @Flag=-1

@@ -1227,7 +1227,9 @@ namespace EdlDRO
         public bool? UCostCli
         {
             get { return _ucostcli; }
-            set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
+            set { _ucostcli = value; RaisePropertyChanged("UCostCli");
+                RaisePropertyChanged("FlagAct");
+            }
         }
         #endregion
 
