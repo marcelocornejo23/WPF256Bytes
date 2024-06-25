@@ -422,6 +422,7 @@ namespace EdlDRO.Compras
         {
             get { return _ucostcli; }
             set { _ucostcli = value; RaisePropertyChanged("UCostCli");
+                RaisePropertyChanged("FlagColor1");
                 RaisePropertyChanged("FlagColor3");
             }
         }
@@ -446,21 +447,24 @@ namespace EdlDRO.Compras
                 if (ProductID != 0)
                 {
                     DateTime Hoy = DateTime.Today;
-                    if (!(bool)Active || (bool)Discontinued)
+                    if (!(bool)Active)
                         retval = "gray";
                     else
                     {
-                        if (BaseCost <= 0) retval = "red";
-                        else
+                        if (UCostCli)
                         {
-                            if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                retval = "green";
+                            if (BaseCost <= 0) retval = "red";
                             else
                             {
-                                if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                    retval = "red";
+                                if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
+                                    retval = "greenyellow";
                                 else
-                                    retval = "yellow";
+                                {
+                                    if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                        retval = "red";
+                                    else
+                                        retval = "yellow";
+                                }
                             }
                         }
                     }
@@ -472,7 +476,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 2) == ReplCost ? "" : "yellow");
+                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 2) != ReplCost & UCostCli ? "yellow" : "");
             }
         }
         public string FlagColor3

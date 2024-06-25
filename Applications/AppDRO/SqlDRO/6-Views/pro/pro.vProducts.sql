@@ -8,13 +8,17 @@ As
 		a.PriceList,a.PPrice,a.PPriceDate,a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
 		a.LPrice,a.LPriceDate,a.UpdLPrice,a.LastCost,a.LastCostDate,a.AverageCost,
 		a.BaseCost,a.BaseCostDate,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
+		ReplCost=convert(decimal(15,2),a.LPrice-round(a.LPrice*a.PDisc1/100,2)-
+			round((a.LPrice-round(a.LPrice*a.PDisc1/100,2))*a.PDisc2/100,2)-
+			round((a.LPrice-round(a.LPrice*a.PDisc1/100,2)-
+			round((a.LPrice-round(a.LPrice*a.PDisc1/100,2))*a.PDisc2/100,2))*a.PDisc3/100,2)),
 		a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,
 		a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.Discontinued,a.TempLack,
 		a.Labelled,a.Serialized,a.PriceUnq,a.Imported,
 		a.SizeHeight,a.SizeLength,a.SizeWeight,a.SizeWidth,
 		a.PTypeID,a.CodeLab,a.CodeDis,a.Tasaiva,a.tasaimpint,a.HTypeID,a.ExpMinMonth,
 		a.StockCri,a.StockMin,a.AllowChg,a.AllowDev,a.QuoteReq,a.InPriceList,
-		a.PDisc1,a.PDisc2,a.PDisc3,
+		a.PDisc1,a.PDisc2,a.PDisc3,a.PDiscDate,
 		a.InfNote,a.InfUser,a.InfDate,a.ProdFraID,
 		a.UpdUPrice,a.UpdBaseCost,a.UpdReplCost,
 		a.alfuser,a.alfdate,a.upduser,a.upddate,a.creuser,a.credate,
@@ -33,7 +37,7 @@ As
 		AMethName=isnull(k.Name,''),
 		ProdFraName=case when h.ProductID is null then '' else
 			rtrim(h.name)+' '+rtrim(h.detail) end,
-		a.ProdCliID,a.UnitsCli,a.UCostCli,
+		ProdCliID=isnull(z.ProdCliID,a.ProductID),a.UnitsCli,a.UCostCli,
 		CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
@@ -51,6 +55,7 @@ As
 		Left Outer Join [alf].[TherapeuticClass] j On a.TClassID=j.TClassID
 		Left Outer Join [alf].[AdministrationMethods] k On a.AMethID=k.AMethID
 		Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
+		Left Outer Join [pro].[ProductsErpHos] z On a.ProductID=z.ProductID
 GO
 Create Or Alter View [pro].[vProductsInf]
 As

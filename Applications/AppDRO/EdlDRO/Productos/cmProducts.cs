@@ -377,6 +377,7 @@ namespace EdlDRO
         private decimal _pdisc1;
         private decimal _pdisc2;
         private decimal _pdisc3;
+        private DateTime _pdiscdate;
         private int _prodcliid;
         private int _unitscli;
         private bool? _ucostcli;
@@ -1162,6 +1163,13 @@ namespace EdlDRO
                 RaisePropertyChanged("BaseCost");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public DateTime PDiscDate
+        {
+            get { return _pdiscdate; }
+            set { _pdiscdate = value; RaisePropertyChanged("PDiscDate"); }
+        }
         public decimal ReplCost
         {
             get
@@ -1281,21 +1289,24 @@ namespace EdlDRO
                 if (ProductID != 0 && Active != null)
                 {
                     DateTime Hoy = DateTime.Today;
-                    if (!(bool)Active || (bool)Discontinued)
+                    if (!(bool)Active)
                         retval = "gray";
                     else
                     {
-                        if (BaseCost <= 0) retval = "red";
-                        else
+                        if (UCostCli!=null && (bool)UCostCli)
                         {
-                            if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                retval = "green";
+                            if (BaseCost <= 0) retval = "red";
                             else
                             {
-                                if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                    retval = "red";
+                                if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
+                                    retval = "greenyellow";
                                 else
-                                    retval = "yellow";
+                                {
+                                    if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                        retval = "red";
+                                    else
+                                        retval = "yellow";
+                                }
                             }
                         }
                     }

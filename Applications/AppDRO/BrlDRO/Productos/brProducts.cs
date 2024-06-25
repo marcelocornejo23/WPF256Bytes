@@ -192,6 +192,7 @@ namespace BrlDRO
                     oEntity.PDisc1 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc1"]);
                     oEntity.PDisc2 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc2"]);
                     oEntity.PDisc3 = Bdl256.fnHelper.ConvertToDecimal(dr["PDisc3"]);
+                    oEntity.PDiscDate = Bdl256.fnHelper.ConvertToDateTime(dr["PDiscDate"]);
                     oEntity.SizeHeight = Bdl256.fnHelper.ConvertToInt32(dr["SizeHeight"]);
                     oEntity.SizeLength = Bdl256.fnHelper.ConvertToInt32(dr["SizeLength"]);
                     oEntity.SizeWeight = Bdl256.fnHelper.ConvertToInt32(dr["SizeWeight"]);

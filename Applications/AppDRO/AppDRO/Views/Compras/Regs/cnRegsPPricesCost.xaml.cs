@@ -177,7 +177,7 @@ namespace AppDRO
                     UpdateCost = !UpdateCost;
                     foreach  (EdlDRO.Compras.dgPricesCostProduct item in objReg.Products)
                     {
-                        item.UpdateCost = !item.Active || item.Discontinued ? false : UpdateCost;
+                        item.UpdateCost = !item.Active ? false : UpdateCost;
                         objReg.UpdateCost(item, App._UserLog);
                     }
                 }
@@ -218,7 +218,7 @@ namespace AppDRO
             if (dtgParent.SelectedItem != null)
             {
                 EdlDRO.Compras.dgPricesCostProduct item = (EdlDRO.Compras.dgPricesCostProduct)dtgParent.SelectedItem;
-                if (!item.Active || item.Discontinued)
+                if (!item.Active)
                 {
                     item.UpdateCost = false;
                 }

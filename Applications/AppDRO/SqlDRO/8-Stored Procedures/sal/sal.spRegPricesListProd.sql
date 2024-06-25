@@ -276,6 +276,17 @@ Begin
 						x.PAdjPrec,x.InPriceList) z
 				Where y.ProductID=z.ProductID and y.HTypeID>1 
 					and (y.UPrice<>z.UPrice or y.PAdjPrec<>z.PAdjPrec)
+			Update [pro].[Products]
+				Set InPriceList=z.InPriceList,
+					Active=case when z.InPriceList=1 then 1 else y.Active end,
+					Enabled=case when z.InPriceList=1 then 1 else y.Enabled end
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,InPriceList=x.InPriceList
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,InPriceList bit) x
+					Group By x.ProductID,x.InPriceList) z
+				Where y.ProductID=z.ProductID
+					and y.InPriceList<>z.InPriceList
 			Update [sal].[PricesListProducts]
 				Set Disc1=z.Disc1,Disc2=z.Disc2,
 					UpdUser=@UserLog,UpdDate=getdate()

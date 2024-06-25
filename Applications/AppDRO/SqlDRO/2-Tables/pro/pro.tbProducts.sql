@@ -104,6 +104,7 @@ CREATE TABLE [pro].[Products](
 	[PDisc1] [decimal](19,7) NOT NULL DEFAULT (0),
 	[PDisc2] [decimal](19,7) NOT NULL DEFAULT (0),
 	[PDisc3] [smallmoney] NOT NULL Default(0),
+	[PDiscDate] [date] NULL,
 	[InfNote] [varchar](250) DEFAULT(''),
 	[InfUser] [dbo].[UpdUser],
 	[InfDate] [dbo].[UpdDate],

@@ -2,10 +2,10 @@
 (
 	@LaboratoryID int,@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupID int,
-	@CostDesc bit,@Active int,@Enabled int,
-	@UCostCli bit,@RelErpCli bit,
-	@UpdUPrice bit,@UpdLPrice bit,
-	@UpdBaseCost bit,@UpdReplCost bit,
+	@CostDesc int,@Active int,@Enabled int,
+	@UCostCli int,@RelErpCli int,
+	@UpdUPrice int,@UpdLPrice int,
+	@UpdBaseCost int,@UpdReplCost int,
 	@UserLog varchar(20)
 )
 As

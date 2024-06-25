@@ -116,16 +116,6 @@ Begin
 					Where a.StdID='' and c.ProductID is not null) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 
-		If Update(Discontinued)
-			Update [pro].[Products]
-				Set Active=z.Active
-				From [pro].[Products] y,
-				(Select i.ProductID,Active=case when i.Active=1 and i.Discontinued=1 then 0 else i.Active end
-					From Inserted i 
-					Left Outer Join Deleted d On i.ProductID=d.ProductID
-					Where i.Discontinued=1 and d.Discontinued=0
-						and i.Active=1) z
-				Where y.ProductID=z.ProductID
 		If Update(DrugID) or Update(Power) or Update(MUnitID) or Update(DosageID) or Update(AMethID)
 			Insert Into [alf].[ProductDrugs]
 				(DrugID,Power,MUnitID,DosageID,AMethID)
@@ -157,6 +147,39 @@ Begin
 						Where a.InPriceList<>c.Include and c.EntityID is not null) z
 					Where y.GroupID=z.GroupID and y.EntityID=z.EntityID
 			End	
+
+		If Update(LPrice) 
+			Begin
+				Update [pro].[Products]
+					Set BaseCost=z.BaseCost,BaseCostDate=z.BaseCostDate,
+						PAdjPrec=case when z.BaseCost=0 then 0 else
+							(100 * y.UPrice / z.BaseCost) - 100 end
+					From [pro].[Products] y,
+					(Select i.ProductID,BaseCostDate=i.LPriceDate,
+						BaseCost=convert(decimal(15,2),i.LPrice-round(i.LPrice*i.PDisc1/100,2)-
+							round((i.LPrice-round(i.LPrice*i.PDisc1/100,2))*i.PDisc2/100,2)-
+							round((i.LPrice-round(i.LPrice*i.PDisc1/100,2)-
+							round((i.LPrice-round(i.LPrice*i.PDisc1/100,2))*i.PDisc2/100,2))*i.PDisc3/100,2))
+						From Inserted i
+						Left Outer Join Deleted d On i.ProductID=d.ProductID
+						Where i.UpdLPrice=1 and i.UpdBaseCost=1
+							and i.LPrice<>d.LPrice) z
+					Where y.ProductID=z.ProductID
+			End
+
+		If Update(PDisc1) or Update(PDisc2) or Update(PDisc3)
+			Begin
+				Update [pro].[Products]
+					Set PDiscDate=z.PDiscDate,ReplCostDate=z.PDiscDate,
+						BaseCostDate=case when UpdBaseCost=0 then BaseCostDate
+							else z.PDiscDate end
+					From [pro].[Products] y,
+					(Select i.ProductID,PDiscDate=convert(date,getdate())
+						From Inserted i
+						Left Outer Join Deleted d On i.ProductID=d.ProductID
+						Where i.PDisc1<>d.PDisc1 or i.PDisc2<>d.PDisc2 or i.PDisc3<>d.PDisc3) z
+					Where y.ProductID=z.ProductID
+			End
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

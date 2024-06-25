@@ -35,17 +35,23 @@
             valWidth="45" txtMaxLength="5"
             txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
             Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="SNTInf" HorizontalAlignment="Left"
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="Discontinued" 
+            Key="Discontinuado:" lblWidth="80"
+            valBinding="True" cntMargin="155,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="SNTInf" 
+            HorizontalAlignment="Left"
             cntTabOrder="9" Key="SNT:"
-            cntMargin="220,0,10,0"
+            cntMargin="245,0,10,0"
             valBinding="True"     
-            cntIsGridQuery="true"                                         
+            cntIsGridQuery="false" 
             Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" HorizontalAlignment="Left"
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
+            HorizontalAlignment="Left"
             cntTabOrder="2" 
             cntMargin="310,0,10,0"
             valBinding="True"     
-            cntIsGridQuery="true"                                         
+            cntIsGridQuery="false"
             Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
             Key="Nombre:" cntTabOrder="3" 
