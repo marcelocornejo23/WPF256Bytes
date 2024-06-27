@@ -163,7 +163,11 @@
             <DataTrigger Binding="{Binding Flag}" Value="greenyellow">
                 <Setter Property="Background" Value="GreenYellow"/>
                 <Setter Property="Foreground" Value="GreenYellow"/>
-            </DataTrigger>            
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Flag}" Value="brown">
+                <Setter Property="Background" Value="Brown"/>
+                <Setter Property="Foreground" Value="Brown"/>
+            </DataTrigger>
             <DataTrigger Binding="{Binding Flag}" Value="olive">
                 <Setter Property="Background" Value="Olive"/>
                 <Setter Property="Foreground" Value="Olive"/>
@@ -252,6 +256,10 @@
                 <Setter Property="Background" Value="GreenYellow"/>
                 <Setter Property="Foreground" Value="GreenYellow"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding FlagColor1}" Value="brown">
+                <Setter Property="Background" Value="Brown"/>
+                <Setter Property="Foreground" Value="Brown"/>
+            </DataTrigger>            
             <DataTrigger Binding="{Binding FlagColor1}" Value="olive">
                 <Setter Property="Background" Value="Olive"/>
                 <Setter Property="Foreground" Value="Olive"/>
@@ -301,6 +309,10 @@
             <DataTrigger Binding="{Binding FlagColor2}" Value="greenyellow">
                 <Setter Property="Background" Value="GreenYellow"/>
                 <Setter Property="Foreground" Value="GreenYellow"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagColor2}" Value="brown">
+                <Setter Property="Background" Value="Brown"/>
+                <Setter Property="Foreground" Value="Brown"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding FlagColor2}" Value="olive">
                 <Setter Property="Background" Value="Olive"/>
@@ -352,6 +364,10 @@
                 <Setter Property="Background" Value="GreenYellow"/>
                 <Setter Property="Foreground" Value="GreenYellow"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding FlagColor3}" Value="brown">
+                <Setter Property="Background" Value="Brown"/>
+                <Setter Property="Foreground" Value="Brown"/>
+            </DataTrigger>
             <DataTrigger Binding="{Binding FlagColor3}" Value="olive">
                 <Setter Property="Background" Value="Olive"/>
                 <Setter Property="Foreground" Value="Olive"/>
@@ -402,6 +418,10 @@
                 <Setter Property="Background" Value="GreenYellow"/>
                 <Setter Property="Foreground" Value="GreenYellow"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding FlagColor4}" Value="brown">
+                <Setter Property="Background" Value="Brown"/>
+                <Setter Property="Foreground" Value="Brown"/>
+            </DataTrigger>
             <DataTrigger Binding="{Binding FlagColor4}" Value="olive">
                 <Setter Property="Background" Value="Olive"/>
                 <Setter Property="Foreground" Value="Olive"/>
@@ -451,6 +471,10 @@
             <DataTrigger Binding="{Binding FlagColor5}" Value="greenyellow">
                 <Setter Property="Background" Value="GreenYellow"/>
                 <Setter Property="Foreground" Value="GreenYellow"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagColor5}" Value="brown">
+                <Setter Property="Background" Value="Brown"/>
+                <Setter Property="Foreground" Value="Brown"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding FlagColor5}" Value="olive">
                 <Setter Property="Background" Value="Olive"/>

@@ -146,6 +146,7 @@ namespace BrlDRO
                     oEntity.UpdLPrice = Bdl256.fnHelper.ConvertToBoolean(dr["UpdLPrice"]);
                     oEntity.UpdBaseCost = Bdl256.fnHelper.ConvertToBoolean(dr["UpdBaseCost"]);
                     oEntity.UpdReplCost = Bdl256.fnHelper.ConvertToBoolean(dr["UpdReplCost"]);
+                    oEntity.UpdReplCosN = Bdl256.fnHelper.ConvertToBoolean(dr["UpdReplCosN"]);
                     oEntity.AMethID = Bdl256.fnHelper.ConvertToInt32(dr["AMethID"]);
                     oEntity.AMethName = dr["AMethName"].ToString().Trim();
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);

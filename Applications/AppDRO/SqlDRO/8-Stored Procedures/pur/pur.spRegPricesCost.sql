@@ -6,7 +6,8 @@
 	@UCostCli int,@RelErpCli int,
 	@UpdUPrice int,@UpdLPrice int,
 	@UpdBaseCost int,@UpdReplCost int,
-	@UserLog varchar(20)
+	@UpdReplCosN int,@ClipStock int,
+	@InPriceList int,@UserLog varchar(20)
 )
 As
 Begin
@@ -20,12 +21,12 @@ Begin
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
 			a.Discontinued,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
-			a.BaseCost,a.UpdLPrice,
+			a.BaseCost,a.UpdLPrice,a.InPriceList,
 			LPrice=case when a.UpdLPrice=1 and a.LPrice<>a.PPrice 
 				then a.PPrice else a.LPrice end,
 			LPriceDate=case when a.UpdLPrice=1 and a.LPriceDate<>a.PPriceDate 
 				then a.PPriceDate else a.LPriceDate end,
-			a.UpdUPrice,a.UpdReplCost,a.UpdBaseCost,
+			a.UpdUPrice,a.UpdReplCost,a.UpdReplCosN,a.UpdBaseCost,
 			a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,a.UCostCli,
 			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
@@ -80,6 +81,14 @@ Begin
 			and case when @UpdUprice=0 then 1 when @UpdUPrice=1 and a.UpdUPrice=1 then 1 when @UpdUPrice=2 and a.UpdUPrice=0 then 1 else 0 end=1
 			and case when @UpdBaseCost=0 then 1 when @UpdBaseCost=1 and a.UpdBaseCost=1 then 1 when @UpdBaseCost=2 and a.UpdBaseCost=0 then 1 else 0 end=1
 			and case when @UpdReplCost=0 then 1 when @UpdReplCost=1 and a.UpdReplCost=1 then 1 when @UpdReplCost=2 and a.UpdReplCost=0 then 1 else 0 end=1
+			and case when @UpdReplCosN=0 then 1 when @UpdReplCosN=1 and a.UpdReplCosN=1 then 1 when @UpdReplCosN=2 and a.UpdReplCosN=0 then 1 else 0 end=1
+			and case when @ClipStock=0 then 1 
+				when @ClipStock=1 
+					and isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)-isnull(y.REV,0)-isnull(y.DEC,0)>0 then 1 
+				when @ClipStock=2 
+					and isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)-isnull(y.REV,0)-isnull(y.DEC,0)<=0 then 1 
+					else 0 end=1
+		    and case when @InPriceList=0 then 1 when @InPriceList=1 and a.InPriceList=1 then 1 when @InPriceList=2 and a.InPriceList=0 then 1 else 0 end=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -184,6 +193,18 @@ Begin
 					Where x.UpdateCost=0 and x.Controlled=0) z
 				Where y.ProductID=z.ProductID 
 					and y.UCostCli=1
+		    --marcar como producto no controlado
+			Update [pro].[Products]
+				Set UpdReplCosN=z.UpdReplCosN,
+					UpdReplCost=case when z.UpdReplCosN=1 then 0 else y.UpdReplCost end,
+					UCostCli=case when z.UpdReplCosN=1 then 0 else y.UCostCli end
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,
+					UpdReplCosN=x.UpdReplCosN
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,UpdReplCosN bit) x) z
+				Where y.ProductID=z.ProductID 
+					and y.UpdReplCosN<>z.UpdReplCosN
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

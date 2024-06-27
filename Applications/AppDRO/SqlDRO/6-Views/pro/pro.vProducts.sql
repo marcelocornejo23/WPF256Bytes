@@ -20,7 +20,7 @@ As
 		a.StockCri,a.StockMin,a.AllowChg,a.AllowDev,a.QuoteReq,a.InPriceList,
 		a.PDisc1,a.PDisc2,a.PDisc3,a.PDiscDate,
 		a.InfNote,a.InfUser,a.InfDate,a.ProdFraID,
-		a.UpdUPrice,a.UpdBaseCost,a.UpdReplCost,
+		a.UpdUPrice,a.UpdBaseCost,a.UpdReplCost,a.UpdReplCosN,
 		a.alfuser,a.alfdate,a.upduser,a.upddate,a.creuser,a.credate,
 		ProdDesc=rtrim(a.name)+' '+rtrim(a.detail),
 		LaboratoryName=isnull(b.name,''),

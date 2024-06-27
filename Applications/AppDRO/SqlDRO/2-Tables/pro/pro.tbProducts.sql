@@ -34,6 +34,7 @@ CREATE TABLE [pro].[Products](
 	[UpdLPrice] [bit] NOT NULL DEFAULT(1),
 	[UpdBaseCost] [bit] NOT NULL DEFAULT(1),
 	[UpdReplCost] [bit] NOT NULL DEFAULT(0),
+	[UpdReplCosN] [bit] NOT NULL DEFAULT(0),
 	[PTypeID] [pro].[PTypeID] NOT NULL DEFAULT (0),
 	[HTypeID] [pro].[HTypeID] NOT NULL DEFAULT (1),
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL DEFAULT (0),

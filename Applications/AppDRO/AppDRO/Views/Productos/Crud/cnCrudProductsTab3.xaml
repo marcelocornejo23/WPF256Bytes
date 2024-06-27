@@ -269,8 +269,13 @@
                 <cc:ccLblCheckBox Grid.Row="18" x:Name="UCostCli" 
                     Key="Costo Controlado:" lblWidth="0"
                     valBinding="True" cntIsReadOnly="True"
-                    cntMargin="145,0,0,0" 
-                    Style="{DynamicResource LblCheckBoxStyle}"/>                
+                    cntMargin="138,0,0,0" 
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="18" x:Name="UpdReplCosN" 
+                    Key="Costo NO Controlado:" lblWidth="0"
+                    valBinding="True" cntIsReadOnly="True"
+                    cntMargin="157,0,0,0" 
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="18" x:Name="FlagAct" 
                     cntMargin="180,0,0,0" valBinding="True"
                     Style="{DynamicResource LbvDGFlagActStyle}"/>

@@ -104,7 +104,7 @@ Begin
 			CostCtrlNote,CostCtrlUser,CostCtrlDate,
 			ProdFraID,ProdFraName,
 			ProdCliID,UCostCli,UnitsCli,
-			UpdUPrice,UpdBaseCost,UpdReplCost,
+			UpdUPrice,UpdBaseCost,UpdReplCost,UpdReplCosN,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -157,7 +157,7 @@ Begin
 					InPriceList,PDisc1,PDisc2,PDisc3,PDiscDate,
 					AllowChg,AllowDev,QuoteReq,InfNote,InfUser,InfDate,
 					CostCtrlNote,CostCtrlUser,CostCtrlDate,
-					UpdUPrice,UpdReplCost,UpdBaseCost,ReplCostUpdDays,
+					UpdUPrice,UpdReplCost,UpdReplCosN,UpdBaseCost,ReplCostUpdDays,
 					ProdCliID,UnitsCli,UCostCli,ProdFraID,CreUser)
 				Select x.Name,x.Detail,x.UnitName,x.Active,x.Troquel,x.BarCode,x.Gtin,
 					x.Certificate,x.AlfaBetaID,x.LaboratoryID,x.DrugID,
@@ -179,7 +179,7 @@ Begin
 					x.InPriceList,x.PDisc1,x.PDisc2,x.PDisc3,x.PDiscDate,
 					x.AllowChg,x.AllowDev,x.QuoteReq,x.InfNote,x.InfUser,x.InfDate,
 					x.CostCtrlNote,x.CostCtrlUser,x.CostCtrlDate,
-					x.UpdUPrice,x.UpdReplCost,x.UpdBaseCost,
+					x.UpdUPrice,x.UpdReplCost,x.UpdReplCosN,x.UpdBaseCost,
 					ReplCostUpdDays=case 
 						when x.HTypeID=1 and x.CostCtrlDays=l.DaysUpdCostTroq then 0
 						when x.HTypeID<>1 and x.CostCtrlDays=l.DaysUpdCostHosp then 0
@@ -211,7 +211,7 @@ Begin
 						InPriceList bit,PDisc1 decimal(19,7),
 						PDisc2 decimal(19,7),PDisc3 smallmoney,PDiscDate date,
 						StockCri int,StockMin int,UpdUPrice bit,
-						UpdBaseCost bit,UpdReplCost bit,ReplCostUpdDays int,
+						UpdBaseCost bit,UpdReplCost bit,UpdReplCosN bit,ReplCostUpdDays int,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
 						CostCtrlDays int,InfUser varchar(20),InfDate datetime,
 						CostCtrlNote varchar(250),CostCtrlUser varchar(20),CostCtrlDate datetime) x
@@ -289,7 +289,8 @@ Begin
 					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
 					CostCtrlNote=x.CostCtrlNote,CostCtrlUser=x.CostCtrlUser,CostCtrlDate=x.CostCtrlDate,
-					UpdUPrice=x.UpdUPrice,UpdBaseCost=x.UpdBaseCost,UpdReplCost=x.UpdReplCost,
+					UpdUPrice=x.UpdUPrice,UpdBaseCost=x.UpdBaseCost,
+					UpdReplCost=x.UpdReplCost,UpdReplCosN=x.UpdReplCosN,
 					ProdCliID=case when x.ProdCliID=x.ProductID then 0 else x.ProdCliID end,
 					UnitsCli=x.UnitsCli,UCostCli=x.UCostCli,
 					ProdFraID=x.ProdFraID,UpdUser=@UserLog,UpdDate=GETDATE()
@@ -318,7 +319,7 @@ Begin
 						InPriceList bit,PDisc1 decimal(19,7),
 						PDisc2 decimal(19,7),PDisc3 smallmoney,PDiscDate date,
 						StockCri int,StockMin int,UpdUPrice bit,
-						UpdBaseCost bit,UpdReplCost bit,
+						UpdBaseCost bit,UpdReplCost bit,UpdReplCosN bit,
 						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
 						CostCtrlDays int,InfUser varchar(20),InfDate datetime,
 						CostCtrlNote varchar(250),CostCtrlUser varchar(20),CostCtrlDate datetime) x

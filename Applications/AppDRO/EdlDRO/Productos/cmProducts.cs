@@ -297,6 +297,7 @@ namespace EdlDRO
         private bool? _updlprice;
         private bool? _updbasecost;
         private bool? _updreplcost;
+        private bool? _updreplcosn;
         private int _amethid;
         private string _amethname;
         private int _dosageid;
@@ -487,7 +488,16 @@ namespace EdlDRO
         public bool? UpdReplCost
         {
             get { return _updreplcost; }
-            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
+            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("FlagAct");
+            }
+        }
+        public bool? UpdReplCosN
+        {
+            get { return _updreplcosn; }
+            set { _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
+                RaisePropertyChanged("FlagAct");
+            }
         }
         public bool? Active
         {
@@ -1295,19 +1305,26 @@ namespace EdlDRO
                         retval = "gray";
                     else
                     {
-                        if (UCostCli!=null && (bool)UCostCli)
+                        if (UpdReplCosN != null && (bool)UpdReplCosN)
                         {
-                            if (BaseCost <= 0) retval = "red";
-                            else
+                            retval = "brown";
+                        }
+                        else
+                        {
+                            if (UCostCli != null && (bool)UCostCli)
                             {
-                                if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                    retval = "greenyellow";
+                                if (BaseCost <= 0) retval = "red";
                                 else
                                 {
-                                    if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                        retval = "red";
+                                    if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
+                                        retval = "greenyellow";
                                     else
-                                        retval = "yellow";
+                                    {
+                                        if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                            retval = "red";
+                                        else
+                                            retval = "yellow";
+                                    }
                                 }
                             }
                         }

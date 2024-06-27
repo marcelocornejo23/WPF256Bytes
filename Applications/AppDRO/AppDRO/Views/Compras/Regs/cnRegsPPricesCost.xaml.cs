@@ -66,12 +66,15 @@ namespace AppDRO
                 CostDesc.IsEnabled = true;
                 Active.IsEnabled = true;    
                 Enabled.IsEnabled = true;   
-                UCostCli.IsEnabled = true;  
+                UCostCli.IsEnabled = true;
+                ClipStock.IsEnabled = true;
                 RelErpCli.IsEnabled = true; 
                 UpdUPrice.IsEnabled = true;
                 UpdLPrice.IsEnabled = true;
                 UpdBaseCost.IsEnabled = true;
                 UpdReplCost.IsEnabled = true;
+                UpdReplCosN.IsEnabled = true;
+                InPriceList.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
@@ -109,11 +112,14 @@ namespace AppDRO
                     Active.IsEnabled = false;
                     Enabled.IsEnabled = false;
                     UCostCli.IsEnabled = false;
+                    ClipStock.IsEnabled = false;
                     RelErpCli.IsEnabled = false;
                     UpdUPrice.IsEnabled = false;
                     UpdLPrice.IsEnabled = false;
                     UpdBaseCost.IsEnabled = false;
                     UpdReplCost.IsEnabled = false;
+                    UpdReplCosN.IsEnabled = false;
+                    InPriceList.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
@@ -201,9 +207,6 @@ namespace AppDRO
                                 break;
                             case 28:
                                 item.UpdBaseCost = Enabled;
-                                break;
-                            case 29:
-                                item.Discontinued = Enabled;
                                 break;
                         }
                     }

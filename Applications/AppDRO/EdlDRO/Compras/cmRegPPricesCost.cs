@@ -28,6 +28,9 @@ namespace EdlDRO.Compras
         private int _updlprice;
         private int _updbasecost;
         private int _updreplcost;
+        private int _updreplcosn;
+        private int _clipstock;
+        private int _inpricelist;
         private decimal _discdrog;
         #endregion
 
@@ -107,6 +110,21 @@ namespace EdlDRO.Compras
             get { return _updreplcost; }
             set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
         }
+        public int UpdReplCosN
+        {
+            get { return _updreplcosn; }
+            set { _updreplcosn = value; RaisePropertyChanged("UpdReplCosN"); }
+        }
+        public int InPriceList
+        {
+            get { return _inpricelist; }
+            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
+        }
+        public int ClipStock
+        {
+            get { return _clipstock; }
+            set { _clipstock = value; RaisePropertyChanged("ClipStock"); }
+        }
         public decimal DiscDrog
         {
             get { return _discdrog; }
@@ -125,6 +143,7 @@ namespace EdlDRO.Compras
         private bool _upduprice;
         private bool _updlprice;
         private bool _updreplcost;
+        private bool _updreplcosn;  
         private bool _updbasecost;
         private decimal _pdisc1;
         private decimal _pdisc2;
@@ -159,6 +178,7 @@ namespace EdlDRO.Compras
         private int _clipstock;
         private bool _updatecost;
         private bool _controlled;
+        private bool _inpricelist;
         #endregion
 
         #region Properties
@@ -214,7 +234,18 @@ namespace EdlDRO.Compras
         public bool UpdReplCost
         {
             get { return _updreplcost; }
-            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost"); }
+            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor3");
+            }
+        }
+        public bool UpdReplCosN
+        {
+            get { return _updreplcosn; }
+            set { _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor3");
+            }
         }
         public bool UpdBaseCost
         {
@@ -452,6 +483,11 @@ namespace EdlDRO.Compras
             get { return _controlled; }
             set { _controlled = value; RaisePropertyChanged("Controlled"); }
         }
+        public bool InPriceList
+        {
+            get { return _inpricelist; }
+            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
+        }
         #endregion
 
         #region Flag
@@ -467,19 +503,26 @@ namespace EdlDRO.Compras
                         retval = "gray";
                     else
                     {
-                        if (UCostCli)
+                        if (UpdReplCosN)
                         {
-                            if (BaseCost <= 0) retval = "red";
-                            else
+                            retval = "brown";
+                        }
+                        else
+                        {
+                            if (UCostCli)
                             {
-                                if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                    retval = "greenyellow";
+                                if (BaseCost <= 0) retval = "red";
                                 else
                                 {
-                                    if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                        retval = "red";
+                                    if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
+                                        retval = "greenyellow";
                                     else
-                                        retval = "yellow";
+                                    {
+                                        if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                            retval = "red";
+                                        else
+                                            retval = "yellow";
+                                    }
                                 }
                             }
                         }

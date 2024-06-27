@@ -19,7 +19,8 @@ namespace BrlDRO.Compras
                 Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesCostProduct> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesCostProduct>();
                 DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.HTypeID, objReg.GroupID,
                     objReg.CostDesc, objReg.Active, objReg.Enabled, objReg.UCostCli, objReg.RelErpCli,
-                    objReg.UpdUPrice, objReg.UpdLPrice, objReg.UpdBaseCost, objReg.UpdReplCost, UserLog);
+                    objReg.UpdUPrice, objReg.UpdLPrice, objReg.UpdBaseCost, 
+                    objReg.UpdReplCost, objReg.UpdReplCosN, objReg.ClipStock, objReg.InPriceList, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.dgPricesCostProduct oEntity = new EdlDRO.Compras.dgPricesCostProduct();
@@ -52,6 +53,7 @@ namespace BrlDRO.Compras
                     oEntity.UpdUPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
                     oEntity.UpdLPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdLPrice"]);
                     oEntity.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
+                    oEntity.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCosN"]);
                     oEntity.UpdBaseCost = Bdl256.fnHelper.ConvertToBool(dr["UpdBaseCost"]);
                     oEntity.LPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["LPriceDate"]);
                     oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
@@ -85,11 +87,12 @@ namespace BrlDRO.Compras
                     oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     oEntity.UCostCliPrev = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     oEntity.Controlled = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
+                    oEntity.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
                     oEntity.DiscDrog = objReg.DiscDrog;
                     oEntity.ReplCostEdit = oEntity.ReplCost;
                     oEntities.Add(oEntity);
                 }
-                objReg.Products.AddRange(oEntities.OrderByDescending(x => x.UCostCli).ThenBy(x => x.ProductName).ThenBy(x => x.Detail));
+                objReg.Products.AddRange(oEntities.OrderBy(x => x.UpdReplCosN).ThenByDescending(x=>x.UCostCli).ThenBy(x => x.ProductName).ThenBy(x => x.Detail));
             }
             catch (Exception ex)
             {

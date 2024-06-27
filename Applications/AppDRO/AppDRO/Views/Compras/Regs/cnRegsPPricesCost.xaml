@@ -35,27 +35,27 @@
                 Style="{DynamicResource alfLaboratoryStyle}"/>
             <dro:ccCboDrugs Grid.Column="1" x:Name="DrugID" 
                 valBinding="true" cntMargin="0,5,0,0"
-                valWidth="200" lblWidth="50" 
+                valWidth="200" lblWidth="40" 
                 Style="{DynamicResource alfDrugStyle}"/>
             <dro:ccCboProductTypes Grid.Column="2" x:Name="PTypeID" 
                 Key="Tipo de Prod:" valBinding="true" 
                 cboMaxItemsCollection="99"
-                valWidth="200" lblWidth="70" 
+                valWidth="175" lblWidth="70" 
                 cntMargin="0,5,0,0"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
             <dro:ccCboProdSaleTypes Grid.Column="3" x:Name="HTypeID" 
                 Key="Tipo de Venta:" valBinding="true" 
-                valWidth="165" lblWidth="75" 
+                valWidth="205" lblWidth="75" 
                 cntMargin="0,5,0,0"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <dro:ccCboProductGroups Grid.Column="4" x:Name="GroupID" 
                 Key="Grupo Prod:" valBinding="true" 
-                valWidth="170" lblWidth="90"
+                valWidth="190" lblWidth="65"
                 cntMargin="0,5,0,0" 
                 Style="{DynamicResource genEntityGroupsStyle}"/>
             <cc:ccButton  Grid.Column="6" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="10,-3,0,0"
+                Width="70" Margin="5,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>            
         </Grid>
@@ -73,50 +73,68 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <erp:ccCboInclude Grid.Column="0" x:Name="CostDesc" 
                 Key="Costos Desactualizados:" valBinding="true" 
-                valWidth="50" lblWidth="130"
-                cntMargin="90,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="1" x:Name="Active" 
-                Key="Activos/Habilitados:" valBinding="true" 
-                valWidth="50" lblWidth="125"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="2" x:Name="Enabled" 
-                Key="Habilitados:" valBinding="true" 
-                valWidth="50" lblWidth="0"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>            
-            <erp:ccCboInclude Grid.Column="3" x:Name="UCostCli" 
-                Key="Clipper Act/Relacionados:" valBinding="true" 
-                valWidth="50" lblWidth="130"
-                cntMargin="15,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="4" x:Name="RelErpCli" 
-                Key="Clipper Relacionados:" valBinding="true" 
-                valWidth="50" lblWidth="0"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="5" x:Name="UpdUPrice" 
-                Key="AlfaBeta P.Base/P.Lista:" valBinding="true" 
                 valWidth="50" lblWidth="115"
                 cntMargin="0,0,10,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="6" x:Name="UpdLPrice" 
+            <erp:ccCboInclude Grid.Column="1" x:Name="ClipStock" 
+                Key="Stock:" valBinding="true" 
+                valWidth="50" lblWidth="40"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>            
+            <erp:ccCboInclude Grid.Column="2" x:Name="Active" 
+                Key="Activos/Habilitados:" valBinding="true" 
+                valWidth="50" lblWidth="115"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="3" x:Name="Enabled" 
+                Key="Habilitados:" valBinding="true" 
+                valWidth="50" lblWidth="0"
+                cntMargin="0,0,5,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>            
+            <erp:ccCboInclude Grid.Column="4" x:Name="UCostCli" 
+                Key="Clipper Act/Relacionados:" valBinding="true" 
+                valWidth="50" lblWidth="125"
+                cntMargin="0,0,10,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="5" x:Name="RelErpCli" 
+                Key="Clipper Relacionados:" valBinding="true" 
+                valWidth="50" lblWidth="0"
+                cntMargin="0,0,5,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="6" x:Name="UpdUPrice" 
+                Key="P.Base/P.Lista/C.Base:" valBinding="true" 
+                valWidth="50" lblWidth="105"
+                cntMargin="0,0,5,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="7" x:Name="UpdLPrice" 
                 Key="AlfaBeta P.Lista:" valBinding="true" 
                 valWidth="50" lblWidth="0"
                 cntMargin="0,0,0,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="7" x:Name="UpdBaseCost" 
+            <erp:ccCboInclude Grid.Column="8" x:Name="UpdBaseCost" 
                 Key="Act.Costo.Base:" valBinding="true" 
-                valWidth="50" lblWidth="90"
-                cntMargin="0,0,5,0" 
+                valWidth="50" lblWidth="0"
+                cntMargin="5,0,5,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="8" x:Name="UpdReplCost" 
+            <erp:ccCboInclude Grid.Column="9" x:Name="UpdReplCost" 
                 Key="Controlados:" valBinding="true" 
                 valWidth="50" lblWidth="60"
+                cntMargin="0,0,5,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="10" x:Name="UpdReplCosN" 
+                Key="No Controlados:" valBinding="true" 
+                valWidth="50" lblWidth="80"
+                cntMargin="0,0,0,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="11" x:Name="InPriceList" 
+                Key="LP:" valBinding="true" 
+                valWidth="50" lblWidth="20"
                 cntMargin="0,0,10,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>            
         </Grid>        
@@ -470,10 +488,29 @@
                             </Style>
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>
+                   
                     
                     <DataGridTextColumn Binding="{Binding CostCtrlNote}" 
                         Header="OBSERVACIONES" Width="250" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridCheckBoxColumn Binding="{Binding InPriceList, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="LIS" Width="30" IsReadOnly="True" CanUserSort="True">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO EN LISTA DE PRECIO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
                     <cc:dgTemplateColumn Header="ACT" Width="30" SortMemberPath="CostCtrlDays">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -510,6 +547,24 @@
                                             <ContentControl Content="{Binding}">
                                                 <ToolTipService.ToolTip>
                                                     <ToolTip Content="PRODUCTO CONTROLADO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
+                    <DataGridCheckBoxColumn Binding="{Binding UpdReplCosN, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="NOC" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO NO CONTROLADO" />
                                                 </ToolTipService.ToolTip>
                                             </ContentControl>
                                         </DataTemplate>

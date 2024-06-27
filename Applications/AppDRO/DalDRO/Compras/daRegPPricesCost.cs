@@ -13,7 +13,8 @@ namespace DalDRO.Compras
         #region GetProducts
         public DataTable GetProducts(int LaboratoryID, int DrugID, int PTypeID, int HTypeID, int GroupID, 
             int CostDesc, int Active, int Enabled, int UCostCli, int RelErpCli, 
-            int UpdUPrice, int UpdLPrice, int UpdBaseCost, int UpdReplCost, string UserLog)
+            int UpdUPrice, int UpdLPrice, int UpdBaseCost, int UpdReplCost, 
+            int UpdReplCosN, int ClipStock, int InPriceList, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -36,6 +37,9 @@ namespace DalDRO.Compras
                 oCmd.Parameters.Add("UpdLPrice", SqlDbType.Int).Value = UpdLPrice;
                 oCmd.Parameters.Add("UpdBaseCost", SqlDbType.Int).Value = UpdBaseCost;
                 oCmd.Parameters.Add("UpdReplCost", SqlDbType.Int).Value = UpdReplCost;
+                oCmd.Parameters.Add("UpdReplCosN", SqlDbType.Int).Value = UpdReplCosN;
+                oCmd.Parameters.Add("ClipStock", SqlDbType.Int).Value = ClipStock;
+                oCmd.Parameters.Add("InPriceList", SqlDbType.Int).Value = InPriceList;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
