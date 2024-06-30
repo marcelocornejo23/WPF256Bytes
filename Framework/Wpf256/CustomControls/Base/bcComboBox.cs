@@ -1045,14 +1045,17 @@ namespace Wpf256.CustomControls
                         Name = valuename,
                     });
                 }
-                Items.Clear();
-                Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
-                if (oEnt != null)
+                if (_oItems.Count > 0)
                 {
-                    Items.Add(oEnt);
+                    Items.Clear();
+                    Edl256.edComboBox oEnt = (Edl256.edComboBox)_oItems.Where(x => x.IdInt.ToString() == id || x.IdStr == id).First();
+                    if (oEnt != null)
+                    {
+                        Items.Add(oEnt);
+                    }
+                    SetSelectedItems(Items.Count - 1);
+                    Text = valuename;
                 }
-                SetSelectedItems(Items.Count - 1);
-                Text = valuename;
             }
         }
         #endregion
