@@ -519,6 +519,10 @@ namespace EdlDRO.Compras
         {
             get
             {
+                if(ProductID==57009 || ProductID==52599)
+                {
+                    int toto = 1;
+                }
                 bool retval = false;
                 if (AlfaBetaID > 0 & PrecioPub & DocDate > PPriceDate)
                 {
@@ -535,6 +539,10 @@ namespace EdlDRO.Compras
         {
             get
             {
+                if (ProductID == 57009 || ProductID == 52599)
+                {
+                    int toto = 1;
+                }
                 bool retval = false;
                 if (AlfaBetaID > 0 & PrecioPub & DocDate < PPriceDate)
                 { }

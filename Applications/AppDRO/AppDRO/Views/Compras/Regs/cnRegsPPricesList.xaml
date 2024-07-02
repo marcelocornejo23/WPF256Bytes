@@ -164,7 +164,7 @@
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1375" Height="560" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
-                HorizontalScrollBarVisibility="Auto" 
+                HorizontalScrollBarVisibility="Auto" FrozenColumnCount="4"
                 MouseDoubleClick="dtgParent_MouseDoubleClick"
                 MouseRightButtonUp="dtgParent_MouseRightButtonUp"                             
                 Style="{DynamicResource DataGridEditErrorStyle}">
@@ -358,6 +358,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
+                    <cc:dgDatePickerColumn Header="FCH.CREP" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockReplCostDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
