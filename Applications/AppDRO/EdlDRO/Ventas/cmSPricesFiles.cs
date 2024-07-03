@@ -250,7 +250,8 @@ namespace EdlDRO.Ventas
         private decimal _lprice;
         private decimal _pdisc1;
         private decimal _pdisc2;    
-        private decimal _pdisc3;    
+        private decimal _pdisc3;
+        private DateTime _pdiscdate;
         private decimal _padjprec;
         private string _updbasecost;
         private DateTime _basecostdate;
@@ -337,6 +338,11 @@ namespace EdlDRO.Ventas
         {
             get { return _pdisc3; }
             set { _pdisc3 = value; RaisePropertyChanged("PDisc3"); }
+        }
+        public DateTime PDiscDate
+        {
+            get { return _pdiscdate; }
+            set { _pdiscdate = value; RaisePropertyChanged("PDiscDate"); }
         }
         public string UpdBaseCost
         {

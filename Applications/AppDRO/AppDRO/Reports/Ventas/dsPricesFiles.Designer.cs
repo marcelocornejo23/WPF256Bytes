@@ -1096,6 +1096,8 @@ namespace AppDRO.Reports.Ventas {
             
             private global::System.Data.DataColumn columnPDisc3;
             
+            private global::System.Data.DataColumn columnPDiscDate;
+            
             private global::System.Data.DataColumn columnUpdBaseCost;
             
             private global::System.Data.DataColumn columnBaseCost;
@@ -1235,6 +1237,14 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PDiscDateColumn {
+                get {
+                    return this.columnPDiscDate;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public global::System.Data.DataColumn UpdBaseCostColumn {
                 get {
                     return this.columnUpdBaseCost;
@@ -1346,6 +1356,7 @@ namespace AppDRO.Reports.Ventas {
                         decimal PDisc1, 
                         decimal PDisc2, 
                         decimal PDisc3, 
+                        string PDiscDate, 
                         string UpdBaseCost, 
                         decimal BaseCost, 
                         string BaseCostDate, 
@@ -1367,6 +1378,7 @@ namespace AppDRO.Reports.Ventas {
                         PDisc1,
                         PDisc2,
                         PDisc3,
+                        PDiscDate,
                         UpdBaseCost,
                         BaseCost,
                         BaseCostDate,
@@ -1408,6 +1420,7 @@ namespace AppDRO.Reports.Ventas {
                 this.columnPDisc1 = base.Columns["PDisc1"];
                 this.columnPDisc2 = base.Columns["PDisc2"];
                 this.columnPDisc3 = base.Columns["PDisc3"];
+                this.columnPDiscDate = base.Columns["PDiscDate"];
                 this.columnUpdBaseCost = base.Columns["UpdBaseCost"];
                 this.columnBaseCost = base.Columns["BaseCost"];
                 this.columnBaseCostDate = base.Columns["BaseCostDate"];
@@ -1443,6 +1456,8 @@ namespace AppDRO.Reports.Ventas {
                 base.Columns.Add(this.columnPDisc2);
                 this.columnPDisc3 = new global::System.Data.DataColumn("PDisc3", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPDisc3);
+                this.columnPDiscDate = new global::System.Data.DataColumn("PDiscDate", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPDiscDate);
                 this.columnUpdBaseCost = new global::System.Data.DataColumn("UpdBaseCost", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnUpdBaseCost);
                 this.columnBaseCost = new global::System.Data.DataColumn("BaseCost", typeof(decimal), null, global::System.Data.MappingType.Element);
@@ -1462,6 +1477,7 @@ namespace AppDRO.Reports.Ventas {
                 this.columnUpdUPrice.MaxLength = 1;
                 this.columnUpdLPrice.MaxLength = 1;
                 this.columnLPriceDate.MaxLength = 10;
+                this.columnPDiscDate.MaxLength = 10;
                 this.columnUpdBaseCost.MaxLength = 1;
                 this.columnBaseCostDate.MaxLength = 10;
                 this.columnReplCostDate.MaxLength = 10;
@@ -2540,6 +2556,22 @@ namespace AppDRO.Reports.Ventas {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string PDiscDate {
+                get {
+                    try {
+                        return ((string)(this[this.tableProductsData.PDiscDateColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PDiscDate\' in table \'ProductsData\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tableProductsData.PDiscDateColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string UpdBaseCost {
                 get {
                     try {
@@ -2796,6 +2828,18 @@ namespace AppDRO.Reports.Ventas {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetPDisc3Null() {
                 this[this.tableProductsData.PDisc3Column] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsPDiscDateNull() {
+                return this.IsNull(this.tableProductsData.PDiscDateColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetPDiscDateNull() {
+                this[this.tableProductsData.PDiscDateColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

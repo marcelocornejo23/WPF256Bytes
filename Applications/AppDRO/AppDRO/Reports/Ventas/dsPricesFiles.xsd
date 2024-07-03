@@ -54,25 +54,32 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="UpdLPrice" msprop:Generator_ColumnPropNameInRow="UpdLPrice" msprop:Generator_ColumnPropNameInTable="UpdLPriceColumn" msprop:Generator_ColumnVarNameInTable="columnUpdLPrice" msprop:Generator_UserColumnName="UpdLPrice" minOccurs="0">
+              <xs:element name="UpdLPrice" msprop:Generator_UserColumnName="UpdLPrice" msprop:Generator_ColumnPropNameInTable="UpdLPriceColumn" msprop:Generator_ColumnPropNameInRow="UpdLPrice" msprop:Generator_ColumnVarNameInTable="columnUpdLPrice" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="1" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="LPrice" msprop:Generator_ColumnPropNameInRow="LPrice" msprop:Generator_ColumnPropNameInTable="LPriceColumn" msprop:Generator_ColumnVarNameInTable="columnLPrice" msprop:Generator_UserColumnName="LPrice" type="xs:decimal" minOccurs="0" />
-              <xs:element name="LPriceDate" msprop:Generator_ColumnPropNameInRow="LPriceDate" msprop:Generator_ColumnPropNameInTable="LPriceDateColumn" msprop:Generator_ColumnVarNameInTable="columnLPriceDate" msprop:Generator_UserColumnName="LPriceDate" minOccurs="0">
+              <xs:element name="LPrice" msprop:Generator_UserColumnName="LPrice" msprop:Generator_ColumnPropNameInTable="LPriceColumn" msprop:Generator_ColumnPropNameInRow="LPrice" msprop:Generator_ColumnVarNameInTable="columnLPrice" type="xs:decimal" minOccurs="0" />
+              <xs:element name="LPriceDate" msprop:Generator_UserColumnName="LPriceDate" msprop:Generator_ColumnPropNameInTable="LPriceDateColumn" msprop:Generator_ColumnPropNameInRow="LPriceDate" msprop:Generator_ColumnVarNameInTable="columnLPriceDate" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="10" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PDisc1" msprop:Generator_UserColumnName="PDisc1" msprop:Generator_ColumnPropNameInTable="PDisc1Column" msprop:Generator_ColumnPropNameInRow="PDisc1" msprop:Generator_ColumnVarNameInTable="columnPDisc1" type="xs:decimal" minOccurs="0" />
-              <xs:element name="PDisc2" msprop:Generator_UserColumnName="PDisc2" msprop:Generator_ColumnPropNameInTable="PDisc2Column" msprop:Generator_ColumnPropNameInRow="PDisc2" msprop:Generator_ColumnVarNameInTable="columnPDisc2" type="xs:decimal" minOccurs="0" />
-              <xs:element name="PDisc3" msprop:Generator_UserColumnName="PDisc3" msprop:Generator_ColumnPropNameInTable="PDisc3Column" msprop:Generator_ColumnPropNameInRow="PDisc3" msprop:Generator_ColumnVarNameInTable="columnPDisc3" type="xs:decimal" minOccurs="0" />
-              <xs:element name="UpdBaseCost" msprop:Generator_ColumnPropNameInRow="UpdBaseCost" msprop:Generator_ColumnPropNameInTable="UpdBaseCostColumn" msprop:Generator_ColumnVarNameInTable="columnUpdBaseCost" msprop:Generator_UserColumnName="UpdBaseCost" minOccurs="0">
+              <xs:element name="PDisc1" msprop:Generator_ColumnPropNameInTable="PDisc1Column" msprop:Generator_ColumnPropNameInRow="PDisc1" msprop:Generator_UserColumnName="PDisc1" msprop:Generator_ColumnVarNameInTable="columnPDisc1" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PDisc2" msprop:Generator_ColumnPropNameInTable="PDisc2Column" msprop:Generator_ColumnPropNameInRow="PDisc2" msprop:Generator_UserColumnName="PDisc2" msprop:Generator_ColumnVarNameInTable="columnPDisc2" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PDisc3" msprop:Generator_ColumnPropNameInTable="PDisc3Column" msprop:Generator_ColumnPropNameInRow="PDisc3" msprop:Generator_UserColumnName="PDisc3" msprop:Generator_ColumnVarNameInTable="columnPDisc3" type="xs:decimal" minOccurs="0" />
+              <xs:element name="PDiscDate" msprop:Generator_ColumnPropNameInRow="PDiscDate" msprop:Generator_ColumnPropNameInTable="PDiscDateColumn" msprop:Generator_ColumnVarNameInTable="columnPDiscDate" msprop:Generator_UserColumnName="PDiscDate" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="UpdBaseCost" msprop:Generator_UserColumnName="UpdBaseCost" msprop:Generator_ColumnPropNameInTable="UpdBaseCostColumn" msprop:Generator_ColumnPropNameInRow="UpdBaseCost" msprop:Generator_ColumnVarNameInTable="columnUpdBaseCost" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="1" />
@@ -80,7 +87,7 @@
                 </xs:simpleType>
               </xs:element>
               <xs:element name="BaseCost" msprop:Generator_ColumnPropNameInTable="BaseCostColumn" msprop:Generator_ColumnPropNameInRow="BaseCost" msprop:Generator_UserColumnName="BaseCost" msprop:Generator_ColumnVarNameInTable="columnBaseCost" type="xs:decimal" minOccurs="0" />
-              <xs:element name="BaseCostDate" msprop:Generator_ColumnPropNameInRow="BaseCostDate" msprop:Generator_ColumnPropNameInTable="BaseCostDateColumn" msprop:Generator_ColumnVarNameInTable="columnBaseCostDate" msprop:Generator_UserColumnName="BaseCostDate" minOccurs="0">
+              <xs:element name="BaseCostDate" msprop:Generator_UserColumnName="BaseCostDate" msprop:Generator_ColumnPropNameInTable="BaseCostDateColumn" msprop:Generator_ColumnPropNameInRow="BaseCostDate" msprop:Generator_ColumnVarNameInTable="columnBaseCostDate" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="10" />
@@ -102,14 +109,14 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="ErpFec" msprop:Generator_ColumnPropNameInRow="ErpFec" msprop:Generator_ColumnPropNameInTable="ErpFecColumn" msprop:Generator_ColumnVarNameInTable="columnErpFec" msprop:Generator_UserColumnName="ErpFec" minOccurs="0">
+              <xs:element name="ErpFec" msprop:Generator_UserColumnName="ErpFec" msprop:Generator_ColumnPropNameInTable="ErpFecColumn" msprop:Generator_ColumnPropNameInRow="ErpFec" msprop:Generator_ColumnVarNameInTable="columnErpFec" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="10" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="UpdUnits" msprop:Generator_ColumnPropNameInRow="UpdUnits" msprop:Generator_ColumnPropNameInTable="UpdUnitsColumn" msprop:Generator_ColumnVarNameInTable="columnUpdUnits" msprop:Generator_UserColumnName="UpdUnits" minOccurs="0">
+              <xs:element name="UpdUnits" msprop:Generator_UserColumnName="UpdUnits" msprop:Generator_ColumnPropNameInTable="UpdUnitsColumn" msprop:Generator_ColumnPropNameInRow="UpdUnits" msprop:Generator_ColumnVarNameInTable="columnUpdUnits" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="1" />
