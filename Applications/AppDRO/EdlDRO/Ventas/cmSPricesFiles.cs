@@ -594,7 +594,7 @@ namespace EdlDRO.Ventas
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Units", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "UnitPrice", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "BaseCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 7, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Disc1", MaxLength = 10, DecimalPrecision = 7, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Disc2", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Price", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
@@ -637,7 +637,7 @@ namespace EdlDRO.Ventas
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc2", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PDisc3", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "BaseCost", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 6, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PAdjPrec", MaxLength = 7, DecimalPrecision = 2, Format = "Z" });
         }
     }
     #endregion
