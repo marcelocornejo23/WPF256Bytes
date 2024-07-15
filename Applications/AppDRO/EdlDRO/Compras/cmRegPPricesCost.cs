@@ -635,7 +635,26 @@ namespace EdlDRO.Compras
     #region cmRegPricesCost
     public class cmRegPricesCost : rgPricesCost
     {
+        public cmRegPricesCost()
+        {
+            Products.CollectionChanged += Products_CollectionChanged;
+        }
+
         public Edl256.FullObservableCollection<dgPricesCostProduct> Products = new Edl256.FullObservableCollection<dgPricesCostProduct>();
+
+        #region Products_CollectionChanged
+        private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyReg");
+        }
+        public int SumQtyReg
+        {
+            get
+            {
+                return Products.Count();
+            }
+        }
+        #endregion
 
         #region ResetList
         public override void ResetList()

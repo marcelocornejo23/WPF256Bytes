@@ -88,48 +88,57 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            UpdateCost = false;
-            BrlDRO.Compras.brRegPricesCost oBrl = new BrlDRO.Compras.brRegPricesCost();
-            try
+            if (objReg.LaboratoryID == 0 & objReg.DrugID == 0 & objReg.PTypeID == 0 & objReg.HTypeID == 0
+                & objReg.GroupID==0 & objReg.CostDesc==0 & objReg.ClipStock==0 & objReg.UCostCli==0
+                & objReg.InPriceList==0 & objReg.RelErpCli==0 & objReg.UpdReplCost==0 & objReg.UpdReplCosN==0)
             {
-                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
-                if (objReg.Products.Count == 0)
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
-                else
-                {
-                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-                    if (chw != null)
-                    {
-                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                        ucr.btnEnabled(true, true);
-                    }
-                    LaboratoryID.IsEnabled = false;
-                    DrugID.IsEnabled = false;
-                    PTypeID.IsEnabled = false;
-                    HTypeID.IsEnabled = false;
-                    GroupID.IsEnabled = false;
-                    CostDesc.IsEnabled = false;
-                    Active.IsEnabled = false;
-                    Enabled.IsEnabled = false;
-                    UCostCli.IsEnabled = false;
-                    ClipStock.IsEnabled = false;
-                    RelErpCli.IsEnabled = false;
-                    UpdUPrice.IsEnabled = false;
-                    UpdLPrice.IsEnabled = false;
-                    UpdBaseCost.IsEnabled = false;
-                    UpdReplCost.IsEnabled = false;
-                    UpdReplCosN.IsEnabled = false;
-                    InPriceList.IsEnabled = false;
-                    btnSearch.IsEnabled = false;
-                    dtgParent.IsEnabled = true;
-                    dtgParent.SelectedIndex = 0;
-                    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
-                    if (FirstCell != null) FirstCell.Focus();
-                }
+                Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
             }
-            catch (Exception exCmd)
+            else
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                UpdateCost = false;
+                BrlDRO.Compras.brRegPricesCost oBrl = new BrlDRO.Compras.brRegPricesCost();
+                try
+                {
+                    oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+                    if (objReg.Products.Count == 0)
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
+                    else
+                    {
+                        Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                        if (chw != null)
+                        {
+                            Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                            ucr.btnEnabled(true, true);
+                        }
+                        LaboratoryID.IsEnabled = false;
+                        DrugID.IsEnabled = false;
+                        PTypeID.IsEnabled = false;
+                        HTypeID.IsEnabled = false;
+                        GroupID.IsEnabled = false;
+                        CostDesc.IsEnabled = false;
+                        Active.IsEnabled = false;
+                        Enabled.IsEnabled = false;
+                        UCostCli.IsEnabled = false;
+                        ClipStock.IsEnabled = false;
+                        RelErpCli.IsEnabled = false;
+                        UpdUPrice.IsEnabled = false;
+                        UpdLPrice.IsEnabled = false;
+                        UpdBaseCost.IsEnabled = false;
+                        UpdReplCost.IsEnabled = false;
+                        UpdReplCosN.IsEnabled = false;
+                        InPriceList.IsEnabled = false;
+                        btnSearch.IsEnabled = false;
+                        dtgParent.IsEnabled = true;
+                        dtgParent.SelectedIndex = 0;
+                        DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
+                        if (FirstCell != null) FirstCell.Focus();
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion
