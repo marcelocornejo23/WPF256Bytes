@@ -190,7 +190,7 @@ Begin
 					(Select i.ProductID
 						From Inserted i
 						Left Outer Join Deleted d On i.ProductID=d.ProductID
-						Where i.UpdReplCost=1 and i.UpdUPrice=0 and
+						Where i.UpdReplCost=1 and
 							(i.UPrice<>d.UPrice or i.BaseCost<>d.BaseCost)) z
 					Where y.ProductID=z.ProductID
 			End
@@ -203,5 +203,3 @@ Begin
 	End Catch
 End
 GO
-
-
