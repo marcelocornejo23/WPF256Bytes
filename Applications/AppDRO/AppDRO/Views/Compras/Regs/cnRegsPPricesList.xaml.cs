@@ -33,6 +33,7 @@ namespace AppDRO
         private bool ApplyDt1Lab = false;
         private bool ApplyDt2Lab = false;
         private bool ApplyDt3Lab = false;
+        private bool ApplyNoCtrl = false;   
         private bool UpdData;
         public cnRegsPPricesList()
         {
@@ -79,6 +80,7 @@ namespace AppDRO
                 btnApplyDt1.IsEnabled = false;
                 btnApplyDt2.IsEnabled = false;
                 btnApplyDt3.IsEnabled = false;
+                btnNControl.IsEnabled = false;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
                 ApplyDtoLab = false;
@@ -86,6 +88,7 @@ namespace AppDRO
                 ApplyDt1Lab = false;
                 ApplyDt2Lab = false;
                 ApplyDt3Lab = false;
+                ApplyNoCtrl = false;
             }
             catch (Exception exCmd)
             {
@@ -168,6 +171,20 @@ namespace AppDRO
         }
         #endregion
 
+        #region btnNControl
+        private void btnNControl_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VARIACION DE COSTOS", !ApplyNoCtrl ? "DESEA QUITAR EL CONTROL" : "DESEA APLICAR EL CONTROL") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
+                {
+                    item.NoControlar = !ApplyNoCtrl ? true : false;
+                }
+                ApplyNoCtrl = !ApplyNoCtrl;
+            }
+        }
+        #endregion
+
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
@@ -206,6 +223,7 @@ namespace AppDRO
                     btnApplyDt1.IsEnabled = true;
                     btnApplyDt2.IsEnabled = true;
                     btnApplyDt3.IsEnabled = true;
+                    btnNControl.IsEnabled = true;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     if (objReg.Products.Count > 0)
@@ -242,8 +260,15 @@ namespace AppDRO
             { RetVal = "NO SE SELECCIONO NINGUN PRODUCTO"; }
             if (string.IsNullOrEmpty(RetVal))
             {
-                if (objReg.Products.Where(x => x.UpdData & x.LDisc1 > 0).Count() == 0)
+                int NoUpdData = objReg.Products.Where(x => !x.UpdData).Count();
+                if (NoUpdData > 0)
+                    RetVal = "*" + (NoUpdData == 1 ? "HAY UN PRODUCTO QUE NO SE ACTUALIZARA" :
+                        "NO SE ACTUALIZARAN " + NoUpdData.ToString().Trim() + " PRODUCTOS");
+                if (string.IsNullOrEmpty(RetVal))
+                {
+                    if (objReg.Products.Where(x => x.UpdData & x.LDisc1 > 0).Count() == 0)
                     RetVal = "*NO SE APLICARON LOS DESCUENTOS";
+                }
             }
             return RetVal;
         }
@@ -324,7 +349,6 @@ namespace AppDRO
                 if (IndexCol == 20)
                 {
                     UpdData = !UpdData;
-                    //foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products.Where(x => x.UCostCli))
                     foreach (EdlDRO.Compras.dgPricesListProduct item in objReg.Products)
                     {
                         item.UpdData = !item.UpdPPrice & !item.UpdReplCost ? false : UpdData;

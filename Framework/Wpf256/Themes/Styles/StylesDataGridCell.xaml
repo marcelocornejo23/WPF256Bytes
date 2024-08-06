@@ -216,6 +216,11 @@
                 <Setter Property="Background" Value="DarkBlue" />
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>
+            <!--cumplido-->
+            <DataTrigger Binding="{Binding Flag}" Value="X">
+                <Setter Property="Background" Value="Black" />
+                <Setter Property="Foreground" Value="Black"/>
+            </DataTrigger>            
             <!--normal-->
             <DataTrigger Binding="{Binding Flag}" Value=" ">
                 <Setter Property="Background" Value="White"/>

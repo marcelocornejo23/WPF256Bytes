@@ -27,6 +27,10 @@
             Key="Laboratorio:" cntTabOrder="8" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
+            Key="Estado:" Visibility="Collapsed" 
+            valWidth="20" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -139,22 +143,29 @@
             <cc:ccLblTextBox Grid.Column="2" x:Name="PerVarPrice" 
                 Key="% Variacion:" lblWidth="60" 
                 valBinding="True" valWidth="40"
-                cntMargin="95,0,0,0" 
+                cntMargin="45,0,0,0" 
                 cntIsEnabled="False" txtMaxLength="4"
                 txtStringFormatEnabled="0;0;#"
                 txtStringFormatDisabled="0;0;#"
                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             <cc:ccLblTextBox Grid.Column="2" x:Name="DayVarPrice" 
-                Key="(Dias):" lblWidth="40" cntMargin="210,0,0,0"
+                Key="(Dias):" lblWidth="40" cntMargin="160,0,0,0"
                 valBinding="True" valWidth="30" 
                 cntIsEnabled="False" txtMaxLength="3"
                 txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             <cc:ccLblCheckBox Grid.Column="2" x:Name="PrecioPub" 
                 Key="Act.Precio Publico:" lblWidth="100"
-                valBinding="True" cntMargin="290,0,0,0"
+                valBinding="True" cntMargin="240,0,0,0"
                 cntIsReadOnly="True" cntIsEnabled="False"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
+
+            <cc:ccButton Grid.Column="2" x:Name="btnNControl"  
+                Content="CTRL" Height="22"
+                Width="40" Margin="375,0,0,0"  
+                Click="btnNControl_Click"          
+                ToolTip="CONTROL DE VARIACION DE COSTOS"
+                Style="{DynamicResource ButtonStyle}"/>
         </Grid>
 
         <Grid Grid.Row="4" Margin="5,5,5,5">

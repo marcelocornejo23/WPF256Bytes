@@ -180,6 +180,20 @@ Begin
 						Where i.PDisc1<>d.PDisc1 or i.PDisc2<>d.PDisc2 or i.PDisc3<>d.PDisc3) z
 					Where y.ProductID=z.ProductID
 			End
+
+		If Update(UPrice) or Update(BaseCost)
+			Begin
+				Update [pro].[Products]
+					Set PAdjPrec=case when y.BaseCost=0 then 0 else
+							(100 * y.UPrice / y.BaseCost) - 100 end
+					From [pro].[Products] y,
+					(Select i.ProductID
+						From Inserted i
+						Left Outer Join Deleted d On i.ProductID=d.ProductID
+						Where i.UpdReplCost=1 and i.UpdUPrice=0 and
+							(i.UPrice<>d.UPrice or i.BaseCost<>d.BaseCost)) z
+					Where y.ProductID=z.ProductID
+			End
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

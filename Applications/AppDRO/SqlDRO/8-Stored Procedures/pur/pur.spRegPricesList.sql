@@ -61,7 +61,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspUpdPricesListCtrl]
+Create or Alter Procedure [pur].[uspUpdPricesListCtrl]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathProducts varchar(100),
@@ -77,11 +77,13 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocID int,@PrecioPub bit
+			Select @DocID=DocID,@PrecioPub=PrecioPub
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int,PrecioPub bit)
 			Update [pur].[LabPricesList]
 				Set StdID='X'
-				Where DocID=(Select DocID 
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int))
+				Where DocID=@DocID
 			Update [pro].[Products]
 				Set UPriceUpdID=3,
 					PPrice=z.LPriceBase,PPriceDate=z.DocDate
@@ -107,13 +109,14 @@ Begin
 					ReplCostUser=@UserLog,ReplCostDate=z.DocDate,
 					LPrice=z.LPriceBase,LPriceDate=z.DocDate,
 					CostCtrlUser=@UserLog,CostCtrlDate=getdate(),
-					PAdjPrec=case when y.UpdUrice=0 then y.PAdjPrec else z.PAdjPrec end,
-					UpdReplCost=1,UCostCli=1
+					PAdjPrec=case when y.UpdUPrice=0 then y.PAdjPrec else z.PAdjPrec end,
+					UpdReplCost=1,UCostCli=1,
+					UpdLPrice=case when @PrecioPub=0 then 0 else UpdLPrice end
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,LPriceBase=x.LPriceBase,
 					LReplCost=x.LReplCost,LDisc1=x.LDisc1,
 					LDisc2=x.LDisc2,LDisc3=x.LDisc3,
-					DocDate=x.DocDate,
+					DocDate=x.DocDate,PAdjPrec=x.PAdjPrec,
 					UpdReplCost=x.UpdReplCost,UpdData=x.UpdData
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,LPriceBase money,
@@ -140,3 +143,4 @@ Begin
 End
 Return @Flag
 GO
+

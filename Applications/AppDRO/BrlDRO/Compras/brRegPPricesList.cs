@@ -54,7 +54,7 @@ namespace BrlDRO.Compras
                     oEntity.DayVarPrice = Bdl256.fnHelper.ConvertToInt32(dr["DayVarPrice"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.LaboratoryName).ThenBy(x => x.DocDate));
+                oCollection.AddRange(oEntities.OrderBy(x => x.LaboratoryName).ThenByDescending(x => x.DocDate));
             }
             catch (Exception ex)
             {

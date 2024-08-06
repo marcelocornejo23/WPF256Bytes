@@ -141,7 +141,7 @@ namespace AppDRO
                     if (!String.IsNullOrEmpty(Gln))
                     {
                         List<SntDRO.agente> Agentes = oBrl.GetAnmatAgentes(Gln, Cuit, Wpf256.bcApplication._UserLog);
-                        if (Agentes.Count == 1)
+                        if (Agentes.Count >= 1)
                         {
                             LocalidadID = Edl256.Helper.ConvertToInt32(Agentes[0].id_localidad);
                             ProvinciaID = Edl256.Helper.ConvertToInt32(Agentes[0].id_provincia);
@@ -149,7 +149,7 @@ namespace AppDRO
                         }
                         List<SntDRO.agente> Agents = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(Gln, Cuit, Descripcion,
                             ATypeID, ProvinciaID, LocalidadID, Wpf256.bcApplication._UserLog);
-                        if (Agents.Count == 1)
+                        if (Agents.Count >= 1)
                         {
                             objDat.SNTDateAlta = Edl256.Helper.ConvertToDateTime(Agents[0].fechaalta);
                             objDat.SNTDateModi = Edl256.Helper.ConvertToDateTime(Agents[0].fechamodi);
@@ -179,7 +179,7 @@ namespace AppDRO
                         if (objDat.SNTDateBaja < DateTime.Now)
                             MsgVig = "EL GLN SE ENCUENTRA DADO DE BAJA DESDE EL " + Edl256.Helper.DateToDD_MM_YY(objDat.SNTDateBaja);
                         else
-                            MsgVig = "EL GLN SERA DADO DE BAJA EL " + Edl256.Helper.DateToDD_MM_YY(objDat.SNTDateBaja);
+                            MsgVig = "EL GLN AUN SE ENCUENTRA VIGENTE PERO SERA DADO DE BAJA EL " + Edl256.Helper.DateToDD_MM_YY(objDat.SNTDateBaja);
                     }
                     Wpf256.CustomControls.TaskDialog.Show("SE HAN ACTUALIZADO LOS DATOS DEL AGENTE", Msg + MsgVig);
                 }
