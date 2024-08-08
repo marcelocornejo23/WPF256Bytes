@@ -69,6 +69,7 @@
     <Compile Include="Compras\brPDevOrderTypes.cs" />
     <Compile Include="Compras\brPOrders.cs" />
     <Compile Include="Compras\brPLabPriceList.cs" />
+    <Compile Include="Compras\brRegPPricesCtrl.cs" />
     <Compile Include="Compras\brRegPPricesList.cs" />
     <Compile Include="Compras\brRegPPricesCost.cs" />
     <Compile Include="Compras\brRegPPricesProd.cs" />

@@ -577,6 +577,9 @@
     <Compile Include="Views\Compras\Docs\Templates\cnTempPTenderDet.xaml.cs">
       <DependentUpon>cnTempPTenderDet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Regs\cnRegsPPricesCtrl.xaml.cs">
+      <DependentUpon>cnRegsPPricesCtrl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Compras\Regs\cnRegsPPricesList.xaml.cs">
       <DependentUpon>cnRegsPPricesList.xaml</DependentUpon>
     </Compile>
@@ -1390,6 +1393,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Compras\Docs\Templates\cnTempPTenderDet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Regs\cnRegsPPricesCtrl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
