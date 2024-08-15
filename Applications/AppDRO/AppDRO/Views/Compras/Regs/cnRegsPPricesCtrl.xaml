@@ -125,7 +125,7 @@
             <erp:ccCboInclude Grid.Column="9" x:Name="UpdReplCost" 
                 Key="Controlados:" valBinding="true" 
                 valWidth="50" lblWidth="60"
-                cntMargin="0,0,5,0" 
+                cntMargin="0,0,5,0" cntIsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <erp:ccCboInclude Grid.Column="10" x:Name="UpdReplCosN" 
                 Key="No Controlados:" valBinding="true" 
@@ -185,15 +185,8 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>                    
-                    <cc:dgDatePickerColumn Header="FECHA" Width="55" SortMemberPath="ReplCostDate">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Style="{DynamicResource TextBlockReplCostDateStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgDatePickerColumn>
                     <DataGridTextColumn Binding="{Binding FlagColor1, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="A" IsReadOnly="True" 
+                        Header="" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagColor1Style}">
                         <DataGridTextColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
@@ -211,6 +204,35 @@
                             </Style>
                         </DataGridTextColumn.HeaderStyle>                        
                     </DataGridTextColumn>
+                    <cc:dgTemplateColumn Header="PRECIO PUBLICO" Width="80" SortMemberPath="PPrice">
+                        <cc:dgTemplateColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRECIO PUBLICO"/>
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </cc:dgTemplateColumn.HeaderStyle>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding LPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxDecimal Text="{Binding Path=LPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>                    
                     <cc:dgTemplateColumn Header="PRECIO LISTA" Width="80" SortMemberPath="LPrice">
                         <cc:dgTemplateColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
@@ -307,51 +329,39 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False" CanUserSort="False"
-                     Binding="{Binding UpdateCost, UpdateSourceTrigger=PropertyChanged}">
-                        <DataGridCheckBoxColumn.HeaderStyle>
-                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
-                                <Setter Property="ContentTemplate">
-                                    <Setter.Value>
-                                        <DataTemplate>
-                                            <ContentControl Content="{Binding}">
-                                                <ToolTipService.ToolTip>
-                                                    <ToolTip Content="ACTUALIZA COSTO EN SISTEMA CLIPPER" />
-                                                </ToolTipService.ToolTip>
-                                            </ContentControl>
-                                        </DataTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </DataGridCheckBoxColumn.HeaderStyle>
-                        <DataGridCheckBoxColumn.CellStyle>
-                            <Style>
-                                <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                                <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
-                            </Style>
-                        </DataGridCheckBoxColumn.CellStyle>
-                    </DataGridCheckBoxColumn>
-                    <DataGridTextColumn Binding="{Binding FlagColor2, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="B" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagColor2Style}"/>
+                    </cc:dgTemplateColumn>  
                     <cc:dgTemplateColumn Header="COSTO BASE" Width="80" IsReadOnly="True" SortMemberPath="BaseCost">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding BaseCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="COSTO X UNID" Width="80" IsReadOnly="True" SortMemberPath="BaseCostUnit">
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="UTIL" Width="40" SortMemberPath="PAdjPrec">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding BaseCostUnit, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                <TextBlock Text="{Binding PAdjPrec, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxDecimal Text="{Binding Path=PAdjPrec, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True" SortMemberPath="BaseCost">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding UPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding FlagColor3, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="C" IsReadOnly="True" 
-                        CellStyle="{StaticResource DataGridFlagColor3Style}"/>
+
+
+                    <DataGridTextColumn Binding="{Binding CtrlNote}" 
+                        Header="OBSERVACIONES DE CONTROL" Width="350" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
 
                     <DataGridTextColumn Binding="{Binding ProdClipID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  

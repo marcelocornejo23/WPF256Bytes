@@ -132,60 +132,67 @@ namespace AppDRO
                             pgbProcess.Update(10);
                             oBrl.GetLabPricesListExcel(objDoc.Products, ucFile.Text.ToString(),
                                 LListID.oEntity.Cols.Where(x => x.ColNro != 0).ToList());
-                            List<EdlDRO.Compras.enLabPricesListLab> oLabPricesListLab = objDoc.Products.Select(x => new EdlDRO.Compras.enLabPricesListLab
+                            if (objDoc.Products.Count == 0)
                             {
-                                LaboratoryID = objDoc.LaboratoryID,
-                                Item = x.Item,
-                                LabCode = x.LabCode,
-                                DisCode = x.DisCode,
-                                AlfaBetaID = x.AlfaBetaID,
-                                LabProduct = x.LabProduct,
-                                LabDetail = x.LabDetail,
-                                BarCode = x.BarCode,
-                                Troquel = x.Troquel,
-                                Gtin = x.Gtin,
-                                Certificate = x.Certificate,
-                                DatAdic = x.DatAdic
-                            }).ToList();
-                            #endregion
-
-                            //Wpf256.CustomControls.AutoMsgBox.Show("RELACIONANDO PRODUCTOS CON LA BASE DE DATOS", "", 3000);
-
-                            #region Identificar Productos
-                            pgbProcess.Update(20);
-                            List<EdlDRO.Compras.enLabPricesListProd> oLabPricesListProd = oBrl.GetLabPricesListPFile(objDoc.PListID, oLabPricesListLab);
-                            for (int y = 0; y < oLabPricesListProd.Count; y++)
+                                Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE REVISAR LA PLANILLA EXCEL","NO SE OBTUVO NINGUN REGISTRO");
+                            }
+                            else
                             {
-                                for (int z = 0; z < objDoc.Products.Count; z++)
+                                List<EdlDRO.Compras.enLabPricesListLab> oLabPricesListLab = objDoc.Products.Select(x => new EdlDRO.Compras.enLabPricesListLab
                                 {
-                                    if (oLabPricesListProd[y].Item == objDoc.Products[z].Item)
+                                    LaboratoryID = objDoc.LaboratoryID,
+                                    Item = x.Item,
+                                    LabCode = x.LabCode,
+                                    DisCode = x.DisCode,
+                                    AlfaBetaID = x.AlfaBetaID,
+                                    LabProduct = x.LabProduct,
+                                    LabDetail = x.LabDetail,
+                                    BarCode = x.BarCode,
+                                    Troquel = x.Troquel,
+                                    Gtin = x.Gtin,
+                                    Certificate = x.Certificate,
+                                    DatAdic = x.DatAdic
+                                }).ToList();
+                                #endregion
+
+                                //Wpf256.CustomControls.AutoMsgBox.Show("RELACIONANDO PRODUCTOS CON LA BASE DE DATOS", "", 3000);
+
+                                #region Identificar Productos
+                                pgbProcess.Update(20);
+                                List<EdlDRO.Compras.enLabPricesListProd> oLabPricesListProd = oBrl.GetLabPricesListPFile(objDoc.PListID, oLabPricesListLab);
+                                for (int y = 0; y < oLabPricesListProd.Count; y++)
+                                {
+                                    for (int z = 0; z < objDoc.Products.Count; z++)
                                     {
-                                        objDoc.Products[z].LabProdID = oLabPricesListProd[y].ProductID;
-                                        objDoc.Products[z].ProductID = oLabPricesListProd[y].ProductID;
-                                        objDoc.Products[z].ProductName = oLabPricesListProd[y].ProductName;
-                                        objDoc.Products[z].Detail = oLabPricesListProd[y].Detail;
-                                        objDoc.Products[z].Units = oLabPricesListProd[y].Units;
-                                        objDoc.Products[z].PPriceLis = oLabPricesListProd[y].PriceLis;
-                                        objDoc.Products[z].PDisc1 = oLabPricesListProd[y].Disc1;
-                                        objDoc.Products[z].PDisc2 = oLabPricesListProd[y].Disc2;
-                                        objDoc.Products[z].PDisc3 = oLabPricesListProd[y].Disc3;
-                                        objDoc.Products[z].PDisc4 = oLabPricesListProd[y].Disc4;
-                                        objDoc.Products[z].PQtyIng = oLabPricesListProd[y].QtyIng;
-                                        objDoc.Products[z].PQtyPay = oLabPricesListProd[y].QtyPay;
-                                        objDoc.Products[z].PPriceFix = oLabPricesListProd[y].PriceFix;
-                                        break;
+                                        if (oLabPricesListProd[y].Item == objDoc.Products[z].Item)
+                                        {
+                                            objDoc.Products[z].LabProdID = oLabPricesListProd[y].ProductID;
+                                            objDoc.Products[z].ProductID = oLabPricesListProd[y].ProductID;
+                                            objDoc.Products[z].ProductName = oLabPricesListProd[y].ProductName;
+                                            objDoc.Products[z].Detail = oLabPricesListProd[y].Detail;
+                                            objDoc.Products[z].Units = oLabPricesListProd[y].Units;
+                                            objDoc.Products[z].PPriceLis = oLabPricesListProd[y].PriceLis;
+                                            objDoc.Products[z].PDisc1 = oLabPricesListProd[y].Disc1;
+                                            objDoc.Products[z].PDisc2 = oLabPricesListProd[y].Disc2;
+                                            objDoc.Products[z].PDisc3 = oLabPricesListProd[y].Disc3;
+                                            objDoc.Products[z].PDisc4 = oLabPricesListProd[y].Disc4;
+                                            objDoc.Products[z].PQtyIng = oLabPricesListProd[y].QtyIng;
+                                            objDoc.Products[z].PQtyPay = oLabPricesListProd[y].QtyPay;
+                                            objDoc.Products[z].PPriceFix = oLabPricesListProd[y].PriceFix;
+                                            break;
+                                        }
                                     }
                                 }
-                            }
-                            objDoc.UpdPriceLis();
-                            pgbProcess.Update(30);
-                            #endregion
+                                objDoc.UpdPriceLis();
+                                pgbProcess.Update(30);
+                                #endregion
 
-                            #region Note
-                            //LO ANULE EL 25/03/24////
-                            //oBrl.GetLabPricesListPNote(objDoc.LaboratoryID, objDoc.LListID, objDoc.Products, Wpf256.bcApplication._UserLog);
-                            /////////////////////////
-                            #endregion
+                                #region Note
+                                //LO ANULE EL 25/03/24////
+                                //oBrl.GetLabPricesListPNote(objDoc.LaboratoryID, objDoc.LListID, objDoc.Products, Wpf256.bcApplication._UserLog);
+                                /////////////////////////
+                                #endregion
+                            }
                         }
                     }
                     catch (Exception exCmd)

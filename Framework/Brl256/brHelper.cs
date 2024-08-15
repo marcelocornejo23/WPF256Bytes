@@ -120,7 +120,7 @@ namespace Brl256
                             break;
                         case "System.Decimal":
                             if ((decimal)item.GetValue(obj) != 0)
-                                Value = item.Name + "=" + item.GetValue(obj).ToString().Trim();
+                                Value = item.Name + "=" + item.GetValue(obj).ToString().Replace(",",".").Trim();
                             break;
                         case "System.DateTime":
                             if ((DateTime)item.GetValue(obj) > new DateTime(2001, 01, 01))

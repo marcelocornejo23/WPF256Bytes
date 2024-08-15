@@ -33,6 +33,7 @@ namespace AppDRO
             def.Active = 1;
             def.Enabled = 1;
             def.DiscDrog = (decimal)31.03;
+            def.UpdReplCost = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -64,11 +65,11 @@ namespace AppDRO
                 HTypeID.IsEnabled = true;
                 GroupID.IsEnabled = true;
                 CostDesc.IsEnabled = true;
-                Active.IsEnabled = true;    
-                Enabled.IsEnabled = true;   
+                Active.IsEnabled = true;
+                Enabled.IsEnabled = true;
                 UCostCli.IsEnabled = true;
                 ClipStock.IsEnabled = true;
-                RelErpCli.IsEnabled = true; 
+                RelErpCli.IsEnabled = true;
                 UpdUPrice.IsEnabled = true;
                 UpdLPrice.IsEnabled = true;
                 UpdBaseCost.IsEnabled = true;
@@ -88,57 +89,48 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (objReg.LaboratoryID == 0 & objReg.DrugID == 0 & objReg.PTypeID == 0 & objReg.HTypeID == 0
-                & objReg.GroupID==0 & objReg.CostDesc==0 & objReg.ClipStock==0 & objReg.UCostCli==0
-                & objReg.InPriceList==0 & objReg.RelErpCli==0 & objReg.UpdReplCost==0 & objReg.UpdReplCosN==0)
+            UpdateCost = false;
+            BrlDRO.Compras.brRegPricesCtrl oBrl = new BrlDRO.Compras.brRegPricesCtrl();
+            try
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
-            }
-            else
-            {
-                UpdateCost = false;
-                BrlDRO.Compras.brRegPricesCtrl oBrl = new BrlDRO.Compras.brRegPricesCtrl();
-                try
+                oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+                if (objReg.Products.Count == 0)
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
+                else
                 {
-                    oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
-                    if (objReg.Products.Count == 0)
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
-                    else
+                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                    if (chw != null)
                     {
-                        Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-                        if (chw != null)
-                        {
-                            Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                            ucr.btnEnabled(true, true);
-                        }
-                        LaboratoryID.IsEnabled = false;
-                        DrugID.IsEnabled = false;
-                        PTypeID.IsEnabled = false;
-                        HTypeID.IsEnabled = false;
-                        GroupID.IsEnabled = false;
-                        CostDesc.IsEnabled = false;
-                        Active.IsEnabled = false;
-                        Enabled.IsEnabled = false;
-                        UCostCli.IsEnabled = false;
-                        ClipStock.IsEnabled = false;
-                        RelErpCli.IsEnabled = false;
-                        UpdUPrice.IsEnabled = false;
-                        UpdLPrice.IsEnabled = false;
-                        UpdBaseCost.IsEnabled = false;
-                        UpdReplCost.IsEnabled = false;
-                        UpdReplCosN.IsEnabled = false;
-                        InPriceList.IsEnabled = false;
-                        btnSearch.IsEnabled = false;
-                        dtgParent.IsEnabled = true;
-                        dtgParent.SelectedIndex = 0;
-                        DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
-                        if (FirstCell != null) FirstCell.Focus();
+                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                        ucr.btnEnabled(true, true);
                     }
+                    LaboratoryID.IsEnabled = false;
+                    DrugID.IsEnabled = false;
+                    PTypeID.IsEnabled = false;
+                    HTypeID.IsEnabled = false;
+                    GroupID.IsEnabled = false;
+                    CostDesc.IsEnabled = false;
+                    Active.IsEnabled = false;
+                    Enabled.IsEnabled = false;
+                    UCostCli.IsEnabled = false;
+                    ClipStock.IsEnabled = false;
+                    RelErpCli.IsEnabled = false;
+                    UpdUPrice.IsEnabled = false;
+                    UpdLPrice.IsEnabled = false;
+                    UpdBaseCost.IsEnabled = false;
+                    UpdReplCost.IsEnabled = false;
+                    UpdReplCosN.IsEnabled = false;
+                    InPriceList.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                    dtgParent.IsEnabled = true;
+                    dtgParent.SelectedIndex = 0;
+                    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
+                    if (FirstCell != null) FirstCell.Focus();
                 }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion
@@ -147,18 +139,18 @@ namespace AppDRO
         public override string Process()
         {
             string RetVal = "";
-            try
-            {
-                pgbBegin(10);
-                pgbUpdate(5);
-                BrlDRO.Compras.brRegPricesCtrl oBrl = new BrlDRO.Compras.brRegPricesCtrl();
-                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
-                pgbEnd();
-            }
-            catch (Exception exCmd)
-            {
-                throw (exCmd);
-            }
+            //try
+            //{
+            //    pgbBegin(10);
+            //    pgbUpdate(5);
+            //    BrlDRO.Compras.brRegPricesCtrl oBrl = new BrlDRO.Compras.brRegPricesCtrl();
+            //    RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
+            //    pgbEnd();
+            //}
+            //catch (Exception exCmd)
+            //{
+            //    throw (exCmd);
+            //}
             return RetVal;
         }
         #endregion
@@ -190,7 +182,7 @@ namespace AppDRO
                 if (IndexCol == 12)
                 {
                     UpdateCost = !UpdateCost;
-                    foreach  (EdlDRO.Compras.dgPricesCtrlProduct item in objReg.Products)
+                    foreach (EdlDRO.Compras.dgPricesCtrlProduct item in objReg.Products)
                     {
                         item.UpdateCost = !item.Active ? false : UpdateCost;
                         objReg.UpdateCost(item, App._UserLog);
@@ -200,7 +192,7 @@ namespace AppDRO
                 {
                     foreach (EdlDRO.Compras.dgPricesCtrlProduct item in objReg.Products)
                     {
-                        switch(IndexCol)
+                        switch (IndexCol)
                         {
                             case 24:
                                 item.Active = Enabled;

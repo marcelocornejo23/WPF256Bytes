@@ -153,6 +153,7 @@ namespace EdlDRO.Compras
         private string _replcostuser;
         private decimal _replcostedit;
         private int _replcostupdid;
+        private decimal _pprice;
         private decimal _uprice;
         private decimal _lprice;
         private decimal _basecostprev;
@@ -179,6 +180,7 @@ namespace EdlDRO.Compras
         private bool _updatecost;
         private bool _controlled;
         private bool _inpricelist;
+        private string _ctrlnote;
         #endregion
 
         #region Properties
@@ -195,6 +197,11 @@ namespace EdlDRO.Compras
         public override void UpdateProductID()
         {
             RaisePropertyChanged("UniqueID");
+        }
+        public decimal PPrice
+        {
+            get { return _pprice; }
+            set { _pprice = value; RaisePropertyChanged("PPrice"); }
         }
         public decimal UPrice
         {
@@ -488,6 +495,11 @@ namespace EdlDRO.Compras
             get { return _inpricelist; }
             set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
         }
+        public string CtrlNote
+        {
+            get { return _ctrlnote; }
+            set { _ctrlnote = value; RaisePropertyChanged("CtrlNote"); }
+        }
         #endregion
 
         #region Flag
@@ -529,20 +541,6 @@ namespace EdlDRO.Compras
                     }
                 }
                 return retval;
-            }
-        }
-        public string FlagColor2
-        {
-            get
-            {
-                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 0) != Math.Round(ReplCost, 0) & UCostCli ? "yellow" : "");
-            }
-        }
-        public string FlagColor3
-        {
-            get
-            {
-                return UCostCli ? "green" : "";
             }
         }
         #endregion

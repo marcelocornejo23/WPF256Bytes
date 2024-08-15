@@ -17,7 +17,7 @@ Begin
 		Select a.ProductID,a.Active,a.Enabled,a.Units,a.AlfaBetaID,
 			a.Serialized,a.Labelled,a.SntInf,a.CTempID,a.CTypeID,
 			a.HTypeID,a.DrugID,a.DosageID,a.Power,a.MUnitID,a.PriceUnq,
-			ProductName=a.Name,Detail=a.detail,
+			ProductName=a.Name,Detail=a.detail,a.pprice,
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
 			a.Discontinued,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
@@ -38,7 +38,21 @@ Begin
 			ProdClipID=isnull(y.COD,0),ProdClipName=isnull(y.NOM,''),
 			ClipUnits=isnull(y.UNI,0),ClipCost=isnull(y.COC,0),
 			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
-				-isnull(y.REV,0)-isnull(y.DEC,0)
+				-isnull(y.REV,0)-isnull(y.DEC,0),
+			CtrlNote=case when UpdReplCost=0 then '' else case 
+				when a.PPrice>0 and a.AlfaBetaID=0 then 'PRECIO PUBLICO SIN CODIGO DE ALFABETA'
+				when a.HTypeID=1 and a.UpdUPrice=0 then 'ETICO GENERAL SIN MARCA DE PRECIO PUBLICO'
+				when a.PAdjPrec<0 then 'UTILIDAD NEGATIVA' 
+				when a.BaseCost=0 then 'COSTO BASE IGUAL A CERO'
+				when a.UpdBaseCost=1 and (a.UpdBaseCost=1 and round(convert(decimal(15,2),a.LPrice-round(a.LPrice*a.PDisc1/100,2)-
+					round((a.LPrice-round(a.LPrice*a.PDisc1/100,2))*a.PDisc2/100,2)-
+					round((a.LPrice-round(a.LPrice*a.PDisc1/100,2)-
+					round((a.LPrice-round(a.LPrice*a.PDisc1/100,2))*a.PDisc2/100,2))*a.PDisc3/100,2)),0)<>ROUND(a.BaseCost,0))
+					then 'COSTO DE REPOSICION DIFERENTE AL COSTO BASE'
+				when a.PAdjPrec=0 then 'UTILIDAD IGUAL CERO' 
+				when a.UpdUPrice=1 and a.UPrice<>a.PPrice then 'PRECIO BASE DIFERENTE A PRECIO PUBLICO' 
+				when isnull(y.COD,0)=0 then 'PRODUCTO NO RELACIONADO CON CLIPPER'
+				else '' end end
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -89,6 +103,20 @@ Begin
 					and isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)-isnull(y.REV,0)-isnull(y.DEC,0)<=0 then 1 
 					else 0 end=1
 		    and case when @InPriceList=0 then 1 when @InPriceList=1 and a.InPriceList=1 then 1 when @InPriceList=2 and a.InPriceList=0 then 1 else 0 end=1
+
+
+			and a.UpdReplCost=1 and ((a.PPrice>0 and a.AlfaBetaID=0)
+				or (a.HTypeID=1 and a.UpdUPrice=0)
+				or a.PAdjPrec<0
+				or a.PAdjPrec=0 
+				or a.BaseCost=0
+				or (a.UpdBaseCost=1 and round(convert(decimal(15,2),a.LPrice-round(a.LPrice*a.PDisc1/100,2)-
+					round((a.LPrice-round(a.LPrice*a.PDisc1/100,2))*a.PDisc2/100,2)-
+					round((a.LPrice-round(a.LPrice*a.PDisc1/100,2)-
+					round((a.LPrice-round(a.LPrice*a.PDisc1/100,2))*a.PDisc2/100,2))*a.PDisc3/100,2)),0)<>ROUND(a.BaseCost,0))
+				or (a.UpdUPrice=1 and a.UPrice<>a.PPrice)
+				or isnull(y.COD,0)=0
+				)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

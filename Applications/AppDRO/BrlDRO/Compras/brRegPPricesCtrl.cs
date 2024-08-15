@@ -48,6 +48,7 @@ namespace BrlDRO.Compras
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.PPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PPrice"]);
                     oEntity.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oEntity.LPrice = Bdl256.fnHelper.ConvertToDecimal(dr["LPrice"]);
                     oEntity.UpdUPrice = Bdl256.fnHelper.ConvertToBool(dr["UpdUPrice"]);
@@ -90,9 +91,10 @@ namespace BrlDRO.Compras
                     oEntity.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
                     oEntity.DiscDrog = objReg.DiscDrog;
                     oEntity.ReplCostEdit = oEntity.ReplCost;
+                    oEntity.CtrlNote = dr["CtrlNote"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
-                objReg.Products.AddRange(oEntities.OrderBy(x => x.UpdReplCosN).ThenByDescending(x=>x.UCostCli).ThenBy(x => x.ProductName).ThenBy(x => x.Detail));
+                objReg.Products.AddRange(oEntities.OrderBy(x => x.CtrlNote).ThenBy(x => x.ProductName).ThenBy(x => x.Detail));
             }
             catch (Exception ex)
             {
