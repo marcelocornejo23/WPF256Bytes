@@ -21,9 +21,7 @@ Begin
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
 			a.Discontinued,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
-			a.BaseCost,a.UpdLPrice,a.InPriceList,
-			LPrice=case when a.UpdLPrice=1 and a.LPrice<>a.PPrice 
-				then a.PPrice else a.LPrice end,
+			a.BaseCost,a.UpdLPrice,a.InPriceList,a.LPrice,
 			LPriceDate=case when a.UpdLPrice=1 and a.LPriceDate<>a.PPriceDate 
 				then a.PPriceDate else a.LPriceDate end,
 			a.UpdUPrice,a.UpdReplCost,a.UpdReplCosN,a.UpdBaseCost,
@@ -40,6 +38,9 @@ Begin
 			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
 				-isnull(y.REV,0)-isnull(y.DEC,0),
 			CtrlNote=case when UpdReplCost=0 then '' else case 
+				when a.UPrice=0 then 'PRECIO BASE IGUAL A CERO'
+				when a.PPrice=0 and (a.UpdUPrice=1 or a.UpdLPrice=1) then 'PRECIO PUBLICO IGUAL A CERO'
+				when a.UpdLPrice=1 and a.PPrice<>a.LPrice then 'PRECIO DE LISTA DIFERENTE AL PRECIO PUBLICO'
 				when a.PPrice>0 and a.AlfaBetaID=0 then 'PRECIO PUBLICO SIN CODIGO DE ALFABETA'
 				when a.HTypeID=1 and a.UpdUPrice=0 then 'ETICO GENERAL SIN MARCA DE PRECIO PUBLICO'
 				when a.PAdjPrec<0 then 'UTILIDAD NEGATIVA' 
@@ -105,7 +106,10 @@ Begin
 		    and case when @InPriceList=0 then 1 when @InPriceList=1 and a.InPriceList=1 then 1 when @InPriceList=2 and a.InPriceList=0 then 1 else 0 end=1
 
 
-			and a.UpdReplCost=1 and ((a.PPrice>0 and a.AlfaBetaID=0)
+			and a.UpdReplCost=1 and (a.UPrice=0
+				or (a.PPrice=0 and (a.UpdUPrice=1 or a.UpdLPrice=1))
+				or (a.UpdLPrice=1 and a.PPrice<>a.LPrice)
+				or (a.PPrice>0 and a.AlfaBetaID=0)
 				or (a.HTypeID=1 and a.UpdUPrice=0)
 				or a.PAdjPrec<0
 				or a.PAdjPrec=0 
@@ -128,6 +132,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [pur].[uspUpdPricesCtrlProd]
 (
