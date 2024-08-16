@@ -152,6 +152,7 @@
                         Key="Precio Publico:" lblWidth="80"
                         cntTabOrder="2" 
                         valBinding="True"
+                        txtStringFormatDisabled="###,###,##0.00;;#" 
                         Style="{DynamicResource genPrice2DecStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="11" x:Name="PPriceDate" 
                         Key="Fecha Actualizacion:" lblWidth="120"
@@ -164,6 +165,7 @@
                         Key="Precio de Lista:" lblWidth="80"
                         cntTabOrder="2" 
                         valBinding="True"
+                        txtStringFormatDisabled="###,###,##0.00;;#" 
                         Style="{DynamicResource genPrice2DecStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="12" x:Name="LPriceDate" 
                         Key="Fecha Actualizacion:" lblWidth="120"
@@ -212,6 +214,7 @@
                 <cc:ccLblTextBox Grid.Row="15" x:Name="BaseCost" 
                         Key="Costo Base:" lblWidth="100"
                         valBinding="True" valWidth="85"
+                        txtStringFormatDisabled="###,###,##0.00;;#" 
                         Style="{DynamicResource genPrice2DecStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="15" x:Name="BaseCostUnit" 
                         valBinding="True" valWidth="85" 
@@ -244,6 +247,7 @@
                 <cc:ccLblTextBox Grid.Row="17" x:Name="UPrice" 
                         Key="Precio Base::" lblWidth="100"
                         valBinding="True" valWidth="85"
+                        txtStringFormatDisabled="###,###,##0.00;;#" 
                         Style="{DynamicResource genPrice2DecStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="17" x:Name="x_UPrice" 
                         valBinding="True" valWidth="85" 

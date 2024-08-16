@@ -853,12 +853,12 @@ namespace EdlDRO
             {
                 _lastcost = value; RaisePropertyChanged("LastCost");
                 RaisePropertyChanged("LastCostUnit");
-                if (_basecost == 0)
-                {
-                    _basecost = _lastcost;
-                    RaisePropertyChanged("BaseCost");
-                    RaisePropertyChanged("BaseCostUnit");
-                }
+                //if (_basecost == 0)
+                //{
+                //    _basecost = _lastcost;
+                //    RaisePropertyChanged("BaseCost");
+                //    RaisePropertyChanged("BaseCostUnit");
+                //}
             }
         }
         public decimal LastCostUnit
@@ -1189,10 +1189,10 @@ namespace EdlDRO
                 RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
                 RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
-                if (UpdBaseCost != null && (bool)UpdBaseCost)
-                {
-                    BaseCost = RetVal;
-                }
+                //if (UpdBaseCost != null && (bool)UpdBaseCost)
+                //{
+                //    BaseCost = RetVal;
+                //}
                 return RetVal;
             }
         }

@@ -115,33 +115,36 @@ ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Gtin]
 GO
 
 
-
---IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
---	OBJECT_ID(N'[pro].[CK_pro.Products_AlfaBetaID]') 
---	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
---	ALTER TABLE [pro].[Products] DROP CONSTRAINT [CK_pro.Products_AlfaBetaID]
---IF EXISTS (SELECT * FROM sysobjects WHERE id = 
---	object_id(N'[pro].[ufnChkProductsAlfaBetaID]') 
---    AND xtype IN (N'FN', N'IF', N'TF'))
---    DROP FUNCTION  [pro].[ufnChkProductsAlfaBetaID]
---GO
---Create Or Alter Function [pro].[ufnChkProductsAlfaBetaID]
---	(@AlfaBetaID int,@Active bit,@ProductID int)
---Returns Int
---AS
---Begin
---	Declare @RetVal Int
---	Set @RetVal=(Select Top 1 AlfaBetaID From [pro].[Products]
---		Where AlfaBetaID=@AlfaBetaID and Active=1 and ProductID<>@ProductID
---			and @Active=1)
---	If @RetVal is null Set @RetVal=99999999
---	Return (@RetVal)
---End
---GO
---Alter Table [pro].[Products]
---	With NoCheck Add Constraint [CK_pro.Products_AlfaBetaID]
---	Check ([AlfaBetaID]=0 Or [AlfaBetaID]<>[pro].[ufnChkProductsAlfaBetaID]([AlfaBetaID],[Active],[ProductID]))
---GO
---ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_AlfaBetaID]
---GO
+--SE PERMITE QUE UN PRODUCTO INSTITUCIONAL (HTYPEID=3) PUEDA TENER EL MISMO CODIGO DE ALFABETA
+IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
+	OBJECT_ID(N'[pro].[CK_pro.Products_AlfaBetaID]') 
+	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
+	ALTER TABLE [pro].[Products] DROP CONSTRAINT [CK_pro.Products_AlfaBetaID]
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[pro].[ufnChkProductsAlfaBetaID]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION  [pro].[ufnChkProductsAlfaBetaID]
+GO
+Create Or Alter Function [pro].[ufnChkProductsAlfaBetaID]
+	(@AlfaBetaID int,@Active bit,@ProductID int,@HTypeID int)
+Returns Int
+AS
+Begin
+	Declare @RetVal Int
+	Set @RetVal=(Select Top 1 AlfaBetaID 
+		From [pro].[Products] 
+		Where AlfaBetaID=@AlfaBetaID and Active=1 
+			and @HTypeID<>3 and HTypeID<>3
+			and ProductID<>@ProductID
+			and @Active=1)
+	If @RetVal is null Set @RetVal=99999999
+	Return (@RetVal)
+End
+GO
+Alter Table [pro].[Products]
+	With NoCheck Add Constraint [CK_pro.Products_AlfaBetaID]
+	Check ([AlfaBetaID]=0 Or [AlfaBetaID]<>[pro].[ufnChkProductsAlfaBetaID]([AlfaBetaID],[Active],[ProductID],[HTypeID]))
+GO
+ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_AlfaBetaID]
+GO
                

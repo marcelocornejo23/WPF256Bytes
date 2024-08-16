@@ -139,18 +139,18 @@ namespace AppDRO
         public override string Process()
         {
             string RetVal = "";
-            //try
-            //{
-            //    pgbBegin(10);
-            //    pgbUpdate(5);
-            //    BrlDRO.Compras.brRegPricesCtrl oBrl = new BrlDRO.Compras.brRegPricesCtrl();
-            //    RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
-            //    pgbEnd();
-            //}
-            //catch (Exception exCmd)
-            //{
-            //    throw (exCmd);
-            //}
+            try
+            {
+                pgbBegin(10);
+                pgbUpdate(5);
+                BrlDRO.Compras.brRegPricesCtrl oBrl = new BrlDRO.Compras.brRegPricesCtrl();
+                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
+                pgbEnd();
+            }
+            catch (Exception exCmd)
+            {
+                throw (exCmd);
+            }
             return RetVal;
         }
         #endregion
