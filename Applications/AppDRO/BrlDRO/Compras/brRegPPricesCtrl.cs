@@ -92,6 +92,7 @@ namespace BrlDRO.Compras
                     oEntity.DiscDrog = objReg.DiscDrog;
                     oEntity.ReplCostEdit = oEntity.ReplCost;
                     oEntity.CtrlNote = dr["CtrlNote"].ToString().Trim();
+                    oEntity.CtrlUpdE = Bdl256.fnHelper.ConvertToBool(dr["CtrlUpdE"]);
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.CtrlNote).ThenBy(x => x.ProductName).ThenBy(x => x.Detail));

@@ -360,8 +360,27 @@
 
 
                     <DataGridTextColumn Binding="{Binding CtrlNote}" 
-                        Header="OBSERVACIONES DE CONTROL" Width="350" 
+                        Header="OBSERVACIONES DE CONTROL" Width="343" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding FlagColor2, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="C" IsReadOnly="True" 
+                        CellStyle="{StaticResource DataGridFlagColor2Style}">
+                        <DataGridTextColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="VERDE-SE CORREGIRAN AL GRABAR, BLANCO-ANALIZAR Y CORREGIR MANUALMENTE"/>
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridTextColumn.HeaderStyle>
+                    </DataGridTextColumn>
 
                     <DataGridTextColumn Binding="{Binding ProdClipID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  

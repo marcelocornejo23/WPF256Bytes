@@ -31,21 +31,30 @@ Begin
 			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
 				-isnull(y.REV,0)-isnull(y.DEC,0),
 			CtrlNote=case when UpdReplCost=0 then '' else case 
-				when a.UPrice=0 then 'PRECIO BASE IGUAL A CERO'
 				when a.HTypeID=1 and a.UpdUPrice=0 then 'PRODUCTO ETICO GENERAL SIN MARCA DE PRECIO PUBLICO'
 				when a.HTypeID=3 and a.AlfaBetaID=0 then 'PRODUCTO INSTITUCIONAL SIN CODIGO DE ALFABETA'
 				when a.PPrice>0 and a.AlfaBetaID=0 and HTypeID=2 then 'HOSPITALARIO CON PRECIO PUBLICO SIN CODIGO DE ALFABETA'
 				when a.PPrice>0 and a.AlfaBetaID=0 and HTypeID<>2 then 'PRECIO PUBLICO SIN CODIGO DE ALFABETA'
-				when a.PPrice=0 and (a.UpdUPrice=1 or a.UpdLPrice=1) then 'PRECIO PUBLICO IGUAL A CERO'
 				when a.UpdLPrice=1 and a.PPrice<>a.LPrice then 'PRECIO DE LISTA DIFERENTE AL PRECIO PUBLICO'
-				when a.PAdjPrec<0 then 'UTILIDAD NEGATIVA' 
+				when a.UpdUPrice=1 and a.UPrice<>a.PPrice and (a.PAdjPrec=0 or a.PAdjPrec<0) then 'PRECIO BASE DIFERENTE A PUBLICO Y UTILIDAD CERO O NEGATIVA' 
+				when a.UpdUPrice=1 and a.UPrice<>a.PPrice then 'PRECIO BASE DIFERENTE A PRECIO PUBLICO' 
+				when a.PPrice=0 and (a.UpdUPrice=1 or a.UpdLPrice=1) then 'PRECIO PUBLICO IGUAL A CERO'
+				when a.UPrice=0 then 'PRECIO BASE IGUAL A CERO'
+				when round(a.PAdjPrec,2)<0 then 'UTILIDAD NEGATIVA' 
 				when a.BaseCost=0 then 'COSTO BASE IGUAL A CERO'
 				when a.UpdBaseCost=1 and (a.UpdBaseCost=1 and round(a.ReplCost,0)<>ROUND(a.BaseCost,0))
 					then 'COSTO DE REPOSICION DIFERENTE AL COSTO BASE'
-				when a.PAdjPrec=0 then 'UTILIDAD IGUAL CERO' 
-				when a.UpdUPrice=1 and a.UPrice<>a.PPrice then 'PRECIO BASE DIFERENTE A PRECIO PUBLICO' 
+				when round(a.PAdjPrec,2)=0 then 'UTILIDAD IGUAL CERO' 
 				when isnull(y.COD,0)=0 then 'PRODUCTO NO RELACIONADO CON CLIPPER'
-				else '' end end
+				else '' end end,
+			CtrlUpdE=case 
+				when a.UpdBaseCost=1 and (a.UpdBaseCost=1 and round(a.ReplCost,0)<>ROUND(a.BaseCost,0))
+					then 1 --'COSTO DE REPOSICION DIFERENTE AL COSTO BASE'
+				when a.PPrice>0 and a.AlfaBetaID=0 and HTypeID=2 
+					then 1 --'HOSPITALARIO CON PRECIO PUBLICO SIN CODIGO DE ALFABETA'
+				when a.UpdUPrice=1 and a.UPrice<>a.PPrice and (a.PAdjPrec=0 or a.PAdjPrec<0) 
+					then 1 --'PRECIO BASE DIFERENTE A PUBLICO Y UTILIDAD CERO O NEGATIVA' 
+				else 0 end
 			From [pro].[vProducts] a
 			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 				and z.StockID=1
@@ -89,6 +98,7 @@ Begin
 				or (a.HTypeID=3 and a.AlfaBetaID=0)
 				or (a.PPrice>0 and a.AlfaBetaID=0)
 				or (a.PPrice=0 and (a.UpdUPrice=1 or a.UpdLPrice=1))
+				or (a.UpdUPrice=1 and a.UPrice<>a.PPrice and (a.PAdjPrec=0 or a.PAdjPrec<0))
 				or (a.UpdLPrice=1 and a.PPrice<>a.LPrice)
 				or a.PAdjPrec<0
 				or a.PAdjPrec=0 
@@ -141,6 +151,15 @@ Begin
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,CtrlNote varchar(250)) a
 					Where a.CtrlNote='HOSPITALARIO CON PRECIO PUBLICO SIN CODIGO DE ALFABETA') z
+				Where y.ProductID=z.ProductID
+			Update [pro].[Products]
+				Set UPrice=PPrice,UPriceDate=PPriceDate,
+					PAdjPrec=case when BaseCost>0 then (100 * PPrice/BaseCost) -100 else 0 end
+				From [pro].[Products] y,
+				(Select ProductID=a.ProductID
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,CtrlNote varchar(250)) a
+					Where a.CtrlNote='PRECIO BASE DIFERENTE A PUBLICO Y UTILIDAD CERO O NEGATIVA') z
 				Where y.ProductID=z.ProductID
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

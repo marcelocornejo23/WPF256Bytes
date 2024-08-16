@@ -64,7 +64,7 @@ Begin
 End
 GO
 
-Create or Alter Trigger [pro].[fuProducts] On [pro].[Products] For Update
+Create or ALTER   Trigger [pro].[fuProducts] On [pro].[Products] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -95,6 +95,14 @@ Begin
 						and b.COD is not null) z
 				Where y.ProductID=z.ProductID
 		---------------------------------------------------------------------------------------------------
+		
+		If Update(Active)
+			Update [pro].[Products]
+				Set UpdReplCost=0,UCostCli=0,CostCtrlUser='',CostCtrlDate=null
+			From [pro].[Products] y,
+			(Select ProductID From Inserted i
+				Where i.Active=0) z
+			Where y.ProductID=z.ProductID
 
 		If Update(SNTInf)
 			Update [pur].[ReceivingsDetail] Set SNTInf=z.SNTInf

@@ -181,6 +181,7 @@ namespace EdlDRO.Compras
         private bool _controlled;
         private bool _inpricelist;
         private string _ctrlnote;
+        private bool _ctrlupde;
         #endregion
 
         #region Properties
@@ -500,6 +501,13 @@ namespace EdlDRO.Compras
             get { return _ctrlnote; }
             set { _ctrlnote = value; RaisePropertyChanged("CtrlNote"); }
         }
+        public bool CtrlUpdE
+        {
+            get { return _ctrlupde; }
+            set { _ctrlupde = value; RaisePropertyChanged("CtrlUpdE");
+                RaisePropertyChanged("FlagColor2");
+            }
+        }
         #endregion
 
         #region Flag
@@ -540,6 +548,14 @@ namespace EdlDRO.Compras
                         }
                     }
                 }
+                return retval;
+            }
+        }
+        public string FlagColor12
+        {
+            get
+            {
+                string retval = CtrlUpdE? "green":"white";
                 return retval;
             }
         }
