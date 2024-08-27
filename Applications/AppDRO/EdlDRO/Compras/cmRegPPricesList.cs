@@ -647,6 +647,7 @@ namespace EdlDRO.Compras
         private bool _ldisc2;
         private bool _ldisc3;
         private bool _preciopub;
+        private bool _preciouni;
         private decimal _pervarprice;
         private int _dayvarprice;
         #endregion
@@ -731,6 +732,12 @@ namespace EdlDRO.Compras
         {
             get { return PricePubSI || PricePubCI ? true : false; }
             set { _preciopub = value; RaisePropertyChanged("PrecioPub"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool PrecioUni
+        {
+            get { return PriceUniSI || PriceUniCI ? true : false; }
+            set { _preciouni = value; RaisePropertyChanged("PrecioUni"); }
         }
         public decimal PerVarPrice
         {

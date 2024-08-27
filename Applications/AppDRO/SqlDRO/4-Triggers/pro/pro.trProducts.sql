@@ -64,36 +64,50 @@ Begin
 End
 GO
 
-Create or ALTER   Trigger [pro].[fuProducts] On [pro].[Products] For Update
+Create or Alter Trigger [pro].[fuProducts] On [pro].[Products] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		--CLIPPER-----------------------------------------------------------------------------------------
 		If Update(ProdCliID)
-			Update [pro].[Products]
-				Set LastCost=z.LastCost,BaseCost=z.BaseCost,AverageCost=z.AverageCost,
-					PAdjPrec=case when y.AlfaBetaID=0 and y.HTypeID>1 then z.PAdjPrec else 0 end,
-					PUtiCost=z.PUtiCost,
-					UPrice=case when y.UpdUPrice=0 then 
-						z.BaseCost+round(z.BaseCost*z.PAdjPrec/100,2) else y.UPrice end,
-					LPrice=case when y.UpdLPrice=0 then y.LPrice else y.UPrice end
-				From [pro].[Products] y,
-				(Select ProductID=i.ProductID,
-					PAdjPrec=case when isnull(b.UTI,0)=250 then c.PAdjPrec else isnull(b.UTI,0) end,
-					PUtiCost=isnull(b.UTL,0),
-					LastCost=round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COS,0),2),
-					AverageCost=round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.CPR,0),2),
-					BaseCost=case when round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COC,0),2)>0
-						then round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COC,0),2)
-						else round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COS,0),2) end
-					From Inserted i
-					Left Outer Join Deleted d On i.ProductID=d.ProductID
-					Left Outer Join [256DBF].[dbf].[prdStoBOS] b On i.ProdCliID=b.COD
-					Left Outer Join [dbo].[Parameters] c On c.ParameterID=1
-					Where (i.ProdCliID<>d.ProdCliID and i.ProdCliID>0)
-						and b.COD is not null) z
-				Where y.ProductID=z.ProductID
+			Begin
+				Delete [pro].[ProductsErpHos]
+					Where ProductID in (Select ProductID From inserted Where ProdCliID=0)
+
+				Insert Into [pro].[ProductsErpHos]
+					(ProductID,ProdCliID,UnitsCli,Description,UpdUser,UpdDate)
+					Select i.productid,isnull(b.cod,0),isnull(b.UNI,1),isnull(b.nom,''),i.UpdUser,GETDATE()
+						From Inserted i
+						Left Outer Join [256DBF].dbf.prdstobos b On b.COD=i.ProdCliID
+						Left Outer Join [pro].[ProductsErpHos] c On i.ProductID=c.ProductID
+							and i.ProdCliID=c.ProdCliID
+						Where i.ProdCliID>0 and i.ProdCliID<>i.ProductID and c.ProdCliID is null
+
+				Update [pro].[Products]
+					Set LastCost=z.LastCost,BaseCost=z.BaseCost,AverageCost=z.AverageCost,
+						PAdjPrec=case when y.AlfaBetaID=0 and y.HTypeID>1 then z.PAdjPrec else 0 end,
+						PUtiCost=z.PUtiCost,
+						UPrice=case when y.UpdUPrice=0 then 
+							z.BaseCost+round(z.BaseCost*z.PAdjPrec/100,2) else y.UPrice end,
+						LPrice=case when y.UpdLPrice=0 then y.LPrice else y.UPrice end
+					From [pro].[Products] y,
+					(Select ProductID=i.ProductID,
+						PAdjPrec=case when isnull(b.UTI,0)=250 then c.PAdjPrec else isnull(b.UTI,0) end,
+						PUtiCost=isnull(b.UTL,0),
+						LastCost=round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COS,0),2),
+						AverageCost=round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.CPR,0),2),
+						BaseCost=case when round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COC,0),2)>0
+							then round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COC,0),2)
+							else round((case when i.Units=0 then 1 else i.Units end/case when i.UnitsCli=0 then 1 else i.UnitsCli end)*isnull(b.COS,0),2) end
+						From Inserted i
+						Left Outer Join Deleted d On i.ProductID=d.ProductID
+						Left Outer Join [256DBF].[dbf].[prdStoBOS] b On i.ProdCliID=b.COD
+						Left Outer Join [dbo].[Parameters] c On c.ParameterID=1
+						Where (i.ProdCliID<>d.ProdCliID and i.ProdCliID>0)
+							and b.COD is not null) z
+					Where y.ProductID=z.ProductID
+			End
 		---------------------------------------------------------------------------------------------------
 		
 		If Update(Active)

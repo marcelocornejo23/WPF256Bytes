@@ -382,6 +382,7 @@
                 <cc:ccLblTextBox Grid.Row="13" x:Name="LastCost" 
                         Key="Ultimo Costo:" lblWidth="100"
                         valBinding="True" valWidth="85"
+                        txtStringFormatDisabled="###,###,##0.00;;#" 
                         Style="{DynamicResource genPrice2DecStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="13" x:Name="LastCostUnit" 
                         valBinding="True" valWidth="85" 
@@ -400,6 +401,7 @@
                 <cc:ccLblTextBox Grid.Row="15" x:Name="AverageCost" 
                         Key="Costo Promedio:" lblWidth="100"
                         valBinding="True" valWidth="85"
+                        txtStringFormatDisabled="###,###,##0.00;;#"                                  
                         Style="{DynamicResource genPrice2DecStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="15" x:Name="AverageCostUnit" 
                         valBinding="True" valWidth="85" 

@@ -37,7 +37,7 @@ As
 		AMethName=isnull(k.Name,''),
 		ProdFraName=case when h.ProductID is null then '' else
 			rtrim(h.name)+' '+rtrim(h.detail) end,
-		ProdCliID=isnull(z.ProdCliID,a.ProductID),a.UnitsCli,a.UCostCli,
+		ProdCliID=isnull(z.ProdCliID,case when a.ProductID>80000 then 0 else a.ProductID end),a.UnitsCli,a.UCostCli,
 		CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp

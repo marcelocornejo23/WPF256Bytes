@@ -129,6 +129,7 @@ Select a.DocID,b.DocDate,a.ProductID,a.LabProduct,a.LabDetail,
 	c.ReplCostUpdID,c.UpdReplCost,c.UpdBaseCost,
 	ReplCostUpdType=isnull(d.Name,''),
 	PrecioPub=case when b.PricePubCI=1 or b.PricePubSI=1 then 1 else 0 end,
+	PrecioUni=case when b.PriceUniCI=1 or b.PriceUniSI=1 then 1 else 0 end,
 	IvaExento=case when c.IvaTasaID>1 then 1 else 0 end
 From [pur].[LabPricesListProducts] a
 Left Outer Join [pur].[vLabPriceListValues] b On a.DocID=b.DocID

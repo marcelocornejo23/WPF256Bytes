@@ -18,7 +18,7 @@ Begin
 			a.Serialized,a.Labelled,a.SntInf,a.CTempID,a.CTypeID,
 			a.HTypeID,a.DrugID,a.DosageID,a.Power,a.MUnitID,a.PriceUnq,
 			ProductName=a.Name,Detail=a.detail,a.pprice,
-			a.CTempID,a.CTempName,a.CTempNote,
+			a.CTempID,a.CTempName,a.CTempNote,a.AverageCost,
 			a.Discontinued,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,a.UPrice,
 			a.BaseCost,a.UpdLPrice,a.InPriceList,a.LPrice,a.LPriceDate,
@@ -31,6 +31,9 @@ Begin
 			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
 				-isnull(y.REV,0)-isnull(y.DEC,0),
 			CtrlNote=case when UpdReplCost=0 then '' else case 
+				when UpdUPrice=0 and a.AverageCost>a.BaseCost 
+					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>5 then
+					'COSTO PROMEDIO SUPERIOR AL COSTO BASE'
 				when a.HTypeID=1 and a.UpdUPrice=0 then 'PRODUCTO ETICO GENERAL SIN MARCA DE PRECIO PUBLICO'
 				when a.HTypeID=3 and a.AlfaBetaID=0 then 'PRODUCTO INSTITUCIONAL SIN CODIGO DE ALFABETA'
 				when a.PPrice>0 and a.AlfaBetaID=0 and HTypeID=2 then 'HOSPITALARIO CON PRECIO PUBLICO SIN CODIGO DE ALFABETA'
@@ -59,7 +62,7 @@ Begin
 			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 				and z.StockID=1
 			Left Outer Join [pro].[ProductsErpHos] x On a.ProductID=x.ProductID
-			Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end)=y.COD
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when a.ProductID<80000 then a.ProductID else 0 end)=y.COD
 			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
 			and (@DrugID=0 or @DrugID=a.DrugID)
@@ -106,6 +109,8 @@ Begin
 				or (a.UpdBaseCost=1 and round(a.ReplCost,0)<>ROUND(a.BaseCost,0))
 				or (a.UpdUPrice=1 and a.UPrice<>a.PPrice)
 				or isnull(y.COD,0)=0
+				or (UpdUPrice=0 and a.AverageCost>a.BaseCost 
+					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>5)
 				)
 		Set @Flag=@@Rowcount
 	End Try

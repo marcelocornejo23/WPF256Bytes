@@ -117,7 +117,7 @@ GO
 
 Create or Alter View [pro].[vProductsErpCli]
 As
-Select a.ProductID,a.Name,a.Detail,a.Enabled,a.Active,
+Select a.ProductID,a.Name,a.Detail,a.Enabled,a.Active,a.UpdReplCost,
 	a.HTypeID,a.AlfaBetaID,a.Discontinued,a.InPriceList,
 	a.Units,a.LaboratoryID,a.DrugID,a.CreUser,a.CreDate,
 	ProdCliID=isnull(b.ProdCliID,0),UnitsCli=isnull(b.UnitsCli,0)
@@ -138,7 +138,7 @@ As
 --EXEC [pro].[uspGetProductsCli] 0,0,0,1,0,0,0,0,'MC'
 Begin
 	Begin Try
-		--PRODUCTOS FACTURADOS EN CLIPPER CODIGOS>70000 Y NO RELACIONADOS EN ERP
+		--PRODUCTOS FACTURADOS EN CLIPPER CODIGOS>80000 Y NO RELACIONADOS EN ERP
 		Select ProdCliID=x.ProductID,ProdCliDesc=q.Nom,
 			CodBarras=isnull(q.Bar,''),
 			Troquel=case when q.tro is null or q.tro=0 then '' else rtrim(str(q.tro)) end,
@@ -165,7 +165,7 @@ Begin
 				order by a.ProductID,b.CreDate Desc) as r
 		From [sal].[InvDesProds] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-		Where a.ProductID>70000 and b.CreDate>'20181101' 
+		Where a.ProductID>80000 and b.CreDate>'20181101' 
 			and a.ProductID not in (82714,80040,95013)
 			and substring(a.ProdDesc,1,1) not in ('-','*')) x
 		Left Outer Join [pro].[vProductsErpCli] y On x.ProductID=y.ProdCliID
@@ -240,7 +240,7 @@ Begin
 					From [sal].[InvDesProds] a
 					Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
 					Left Outer Join [pro].[vProductsErpCli] y On a.ProductID=y.ProdCliID
-					Where a.ProductID>70000 and b.CreDate>'20181101' 
+					Where a.ProductID>80000 and b.CreDate>'20181101' 
 						and substring(a.ProdDesc,1,1) not in ('-','*')
 						and y.ProductID is not null
 					Group By y.ProductID)
@@ -260,8 +260,8 @@ Begin
 				s.QtyDisp,t.UpdDate,t.DocID,t.Remito,t.Factura,
 				m.UpdDate,m.Factura,m.Proveedor,m.Cantidad,m.Lote
 		UNION
-		--PRODUCTOS NO FACTURADOS EN CLIPPER CODIGOS>70000 Y NO RELACIONADOS EN ERP 
-		--PERO INCLUIDOS EN LA LISTA DE PRECIOS
+		--PRODUCTOS NO FACTURADOS EN CLIPPER CODIGOS>80000 Y NO RELACIONADOS EN ERP 
+		--PERO INCLUIDOS EN LA LISTA DE PRECIOS 
 		Select ProdCliID=a.cod,ProdCliDesc=a.Nom,
 			CodBarras=isnull(a.Bar,''),
 			Troquel=case when a.tro is null or a.tro=0 then '' else rtrim(str(a.tro)) end,
@@ -334,7 +334,7 @@ Begin
 				order by a.ProductID,b.CreDate Desc) as r
 		From [sal].[InvDesProds] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-		Where a.ProductID>70000 and b.CreDate>'20181101' 
+		Where a.ProductID>80000 and b.CreDate>'20181101' 
 			and a.ProductID not in (82714,80040,95013)
 			and substring(a.ProdDesc,1,1) not in ('-','*')) x
 		Left Outer Join [pro].[vProductsErpCli] y On x.ProductID=y.ProdCliID

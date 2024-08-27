@@ -157,6 +157,7 @@ namespace EdlDRO.Compras
         private decimal _uprice;
         private decimal _lprice;
         private decimal _basecostprev;
+        private decimal _averagecost;
         private decimal _basecost;
         private DateTime _lpricedate;
         private DateTime _lpricedateprev;
@@ -360,6 +361,11 @@ namespace EdlDRO.Compras
             set { _replcostupdid = value; RaisePropertyChanged("ReplCostUpdID"); }
         }
 
+        public decimal AverageCost
+        {
+            get { return _averagecost; }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+        }
         public decimal BaseCostPrev
         {
             get { return _basecostprev; }

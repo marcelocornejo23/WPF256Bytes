@@ -47,7 +47,7 @@ Begin
 			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 				and z.StockID=1
 			Left Outer Join [pro].[ProductsErpHos] x On a.ProductID=x.ProductID
-			Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end)=y.COD
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when a.ProductID<80000 then a.ProductID else 0 end)=y.COD
 			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
 			and (@DrugID=0 or @DrugID=a.DrugID)

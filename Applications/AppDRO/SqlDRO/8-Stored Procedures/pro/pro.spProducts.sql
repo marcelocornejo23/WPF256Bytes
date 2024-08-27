@@ -516,7 +516,7 @@ Begin
 		Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
 		Left Outer Join (Select COD,NOM,UNI,PRE,COS,CPR,COC,LAB,MON,row_number() 
 			Over (Partition by COD Order By COD,isnull(COC,0) Desc) as rn
-			From [256DBF].[dbf].[prdStoBOS]) c On isnull(b.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end)=c.COD and c.rn=1
+			From [256DBF].[dbf].[prdStoBOS]) c On isnull(b.ProdCliID,case when a.ProductID<80000 then a.ProductID else 0 end)=c.COD and c.rn=1
 		Left Outer Join [256DBF].[dbf].[alfLabBOS] d On c.LAB=d.COD
 		Left Outer Join [256DBF].[dbf].[alfMonBOS] e On c.MON=e.COD
 		Where a.ProductID=@ProductID

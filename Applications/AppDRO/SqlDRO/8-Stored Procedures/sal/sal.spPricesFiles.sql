@@ -12,14 +12,14 @@ Begin
 			UnitPrice=b.UPrice,b.BaseCost,b.PAdjPrec,a.Disc1,a.Disc2,
 			ProdClipID=isnull(c.ProdCliID,a.ProductID),
 			ProdClipName=isnull(c.Description,d.NOM),
-			Relacionado=case when a.ProductID>70000 and c.ProdCliID is null then 0 else 1 end
+			Relacionado=case when a.ProductID>80000 and c.ProdCliID is null then 0 else 1 end
 			From [sal].[PricesListProducts] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[ProductsErpHos] c On a.ProductID=c.ProductID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On isnull(c.ProdCliID,a.ProductID)=d.COD
 			Left Outer Join [sal].[PricesList] e On a.PlistID=e.PListID
 			Where a.PListID>0 and e.Codigo>0
-				and case when a.ProductID>70000 and c.ProdCliID is null then 0 else 1 end=1
+				and case when a.ProductID>80000 and c.ProdCliID is null then 0 else 1 end=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -72,7 +72,7 @@ Begin
 			a.PDisc1,a.PDisc2,a.PDisc3,a.PDiscDate,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
-			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end,
+			Relacionado=case when a.ProductID>80000 and b.ProdCliID is null then 0 else 1 end,
 			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 				when a.HTypeID=1 and l.DaysUpdCostTroq>0 then l.DaysUpdCostTroq
 				when a.HTypeID<>1 and l.DaysUpdCostHosp>0 then l.DaysUpdCostHosp
@@ -85,7 +85,7 @@ Begin
 			Left Outer Join [alf].[Laboratories] l On a.LaboratoryID=l.LaboratoryID
 			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where a.Active=1 and 
-				case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end=1
+				case when a.ProductID>80000 and b.ProdCliID is null then 0 else 1 end=1
 				and d.Active=1
 			Union
 		Select a.ProductID,ProductName=a.Name,a.Detail,
@@ -97,7 +97,7 @@ Begin
 			a.PDisc1,a.PDisc2,a.PDisc3,a.PDiscDate,
 			ProdClipID=isnull(b.ProdCliID,a.ProductID),
 			ProdClipName=isnull(b.Description,c.NOM),
-			Relacionado=case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end,
+			Relacionado=case when a.ProductID>80000 and b.ProdCliID is null then 0 else 1 end,
 			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 				when a.HTypeID=1 and l.DaysUpdCostTroq>0 then l.DaysUpdCostTroq
 				when a.HTypeID<>1 and l.DaysUpdCostHosp>0 then l.DaysUpdCostHosp
