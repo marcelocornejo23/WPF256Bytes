@@ -39,7 +39,8 @@ AS
 Begin
 	Declare @RetVal varchar(20)
 	Set @RetVal=(Select Top 1 Batch From [pro].[Batchs]
-		Where Batch=@Batch and Active=@Active and ProductID=@ProductID
+		Where Batch=@Batch and Active=@Active 
+			and ProductID=@ProductID
 			and BatchID<>@BatchID)
 	If @RetVal is null Set @RetVal='XXXXXXXXXXXXXXXXXXXX'
 	Return (@RetVal)
@@ -53,13 +54,15 @@ ALTER TABLE [pro].[Batchs] CHECK CONSTRAINT [CK_pro.Batchs_Product]
 GO
 
 Create Or Alter Function [pro].[ufnChkProductsTroquel]
-	(@Troquel char(7),@Active bit,@ProductID int)
+	(@Troquel char(7),@Active bit,@ProductID int,@AlfaBetaID int)
 Returns char(7)
 AS
 Begin
 	Declare @RetVal char(7)
 	Set @RetVal=(Select Top 1 Troquel From [pro].[Products]
-		Where Troquel=@Troquel and Active=1 and ProductID<>@ProductID
+		Where Troquel=@Troquel and Active=1 
+			and ProductID<>@ProductID
+			and AlfaBetaID<>@AlfaBetaID
 			and @Active=1)
 	If @RetVal is null Set @RetVal='9999999'
 	Return (@RetVal)
@@ -67,19 +70,21 @@ End
 GO
 Alter Table [pro].[Products]
 	With NoCheck Add Constraint [CK_pro.Products_Troquel]
-	Check (rtrim([Troquel])='' Or [Troquel]<>[pro].[ufnChkProductsTroquel]([Troquel],[Active],[ProductID]))
+	Check (rtrim([Troquel])='' Or [Troquel]<>[pro].[ufnChkProductsTroquel]([Troquel],[Active],[ProductID],[AlfaBetaID]))
 GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Troquel]
 GO
 
 Create Or Alter Function [pro].[ufnChkProductsBarCode]
-	(@BarCode char(13),@Active bit,@ProductID int)
+	(@BarCode char(13),@Active bit,@ProductID int,@AlfaBetaID int)
 Returns char(13)
 AS
 Begin
 	Declare @RetVal char(13)
 	Set @RetVal=(Select Top 1 BarCode From [pro].[Products]
-		Where BarCode=@BarCode and Active=1 and ProductID<>@ProductID
+		Where BarCode=@BarCode and Active=1 
+			and ProductID<>@ProductID
+			and AlfaBetaID<>@AlfaBetaID
 			and @Active=1)
 	If @RetVal is null Set @RetVal='XXXXXXXXXXXXX'
 	Return (@RetVal)
@@ -88,19 +93,21 @@ GO
 Alter Table [pro].[Products]
 	With NoCheck Add Constraint [CK_pro.Products_BarCode]
 	Check ([BarCode]='' Or [BarCode]=space(13) Or 
-		[BarCode]<>[pro].[ufnChkProductsBarCode]([BarCode],[Active],[ProductID]))
+		[BarCode]<>[pro].[ufnChkProductsBarCode]([BarCode],[Active],[ProductID],[AlfaBetaID]))
 GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_BarCode]
 GO
 
 Create Or Alter Function [pro].[ufnChkProductsGtin]
-	(@Gtin char(14),@Active bit,@ProductID int)
+	(@Gtin char(14),@Active bit,@ProductID int,@AlfaBetaID int)
 Returns char(14)
 AS
 Begin
 	Declare @RetVal char(14)
 	Set @RetVal=(Select Top 1 Gtin From [pro].[Products]
-		Where Gtin=@Gtin and Active=1 and ProductID<>@ProductID
+		Where Gtin=@Gtin and Active=1 
+			and ProductID<>@ProductID
+			and AlfaBetaID<>@AlfaBetaID
 			and @Active=1)
 	If @RetVal is null Set @RetVal='XXXXXXXXXXXXXX'
 	Return (@RetVal)
@@ -109,7 +116,7 @@ GO
 Alter Table [pro].[Products]
 	With NoCheck Add Constraint [CK_pro.Products_Gtin]
 	Check ([Gtin]='' Or [Gtin]=space(14) Or 
-		[Gtin]<>[pro].[ufnChkProductsGtin]([Gtin],[Active],[ProductID]))
+		[Gtin]<>[pro].[ufnChkProductsGtin]([Gtin],[Active],[ProductID],[AlfaBetaID]))
 GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Gtin]
 GO
