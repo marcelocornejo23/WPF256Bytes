@@ -726,6 +726,7 @@
     <PostDeploy Include="8-Stored Procedures\log\log.spCarrierDelivery.sql" />
     <None Include="3-Check Constraints\sal.ckTendersDetail.sql" />
     <None Include="4-Triggers\pur\pur.trLabPricesList.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spSInvControls.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\00-Menu\01-MenuWpf.sql" />

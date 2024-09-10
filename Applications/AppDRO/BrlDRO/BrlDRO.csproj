@@ -173,6 +173,7 @@
     <Compile Include="Trazabilidad\brRepTransacInf.cs" />
     <Compile Include="Vendedores\brBusinessAgents.cs" />
     <Compile Include="Vendedores\brBusinessAgentTypes.cs" />
+    <Compile Include="Ventas\brRegSInvControl.cs" />
     <Compile Include="Ventas\brRegSPricesBids.cs" />
     <Compile Include="Ventas\brRegSPricesDerv.cs" />
     <Compile Include="Ventas\brRegSPricesBase.cs" />

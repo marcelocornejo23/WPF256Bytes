@@ -46,8 +46,8 @@ namespace AppERP
 
             try
             {
-                List<EdlERP.Deudores.enLimCreDocs> Invoices = GetDocClipper(Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateIni),
-                    Bdl256.fnHelper.DateToMM_DD_YYYY(obj.DateEnd), Wpf256.bcApplication._UserLog);
+                List<EdlERP.Deudores.enLimCreDocs> Invoices = GetDocClipper(Bdl256.fnHelper.DateToYYYYMMDD(obj.DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(obj.DateEnd), Wpf256.bcApplication._UserLog);
                 int Flag = oBiz.UpdData(Invoices, Wpf256.bcApplication._UserLog);
             }
             catch { }

@@ -171,6 +171,7 @@
     <Compile Include="Trazabilidad\rpTransacInf.cs" />
     <Compile Include="Vendedores\cmBusinessAgents.cs" />
     <Compile Include="Vendedores\cmBusinessAgentTypes.cs" />
+    <Compile Include="Ventas\cmRegSInvControl.cs" />
     <Compile Include="Ventas\cmSPricesFiles.cs" />
     <Compile Include="Ventas\cmDevOrderTypes.cs" />
     <Compile Include="Ventas\cmDocForms.cs" />

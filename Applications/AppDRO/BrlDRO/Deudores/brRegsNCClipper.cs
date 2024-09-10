@@ -17,8 +17,8 @@ namespace BrlDRO.Deudores
             DalDRO.Deudores.daRegsNCClipper oDal = new DalDRO.Deudores.daRegsNCClipper();
             try
             {
-                List<EdlDRO.Deudores.enDocClipper> Invoices = GetDocClipper(Bdl256.fnHelper.DateToMM_DD_YYYY(DateIni), 
-                    Bdl256.fnHelper.DateToMM_DD_YYYY(DateEnd), UserLog);
+                List<EdlDRO.Deudores.enDocClipper> Invoices = GetDocClipper(Bdl256.fnHelper.DateToYYYYMMDD(DateIni), 
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 string Condition = "";
                 switch (ProcID)
                 {
