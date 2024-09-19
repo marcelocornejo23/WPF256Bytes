@@ -37,11 +37,11 @@
             Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Discontinued" 
             Key="Discontinuado:" lblWidth="80"
-            valBinding="True" cntMargin="155,0,10,0"
+            valBinding="True" cntMargin="150,0,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="SNTInf" 
             HorizontalAlignment="Left"
-            cntTabOrder="9" Key="SNT:"
+            lblWidth="40" Key="SNT:"
             cntMargin="245,0,10,0"
             valBinding="True"     
             cntIsGridQuery="false" 

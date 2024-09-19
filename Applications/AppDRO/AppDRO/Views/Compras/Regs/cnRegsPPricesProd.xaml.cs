@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -33,7 +34,7 @@ namespace AppDRO
             EdlDRO.Compras.cmRegPricesProd def = new EdlDRO.Compras.cmRegPricesProd();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = 1;
-            def.Enabled = 1;    
+            def.Enabled = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -116,67 +117,62 @@ namespace AppDRO
         }
         #endregion
 
-        #region Resolucion
-        //public override void SetResolution()
-        //{
-        //    int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
-        //    double ActWidth = dtgParentWidth;
-        //    double AdjWidth = 50;
-        //    double MaxWidth = 36;
-        //    double DtgWidth = dtgParent.Width;
-        //    for (int i = 0; i < dtgParent.Columns.Count; i++)
-        //    {
-        //        if (dtgParent.Columns[i].Visibility == Visibility.Visible)
-        //            MaxWidth += dtgParent.Columns[i].ActualWidth;
-        //    }
-        //    if (ScreenWidth != Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth & MaxWidth < ScreenWidth)
-        //    {
-        //        DtgWidth = ActWidth;
-        //        Wpf256.bcApplication.ScreenResolutionIndex = ScreenIndex;
-        //    }
-        //    if (MaxWidth > ScreenWidth - AdjWidth)
-        //    {
-        //        if (ChgResolution)
-        //        {
-        //            int index = 0;
-        //            for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
-        //            {
-        //                if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
-        //                {
-        //                    index = i;
-        //                }
-        //            }
-        //            Wpf256.bcApplication.ScreenResolutionIndex = index;
-        //        }
-        //        double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
-        //        DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
-        //    }
-        //    else
-        //    {
-        //        if (MaxWidth > DtgWidth) DtgWidth = MaxWidth;
-        //        else
-        //        {
-        //            if (MaxWidth <= DtgWidth)
-        //                DtgWidth = MaxWidth > dtgParentWidth ? MaxWidth : dtgParentWidth;
-        //        }
-        //    }
-        //    if (dtgParent.Width > MaxWidth)
-        //    {
-        //        double ColAdjWidth = Math.Round((dtgParent.Width - MaxWidth) / 3, 0);
-        //        dtgParent.Columns[1].Width = Col1Width + ColAdjWidth;
-        //        dtgParent.Columns[2].Width = Col2Width + ColAdjWidth;
-        //        dtgParent.Columns[3].Width = Col3Width + dtgParentWidth - MaxWidth - ColAdjWidth - ColAdjWidth;
-        //    }
-        //    if (ActScrIndex != Wpf256.bcApplication.ScreenResolutionIndex)
-        //    {
-        //        Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
-        //        Wpf256.ScreenHelper.SetWindowResolution(Win);
-        //    }
-        //    dtgParent.Width = DtgWidth;
-        //    double pgbwidth = DtgWidth <= dtgParentWidth ? pgbWidth : pgbWidth + DtgWidth - dtgParentWidth;
-        //    pgbwidth = pgbwidth - 20;
-        //    pgbSetWidth(pgbwidth);
-        //}
+        #region dtgParent_MouseClick
+        private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, false);
+        }
+
+        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, true);
+        }
+
+        private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                foreach (EdlDRO.Compras.dgPricesProdProduct item in objReg.Products)
+                {
+                    switch (IndexCol)
+                    {
+                        case 20:
+                            item.Discontinued = Enabled;
+                            break;
+                        case 21:
+                            item.TempLack = Enabled;
+                            break;
+                        case 22:
+                            item.AllowChg = Enabled;
+                            break;
+                        case 23:
+                            item.AllowDev = Enabled;
+                            break;
+                        case 24:
+                            item.QuoteReq = Enabled;
+                            break;
+                        case 25:
+                            item.InPriceList = Enabled;
+                            break;
+                        case 29:
+                            item.Active = Enabled;
+                            break;
+                        case 30:
+                            item.Enabled = Enabled;
+                            break;
+                    }
+                }
+            }
+        }
         #endregion
 
         #region Process
@@ -198,5 +194,9 @@ namespace AppDRO
             return RetVal;
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }

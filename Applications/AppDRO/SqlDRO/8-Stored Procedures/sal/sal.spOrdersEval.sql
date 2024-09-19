@@ -193,7 +193,47 @@ End
 GO
 
 
-Create or Alter Procedure [sal].[uspOrdersEvalFacCon]
+--Create or Alter Procedure [sal].[uspOrdersEvalFacCon]
+--(
+--	@Keys KeyTable ReadOnly,@UserLog varchar(20),
+--	@SisCauseID int Output
+--)
+--As
+--Begin
+--	Set Xact_Abort, NoCount On
+--	Begin Try
+--		Set @SisCauseID=32 --PRODUCTOS CONTROL PENDIENTE 
+--		Update [sal].[Orders] Set SisCauseID=@SisCauseID
+--			Where DocID In (
+--				Select a.DocID 
+--				From [sal].[OrdersDetail] a
+--				Left Outer Join [sal].[Orders] b On a.DocID=b.DocID
+--				Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
+--				Left Outer Join [sto].[ProductStock] d On b.StockID=d.StockID
+--					and a.ProductID=d.ProductID
+--				Where a.DocID IN (Select [Key] From @Keys) and b.SisCauseID=0 
+--					and b.ResUser<>'' and b.WorkID=0 and (
+--					((b.PrePMan=1 or d.Automated=0) and a.QtyOrd-a.QtyInv-a.QtyPro>d.WStoMan-d.QtyPMan and d.WStoCon>0)
+--					or (b.PrePMan=0 and d.Automated=1 and a.QtyOrd-a.QtyInv-a.QtyPro>d.WStoAut-d.QtyPAut
+--					and a.QtyOrd-a.QtyInv-a.QtyPro>d.WStoMan-d.QtyPMan and d.WStoCon>0))
+--				Group By a.DocID
+--				)
+--		If @@Rowcount=0
+--			Set @SisCauseID=0
+--	End Try
+--	Begin Catch
+--		Set @SisCauseID=0
+--		If @@Trancount>0 Rollback Transaction
+--		Declare @ErrorID int,@RaisError bit=1
+--		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+--		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+--	End Catch
+--End
+--GO
+
+
+--LO MODIFIQUE Y LE RESTO TAMBIEN QTYRES
+ALTER   Procedure [sal].[uspOrdersEvalFacCon]
 (
 	@Keys KeyTable ReadOnly,@UserLog varchar(20),
 	@SisCauseID int Output
@@ -213,9 +253,9 @@ Begin
 					and a.ProductID=d.ProductID
 				Where a.DocID IN (Select [Key] From @Keys) and b.SisCauseID=0 
 					and b.ResUser<>'' and b.WorkID=0 and (
-					((b.PrePMan=1 or d.Automated=0) and a.QtyOrd-a.QtyInv-a.QtyPro>d.WStoMan-d.QtyPMan and d.WStoCon>0)
-					or (b.PrePMan=0 and d.Automated=1 and a.QtyOrd-a.QtyInv-a.QtyPro>d.WStoAut-d.QtyPAut
-					and a.QtyOrd-a.QtyInv-a.QtyPro>d.WStoMan-d.QtyPMan and d.WStoCon>0))
+					((b.PrePMan=1 or d.Automated=0) and a.QtyOrd-a.QtyRes-a.QtyInv-a.QtyPro>d.WStoMan-d.QtyPMan and d.WStoCon>0)
+					or (b.PrePMan=0 and d.Automated=1 and a.QtyOrd-a.QtyRes-a.QtyInv-a.QtyPro>d.WStoAut-d.QtyPAut
+					and a.QtyOrd-a.QtyRes-a.QtyInv-a.QtyPro>d.WStoMan-d.QtyPMan and d.WStoCon>0))
 				Group By a.DocID
 				)
 		If @@Rowcount=0
@@ -229,7 +269,7 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
-GO
+go
 
 Create or Alter Procedure [sal].[uspOrdersEvalFacSnt]
 (

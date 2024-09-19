@@ -144,7 +144,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1375" Height="480" Margin="10,0,10,0"
+                Width="1375" Height="440" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="5"

@@ -92,17 +92,19 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set BaseCost=case when y.UpdBaseCost=1 then z.ReplCost else y.BaseCost end,
+				Set BaseCost=case when y.UpdBaseCost=1 then isnull(z.ReplCost,y.BaseCost) else y.BaseCost end,
 					PAdjCost=z.PAdjCost,
 					Discontinued=z.Discontinued,TempLack=z.TempLack,
 					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
 					QuoteReq=z.QuoteReq,UCostCli=z.UCostCli,
 					StockMin=z.StockMin,StockCri=z.StockCri,
-					InfNote=z.InfNote,
+					InfNote=z.InfNote,InPriceList=z.InPriceList,
+					Active=z.Active,Enabled=z.Enabled,
 					InfUser=@UserLog,InfDate=getdate()
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,
 					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
+					Active=x.Active,Enabled=x.Enabled,InPriceList=x.InPriceList,
 					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
 					QuoteReq=x.QuoteReq,UCostCli=x.UCostCli,
 					StockMin=x.StockMin,StockCri=x.StockCri,
@@ -110,7 +112,7 @@ Begin
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,PDisc1 decimal(19,7),
 						PDisc2 decimal(19,7),PDisc3 smallmoney,
-						Active bit,Enabled bit,
+						Active bit,Enabled bit,InPriceList bit,
 						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,
 						TempLack bit,AllowChg bit,AllowDev bit,
@@ -121,6 +123,9 @@ Begin
 					(y.BaseCost<>z.ReplCost 
 						or y.PAdjCost<>z.PAdjCost 
 						or y.Discontinued<>z.Discontinued
+						or y.Active<>z.Active
+						or y.Enabled<>z.Enabled
+						or y.InPriceList<>z.InPriceList
 						or y.TempLack<>z.TempLack
 						or y.AllowChg<>z.AllowChg
 						or y.StockMin<>z.StockMin
