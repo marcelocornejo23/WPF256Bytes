@@ -700,18 +700,20 @@ namespace EdlDRO.Ventas
         public List<enProductPricesBase> Details = new List<enProductPricesBase>();
         public Edl256.FullObservableCollection<dgProductPricesDerv> Products = new Edl256.FullObservableCollection<dgProductPricesDerv>();
         public Edl256.FullObservableCollection<dgProductPricesDerv> Producto = new Edl256.FullObservableCollection<dgProductPricesDerv>();
+        public Edl256.FullObservableCollection<dgProductPricesDerv> Productx = new Edl256.FullObservableCollection<dgProductPricesDerv>();
 
         #region SetProducts
         public void SetProducts()
         {
             Products.Clear();
+            Productx.Clear();
             if (Details.Count > 0)
             {
                 int PurListID = Details[0].PurListID;
                 int BasListID = Details[0].BasListID;
                 ValidPList = true;
                 ValidBList = true;
-                Products.AddRange(Details.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.LaboratoryName, x.DrugName, x.PTypeName, x.HTypeID })
+                Productx.AddRange(Details.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.LaboratoryName, x.DrugName, x.PTypeName, x.HTypeID })
                     .Select(y => new dgProductPricesDerv
                     {
                         ProductID = y.First().ProductID,
@@ -737,7 +739,7 @@ namespace EdlDRO.Ventas
                 {
                     if (PurListID != item.PurListID) ValidPList = false;
                     if (BasListID != item.BasListID) ValidBList = false;
-                    foreach (dgProductPricesDerv itep in Products.Where(x => x.ProductID == item.ProductID))
+                    foreach (dgProductPricesDerv itep in Productx.Where(x => x.ProductID == item.ProductID))
                     {
                         if (item.PListID == 1)
                         {
@@ -802,7 +804,7 @@ namespace EdlDRO.Ventas
                         }
                     }
                 }
-                foreach (dgProductPricesDerv itep in Products)
+                foreach (dgProductPricesDerv itep in Productx)
                 {
                     if (itep.L3ProductID == 0)
                     {
@@ -823,6 +825,7 @@ namespace EdlDRO.Ventas
                     }
                 }
             }
+            Products.AddRange(Productx.OrderByDescending(x=>x.Flag).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
         }
         #endregion
 

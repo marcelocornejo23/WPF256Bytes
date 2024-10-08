@@ -541,18 +541,23 @@
             Style="{DynamicResource wpfDisc2DecStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
             Content="BUSCAR" Height="22"
-            Width="70" Margin="1080,5,0,10"
+            Width="50" Margin="1020,5,0,10"
             Click="btnSearch_Click"            
             Style="{DynamicResource ButtonStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnTroq"  
             Content="TROQ" Height="22"
-            Width="50" Margin="1230,5,0,10"
+            Width="50" Margin="1130,5,0,10"
             Click="btnTroq_Click"            
             Style="{DynamicResource ButtonStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnHosp"  
             Content="HOSP" Height="22"
-            Width="50" Margin="1340,5,0,10"
+            Width="50" Margin="1240,5,0,10"
             Click="btnHosp_Click"            
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton Grid.Row="0" x:Name="btnTodo"  
+            Content="DTOS" Height="22"
+            Width="50" Margin="1350,5,0,10"
+            Click="btnTodo_Click"            
             Style="{DynamicResource ButtonStyle}"/>
         <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
             valBinding="true" cntMargin="0,0,0,0"

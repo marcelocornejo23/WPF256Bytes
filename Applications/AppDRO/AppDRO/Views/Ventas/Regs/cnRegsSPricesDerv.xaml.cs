@@ -73,6 +73,7 @@ namespace AppDRO
                 dtgParent.IsEnabled = false;
                 btnTroq.IsEnabled = false;
                 btnHosp.IsEnabled = false;
+                btnTodo.IsEnabled = false;
                 objReg.PerUtiAdj = 0;
                 objReg.PerHosAdj = 0;
             }
@@ -144,6 +145,7 @@ namespace AppDRO
                         btnSearch.IsEnabled = false;
                         btnTroq.IsEnabled = true;
                         btnHosp.IsEnabled = true;
+                        btnTodo.IsEnabled = true;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
@@ -190,6 +192,29 @@ namespace AppDRO
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS HOSPITALARIOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
 
+                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID > 1 & x.HTypeID < 6 & x.L2Disc1 >= 0))
+                {
+                    item.L3PerUti = item.L2PerUti;
+                    item.L3Disc1 = item.L2Disc1;
+                    item.L3Price = item.L2Price;
+                    item.L3UtiPrice = item.L2UtiPrice;
+                }
+            }
+        }
+        #endregion
+
+        #region btnTodo
+        private void btnTodo_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("TODOS LOS PRODUCTOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID == 1 & x.L2Disc1 >= 0))
+                {
+                    item.L3PerUti = item.L2PerUti;
+                    item.L3Disc1 = item.L2Disc1;
+                    item.L3Price = item.L2Price;
+                    item.L3UtiPrice = item.L2UtiPrice;
+                }
                 foreach (EdlDRO.Ventas.dgProductPricesDerv item in objReg.Products.Where(x => x.HTypeID > 1 & x.HTypeID < 6 & x.L2Disc1 >= 0))
                 {
                     item.L3PerUti = item.L2PerUti;

@@ -848,14 +848,19 @@ namespace Edl256
             decimal ReplCost = 0)
         {
             string RetVal = "";
-            //ETICOS GENERALES, ETICOS ESPECIALES, SEVORANE
-            if (HTypeID == 1 || HTypeID == 5 || HTypeID == 6 || PriceUnq)
-                RetVal = ProductID.ToString();
-            else
-                RetVal = DrugID.ToString() + "*" +
-                    (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
-                    MUnitID.ToString() + "*" +
-                    Power + ReplCost.ToString() + "*";
+            RetVal = ProductID.ToString();
+
+            //DESACTIVE LA APLICACION DE PRECIOS SIMILARES EL 25/09/24
+
+            ////ETICOS GENERALES, ETICOS ESPECIALES, SEVORANE
+            //if (HTypeID == 1 || HTypeID == 5 || HTypeID == 6 || PriceUnq)
+            //    RetVal = ProductID.ToString();
+            //else
+            //    RetVal = DrugID.ToString() + "*" +
+            //        (string.IsNullOrEmpty(DosageComp) ? "" : DosageComp.ToString()) + "*" +
+            //        MUnitID.ToString() + "*" +
+            //        Power + ReplCost.ToString() + "*";
+
             return RetVal;
         }
         #endregion

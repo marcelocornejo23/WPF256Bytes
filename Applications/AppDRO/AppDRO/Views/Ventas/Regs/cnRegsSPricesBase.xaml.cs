@@ -71,6 +71,7 @@ namespace AppDRO
                 dtgParent.IsEnabled = false;
                 btnTroq.IsEnabled = false;
                 btnHosp.IsEnabled = false;
+                btnTodo.IsEnabled = false;
                 objReg.DesctoTro = 0;
                 objReg.DesctoHos = 0;
             }
@@ -146,6 +147,7 @@ namespace AppDRO
                         dtgParent.SelectedIndex = 0;
                         btnTroq.IsEnabled = true;
                         btnHosp.IsEnabled = true;
+                        btnTodo.IsEnabled = true;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();
                         Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
@@ -192,6 +194,35 @@ namespace AppDRO
         {
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS HOSPITALARIOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
+                foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID > 1 & x.HTypeID < 6))
+                {
+                    item.L1Disc1 = objReg.DesctoHos;
+                    item.L1Disc2 = 0;
+                    item.L1Price = item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, item.Decimals) -
+                                              Math.Round((item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, 2)) * item.L1Disc2 / 100, item.Decimals);
+                    item.L1PriceUni = Math.Round(item.L1Price / item.Units, item.Decimals);
+                    item.L1UtiPrice = item.BaseCost > 0 ? (item.L1Price * 100 / item.BaseCost) - 100 : 0;
+                    item.L1PerUti = item.HTypeID == 1 ? objReg.PerUtiSug : objReg.PerHosSug;
+                }
+            }
+        }
+        #endregion
+
+        #region btnTodo
+        private void btnTodo_Click(object sender, RoutedEventArgs e)
+        {
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("TODOS LOS PRODUCTOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
+            {
+                foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID == 1))
+                {
+                    item.L1Disc1 = objReg.DesctoTro;
+                    item.L1Disc2 = 0;
+                    item.L1Price = item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, item.Decimals) -
+                                              Math.Round((item.L1UPrice - Math.Round(item.L1UPrice * item.L1Disc1 / 100, 2)) * item.L1Disc2 / 100, item.Decimals);
+                    item.L1PriceUni = Math.Round(item.L1Price / item.Units, item.Decimals);
+                    item.L1UtiPrice = item.BaseCost > 0 ? (item.L1Price * 100 / item.BaseCost) - 100 : 0;
+                    item.L1PerUti = item.HTypeID == 1 ? objReg.PerUtiSug : objReg.PerHosSug;
+                }
                 foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID > 1 & x.HTypeID < 6))
                 {
                     item.L1Disc1 = objReg.DesctoHos;

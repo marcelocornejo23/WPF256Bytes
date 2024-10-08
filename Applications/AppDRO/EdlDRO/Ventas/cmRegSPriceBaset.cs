@@ -748,18 +748,20 @@ namespace EdlDRO.Ventas
         public List<enProductPricesBase> Details = new List<enProductPricesBase>();
         public Edl256.FullObservableCollection<dgProductPricesBase> Products = new Edl256.FullObservableCollection<dgProductPricesBase>();
         public Edl256.FullObservableCollection<dgProductPricesBase> Producto = new Edl256.FullObservableCollection<dgProductPricesBase>();
+        public Edl256.FullObservableCollection<dgProductPricesBase> Productx = new Edl256.FullObservableCollection<dgProductPricesBase>();
 
         #region SetProducts
         public void SetProducts()
         {
             Products.Clear();
+            Productx.Clear();
             if (Details.Count > 0)
             {
                 int PurListID = Details[0].PurListID;
                 int BasListID = Details[0].BasListID;
                 ValidPList = true;
                 ValidBList = true;
-                Products.AddRange(Details.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.LaboratoryName, x.DrugName, x.PTypeName, x.HTypeID })
+                Productx.AddRange(Details.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.LaboratoryName, x.DrugName, x.PTypeName, x.HTypeID })
                     .Select(y => new dgProductPricesBase
                     {
                         ProductID = y.First().ProductID,
@@ -798,7 +800,7 @@ namespace EdlDRO.Ventas
                 {
                     if (PurListID != item.PurListID) ValidPList = false;
                     if (BasListID != item.BasListID) ValidBList = false;
-                    foreach (dgProductPricesBase itep in Products.Where(x => x.ProductID == item.ProductID))
+                    foreach (dgProductPricesBase itep in Productx.Where(x => x.ProductID == item.ProductID))
                     {
                         itep.L1PurListID = item.PurListID;
                         itep.L1UPrice = item.UPrice;
@@ -816,6 +818,7 @@ namespace EdlDRO.Ventas
                     }
                 }
             }
+            Products.AddRange(Productx.OrderBy(x=>x.L1Disc1).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
         }
         #endregion
 

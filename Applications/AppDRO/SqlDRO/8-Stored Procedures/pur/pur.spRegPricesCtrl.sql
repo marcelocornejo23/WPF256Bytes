@@ -10,6 +10,7 @@
 	@InPriceList int,@UserLog varchar(20)
 )
 As
+--EXEC [pur].[uspGetPricesCtrlProd] 0,0,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,'MC'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -30,7 +31,10 @@ Begin
 			ClipUnits=isnull(y.UNI,0),ClipCost=isnull(y.COC,0),
 			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
 				-isnull(y.REV,0)-isnull(y.DEC,0),
-			CtrlNote=case when UpdReplCost=0 then '' else case 
+			CtrlNote=case 				
+				when isnull(y.COD,0)=0 and a.UpdReplCost=1 then 'PRODUCTO NO RELACIONADO CON CLIPPER'
+				when isnull(y.COD,0)=0 and a.UpdReplCost=0 then 'NO CONTROLADO Y NO RELACIONADO CON CLIPPER'
+				when UpdReplCost=0 then '' else case 
 				when UpdUPrice=0 and a.AverageCost>a.BaseCost 
 					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>5 then
 					'COSTO PROMEDIO SUPERIOR AL COSTO BASE'
@@ -48,7 +52,6 @@ Begin
 				when a.UpdBaseCost=1 and (a.UpdBaseCost=1 and round(a.ReplCost,0)<>ROUND(a.BaseCost,0))
 					then 'COSTO DE REPOSICION DIFERENTE AL COSTO BASE'
 				when round(a.PAdjPrec,2)=0 then 'UTILIDAD IGUAL CERO' 
-				when isnull(y.COD,0)=0 then 'PRODUCTO NO RELACIONADO CON CLIPPER'
 				else '' end end,
 			CtrlUpdE=case 
 				when a.UpdBaseCost=1 and (a.UpdBaseCost=1 and round(a.ReplCost,0)<>ROUND(a.BaseCost,0))
@@ -85,7 +88,9 @@ Begin
 			and case when @UpdUprice=0 then 1 when @UpdUPrice=1 and a.UpdUPrice=1 then 1 when @UpdUPrice=2 and a.UpdUPrice=0 then 1 else 0 end=1
 			and case when @UpdUprice=0 then 1 when @UpdUPrice=1 and a.UpdUPrice=1 then 1 when @UpdUPrice=2 and a.UpdUPrice=0 then 1 else 0 end=1
 			and case when @UpdBaseCost=0 then 1 when @UpdBaseCost=1 and a.UpdBaseCost=1 then 1 when @UpdBaseCost=2 and a.UpdBaseCost=0 then 1 else 0 end=1
-			and case when @UpdReplCost=0 then 1 when @UpdReplCost=1 and a.UpdReplCost=1 then 1 when @UpdReplCost=2 and a.UpdReplCost=0 then 1 else 0 end=1
+			and case when @UpdReplCost=0 then 1 
+				when @UpdReplCost=1 and a.UpdReplCost=1 OR (a.Active=1 and a.Productid>70000 and isnull(y.COD,0)=0)	then 1 
+				when @UpdReplCost=2 and a.UpdReplCost=0 then 1 else 0 end=1
 			and case when @UpdReplCosN=0 then 1 when @UpdReplCosN=1 and a.UpdReplCosN=1 then 1 when @UpdReplCosN=2 and a.UpdReplCosN=0 then 1 else 0 end=1
 			and case when @ClipStock=0 then 1 
 				when @ClipStock=1 
@@ -96,7 +101,7 @@ Begin
 		    and case when @InPriceList=0 then 1 when @InPriceList=1 and a.InPriceList=1 then 1 when @InPriceList=2 and a.InPriceList=0 then 1 else 0 end=1
 
 			--CONTROLES----------------------------------------------------------
-			and a.UpdReplCost=1 and (a.UPrice=0
+			and (a.UpdReplCost=1 and (a.UPrice=0
 				or (a.HTypeID=1 and a.UpdUPrice=0)
 				or (a.HTypeID=3 and a.AlfaBetaID=0)
 				or (a.PPrice>0 and a.AlfaBetaID=0)
@@ -111,7 +116,7 @@ Begin
 				or isnull(y.COD,0)=0
 				or (UpdUPrice=0 and a.AverageCost>a.BaseCost 
 					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>5)
-				)
+				) or case when a.Active=1 and a.Productid>70000 and isnull(y.COD,0)=0 then 1 else 0 end=1)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -123,6 +128,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [pur].[uspUpdPricesCtrlProd]
 (
