@@ -628,7 +628,8 @@ Begin
 						then b.PPrice else a.LPrice end,
 					LPriceDate=case when a.UpdLPrice=1 and a.LPriceDate<=b.PPriceDate
 						then b.PPriceDate else a.LPriceDate end,
-					CTempID=b.CTempID,Imported=b.Imported,Discontinued=b.Discontinued,
+					--CTempID=b.CTempID,
+					Imported=b.Imported,Discontinued=b.Discontinued,
 					AlfUser=@UserLog,AlfDate=@AlfDate
 				From [pro].[Products] a,
 				(Select AlfaBetaID=a.AlfaBetaID,a.Name,a.Detail,

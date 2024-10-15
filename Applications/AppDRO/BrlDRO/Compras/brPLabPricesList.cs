@@ -478,7 +478,7 @@ namespace BrlDRO.Compras
                         Codigo = true;
                     }
                     //NOTA EXIGE NOMBRE Y PRESENTACION DEL PRODUCTO ANTE AUSENCIA DE CODIGOS
-                    if (!string.IsNullOrEmpty(oEntity.LabProduct) & !string.IsNullOrEmpty(oEntity.LabDetail))
+                    if (!string.IsNullOrEmpty(oEntity.LabProduct)) //& !string.IsNullOrEmpty(oEntity.LabDetail))
                     {
                         Produc = true;
                     }
