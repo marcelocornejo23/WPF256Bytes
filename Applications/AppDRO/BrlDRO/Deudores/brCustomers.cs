@@ -57,6 +57,7 @@ namespace BrlDRO
                     oEntity.FilPayName = dr["FilPayName"].ToString().Trim();
                     oEntity.DaysDueName = dr["DaysDueName"].ToString().Trim();
                     oEntity.FDiscountName = dr["FDiscountName"].ToString().Trim();
+                    oEntity.UtiLic = Bdl256.fnHelper.ConvertToDecimal(dr["UtiLic"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -239,6 +240,7 @@ namespace BrlDRO
                     oEntity.SManagerID = Bdl256.fnHelper.ConvertToInt32(dr["SManagerID"]);
                     oEntity.AManagerID = Bdl256.fnHelper.ConvertToInt32(dr["AManagerID"]);
                     oEntity.DaysBud = Bdl256.fnHelper.ConvertToInt32(dr["DaysBud"]);
+                    oEntity.UtiLic = Bdl256.fnHelper.ConvertToDecimal(dr["UtiLic"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -703,6 +705,7 @@ namespace BrlDRO
                     oEntity.SManagerID = Bdl256.fnHelper.ConvertToInt32(dr["SManagerID"]);
                     oEntity.AManagerID = Bdl256.fnHelper.ConvertToInt32(dr["AManagerID"]);
                     oEntity.DaysBud = Bdl256.fnHelper.ConvertToInt32(dr["DaysBud"]);
+                    oEntity.UtiLic = Bdl256.fnHelper.ConvertToDecimal(dr["UtiLic"]);
 
                     #region FacCommercials
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);

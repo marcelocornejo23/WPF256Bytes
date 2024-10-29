@@ -14,6 +14,7 @@ namespace EdlDRO
         private int _smanagerid;
         private int _amanagerid;
         private int _daysbud;
+        private decimal _utilic;
         #endregion
 
         #region Properties
@@ -41,6 +42,11 @@ namespace EdlDRO
         {
             get { return _daysbud; }
             set { _daysbud = value; RaisePropertyChanged("DaysBud"); }
+        }
+        public decimal UtiLic
+        {
+            get { return _utilic; }
+            set { _utilic = value; RaisePropertyChanged("UtiLic"); }
         }
         #endregion
 
@@ -330,6 +336,7 @@ namespace EdlDRO
         public decimal DiscountG;
         public decimal Discount1;
         public decimal Discount2;
+        public decimal UtiLic;
         #endregion
     }
     #endregion

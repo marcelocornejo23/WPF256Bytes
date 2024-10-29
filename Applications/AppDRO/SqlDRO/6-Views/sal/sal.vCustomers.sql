@@ -12,7 +12,7 @@ As
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		FacComID=isnull(z.FacComID,0),FacAccID=isnull(z.FacAccID,0),
 		FacDocID=isnull(z.FacDocID,0),FacSalID=isnull(z.FacSalID,0),
-		a.SManagerID,a.AManagerID
+		a.SManagerID,a.AManagerID,a.UtiLic
 		From [sal].[Customers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
@@ -36,7 +36,7 @@ As
 		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,GenDaysTol=e.DaysTol,
 		a.DaysBud,a.upduser,a.upddate,a.creuser,a.credate,
 		a.NoteInv,a.CustPayID,CustPayName=isnull(c.Name,''),
-		a.InvProd,a.SManagerID,a.AManagerID,
+		a.InvProd,a.SManagerID,a.AManagerID,a.UtiLic,
 		InvTypeID=isnull(z.InvTypeID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),

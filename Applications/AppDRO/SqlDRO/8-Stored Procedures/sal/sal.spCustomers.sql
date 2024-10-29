@@ -13,7 +13,7 @@ Begin
 	Begin Try
 		Select a.CustomerID,a.Name,a.Active,a.DaysBud,
 			a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
-			a.InvTypeID,a.SPersonID,a.CustTypeID,
+			a.InvTypeID,a.SPersonID,a.CustTypeID,a.UtiLic,
 			a.PayTypeID,a.PayMethID,a.DaysDue,a.FDiscount,a.PListID,
 			a.LimCredInv,a.LimCredDay,LimCredVal=isnull(sum(z.Amount),0),
 			InvTypeName=isnull(b.Name,''),SPersonName=isnull(c.Name,''),
@@ -71,7 +71,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,a.Name,a.Active,a.DaysBud,
 				a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
-				a.InvTypeID,a.SPersonID,a.CustTypeID,
+				a.InvTypeID,a.SPersonID,a.CustTypeID,a.UtiLic,
 				a.PayTypeID,a.PayMethID,a.DaysDue,a.FDiscount,a.PListID,
 				a.LimCredInv,a.LimCredDay,b.Name,c.Name,d.Name,e.Name,
 				f.Name,g.Name,h.Name,i.Name,j.Name,k.Name
@@ -103,7 +103,7 @@ Begin
 			a.CustTypeID,CustTypeName=isnull(b.Name,''),a.PostalCode,
 			a.CityID,a.CityName,a.CityPostalCode,
 			a.ProvCode,a.ProvinceName,
-			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
+			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,a.UtiLic,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,''),
 			a.SManagerID,SManagerName=isnull(w.UserName,''),
@@ -219,7 +219,7 @@ Begin
 			invprod,invtypeid,smanagerid,amanagerid,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
-			spersonid,persale,perpaid'			
+			spersonid,persale,perpaid,utilic'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -260,14 +260,15 @@ Begin
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Note,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					DaysBud,NoteInv,SManagerID,AManagerID,CreUser,PayTypeID)
+					DaysBud,NoteInv,SManagerID,AManagerID,CreUser,
+					PayTypeID,UtiLic)
 				Select Name,Active,AdmDoc,CustTypeID,OwnChecks,FCE,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Note,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					DaysBud,NoteInv,SManagerID,AManagerID,@UserLog,0
+					DaysBud,NoteInv,SManagerID,AManagerID,@UserLog,0,UtiLic
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,TaxName varchar(50),
@@ -276,7 +277,7 @@ Begin
 						IngBTypeID tinyint,IngBInsc char(10),
 						OwnChecks bit,FCE bit,DaysBud int,
 						AddressStreet varchar(80),CustPayID int,
-						AddressNumber varchar(10),
+						AddressNumber varchar(10),Utilic money,
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Email varchar(200),
@@ -348,7 +349,7 @@ Begin
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
 					DaysBud=x.DaysBud,NoteInv=x.NoteInv,
 					SManagerID=x.SManagerID,AManagerID=x.AManagerID,
-					CustPayID=x.CustPayID,
+					CustPayID=x.CustPayID,UtiLic=x.UtiLic,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -361,7 +362,7 @@ Begin
 						AddressNumber varchar(10),DaysDue int,
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
-						OwnChecks bit,FCE bit,DaysBud int,
+						OwnChecks bit,FCE bit,DaysBud int,Utilic money,
 						PostalCode char(8),Email varchar(200),CustPayID int,
 						Phone varchar(200),Fax varchar(200),Contact varchar(200),
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
@@ -424,7 +425,8 @@ Begin
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
-					CustPayID=x.CustPayID,UpdUser=@UserLog,UpdDate=GETDATE()
+					CustPayID=x.CustPayID,UtiLic=x.UtiLic,
+					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,
@@ -432,11 +434,12 @@ Begin
 						GciaTypeID int,GciaInsc char(10),
 						IngBTypeID tinyint,IngBInsc char(10),OwnChecks bit,FCE bit,
 						AddressStreet varchar(80),
-						AddressNumber varchar(10),
+						AddressNumber varchar(10),Utilic money,
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Phone varchar(200),
-						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int) x
+						LimCredCtr bit,LimCredInv money,
+						LimCredVal money,LimCredDay int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
 		Commit Transaction

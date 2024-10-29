@@ -57,6 +57,7 @@ CREATE TABLE [sal].[Customers](
 	[OwnChecks] [bit] NOT NULL default(1),
 	[FCE] [bit] NOT NULL default (0),
 	[DaysBud] [int] NOT NULL Default(3),
+	[UtiLic] [money] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

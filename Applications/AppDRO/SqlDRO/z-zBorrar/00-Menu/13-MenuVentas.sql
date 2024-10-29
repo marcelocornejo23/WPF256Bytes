@@ -112,3 +112,8 @@ Insert Into dbo.Menu
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (13,95,'Generacion de Archivos','AppDRO','ucProm','cnProcSPricesFiles','FileUpLoad','Precios')
 GO
+
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (13,95,'Condiciones de Clientes','AppDRO','ucRegs','cnRegsSCustomersCond','Gear','Precios')
+GO

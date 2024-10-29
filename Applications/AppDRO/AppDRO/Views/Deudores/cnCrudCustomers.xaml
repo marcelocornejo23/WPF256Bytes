@@ -545,7 +545,12 @@
                         cntTabOrder="4" Key="Presupuestos (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="11" x:Name="UtiLic" 
+                        Key="Utilidad Licitaciones:" 
+                        valBinding="True" 
+                        cntMargin="225,0,0,0" lblWidth="115" 
+                        Style="{DynamicResource wpfDisc2DecStyle}"/>
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab2" Header="Impositivos"
