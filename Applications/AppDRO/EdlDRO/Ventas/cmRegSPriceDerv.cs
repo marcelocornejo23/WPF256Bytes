@@ -769,7 +769,7 @@ namespace EdlDRO.Ventas
                             if (item.UPrice > 0)
                             {
                                 itep.L2Price = itep.L1Price + Math.Round(itep.L1Price * (itep.HTypeID == 1 ? PerUtiAdj : PerHosAdj) / 100, item.Decimals);
-                                itep.L2Disc1 = Math.Round((-100 * (itep.L2Price - itep.L1UPrice)) / itep.L1UPrice, 0);
+                                itep.L2Disc1 = Math.Round((-100 * (itep.L2Price - itep.L1UPrice)) / itep.L1UPrice, 7);
                                 itep.L2Disc2 = 0;
                                 itep.L2Price = item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, item.Decimals) -
                                   Math.Round((item.UPrice - Math.Round(item.UPrice * itep.L2Disc1 / 100, 2)) * itep.L2Disc2 / 100, item.Decimals);
