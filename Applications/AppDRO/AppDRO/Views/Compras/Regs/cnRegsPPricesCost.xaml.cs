@@ -217,6 +217,12 @@ namespace AppDRO
                             case 28:
                                 item.UpdBaseCost = Enabled;
                                 break;
+                            case 34:
+                                item.Controlled = Enabled;
+                                break;
+                            case 35:
+                                item.UpdReplCosN = Enabled;
+                                break;
                         }
                     }
                 }

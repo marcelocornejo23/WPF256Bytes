@@ -105,14 +105,16 @@ Select a.DocID,b.DocDate,a.ProductID,a.LabProduct,a.LabDetail,
 	LPriceBase=case 
 		when b.PricePubCI=1 then round(a.PricePubCI,2)
 		when b.PricePubSI=1 then round(a.PricePubSI+(a.PricePubSI*b.IvaTasa/100),2)
-		when b.PriceDROCI=1 then round(a.PriceDroCI*100/(100-b.DiscDrog),2)
-		when b.PriceDROSI=1 then round((a.PriceDroSI+(a.PriceDroSI*b.IvaTasa/100))*100/(100-b.DiscDrog),2)
+		--when b.PriceDROCI=1 then round(a.PriceDroCI*100/(100-b.DiscDrog),2)
+		--when b.PriceDROSI=1 then round((a.PriceDroSI+(a.PriceDroSI*b.IvaTasa/100))*100/(100-b.DiscDrog),2)
 		when b.PricePurCI=1 then round(a.PricePurCI,2)
 		when b.PricePurSI=1 then round(a.PricePurSI+(a.PricePurSI*b.IvaTasa/100),2)
 		when b.PriceUnlCI=1 then round(a.PriceUnlCI,2)
 		when b.PriceUnlSI=1 then round(a.PriceUnlSI+(a.PriceUnlSI*b.IvaTasa/100),2)
 		when b.PriceUniCI=1 then round(a.PriceUniCI*c.Units,2)
 		when b.PriceUniSI=1 then round((a.PriceUniSI+(a.PriceUniSI*b.IvaTasa/100))*c.Units,2)
+		when b.PriceDROCI=1 then round(a.PriceDroCI*100/(100-b.DiscDrog),2)
+		when b.PriceDROSI=1 then round((a.PriceDroSI+(a.PriceDroSI*b.IvaTasa/100))*100/(100-b.DiscDrog),2)
 		else c.LPrice end,
 	Disc1=case when b.LDisc1=1 then a.LDisc1 else 0 end,
 	Disc2=case when b.LDisc2=1 then a.LDisc2 else 0 end,

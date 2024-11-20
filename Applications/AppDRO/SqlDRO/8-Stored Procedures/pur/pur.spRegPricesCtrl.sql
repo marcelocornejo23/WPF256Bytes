@@ -14,6 +14,8 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
+	Declare @PerAvg int=5
+	--muestra costo promedio mayor a costo base y su diferencia debe superar el 5%
 	Begin Try
 		Select a.ProductID,a.Active,a.Enabled,a.Units,a.AlfaBetaID,
 			a.Serialized,a.Labelled,a.SntInf,a.CTempID,a.CTypeID,
@@ -35,8 +37,8 @@ Begin
 				when isnull(y.COD,0)=0 and a.UpdReplCost=1 then 'PRODUCTO NO RELACIONADO CON CLIPPER'
 				when isnull(y.COD,0)=0 and a.UpdReplCost=0 then 'NO CONTROLADO Y NO RELACIONADO CON CLIPPER'
 				when UpdReplCost=0 then '' else case 
-				when UpdUPrice=0 and a.AverageCost>a.BaseCost 
-					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>5 then
+				when a.AverageCost>a.BaseCost 
+					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>@PerAvg then
 					'COSTO PROMEDIO SUPERIOR AL COSTO BASE'
 				when a.HTypeID=1 and a.UpdUPrice=0 then 'PRODUCTO ETICO GENERAL SIN MARCA DE PRECIO PUBLICO'
 				when a.HTypeID=3 and a.AlfaBetaID=0 then 'PRODUCTO INSTITUCIONAL SIN CODIGO DE ALFABETA'
@@ -101,7 +103,8 @@ Begin
 		    and case when @InPriceList=0 then 1 when @InPriceList=1 and a.InPriceList=1 then 1 when @InPriceList=2 and a.InPriceList=0 then 1 else 0 end=1
 
 			--CONTROLES----------------------------------------------------------
-			and (a.UpdReplCost=1 and (a.UPrice=0
+			and (a.UpdReplCost=1 
+			and (a.UPrice=0
 				or (a.HTypeID=1 and a.UpdUPrice=0)
 				or (a.HTypeID=3 and a.AlfaBetaID=0)
 				or (a.PPrice>0 and a.AlfaBetaID=0)
@@ -114,8 +117,8 @@ Begin
 				or (a.UpdBaseCost=1 and round(a.ReplCost,0)<>ROUND(a.BaseCost,0))
 				or (a.UpdUPrice=1 and a.UPrice<>a.PPrice)
 				or isnull(y.COD,0)=0
-				or (UpdUPrice=0 and a.AverageCost>a.BaseCost 
-					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>5)
+				or (a.AverageCost>a.BaseCost 
+					and case when a.BaseCost>0 then (100*a.AverageCost/a.BaseCost)-100 end>@PerAvg)
 				) or case when a.Active=1 and a.Productid>70000 and isnull(y.COD,0)=0 then 1 else 0 end=1)
 		Set @Flag=@@Rowcount
 	End Try
@@ -128,7 +131,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [pur].[uspUpdPricesCtrlProd]
 (

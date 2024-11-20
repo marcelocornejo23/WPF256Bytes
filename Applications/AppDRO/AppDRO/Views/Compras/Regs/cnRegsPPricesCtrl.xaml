@@ -143,7 +143,7 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" IsReadOnly="True"
                 Width="1375" Height="440" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"
@@ -204,7 +204,7 @@
                             </Style>
                         </DataGridTextColumn.HeaderStyle>                        
                     </DataGridTextColumn>
-                    <cc:dgTemplateColumn Header="PRECIO PUBLICO" Width="80" SortMemberPath="PPrice">
+                    <cc:dgTemplateColumn Header="PRECIO PUBLICO" Width="80" SortMemberPath="PPrice" IsReadOnly="True">
                         <cc:dgTemplateColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
@@ -226,14 +226,14 @@
                                     Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
+                        <!--<DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <cc:dgTextBoxDecimal Text="{Binding Path=PPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="PRECIO LISTA" Width="80" SortMemberPath="LPrice">
+                        </DataGridTemplateColumn.CellEditingTemplate>-->
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="PRECIO LISTA" Width="80" SortMemberPath="LPrice" IsReadOnly="True">
                         <cc:dgTemplateColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">
@@ -255,53 +255,53 @@
                                     Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
+                        <!--<DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <cc:dgTextBoxDecimal Text="{Binding Path=LPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>-->
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DCTO" Width="40" SortMemberPath="PDisc1">
+                    <cc:dgTemplateColumn Header="DCTO" Width="40" SortMemberPath="PDisc1" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding PDisc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
+                        <!--<DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <cc:dgTextBoxDecimal Text="{Binding Path=PDisc1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>-->
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DCTO" Width="40" SortMemberPath="PDisc2">
+                    <cc:dgTemplateColumn Header="DCTO" Width="40" SortMemberPath="PDisc2" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding PDisc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
+                        <!--<DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <cc:dgTextBoxDecimal Text="{Binding Path=PDisc2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>-->
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DCTO" Width="40" SortMemberPath="PDisc3">
+                    <cc:dgTemplateColumn Header="DCTO" Width="40" SortMemberPath="PDisc3" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding PDisc3, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
+                        <!--<DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <cc:dgTextBoxDecimal Text="{Binding Path=PDisc3, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>-->
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="COSTO REPOS" Width="80" SortMemberPath="ReplCost">
+                    <cc:dgTemplateColumn Header="COSTO REPOS" Width="80" SortMemberPath="ReplCost" IsReadOnly="True">
                         <cc:dgTemplateColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
                                 <Setter Property="ContentTemplate">

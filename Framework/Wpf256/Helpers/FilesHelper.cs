@@ -494,6 +494,12 @@ namespace Wpf256
                                         {
                                             ColumnValue += "," + BaseHelper.StrZero(0, Precision);
                                         }
+                                        string x = ColumnValue.Substring(0, ColumnValue.IndexOf(","));
+                                        Int64 toto= Convert.ToInt64(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
+                                        if (toto > 2147483647)
+                                        {
+                                            int a = 1;
+                                        }
                                         int partent = Convert.ToInt32(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
                                         int PreciMin = ColumnValue.Length - ColumnValue.IndexOf(",") - 1;
                                         if (Precision > PreciMin)
