@@ -122,6 +122,44 @@ namespace AppDRO
         }
         #endregion
 
+        #region ItemSave
+        public override bool ItemSave(int Index)
+        {
+            Boolean Flag = false;
+            if (ValidSave())
+            {
+                BrlDRO.brCrudProducts oBrl = new BrlDRO.brCrudProducts();
+                try
+                {
+                    if (Index > _oEntCollection.Count - 1)
+                    {
+                        _AddRetVal = oBrl.AddData(_oEntContext, Wpf256.bcApplication._UserLog);
+                        AfterAddItem();
+                        Type type = _oEntContext.GetType();
+                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        _oEntCollection.Add(obj);
+                    }
+                    else
+                    {
+                        int Result = oBrl.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        AfterUpdItem();
+                        oBrl.GetProductPClip(objDat.PClip, objDat.ProductID, Wpf256.bcApplication._UserLog);
+                    }
+                    Flag = true;
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE GRABACION", exCmd);
+                }
+            }
+            return Flag;
+        }
+        #endregion
+
         #region SpecProcess
         public override void SpecProcess()
         {

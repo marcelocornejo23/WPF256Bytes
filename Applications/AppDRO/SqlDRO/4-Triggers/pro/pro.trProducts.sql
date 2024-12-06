@@ -88,7 +88,7 @@ Begin
 						Left Outer Join [256DBF].dbf.prdstobos b On b.COD=i.ProdCliID
 						Left Outer Join [pro].[ProductsErpHos] c On i.ProductID=c.ProductID
 							and i.ProdCliID=c.ProdCliID
-						Where i.ProdCliID>0 and i.ProdCliID<>i.ProductID and c.ProdCliID is null
+						Where i.ProdCliID>0 and c.ProdCliID is null
 
 				Insert Into [pro].[ProductsErpHos]
 					(ProductID,ProdCliID,UnitsCli,Description,UpdUser,UpdDate)
@@ -97,7 +97,7 @@ Begin
 						Left Outer Join [256DBF].dbf.prdstobos b On b.COD=i.ProdClnID
 						Left Outer Join [pro].[ProductsErpHos] c On i.ProductID=c.ProductID
 							and i.ProdClnID=c.ProdCliID
-						Where i.ProdClnID>0 and i.ProdClnID<>i.ProductID and c.ProdCliID is null
+						Where i.ProdClnID>0 and c.ProdCliID is null
 
 				Update [pro].[Products]
 					Set LastCost=z.LastCost,BaseCost=z.BaseCost,AverageCost=z.AverageCost,
