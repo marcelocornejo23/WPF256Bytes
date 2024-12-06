@@ -324,7 +324,6 @@
                         Key="Potencia:" cntTabOrder="4" 
                         valWidth="70" txtCharacterCasing="Upper" 
                         valBinding="True"      
-                        cntIsRequired="true"     
                         Style="{DynamicResource LbvTextBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Units" 
                         cntTabOrder="11"
@@ -427,7 +426,12 @@
                         cntIsEnabled="false" valFontSize="9"
                         valBinding="True" txtHeight="20"
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-
+                <cc:ccLblTextBox Grid.Row="18" x:Name="UNameCli" 
+                        Key="Desc.Unid.Clipper:" cntTabOrder="4" 
+                        txtMaxLength="30"    
+                        valWidth="200" 
+                        valBinding="True"      
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
 
 
             </Grid>
@@ -535,6 +539,13 @@
                         txtStringFormatEnabled="#####" 
                         txtStringFormatDisabled="00000;;#####"     
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                <cc:ccLblTextBox Grid.Row="19" x:Name="ProdClnID" 
+                        valWidth="45" txtMaxLength="5" valBinding="True"
+                        Key="Codigo Clipper:" lblWidth="80"
+                         cntMargin="-10,0,0,0"
+                        txtStringFormatEnabled="#####" 
+                        txtStringFormatDisabled="00000;;#####"     
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                
 
             </Grid>
         </Grid>

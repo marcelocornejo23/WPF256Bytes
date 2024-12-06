@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Edl256;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,8 +21,10 @@ namespace AppDRO
     {
         private int ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
+        private double ScreenHeight = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinHeight;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
+        private bool ApplyDtos = false;
         EdlDRO.Ventas.cmRegPricesBase objReg;
         EdlDRO.Ventas.dgProductPricesBase objPrev = new EdlDRO.Ventas.dgProductPricesBase();
         EdlDRO.Ventas.dgProductPricesBase objCurr = new EdlDRO.Ventas.dgProductPricesBase();
@@ -45,6 +48,14 @@ namespace AppDRO
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
             pgbWidth = pgbGetWidth();
+            if(ScreenHeight<900)
+            {
+                btnSearch.Margin= new Thickness(1020-130, 5, 0, 10);
+                btnTroq.Margin = new Thickness(1130 - 130, 5, 0, 10);
+                btnHosp.Margin = new Thickness(1240 - 130, 5, 0, 10);
+                btnTodo.Margin = new Thickness(1350 - 130, 5, 0, 10);
+                dtgParent.Height = ScreenHeight-300;
+            }
             Init();
         }
         #endregion
@@ -74,6 +85,7 @@ namespace AppDRO
                 btnTodo.IsEnabled = false;
                 objReg.DesctoTro = 0;
                 objReg.DesctoHos = 0;
+                ApplyDtos = false;
             }
             catch (Exception exCmd)
             {
@@ -175,6 +187,7 @@ namespace AppDRO
         {
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS ETICOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
+                ApplyDtos = true;
                 foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID == 1))
                 {
                     item.L1Disc1 = objReg.DesctoTro;
@@ -194,6 +207,7 @@ namespace AppDRO
         {
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("PRODUCTOS HOSPITALARIOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
+                ApplyDtos = true;
                 foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID > 1 & x.HTypeID < 6))
                 {
                     item.L1Disc1 = objReg.DesctoHos;
@@ -213,6 +227,7 @@ namespace AppDRO
         {
             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("TODOS LOS PRODUCTOS", "DESEA APLICAR LOS DESCUENTOS SUGERIDOS") == MessageBoxResult.Yes)
             {
+                ApplyDtos = true;
                 foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products.Where(x => x.HTypeID == 1))
                 {
                     item.L1Disc1 = objReg.DesctoTro;
@@ -234,6 +249,18 @@ namespace AppDRO
                     item.L1PerUti = item.HTypeID == 1 ? objReg.PerUtiSug : objReg.PerHosSug;
                 }
             }
+        }
+        #endregion
+
+        #region ValidBeginProcess
+        public override string ValidBeginProcess()
+        {
+            string RetVal = "";
+            if(ApplyDtos)
+            {
+                RetVal = "*SE APLICARON DESCUENTOS GENERALES SOBRE LOS PRODUCTOS, DESEA PROCESAR";
+            }
+            return RetVal;
         }
         #endregion
 

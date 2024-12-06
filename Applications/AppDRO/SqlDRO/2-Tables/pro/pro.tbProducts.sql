@@ -113,6 +113,8 @@ CREATE TABLE [pro].[Products](
 	[ProdCliID] [int] NOT NULL DEFAULT (0),
 	[UnitsCli] [int] NOT NULL DEFAULT (0),
 	[UCostCli] [bit] NOT NULL DEFAULT(0),
+	[UNameCli] [varchar](30) NOT NULL DEFAULT(''),
+	[ProdClnID] [int] NOT NULL DEFAULT (0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

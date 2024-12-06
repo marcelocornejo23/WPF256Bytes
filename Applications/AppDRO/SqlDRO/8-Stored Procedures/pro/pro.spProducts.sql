@@ -103,7 +103,7 @@ Begin
 			CostCtrlDays,InfNote,InfUser,InfDate,
 			CostCtrlNote,CostCtrlUser,CostCtrlDate,
 			ProdFraID,ProdFraName,
-			ProdCliID,UCostCli,UnitsCli,
+			ProdCliID,UCostCli,UnitsCli,UNameCli,ProdClnID,
 			UpdUPrice,UpdBaseCost,UpdReplCost,UpdReplCosN,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -158,7 +158,7 @@ Begin
 					AllowChg,AllowDev,QuoteReq,InfNote,InfUser,InfDate,
 					CostCtrlNote,CostCtrlUser,CostCtrlDate,
 					UpdUPrice,UpdReplCost,UpdReplCosN,UpdBaseCost,ReplCostUpdDays,
-					ProdCliID,UnitsCli,UCostCli,ProdFraID,CreUser)
+					ProdCliID,UnitsCli,UCostCli,UNameCli,ProdClnID,ProdFraID,CreUser)
 				Select x.Name,x.Detail,x.UnitName,x.Active,x.Troquel,x.BarCode,x.Gtin,
 					x.Certificate,x.AlfaBetaID,x.LaboratoryID,x.DrugID,
 					x.DosageID,x.AMethID,x.TClassID,x.MUnitID,x.CTypeID,
@@ -186,7 +186,7 @@ Begin
 						when x.HTypeID=1 and x.CostCtrlDays=p.DaysUpdCostTroq then 0
 						when x.HTypeID<>1 and x.CostCtrlDays=p.DaysUpdCostHosp then 0
 						else x.CostCtrlDays end,
-					x.ProdCliID,x.UnitsCli,x.UCostCli,x.ProdFraID,@UserLog
+					x.ProdCliID,x.UnitsCli,x.UCostCli,x.UNameCli,x.ProdClnID,x.ProdFraID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -205,10 +205,10 @@ Begin
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						AverageCost money,Discontinued bit,TempLack bit,
 						Labelled bit,Serialized bit,Imported bit,ExpMinMonth int,
-						ProdCliID int,UnitsCli int,UCostCli bit,
+						ProdCliID int,UnitsCli int,UCostCli bit,UNameCli varchar(30),
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
-						InPriceList bit,PDisc1 decimal(19,7),
+						InPriceList bit,PDisc1 decimal(19,7),ProdClnID int,
 						PDisc2 decimal(19,7),PDisc3 smallmoney,PDiscDate date,
 						StockCri int,StockMin int,UpdUPrice bit,
 						UpdBaseCost bit,UpdReplCost bit,UpdReplCosN bit,ReplCostUpdDays int,
@@ -292,8 +292,8 @@ Begin
 					UpdUPrice=x.UpdUPrice,UpdBaseCost=x.UpdBaseCost,
 					UpdReplCost=x.UpdReplCost,UpdReplCosN=x.UpdReplCosN,
 					ProdCliID=case when x.ProdCliID=x.ProductID then 0 else x.ProdCliID end,
-					UnitsCli=x.UnitsCli,UCostCli=x.UCostCli,
-					ProdFraID=x.ProdFraID,UpdUser=@UserLog,UpdDate=GETDATE()
+					UnitsCli=x.UnitsCli,UCostCli=x.UCostCli,UNameCli=x.UNameCli,
+					ProdClnID=x.ProdClnID,ProdFraID=x.ProdFraID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
 				    OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,Name varchar(50),Detail varchar(50),
@@ -309,14 +309,14 @@ Begin
 						PriceList bit,PPrice money,PPriceDate date,
 						UPrice money,UPriceDate date,UPriceUser varchar(20),UPriceUpdID int,
 						LPrice money,LPriceDate date,UpdLPrice bit,
-						ProdCliID int,UnitsCli int,UCostCli bit,
+						ProdCliID int,UnitsCli int,UCostCli bit,UNameCli varchar(30),
 						LastCost money,LastCostDate date,ExpMinMonth int,HTypeID int,
 						BaseCost money,BaseCostDate date,ReplCostDate date,ReplCostUser varchar(20),ReplCostUpdID int,
 						PAdjCost decimal(19,7),PAdjPrec decimal(19,7),PUtiCost smallmoney,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
 						TasaIva smallmoney,TasaImpInt smallmoney,ProdFraID int,
-						InPriceList bit,PDisc1 decimal(19,7),
+						InPriceList bit,PDisc1 decimal(19,7),ProdClnID int,
 						PDisc2 decimal(19,7),PDisc3 smallmoney,PDiscDate date,
 						StockCri int,StockMin int,UpdUPrice bit,
 						UpdBaseCost bit,UpdReplCost bit,UpdReplCosN bit,
@@ -501,7 +501,7 @@ Create or Alter Procedure [pro].[uspGetProductsClip]
 	@ProductID int,@UserLog varchar(20)
 )
 As
---EXEC [pro].[uspGetProductsClip] 25485,'MC'
+--EXEC [pro].[uspGetProductsClip] 80204,'MC'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -511,7 +511,9 @@ Begin
 			ProductName=isnull(c.NOM,''),Units=isnull(c.UNI,0),
 			UnitPrice=isnull(c.PRE,0),LastCost=isnull(c.COS,0),
 			AverageCost=isnull(c.CPR,0),BaseCost=isnull(c.COC,0),
-			LaboratoryName=isnull(d.NOM,''),DrugName=isnull(e.NOM,'')
+			LaboratoryName=isnull(d.NOM,''),DrugName=isnull(e.NOM,''),
+			ItemNum=case when a.ProdCliID=isnull(b.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end)
+				then 0 else 1 end
 		From [pro].[Products] a
 		Left Outer Join [pro].[ProductsErpHos] b On a.ProductID=b.ProductID
 		Left Outer Join (Select COD,NOM,UNI,PRE,COS,CPR,COC,LAB,MON,row_number() 

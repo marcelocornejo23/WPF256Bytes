@@ -122,7 +122,7 @@ ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Gtin]
 GO
 
 
---SE PERMITE QUE UN PRODUCTO INSTITUCIONAL (HTYPEID=3) PUEDA TENER EL MISMO CODIGO DE ALFABETA
+--SE PERMITE QUE UN PRODUCTOS QUE NO SEAN ETICOS GENERALES PUEDAN TENER EL MISMO CODIGO DE ALFABETA
 IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
 	OBJECT_ID(N'[pro].[CK_pro.Products_AlfaBetaID]') 
 	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
@@ -141,7 +141,7 @@ Begin
 	Set @RetVal=(Select Top 1 AlfaBetaID 
 		From [pro].[Products] 
 		Where AlfaBetaID=@AlfaBetaID and Active=1 
-			and @HTypeID<>3 and HTypeID<>3
+			and @HTypeID>1 and HTypeID<>1
 			and ProductID<>@ProductID
 			and @Active=1)
 	If @RetVal is null Set @RetVal=99999999

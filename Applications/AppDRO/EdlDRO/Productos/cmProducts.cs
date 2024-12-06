@@ -382,6 +382,8 @@ namespace EdlDRO
         private int _prodcliid;
         private int _unitscli;
         private bool? _ucostcli;
+        private string _unamecli;
+        private int _prodclnid;
         private int _prodfraid;
         private string _prodfraname;
         #endregion
@@ -1240,6 +1242,16 @@ namespace EdlDRO
             set { _ucostcli = value; RaisePropertyChanged("UCostCli");
                 RaisePropertyChanged("FlagAct");
             }
+        }
+        public string UNameCli
+        {
+            get { return _unamecli; }
+            set { _unamecli = value; RaisePropertyChanged("UNameCli"); }
+        }
+        public int ProdClnID
+        {
+            get { return _prodclnid; }
+            set { _prodclnid = value; RaisePropertyChanged("ProdClnID"); }
         }
         #endregion
 
@@ -3457,6 +3469,7 @@ namespace EdlDRO
         private decimal _averagecost;
         private decimal _basecost;
         private bool _ucostcli;
+        private int _itemnum;
         #endregion
 
         #region Properties
@@ -3531,6 +3544,11 @@ namespace EdlDRO
         {
             get { return _ucostcli; }
             set { _ucostcli = value; RaisePropertyChanged("UCostCli"); }
+        }
+        public int ItemNum
+        {
+            get { return _itemnum; }
+            set { _itemnum = value; RaisePropertyChanged("ItemNum"); }
         }
         #endregion
     }

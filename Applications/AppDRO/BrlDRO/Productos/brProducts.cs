@@ -219,6 +219,8 @@ namespace BrlDRO
                     oEntity.ProdFraID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFraID"]);
                     oEntity.ProdFraName = dr["ProdFraName"].ToString().Trim();
                     oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
+                    oEntity.UNameCli = dr["UNameCli"].ToString().Trim();
+                    oEntity.ProdClnID = Bdl256.fnHelper.ConvertToInt32(dr["ProdClnID"]);
                     oEntity.CostCtrlNote = dr["CostCtrlNote"].ToString().Trim();
                     oEntity.CostCtrlUser = dr["CostCtrlUser"].ToString().Trim();
                     oEntity.CostCtrlDate = Bdl256.fnHelper.ConvertToDateTime(dr["CostCtrlDate"]);
@@ -421,9 +423,10 @@ namespace BrlDRO
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
                     oEntity.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
+                    oEntity.ItemNum = Bdl256.fnHelper.ConvertToInt32(dr["ItemNum"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderByDescending(x => x.BaseCost));
+                oCollection.AddRange(oEntities.OrderBy(x=>x.ItemNum).ThenByDescending(x => x.BaseCost));
             }
             catch (Exception ex)
             {

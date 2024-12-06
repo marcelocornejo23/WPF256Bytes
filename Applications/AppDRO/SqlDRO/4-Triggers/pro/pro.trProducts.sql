@@ -84,6 +84,15 @@ Begin
 							and i.ProdCliID=c.ProdCliID
 						Where i.ProdCliID>0 and i.ProdCliID<>i.ProductID and c.ProdCliID is null
 
+				Insert Into [pro].[ProductsErpHos]
+					(ProductID,ProdCliID,UnitsCli,Description,UpdUser,UpdDate)
+					Select i.productid,isnull(b.cod,0),isnull(b.UNI,1),isnull(b.nom,''),i.UpdUser,GETDATE()
+						From Inserted i
+						Left Outer Join [256DBF].dbf.prdstobos b On b.COD=i.ProdClnID
+						Left Outer Join [pro].[ProductsErpHos] c On i.ProductID=c.ProductID
+							and i.ProdClnID=c.ProdCliID
+						Where i.ProdClnID>0 and i.ProdClnID<>i.ProductID and c.ProdCliID is null
+
 				Update [pro].[Products]
 					Set LastCost=z.LastCost,BaseCost=z.BaseCost,AverageCost=z.AverageCost,
 						PAdjPrec=case when y.AlfaBetaID=0 and y.HTypeID>1 then z.PAdjPrec else 0 end,

@@ -37,7 +37,8 @@ As
 		AMethName=isnull(k.Name,''),
 		ProdFraName=case when h.ProductID is null then '' else
 			rtrim(h.name)+' '+rtrim(h.detail) end,
-		ProdCliID=isnull(z.ProdCliID,case when a.ProductID>80000 then 0 else a.ProductID end),a.UnitsCli,a.UCostCli,
+		ProdCliID=isnull(z.ProdCliID,case when a.ProductID>80000 then 0 else a.ProductID end),
+		a.UnitsCli,a.UCostCli,a.UNameCli,a.ProdClnID,
 		CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
 			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
@@ -56,6 +57,7 @@ As
 		Left Outer Join [alf].[AdministrationMethods] k On a.AMethID=k.AMethID
 		Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 		Left Outer Join [pro].[ProductsErpHos] z On a.ProductID=z.ProductID
+			and a.ProdCliID=z.ProdCliID
 GO
 Create Or Alter View [pro].[vProductsInf]
 As

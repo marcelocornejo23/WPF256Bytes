@@ -449,7 +449,8 @@ namespace EdlERP.General
                 {
                     int plazo = Convert.ToInt32((TolDate - DocDate).TotalDays);
                     int pagos = Convert.ToInt32((DateTime.Now - DocDate).TotalDays);
-                    RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
+                    //RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
+                    RetVal = pagos <= plazo ? "" : pagos <= plazo  ? "yellow" : "red";
                 }
                 return RetVal;
             }
