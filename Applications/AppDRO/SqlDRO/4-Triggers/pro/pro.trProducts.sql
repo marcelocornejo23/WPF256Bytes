@@ -73,7 +73,13 @@ Begin
 		If Update(ProdCliID)
 			Begin
 				Delete [pro].[ProductsErpHos]
-					Where ProductID in (Select ProductID From inserted Where ProdCliID=0)
+					Where ProdCliID in (Select d.ProdCliID From inserted i 
+						Left Outer Join deleted d On i.ProductID=d.ProductID 
+						Where i.ProdCliID=0 and d.ProdCliID>0)
+				Delete [pro].[ProductsErpHos]
+					Where ProdCliID in (Select d.ProdClnID From inserted i 
+						Left Outer Join deleted d On i.ProductID=d.ProductID 
+						Where i.ProdClnID=0 and d.ProdClnID>0)
 
 				Insert Into [pro].[ProductsErpHos]
 					(ProductID,ProdCliID,UnitsCli,Description,UpdUser,UpdDate)
