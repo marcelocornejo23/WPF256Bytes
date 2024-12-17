@@ -40,8 +40,10 @@ namespace AppDRO
             _oDefContext = def;
             def.SetUtiCost = true;
             def.PListID1 = 1;
-            def.PListID2 = 2;
-            def.PListID3 = 3;
+            def.PListID2 = 11;
+            def.PListID3 = 2;
+            def.PListID4 = 12;
+            def.PListID5 = 3;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegPricesComp)_oEntContext;
@@ -104,10 +106,6 @@ namespace AppDRO
             {
                 if (!SelPListID1) objReg.PListID1 = 0;
                 SelPListID1 = false;
-                //objReg.PListID2 = 0;
-                //objReg.PListID3 = 0;
-                objReg.PListID4 = 0;
-                objReg.PListID5 = 0;
                 objReg.GPListID = 0;
                 if (objReg.PListTypeID != 0)
                 {

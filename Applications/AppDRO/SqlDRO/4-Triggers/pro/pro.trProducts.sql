@@ -75,29 +75,29 @@ Begin
 				Delete [pro].[ProductsErpHos]
 					Where ProdCliID in (Select d.ProdCliID From inserted i 
 						Left Outer Join deleted d On i.ProductID=d.ProductID 
-						Where i.ProdCliID=0 and d.ProdCliID>0)
+						Where i.ProdCliID<>d.ProdCliID and d.ProdCliID>0)
 				Delete [pro].[ProductsErpHos]
 					Where ProdCliID in (Select d.ProdClnID From inserted i 
 						Left Outer Join deleted d On i.ProductID=d.ProductID 
-						Where i.ProdClnID=0 and d.ProdClnID>0)
+						Where i.ProdClnID<>d.ProdClnID and d.ProdClnID>0)
 
 				Insert Into [pro].[ProductsErpHos]
 					(ProductID,ProdCliID,UnitsCli,Description,UpdUser,UpdDate)
-					Select i.productid,isnull(b.cod,0),isnull(b.UNI,1),isnull(b.nom,''),i.UpdUser,GETDATE()
+					Select i.productid,isnull(b.cod,i.ProdCliID),isnull(b.UNI,1),isnull(b.nom,''),i.UpdUser,GETDATE()
 						From Inserted i
 						Left Outer Join [256DBF].dbf.prdstobos b On b.COD=i.ProdCliID
 						Left Outer Join [pro].[ProductsErpHos] c On i.ProductID=c.ProductID
 							and i.ProdCliID=c.ProdCliID
-						Where i.ProdCliID>0 and c.ProdCliID is null
+						Where i.ProdCliID>0 and c.ProdCliID is null 
 
 				Insert Into [pro].[ProductsErpHos]
 					(ProductID,ProdCliID,UnitsCli,Description,UpdUser,UpdDate)
-					Select i.productid,isnull(b.cod,0),isnull(b.UNI,1),isnull(b.nom,''),i.UpdUser,GETDATE()
+					Select i.productid,isnull(b.cod,i.ProdClnID),isnull(b.UNI,1),isnull(b.nom,''),i.UpdUser,GETDATE()
 						From Inserted i
 						Left Outer Join [256DBF].dbf.prdstobos b On b.COD=i.ProdClnID
 						Left Outer Join [pro].[ProductsErpHos] c On i.ProductID=c.ProductID
 							and i.ProdClnID=c.ProdCliID
-						Where i.ProdClnID>0 and c.ProdCliID is null
+						Where i.ProdClnID>0 and c.ProdCliID is null 
 
 				Update [pro].[Products]
 					Set LastCost=z.LastCost,BaseCost=z.BaseCost,AverageCost=z.AverageCost,

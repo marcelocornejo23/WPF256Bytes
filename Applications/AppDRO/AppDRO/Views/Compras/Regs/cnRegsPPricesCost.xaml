@@ -137,14 +137,17 @@
                 valWidth="50" lblWidth="20"
                 cntMargin="0,0,10,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>            
-        </Grid>        
-        <Grid Grid.Row="2" Margin="5,5,5,5">
+        </Grid>
+        <dro:ccCboProducts Grid.Row="2" x:Name="ProductID" 
+            cntMargin="0,0,0,0"
+            Style="{DynamicResource proProductRepStyle}"/>
+        <Grid Grid.Row="3" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1375" Height="480" Margin="10,0,10,0"
+                Width="1375" Height="460" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="5"
@@ -575,7 +578,7 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
-        <Grid Grid.Row="3">
+        <Grid Grid.Row="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>

@@ -75,6 +75,7 @@ namespace AppDRO
                 UpdReplCost.IsEnabled = true;
                 UpdReplCosN.IsEnabled = true;
                 InPriceList.IsEnabled = true;
+                ProductID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
@@ -88,7 +89,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (objReg.LaboratoryID == 0 & objReg.DrugID == 0 & objReg.PTypeID == 0 & objReg.HTypeID == 0
+            if (objReg.ProductID == 0 & objReg.LaboratoryID == 0 & objReg.DrugID == 0 & objReg.PTypeID == 0 & objReg.HTypeID == 0
                 & objReg.GroupID==0 & objReg.CostDesc==0 & objReg.ClipStock==0 & objReg.UCostCli==0
                 & objReg.InPriceList==0 & objReg.RelErpCli==0 & objReg.UpdReplCost==0 & objReg.UpdReplCosN==0)
             {
@@ -112,6 +113,7 @@ namespace AppDRO
                             ucr.btnEnabled(true, true);
                         }
                         LaboratoryID.IsEnabled = false;
+                        ProductID.IsEnabled = false;
                         DrugID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
                         HTypeID.IsEnabled = false;

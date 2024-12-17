@@ -14,6 +14,7 @@ namespace EdlDRO.Compras
     {
         #region Fields
         private int _ctempid;
+        private int _productid;
         private int _laboratoryid;
         private int _drugid;
         private int _ptypeid;
@@ -39,6 +40,11 @@ namespace EdlDRO.Compras
         {
             get { return _ctempid; }
             set { _ctempid = value; RaisePropertyChanged("CTempID"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
         }
         public int LaboratoryID
         {

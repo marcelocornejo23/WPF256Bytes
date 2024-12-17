@@ -1,5 +1,6 @@
 ﻿Create Or Alter Procedure [pur].[uspGetPricesCostProd]
 (
+	@ProductID int,
 	@LaboratoryID int,@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupID int,
 	@CostDesc int,@Active int,@Enabled int,
@@ -49,7 +50,8 @@ Begin
 			Left Outer Join [pro].[ProductsErpHos] x On a.ProductID=x.ProductID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when a.ProductID<80000 then a.ProductID else 0 end)=y.COD
 			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
-			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
+			Where (@ProductID=0 or @ProductID=a.ProductID)
+			and (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
 			and (@DrugID=0 or @DrugID=a.DrugID)
 			and (@PTypeID=0 or @PTypeID=a.PTypeID)
 			and (@HTypeID=0 or @HTypeID=a.HTypeID)
