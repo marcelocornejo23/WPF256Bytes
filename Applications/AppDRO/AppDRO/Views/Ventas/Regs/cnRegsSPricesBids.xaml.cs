@@ -167,6 +167,27 @@ namespace AppDRO
         }
         #endregion
 
+        #region ValidBeginProcess
+        public override string ValidBeginProcess()
+        {
+            string RetVal = "";
+            bool FlagNeg = false;
+            foreach (EdlDRO.Ventas.dgProductPricesBids item in objReg.Products)
+            {
+                if (item.L3UtiPrice < 0)
+                {
+                    FlagNeg = true;
+                    break;
+                }
+            }
+            if (FlagNeg)
+            {
+                RetVal = "EXISTEN PRODUCTOS CON UTILIDAD NEGATIVA";
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region Process
         public override string Process()
         {

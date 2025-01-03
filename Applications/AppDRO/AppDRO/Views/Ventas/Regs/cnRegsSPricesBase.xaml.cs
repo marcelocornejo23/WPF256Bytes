@@ -157,9 +157,12 @@ namespace AppDRO
                         btnSearch.IsEnabled = false;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;
-                        btnTroq.IsEnabled = true;
-                        btnHosp.IsEnabled = true;
-                        btnTodo.IsEnabled = true;
+                        //btnTroq.IsEnabled = true;
+                        //btnHosp.IsEnabled = true;
+                        //btnTodo.IsEnabled = true;
+                        btnTroq.IsEnabled = false;
+                        btnHosp.IsEnabled = false;
+                        btnTodo.IsEnabled = false;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();
                         Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
@@ -256,9 +259,25 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if(ApplyDtos)
+            bool FlagNeg=false;
+            foreach (EdlDRO.Ventas.dgProductPricesBase item in objReg.Products)
             {
-                RetVal = "*SE APLICARON DESCUENTOS GENERALES SOBRE LOS PRODUCTOS, DESEA PROCESAR";
+                if(item.L1UtiPrice<0)
+                {
+                    FlagNeg = true;
+                    break;
+                }
+            }
+            if (FlagNeg)
+            {
+                RetVal = "EXISTEN PRODUCTOS CON UTILIDAD NEGATIVA";
+            }
+            else
+            {
+                if (ApplyDtos)
+                {
+                    RetVal = "*SE APLICARON DESCUENTOS GENERALES SOBRE LOS PRODUCTOS, DESEA PROCESAR";
+                }
             }
             return RetVal;
         }
