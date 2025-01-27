@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.31402.337
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35431.28
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDBF", "AppDBF\AppDBF.csproj", "{7D995A71-6572-4B2C-BC9C-DCC52CEF06AE}"
 EndProject
@@ -26,6 +26,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlDBF", "EdlDBF\EdlDBF.csproj", "{B69DA286-1826-4C72-B46B-AE1199D22CEE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlDBF", "BrlDBF\BrlDBF.csproj", "{CF4A33E3-8D4E-4CA2-A39D-0BCDF4AAF7C1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SrvLIC", "..\SrvLIC\SrvLIC.csproj", "{D6EDC566-D068-4D69-9141-BCA61F024872}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -83,6 +85,10 @@ Global
 		{CF4A33E3-8D4E-4CA2-A39D-0BCDF4AAF7C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CF4A33E3-8D4E-4CA2-A39D-0BCDF4AAF7C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CF4A33E3-8D4E-4CA2-A39D-0BCDF4AAF7C1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6EDC566-D068-4D69-9141-BCA61F024872}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6EDC566-D068-4D69-9141-BCA61F024872}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6EDC566-D068-4D69-9141-BCA61F024872}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6EDC566-D068-4D69-9141-BCA61F024872}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -91,7 +97,7 @@ Global
 		SolutionGuid = {2AF9A41E-8DC6-4FA2-B5F3-9C520D8D7793}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 13
+		SccNumberOfProjects = 14
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -131,5 +137,8 @@ Global
 		SccProjectUniqueName12 = BrlDBF\\BrlDBF.csproj
 		SccProjectName12 = BrlDBF
 		SccLocalPath12 = BrlDBF
+		SccProjectUniqueName13 = ..\\SrvLIC\\SrvLIC.csproj
+		SccProjectName13 = ../SrvLIC
+		SccLocalPath13 = ..\\SrvLIC
 	EndGlobalSection
 EndGlobal
