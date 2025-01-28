@@ -55,7 +55,6 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [sal].[uspGetDocsTendersDetail]
 (
 	@DocID int,@UserLog varchar(20)
@@ -65,7 +64,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,a.ItemAlt,
+		Select a.DocID,a.Item,a.ProductID,a.ItemAlt,a.ItemSup,
 			ProductName=isnull(b.ProductName,''),
 			Detail=isnull(b.Detail,''),
 			UnitName=isnull(b.UnitName,''),
@@ -88,7 +87,7 @@ Begin
 			b.UTypeID,b.UTypeName,b.AverageCost,
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
 			a.DecPrice,a.PriceUnit,a.FixPrice,
-			a.AverageCost,a.UnitPCost,
+			a.AverageCost,a.UnitPCost,a.PerUti,
 			a.QtyOrd,a.QtyTen,a.Note
 			From [sal].[TendersDetail] a
 			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
@@ -135,13 +134,13 @@ Begin
 					and y.ProductID=z.ProductID
 				Where DocID=@DocID and z.ProductID is null
 			Update [sal].[TendersDetail]
-				Set Item=z.Item,ItemAlt=z.ItemAlt,
+				Set Item=z.Item,ItemAlt=z.ItemAlt,ItemSup=z.ItemSup,
 					Note=z.Note,ExpDate=z.ExpDate,
 					UnitPrice=z.UnitPrice,Disc1=z.Disc1,Disc2=z.Disc2,
 					DecPrice=z.DecPrice,Units=z.Units,
 					PriceUnit=z.PriceUnit,FixPrice=z.FixPrice,
 					AverageCost=z.AverageCost,UnitPCost=z.UnitPCost,
-					QtyOrd=z.QtyOrd,QtyTen=z.QtyTen
+					PerUti=z.PerUti,QtyOrd=z.QtyOrd,QtyTen=z.QtyTen
 				From [sal].[TendersDetail] y,
 				(Select DocID=@DocID,ProductID=x.ProductID,
 					DrugID=x.DrugID,Power=x.Power,
@@ -152,17 +151,19 @@ Begin
 					PriceUnit=x.PriceUnit,FixPrice=x.FixPrice,
 					AverageCost=x.AverageCost,UnitPCost=x.UnitPCost,
 					QtyOrd=x.QtyOrd,QtyTen=x.QtyTen,
-					Item=x.Item,ItemAlt=x.ItemAlt,Note=x.Note
+					ItemAlt=x.ItemAlt,ItemSup=x.ItemSup,
+					PerUti=x.PerUti,Item=x.Item,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DrugID int,Power varchar(16),
 						DosageID int,MUnitID int,ProductID int,
-						Item int,ItemAlt char(1),ExpDate char(4),
+						Item int,ItemAlt char(1),
+						ExpDate char(4),ItemSup char(1),
 						UnitPrice money,DecPrice tinyint,
 						Disc1 decimal(19,7),Disc2 decimal(9,2),
 						AverageCost money,UnitPCost money,
 						QtyOrd int,QtyTen int,Units int,
 						PriceUnit bit,FixPrice bit,
-						Note varchar(250)) x) z
+						PerUti decimal(19,7),Note varchar(250)) x) z
 				Where y.DocID=z.DocID 
 					and y.DrugID=z.DrugID
 					and y.Power=z.Power
@@ -170,29 +171,30 @@ Begin
 					and y.DosageID=z.DosageID
 					and y.ProductID=z.ProductID
 			Insert Into [sal].[TendersDetail]
-				(DocID,Item,ItemAlt,DrugID,Power,DosageID,MUnitID,
+				(DocID,Item,ItemAlt,ItemSup,DrugID,Power,DosageID,MUnitID,
 					ProductID,ExpDate,
 					UnitPrice,Disc1,Disc2,
 					DecPrice,PriceUnit,FixPrice,
-					AverageCost,UnitPCost,
+					AverageCost,UnitPCost,PerUti,
 					Units,QtyOrd,QtyTen,Note)
-				Select @DocID,x.Item,x.ItemAlt,x.DrugID,x.Power,
+				Select @DocID,x.Item,x.ItemAlt,x.ItemSup,x.DrugID,x.Power,
 					x.DosageID,x.MUnitID,
 					x.ProductID,x.ExpDate,
 					x.UnitPrice,x.Disc1,x.Disc2,
 					x.DecPrice,x.PriceUnit,x.FixPrice,
-					x.AverageCost,x.UnitPCost,
+					x.AverageCost,x.UnitPCost,x.PerUti,
 					x.Units,x.QtyOrd,x.QtyTen,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DrugID int,Power varchar(16),
 						DosageID int,MUnitID int,ProductID int,
-						Item int,ItemAlt char(1),ExpDate char(4),
+						Item int,ExpDate char(4),
+						ItemAlt char(1),ItemSup char(1),
 						UnitPrice money,DecPrice tinyint,
 						Disc1 decimal(19,7),Disc2 decimal(9,2),
 						AverageCost money,UnitPCost money,
 						Units int,QtyOrd int,QtyTen int,
 						PriceUnit bit,FixPrice bit,
-						Note varchar(250)) x
+						PerUti decimal(19,7),Note varchar(250)) x
 					Left Outer Join [sal].[TendersDetail] y On @DocID=y.DocID
 						and x.DrugID=y.DrugID
 						and x.Power=y.Power
@@ -203,6 +205,72 @@ Begin
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspDelDocsTenders] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [sal].[Tenders]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspActDocsTenders] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@StdID char(1),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [sal].[Tenders] 
+			Set StdID=@StdID,UpdUser=@UserLog,UpdDate=getdate() 
+			From [sal].[Tenders]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -239,11 +307,11 @@ Begin
 					SPersonID,StockID,PurchaseOrder,TemplateID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,QtyFracc,QtyItems,
-					FDiscount,DiscountG,
+					FDiscount,DiscountG,Priority,
 					TenderTypeID,TenderNum,TenDate,
 					PriceUnit,PriceQPed,
 					OpeDate,OpeHour,DaysBid,DaysDis,Expediente,
-					Priority,PerUtiMin,PerUtiSug,
+					PerUtiMin,PerUtiSug,PerUtiVar,PerUtiApl,
 					AmountGar,AmountSel,AmountPli,
 					NoteHeader,NoteFooter,
 					NoteDispatch,NoteInvoice,
@@ -253,11 +321,11 @@ Begin
 					SPersonID,StockID,PurchaseOrder,TemplateID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,QtyFracc,QtyItems,
-					FDiscount,DiscountG,
+					FDiscount,DiscountG,Priority,
 					TenderTypeID,TenderNum,TenDate,
 					PriceUnit,PriceQPed,
 					OpeDate,OpeHour,DaysBid,DaysDis,Expediente,
-					Priority,PerUtiMin,PerUtiSug,
+					PerUtiMin,PerUtiSug,PerUtiVar,PerUtiApl,
 					AmountGar,AmountSel,AmountPli,
 					NoteHeader,NoteFooter,
 					NoteDispatch,NoteInvoice,
@@ -268,8 +336,8 @@ Begin
 						SPersonID int,StockID int,PurchaseOrder varchar(20),TemplateID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,QtyFracc tinyint,QtyItems int,
-						FDiscount bit,DiscountG smallmoney,
-						PerUtiMin smallmoney,PerUtiSug smallmoney,
+						FDiscount bit,DiscountG smallmoney,PerUtiApl char(1),
+						PerUtiMin smallmoney,PerUtiSug smallmoney,PerUtiVar smallmoney,
 						TenderTypeID int,TenderNum varchar(20),TenDate date,
 						PriceUnit bit,PriceQPed bit,
 						OpeDate date,OpeHour char(5),DaysBid int,DaysDis int,
@@ -325,6 +393,7 @@ Begin
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
 					QtyFracc=x.QtyFracc,QtyItems=x.QtyItems,
 					PerUtiMin=x.PerUtiMin,PerUtiSug=x.PerUtiSug,
+					PerUtiVar=x.PerUtiVar,PerUtiApl=x.PerUtiApl,
 					FDiscount=x.FDiscount,DiscountG=x.DiscountG,Priority=x.Priority,
 					TenderTypeID=x.TenderTypeID,TenderNum=x.TenderNum,
 					TenDate=x.TenDate,PriceUnit=x.PriceUnit,PriceQPed=x.PriceQPed,
@@ -341,8 +410,8 @@ Begin
 						SPersonID int,StockID int,PurchaseOrder varchar(20),TemplateID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,QtyFracc tinyint,QtyItems int,
-						FDiscount bit,DiscountG smallmoney,
-						PerUtiMin smallmoney,PerUtiSug smallmoney,
+						FDiscount bit,DiscountG smallmoney,PerUtiApl char(1),
+						PerUtiMin smallmoney,PerUtiSug smallmoney,PerUtiVar smallmoney,
 						TenderTypeID int,TenderNum varchar(20),TenDate date,
 						PriceUnit bit,PriceQPed bit,
 						OpeDate date,OpeHour char(5),DaysBid int,DaysDis int,
@@ -365,38 +434,6 @@ Begin
 		Declare @ErrorID int,@RaisError bit=1
 		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [sal].[uspDelDocsTenders] 
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [sal].[Tenders]
-			Where DocID In (Select DocID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int))
-		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -427,40 +464,6 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [sal].[uspActDocsTenders] 
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@StdID char(1),@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Update [sal].[Tenders] 
-			Set StdID=@StdID,UpdUser=@UserLog,UpdDate=getdate() 
-			From [sal].[Tenders]
-			Where DocID In (Select DocID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int))
-		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

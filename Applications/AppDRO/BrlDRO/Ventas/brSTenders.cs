@@ -50,6 +50,8 @@ namespace BrlDRO.Ventas
                     oEntity.QtyItems = Bdl256.fnHelper.ConvertToInt32(dr["QtyItems"]);
                     oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
                     oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
+                    oEntity.PerUtiVar = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiVar"]);
+                    oEntity.PerUtiApl = dr["PerUtiApl"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     if (oEntity.StdID.Length == 0) oEntity.StdID = " ";
@@ -116,6 +118,7 @@ namespace BrlDRO.Ventas
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.ItemAlt = dr["ItemAlt"].ToString().Trim();
+                    oEntity.ItemSup = dr["ItemSup"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
@@ -125,6 +128,7 @@ namespace BrlDRO.Ventas
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                    oEntity.PerUti = Bdl256.fnHelper.ConvertToDecimal(dr["PerUti"]);
                     oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);

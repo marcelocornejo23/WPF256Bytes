@@ -38,6 +38,8 @@ namespace EdlDRO.Ventas
         private bool _finprice;
         private bool _rowautomatic;
         private int _qtyitems;
+        private decimal _perutivar;
+        private string _perutiapl;
         #endregion
 
         #region Properties
@@ -153,6 +155,16 @@ namespace EdlDRO.Ventas
             get { return _qtyitems; }
             set { _qtyitems = value; RaisePropertyChanged("QtyItems"); }
         }
+        public decimal PerUtiVar
+        {
+            get { return _perutivar; }
+            set { _perutivar = value; RaisePropertyChanged("PerUtiVar"); }
+        }
+        public string PerUtiApl
+        {
+            get { return _perutiapl; }
+            set { _perutiapl = value; RaisePropertyChanged("PerUtiApl"); }
+        }
         #endregion
 
         #region Varios
@@ -251,6 +263,8 @@ namespace EdlDRO.Ventas
         private int _qtyord;
         private int _qtyten;
         private string _itemalt = "";
+        private string _itemsup = "";
+        private decimal _peruti;
         #endregion
 
         #region Properties
@@ -270,6 +284,12 @@ namespace EdlDRO.Ventas
                     UpdPrices();
                 }
             }
+        }
+
+        public string ItemSup
+        {
+            get { return _itemsup; }
+            set { _itemsup = value; RaisePropertyChanged("ItemSup"); }
         }
         public bool FixPrice
         {
@@ -298,7 +318,11 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("TotTen");
             }
         }
-
+        public decimal PerUti
+        {
+            get { return _peruti; }
+            set { _peruti = value; RaisePropertyChanged("PerUti"); }
+        }
         public override void UpdTotPrice()
         {
             RaisePropertyChanged("TotOrd");
