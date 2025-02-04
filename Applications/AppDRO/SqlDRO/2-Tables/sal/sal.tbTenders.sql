@@ -130,6 +130,8 @@ CREATE TABLE [sal].[TendersDetail](
 	[QtyTen] [int] NOT NULL,
 	[Quantity] As (case when PriceUnit=0 then QtyTen else QtyTen*Units end) PERSISTED,
 	[Note] [gen].[Note],
+	[ProdCliID] [pro].[ProductID] NOT NULL,
+	[ProdCliName] [varchar](30) NOT NULL default(''),
  CONSTRAINT [PK_sal.TendersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [DrugID] ASC, [Power] ASC,
 		[MUnitID] ASC, [DosageID] ASC, [ProductID] ASC, [ItemAlt] ASC)
