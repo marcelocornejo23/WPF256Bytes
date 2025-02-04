@@ -33,6 +33,11 @@ Begin
 	Begin Try
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			DueDays=datediff(day,a.DueDate,GetDate()),
+			FinDate=case when substring(a.Doc,1,2)='NC' then a.DueDate else
+				case when x.FinDate is null then a.DueDate else x.FinDate end end,
+			TolDate=case when substring(a.Doc,1,2)='NC' then a.DueDate else
+				dateadd(dd,p.DaysTol,case when x.FinDate is null 
+				then a.DueDate else x.FinDate end) end,
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -58,6 +63,7 @@ Begin
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -71,6 +77,7 @@ Begin
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			DueDays=datediff(day,a.DueDate,GetDate()),
+			FinDate=a.DueDate,TolDate=a.DueDate,
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -107,7 +114,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			DueDays=0,
+			DueDays=0,FinDate=a.DueDate,TolDate=a.DueDate,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
@@ -161,6 +168,11 @@ Begin
 	Begin Try
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			DueDays=datediff(day,a.DueDate,GetDate()),
+			FinDate=case when substring(a.Doc,1,2)='NC' then a.DueDate else
+				case when x.FinDate is null then a.DueDate else x.FinDate end end,
+			TolDate=case when substring(a.Doc,1,2)='NC' then a.DueDate else
+				dateadd(dd,p.DaysTol,case when x.FinDate is null 
+				then a.DueDate else x.FinDate end) end,
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -186,6 +198,7 @@ Begin
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where a.DueDate>=@DateIni and a.DueDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -199,6 +212,7 @@ Begin
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			DueDays=datediff(day,a.DueDate,GetDate()),
+			FinDate=a.DueDate,TolDate=a.DueDate,
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -234,7 +248,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			DueDays=0,
+			DueDays=0,FinDate=a.DueDate,TolDate=a.DueDate,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
@@ -284,10 +298,16 @@ Create Or Alter  Procedure [sal].[uspRepAccountsTol]
 	@UserLog varchar(20)
 )
 As
+--EXEC [sal].[uspRepAccountsTol] 18,0,0,0,0,0,'19000101','20250402','MC'
 Begin
 	Begin Try
-		Select a.Doc,Note=a.State,a.DocDate,
-			DueDate=x.FinDate,DueDays=datediff(day,x.FinDate,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
+			DueDays=datediff(day,a.DueDate,GetDate()),
+			FinDate=case when substring(a.Doc,1,2)='NC' then a.DueDate else
+				case when x.FinDate is null then a.DueDate else x.FinDate end end,
+			TolDate=case when substring(a.Doc,1,2)='NC' then a.DueDate else
+				dateadd(dd,p.DaysTol,case when x.FinDate is null 
+				then a.DueDate else x.FinDate end) end,
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -313,6 +333,7 @@ Begin
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
+			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Where x.FinDate>=@DateIni and x.FinDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
@@ -326,6 +347,7 @@ Begin
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,
 			DueDate=a.DueDate,DueDays=datediff(day,a.DueDate,GetDate()),
+			FinDate=a.DueDate,TolDate=a.DueDate,
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -361,6 +383,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,DueDays=0,
+		    FinDate=a.DueDate,TolDate=a.DueDate,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
@@ -399,7 +422,6 @@ Begin
 	End Catch
 End	
 GO
-
 
 Create Procedure [sal].[uspRepAccountsBal]
 (

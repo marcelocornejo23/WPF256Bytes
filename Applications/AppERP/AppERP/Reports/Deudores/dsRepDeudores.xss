@@ -8,7 +8,7 @@
   <Shapes>
     <Shape ID="DesignTable:dtCustomers" ZOrder="9" X="58" Y="102" Height="296" Width="151" AdapterExpanded="true" DataTableExpanded="true" OldAdapterHeight="0" OldDataTableHeight="0" SplitterPosition="292" />
     <Shape ID="DesignTable:dtInvoicesDet" ZOrder="8" X="248" Y="103" Height="200" Width="150" AdapterExpanded="true" DataTableExpanded="true" OldAdapterHeight="0" OldDataTableHeight="0" SplitterPosition="196" />
-    <Shape ID="DesignTable:dtAccountsPen" ZOrder="6" X="598" Y="53" Height="467" Width="153" AdapterExpanded="true" DataTableExpanded="true" OldAdapterHeight="0" OldDataTableHeight="0" SplitterPosition="463" />
+    <Shape ID="DesignTable:dtAccountsPen" ZOrder="6" X="598" Y="53" Height="257" Width="153" AdapterExpanded="true" DataTableExpanded="true" OldAdapterHeight="0" OldDataTableHeight="0" SplitterPosition="253" />
     <Shape ID="DesignTable:dtAccountsBal" ZOrder="7" X="808" Y="51" Height="257" Width="150" AdapterExpanded="true" DataTableExpanded="true" OldAdapterHeight="0" OldDataTableHeight="0" SplitterPosition="253" />
     <Shape ID="DesignTable:dtAccountsSum" ZOrder="5" X="1001" Y="42" Height="201" Width="157" AdapterExpanded="true" DataTableExpanded="true" OldAdapterHeight="0" OldDataTableHeight="0" SplitterPosition="197" />
     <Shape ID="DesignTable:dtPaymentsDet" ZOrder="4" X="431" Y="105" Height="200" Width="153" AdapterExpanded="true" DataTableExpanded="true" OldAdapterHeight="0" OldDataTableHeight="0" SplitterPosition="196" />

@@ -194,7 +194,12 @@ namespace EdlERP.Deudores
         public DateTime DocDate { get; set; }
         public string Doc { get; set; }
         public DateTime DueDate { get; set; }
+        public DateTime FinDate { get; set; }
+        public DateTime TolDate { get; set; }
         public int DueDays { get; set; }
+        public int DaysCre { get; set; }
+        public int DaysTol { get; set; }
+        public string DaysPlz { get; set; }
         public string Note { get; set; }
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }

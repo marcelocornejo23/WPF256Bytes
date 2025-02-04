@@ -1363,6 +1363,8 @@ namespace AppERP.Reports.Deudores {
             
             private global::System.Data.DataColumn columnDiasVto;
             
+            private global::System.Data.DataColumn columnPlazo;
+            
             private global::System.Data.DataColumn columnCodigo;
             
             private global::System.Data.DataColumn columnRazonSocial;
@@ -1461,6 +1463,14 @@ namespace AppERP.Reports.Deudores {
             public global::System.Data.DataColumn DiasVtoColumn {
                 get {
                     return this.columnDiasVto;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn PlazoColumn {
+                get {
+                    return this.columnPlazo;
                 }
             }
             
@@ -1619,6 +1629,7 @@ namespace AppERP.Reports.Deudores {
                         string Observaciones, 
                         System.DateTime FecVto, 
                         int DiasVto, 
+                        string Plazo, 
                         string Codigo, 
                         string RazonSocial, 
                         string Localidad, 
@@ -1640,6 +1651,7 @@ namespace AppERP.Reports.Deudores {
                         Observaciones,
                         FecVto,
                         DiasVto,
+                        Plazo,
                         Codigo,
                         RazonSocial,
                         Localidad,
@@ -1681,6 +1693,7 @@ namespace AppERP.Reports.Deudores {
                 this.columnObservaciones = base.Columns["Observaciones"];
                 this.columnFecVto = base.Columns["FecVto"];
                 this.columnDiasVto = base.Columns["DiasVto"];
+                this.columnPlazo = base.Columns["Plazo"];
                 this.columnCodigo = base.Columns["Codigo"];
                 this.columnRazonSocial = base.Columns["RazonSocial"];
                 this.columnLocalidad = base.Columns["Localidad"];
@@ -1710,6 +1723,8 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnFecVto);
                 this.columnDiasVto = new global::System.Data.DataColumn("DiasVto", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDiasVto);
+                this.columnPlazo = new global::System.Data.DataColumn("Plazo", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPlazo);
                 this.columnCodigo = new global::System.Data.DataColumn("Codigo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodigo);
                 this.columnRazonSocial = new global::System.Data.DataColumn("RazonSocial", typeof(string), null, global::System.Data.MappingType.Element);
@@ -1740,6 +1755,7 @@ namespace AppERP.Reports.Deudores {
                 base.Columns.Add(this.columnGrupo);
                 this.columnComprobante.MaxLength = 16;
                 this.columnObservaciones.MaxLength = 10;
+                this.columnPlazo.MaxLength = 10;
                 this.columnCodigo.MaxLength = 5;
                 this.columnRazonSocial.MaxLength = 50;
                 this.columnLocalidad.MaxLength = 30;
@@ -4970,6 +4986,22 @@ namespace AppERP.Reports.Deudores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string Plazo {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtAccountsPen.PlazoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Plazo\' in table \'dtAccountsPen\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtAccountsPen.PlazoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string Codigo {
                 get {
                     try {
@@ -5250,6 +5282,18 @@ namespace AppERP.Reports.Deudores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public void SetDiasVtoNull() {
                 this[this.tabledtAccountsPen.DiasVtoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public bool IsPlazoNull() {
+                return this.IsNull(this.tabledtAccountsPen.PlazoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public void SetPlazoNull() {
+                this[this.tabledtAccountsPen.PlazoColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

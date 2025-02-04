@@ -12,15 +12,15 @@ namespace BrlERP.Deudores
     {
         #region RepAccountsPen
         public List<EdlERP.Deudores.rpAccountPen> RepAccountsPen(int RepType,
-            int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID, 
-            int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
+            int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID,
+            int ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountPen> oCollection = new List<EdlERP.Deudores.rpAccountPen>();
             try
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
                 DataTable dt = oDal.RepData(RepType, CustomerID, InvTypeID, SPersonID,
-                    GroupID, CustTypeID, ProvinceID, 
+                    GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -28,6 +28,8 @@ namespace BrlERP.Deudores
                     EdlERP.Deudores.rpAccountPen oEntity = new EdlERP.Deudores.rpAccountPen();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
+                    oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
+                    oEntity.TolDate = Bdl256.fnHelper.ConvertToDateTime(dr["TolDate"]);
                     oEntity.DueDays = Bdl256.fnHelper.ConvertToInt32(dr["DueDays"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
@@ -47,6 +49,17 @@ namespace BrlERP.Deudores
                     oEntity.AmountDeu = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDeu"]);
                     oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
                     oEntity.AmountFin = oEntity.AmountDeu - Math.Round(oEntity.AmountDeu * oEntity.DiscFinc / 100, 2);
+                    oEntity.DaysCre = Convert.ToInt32((oEntity.FinDate - oEntity.DueDate).TotalDays);
+                    oEntity.DaysTol = Convert.ToInt32((oEntity.TolDate - oEntity.FinDate).TotalDays);
+                    oEntity.DaysPlz= oEntity.DueDays > 0 ? oEntity.DueDays.ToString("###") : "";
+                    if(string.IsNullOrEmpty(oEntity.DaysPlz))
+                        oEntity.DaysPlz = oEntity.DaysCre > 0 ? oEntity.DaysCre.ToString("###") : "";
+                    else
+                        oEntity.DaysPlz = oEntity.DaysPlz + (oEntity.DaysCre > 0 ? "+" + oEntity.DaysCre.ToString("###") : "");
+                    if (string.IsNullOrEmpty(oEntity.DaysPlz))
+                        oEntity.DaysPlz = oEntity.DaysTol > 0 ? oEntity.DaysTol.ToString("###") : "";
+                    else
+                        oEntity.DaysPlz = oEntity.DaysPlz + (oEntity.DaysTol > 0 ? "+" + oEntity.DaysTol.ToString("###") : "");
                     oCollection.Add(oEntity);
                 }
             }
@@ -61,7 +74,7 @@ namespace BrlERP.Deudores
         #region RepAccountsBal
         public List<EdlERP.Deudores.rpAccountBal> RepAccountsBal(int RepType,
             int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID,
-            int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
+            int ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpAccountBal> oCollection = new List<EdlERP.Deudores.rpAccountBal>();
             try
@@ -110,7 +123,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
                 DataTable dt = oDal.RepData(RepType, CustomerID, InvTypeID, SPersonID,
-                    GroupID, CustTypeID, ProvinceID, 
+                    GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
