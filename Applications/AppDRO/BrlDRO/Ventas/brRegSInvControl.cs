@@ -49,6 +49,7 @@ namespace BrlDRO.Ventas
                     oItem.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oItem.UpdReplCost = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCost"]);
                     oItem.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCosN"]);
+                    oItem.UpdBaseCost = Bdl256.fnHelper.ConvertToBool(dr["UpdBaseCost"]);
                     oItem.CostCtrlDays = Bdl256.fnHelper.ConvertToInt32(dr["CostCtrlDays"]);
                     oItem.CostCtrlDate = Bdl256.fnHelper.ConvertToDateTime(dr["CostCtrlDate"]);
                     oEntities.Add(oItem);

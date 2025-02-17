@@ -521,7 +521,12 @@ namespace EdlDRO.Compras
                                 else
                                 {
                                     if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                        retval = "greenyellow";
+                                    {
+                                        if (UpdBaseCost)
+                                            retval = "greenyellow";
+                                        else
+                                            retval = "violeta";
+                                    }
                                     else
                                     {
                                         if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)

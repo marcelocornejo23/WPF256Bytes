@@ -347,7 +347,9 @@ namespace EdlDRO.Ventas
         public string UpdBaseCost
         {
             get { return _updbasecost; }
-            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost"); }
+            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
+                RaisePropertyChanged("ErpCos");
+            }
         }
         public decimal BaseCost
         {
@@ -428,7 +430,12 @@ namespace EdlDRO.Ventas
                         else
                         {
                             if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                retval = "V";
+                            {
+                                if(UpdBaseCost=="S")
+                                    retval = "V";
+                                else
+                                    retval = "L";
+                            }
                             else
                             {
                                 if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)

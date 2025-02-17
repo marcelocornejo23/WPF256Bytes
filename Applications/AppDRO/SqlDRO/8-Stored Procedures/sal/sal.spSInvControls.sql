@@ -17,7 +17,7 @@ Begin
 			ProductID=isnull(d.ProductID,0),ProductName=isnull(d.Name,''),
 			Detail=isnull(d.Detail,''),Units=isnull(d.Units,1),d.UPrice,d.BaseCost,
 			LisDisc1=isnull(f.Disc1,0),LisDisc2=isnull(f.Disc2,0),
-			UpdReplCost=isnull(d.UpdReplCost,0),UpdReplCosN=isnull(d.UpdReplCosN,0),
+			UpdReplCost=isnull(d.UpdReplCost,0),UpdReplCosN=isnull(d.UpdReplCosN,0),UpdBaseCost=isnull(d.UpdBaseCost,0),
 			d.CostCtrlDate,CostCtrlDays=case when d.ReplCostUpdDays>0 then d.ReplCostUpdDays
 				when d.HTypeID=1 and g.DaysUpdCostTroq>0 then g.DaysUpdCostTroq
 				when d.HTypeID<>1 and g.DaysUpdCostHosp>0 then g.DaysUpdCostHosp

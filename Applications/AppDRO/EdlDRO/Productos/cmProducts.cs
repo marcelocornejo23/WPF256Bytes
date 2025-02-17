@@ -485,6 +485,7 @@ namespace EdlDRO
             {
                 _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
                 RaisePropertyChanged("BaseCost");
+                RaisePropertyChanged("FlagAct");
             }
         }
         public bool? UpdReplCost
@@ -1329,7 +1330,12 @@ namespace EdlDRO
                                 else
                                 {
                                     if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                        retval = "greenyellow";
+                                    {
+                                        if ((bool)UpdBaseCost)
+                                            retval = "greenyellow";
+                                        else
+                                            retval = "violeta";
+                                    }
                                     else
                                     {
                                         if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)

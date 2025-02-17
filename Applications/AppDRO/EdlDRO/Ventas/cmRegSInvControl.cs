@@ -272,6 +272,7 @@ namespace EdlDRO.Ventas
         #region Flag
         private bool _updreplcost;
         private bool _updreplcosn;
+        private bool _updbasecost;
         private int _costctrldays;
         private DateTime _costctrldate;
         private decimal _basecost;
@@ -291,6 +292,15 @@ namespace EdlDRO.Ventas
             set
             {
                 _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
+                RaisePropertyChanged("FlagColor1");
+            }
+        }
+        public bool UpdBaseCost
+        {
+            get { return _updbasecost; }
+            set
+            {
+                _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
                 RaisePropertyChanged("FlagColor1");
             }
         }
@@ -342,7 +352,12 @@ namespace EdlDRO.Ventas
                             else
                             {
                                 if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                    retval = "greenyellow";
+                                {
+                                    if (UpdBaseCost)
+                                        retval = "greenyellow";
+                                    else
+                                        retval = "violeta";
+                                }
                                 else
                                 {
                                     if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)

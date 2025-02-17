@@ -798,6 +798,10 @@
                 <Setter Property="Background" Value="GreenYellow"/>
                 <Setter Property="Foreground" Value="GreenYellow"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding FlagAct}" Value="violeta">
+                <Setter Property="Background" Value="Magenta"/>
+                <Setter Property="Foreground" Value="Magenta"/>
+            </DataTrigger>            
             <DataTrigger Binding="{Binding FlagAct}" Value="brown">
                 <Setter Property="Background" Value="Brown"/>
                 <Setter Property="Foreground" Value="Brown"/>

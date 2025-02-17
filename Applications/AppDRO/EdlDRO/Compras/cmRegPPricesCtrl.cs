@@ -143,7 +143,7 @@ namespace EdlDRO.Compras
         private bool _upduprice;
         private bool _updlprice;
         private bool _updreplcost;
-        private bool _updreplcosn;  
+        private bool _updreplcosn;
         private bool _updbasecost;
         private decimal _pdisc1;
         private decimal _pdisc2;
@@ -243,7 +243,9 @@ namespace EdlDRO.Compras
         public bool UpdReplCost
         {
             get { return _updreplcost; }
-            set { _updreplcost = value; RaisePropertyChanged("UpdReplCost");
+            set
+            {
+                _updreplcost = value; RaisePropertyChanged("UpdReplCost");
                 RaisePropertyChanged("FlagColor1");
                 RaisePropertyChanged("FlagColor3");
             }
@@ -251,7 +253,9 @@ namespace EdlDRO.Compras
         public bool UpdReplCosN
         {
             get { return _updreplcosn; }
-            set { _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
+            set
+            {
+                _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
                 RaisePropertyChanged("FlagColor1");
                 RaisePropertyChanged("FlagColor3");
             }
@@ -510,7 +514,9 @@ namespace EdlDRO.Compras
         public bool CtrlUpdE
         {
             get { return _ctrlupde; }
-            set { _ctrlupde = value; RaisePropertyChanged("CtrlUpdE");
+            set
+            {
+                _ctrlupde = value; RaisePropertyChanged("CtrlUpdE");
                 RaisePropertyChanged("FlagColor2");
             }
         }
@@ -541,7 +547,12 @@ namespace EdlDRO.Compras
                                 else
                                 {
                                     if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                        retval = "greenyellow";
+                                    {
+                                        if (UpdBaseCost)
+                                            retval = "greenyellow";
+                                        else
+                                            retval = "violeta";
+                                    }
                                     else
                                     {
                                         if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
@@ -561,7 +572,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                string retval = CtrlUpdE? "green":"white";
+                string retval = CtrlUpdE ? "green" : "white";
                 return retval;
             }
         }
