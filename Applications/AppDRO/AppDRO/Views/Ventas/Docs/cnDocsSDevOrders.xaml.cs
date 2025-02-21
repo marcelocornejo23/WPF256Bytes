@@ -133,7 +133,10 @@ namespace AppDRO
             {
                 objDoc.AgentID = 0;
             }
-            AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+            else
+            {
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+            }
         }
         #endregion
 

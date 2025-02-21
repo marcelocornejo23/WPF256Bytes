@@ -55,6 +55,11 @@ namespace AppDRO
             base.Init();
             btnSearch.IsEnabled = true;
             dtgFileTypes.IsEnabled = true;
+            EdlDRO.Ventas.cmPricesFile obj = (EdlDRO.Ventas.cmPricesFile)_oEntContext;
+            foreach (EdlDRO.Ventas.dgFileTypes item in obj.FileTypes)
+            {
+                item.Process = true;
+            }
         }
         #endregion
 
