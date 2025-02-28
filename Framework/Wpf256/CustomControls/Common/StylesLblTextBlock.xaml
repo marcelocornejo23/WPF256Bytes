@@ -805,6 +805,14 @@
             <DataTrigger Binding="{Binding FlagAct}" Value="brown">
                 <Setter Property="Background" Value="Brown"/>
                 <Setter Property="Foreground" Value="Brown"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagAct}" Value="blue">
+                <Setter Property="Background" Value="Blue"/>
+                <Setter Property="Foreground" Value="Blue"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagAct}" Value="darkslategray">
+                <Setter Property="Background" Value="DarkSlateGray"/>
+                <Setter Property="Foreground" Value="DarkSlateGray"/>
             </DataTrigger>            
         </Style.Triggers>
     </Style>

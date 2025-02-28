@@ -24,7 +24,7 @@ Begin
 			e.Active,e.Discontinued,e.InPriceList,
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,e.LPrice,
-			e.PDisc1,e.PDisc2,e.PDisc3,e.UCostCli,
+			e.PDisc1,e.PDisc2,e.PDisc3,e.UCostCli,e.UpdReplCosN,
 			e.BaseCost,e.UpdBaseCost,e.ReplCostDate,e.InfNote,e.CostCtrlDate,
 			CostCtrlDays=case when e.ReplCostUpdDays>0 then e.ReplCostUpdDays
 				when e.HTypeID=1 and f.DaysUpdCostTroq>0 then f.DaysUpdCostTroq
@@ -86,7 +86,7 @@ Begin
 			PTypeName=isnull(h.Name,''),e.InfNote,
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,e.BaseCost
+			PurListID=b.PListID,e.BaseCost,e.UCostCli,e.UpdReplCosN
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -143,7 +143,7 @@ Begin
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,e.BaseCost
+			PurListID=b.PListID,e.BaseCost,e.UCostCli,e.UpdReplCosN
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -198,7 +198,7 @@ Begin
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,e.BaseCost,e.InfNote,a.PerUtiAdj
+			PurListID=b.PListID,e.BaseCost,e.InfNote,a.PerUtiAdj,e.UCostCli,e.UpdReplCosN
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'

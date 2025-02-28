@@ -8,6 +8,112 @@ namespace EdlDRO
 {
     public class DrogPricesHelper
     {
+        #region GetBaseCostColor
+        public static string GetBaseCostColor(int ProductID, bool Active, bool UpdReplCosN, 
+            bool UCostCli,decimal BaseCost, DateTime CostCtrlDate, int CostCtrlDays, bool UpdBaseCost)
+        {
+            string retval = "white";
+            if (ProductID != 0)
+            {
+                DateTime Hoy = DateTime.Today;
+                if (!Active)
+                    retval = "darkslategray";
+                else
+                {
+                    if (UpdReplCosN)
+                    {
+                        retval = "brown";
+                    }
+                    else
+                    {
+                        if (UCostCli)
+                        {
+                            if (BaseCost <= 0) retval = "red";
+                            else
+                            {
+                                if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
+                                {
+                                    if (UpdBaseCost)
+                                        retval = "greenyellow";
+                                    else retval = "violeta";
+                                }
+                                else
+                                {
+                                    if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                    {
+                                        if (UpdBaseCost)
+                                            retval = "red";
+                                        else retval = "blue";
+                                    }
+                                    else
+                                    {
+                                        if (UpdBaseCost)
+                                            retval = "yellow";
+                                        else retval = "gray";
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return retval;
+        }
+        #endregion
+
+        #region GetBaseCostColor
+        public static string GetBaseCostColorLetter(int ProductID, bool Active, bool UpdReplCosN,
+            bool UCostCli, decimal BaseCost, DateTime CostCtrlDate, int CostCtrlDays, bool UpdBaseCost)
+        {
+            string retval = "N";
+            if (ProductID != 0)
+            {
+                DateTime Hoy = DateTime.Today;
+                if (!Active)
+                    retval = "N";
+                else
+                {
+                    if (UpdReplCosN)
+                    {
+                        retval = "N";
+                    }
+                    else
+                    {
+                        if (UCostCli)
+                        {
+                            if (BaseCost <= 0) retval = "R";
+                            else
+                            {
+                                if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
+                                {
+                                    if (UpdBaseCost)
+                                        retval = "V";
+                                    else retval = "L";
+                                }
+                                else
+                                {
+                                    if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
+                                    {
+                                        if (UpdBaseCost)
+                                            retval = "R";
+                                        else retval = "Z";
+                                    }
+                                    else
+                                    {
+                                        if (UpdBaseCost)
+                                            retval = "A";
+                                        else retval = "G";
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return retval;
+        }
+        #endregion
+
         #region GetUnidPriceByUnitPrice
         public static decimal GetUnidPriceByUnitPrice(decimal UnitPrice, int Units, int DecPrice)
         {

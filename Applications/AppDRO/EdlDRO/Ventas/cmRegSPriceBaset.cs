@@ -174,6 +174,7 @@ namespace EdlDRO.Ventas
         public DateTime CostCtrlDate { get; set; }
         public int CostCtrlDays { get; set; }
         public bool UCostCli { get; set; }
+        public bool UpdReplCosN { get; set; }
         #endregion
 
         #region Lista
@@ -224,6 +225,7 @@ namespace EdlDRO.Ventas
         private DateTime _costctrldate;
         private int _costctrldays;
         private bool _ucostcli;
+        private bool _updreplcosn;
         #endregion
 
         #region Fields Similar
@@ -654,42 +656,22 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("FlagColor2");
             }
         }
+
+        public bool UpdReplCosN
+        {
+            get { return _updreplcosn; }
+            set
+            {
+                _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
+                RaisePropertyChanged("FlagColor1");
+            }
+        }
         public string FlagColor1
         {
             get
             {
-                string retval = "white";
-                if (ProductID != 0)
-                {
-                    DateTime Hoy = DateTime.Today;
-                    if (!(bool)Active)
-                        retval = "gray";
-                    else
-                    {
-                        if (UCostCli)
-                        {
-                            if (BaseCost <= 0) retval = "red";
-                            else
-                            {
-                                if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                {
-                                    if (UpdBaseCost)
-                                        retval = "greenyellow";
-                                    else
-                                        retval = "violeta";
-                                }
-                                else
-                                {
-                                    if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                        retval = "red";
-                                    else
-                                        retval = "yellow";
-                                }
-                            }
-                        }
-                    }
-                }
-                return retval;
+                return EdlDRO.DrogPricesHelper.GetBaseCostColor(ProductID, Active, UpdReplCosN,
+                        UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, UpdBaseCost);
             }
         }
         public string FlagColor2
@@ -791,15 +773,16 @@ namespace EdlDRO.Ventas
                         PDisc3 = y.First().PDisc3,
                         UpdBaseCost = y.First().UpdBaseCost,
                         ReplCostDate = y.First().ReplCostDate,
-                        InfNote = y.First().InfNote,    
+                        InfNote = y.First().InfNote,
                         SaleType = y.First().SaleType,
                         BaseCost = y.First().BaseCost,
                         CostCtrlDays = y.First().CostCtrlDays,
                         CostCtrlDate = y.First().CostCtrlDate,
-                        Active=y.First().Active,
-                        UCostCli=y.First().UCostCli,
-                        Discontinued=y.First().Discontinued,
-                        InPriceList = y.First().InPriceList,    
+                        Active = y.First().Active,
+                        UCostCli = y.First().UCostCli,
+                        UpdReplCosN = y.First().UpdReplCosN,
+                        Discontinued = y.First().Discontinued,
+                        InPriceList = y.First().InPriceList,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());

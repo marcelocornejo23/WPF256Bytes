@@ -59,6 +59,8 @@ namespace BrlDRO.Ventas
                         objReg.PerUtiAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiAdj"]);
                     if (oItem.PListID == objReg.PListID & objReg.PerHosAdj == 0)
                         objReg.PerHosAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosAdj"]);
+                    oItem.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
+                    oItem.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdRelCosN"]);
                 }
                 objReg.SetProducts();
             }

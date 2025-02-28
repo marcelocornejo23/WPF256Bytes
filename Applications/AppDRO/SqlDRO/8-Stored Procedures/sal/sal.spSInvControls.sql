@@ -15,7 +15,7 @@ Begin
 			UnitsCli=case when e.ProductID is not null then case when isnull(e.UnitsCli,1)=0 then 1 else isnull(e.UnitsCli,1) end else d.Units end,
 			InvDisc1=b.Disc1,InvDisc2=b.Disc2,InvPrice=b.UnitPrice,
 			ProductID=isnull(d.ProductID,0),ProductName=isnull(d.Name,''),
-			Detail=isnull(d.Detail,''),Units=isnull(d.Units,1),d.UPrice,d.BaseCost,
+			Detail=isnull(d.Detail,''),Units=isnull(d.Units,1),d.UPrice,d.BaseCost,d.UpdReplCosN,d.UCostCli,
 			LisDisc1=isnull(f.Disc1,0),LisDisc2=isnull(f.Disc2,0),
 			UpdReplCost=isnull(d.UpdReplCost,0),UpdReplCosN=isnull(d.UpdReplCosN,0),UpdBaseCost=isnull(d.UpdBaseCost,0),
 			d.CostCtrlDate,CostCtrlDays=case when d.ReplCostUpdDays>0 then d.ReplCostUpdDays

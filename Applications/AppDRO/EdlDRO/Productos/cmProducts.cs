@@ -1310,45 +1310,8 @@ namespace EdlDRO
         {
             get
             {
-                string retval = "white";
-                if (ProductID != 0 && Active != null)
-                {
-                    DateTime Hoy = DateTime.Today;
-                    if (!(bool)Active)
-                        retval = "gray";
-                    else
-                    {
-                        if (UpdReplCosN != null && (bool)UpdReplCosN)
-                        {
-                            retval = "brown";
-                        }
-                        else
-                        {
-                            if (UCostCli != null && (bool)UCostCli)
-                            {
-                                if (BaseCost <= 0) retval = "red";
-                                else
-                                {
-                                    if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                    {
-                                        if ((bool)UpdBaseCost)
-                                            retval = "greenyellow";
-                                        else
-                                            retval = "violeta";
-                                    }
-                                    else
-                                    {
-                                        if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                            retval = "red";
-                                        else
-                                            retval = "yellow";
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                return retval;
+                return EdlDRO.DrogPricesHelper.GetBaseCostColor(ProductID, (bool)Active, (bool)UpdReplCosN,
+                        (bool)UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, (bool)UpdBaseCost);
             }
         }
         #endregion

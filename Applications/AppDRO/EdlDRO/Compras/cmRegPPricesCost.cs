@@ -501,45 +501,8 @@ namespace EdlDRO.Compras
         {
             get
             {
-                string retval = "white";
-                if (ProductID != 0)
-                {
-                    DateTime Hoy = DateTime.Today;
-                    if (!(bool)Active)
-                        retval = "gray";
-                    else
-                    {
-                        if (UpdReplCosN)
-                        {
-                            retval = "brown";
-                        }
-                        else
-                        {
-                            if (UCostCli)
-                            {
-                                if (BaseCost <= 0) retval = "red";
-                                else
-                                {
-                                    if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                                    {
-                                        if (UpdBaseCost)
-                                            retval = "greenyellow";
-                                        else
-                                            retval = "violeta";
-                                    }
-                                    else
-                                    {
-                                        if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                            retval = "red";
-                                        else
-                                            retval = "yellow";
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                return retval;
+                return EdlDRO.DrogPricesHelper.GetBaseCostColor(ProductID, Active, UpdReplCosN,
+                        UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, UpdBaseCost);
             }
         }
         public string FlagColor2

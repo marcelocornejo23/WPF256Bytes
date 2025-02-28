@@ -249,7 +249,7 @@ namespace EdlDRO.Ventas
         private DateTime _lpricedate;
         private decimal _lprice;
         private decimal _pdisc1;
-        private decimal _pdisc2;    
+        private decimal _pdisc2;
         private decimal _pdisc3;
         private DateTime _pdiscdate;
         private decimal _padjprec;
@@ -259,6 +259,7 @@ namespace EdlDRO.Ventas
         private DateTime _replcostdate;
         private DateTime _costctrldate;
         private bool _ucostcli;
+        private bool _updreplcosn;
         public string FileName
         {
             get { return _filename; }
@@ -267,7 +268,9 @@ namespace EdlDRO.Ventas
         public int ProductID
         {
             get { return _productid; }
-            set { _productid = value; RaisePropertyChanged("ProductID");
+            set
+            {
+                _productid = value; RaisePropertyChanged("ProductID");
                 RaisePropertyChanged("ErpCos");
                 RaisePropertyChanged("UpdUnits");
             }
@@ -285,7 +288,9 @@ namespace EdlDRO.Ventas
         public int ProdClipID
         {
             get { return _prodclipid; }
-            set { _prodclipid = value; RaisePropertyChanged("ProdClipID");
+            set
+            {
+                _prodclipid = value; RaisePropertyChanged("ProdClipID");
                 RaisePropertyChanged("UpdUnits");
             }
         }
@@ -347,7 +352,9 @@ namespace EdlDRO.Ventas
         public string UpdBaseCost
         {
             get { return _updbasecost; }
-            set { _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
+            set
+            {
+                _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
                 RaisePropertyChanged("ErpCos");
             }
         }
@@ -369,14 +376,18 @@ namespace EdlDRO.Ventas
         public bool Active
         {
             get { return _active; }
-            set { _active = value; RaisePropertyChanged("Active");
+            set
+            {
+                _active = value; RaisePropertyChanged("Active");
                 RaisePropertyChanged("ErpCos");
             }
         }
         public DateTime ReplCostDate
         {
             get { return _replcostdate; }
-            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate");
+            set
+            {
+                _replcostdate = value; RaisePropertyChanged("ReplCostDate");
                 RaisePropertyChanged("FecCos");
             }
         }
@@ -392,7 +403,19 @@ namespace EdlDRO.Ventas
         public bool UCostCli
         {
             get { return _ucostcli; }
-            set { _ucostcli = value; RaisePropertyChanged("UCostCli");
+            set
+            {
+                _ucostcli = value; RaisePropertyChanged("UCostCli");
+                RaisePropertyChanged("ErpCos");
+            }
+        }
+
+        public bool UpdReplCosN
+        {
+            get { return _updreplcosn; }
+            set
+            {
+                _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
                 RaisePropertyChanged("ErpCos");
             }
         }
@@ -418,35 +441,8 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                string retval = "N";
-                if (ProductID != 0 & UCostCli)
-                {
-                    DateTime Hoy = DateTime.Today;
-                    if (!Active)
-                        retval = "G";
-                    else
-                    {
-                        if (BaseCost <= 0) retval = "R";
-                        else
-                        {
-                            if (CostCtrlDate.AddDays(CostCtrlDays) >= Hoy)
-                            {
-                                if(UpdBaseCost=="S")
-                                    retval = "V";
-                                else
-                                    retval = "L";
-                            }
-                            else
-                            {
-                                if (CostCtrlDate.AddDays(CostCtrlDays + CostCtrlDays) <= Hoy)
-                                    retval = "R";
-                                else
-                                    retval = "A";
-                            }
-                        }
-                    }
-                }
-                return retval;
+                return EdlDRO.DrogPricesHelper.GetBaseCostColorLetter(ProductID, Active, UpdReplCosN,
+                        UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, UpdBaseCost == "A" ? true : false);
             }
         }
     }
@@ -510,12 +506,12 @@ namespace EdlDRO.Ventas
                 FileTypeName = "LISTA DE PRECIOS PRODUCTOS",
                 FileName = "UpdPList",
                 Process = false
-            }); 
+            });
             FileTypes.Add(new dgFileTypes()
             {
                 FileTypeID = 1,
                 FileTypeName = "LISTA DE PRECIOS CLIENTES",
-                FileName="UpdCList",
+                FileName = "UpdCList",
                 Process = false
             });
             FileTypes.Add(new dgFileTypes()
