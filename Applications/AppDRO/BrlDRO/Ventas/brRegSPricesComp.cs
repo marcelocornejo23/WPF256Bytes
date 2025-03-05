@@ -53,7 +53,7 @@ namespace BrlDRO.Ventas
                     oItem.ApplyPTope = Bdl256.fnHelper.ConvertToBool(dr["ApplyPTope"]);
                     oItem.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oItem.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
-                    oItem.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdRelCosN"]);
+                    oItem.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCosN"]);
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();

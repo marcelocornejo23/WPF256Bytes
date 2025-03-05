@@ -60,7 +60,7 @@ namespace BrlDRO.Ventas
                     if (oItem.PListID == objReg.PListID & objReg.PerHosAdj == 0)
                         objReg.PerHosAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerHosAdj"]);
                     oItem.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
-                    oItem.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdRelCosN"]);
+                    oItem.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCosN"]);
                 }
                 objReg.SetProducts();
             }

@@ -1310,8 +1310,16 @@ namespace EdlDRO
         {
             get
             {
-                return EdlDRO.DrogPricesHelper.GetBaseCostColor(ProductID, (bool)Active, (bool)UpdReplCosN,
-                        (bool)UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, (bool)UpdBaseCost);
+                bool active = false;
+                if (Active != null && (bool)Active) active = (bool)Active;
+                bool updreplcosn = false;
+                if (UpdReplCosN != null && (bool)UpdReplCosN) updreplcosn = (bool)UpdReplCosN;
+                bool ucostcli = false;
+                if (UCostCli != null && (bool)UCostCli) ucostcli = (bool)UCostCli;
+                bool updbasecost = false;
+                if (UpdBaseCost != null && (bool)UpdBaseCost) updbasecost = (bool)UpdBaseCost;
+                return EdlDRO.DrogPricesHelper.GetBaseCostColor(ProductID, active, updreplcosn,
+                        ucostcli, BaseCost, CostCtrlDate, CostCtrlDays, updbasecost);
             }
         }
         #endregion
