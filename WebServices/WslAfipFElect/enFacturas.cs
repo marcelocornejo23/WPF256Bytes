@@ -210,6 +210,7 @@ namespace WslAfipFElect
     public class enFacturaDet : WslInt.enBaseInpc
     {
         #region Fields
+        private int _condicionivareceptorid;
         private int _concepto;
         private int _doctipo;
         private long _docnro;
@@ -227,9 +228,15 @@ namespace WslAfipFElect
         private DateTime _fchvtopago;
         private string _monid;
         private decimal _moncotiz;
+        private string _canmismonext;
         #endregion
 
         #region Properties
+        public int CondicionIvaReceptorId
+        {
+            get { return _condicionivareceptorid; }
+            set { _condicionivareceptorid = value; RaisePropertyChanged("CondicionIvaReceptorId"); }
+        }
         public int Concepto
         {
             get { return _concepto; }
@@ -315,6 +322,11 @@ namespace WslAfipFElect
         {
             get { return _moncotiz; }
             set { _moncotiz = value; RaisePropertyChanged("MonCotiz"); }
+        }
+        public string CanMisMonExt
+        {
+            get { return _canmismonext; }
+            set { _canmismonext = value; RaisePropertyChanged("CanMisMonExt"); }
         }
         #endregion
 

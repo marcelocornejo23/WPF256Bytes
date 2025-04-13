@@ -103,6 +103,8 @@ namespace WslAfipFElect
                 for (int i = 0; i < Facturas.Det.Count; i++)
                 {
                     WebReferenceTest.FECAEDetRequest item = new WebReferenceTest.FECAEDetRequest();
+                    item.CondicionIVAReceptorId = Facturas.Det[i].CondicionIvaReceptorId;
+                    item.CondicionIVAReceptorIdSpecified = true;
                     item.Concepto = Facturas.Det[i].Concepto;
                     item.DocTipo = Facturas.Det[i].DocTipo;
                     item.DocNro = Facturas.Det[i].DocNro;
@@ -129,7 +131,8 @@ namespace WslAfipFElect
                     }
                     item.MonId = Facturas.Det[i].MonId;
                     item.MonCotiz = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].MonCotiz, 10, 6);
-
+                    item.CanMisMonExt = Facturas.Det[i].CanMisMonExt;
+                    item.MonCotizSpecified = true;
                     if (Facturas.Det[i].CbtesAsoc.Count > 0)
                     {
                         item.CbtesAsoc = new WebReferenceTest.CbteAsoc[Facturas.Det[i].CbtesAsoc.Count];

@@ -102,7 +102,7 @@ namespace EdlDRO
                                     {
                                         if (UpdBaseCost)
                                             retval = "A";
-                                        else retval = "G";
+                                        else retval = "O";
                                     }
                                 }
                             }

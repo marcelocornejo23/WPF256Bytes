@@ -442,7 +442,7 @@ namespace EdlDRO.Ventas
             get
             {
                 return EdlDRO.DrogPricesHelper.GetBaseCostColorLetter(ProductID, Active, UpdReplCosN,
-                        UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, UpdBaseCost == "A" ? true : false);
+                        UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, UpdBaseCost == "S" ? true : false);
             }
         }
     }

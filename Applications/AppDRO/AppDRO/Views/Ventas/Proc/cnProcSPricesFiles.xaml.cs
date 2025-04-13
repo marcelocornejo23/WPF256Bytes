@@ -308,21 +308,29 @@ namespace AppDRO
 
                 foreach (EdlDRO.Ventas.cmProductData item in oCollection)
                 {
-                    int Renglon = Index + 1;
-                    dt.AddProductsDataRow(item.ProductID, item.ProdClipID, item.Units,
-                        item.HTypeID, item.UpdUPrice, item.UpdLPrice, item.LPrice, 
-                        Helper.ConvertToDD_MM_YYYY(item.LPriceDate), 
-                        item.PDisc1, item.PDisc2, item.PDisc3,
-                        Helper.ConvertToDD_MM_YYYY(item.PDiscDate),
-                        item.UpdBaseCost, item.BaseCost, 
-                        Helper.ConvertToDD_MM_YYYY(item.BaseCostDate),
-                        item.PAdjPrec,
-                        Helper.ConvertToDD_MM_YYYY(item.ReplCostDate),
-                        item.ErpCos,
-                        Helper.ConvertToDD_MM_YYYY(item.CostCtrlDate), 
-                        item.UpdUnits);
-                    Index++;
-                    pgpUpdate(Index);
+                    try
+                    {
+                        int Renglon = Index + 1;
+                        dt.AddProductsDataRow(item.ProductID, item.ProdClipID, item.Units,
+                            item.HTypeID, item.UpdUPrice, item.UpdLPrice, item.LPrice,
+                            Helper.ConvertToDD_MM_YYYY(item.LPriceDate),
+                            item.PDisc1, item.PDisc2, item.PDisc3,
+                            Helper.ConvertToDD_MM_YYYY(item.PDiscDate),
+                            item.UpdBaseCost, item.BaseCost,
+                            Helper.ConvertToDD_MM_YYYY(item.BaseCostDate),
+                            item.PAdjPrec,
+                            Helper.ConvertToDD_MM_YYYY(item.ReplCostDate),
+                            item.ErpCos,
+                            Helper.ConvertToDD_MM_YYYY(item.CostCtrlDate),
+                            item.UpdUnits);
+                        Index++;
+                        pgpUpdate(Index);
+                    }
+                    catch (Exception ex)
+                    {
+                        string msg = ex.Message.ToString();
+                        throw ex;
+                    }
                 }
                 string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
                     oFile.Extension, oFile.DateFolderType, oFile.DateFileType,

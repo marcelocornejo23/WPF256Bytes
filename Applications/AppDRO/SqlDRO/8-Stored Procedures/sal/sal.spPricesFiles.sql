@@ -85,9 +85,10 @@ Begin
 			Left Outer Join [pro].[Products] d On b.ProductID=d.ProductID
 			Left Outer Join [alf].[Laboratories] l On a.LaboratoryID=l.LaboratoryID
 			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
-			Where (a.Active=1 and 
+			Where ((a.Active=1 and 
 				case when a.ProductID>70000 and b.ProdCliID is null then 0 else 1 end=1
-				and d.Active=1) or isnull(c.ERPCOS,'')<>''
+				and d.Active=1) or isnull(c.ERPCOS,'')<>'')
+				and a.ProductID<>80215
 			Union
 		Select a.ProductID,ProductName=a.Name,a.Detail,
 			a.Active,a.UCostCli,a.UpdReplCosN,a.ReplCostDate,a.CostCtrlDate,
@@ -109,9 +110,10 @@ Begin
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] c On isnull(b.ProdCliID,case when a.ProductID<70000 then a.ProductID else 0 end)=c.COD
 			Left Outer Join [alf].[Laboratories] l On a.LaboratoryID=l.LaboratoryID
 			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
-			Where (a.Active=1 and b.ProdCliID is null 
+			Where ((a.Active=1 and b.ProdCliID is null 
 				and (a.UpdUPrice=0 or a.UCostCli=1 or a.CostCtrlDate>'20240101')
-				and a.ProductID<70000)  or isnull(c.ERPCOS,'')<>''
+				and a.ProductID<70000)  or isnull(c.ERPCOS,'')<>'')
+				and a.ProductID<>80215
 	End Try
 	Begin Catch
 		Set @Flag=-1

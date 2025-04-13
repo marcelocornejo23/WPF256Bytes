@@ -493,7 +493,7 @@
                    
                     
                     <DataGridTextColumn Binding="{Binding CostCtrlNote}" 
-                        Header="OBSERVACIONES" Width="250" 
+                        Header="POR FAVOR VERIFICAR" Width="250" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding InPriceList, UpdateSourceTrigger=PropertyChanged}" 
                         Header="LIS" Width="30" IsReadOnly="True" CanUserSort="True">

@@ -155,6 +155,7 @@ namespace BrlERP.Afip
                 }
                 Det.DocTipo = 80;
                 Det.DocNro = Convert.ToInt64(Invoice.Cuit);
+                Det.CondicionIvaReceptorId=Invoice.IvaID;
                 Det.CbteDesde = 1;
                 Det.CbteHasta = 1;
                 Det.ImpTotal = Invoice.Amount;

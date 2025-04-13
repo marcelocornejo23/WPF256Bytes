@@ -261,6 +261,11 @@
         <Setter Property="Background" Value="Silver"/>
         <Setter Property="Foreground" Value="Black"/>
     </Style>
+    <Style x:Key="DatagridColumnHeaderRedStyle" TargetType="{x:Type DataGridColumnHeader}" 
+        BasedOn="{StaticResource DatagridColumnHeaderStyle}">
+        <Setter Property="Background" Value="Red"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>    
     <Style x:Key="DatagridColumnHeaderAlterStyle" TargetType="{x:Type DataGridColumnHeader}" 
         BasedOn="{StaticResource DatagridColumnHeaderStyle}">
         <Setter Property="Background" Value="{DynamicResource SelectedBackgroundBrush}"/>

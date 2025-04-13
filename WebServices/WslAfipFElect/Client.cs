@@ -107,6 +107,8 @@ namespace WslAfipFElect
                 for (int i = 0; i < Facturas.Det.Count; i++)
                 {
                     WebReference.FECAEDetRequest item = new WebReference.FECAEDetRequest();
+                    item.CondicionIVAReceptorId = Facturas.Det[i].CondicionIvaReceptorId;
+                    item.CondicionIVAReceptorIdSpecified = true;
                     item.Concepto = Facturas.Det[i].Concepto;
                     item.DocTipo = Facturas.Det[i].DocTipo;
                     item.DocNro = Facturas.Det[i].DocNro;
@@ -136,7 +138,8 @@ namespace WslAfipFElect
                     }
                     item.MonId = Facturas.Det[i].MonId;
                     item.MonCotiz = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].MonCotiz, 10, 6);
-
+                    item.CanMisMonExt = Facturas.Det[i].CanMisMonExt;
+                    item.MonCotizSpecified = true;
                     if (Facturas.Det[i].CbtesAsoc.Count > 0)
                     {
                         item.CbtesAsoc = new WebReference.CbteAsoc[Facturas.Det[i].CbtesAsoc.Count];
@@ -423,13 +426,14 @@ namespace WslAfipFElect
                 List<WslInt.enTributoTipo> ColTributos = UpdTributos();
                 RetVal = RetVal + "Coleccion de Tributos" + Environment.NewLine + Environment.NewLine;
 
-                decimal Cotizacion = GetCotizacion("DOL");
+                string FchCotiz = DateTime.Now.ToShortDateString();
+                decimal Cotizacion = GetCotizacion("DOL", FchCotiz);
                 RetVal = RetVal + "Cotizacion Dolar Estadounidense: " + Cotizacion.ToString() + Environment.NewLine;
-                Cotizacion = GetCotizacion("007");
+                Cotizacion = GetCotizacion("007", FchCotiz);
                 RetVal = RetVal + "Cotizacion Florines Holandeses: " + Cotizacion.ToString() + Environment.NewLine;
-                Cotizacion = GetCotizacion("021");
+                Cotizacion = GetCotizacion("021", FchCotiz);
                 RetVal = RetVal + "Cotizacion Libras Esterlinas: " + Cotizacion.ToString() + Environment.NewLine;
-                Cotizacion = GetCotizacion("016");
+                Cotizacion = GetCotizacion("016", FchCotiz);
                 RetVal = RetVal + "Cotizacion Coronas Suecas: " + Cotizacion.ToString() + Environment.NewLine;
             }
             catch (Exception ex)
@@ -441,12 +445,12 @@ namespace WslAfipFElect
         #endregion
 
         #region GetCotizacion
-        private decimal GetCotizacion(string MonId)
+        private decimal GetCotizacion(string MonId, string FchCotiz)
         {
             decimal RetVal = 0;
             try
             {
-                WebReference.FECotizacionResponse RetObj = GetWsCotizacion(MonId);
+                WebReference.FECotizacionResponse RetObj = GetWsCotizacion(MonId, FchCotiz);
                 if (RetObj.ResultGet != null)
                 {
                     RetVal = WslAfipLogin.BaseHelper.ConvertToDecimal(RetObj.ResultGet.MonCotiz);
@@ -459,7 +463,7 @@ namespace WslAfipFElect
             return RetVal;
         }
         #region GetWsCotizacion
-        private WebReference.FECotizacionResponse GetWsCotizacion(string MonId)
+        private WebReference.FECotizacionResponse GetWsCotizacion(string MonId, string FchCotiz)
         {
             WebReference.FECotizacionResponse RetVal = new WebReference.FECotizacionResponse();
             try
@@ -467,7 +471,7 @@ namespace WslAfipFElect
                 WebReference.FEAuthRequest Auth = SetClient(false);
                 try
                 {
-                    RetVal = ws.FEParamGetCotizacion(Auth, MonId);
+                    RetVal = ws.FEParamGetCotizacion(Auth, MonId, FchCotiz);
                     if (RetVal.Errors != null)
                     {
                         if (!RetVal.Errors[0].Msg.ToLower().Contains("sin resultados"))
@@ -477,7 +481,7 @@ namespace WslAfipFElect
                 catch
                 {
                     Auth = SetClient(true);
-                    RetVal = ws.FEParamGetCotizacion(Auth, MonId);
+                    RetVal = ws.FEParamGetCotizacion(Auth, MonId, FchCotiz);
                 }
             }
             catch (Exception ex)
@@ -1046,6 +1050,7 @@ namespace WslAfipFElect
 
         #endregion
 
+        #region SerializeObjectToXML
         public static string SerializeObjectToXML(object obj)
         {
             try
@@ -1071,5 +1076,6 @@ namespace WslAfipFElect
                 return null;
             }
         }
+        #endregion
     }
 }
