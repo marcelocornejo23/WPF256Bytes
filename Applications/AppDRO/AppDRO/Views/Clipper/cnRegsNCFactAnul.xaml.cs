@@ -134,6 +134,7 @@ namespace AppDRO
                     Invoice.CreDate = DateTime.Now;
                     Invoice.CreUser = Wpf256.bcApplication._UserLog;
                     Invoice.Cuit = item.Cuit;
+                    Invoice.IvaID = item.IvaID; 
                     Invoice.CustomerID = item.CustomerID;
                     Invoice.CustPayID = item.CustomerID;
                     Invoice.DaysDue = item.DaysDue;

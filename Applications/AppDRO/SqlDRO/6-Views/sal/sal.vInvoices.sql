@@ -28,7 +28,7 @@ As
 			else a.Note end,
 		a.notefooter,a.copies,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed,
-		b.cuit,ivaname=isnull(d.Name,''),
+		b.cuit,b.ivaid,ivaname=isnull(d.Name,''),
 		paytypename=isnull(e.Name,''),paymethname=isnull(f.name,''),
 		postalcode=case when b.postalcode<>'' then b.postalcode
 			else c.postalcode end,c.provincename,
