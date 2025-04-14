@@ -43,7 +43,7 @@ namespace BrlERP.Afip
                     SrvLog.ServiceID = Service.ServiceID;
                     SrvLog.Params = (String.IsNullOrEmpty(Invoice.DocSource) ? "" : Invoice.DocSource + Environment.NewLine) +
                         "CLIENTE: " + Bdl256.fnHelper.StrZero(Invoice.CustomerID, 5) + Environment.NewLine +
-                        "CUIT: " + Invoice.Cuit + Environment.NewLine +
+                        "CUIT: " + Invoice.Cuit + " IVA: " + Bdl256.fnHelper.StrZero(Invoice.IvaID, 2) + Environment.NewLine +
                         "FECHA: " + Invoice.DocDate.ToShortDateString() + Environment.NewLine +
                         "IMPORTE PERIB: " + Invoice.AmountPIBr.ToString("##,###,###.00;;#") + Environment.NewLine +
                         "IMPORTE TOTAL: " + Invoice.Amount.ToString("##,###,###.00;;#");
@@ -77,18 +77,20 @@ namespace BrlERP.Afip
                     else
                     {
                         SrvLog.ProcOk = false;
-                        if (!String.IsNullOrEmpty(Respuesta.Errores))
-                        {
-                            SrvLog.Response += Environment.NewLine + Respuesta.Errores;
-                        }
-                        if (!String.IsNullOrEmpty(Respuesta.Observaciones))
-                        {
-                            SrvLog.Response += Environment.NewLine + Respuesta.Observaciones;
-                        }
-                        if(!String.IsNullOrEmpty(SrvLog.Response))
-                        {
-                            RetVal = SrvLog.Response;
-                        }
+                    }
+                    if (!String.IsNullOrEmpty(Respuesta.Errores))
+                    {
+                        SrvLog.Response = "ERRORES: " + Environment.NewLine;
+                        SrvLog.Response += Environment.NewLine + Respuesta.Errores;
+                    }
+                    if (!String.IsNullOrEmpty(Respuesta.Observaciones))
+                    {
+                        SrvLog.Response = SrvLog.Response + "OBSERVACIONES: " + Environment.NewLine;
+                        SrvLog.Response += Environment.NewLine + Respuesta.Observaciones;
+                    }
+                    if (!SrvLog.ProcOk & !String.IsNullOrEmpty(SrvLog.Response))
+                    {
+                        RetVal = SrvLog.Response;
                     }
                     Brl256.Srv.brServices oBiz = new Brl256.Srv.brServices();
                     if (!String.IsNullOrEmpty(SrvLog.Response))
@@ -166,6 +168,7 @@ namespace BrlERP.Afip
                 Det.ImpOpEx = Invoice.DocLet == "C" ? 0 : Invoice.AmountExen;
                 Det.MonId = "PES";
                 Det.MonCotiz = (decimal)1;
+                Det.CanMisMonExt = "N";
                 #endregion
 
                 #region Impuestos
