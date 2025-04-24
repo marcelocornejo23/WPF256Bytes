@@ -270,13 +270,13 @@ namespace AppDRO
             }
             if (FlagNeg)
             {
-                RetVal = "EXISTEN PRODUCTOS CON UTILIDAD NEGATIVA";
+                RetVal = "*EXISTEN PRODUCTOS CON UTILIDAD NEGATIVA";
             }
             else
             {
                 if (ApplyDtos)
                 {
-                    RetVal = "*SE APLICARON DESCUENTOS GENERALES SOBRE LOS PRODUCTOS, DESEA PROCESAR";
+                    RetVal = "*SE APLICARON DESCUENTOS GENERALES SOBRE LOS PRODUCTOS";
                 }
             }
             return RetVal;

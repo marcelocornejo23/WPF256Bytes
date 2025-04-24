@@ -241,7 +241,7 @@ namespace AppDRO
             }
             if (FlagNeg)
             {
-                RetVal = "EXISTEN PRODUCTOS CON UTILIDAD NEGATIVA";
+                RetVal = "*EXISTEN PRODUCTOS CON UTILIDAD NEGATIVA";
             }
             return RetVal;
         }

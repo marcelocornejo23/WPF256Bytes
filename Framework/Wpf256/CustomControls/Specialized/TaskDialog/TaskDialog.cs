@@ -493,6 +493,55 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region ShowWarningQuestion Method
+        [SecurityCritical]
+        public static MessageBoxResult ShowWarningYesNo(string header, string content)
+        {
+            return ShowWarningQuestion(header, content, TaskDialogResult.Button1);
+        }
+
+        [SecurityCritical]
+        public static MessageBoxResult ShowWarningNoYes(string header, string content)
+        {
+            return ShowWarningQuestion(header, content, TaskDialogResult.Button2);
+        }
+
+        [SecurityCritical]
+        public static MessageBoxResult ShowWarningQuestion(string header, string content, TaskDialogResult defaultResult)
+        {
+            TaskDialog td = new TaskDialog
+            {
+                TaskDialogButton = TaskDialogButton.Custom,
+                Button1Text = "Si",
+                Button2Text = "No",
+                DefaultResult = defaultResult,
+                HeaderIcon = TaskDialogIcon.Warning,
+                Header = header,
+                Content = content,
+                Detail = "",
+                SystemSound = TaskDialogSound.Exclamation,
+                ToggleButtonTexts = new TaskDialogToggleButtonTexts { ExpandText = "Ver Detalle de la Alerta", CollapseText = "Ocultar Detalle de la Alerta" }
+            };
+            TaskDialogWindow window = td.TaskDialogWindow;
+            td.DialogType = TaskDialogType.Warning;
+            window.IsCloseButtonEnabled = false;
+            window.ParentWindow = Application.Current.MainWindow;
+            window.Title = System.Configuration.ConfigurationManager.AppSettings["appname"];
+            window.ShowDialog();
+            MessageBoxResult retValue = MessageBoxResult.None;
+            switch (td.Result)
+            {
+                case TaskDialogResult.Button1:
+                    retValue = MessageBoxResult.Yes;
+                    break;
+                case TaskDialogResult.Button2:
+                    retValue = MessageBoxResult.No;
+                    break;
+            }
+            return retValue;
+        }
+        #endregion
+
         #region Static ShowException Method
         public static void ShowException(Exception exception)
         {

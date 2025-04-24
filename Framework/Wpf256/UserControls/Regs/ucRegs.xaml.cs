@@ -169,7 +169,7 @@ namespace Wpf256
                 }
                 else
                 {
-                    if (CustomControls.TaskDialog.ShowNoYes(ValidAlert, "DESEA EJECUTAR ESE PROCESO") == MessageBoxResult.Yes)
+                    if (CustomControls.TaskDialog.ShowWarningNoYes(ValidAlert, "DESEA EJECUTAR ESE PROCESO") == MessageBoxResult.Yes)
                     {
                         string RetVal = "";
                         try
@@ -196,7 +196,7 @@ namespace Wpf256
         {
             btnCancel.IsEnabled = canEnabled;
             btnProcess.IsEnabled = proEnabled;
-            if(canEnabled & !proEnabled)
+            if (canEnabled & !proEnabled)
             {
                 btnCancel.Content = "FINALIZAR";
                 btnCancel.ToolTip = "Finalizar";

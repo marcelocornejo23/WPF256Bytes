@@ -752,7 +752,7 @@
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
                     <DataGridTextColumn Binding="{Binding InfNote}" 
-                        Header="OBSERVACIONES" Width="130" IsReadOnly="True"
+                        Header="OBSERVACIONES" Width="300" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
