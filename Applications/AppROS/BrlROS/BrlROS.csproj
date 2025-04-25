@@ -61,8 +61,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IGM\brIgmProcess.cs" />
+    <Compile Include="Testing\brTestActivia.cs" />
     <Compile Include="brActivia.cs" />
     <Compile Include="brHomologaciones.cs" />
+    <Compile Include="Testing\brTestRemitosElectronicas.cs" />
+    <Compile Include="Testing\brTestRecetasElectronicas.cs" />
     <Compile Include="brRemitosElectronicas.cs" />
     <Compile Include="brRecetasElectronicas.cs" />
     <Compile Include="Connected Services\srvActivia\Reference.cs">
@@ -82,6 +86,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <Compile Include="Web References\ar.com.activiaweb.wsconectadotest\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
     <Compile Include="Web References\ar.com.activiaweb.wsconectado\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -89,7 +98,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Testing\" />
+    <None Include="Web References\ar.com.activiaweb.wsconectadotest\WSActiviaC.disco" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DalROS\DalROS.csproj">
@@ -116,6 +125,11 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Web References\ar.com.activiaweb.homologaciones\WSActiviaC.wsdl" />
+    <None Include="Web References\ar.com.activiaweb.wsconectadotest\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\ar.com.activiaweb.wsconectadotest\WSActiviaC.wsdl" />
     <None Include="Web References\ar.com.activiaweb.wsconectado\Reference.map">
       <Generator>MSDiscoCodeGenerator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -166,6 +180,17 @@
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>BrlROS_ar_com_activiaweb_wsconectado_WSActiviaC</CachedSettingsPropName>
     </WebReferenceUrl>
+    <WebReferenceUrl Include="https://wsconectadotest.activiaweb.com.ar/">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\ar.com.activiaweb.wsconectadotest\</RelPath>
+      <UpdateFromURL>https://wsconectadotest.activiaweb.com.ar/</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>BrlROS_ar_com_activiaweb_wsconectadotest_WSActiviaC</CachedSettingsPropName>
+    </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
     <None Include="Web References\ar.com.activiaweb.wsconectado\WSActiviaC.disco" />
@@ -173,5 +198,6 @@
   <ItemGroup>
     <None Include="Web References\ar.com.activiaweb.homologaciones\WSActiviaC.disco" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

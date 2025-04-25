@@ -42,5 +42,15 @@ namespace BrlROS.Properties {
                 return ((string)(this["BrlROS_ar_com_activiaweb_homologaciones_HomologacionMediadorWS"]));
             }
         }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://wsconectadotest.activiaweb.com.ar/WSActiviaC.asmx")]
+        public string BrlROS_ar_com_activiaweb_wsconectadotest_WSActiviaC {
+            get {
+                return ((string)(this["BrlROS_ar_com_activiaweb_wsconectadotest_WSActiviaC"]));
+            }
+        }
     }
 }

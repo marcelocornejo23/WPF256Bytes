@@ -21,6 +21,12 @@ Insert Into [256ROS].[dbo].[Menu]
 	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter,UpdUser)
 	Values (3,5,'','Testing-5','AppROS','None','ucTesting5','','','MC')
 GO
+Update [256ROS].[dbo].[Menu] Set Header='Recetas Electronicas',ParentControl='ucRegs',UserControl='cmRegsRecetasElectronicas'
+	Where Header='Testing-1'
+Update [256ROS].[dbo].[Menu] Set Header='Remitos Electronicas',ParentControl='ucRegs',UserControl='cmRegsRemitosElectronicas'
+	Where Header='Testing-2'
+Update [256ROS].[dbo].[Menu] Set Header='Archivos de Pedidos',ParentControl='ucRegs',UserControl='cmRegsPedidosArchivos'
+	Where Header='Testing-3'
 Select * From [256ROS].[dbo].[PadMenu]
 Select * From [256ROS].[dbo].[Menu]
 GO
@@ -50,4 +56,12 @@ Insert into [dbo].[MenuUsers]
 		From [dbo].[Users] a
 		Left Outer Join [dbo].[Menu] b On b.MenuID<>0
 		Left Outer Join [dbo].[PadMenu] c On b.PadID=c.PadID
+GO
+
+Insert Into [256ROS].[dbo].[Menu]
+	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter,UpdUser)
+	Values (3,6,'','Test Recetas Electronicas','AppROS','ucRegs','cmRegsTestRecetasElectronicas','','','MC')
+Insert Into [256ROS].[dbo].[Menu]
+	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter,UpdUser)
+	Values (3,7,'','Test Remitos Electronicas','AppROS','ucRegs','cmRegsTestRemitosElectronicas','','','MC')
 GO

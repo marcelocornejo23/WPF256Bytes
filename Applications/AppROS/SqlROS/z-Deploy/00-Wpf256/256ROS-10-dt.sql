@@ -224,6 +224,8 @@ Insert Into [dbo].[Process]
 	(ProcID,Name,Folder) values (1,'ACTUALIZACION DE ALFABETA','C:\ARCHIVOS\ALFABETA')
 Insert Into [dbo].[Process]
 	(ProcID,Name,Folder) values (2,'ARCHIVOS DE DESPACHOS','C:\ARCHIVOS\DESPACHOS')
+Insert Into [dbo].[Process]
+	(ProcID,Name,Folder) values (3,'ARCHIVOS DE PEDIDOS','C:\ARCHIVOS\PEDIDOS')
 Set Identity_Insert [dbo].[Process] Off
 GO
 

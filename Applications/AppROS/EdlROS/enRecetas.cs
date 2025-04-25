@@ -78,6 +78,7 @@ namespace EdlROS
     #region Respuesta02FRemitosProducto
     public class enRespuesta02FRemitosProducto
     {
+        public string MsgID { get; set; }
         public int DocID { get; set; }
         public int ItemID { get; set; }
         public string FormularioNumero { get; set; }
@@ -100,6 +101,7 @@ namespace EdlROS
     #region Respuesta02FRemitos
     public class enRespuesta02FRemitos
     {
+        public string MsgID { get; set; }
         public int DocID { get; set; }
         public int DocPto { get; set; }
         public int DocNum { get; set; }

@@ -60,6 +60,8 @@
     <Compile Include="Ventas\cmFilePedidosOsde.cs" />
     <Compile Include="Ventas\cmRegPedidosFiles.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="IGM\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
