@@ -14,7 +14,7 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
-	Declare @PerAvg int=5
+	Declare @PerAvg int=(Select Top 1 PerAvgCtrlProd From [dbo].[Parameters])
 	--muestra costo promedio mayor a costo base y su diferencia debe superar el 5%
 	Begin Try
 		Select a.ProductID,a.Active,a.Enabled,a.Units,a.AlfaBetaID,

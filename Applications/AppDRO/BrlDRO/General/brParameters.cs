@@ -41,6 +41,7 @@ namespace BrlDRO
                     oEntity.FavLet = dp["FavLet"].ToString().Trim();
                     oEntity.FavPto = Bdl256.fnHelper.ConvertToInt32(dp["FavPto"]);
                     oEntity.DaysBud = Bdl256.fnHelper.ConvertToInt32(dp["DaysBud"]);
+                    oEntity.PerAvgCtrlProd = Bdl256.fnHelper.ConvertToInt32(dp["PerAvgCtrlProd"]);
                 }
             }
             catch (Exception ex)
@@ -98,7 +99,7 @@ namespace BrlDRO
                     oEntity.ValDateMax = Bdl256.fnHelper.ConvertToDateTime(dr["ValDateMax"]);
                     oEntity.StopFacturas = Bdl256.fnHelper.ConvertToBool(dr["StopFacturas"]);
                     oEntity.DaysBud = Bdl256.fnHelper.ConvertToInt32(dr["DaysBud"]);
-
+                    oEntity.PerAvgCtrlProd = Bdl256.fnHelper.ConvertToInt32(dr["PerAvgCtrlProd"]);
                     oEntity.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                     oEntity.PUpdPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                     oEntity.DiscDrog = Bdl256.fnHelper.ConvertToDecimal(dr["DiscDrog"]);

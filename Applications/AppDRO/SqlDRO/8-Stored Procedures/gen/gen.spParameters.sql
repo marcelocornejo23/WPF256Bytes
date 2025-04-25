@@ -30,7 +30,7 @@ Begin
 		a.PercExp,a.ValDateMin,a.ValDateMax,
 		a.ObsAdicionales1,a.ObsAdicionales2,a.ObsAdicionales3,
 		a.ObsAdicionales4,a.ObsAdicionales5,a.ObsAdicionales6,
-		a.StopFacturas,a.DaysBud
+		a.StopFacturas,a.DaysBud,a.PerAvgCtrlProd
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
@@ -61,7 +61,7 @@ Begin
 			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 			a.DaysTol,a.PercExp,a.ValDateMin,a.ValDateMax,
 			a.StopFacturas,a.DaysBud,a.PAdjPrec,
-			a.PerVarPrice,a.DayVarPrice,
+			a.PerVarPrice,a.DayVarPrice,a.PerAvgCtrlProd,
 			a.DiscDrog,a.DaysUpdCostTroq,a.DaysUpdCostHosp,
 			a.AccDeuID,AccDeuName=isnull(f.Name,''),
 			a.AccAcrID,AccAcrName=isnull(g.Name,''),
@@ -127,7 +127,8 @@ Begin
 					DaysUpdCostHosp=x.DaysUpdCostHosp,
 					DaysTol=x.DaysTol,PercExp=x.PercExp,
 					ValDateMin=x.ValDateMin,ValDateMax=x.ValDateMax,
-					StopFacturas=x.StopFacturas,DaysBud=x.DaysBud
+					StopFacturas=x.StopFacturas,DaysBud=x.DaysBud,
+					PerAvgCtrlProd=x.PerAvgCtrlProd
 				From [dbo].[Parameters] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (AccDeuID char(7),AccAcrID char(7),
@@ -143,7 +144,8 @@ Begin
 						StopFacturas bit,DaysBud int,
 						PerVarPrice int,DayVarPrice int,
 						PAdjPrec smallmoney,DiscDrog smallmoney,
-						DaysUpdCostTroq int,DaysUpdCostHosp int) x
+						DaysUpdCostTroq int,DaysUpdCostHosp int,
+						PerAvgCtrlProd int) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

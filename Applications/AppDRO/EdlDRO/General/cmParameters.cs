@@ -16,6 +16,7 @@ namespace EdlDRO
         public int FavPto { get; set; }
         public string FavLet { get; set; }
         public int DaysBud { get; set; }
+        public int PerAvgCtrlProd { get; set; }
     }
     #endregion
 
@@ -224,6 +225,12 @@ namespace EdlDRO
         #endregion
 
         #region DRO
+        private int _peravgctrlprod;
+        public int PerAvgCtrlProd
+        {
+            get { return _peravgctrlprod; }
+            set { _peravgctrlprod = value; RaisePropertyChanged("PerAvgCtrlProd"); }
+        }
         private int _daysbud;
         public int DaysBud
         {

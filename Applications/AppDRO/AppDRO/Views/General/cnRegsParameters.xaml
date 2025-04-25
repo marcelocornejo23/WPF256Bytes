@@ -40,7 +40,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -152,6 +153,11 @@
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="26" x:Name="PerAvgCtrlProd" 
+            Key="% Var.Control.Prod:" 
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
     </Grid>
 </ui:cnRegs>
   

@@ -25,6 +25,10 @@ Alter Table dbo.Parameters
 Alter Table dbo.Parameters
 	Add ResNum int not null default(1)
 GO
+Alter Table dbo.Parameters
+	Add PerAvgCtrlProd int not null default(5)
+GO
+
 
 Alter Table [dbo].[Parameters]
 	Add GS1CodePack varchar(3) not null default('415')
