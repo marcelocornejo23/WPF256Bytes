@@ -48,6 +48,7 @@ namespace BrlDRO
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
                     oEntities.Add(oEntity);
                 }
             }

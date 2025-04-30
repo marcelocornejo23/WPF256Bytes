@@ -30,6 +30,16 @@
                     cntMargin="10,0,0,0"
                     HandlerValueChanged="SerialID_HandlerValueChanged"
                     Style="{DynamicResource proProdSerialRegStyle}"/>
+                <cc:ccLblTextBox Grid.Row="1" x:Name="IngID" 
+                    Key="Ingreso:" valBinding="True" 
+                    cntMargin="50,0,0,0" lblWidth="50" 
+                    cntIsGridQuery="true"
+                    Style="{DynamicResource genDocNumStyle}"/>
+                <cc:ccButton Grid.Row="1" x:Name="btnSearch"
+                    Content="BUSCAR" Click="btnSearch_Click"
+                    Width="77" Margin="140,0,0,0" 
+                    Height="25" HorizontalContentAlignment="Center"
+                    Style="{DynamicResource ButtonStyle}"/>                
                 <!--<cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterLab" 
                     Key="Etiquetas:" cboParameter="ETIQSERIE"
                     lblWidth="60" valBinding="True"

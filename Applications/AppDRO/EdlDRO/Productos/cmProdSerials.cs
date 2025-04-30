@@ -141,6 +141,7 @@ namespace EdlDRO
         public int UnitPack { get; set; }
         public string LaboratoryName { get; set; }
         public string DrugName { get; set; }
+        public int IngID { get; set; }
 
         private int _htypeid;
         private int _ctypeid;

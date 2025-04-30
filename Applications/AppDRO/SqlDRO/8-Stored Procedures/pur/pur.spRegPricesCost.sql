@@ -207,6 +207,23 @@ Begin
 					With (ProductID int,UpdReplCosN bit) x) z
 				Where y.ProductID=z.ProductID 
 					and y.UpdReplCosN<>z.UpdReplCosN
+			--CostCtrlDays---------------------------------------------------------------------
+			Update [pro].[Products]
+				Set ReplCostUpdDays=z.CostCtrlDays
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,
+					CostCtrlDays=x.CostCtrlDays
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,CostCtrlDays int) x
+					Left Outer Join [pro].[Products] a On x.ProductID=a.ProductID
+					Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
+					Where x.CostCtrlDays<>case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+						when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
+						when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
+						when a.HTypeID=1 then p.DaysUpdCostTroq
+						when a.HTypeID<>1 then p.DaysUpdCostHosp end) z
+				Where y.ProductID=z.ProductID 
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

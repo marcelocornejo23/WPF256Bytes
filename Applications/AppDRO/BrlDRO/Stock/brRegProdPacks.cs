@@ -5,11 +5,55 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using EdlDRO;
 
 namespace BrlDRO
 {
     public class brRegProdPacks
     {
+        #region GetProdPackSeries
+        public Edl256.FullObservableCollection<dgSerProdSerial> GetProdPackSeries(int StockID, int ProductID,
+            int BatchID, int IngID, string UserLog)
+        {
+            Edl256.FullObservableCollection<dgSerProdSerial> oEntities = new Edl256.FullObservableCollection<dgSerProdSerial>();
+            try
+            {
+                DalDRO.daRegProdPacks oDal = new DalDRO.daRegProdPacks();
+                DataTable dt = oDal.GetProdPackSeries(StockID, ProductID, BatchID, IngID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgSerProdSerial oEntity = new EdlDRO.dgSerProdSerial();
+                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                    oEntity.Batch = dr["Batch"].ToString().Trim();
+                    oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
+                    oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.StockName = dr["StockName"].ToString().Trim();
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oEntity.Quantity = oEntity.UnitItem;
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
         #region UpdProdPacks
         public int UpdProdPacks(EdlDRO.cmRegProdPack objReg, string UserLog)
         {

@@ -62,6 +62,7 @@ namespace EdlDRO
         private DateTime _vtodate;
         private bool _genpack;
         private int _unitpack;
+        private int _ingid;
         #endregion
 
         #region Properties
@@ -140,6 +141,11 @@ namespace EdlDRO
         {
             get { return _unitpack; }
             set { _unitpack = value; RaisePropertyChanged("UnitPack"); }
+        }
+        public int IngID
+        {
+            get { return _ingid; }
+            set { _ingid = value; RaisePropertyChanged("IngID"); }
         }
         #endregion
 
@@ -298,6 +304,7 @@ namespace EdlDRO
                     UnitPack = 0;
                     StockID = 0;
                     WarehID = 0;
+                    IngID = 0;
                     ResetList();
                 }
             }

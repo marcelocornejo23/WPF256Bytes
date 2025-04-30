@@ -1,4 +1,5 @@
 ﻿using CrystalDecisions.CrystalReports.Engine;
+using EdlDRO;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -50,6 +51,7 @@ namespace AppDRO
             try
             {
                 SerialID.IsEnabled = true;
+                btnSearch.IsEnabled = UserLevelID == 1 ? true : false;
                 btnBegin.IsEnabled = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -93,7 +95,65 @@ namespace AppDRO
             objReg.WarehID = SerialID.oProdSerial.WarehID;
             objReg.WarehName = SerialID.oProdSerial.WarehName;
             objReg.UnitPack = SerialID.oProdSerial.UnitPack;
+            objReg.IngID = SerialID.oProdSerial.IngID;
             UnitPack.IsEnabled = objReg.ProductID == 0 ? false : true;
+        }
+        #endregion
+
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            bool IsValid = false;
+            if (objReg.ProductID == 0)
+            {
+                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL PRODUCTO");
+            }
+            else
+            {
+                try
+                {
+                    pgbBegin(10);
+                    BrlDRO.brRegProdPacks oBrl = new BrlDRO.brRegProdPacks();
+                    Edl256.FullObservableCollection<dgSerProdSerial> oEntities = oBrl.GetProdPackSeries(objReg.StockID, 
+                        objReg.ProductID, objReg.BatchID, objReg.IngID, Wpf256.bcApplication._UserLog);
+                    pgbUpdate(5);
+                    pgbEnd();
+                    if (oEntities.Count == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRARON SERIES ACTIVAS PARA INCLUIR EN EL PACK");
+                    }
+                    else 
+                    {
+                        BeginWorkOrder();
+                        objReg.UnitPack = oEntities.Count;
+                        objReg.Products.AddRange(oEntities);
+                        IsValid = true; 
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    throw (exCmd);
+                }
+            }
+            if (IsValid)
+            {
+                
+                if (String.IsNullOrEmpty(objReg.PrinterLab))
+                    PrinterLab.UpdList(MenuID, PrinterLab.cboParameter);
+                BrlDRO.brRegProdPacks oBrl = new BrlDRO.brRegProdPacks();
+                try
+                {
+                    btnSearch.IsEnabled = false;
+                    IngID.IsEnabled = false;
+                    btnBegin.IsEnabled = false;
+                    SerialID.IsEnabled = false;
+                    UnitPack.IsEnabled = false;
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
         }
         #endregion
 
@@ -123,6 +183,8 @@ namespace AppDRO
                 BrlDRO.brRegProdPacks oBrl = new BrlDRO.brRegProdPacks();
                 try
                 {
+                    btnSearch.IsEnabled = false;
+                    IngID.IsEnabled = false;
                     btnBegin.IsEnabled = false;
                     SerialID.IsEnabled = false;
                     UnitPack.IsEnabled = false;
