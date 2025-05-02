@@ -51,6 +51,15 @@
     <Compile Include="cmRemitosElectronicas.cs" />
     <Compile Include="cmRecetasElectronicas.cs" />
     <Compile Include="enRecetas.cs" />
+    <Compile Include="IGM\cmClientes.cs" />
+    <Compile Include="IGM\cmCodigosEstados.cs" />
+    <Compile Include="IGM\cmConflictos.cs" />
+    <Compile Include="IGM\cmConvenios.cs" />
+    <Compile Include="IGM\cmDisponibilidadStock.cs" />
+    <Compile Include="IGM\cmEstadosClientes.cs" />
+    <Compile Include="IGM\cmMotivosRechazos.cs" />
+    <Compile Include="IGM\cmPedidos.cs" />
+    <Compile Include="IGM\cmProductos.cs" />
     <Compile Include="Testing\en02F.cs" />
     <Compile Include="Testing\Xml02F.cs" />
     <Compile Include="Testing\Xml03R.cs" />
@@ -60,8 +69,6 @@
     <Compile Include="Ventas\cmFilePedidosOsde.cs" />
     <Compile Include="Ventas\cmRegPedidosFiles.cs" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="IGM\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

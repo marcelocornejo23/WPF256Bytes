@@ -133,16 +133,40 @@
     <Compile Include="Views\cnProcRecetaElectronica.xaml.cs">
       <DependentUpon>cnProcRecetaElectronica.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\IGM\cnProcFacturacionErpWeb.xaml.cs">
+    <Compile Include="Views\IGM\Crud\cnCrudClientes.xaml.cs">
+      <DependentUpon>cnCrudClientes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Crud\cnCrudCodigosEstados.xaml.cs">
+      <DependentUpon>cnCrudCodigosEstados.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Crud\cnCrudConflictos.xaml.cs">
+      <DependentUpon>cnCrudConflictos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Crud\cnCrudConvenios.xaml.cs">
+      <DependentUpon>cnCrudConvenios.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Crud\cnCrudDisponibilidadStock.xaml.cs">
+      <DependentUpon>cnCrudDisponibilidadStock.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Crud\cnCrudEstadosClientes.xaml.cs">
+      <DependentUpon>cnCrudEstadosClientes.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Crud\cnCrudMotivosRechazos.xaml.cs">
+      <DependentUpon>cnCrudMotivosRechazos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Crud\cnCrudProductos.xaml.cs">
+      <DependentUpon>cnCrudProductos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Proc\cnProcFacturacionErpWeb.xaml.cs">
       <DependentUpon>cnProcFacturacionErpWeb.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\IGM\cnProcPedidosErpWeb.xaml.cs">
+    <Compile Include="Views\IGM\Proc\cnProcPedidosErpWeb.xaml.cs">
       <DependentUpon>cnProcPedidosErpWeb.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\IGM\cnProcPedidosWebErp.xaml.cs">
+    <Compile Include="Views\IGM\Proc\cnProcPedidosWebErp.xaml.cs">
       <DependentUpon>cnProcPedidosWebErp.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\IGM\cnProcStockErpWeb.xaml.cs">
+    <Compile Include="Views\IGM\Proc\cnProcStockErpWeb.xaml.cs">
       <DependentUpon>cnProcStockErpWeb.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Testing\cmRegsTestRemitosElectronicas.xaml.cs">
@@ -208,19 +232,51 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\IGM\cnProcFacturacionErpWeb.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\IGM\cnProcPedidosErpWeb.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\IGM\cnProcPedidosWebErp.xaml">
+    <Page Include="Views\IGM\Crud\cnCrudClientes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\IGM\cnProcStockErpWeb.xaml">
+    <Page Include="Views\IGM\Crud\cnCrudCodigosEstados.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Crud\cnCrudConflictos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Crud\cnCrudConvenios.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Crud\cnCrudDisponibilidadStock.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Crud\cnCrudEstadosClientes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Crud\cnCrudMotivosRechazos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Crud\cnCrudProductos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Proc\cnProcFacturacionErpWeb.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Proc\cnProcPedidosErpWeb.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Proc\cnProcPedidosWebErp.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Proc\cnProcStockErpWeb.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -389,5 +445,6 @@
   <ItemGroup>
     <None Include="Web References\ar.com.activiaweb.wsconectado\WSActiviaC.disco" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

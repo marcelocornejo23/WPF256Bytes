@@ -48,7 +48,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="IGM\daIgmProcess.cs" />
+    <Compile Include="IGM\daClientes.cs" />
+    <Compile Include="IGM\daCodigosEstados.cs" />
+    <Compile Include="IGM\daConflictos.cs" />
+    <Compile Include="IGM\daConvenios.cs" />
+    <Compile Include="IGM\daDisponibilidadStock.cs" />
+    <Compile Include="IGM\daEstadosClientes.cs" />
+    <Compile Include="IGM\daProcess.cs" />
+    <Compile Include="IGM\daMotivosRechazos.cs" />
+    <Compile Include="IGM\daProductos.cs" />
     <Compile Include="Testing\daTestActivia.cs" />
     <Compile Include="daActivia.cs" />
     <Compile Include="Testing\daTestRemitosElectronicas.cs" />

@@ -13,9 +13,14 @@ Create Default [dbo].[dflOne] as 1
 GO
 
 CREATE TYPE [dbo].[DocPrinter] FROM [varchar](200) NOT NULL
-CREATE TYPE [dbo].[Active] FROM [bit] NULL 
 CREATE TYPE [dbo].[FileTypeID] FROM [int] NOT NULL
 CREATE TYPE [dbo].[FileID] FROM [int] NOT NULL
+GO
+
+CREATE TYPE [dbo].[Active] FROM [bit] NULL 
+EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[dbo].[Active]' , @futureonly='futureonly'
+CREATE TYPE [dbo].[Enabled] FROM [bit] NULL 
+EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[dbo].[Enabled]' , @futureonly='futureonly'
 GO
 
 CREATE TYPE [dbo].[UserName] FROM [varchar](20) NOT NULL

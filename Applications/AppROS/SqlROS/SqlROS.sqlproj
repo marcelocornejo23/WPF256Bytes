@@ -79,6 +79,8 @@
     <Folder Include="8-Stored Procedures\Osde" />
     <Folder Include="8-Stored Procedures\IGM" />
     <Folder Include="8-Stored Procedures\WebRosfar" />
+    <Folder Include="2-Tables\IGM" />
+    <Folder Include="7-Functions\IMG" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
@@ -114,6 +116,24 @@
     <None Include="8-Stored Procedures\WebRosfar\erp.spUpdDatosRemitos.sql" />
     <None Include="8-Stored Procedures\WebRosfar\erp.spUpdDatosFacturacion.sql" />
     <None Include="8-Stored Procedures\WebRosfar\job.StockErpWeb.sql" />
+    <None Include="2-Tables\IGM\igm.tbConvenios.sql" />
+    <None Include="2-Tables\IGM\igm.tbCodigosEstados.sql" />
+    <None Include="2-Tables\IGM\igm.tbMotivosRechazos.sql" />
+    <None Include="2-Tables\IGM\igm.tbConflictos.sql" />
+    <None Include="2-Tables\IGM\img.tbEstadosClientes.sql" />
+    <None Include="2-Tables\IGM\img.tbDisponibilidadStock.sql" />
+    <None Include="2-Tables\IGM\img.tbPedidos.sql" />
+    <None Include="2-Tables\IGM\img.tbProductos.sql" />
+    <None Include="7-Functions\IMG\igm.fnPedidos.sql" />
+    <None Include="2-Tables\IGM\igm.tbClientes.sql" />
+    <None Include="2-Tables\IGM\igm.tbClientesConvenios.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spConvenios.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spConflictos.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spMotivosRechazos.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spDisponibilidadStock.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spCodigosEstados.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spEstadosClientes.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spProductos.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
@@ -140,6 +160,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\IGM\91-igm.spProcess.sql" />
-    <Build Include="z-Deploy\02-AppRos\256ROS-22-Igm.sql" />
+    <None Include="z-Deploy\02-AppRos\256ROS-22-Igm.sql" />
   </ItemGroup>
 </Project>
