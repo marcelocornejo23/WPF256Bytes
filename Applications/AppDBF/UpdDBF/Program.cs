@@ -40,6 +40,7 @@ namespace UpdDBF
 
                 string PathDBF = GetDBFPath();
                 BrlDBF.brUpdDBF oBrl = new BrlDBF.brUpdDBF();
+                //Errors += oBrl.UpdFavBos(PathDBF, _UserLog);
 
                 Errors += oBrl.UpdCliBos(PathDBF, _UserLog);
                 Errors += oBrl.UpdCtcBos(PathDBF, _UserLog);
@@ -53,7 +54,7 @@ namespace UpdDBF
                 {
                     ProcessStartInfo oDos = new ProcessStartInfo();
                     oDos.UseShellExecute = true;
-                    oDos.FileName = "CSQLUPD.EXE";
+                    oDos.FileName = "CSQLFAV.EXE";
                     oDos.WorkingDirectory = System.Configuration.ConfigurationManager.AppSettings.Get("SRVPath");
                     System.Diagnostics.Process.Start(oDos);
                 }

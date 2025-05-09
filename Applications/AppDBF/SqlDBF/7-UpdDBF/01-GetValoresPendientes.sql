@@ -184,3 +184,37 @@ Begin
 End
 Return @Flag
 GO
+
+
+
+Create or Alter Procedure [dbf].[uspGetInvDesProd] 
+(
+	@UserLog varchar(20)
+)
+As
+--EXEC [dbf].[uspGetInvDesProd] 'MC'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @DateIni char(8),@DateEnd char(8)
+		Set @DateIni='20250307'
+		Set @DateEnd='20250307'
+		Select a.CustomerID,a.Doc,a.DocPto,a.DocNum,a.DocDate,
+			DocRem=isnull(c.DocNum,0),
+			b.ProductID,b.UnitPrice,b.Disc1,b.Disc2,b.AverageCost,
+			b.Batch,b.ExpDate,b.Quantity,b.Note,b.Units
+			From [256DRO].[sal].[Invoices] a
+			Left Outer Join [256DRO].[sal].[InvDesProds] b On a.DocID=b.DocID 
+			Left Outer Join [256DRO].[sal].[DispatchNotes] c On b.DisID=c.DocID 
+			Where a.DocDate>=@DateIni and a.DocDate<DATEADD(dd,1,@DateEnd)
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

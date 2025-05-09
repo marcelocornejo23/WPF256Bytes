@@ -832,7 +832,7 @@ namespace Edl256
                     RetVal = "S";
                     break;
                 case 7:
-                    RetVal = "Y";
+                    RetVal = "V";
                     break;
                 case 8:
                     RetVal = "Z";
