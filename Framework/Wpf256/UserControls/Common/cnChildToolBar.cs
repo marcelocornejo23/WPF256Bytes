@@ -163,6 +163,14 @@ namespace Wpf256
             set { SetValue(cntAllowBtnWithHoldProperty, value); }
         }
 
+        public static DependencyProperty cntAllowBtnSaveProperty =
+            DependencyProperty.Register("cntAllowBtnSave", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(true));
+        public bool cntAllowBtnSave
+        {
+            get { return (bool)base.GetValue(cntAllowBtnSaveProperty); }
+            set { SetValue(cntAllowBtnSaveProperty, value); }
+        }
+
         public static DependencyProperty cntToolTipBtnSpecProcessProperty =
             DependencyProperty.Register("cntToolTipBtnSpecProcess", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
         public string cntToolTipBtnSpecProcess

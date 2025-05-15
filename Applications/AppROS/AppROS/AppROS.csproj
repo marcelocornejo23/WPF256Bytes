@@ -115,9 +115,6 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
-    <Reference Include="Wpf256">
-      <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Wpf256.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -193,10 +190,10 @@
     <Compile Include="Views\IGM\Proc\cnProcStockErpWeb.xaml.cs">
       <DependentUpon>cnProcStockErpWeb.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\IGM\WebServices\cnCrudWsProductDis.xaml.cs">
+    <Compile Include="Views\IGM\Web\cnCrudWsProductDis.xaml.cs">
       <DependentUpon>cnCrudWsProductDis.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\IGM\WebServices\cnDocsWsPedidosSol.xaml.cs">
+    <Compile Include="Views\IGM\Web\cnDocsWsPedidosSol.xaml.cs">
       <DependentUpon>cnDocsWsPedidosSol.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Testing\cmRegsTestRemitosElectronicas.xaml.cs">
@@ -330,11 +327,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\IGM\WebServices\cnCrudWsProductDis.xaml">
+    <Page Include="Views\IGM\Web\cnCrudWsProductDis.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\IGM\WebServices\cnDocsWsPedidosSol.xaml">
+    <Page Include="Views\IGM\Web\cnDocsWsPedidosSol.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -471,6 +468,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Framework\Wpf256\Wpf256.csproj">
+      <Project>{26f2a65f-48fb-4e4d-b7b1-3eb8764bf6b9}</Project>
+      <Name>Wpf256</Name>
+    </ProjectReference>
     <ProjectReference Include="..\BrlROS\BrlROS.csproj">
       <Project>{bbb86e7c-89be-41fc-864d-a3d94ec28ff4}</Project>
       <Name>BrlROS</Name>

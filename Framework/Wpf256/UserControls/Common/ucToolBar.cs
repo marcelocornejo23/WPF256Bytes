@@ -90,6 +90,8 @@ namespace Wpf256
             Visibility btnVisibilityAudit = Visibility.Visible;
             Visibility btnVisibilityAttachment = Visibility.Visible;
             Visibility btnVisibilitySave = Visibility.Visible;
+            Visibility btnVisibilityUndo = Visibility.Visible;
+            Visibility btnVisibilityCancel = Visibility.Visible;
             Visibility btnVisibilityState = Visibility.Visible;
             Visibility btnVisibilityDelete = Visibility.Visible;
             Visibility btnVisibilityApprove = Visibility.Visible;
@@ -107,10 +109,10 @@ namespace Wpf256
                 if (ucParentChildWindow != null)
                 {
                     
-                    if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) ||
+                    if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) || (!cnChild.cntAllowBtnSave) ||
                         (ucParentChildWindow._oPermission.IsEnabledI == false & ucParentChildWindow._oPermission.IsEnabledU == false))
                         btnVisibilitySave = Visibility.Collapsed;
-                    if (!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit)
+                    if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) || (!cnChild.cntAllowBtnSave))
                         sepVisibilitySave = Visibility.Collapsed;
                     if (!cnChild.cntAllowBtnDelete & !cnChild.cntAllowBtnState)
                         sepVisibilityState = Visibility.Collapsed;
@@ -154,6 +156,11 @@ namespace Wpf256
                     }
                 }
             }
+            if (btnVisibilitySave == Visibility.Collapsed & btnVisibilitySpecProcess == Visibility.Collapsed) 
+            {
+                btnVisibilityUndo = Visibility.Collapsed;
+                btnVisibilityCancel = Visibility.Collapsed;
+            }
             foreach (Separator tbSep in ControlsHelper.FindVisualChildren<Separator>(this))
             {
                 switch (tbSep.Name)
@@ -192,10 +199,10 @@ namespace Wpf256
                         tbBtn.Visibility = btnVisibilityWithHold;
                         break;
                     case "tbUndo":
-                        tbBtn.Visibility = btnVisibilitySave;
+                        tbBtn.Visibility = btnVisibilityUndo;
                         break;
                     case "tbCancel":
-                        tbBtn.Visibility = btnVisibilitySave;
+                        tbBtn.Visibility = btnVisibilityCancel;
                         break;
                     case "tbState":
                         tbBtn.Visibility = btnVisibilityState;
