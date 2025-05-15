@@ -54,6 +54,7 @@
     <Compile Include="IGM\daConvenios.cs" />
     <Compile Include="IGM\daDisponibilidadStock.cs" />
     <Compile Include="IGM\daEstadosClientes.cs" />
+    <Compile Include="IGM\daPedidos.cs" />
     <Compile Include="IGM\daProcess.cs" />
     <Compile Include="IGM\daMotivosRechazos.cs" />
     <Compile Include="IGM\daProductos.cs" />

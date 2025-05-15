@@ -81,6 +81,7 @@
     <Folder Include="8-Stored Procedures\WebRosfar" />
     <Folder Include="2-Tables\IGM" />
     <Folder Include="7-Functions\IMG" />
+    <Folder Include="6-Views\IGM" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
@@ -134,6 +135,10 @@
     <None Include="8-Stored Procedures\IGM\igm.spCodigosEstados.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spEstadosClientes.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spProductos.sql" />
+    <None Include="6-Views\IGM\igm.vClientes.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spClientes.sql" />
+    <None Include="6-Views\IGM\igm.vPedidos.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spPedidos.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
@@ -159,7 +164,7 @@
     <None Include="8-Stored Procedures\83-soc.spOrdenProvision.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\IGM\91-igm.spProcess.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spProcess.sql" />
     <None Include="z-Deploy\02-AppRos\256ROS-22-Igm.sql" />
   </ItemGroup>
 </Project>

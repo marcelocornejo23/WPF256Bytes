@@ -80,3 +80,18 @@ CREATE TABLE [soc].[Respuesta03RRecetasProductos](
 ) ON [PRIMARY]
 GO
 
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'RespuestaProductos' AND TABLE_SCHEMA = 'soc')
+    DROP TABLE  [soc].[RespuestaProductos]
+GO
+CREATE TABLE [soc].[RespuestaProductos](
+	[AlfaBeta] [int] NOT NULL,
+	[CodTroquel] [varchar](10) NOT NULL,
+	[CodBarras] [varchar](13) NOT NULL,
+	[Descripcion] [varchar](300) NOT NULL,
+ CONSTRAINT [PK_soc.RespuestaProductos] PRIMARY KEY CLUSTERED 
+(	[AlfaBeta] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO

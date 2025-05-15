@@ -68,6 +68,7 @@
     <Compile Include="IGM\brDisponibilidadStock.cs" />
     <Compile Include="IGM\brEstadosClientes.cs" />
     <Compile Include="IGM\brMotivosRechazos.cs" />
+    <Compile Include="IGM\brPedidos.cs" />
     <Compile Include="IGM\brProcess.cs" />
     <Compile Include="IGM\brProductos.cs" />
     <Compile Include="Testing\brTestActivia.cs" />

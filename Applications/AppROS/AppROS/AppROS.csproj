@@ -129,6 +129,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="CustomControls\IGM\cboCodigosEstados.cs" />
+    <Compile Include="CustomControls\IGM\cboConflictos.cs" />
+    <Compile Include="CustomControls\IGM\cboConvenios.cs" />
+    <Compile Include="CustomControls\IGM\cboCustomers.cs" />
+    <Compile Include="CustomControls\IGM\cboDisponibilidadStock.cs" />
+    <Compile Include="CustomControls\IGM\cboEstadosClientes.cs" />
+    <Compile Include="CustomControls\IGM\cboMotivosRechazos.cs" />
+    <Compile Include="CustomControls\IGM\cboProductos.cs" />
+    <Compile Include="CustomControls\IGM\cboStdDoc.cs" />
     <Compile Include="Service.cs" />
     <Compile Include="Views\cnProcRecetaElectronica.xaml.cs">
       <DependentUpon>cnProcRecetaElectronica.xaml</DependentUpon>
@@ -157,6 +166,21 @@
     <Compile Include="Views\IGM\Crud\cnCrudProductos.xaml.cs">
       <DependentUpon>cnCrudProductos.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\IGM\Docs\cnDocsPedidosWeb.xaml.cs">
+      <DependentUpon>cnDocsPedidosWeb.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Docs\cnEntClienteDet.xaml.cs">
+      <DependentUpon>cnEntClienteDet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Docs\cnEntClienteDoc.xaml.cs">
+      <DependentUpon>cnEntClienteDoc.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Docs\cnTempWOrdDet.xaml.cs">
+      <DependentUpon>cnTempWOrdDet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Docs\cnTempWOrdTit.xaml.cs">
+      <DependentUpon>cnTempWOrdTit.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\IGM\Proc\cnProcFacturacionErpWeb.xaml.cs">
       <DependentUpon>cnProcFacturacionErpWeb.xaml</DependentUpon>
     </Compile>
@@ -168,6 +192,12 @@
     </Compile>
     <Compile Include="Views\IGM\Proc\cnProcStockErpWeb.xaml.cs">
       <DependentUpon>cnProcStockErpWeb.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\WebServices\cnCrudWsProductDis.xaml.cs">
+      <DependentUpon>cnCrudWsProductDis.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\WebServices\cnDocsWsPedidosSol.xaml.cs">
+      <DependentUpon>cnDocsWsPedidosSol.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Testing\cmRegsTestRemitosElectronicas.xaml.cs">
       <DependentUpon>cmRegsTestRemitosElectronicas.xaml</DependentUpon>
@@ -264,6 +294,26 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\IGM\Docs\cnDocsPedidosWeb.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Docs\cnEntClienteDet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Docs\cnEntClienteDoc.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Docs\cnTempWOrdDet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Docs\cnTempWOrdTit.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\IGM\Proc\cnProcFacturacionErpWeb.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -277,6 +327,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\IGM\Proc\cnProcStockErpWeb.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\WebServices\cnCrudWsProductDis.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\WebServices\cnDocsWsPedidosSol.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
