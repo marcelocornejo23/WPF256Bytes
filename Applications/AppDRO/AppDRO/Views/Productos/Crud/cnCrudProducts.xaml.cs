@@ -160,8 +160,8 @@ namespace AppDRO
         }
         #endregion
 
-        #region SpecProcess
-        public override void SpecProcess()
+        #region SpecProc01
+        public override void SpecProc01()
         {
             if (objDat.SNTInf != null && (bool)objDat.SNTInf)
             {

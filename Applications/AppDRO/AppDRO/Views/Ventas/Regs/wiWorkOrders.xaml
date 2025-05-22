@@ -194,9 +194,15 @@
         <cc:ccButton Grid.Row="7" x:Name="btnPrint" 
             HorizontalAlignment="Left"  
             Content="REIMPRIMIR" ToolTip="ReImprimir"         
-            Width="70" Margin="90,10,0,10"
+            Width="70" Margin="20,10,0,10"
             Click="btnPrint_Click" 
             Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccLblSpinner Grid.Row="7" x:Name="DocCopies" 
+            Key="Documentacion Copias:" lblWidth="120" 
+            valBinding="true" cntMargin="95,10,0,10"
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+            Style="{DynamicResource LbvSpinnerStyle}"/>
         <cc:ccButton Grid.Row="7" x:Name="btnLabel" 
             HorizontalAlignment="Left"  
             Content="ETIQUETA" ToolTip="Imprimir Etiqueta"

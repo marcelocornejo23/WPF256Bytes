@@ -341,6 +341,7 @@
     <None Include="8-Stored Procedures\pur\pur.spRegPricesCost.sql" />
     <None Include="2-Tables\pro\pro.tblReplCostUpdTypes.sql" />
     <None Include="8-Stored Procedures\pro\pro.spReplCostUpdTypes.sql" />
+    <None Include="4-Triggers\sal\sal.trTenders.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

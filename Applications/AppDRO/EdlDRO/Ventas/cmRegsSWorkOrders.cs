@@ -607,6 +607,7 @@ namespace EdlDRO.Ventas
         private string _invlet;
         private bool _stopfacturas;
         private string _remitos;
+        private int _doccopies;
         #endregion
 
         #region Properties
@@ -825,6 +826,11 @@ namespace EdlDRO.Ventas
         {
             get { return _remitos; }
             set { _remitos = value; RaisePropertyChanged("Remitos"); }
+        }
+        public int DocCopies
+        {
+            get { return _doccopies; }
+            set { _doccopies = value; RaisePropertyChanged("DocCopies"); }
         }
         #endregion
 

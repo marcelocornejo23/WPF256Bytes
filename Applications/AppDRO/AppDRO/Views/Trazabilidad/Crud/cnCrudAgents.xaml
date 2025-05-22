@@ -9,7 +9,7 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="SupplierID"
-             cntQueryOrder="Name" cntToolTipBtnSpecProcess="Actualizar GLN"
+             cntQueryOrder="Name" cntToolTipBtnSpecProc01="Actualizar GLN"
              cntAllowBtnState="True" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" 

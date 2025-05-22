@@ -22,8 +22,7 @@ namespace EdlDRO.Ventas
         private int _tendertypeid;
         private string _tendernum;
         private DateTime _tendate;
-        private DateTime _opedate;
-        private string _opehour;
+        private string _tenhour;
         private int _daysbid;
         private int _daysdis;
         private string _expediente;
@@ -34,12 +33,12 @@ namespace EdlDRO.Ventas
         private string _notefooter;
         private string _notedispatch;
         private string _noteinvoice;
-        private bool _priceqped;
-        private bool _finprice;
-        private bool _rowautomatic;
+        private bool? _priceqped;
+        private bool? _finprice;
+        private bool? _rowautomatic;
         private int _qtyitems;
         private decimal _perutivar;
-        private string _perutiapl;
+        private bool? _perutiapl;
         #endregion
 
         #region Properties
@@ -68,16 +67,12 @@ namespace EdlDRO.Ventas
             get { return _tendate; }
             set { _tendate = value; RaisePropertyChanged("TenDate"); }
         }
-        public DateTime OpeDate
+        public string TenHour
         {
-            get { return _opedate; }
-            set { _opedate = value; RaisePropertyChanged("OpeDate"); }
+            get { return _tenhour; }
+            set { _tenhour = value; RaisePropertyChanged("TenHour"); }
         }
-        public string OpeHour
-        {
-            get { return _opehour; }
-            set { _opehour = value; RaisePropertyChanged("OpeHour"); }
-        }
+
         public int DaysBid
         {
             get { return _daysbid; }
@@ -130,21 +125,21 @@ namespace EdlDRO.Ventas
         }
 
         [Edl256.Help(HelpText = "NotQuery")]
-        public bool PriceQPed
+        public bool? PriceQPed
         {
             get { return _priceqped; }
             set { _priceqped = value; RaisePropertyChanged("PriceQPed"); }
         }
 
         [Edl256.Help(HelpText = "NotQuery")]
-        public bool FinPrice
+        public bool? FinPrice
         {
             get { return _finprice; }
             set { _finprice = value; RaisePropertyChanged("FinPrice"); }
         }
 
         [Edl256.Help(HelpText = "NotQuery")]
-        public bool RowAutomatic
+        public bool? RowAutomatic
         {
             get { return _rowautomatic; }
             set { _rowautomatic = value; RaisePropertyChanged("RowAutomatic"); }
@@ -160,7 +155,7 @@ namespace EdlDRO.Ventas
             get { return _perutivar; }
             set { _perutivar = value; RaisePropertyChanged("PerUtiVar"); }
         }
-        public string PerUtiApl
+        public bool? PerUtiApl
         {
             get { return _perutiapl; }
             set { _perutiapl = value; RaisePropertyChanged("PerUtiApl"); }
@@ -263,7 +258,9 @@ namespace EdlDRO.Ventas
         private int _qtyord;
         private int _qtyten;
         private string _itemalt = "";
-        private string _itemsup = "";
+        private bool _itemsup;
+        private bool _itemcos;
+        private bool _itemgan;
         private decimal _peruti;
         #endregion
 
@@ -286,10 +283,20 @@ namespace EdlDRO.Ventas
             }
         }
 
-        public string ItemSup
+        public bool ItemSup
         {
             get { return _itemsup; }
             set { _itemsup = value; RaisePropertyChanged("ItemSup"); }
+        }
+        public bool ItemCos
+        {
+            get { return _itemcos; }
+            set { _itemcos = value; RaisePropertyChanged("ItemCos"); }
+        }
+        public bool ItemGan
+        {
+            get { return _itemgan; }
+            set { _itemgan = value; RaisePropertyChanged("ItemGan"); }
         }
         public bool FixPrice
         {

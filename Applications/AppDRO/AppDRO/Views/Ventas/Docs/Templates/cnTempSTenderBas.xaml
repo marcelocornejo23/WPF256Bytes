@@ -36,12 +36,12 @@
             cntMargin="220,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
 
-        <cc:ccLblDatePicker Grid.Row="2" x:Name="OpeDate" 
+        <cc:ccLblDatePicker Grid.Row="2" x:Name="TenDate" 
             Key="Fecha de Apertura:" lblWidth="100" cntMargin="35,0,0,0"
             cntTabOrder="5" 
             valBinding="True" cntIsGridQuery="True"
             Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblTextBox Grid.Row="2" x:Name="OpeHour" 
+        <cc:ccLblTextBox Grid.Row="2" x:Name="TenHour" 
             Key="Hora:" lblWidth="40" 
             valBinding="True" valWidth="40"
             cntMargin="260,0,10,0" cntIsGridQuery="True"
@@ -72,25 +72,38 @@
             txtStringFormatEnabled="#" cntMargin="210,0,0,0"
             txtStringFormatDisabled="#;;#"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        
-        
+        <cc:ccLblTextBox Grid.Row="5" x:Name="PerUtiMin" 
+            Key="Utilidad Minima:" lblWidth="100"
+            valBinding="True" cntMargin="0,0,0,0"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
         <cc:ccLblTextBox Grid.Row="5" x:Name="Expediente" 
-            Key="Número de Expediente:" lblWidth="120" 
+            Key="Nº de Expediente:" lblWidth="100" 
             valBinding="True" valWidth="100"
-            cntMargin="120,0,10,0" cntIsGridQuery="True"
+            cntMargin="140,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
-
+        <cc:ccLblCheckBox Grid.Row="6" x:Name="PerUtiApl" 
+            Key="Aplicar Utilidad Sugerida:" lblWidth="125"
+            valBinding="True" cntMargin="0,0,0,0"  
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="AmountGar" 
-            Key="Valor de la Garantia:" lblWidth="120"
-            valBinding="True" cntMargin="140,0,0,0"
+            Key="Valor de la Garantia:" lblWidth="100"
+            valBinding="True" cntMargin="160,0,0,0"
             Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="PerUtiSug" 
+            Key="Utilidad Sugerida:" lblWidth="100"
+            valBinding="True" cntMargin="0,0,0,0"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
         <cc:ccLblTextBox Grid.Row="7" x:Name="AmountSel" 
-            Key="Valor del Sellado:" lblWidth="120"
-            valBinding="True" cntMargin="140,0,0,0"
+            Key="Valor del Sellado:" lblWidth="100"
+            valBinding="True" cntMargin="160,0,0,0"
             Style="{DynamicResource genPrice2DecStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="PerUtiVar" 
+            Key="Utilidad Variacion:" lblWidth="100"
+            valBinding="True" cntMargin="0,0,0,0"
+            Style="{DynamicResource wpfDisc2DecStyle}"/>        
         <cc:ccLblTextBox Grid.Row="8" x:Name="AmountPli" 
-            Key="Valor del Pliego:" lblWidth="120"
-            valBinding="True" cntMargin="140,0,0,0"
+            Key="Valor del Pliego:" lblWidth="100"
+            valBinding="True" cntMargin="160,0,0,0"
             Style="{DynamicResource genPrice2DecStyle}"/>        
 
 
@@ -114,7 +127,8 @@
 
         <cc:ccLblTextBox Grid.Row="11" x:Name="NoteFooter" 
             Key="Nota al Pie"  valBinding="True" 
-            cntMargin="35,0,0,0" valWidth="310"
+            cntMargin="35,0,0,0" valWidth="310" 
+            txtHeight="80"
             Style="{DynamicResource genNoteHStyle}"/>
         <cc:ccLblTextBox Grid.Row="12" x:Name="NoteInvoice" 
             Key="Nota al pie de la Factura"  valBinding="True" 

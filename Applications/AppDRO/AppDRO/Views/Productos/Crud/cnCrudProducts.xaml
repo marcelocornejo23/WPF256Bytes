@@ -11,7 +11,7 @@
              cntPrimaryKey="ProductID"
              cntQueryOrder="Name"
              cntAllowBtnState="True" cntAllowBtnAudit="True"   
-             cntToolTipBtnSpecProcess="Fraccionamiento"
+             cntToolTipBtnSpecProc01="Fraccionamiento"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

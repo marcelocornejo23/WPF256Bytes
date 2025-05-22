@@ -51,7 +51,7 @@ namespace BrlDRO.Ventas
                     oEntity.PerUtiMin = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiMin"]);
                     oEntity.PerUtiSug = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiSug"]);
                     oEntity.PerUtiVar = Bdl256.fnHelper.ConvertToDecimal(dr["PerUtiVar"]);
-                    oEntity.PerUtiApl = dr["PerUtiApl"].ToString().Trim();
+                    oEntity.PerUtiApl = Bdl256.fnHelper.ConvertToBoolean(dr["PerUtiApl"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     if (oEntity.StdID.Length == 0) oEntity.StdID = " ";
@@ -72,10 +72,9 @@ namespace BrlDRO.Ventas
                     oEntity.TenderTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TenderTypeID"]);
                     oEntity.TenderNum = dr["TenderNum"].ToString().Trim();
                     oEntity.TenDate = Bdl256.fnHelper.ConvertToDateTime(dr["TenDate"]);
+                    oEntity.TenHour = dr["TenHour"].ToString().Trim();
                     oEntity.PriceUnit = Bdl256.fnHelper.ConvertToBool(dr["PriceUnit"]);
-                    oEntity.PriceQPed = Bdl256.fnHelper.ConvertToBool(dr["PriceQPed"]);
-                    oEntity.OpeDate = Bdl256.fnHelper.ConvertToDateTime(dr["OpeDate"]);
-                    oEntity.OpeHour = dr["OpeHour"].ToString().Trim();
+                    oEntity.PriceQPed = Bdl256.fnHelper.ConvertToBoolean(dr["PriceQPed"]);
                     oEntity.DaysBid = Bdl256.fnHelper.ConvertToInt32(dr["DaysBid"]);
                     oEntity.DaysDis = Bdl256.fnHelper.ConvertToInt32(dr["DaysDis"]);
                     oEntity.AmountGar = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGar"]);
@@ -118,7 +117,9 @@ namespace BrlDRO.Ventas
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.ItemAlt = dr["ItemAlt"].ToString().Trim();
-                    oEntity.ItemSup = dr["ItemSup"].ToString().Trim();
+                    oEntity.ItemSup = Bdl256.fnHelper.ConvertToBool(dr["ItemSup"]);
+                    oEntity.ItemCos = Bdl256.fnHelper.ConvertToBool(dr["ItemCos"]);
+                    oEntity.ItemGan = Bdl256.fnHelper.ConvertToBool(dr["ItemGan"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
@@ -130,7 +131,6 @@ namespace BrlDRO.Ventas
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                     oEntity.PerUti = Bdl256.fnHelper.ConvertToDecimal(dr["PerUti"]);
                     oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
-                    oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyTen = Bdl256.fnHelper.ConvertToInt32(dr["QtyTen"]);
                     oEntity.Note = dr["Note"].ToString().Trim();

@@ -6,7 +6,7 @@
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppDRO"          
-             mc:Ignorable="d" cntToolTipBtnSpecProcess="Cancelar Pack"
+             mc:Ignorable="d" cntToolTipBtnSpecProc01="Cancelar Pack"
              cntPrimaryKey="PackID" cntAllowBtnNew="False" cntAllowBtnEdit="False"
              cntQueryOrder="PackID" cntAllowBtnState="False" cntAllowBtnAudit="True" 
              cntAllowBtnReport="True" cntPrinterInForm="True"

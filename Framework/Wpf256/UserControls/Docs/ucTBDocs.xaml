@@ -65,11 +65,18 @@
                 <!--<my:ccBtnToolBar x:Name="tbRefresh"
                     ToolTip="Actualizar [Ctrl+F5]" IconName="iconRefresh"                
                     Style="{DynamicResource btnToolBarStyle}"/>-->
-                <my:ccBtnToolBar x:Name="tbSpecProcess" 
+                <my:ccBtnToolBar x:Name="tbSpecProc01" 
                     IconName="iconBulb" 
                     Style="{DynamicResource btnToolBarStyle}"/>                
+                <Separator Margin="3,0,3,0" x:Name="SepProc02"/>
+                <my:ccBtnToolBar x:Name="tbSpecProc02" 
+                    IconName="iconGear" 
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <Separator Margin="3,0,3,0" x:Name="SepProc03"/>
+                <my:ccBtnToolBar x:Name="tbSpecProc03" 
+                    IconName="iconFilm" 
+                    Style="{DynamicResource btnToolBarStyle}"/>
                 <Separator Margin="3,0,3,0" x:Name="SepPrn"/>
-                
                 <cc:ccCboPrinterTrays x:Name="PrnTrayName" 
                     cntMargin="0,2,0,0" valBinding="True"
                     Style="{DynamicResource wpfPrintToolBarStyle}"/>

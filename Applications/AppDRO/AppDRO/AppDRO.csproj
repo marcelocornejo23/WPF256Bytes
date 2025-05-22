@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>857</ApplicationRevision>
+    <ApplicationRevision>862</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -202,6 +202,7 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Logistica\zplPackdoc.cs" />
     <Compile Include="Reports\Productos\rpProducts.cs">
       <DependentUpon>rpProducts.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1083,6 +1084,9 @@
     </Compile>
     <Compile Include="Views\Ventas\Docs\cnDocsSTendersBase.xaml.cs">
       <DependentUpon>cnDocsSTendersBase.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\cnDocsSTendersCost.xaml.cs">
+      <DependentUpon>cnDocsSTendersCost.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnEntCustomerDoc.xaml.cs">
       <DependentUpon>cnEntCustomerDoc.xaml</DependentUpon>
@@ -2075,6 +2079,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Ventas\Docs\cnDocsSTendersCost.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnEntCustomerDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -2727,6 +2735,10 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Views\02F-Respuesta.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\ZPL-Bosch-Etiqueta Documentacion.txt" />
+    <Resource Include="Docs\ZPL-Bosch-Etiqueta Envios.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

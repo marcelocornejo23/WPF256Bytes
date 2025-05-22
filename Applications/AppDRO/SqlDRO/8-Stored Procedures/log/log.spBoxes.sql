@@ -193,7 +193,6 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [log].[uspGetCrudBoxes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)

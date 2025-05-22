@@ -15,7 +15,7 @@ namespace AppDRO.Reports.Logistica
             try
             {
                 // setear etiqueta
-                RetVal += "^XA";  // inicializar
+                RetVal += "^XA";        // inicializar
                 RetVal += "^PW1000";    // ancho 10cm
                 RetVal += "^CI27";      // letra ñ
                 RetVal += "^FWN";       // rotacion normal, orientacion horizonal

@@ -83,6 +83,7 @@ namespace Wpf256
         #region SetBtnVisible
         private void SetBtnVisible()
         {
+            Visibility btnVisibilityQuery = Visibility.Visible;
             Visibility btnVisibilityNew = Visibility.Visible;
             Visibility btnVisibilityEdit = Visibility.Visible;
             Visibility btnVisibilityDuplicate = Visibility.Visible;
@@ -100,8 +101,12 @@ namespace Wpf256
             Visibility btnVisibilityQueryAll = Visibility.Visible;
             Visibility sepVisibilitySave = Visibility.Visible;
             Visibility sepVisibilityState = Visibility.Visible;
-            Visibility btnVisibilitySpecProcess = Visibility.Collapsed;
-            string btnSpecProcessToolTip = "";
+            Visibility btnVisibilitySpecProc01 = Visibility.Collapsed;
+            Visibility btnVisibilitySpecProc02 = Visibility.Collapsed;
+            Visibility btnVisibilitySpecProc03 = Visibility.Collapsed;
+            string btnSpecProc01ToolTip = "";
+            string btnSpecProc02ToolTip = "";
+            string btnSpecProc03ToolTip = "";
             UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
             if (ucParentToolBar != null)
             {
@@ -124,6 +129,8 @@ namespace Wpf256
                         btnVisibilityDelete = Visibility.Collapsed;
                     if (cnChild != null)
                     {
+                        if (cnChild.cntAllowBtnQuery == false)
+                            btnVisibilityQuery = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnNew == false || ucParentChildWindow._oPermission.IsEnabledI == false)
                             btnVisibilityNew = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnEdit == false || ucParentChildWindow._oPermission.IsEnabledU == false)
@@ -148,15 +155,25 @@ namespace Wpf256
                             btnVisibilityApprove = Visibility.Collapsed;
                         if (String.IsNullOrEmpty(cnChild.cntEmptyCondition))
                             btnVisibilityQueryAll = Visibility.Collapsed;
-                        if (!String.IsNullOrEmpty(cnChild.cntToolTipBtnSpecProcess))
+                        if (!String.IsNullOrEmpty(cnChild.cntToolTipBtnSpecProc01))
                         {
-                            btnVisibilitySpecProcess = Visibility.Visible;
-                            btnSpecProcessToolTip = cnChild.cntToolTipBtnSpecProcess;
+                            btnVisibilitySpecProc01 = Visibility.Visible;
+                            btnSpecProc01ToolTip = cnChild.cntToolTipBtnSpecProc01;
+                        }
+                        if (!String.IsNullOrEmpty(cnChild.cntToolTipBtnSpecProc02))
+                        {
+                            btnVisibilitySpecProc02 = Visibility.Visible;
+                            btnSpecProc02ToolTip = cnChild.cntToolTipBtnSpecProc02;
+                        }
+                        if (!String.IsNullOrEmpty(cnChild.cntToolTipBtnSpecProc03))
+                        {
+                            btnVisibilitySpecProc03 = Visibility.Visible;
+                            btnSpecProc03ToolTip = cnChild.cntToolTipBtnSpecProc03;
                         }
                     }
                 }
             }
-            if (btnVisibilitySave == Visibility.Collapsed & btnVisibilitySpecProcess == Visibility.Collapsed) 
+            if (btnVisibilitySave == Visibility.Collapsed & btnVisibilitySpecProc01 == Visibility.Collapsed) 
             {
                 btnVisibilityUndo = Visibility.Collapsed;
                 btnVisibilityCancel = Visibility.Collapsed;
@@ -171,12 +188,36 @@ namespace Wpf256
                     case "spState":
                         tbSep.Visibility = sepVisibilityState;
                         break;
+                    case "SepProc02":
+                        tbSep.Visibility = btnVisibilitySpecProc02;
+                        break;
+                    case "SepProc03":
+                        tbSep.Visibility = btnVisibilitySpecProc03;
+                        break;
                 }
             }
             foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(this))
             {
                 switch (tbBtn.Name)
                 {
+                    case "tbFirst":
+                        tbBtn.Visibility = btnVisibilityQuery;
+                        break;
+                    case "tbPrior":
+                        tbBtn.Visibility = btnVisibilityQuery;
+                        break;
+                    case "tbNext":
+                        tbBtn.Visibility = btnVisibilityQuery;
+                        break;
+                    case "tbLast":
+                        tbBtn.Visibility = btnVisibilityQuery;
+                        break;
+                    case "tbSearch":
+                        tbBtn.Visibility = btnVisibilityQuery;
+                        break;
+                    case "tbQuery":
+                        tbBtn.Visibility = btnVisibilityQuery;
+                        break;
                     case "tbNew":
                         tbBtn.Visibility = btnVisibilityNew;
                         break;
@@ -253,9 +294,17 @@ namespace Wpf256
                     case "tbQueryAll":
                         tbBtn.Visibility = btnVisibilityQueryAll;
                         break;
-                    case "tbSpecProcess":
-                        tbBtn.Visibility = btnVisibilitySpecProcess;
-                        tbBtn.ToolTip = btnSpecProcessToolTip;
+                    case "tbSpecProc01":
+                        tbBtn.Visibility = btnVisibilitySpecProc01;
+                        tbBtn.ToolTip = btnSpecProc01ToolTip;
+                        break;
+                    case "tbSpecProc02":
+                        tbBtn.Visibility = btnVisibilitySpecProc02;
+                        tbBtn.ToolTip = btnSpecProc02ToolTip;
+                        break;
+                    case "tbSpecProc03":
+                        tbBtn.Visibility = btnVisibilitySpecProc03;
+                        tbBtn.ToolTip = btnSpecProc03ToolTip;
                         break;
                     default:
                         tbBtn.Visibility = Visibility.Visible;
@@ -400,7 +449,15 @@ namespace Wpf256
                             }
                         }
                         break;
-                    case "tbSpecProcess":
+                    case "tbSpecProc01":
+                        if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
+                            btnEnabled = true;
+                        break;
+                    case "tbSpecProc02":
+                        if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
+                            btnEnabled = true;
+                        break;
+                    case "tbSpecProc03":
                         if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query)
                             btnEnabled = true;
                         break;
@@ -783,8 +840,14 @@ namespace Wpf256
                         SetCtrEnabled(cnChild.FormAction, false);
                         SetBtnEnabled(cnChild.FormAction);
                         break;
-                    case "tbSpecProcess":
-                        cnChild.SpecProcess();
+                    case "tbSpecProc01":
+                        cnChild.SpecProc01();
+                        break;
+                    case "tbSpecProc02":
+                        cnChild.SpecProc02();
+                        break;
+                    case "tbSpecProc03":
+                        cnChild.SpecProc03();
                         break;
                     case "tbSave":
                         Flag = cnChild.ItemSave(_ItemIndex);

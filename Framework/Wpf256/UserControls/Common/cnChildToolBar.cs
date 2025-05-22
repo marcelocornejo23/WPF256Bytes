@@ -69,6 +69,14 @@ namespace Wpf256
             set { SetValue(cntFormHeightProperty, value); }
         }
 
+        public static DependencyProperty cntAllowBtnQueryProperty =
+            DependencyProperty.Register("cntAllowBtnQuery", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(true));
+        public bool cntAllowBtnQuery
+        {
+            get { return (bool)base.GetValue(cntAllowBtnQueryProperty); }
+            set { SetValue(cntAllowBtnQueryProperty, value); }
+        }
+
         public static DependencyProperty cntAllowBtnNewProperty =
             DependencyProperty.Register("cntAllowBtnNew", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(true));
         public bool cntAllowBtnNew
@@ -171,12 +179,28 @@ namespace Wpf256
             set { SetValue(cntAllowBtnSaveProperty, value); }
         }
 
-        public static DependencyProperty cntToolTipBtnSpecProcessProperty =
-            DependencyProperty.Register("cntToolTipBtnSpecProcess", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
-        public string cntToolTipBtnSpecProcess
+        public static DependencyProperty cntToolTipBtnSpecProc01Property =
+            DependencyProperty.Register("cntToolTipBtnSpecProc01", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
+        public string cntToolTipBtnSpecProc01
         {
-            get { return (string)base.GetValue(cntToolTipBtnSpecProcessProperty); }
-            set { SetValue(cntToolTipBtnSpecProcessProperty, value); }
+            get { return (string)base.GetValue(cntToolTipBtnSpecProc01Property); }
+            set { SetValue(cntToolTipBtnSpecProc01Property, value); }
+        }
+
+        public static DependencyProperty cntToolTipBtnSpecProc02Property =
+            DependencyProperty.Register("cntToolTipBtnSpecProc02", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
+        public string cntToolTipBtnSpecProc02
+        {
+            get { return (string)base.GetValue(cntToolTipBtnSpecProc02Property); }
+            set { SetValue(cntToolTipBtnSpecProc02Property, value); }
+        }
+
+        public static DependencyProperty cntToolTipBtnSpecProc03Property =
+            DependencyProperty.Register("cntToolTipBtnSpecProc03", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata(""));
+        public string cntToolTipBtnSpecProc03
+        {
+            get { return (string)base.GetValue(cntToolTipBtnSpecProc03Property); }
+            set { SetValue(cntToolTipBtnSpecProc03Property, value); }
         }
 
         public static DependencyProperty cntPrimaryKeyProperty =
@@ -297,7 +321,9 @@ namespace Wpf256
         public virtual Boolean ItemUndo(int Index) { return false; }
         public virtual Boolean ItemSave(int Index) { return false; }
 
-        public virtual void SpecProcess() { }
+        public virtual void SpecProc01() { }
+        public virtual void SpecProc02() { }
+        public virtual void SpecProc03() { }
         public virtual string ValidFormSave() { return ""; }
         public virtual string ValidDelete() { return ""; }
         public virtual string ValidFinalize() { return ""; }

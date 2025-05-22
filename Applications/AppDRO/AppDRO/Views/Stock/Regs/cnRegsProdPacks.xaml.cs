@@ -25,6 +25,7 @@ namespace AppDRO
     {
         EdlDRO.cmRegProdPack objReg;
         private int MinUnitPack = 3;
+        private bool FlagSearch=false;
         public cnRegsProdPacks()
         {
             _oEntContext = new EdlDRO.cmRegProdPack();
@@ -50,6 +51,7 @@ namespace AppDRO
         {
             try
             {
+                FlagSearch = false;
                 SerialID.IsEnabled = true;
                 btnSearch.IsEnabled = UserLevelID == 1 ? true : false;
                 btnBegin.IsEnabled = true;
@@ -124,6 +126,7 @@ namespace AppDRO
                     }
                     else 
                     {
+                        FlagSearch = true;
                         BeginWorkOrder();
                         objReg.UnitPack = oEntities.Count;
                         objReg.Products.AddRange(oEntities);
@@ -329,7 +332,7 @@ namespace AppDRO
             }
             else
             {
-                if (String.IsNullOrEmpty(RetVal))
+                if (String.IsNullOrEmpty(RetVal) & !FlagSearch)
                 {
                     if (objReg.Products.Where(x => x.SerialPackID == 0).Sum(x => x.Quantity) > 0)
                         RetVal = "TODAVIA NO SE HA COMPLETADO EL PACK";

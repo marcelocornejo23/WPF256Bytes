@@ -228,6 +228,51 @@ Begin
 End	
 GO
 
+Create Or Alter Procedure [sal].[uspUpdPricesVtosBase]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+            --VENCIMIENTOS CORTOS--------------------------------------
+			Update [sal].[PricesListProducts]
+				Set Disc1=z.Disc1,Disc2=z.Disc2,
+					UpdUser=@UserLog,UpdDate=getdate()
+				From [sal].[PricesListProducts] y,
+				(Select a.PListID,b.ProductID,b.Disc1,b.Disc2
+					From [sal].[PricesList] a
+					Left Outer Join [sal].[PricesListProducts] b On b.PListID=1
+					Left Outer Join [sal].[PricesListProducts] c On a.PListID=c.PListID and b.ProductID=c.ProductID
+					Where b.ProductID in (Select ProductID From [pro].[Products] Where HTypeID=7)) z
+				Where y.PListID=z.PListID and y.ProductID=z.ProductID
+					and (y.Disc1<>z.Disc1 or y.Disc2<>z.Disc2)
+			Insert [sal].[PricesListProducts]
+				(PListID,ProductID,Disc1,Disc2,UpdUser)
+				Select a.PListID,b.ProductID,b.Disc1,b.Disc2,@UserLog
+					From [sal].[PricesList] a
+					Left Outer Join [sal].[PricesListProducts] b On b.PListID=1
+					Left Outer Join [sal].[PricesListProducts] c On a.PListID=c.PListID and b.ProductID=c.ProductID
+					Where b.ProductID in (Select ProductID From [pro].[Products] Where HTypeID=7)
+						and c.ProductID is null
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [sal].[uspUpdPricesListBase]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -254,7 +299,7 @@ Begin
 						when upper(SaleType)='F' then 4
 						when upper(SaleType)='X' then 5 
 						when upper(SaleType)='S' then 6
-						when upper(SaleType)='Y' then 7
+						when upper(SaleType)='V' then 7
 						when upper(SaleType)='Z' then 8 
 						else 0 end
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
@@ -311,6 +356,7 @@ Begin
 			Delete [sal].[PricesListProducts]
 				Where ProductID In 
 				(Select ProductID From [pro].[Products] Where InPriceList=0)
+			Exec [sal].[uspUpdPricesVtosBase] @UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -368,6 +414,7 @@ Begin
 			Delete [sal].[PricesListProducts]
 				Where ProductID In 
 				(Select ProductID From [pro].[Products] Where InPriceList=0)
+			Exec [sal].[uspUpdPricesVtosBase] @UserLog
 		Commit Transaction
 	End Try
 	Begin Catch

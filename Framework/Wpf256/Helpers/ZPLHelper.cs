@@ -18,6 +18,7 @@ namespace Wpf256
     public class ZPLHelper
     {
         #region CreateZplCommand
+        public virtual string CreateZplCommand() { return ""; }
         public virtual string CreateZplCommand(Edl256.cmBaseINPC Label, int CopNum) { return ""; }
         #endregion
 

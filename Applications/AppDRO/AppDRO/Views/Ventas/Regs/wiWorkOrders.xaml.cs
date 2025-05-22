@@ -33,6 +33,7 @@ namespace AppDRO
             objReg = (EdlDRO.Ventas.cmRegWorkOrder)DataContext;
             objReg.dgWorkDocs.Where(x => x.DocLet == "R").Update(x => x.Copies = RCopies);
             objReg.dgWorkDocs.Where(x => x.DocLet != "R").Update(x => x.Copies = ICopies);
+            objReg.DocCopies = objReg.CarrierID > 1 ? 1 : 0;
             PrinterInv.UpdList(cnReg.MenuID, PrinterInv.cboParameter);
             PrinterRem.UpdList(cnReg.MenuID, PrinterRem.cboParameter);
             PrinterLab.UpdList(cnReg.MenuID, PrinterLab.cboParameter);
@@ -57,6 +58,15 @@ namespace AppDRO
             {
                 try
                 {
+                    if (objReg.DocCopies > 0)
+                    {
+                        Reports.Logistica.zplPackdoc pkg = new Reports.Logistica.zplPackdoc();
+                        for (int i = 0; i < objReg.DocCopies; i++)
+                        {
+                            string zplcmd = pkg.CreateZplCommand();
+                            pkg.SendDataByPrinterName(zplcmd, objReg.PrinterLab);
+                        }
+                    }
                     if (objReg.Package.PackID == 0)
                     {
                         objReg.SetPackage();
