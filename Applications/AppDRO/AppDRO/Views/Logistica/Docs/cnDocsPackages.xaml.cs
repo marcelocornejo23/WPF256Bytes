@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.Remoting;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -138,6 +139,7 @@ namespace AppDRO
                 objDoc.CarrierZoneID = CarrierID.oEntity.CarrierZoneID;
                 objDoc.CarrierZoneName = CarrierID.oEntity.CarrierZoneName;
             }
+            objDoc.DocCopies = objDoc.CarrierID == 1 ? 0 : 1;
         }
         #endregion
 
@@ -146,6 +148,7 @@ namespace AppDRO
         {
             if (objDoc.PackID != 0)
             {
+                objDoc.DocCopies = objDoc.CarrierID == 1 ? 0 : 1;
                 BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
                 try
                 {
@@ -201,12 +204,24 @@ namespace AppDRO
             }
             else
             {
-                objDoc.SetDocs();
-                Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
-                for (int i = 0; i < objDoc.Boxes; i++)
+                if (objDoc.DocCopies > 0)
                 {
-                    string zplcommand = pkg.CreateZplCommand(objDoc, i + 1);
-                    pkg.SendDataByPrinterName(zplcommand, objDoc.PrnTrayName);
+                    Reports.Logistica.zplPackdoc pkg = new Reports.Logistica.zplPackdoc();
+                    for (int i = 0; i < objDoc.DocCopies; i++)
+                    {
+                        string zplcmd = pkg.CreateZplCommand();
+                        pkg.SendDataByPrinterName(zplcmd, objDoc.PrnTrayName);
+                    }
+                }
+                if (objDoc.Boxes > 0)
+                {
+                    objDoc.SetDocs();
+                    Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
+                    for (int i = 0; i < objDoc.Boxes; i++)
+                    {
+                        string zplcommand = pkg.CreateZplCommand(objDoc, i + 1);
+                        pkg.SendDataByPrinterName(zplcommand, objDoc.PrnTrayName);
+                    }
                 }
             }
         }

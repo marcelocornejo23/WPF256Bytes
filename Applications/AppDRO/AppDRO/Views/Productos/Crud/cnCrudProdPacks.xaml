@@ -8,7 +8,8 @@
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" cntToolTipBtnSpecProc01="Cancelar Pack"
              cntPrimaryKey="PackID" cntAllowBtnNew="False" cntAllowBtnEdit="False"
-             cntQueryOrder="PackID" cntAllowBtnState="False" cntAllowBtnAudit="True" 
+             cntQueryOrder="ProductName,VtoDate Desc,BatchName,LabelCode Desc" 
+             cntAllowBtnState="False" cntAllowBtnAudit="True" 
              cntAllowBtnReport="True" cntPrinterInForm="True"
              cntAllowBtnDuplicate="False"  
              d:DesignHeight="300" d:DesignWidth="300">
@@ -26,6 +27,21 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
+
+        <cc:ccLblTextBox Grid.Row="0" x:Name="Description" 
+            Key="Producto:" cntTabOrder="8" Visibility="Collapsed" 
+            valWidth="250" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="BatchName" 
+            Key="Lote:" cntTabOrder="9" Visibility="Collapsed" 
+            valWidth="100" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="VtoDate" 
+            Key="Vto:" lblWidth="30"
+            valBinding="True" cntIsGridQuery="true" 
+            cntTabOrder="10" Visibility="Collapsed" 
+            Style="{DynamicResource wpfDateStyle}"/>
+        
         <cc:ccLblTextBox Grid.Row="0" x:Name="LabelCode" 
             cntTabOrder="4"
             valBinding="true"
@@ -38,7 +54,7 @@
             Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Cancel" 
             Key="Cancelado:" lblWidth="55"
-            cntTabOrder="2" 
+            cntTabOrder="2" cntKeyQuery="Can"
             cntMargin="180,0,10,0"
             valBinding="True"      
             Style="{DynamicResource wpfActiveStyle}"/>        
@@ -51,15 +67,16 @@
         <local:ccCboProducts Grid.Row="2" x:Name="ProductID" 
             cntTabOrder="5" valWidth="213" val1Width="118"
             valBinding="true" 
-            cntIsRequired="true"
+            cntIsRequired="true" 
             Style="{DynamicResource proProductMV2Style}"/>
         <local:ccCboBatchs Grid.Row="3" x:Name="BatchID" 
             cntTabOrder="6"
             valBinding="true" 
             Style="{DynamicResource proBatchMH1Style}"/>
         <cc:ccLblTextBox Grid.Row="4" x:Name="UnitPack" 
-            Key="Unidaes:"
-            valBinding="true"
+            Key="Unidaes:" cntTabOrder="10"
+            valQueryWidth="50"
+            valBinding="true" cntIsGridQuery="true"  
             Style="{DynamicResource proUnitsStyle}"/>        
         <local:ccCboStocks Grid.Row="5" x:Name="StockID" 
             Key="Stock:" cntTabOrder="7"

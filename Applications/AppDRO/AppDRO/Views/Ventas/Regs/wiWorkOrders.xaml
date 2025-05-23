@@ -201,7 +201,8 @@
             Key="Documentacion Copias:" lblWidth="120" 
             valBinding="true" cntMargin="95,10,0,10"
             valWidth="25" txtMaxLength="2"
-            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
+            txtStringFormatEnabled="##" 
+            txtStringFormatDisabled="00;;##"
             Style="{DynamicResource LbvSpinnerStyle}"/>
         <cc:ccButton Grid.Row="7" x:Name="btnLabel" 
             HorizontalAlignment="Left"  

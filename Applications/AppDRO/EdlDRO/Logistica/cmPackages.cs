@@ -33,6 +33,7 @@ namespace EdlDRO
         private bool? _deliverypayment;
         private int _coldtype;
         private int _reentry;
+        private int _doccopies;
         #endregion
 
         #region Properties
@@ -159,6 +160,13 @@ namespace EdlDRO
         {
             get { return _reentry; }
             set { _reentry = value; RaisePropertyChanged("ReEntry"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int DocCopies
+        {
+            get { return _doccopies; }
+            set { _doccopies = value; RaisePropertyChanged("DocCopies"); }
         }
         #endregion
 

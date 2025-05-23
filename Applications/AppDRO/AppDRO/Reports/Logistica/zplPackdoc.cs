@@ -32,12 +32,12 @@ namespace AppDRO.Reports.Logistica
                 RetVal += "^FO475,060^FDBv. 27 DE FEBRERO 1152^FS";
                 RetVal += "^FO405,080^FDTel:(341) 4822727-4815353-4852511^FS";
                 RetVal += "^FO435,100^FD(S2000FAY) ROSARIO-SANTA FE^FS";
-                //CONTIENE DOCUMENTACION * **
-                RetVal += "^FO050,155 ^ GB755,1,3 ^ FS";
-                RetVal += "^ CF0,60";
-                RetVal += "^ FO50,230 ^ FD          C O N T I E N E^FS";
-                RetVal += "^ FO50,330 ^ FD   D O C U M E N T A C I O N ^ FS";
-                RetVal += "^ FO050,440 ^ GB755,1,3 ^ FS";
+                // contiene documentacion
+                RetVal += "^FO050,155^GB755,1,3^FS";
+                RetVal += "^CF0,60";
+                RetVal += "^FO50,230^FD          C O N T I E N E^FS";
+                RetVal += "^FO50,330^FD   D O C U M E N T A C I O N^FS";
+                RetVal += "^FO050,440^GB755,1,3^FS";
                 // finalizar impresion
                 RetVal += "^XZ";
             }

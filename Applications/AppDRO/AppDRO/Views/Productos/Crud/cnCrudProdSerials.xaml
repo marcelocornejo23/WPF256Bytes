@@ -27,6 +27,21 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>  
         </Grid.RowDefinitions>
+
+        <cc:ccLblTextBox Grid.Row="0" x:Name="Description" 
+            Key="Producto:" cntTabOrder="8" Visibility="Collapsed" 
+            valWidth="250" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="BatchName" 
+            Key="Lote:" cntTabOrder="9" Visibility="Collapsed" 
+            valWidth="100" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="VtoDate" 
+            Key="Vto:" lblWidth="30"
+            valBinding="True" cntIsGridQuery="true" 
+            cntTabOrder="10" Visibility="Collapsed" 
+            Style="{DynamicResource wpfDateStyle}"/>
+
         <cc:ccLblTextBox Grid.Row="0" x:Name="TraceCode" 
             cntTabOrder="0"
             valBinding="true"
@@ -60,12 +75,11 @@
             cntTabOrder="5" valWidth="213" val1Width="118"
             valBinding="true" 
             cntIsRequired="true"
-            cntIsGridQuery="true"                 
             Style="{DynamicResource proProductMV2Style}"/>        
         <local:ccCboBatchs Grid.Row="3" x:Name="BatchID" 
             cntTabOrder="6"
             valBinding="true"
-            cntIsGridQuery="true"    
+            cntIsRequired="true"
             Style="{DynamicResource proBatchMH1Style}"/>
         <local:ccCboStocks Grid.Row="4" x:Name="StockID" 
             Key="Stock:" cntTabOrder="7"

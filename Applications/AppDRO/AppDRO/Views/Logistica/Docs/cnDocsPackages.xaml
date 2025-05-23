@@ -236,12 +236,19 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="7" FontWeight="Bold"/>
             </Grid>
-            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrnTrayName" 
+            <cc:ccLblSpinner Grid.Row="1" x:Name="DocCopies" 
+                Key="Documentacion Copias:" lblWidth="120" 
+                valBinding="true" cntMargin="240,5,10,0"
+                valWidth="30" txtMaxLength="3"
+                txtStringFormatEnabled="###" 
+                txtStringFormatDisabled="000;;###"
+                Style="{DynamicResource LbvSpinnerStyle}"/>
+            <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrnTrayName" 
                 Key="Impresora:" 
                 valBinding="True" lbl1Width="60"
                 valWidth="230" cntMargin="10,5,10,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
-            <cc:ccLblSpinner Grid.Row="1" x:Name="Boxes" 
+            <cc:ccLblSpinner Grid.Row="2" x:Name="Boxes" 
                 Key="Bultos:"
                 cntMargin="325,5,0,0"
                 valBinding="true" lblWidth="35" 
