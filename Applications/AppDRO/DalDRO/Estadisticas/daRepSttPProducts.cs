@@ -33,7 +33,7 @@ namespace DalDRO.Estadisticas
                         SpName = "[stt].[uspRepPInvProdsWek]";
                         break;
                     case 3:
-                        SpName = "[stt].[uspRepPInvProdVWed]";
+                        SpName = "[stt].[uspRepPInvProdsWed]";
                         break;
                     case 4:
                         SpName = "[stt].[uspRepPInvProdsDay]";

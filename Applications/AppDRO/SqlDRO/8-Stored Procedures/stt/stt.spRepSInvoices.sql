@@ -8,19 +8,20 @@
 	@UserLog varchar(20)
 )
 As
+--EXEC [stt].[uspRepSInvoicesSum] 0,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
+	Select CustomerID,CustomerName,CityName,ProvCode,
+		ProvinceName,CustTypeName,SPersonName,InvTypeName,
+		Amount=SUM(Amount)
+		From (
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(d.Name,''),
 			SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
 			Amount=case when @STypes=0 then 
 				sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
-				when @STypes=1 then case 
-					when z.docid is not null then sum(z.TRent) 
-					else sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
-					end
-				end
+				when @STypes=1 then sum(z.TRent) end
 			From [sal].[Invoices] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -37,7 +38,9 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 			Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
-				c.Name,d.Name,f.Name,g.Name
+				c.Name,d.Name,f.Name,g.Name,z.DocID) z
+		Group By CustomerID,CustomerName,CityName,ProvCode,
+			ProvinceName,CustTypeName,SPersonName,InvTypeName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -57,6 +60,7 @@ Create or Alter Procedure [stt].[uspRepSInvoicesMen]
 	@UserLog varchar(20)
 )
 As
+--EXEC [stt].[uspRepSInvoicesMen] 1,1316,0,0,0,0,0,'20250101','20250531','MC'
 Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvCode,
@@ -123,6 +127,7 @@ Create or Alter Procedure [stt].[uspRepSInvoicesWek]
 	@UserLog varchar(20)
 )
 As
+--EXEC [stt].[uspRepSInvoicesWek] 1,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvCode,
@@ -182,6 +187,7 @@ Create or Alter Procedure [stt].[uspRepSInvoicesWed]
 	@UserLog varchar(20)
 )
 As
+--EXEC [stt].[uspRepSInvoicesWed] 1,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvCode,
@@ -243,6 +249,7 @@ Create or Alter Procedure [stt].[uspRepSInvoicesDay]
 	@UserLog varchar(20)
 )
 As
+--EXEC [stt].[uspRepSInvoicesSum] 1,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
 		Select CustomerID,CustomerName,CityName,ProvCode,
@@ -319,3 +326,5 @@ Begin
 	End Catch
 End	
 GO
+
+

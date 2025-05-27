@@ -10,6 +10,7 @@ namespace EdlDRO.Deudores
     #region dgInvDesProd
     public class dgInvDesProd : Edl256.dgDocDetail
     {
+        #region Fields
         private int _disid;
         private int _productid;
         private string _proddesc;
@@ -20,12 +21,13 @@ namespace EdlDRO.Deudores
         private string _obs;
         private string _note;
         private string _batch;
-        private string _expdate="";
+        private string _expdate = "";
         private int _ivatasaid;
         private decimal _ivatasa;
         private string _ivatasaname;
         private int _ivatypeid;
         private int _quantity;
+        #endregion
 
         public DateTime RemDate;
         public int RemPto;
@@ -104,7 +106,11 @@ namespace EdlDRO.Deudores
         public decimal AverageCost
         {
             get { return _averagecost; }
-            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+            set
+            {
+                _averagecost = value; RaisePropertyChanged("AverageCost");
+                RaisePropertyChanged("Rent");
+            }
         }
         public bool DiscFinc
         {
@@ -119,6 +125,7 @@ namespace EdlDRO.Deudores
                 _unitprice = value;
                 RaisePropertyChanged("UnitPrice");
                 RaisePropertyChanged("Price");
+                RaisePropertyChanged("Rent");
             }
         }
         public decimal Disc1
@@ -129,6 +136,7 @@ namespace EdlDRO.Deudores
                 _disc1 = value;
                 RaisePropertyChanged("Disc1");
                 RaisePropertyChanged("Price");
+                RaisePropertyChanged("Rent");
             }
         }
         public decimal Disc2
@@ -139,6 +147,7 @@ namespace EdlDRO.Deudores
                 _disc2 = value;
                 RaisePropertyChanged("Disc2");
                 RaisePropertyChanged("Price");
+                RaisePropertyChanged("Rent");
             }
         }
         public int DecPrice
@@ -149,6 +158,7 @@ namespace EdlDRO.Deudores
                 _decprice = value;
                 RaisePropertyChanged("DecPrice");
                 RaisePropertyChanged("Price");
+                RaisePropertyChanged("Rent");
             }
         }
         public decimal Price
@@ -156,6 +166,13 @@ namespace EdlDRO.Deudores
             get
             {
                 return Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
+            }
+        }
+        public decimal Rent
+        {
+            get
+            {
+                return Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice) - AverageCost;
             }
         }
         public int Quantity
@@ -382,6 +399,13 @@ namespace EdlDRO.Deudores
                     }
                 }
                 ZumTotal = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => x.Total).Sum();
+                AmountAverageCost = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => Math.Round(x.AverageCost * x.Quantity, 2)).Sum();
+                AmountRent = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => Math.Round(x.Rent * x.Quantity, 2)).Sum();
+                PerRent = 0;
+                if (AmountAverageCost > 0)
+                {
+                    PerRent = Math.Round(100 * AmountRent / AmountAverageCost, 2);
+                }
                 if (DiscFinc == 0)
                 {
                     AmountDisc1 = Detail.Select(x => Math.Round(x.Total * x.Disc1 / 100, 2)).Sum();

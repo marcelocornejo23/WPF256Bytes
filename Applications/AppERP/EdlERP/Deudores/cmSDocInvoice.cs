@@ -32,6 +32,9 @@ namespace EdlERP.Deudores
         public decimal AmountDisc2;
         public decimal AmountDiscG;
         public decimal SubTotal;
+        public decimal AmountAverageCost;
+        public decimal PerRent;
+        public decimal AmountRent;
         #endregion
 
         #region Importes
@@ -116,6 +119,21 @@ namespace EdlERP.Deudores
                         AlternationIndex = 8,
                         Description = "TOTAL BONIFICADO ",
                         Amount = AmountFinc,
+                    });
+                }
+                if (AmountRent > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 7,
+                        Description = "Costo ",
+                        Amount = AmountAverageCost,
+                    });
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 7,
+                        Description = "Rentabilidad " + (PerRent.ToString("N2", CultureInfo.InvariantCulture) + " %"),
+                        Amount = AmountRent,
                     });
                 }
                 return Col;

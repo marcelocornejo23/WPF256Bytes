@@ -22,7 +22,7 @@
                     <DataGridTextColumn Binding="{Binding Description}" 
                         Header="CONCEPTO" Width="125" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightTotalCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding Amount, StringFormat={}{0:0.00;;#}}" 
+                <DataGridTextColumn Binding="{Binding Amount, StringFormat={}{0:#\,#.00;;#}}" 
                         Header="IMPORTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightTotalCellStyle}"/>
                 </DataGrid.Columns>
