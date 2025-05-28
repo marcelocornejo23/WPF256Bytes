@@ -6,6 +6,87 @@ using System.Threading.Tasks;
 
 namespace EdlDRO
 {
+    #region cmProdBatch
+    public class cmProdBatch : Edl256.cmBaseINPC
+    {
+        #region Fields
+        private int _productid;
+        private string _productname;    
+        private string _detail;
+        private string _laboratoryname;
+        private string _drugname;
+        private string _stockname;
+        private string _batch;
+        private DateTime _vtodate;
+        private int _quantity;
+        #endregion
+
+        #region Properties
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string ProductName
+        {
+            get { return _productname; }
+            set { _productname = value; RaisePropertyChanged("ProductName"); }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set { _detail = value; RaisePropertyChanged("Detail"); }
+        }
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        public string DrugName
+        {
+            get { return _drugname; }
+            set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        public string StockName
+        {
+            get { return _stockname; }
+            set { _stockname = value; RaisePropertyChanged("StockName"); }
+        }
+        public string Batch
+        {
+            get { return _batch; }
+            set { _batch = value; RaisePropertyChanged("Batch"); }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set
+            {
+                _vtodate = value; RaisePropertyChanged("VtoDate");
+                RaisePropertyChanged("ExpDate");
+            }
+        }
+        public string ExpDate
+        {
+            get
+            {
+                string RetVal = "";
+                if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
+                {
+                    RetVal = Edl256.Helper.DateToYYMM(_vtodate);
+                }
+                return RetVal;
+            }
+        }
+        public int Quantity
+        {
+            get { return _quantity; }
+            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        #endregion
+    }
+    #endregion
+
     #region dgSerReceiving
     public class dgSerReceiving : Edl256.dgRow
     {
@@ -471,7 +552,20 @@ namespace EdlDRO
         private int _htypeid;
         private int _ctypeid;
         private int _stypeid;
-        public string LaboratoryName { get; set; }
+        private string _laboratoryname;
+        private string _drugname;
+
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        public string DrugName
+        {
+            get { return _drugname; }
+            set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        public string StockName { get; set; }
         public int HTypeID
         {
             get { return _htypeid; }
@@ -603,6 +697,21 @@ namespace EdlDRO
                 _ctempnote = value;
                 RaisePropertyChanged("CTempNote");
             }
+        }
+        #endregion
+
+        #region ProdBatch
+        private int _batchcopies;
+        private int _batchquantity;
+        public int BatchCopies
+        {
+            get { return _batchcopies; }
+            set { _batchcopies = value; RaisePropertyChanged("BatchCopies"); }
+        }
+        public int BatchQuantity
+        {
+            get { return _batchquantity; }
+            set { _batchquantity = value; RaisePropertyChanged("BatchQuantity"); }
         }
         #endregion
     }

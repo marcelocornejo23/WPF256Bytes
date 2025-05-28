@@ -32,6 +32,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmRegProdSerial();
             EdlDRO.cmRegProdSerial def = new EdlDRO.cmRegProdSerial();
             Edl256.InpcHelper.ResetProperties(def);
+            def.BatchCopies = 1;
             def.StockID = 1;
             def.Ing = "IC";
             _oDefContext = def;
@@ -215,6 +216,7 @@ namespace AppDRO
                 objReg.UnitItem = ProductName.oProduct.UnitItem;
                 objReg.UnitPack = ProductName.oProduct.UnitPack;
                 objReg.LaboratoryName = ProductName.oProduct.LaboratoryName;
+                objReg.DrugName = ProductName.oProduct.DrugName;
                 objReg.GenPack = objReg.UnitPack >= MinUnitPack ? true : false;
                 if (String.IsNullOrEmpty(objReg.Batch))
                 {
@@ -543,7 +545,7 @@ namespace AppDRO
                         {
                             //SE AGREGA LA SERIE AL UNICO INGRESO QUE SE CARGO
                             //Y QUE YA ESTABA COMPLETO
-                            EdlDRO.dgSerReceiving item=objReg.Receivings[0];
+                            EdlDRO.dgSerReceiving item = objReg.Receivings[0];
                             obj.DocTyp = item.DocTyp;
                             obj.DocID = item.DocID;
                             obj.Retained = true;
@@ -761,6 +763,61 @@ namespace AppDRO
                 catch (Exception exCmd)
                 {
                     throw (exCmd);
+                }
+            }
+        }
+        #endregion
+
+        #region btnPrint
+        private void btnPrint_Click(object sender, RoutedEventArgs e)
+        {
+            if (String.IsNullOrEmpty(objReg.PrinterLab))
+            {
+                Wpf256.CustomControls.TaskDialog.Show("NO SE HA SELECCIONADO LA IMPRESORA");
+            }
+            else
+            {
+                if (objReg.ProductID > 0 & objReg.BatchCopies > 0 & objReg.BatchQuantity > 1)
+                {
+                    EdlDRO.cmProdBatch objBatch = new EdlDRO.cmProdBatch()
+                    {
+                        ProductID = objReg.BatchID,
+                        ProductName = objReg.ProductName,
+                        Detail = objReg.Detail,
+                        LaboratoryName = objReg.LaboratoryName,
+                        DrugName = objReg.DrugName,
+                        StockName = objReg.StockName,
+                        Batch = objReg.Batch,
+                        VtoDate = objReg.VtoDate,
+                        Quantity = objReg.BatchQuantity
+                    };
+                    Reports.Productos.zplProdBatch pkg = new Reports.Productos.zplProdBatch();
+                    string zplcmd = pkg.CreateZplCommand(objBatch);
+                    for (int i = 0; i < objReg.BatchCopies; i++)
+                    {
+                        pkg.SendDataByPrinterName(zplcmd, objReg.PrinterLab);
+                    }
+                }
+                else
+                {
+                    if (objReg.ProductID == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL PRODUCTO");
+                    }
+                    else
+                    {
+                        if (objReg.BatchCopies < 1)
+                        {
+                            Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR LA CANTIDAD DE COPIAS");
+                        }
+                        else
+                        {
+                            if (objReg.BatchQuantity < 1)
+                            {
+                                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR LA CANTIDAD");
+                            }
+                        }
+                    }
                 }
             }
         }

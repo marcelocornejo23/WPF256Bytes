@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>865</ApplicationRevision>
+    <ApplicationRevision>866</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -209,6 +209,7 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Productos\zplProdBatch.cs" />
     <Compile Include="Reports\Productos\zplProdPack.cs" />
     <Compile Include="Reports\Stock\rpStockControl.cs">
       <DependentUpon>rpStockControl.rpt</DependentUpon>
@@ -2739,6 +2740,12 @@
   <ItemGroup>
     <Resource Include="Docs\ZPL-Bosch-Etiqueta Documentacion.txt" />
     <Resource Include="Docs\ZPL-Bosch-Etiqueta Envios.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\ZPL-Bosch-Etiqueta Producto Lote.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\ZPL-Bosch-Etiqueta Pack.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -6,22 +6,28 @@ As
 		a.HTypeID,a.CTypeID,a.STypeID,a.ProdFraID,
 		GTIN=case when gtin='' and a.barcode<>'' 
 			then '0'+a.BarCode else a.GTIN end,
-		LaboratoryName=isnull(b.Name,''),CTempName=isnull(c.Name,'')
+		LaboratoryName=isnull(b.Name,''),
+		DrugName=isnull(c.Name,''),
+		CTempName=isnull(d.Name,'')
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-		Left Outer Join [pro].[ConservationTemps] c On a.CTempID=c.CTempID
+		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+		Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
 	Union
 	--OTROS GTIN QUE TUVO EL PRODUCTO
 	Select a.ProductID,a.Name,a.Detail,z.Troquel,z.BarCode,
 		z.Active,a.SntInf,a.Serialized,a.Labelled,a.UnitItem,a.Units,
 		a.UnitPack,a.CTempID,a.CTempNote,
 		a.HTypeID,a.CTypeID,a.STypeID,a.ProdFraID,z.GTIN,
-		LaboratoryName=isnull(b.Name,''),CTempName=isnull(c.Name,'')
+		LaboratoryName=isnull(b.Name,''),
+		DrugName=isnull(c.Name,''),
+		CTempName=isnull(d.Name,'')
 		From [pro].[Batchs] z
 		Left Outer Join [pro].[Products] y On z.Gtin=y.Gtin
 		Left Outer Join [pro].[Products] a On z.ProductID=a.ProductID
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-		Left Outer Join [pro].[ConservationTemps] c On a.CTempID=c.CTempID
+		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+		Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
 		Where z.Active=1 and z.Gtin<>'' and y.ProductID is null
 GO
 
