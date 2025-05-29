@@ -29,24 +29,26 @@ namespace AppDRO.Reports.Productos
                 EdlDRO.cmProdBatch obj = (EdlDRO.cmProdBatch)Label;
 
                 // producto
-                RetVal += "^CF0,40^FO050,025^FD" + obj.ProductName + "^FS";
-                RetVal += "^CF0,40^FO050,085^FD" + obj.Detail + "^FS";
+                RetVal += "^CF0,55^FO050,025^FD" + obj.ProductName + "^FS";
+                RetVal += "^CF0,55^FO050,085^FD" + obj.Detail + "^FS";
+
+                // droga y laboratorio
                 RetVal += "^CFA,20^FO050,165^FD" + "MONODROGA:" + "^FS";
                 RetVal += "^CF0,30^FO200,160^FD" + obj.DrugName + "^FS";
-                RetVal += "^CFA,20^FO050,215^FD" + "LABORATORIO:" + "^FS";
-                RetVal += "^CF0,30^FO200,210^FD" + obj.LaboratoryName + "^FS";
+                RetVal += "^CFA,20^FO050,205^FD" + "LABORATORIO:" + "^FS";
+                RetVal += "^CF0,30^FO200,200^FD" + obj.LaboratoryName + "^FS";
 
-                // lote
-                RetVal += "^FO050,260^GB755,1,3^FS";
-                RetVal += "^CFA,20^FO050,305^FD" + "LOTE:" + "^FS";
-                RetVal += "^CF0,30^FO120,300^FD" + obj.Batch + "^FS";
-                RetVal += "^CFA,20^FO450,305^FD" + "VTO:" + "^FS";
-                RetVal += "^CF0,30^FO510,300^FD" + obj.ExpDate + "^FS";
-                RetVal += "^CFA,20^FO630,305^FD" + "CANT:" + "^FS";
-                RetVal += "^CF0,30^FO700,300^FD" + obj.Quantity.ToString().Trim() + "^FS";
+                // lote, vto, cant
+                RetVal += "^FO050,250^GB755,40,40^FS";
+                RetVal += "^FO100,254^FR^AC^FDLOTE^FS";
+                RetVal += "^FO480,254^FR^AC^FDVTO^FS";
+                RetVal += "^FO660,254^FR^AC^FDCANT^FS";
+                RetVal += "^CF0,60^FO050,305^FD" + obj.Batch + "^FS";
+                RetVal += "^CF0,60^FO420,305^FD" + obj.ExpDate + "^FS";
+                RetVal += "^CF0,60^FO650,305^FD" + obj.StrQty + "^FS";
+                RetVal += "^FO050,370^GB755,1,3^FS";
 
                 // drogueria
-                RetVal += "^FO050,360^GB755,1,3^FS";
                 RetVal += "^FO150,380^GFA,3200,3200,32" + GetImage1();
                 RetVal += "^FO050,380^GFA,1300,1300,13" + GetImage2();
                 RetVal += "^CFA,15";

@@ -73,7 +73,7 @@ namespace EdlDRO
                 string RetVal = "";
                 if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    RetVal = Edl256.Helper.DateToYYMM(_vtodate);
+                    RetVal = Edl256.Helper.DateToMM_YYYY(_vtodate);
                 }
                 return RetVal;
             }
@@ -81,7 +81,21 @@ namespace EdlDRO
         public int Quantity
         {
             get { return _quantity; }
-            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+            set { _quantity = value; RaisePropertyChanged("Quantity");
+                RaisePropertyChanged("StrQty");
+            }
+        }
+        public string StrQty
+        {
+            get
+            {
+                string RetVal = _quantity.ToString().Trim(); 
+                if (RetVal.Length<4)
+                {
+                    RetVal = _quantity.ToString().Trim().PadLeft(4);
+                }
+                return RetVal;
+            }
         }
         #endregion
     }

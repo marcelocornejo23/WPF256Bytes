@@ -526,6 +526,21 @@ namespace Edl256
             catch { }
             return Result;
         }
+
+        public static string DateToMM_YY(DateTime Date)
+        {
+            string retval = "";
+            if (Date != null && Date.Year > 2001)
+                retval = StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4).Substring(2, 2);
+            return retval;
+        }
+        public static string DateToMM_YYYY(DateTime Date)
+        {
+            string retval = "";
+            if (Date != null && Date.Year > 2001)
+                retval = StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4);
+            return retval;
+        }
         public static string DateToDD_MM_YY(DateTime Date)
         {
             string retval = "";
