@@ -17,6 +17,8 @@ namespace EdlDRO
         public string FavLet { get; set; }
         public int DaysBud { get; set; }
         public int PerAvgCtrlProd { get; set; }
+        public bool CtrlGlnPedidos { get; set; }
+        public bool CtrlGlnEnvios { get; set; }
     }
     #endregion
 
@@ -280,6 +282,18 @@ namespace EdlDRO
         {
             get { return _dayvarprice; }
             set { _dayvarprice = value; RaisePropertyChanged("DayVarPrice"); }
+        }
+        private bool _ctrlglnpedidos;
+        public bool CtrlGlnPedidos
+        {
+            get { return _ctrlglnpedidos; }
+            set { _ctrlglnpedidos = value; RaisePropertyChanged("CtrlGlnPedidos"); }
+        }
+        private bool _ctrlglnenvios;
+        public bool CtrlGlnEnvios
+        {
+            get { return _ctrlglnenvios; }
+            set { _ctrlglnenvios = value; RaisePropertyChanged("CtrlGlnEnvios"); }
         }
         #endregion
     }

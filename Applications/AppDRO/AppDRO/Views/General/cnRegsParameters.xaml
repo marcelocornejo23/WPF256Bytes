@@ -42,6 +42,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -157,7 +158,15 @@
             Key="% Var.Control.Prod:" 
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="27" x:Name="CtrlGlnPedidos" 
+            Key="GLN Ctl Pedidos:" HorizontalAlignment="Left"
+            valBinding="True" lblWidth="100"
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="28" x:Name="CtrlGlnEnvios" 
+            Key="GLN Ctl Envios:" HorizontalAlignment="Left"
+            valBinding="True" lblWidth="100"
+            Style="{DynamicResource wpfActiveStyle}"/>        
     </Grid>
 </ui:cnRegs>
   

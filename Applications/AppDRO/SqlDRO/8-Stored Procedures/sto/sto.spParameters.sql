@@ -22,7 +22,8 @@ Begin
 		PrintPreview=isnull(z.PrintPreview,0),
 		SendEMail=isnull(z.SendEMail,0),
 		RevLet=x.DocLet,RevPto=x.DocPto,
-		FavLet=y.DocLet,FavPto=y.DocPto,a.PerAvgCtrlProd
+		FavLet=y.DocLet,FavPto=y.DocPto,a.PerAvgCtrlProd,
+		a.CtrlGlnPedidos,a.CtrlGlnEnvios
 		From [dbo].[Parameters] a
 		Left Outer Join [gen].[DocNums] x On x.DocTyp='RV'
 			and x.DocPto=2

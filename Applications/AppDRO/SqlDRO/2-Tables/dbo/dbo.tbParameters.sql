@@ -45,6 +45,14 @@ Alter Table [256DRO].[dbo].[Parameters]
 	Add SNTUnlook Bit Not Null Default(0)
 GO
 
+alter TABLE dbo.pARAMETERS
+ADD CtrlGlnPedidos bit not null default(1)
+alter TABLE dbo.pARAMETERS
+ADD CtrlGlnEnvios bit not null default(0)
+GO
+
+
+
 Update [256DRO].dbo.Parameters 
 	Set SNTDateIni='20170101',SNTMaxTransmits=1000,GastoAdmFactura=150,GastoAdmCheques=250,
 		SNTPassword=EncryptByPassPhrase('Serre-Montauban 24 de julio de 1916','TRAZA1605'),

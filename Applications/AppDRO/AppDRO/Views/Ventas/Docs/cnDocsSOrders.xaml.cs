@@ -30,6 +30,7 @@ namespace AppDRO
         private List<EdlDRO.enTemplate> _Templates = new List<EdlDRO.enTemplate>();
         private bool SelItem;
         private bool _PriceCost;
+        private bool _CtrlGln;
         public cnDocsSOrders()
         {
             _IsCnDocs = true;
@@ -60,12 +61,13 @@ namespace AppDRO
         {
             try
             {
-                BrlERP.brParameters oBiz = new BrlERP.brParameters();
+                BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
                 _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1PV");
-                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
                 _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
                 _IvaTasas = par.IvaTasas;
                 _Taxes = par.Taxes;
+                _CtrlGln = par.CtrlGlnPedidos;
                 BrlDRO.Ventas.brTemplates oBit = new BrlDRO.Ventas.brTemplates();
                 _Templates = oBit.GetList(Wpf256.bcApplication._UserLog);
                 if (FormAction == Wpf256.Forms.Action.Insert)
@@ -481,7 +483,8 @@ namespace AppDRO
                     if (String.IsNullOrEmpty(RetVal))
                     {
                         string ValidGln = "";
-                            //ValidGLN();
+                        if (_CtrlGln)
+                            ValidGln=ValidGLN();
                         if (!string.IsNullOrEmpty(ValidGln))
                         {
                             if (Wpf256.CustomControls.TaskDialog.ShowNoYes(ValidGln, "DESEA GRABAR EL PEDIDO QUEDANDO RETENIDO") == MessageBoxResult.Yes)

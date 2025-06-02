@@ -25,6 +25,7 @@ namespace AppDRO
         private EdlDRO.cmDocPackage objDoc;
         int DocPtoRV = 2;
         int DocPtoRX = 5;
+        private bool _CtrlGln;
         public cnDocsPackages()
         {
             _UpdateTabDetail = true;
@@ -59,9 +60,10 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
-            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlERP.enParameters)oBiz.GetParameters("0ED");
-            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
+            _CtrlGln = par.CtrlGlnEnvios;
             objDoc.PrintFormName = par.PrintFormName;
         }
         #endregion
@@ -417,10 +419,10 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                //if (objDoc.ShipTypeID == 1)
-                //{
-                //    RetVal = ValidGLN();
-                //}
+                if (_CtrlGln & objDoc.ShipTypeID == 1)
+                {
+                    RetVal = ValidGLN();
+                }
                 if (!string.IsNullOrEmpty(RetVal))
                 {
                     BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
