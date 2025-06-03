@@ -218,6 +218,10 @@
       <Project>{b67c538c-054e-4db3-9482-b1ba04eb3129}</Project>
       <Name>BrlERP</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\AppERP\DalERP\DalERP.csproj">
+      <Project>{898d2038-6ea5-4890-9765-c5d3a78b7833}</Project>
+      <Name>DalERP</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\AppERP\EdlERP\EdlERP.csproj">
       <Project>{507d0967-3fd3-4790-9ee2-13fd57c55d91}</Project>
       <Name>EdlERP</Name>

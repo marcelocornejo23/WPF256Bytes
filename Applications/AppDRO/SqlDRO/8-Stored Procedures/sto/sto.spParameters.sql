@@ -8,7 +8,7 @@ Create Or Alter Procedure [sto].[uspGetParameters]
 	@Condition varchar(200)
 )
 As
---EXEC [sto].[uspGetParameters] 'PD'
+--EXEC [sto].[uspGetParameters] 'ED'
 Begin
 	Select a.SRVFileName,a.SRVFilePath,a.SntDateIni,a.DaysBud,
 		PrintFormName=isnull(z.PrintFormName,'GENERAL'),
@@ -22,7 +22,8 @@ Begin
 		PrintPreview=isnull(z.PrintPreview,0),
 		SendEMail=isnull(z.SendEMail,0),
 		RevLet=x.DocLet,RevPto=x.DocPto,
-		FavLet=y.DocLet,FavPto=y.DocPto,a.PerAvgCtrlProd,
+		FavLet=y.DocLet,FavPto=y.DocPto,
+		a.PerAvgCtrlProd,
 		a.CtrlGlnPedidos,a.CtrlGlnEnvios
 		From [dbo].[Parameters] a
 		Left Outer Join [gen].[DocNums] x On x.DocTyp='RV'

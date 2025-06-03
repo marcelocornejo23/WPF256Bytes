@@ -49,7 +49,7 @@ namespace AppDRO
         public override void GetParameters()
         {
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("1PR");
+            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("PR");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
             _IvaTasas = par.IvaTasas;

@@ -61,7 +61,7 @@ namespace AppDRO
         public override void GetParameters()
         {
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("0ED");
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("ED");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             _CtrlGln = par.CtrlGlnEnvios;
             objDoc.PrintFormName = par.PrintFormName;
