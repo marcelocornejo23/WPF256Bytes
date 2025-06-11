@@ -109,9 +109,23 @@
                             Style="{DynamicResource LbvComboBoxStyle}"/>
                         <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
                             cntTabOrder="7" valBinding="True" lblWidth="80"
-                            valWidth="270" txtHeight="50" 
+                            valWidth="270" txtHeight="30" 
                             cntMargin="10,0,0,0"           
                             Style="{DynamicResource genNoteStyle}"/>
+                        <!--<dro:ccCboCarriersDest Grid.Row="3" x:Name="CarrierID" 
+                            Key="Transporte:" lblWidth="80" 
+                            valBinding="true" cntIsRequired="true"
+                            cboMaxItemsCollection="200"
+                            valWidth="185" cntMargin="10,0,0,0" 
+                            Style="{DynamicResource LbvComboBoxStyle}"/>
+                        <cc:ccLblSpinner Grid.Row="3" x:Name="Boxes" 
+                            Key="Bultos:" cntMargin="290,0,0,0"
+                            valBinding="true" lblWidth="35" 
+                            valWidth="30" txtMaxLength="3"
+                            txtStringFormatEnabled="###" 
+                            txtStringFormatDisabled="000;;###"
+                            cntIsRequired="true"                         
+                            Style="{DynamicResource LbvSpinnerStyle}"/>-->                        
                     </Grid>
                     <Grid Grid.Column="1">
                         <Grid.RowDefinitions>

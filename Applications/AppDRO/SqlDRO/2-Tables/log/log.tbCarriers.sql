@@ -26,6 +26,7 @@ CREATE TABLE [log].[Carriers](
 	[Enabled] [bit] NOT NULL default (1),
 	[OwnCarrier] [bit] NOT NULL,
 	[DirDispatch] [bit] NOT NULL,
+	[Incomes] [bit] NOT NULL default(0),
 	[PickupTime] [gen].[Hour] NOT NULL,
 	[PickupRequest] [bit] NOT NULL,
 	[PickupTimeStop] [bit] NOT NULL default(0),

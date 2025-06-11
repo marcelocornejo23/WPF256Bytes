@@ -57,13 +57,26 @@ Begin
 			From [log].[Packages] a
 			Left Outer Join [log].[PackagesBoxes] b On a.PackID=b.PackID
 			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
+
+			--si x.OrdNum is null significa que el transporte no tiene la localidad
+			--entonces si permite que la busque por provincia
+			Left Outer Join [log].[vCarrierCoverage] x On a.CarrierID=x.CarrierID
+				and ((case when a.ShipTypeID=1 or a.ShipTypeID=4 then 'A'
+						when a.ShipTypeID=2 or a.ShipTypeID=3 then 'X'
+						when a.ShipTypeID=9 then 'X' else ' ' end=x.EntityType
+					and a.AgentID=x.EntityID) 
+					or (a.CityID=x.EntityID and x.EntityType='C'))
+
 			Left Outer Join [log].[vCarrierCoverage] d On a.CarrierID=d.CarrierID
 				and ((case when a.ShipTypeID=1 or a.ShipTypeID=4 then 'A'
 						when a.ShipTypeID=2 or a.ShipTypeID=3 then 'X'
 						when a.ShipTypeID=9 then 'X' else ' ' end=d.EntityType
 					and a.AgentID=d.EntityID) or
 					(a.CityID=d.EntityID and d.EntityType='C') or
-					(c.ProvinceID=d.EntityID and d.EntityType='P'))
+					(c.ProvinceID=d.EntityID and d.EntityType='P' and x.OrdNum is null))
+					-- and x.OrdNum is null permite que la busque por provincia
+					--pero si ya esta por localidad impide que salga dos veces
+
 			Left Outer Join [log].[CarrierZones] e On a.CarrierID=e.CarrierID
 				and e.ZonDefault=1 
 			Left Outer Join [log].[Carriers] f On a.CarrierID=f.CarrierID
@@ -88,6 +101,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 Create Or Alter Procedure [log].[uspUpdShipments]
 (

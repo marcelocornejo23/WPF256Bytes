@@ -26,6 +26,7 @@ namespace BrlDRO
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
+                    oEntity.Incomes = Bdl256.fnHelper.ConvertToBool(dr["Incomes"]);
                     oEntity.DCarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierZoneID"]);
                     oEntities.Add(oEntity);
                 }
@@ -163,6 +164,7 @@ namespace BrlDRO
                     oEntity.PickupTimeStop = Bdl256.fnHelper.ConvertToBool(dr["PickupTimeStop"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
+                    oEntity.Incomes = Bdl256.fnHelper.ConvertToBool(dr["Incomes"]);
 
                     oEntity.ShipFileEmail = dr["ShipFileEmail"].ToString().Trim();
                     oEntity.ShipFileEsp = Bdl256.fnHelper.ConvertToBool(dr["ShipFileEsp"]);

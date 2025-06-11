@@ -170,14 +170,14 @@ Begin
 				pickuptime,pickuprequest,shipfileemail,shipfileesp,
 				shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
 				shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-				owncarrier,dirdispatch,CreUser)
+				owncarrier,dirdispatch,incomes,CreUser)
 				Select name,Active,shortname,supplierid,dcarrierzoneid,addressstreet,
 					addressnumber,addressfloor,cityid,postalcode,Contact,
 					schedule,phone,fax,email,note,pickuptimestop,
 					pickuptime,pickuprequest,shipfileemail,shipfileesp,
 					shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
 					shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-					owncarrier,dirdispatch,@UserLog
+					owncarrier,dirdispatch,incomes,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,ShortName varchar(20),
 					SupplierID int,	DCarrierZoneID int,AddressStreet varchar(80),
@@ -190,7 +190,7 @@ Begin
 					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
 					ShipFileZip bit,ShipTxtHeader bit,ShipTxtSchema bit,
 					ShipTxtFixed bit,ShipTxtSeparator char(1),
-					OwnCarrier bit,DirDispatch bit)
+					OwnCarrier bit,DirDispatch bit,incomes bit)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -243,7 +243,7 @@ Begin
 					shipfilepdf=x.shipfilepdf,shipfilezip=x.shipfilezip,
 					shiptxtheader=x.shiptxtheader,shiptxtschema=x.shiptxtschema,
 					shiptxtfixed=x.shiptxtfixed,shiptxtseparator=x.shiptxtseparator,
-					UpdUser=@UserLog,UpdDate=GETDATE()
+					incomes=x.incomes,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [log].[Carriers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CarrierID int,Name varchar(50),Active bit,ShortName varchar(20),
@@ -252,7 +252,7 @@ Begin
 					CityID int,PostalCode char(8),Contact varchar(200),
 					Schedule varchar(200),Phone varchar(200),
 					Fax varchar(200),Email varchar(200),Note varchar(250),
-					OwnCarrier bit,DirDispatch bit,
+					OwnCarrier bit,DirDispatch bit,Incomes bit,
 					PickupTime char(5),PickupRequest bit,PickupTimeStop bit,
 					ShipFileEmail varchar(250),ShipFileEsp bit,
 					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
@@ -366,7 +366,7 @@ Begin
 			fax,email,contact,schedule,pickuptime,pickuprequest,pickuptimestop,note,
 			shipfileemail,shipfileesp,shipfiletxt,shipfilexls,shipfilepdf,
 			shipfilezip,shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-			owncarrier,dirdispatch,upduser,upddate,creuser,credate' 
+			owncarrier,dirdispatch,incomes,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

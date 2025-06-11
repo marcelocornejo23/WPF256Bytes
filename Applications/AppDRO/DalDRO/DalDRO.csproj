@@ -50,6 +50,7 @@
     <Compile Include="AlfaBeta\daDrugDosagePower.cs" />
     <Compile Include="AlfaBeta\daProductDrugs.cs" />
     <Compile Include="AlfaBeta\daUpdAlfaBeta.cs" />
+    <Compile Include="Compras\daPIncomesCond.cs" />
     <Compile Include="Compras\daPPricesList.cs" />
     <Compile Include="Compras\daPDevolutions.cs" />
     <Compile Include="Compras\daPDevOrders.cs" />

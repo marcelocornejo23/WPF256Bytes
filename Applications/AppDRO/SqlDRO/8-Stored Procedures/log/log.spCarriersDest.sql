@@ -76,7 +76,8 @@ Select CarrierID,CarrierName,Active,CarrierZoneID,CarrierZoneName,
 				and d.Name='GENERAL'
 			Left Outer Join [log].[CarrierDelivery] x On a.CarrierID=x.CarrierID	
 				and b.EntityType=x.EntityType and b.EntityID=x.EntityID
-			Where a.CarrierID=@CarrierID or a.CarrierID=999
+			Where (a.CarrierID=@CarrierID or a.CarrierID=999)
+				and a.Incomes=0
 				--or (a.CarrierID=999 and @NotDispatch=1)
 		Union
 		Select a.CarrierID,CarrierName=b.Name,b.Active,
@@ -99,52 +100,12 @@ Select CarrierID,CarrierName,Active,CarrierZoneID,CarrierZoneName,
 				(a.EntityType='C' and a.EntityID=@CityID) Or
 				(a.EntityType='P' and a.EntityID=(Select ProvinceID
 				From [gen].[Cities] Where CityID=@CityID))
-				and b.Enabled=1
+				and b.Enabled=1 and b.Incomes=0
 				and b.CarrierID<>@CarrierID
 		) y 
 	) z Where z.RowNum=1
 )
 GO
-
---Create Or Alter Procedure [log].[uspGetCarriersDest] 
-----solo transportes posibles
---(
---	@AgentID int,@CityID int,
---	@CarrierID int,@NotDispatch bit,
---	@UserLog varchar(20)
---)
---As
---Begin
---	Set Xact_Abort, NoCount On
---	Declare @Flag int
---	Begin Try
---		Select * From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog)
---	Union
---	Select a.CarrierID,CarrierName=b.Name,b.Active,
---		a.CarrierZoneID,CarrierZoneName=isnull(c.name,''),
---		a.DeliveryHour,a.CDay,a.CFri,a.CSat,
---		b.PickupTime,b.PickupRequest,a.DeliveryPayment,
---		a.LargeVolumes,a.HighValue,a.Fragile,
---		a.DevOrders,a.Documents,
---		a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,
---		OrdNum=case when a.EntityType='A' then 1
---			when a.EntityType='C' then 2 else 3 end
---		From [log].[Carriers] a 
---		Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
---			and c.CarrierZoneID=a.CarrierZoneID
---		Where a.CarrierID Not In 
---			(Select CarrierID From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog))
---		Set @Flag=@@Rowcount
---	End Try
---	Begin Catch
---		Set @Flag=-1
---		Declare @ErrorID int,@RaisError bit=1
---		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
---		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
---	End Catch
---End
---Return @Flag
---GO
 
 Create Or Alter Procedure [log].[uspGetCarriersDest] 
 --transportes posibles y el resto activos
@@ -171,7 +132,7 @@ Begin
 			Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID 
 			Where a.CarrierID Not In 
 				(Select CarrierID From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog))
-				and a.Active=1 and a.Enabled=1
+				and a.Active=1 and a.Enabled=1 and a.Incomes=0
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -183,7 +144,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [log].[uspGetCarrierDest] 
 (
