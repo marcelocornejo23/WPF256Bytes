@@ -1,5 +1,5 @@
 ﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'IncomesCond' AND TABLE_SCHEMA = 'log')
+	WHERE TABLE_NAME = 'IncomesCond' AND TABLE_SCHEMA = 'pur')
     DROP TABLE  [pur].[IncomesCond]
 GO
 
@@ -11,8 +11,6 @@ CREATE TABLE [pur].[IncomesCond](
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
-	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_log.IncomesCond] PRIMARY KEY CLUSTERED 
 ([ConditionID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

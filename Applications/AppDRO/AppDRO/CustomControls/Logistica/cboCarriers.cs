@@ -11,6 +11,26 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
+    public class ccCboIncomes : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, Name = "SOLO DESPACHOS", });
+                val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, Name = "INGRESOS Y DESPACHOS", });
+                val._oItems.Add(new Edl256.edComboBox() { IdInt = 3, Name = "SOLO INGRESOS", });
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+    }
+
     public class ccCboCarriers : Wpf256.CustomControls.ccLblComboBox
     {
         public EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
@@ -70,6 +90,7 @@ namespace AppDRO
         }
         #endregion
     }
+
     public class ccCboDispatchDCarriers : Wpf256.CustomControls.ccLblComboMul
     {
         public EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
@@ -267,7 +288,7 @@ namespace AppDRO
         #endregion
     }
 
-    public class dgCboCarriers : Wpf256.CustomControls.dgComboBox
+    public class dgCboCarriersDes : Wpf256.CustomControls.dgComboBox
     {
         #region GetList
         public override void GetList()
@@ -275,7 +296,7 @@ namespace AppDRO
             BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
             try
             {
-                List<EdlDRO.enCarrier> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlDRO.enCarrier> oEntities = oBrl.GetCarriersDes(Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.Where(x => x.Active).OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.enCarrier oEntity in SortedList)
                 {
@@ -284,6 +305,126 @@ namespace AppDRO
                         IdInt = oEntity.CarrierID,
                         Name = oEntity.Name.ToString(),
                     });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboCarriersDes : Wpf256.CustomControls.ccLblComboBox
+    {
+        public EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
+
+        #region ValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboCarriersDes));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+            oEntity.CarrierID = EntityID;
+            int Index = val.SelectedIndex - val.FirstItem;
+            if (Index > -1)
+            {
+                oEntity.Name = EntityID == 0 ? "" : val._oItems[Index].Name.ToString();
+            }
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
+            try
+            {
+                List<EdlDRO.enCarrier> oEntities = oBrl.GetCarriersDes(Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlDRO.enCarrier oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.CarrierID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active,
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboCarriersIng : Wpf256.CustomControls.ccLblComboBox
+    {
+        public EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
+
+        #region ValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboCarriersIng));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+            oEntity.CarrierID = EntityID;
+            int Index = val.SelectedIndex - val.FirstItem;
+            if (Index > -1)
+            {
+                oEntity.Name = EntityID == 0 ? "" : val._oItems[Index].Name.ToString();
+            }
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
+            try
+            {
+                List<EdlDRO.enCarrier> oEntities = oBrl.GetCarriersIng(Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlDRO.enCarrier oEntity in oEntities.OrderBy(x => x.Name))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.CarrierID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active,
+                        });
+                    }
                 }
             }
             catch (Exception exCmd)

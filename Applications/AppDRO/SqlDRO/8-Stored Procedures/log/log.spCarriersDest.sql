@@ -77,7 +77,7 @@ Select CarrierID,CarrierName,Active,CarrierZoneID,CarrierZoneName,
 			Left Outer Join [log].[CarrierDelivery] x On a.CarrierID=x.CarrierID	
 				and b.EntityType=x.EntityType and b.EntityID=x.EntityID
 			Where (a.CarrierID=@CarrierID or a.CarrierID=999)
-				and a.Incomes=0
+				and a.Incomes<>3
 				--or (a.CarrierID=999 and @NotDispatch=1)
 		Union
 		Select a.CarrierID,CarrierName=b.Name,b.Active,
@@ -100,7 +100,7 @@ Select CarrierID,CarrierName,Active,CarrierZoneID,CarrierZoneName,
 				(a.EntityType='C' and a.EntityID=@CityID) Or
 				(a.EntityType='P' and a.EntityID=(Select ProvinceID
 				From [gen].[Cities] Where CityID=@CityID))
-				and b.Enabled=1 and b.Incomes=0
+				and b.Enabled=1 and b.Incomes<>3
 				and b.CarrierID<>@CarrierID
 		) y 
 	) z Where z.RowNum=1
@@ -132,7 +132,7 @@ Begin
 			Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID 
 			Where a.CarrierID Not In 
 				(Select CarrierID From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog))
-				and a.Active=1 and a.Enabled=1 and a.Incomes=0
+				and a.Active=1 and a.Enabled=1 and a.Incomes<>3
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

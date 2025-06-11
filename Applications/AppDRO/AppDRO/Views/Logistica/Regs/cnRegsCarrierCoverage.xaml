@@ -107,7 +107,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <dro:ccCboCarriers Grid.Row="1" x:Name="CarrierID" 
+        <dro:ccCboCarriersDes Grid.Row="1" x:Name="CarrierID" 
             Key="Transporte:" valBinding="true" 
             cntMargin="-35,0,0,0" cboMaxItemsCollection="100" 
             RaiseValueChanged="CarrierID_RaiseValueChanged"

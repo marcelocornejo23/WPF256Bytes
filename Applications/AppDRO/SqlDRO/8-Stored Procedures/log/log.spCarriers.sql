@@ -127,6 +127,84 @@ End
 Return @Flag
 GO
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[log].[uspGetCarriers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [log].[uspGetCarriers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[log].[uspGetCarriersDes]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [log].[uspGetCarriersDes]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[log].[uspGetCarriersIng]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [log].[uspGetCarriersIng]
+GO
+
+Create Or Alter Procedure [log].[uspGetCarriers]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,
+			a.DirDispatch,a.DCarrierZoneID
+			From [log].[Carriers] a
+			Where a.Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [log].[uspGetCarriersDes]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,
+			a.DirDispatch,a.DCarrierZoneID
+			From [log].[Carriers] a
+			Where a.Enabled=1 and a.Incomes<>3
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [log].[uspGetCarriersIng]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,
+			a.DirDispatch,a.DCarrierZoneID
+			From [log].[Carriers] a
+			Where a.Enabled=1 and a.Incomes<>1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspAddCrudCarriers]') AND type in (N'P', N'PC'))
@@ -143,142 +221,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspGetCrudCarriers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspGetCrudCarriers]
-GO
-
-
-Create Or Alter Procedure [log].[uspAddCrudCarriers]
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathCarrierZones varchar(100),
-		@UserLog varchar(20),
-		@RetVal Varchar(100) output
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @Flag=1
-		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
-			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [log].[Carriers]
-				(name,active,shortname,supplierid,dcarrierzoneid,addressstreet,
-				addressnumber,addressfloor,cityid,postalcode,contact,
-				schedule,phone,fax,email,note,pickuptimestop,
-				pickuptime,pickuprequest,shipfileemail,shipfileesp,
-				shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
-				shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-				owncarrier,dirdispatch,incomes,CreUser)
-				Select name,Active,shortname,supplierid,dcarrierzoneid,addressstreet,
-					addressnumber,addressfloor,cityid,postalcode,Contact,
-					schedule,phone,fax,email,note,pickuptimestop,
-					pickuptime,pickuprequest,shipfileemail,shipfileesp,
-					shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
-					shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-					owncarrier,dirdispatch,incomes,@UserLog
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50),Active bit,ShortName varchar(20),
-					SupplierID int,	DCarrierZoneID int,AddressStreet varchar(80),
-					AddressFloor tinyint,AddressNumber varchar(10),
-					CityID int,PostalCode char(8),Contact varchar(200),
-					Schedule varchar(200),Phone varchar(200),
-					Fax varchar(200),Email varchar(200),Note varchar(250),
-					PickupTime char(5),PickupRequest bit,PickupTimeStop bit,
-					ShipFileEmail varchar(250),ShipFileEsp bit,
-					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
-					ShipFileZip bit,ShipTxtHeader bit,ShipTxtSchema bit,
-					ShipTxtFixed bit,ShipTxtSeparator char(1),
-					OwnCarrier bit,DirDispatch bit,incomes bit)
-			Declare @EntityID int=(Select Scope_Identity())
-			Set @RetVal=Convert(varchar(100),@EntityID)
-			Exec sp_xml_removedocument @iDoc
-			Exec [log].[uspUpdCrudCarrierZones] @XmlPathCarrierZones,@XmlEntity,@EntityID,@UserLog
-		Commit Transaction
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Begin Try
-			Exec sp_xml_removedocument @idoc
-		End Try	Begin Catch	End Catch
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [log].[uspUpdCrudCarriers]
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathCarrierZones varchar(100),
-		@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @Flag=1
-		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [log].[Carriers]
-				Set name=x.name,Active=x.Active,shortname=x.shortname,
-					owncarrier=x.owncarrier,supplierid=x.supplierid,
-					dcarrierzoneid=x.dcarrierzoneid,addressstreet=x.addressstreet,
-					addressnumber=x.addressnumber,pickuptimestop=x.pickuptimestop,
-					addressfloor=x.addressfloor,cityid=x.cityid,
-					postalcode=x.postalcode,contact=x.Contact,
-					schedule=x.schedule,phone=x.phone,fax=x.fax,
-					email=x.email,note=x.note,dirdispatch=x.dirdispatch,
-					pickuptime=x.pickuptime,pickuprequest=x.pickuprequest,
-					shipfileemail=x.shipfileemail,shipfileesp=x.shipfileesp,
-					shipfiletxt=x.shipfiletxt,shipfilexls=x.shipfilexls,
-					shipfilepdf=x.shipfilepdf,shipfilezip=x.shipfilezip,
-					shiptxtheader=x.shiptxtheader,shiptxtschema=x.shiptxtschema,
-					shiptxtfixed=x.shiptxtfixed,shiptxtseparator=x.shiptxtseparator,
-					incomes=x.incomes,UpdUser=@UserLog,UpdDate=GETDATE()
-				From [log].[Carriers] a,
-				OpenXml (@iDoc,@XmlPath,2) 
-					With (CarrierID int,Name varchar(50),Active bit,ShortName varchar(20),
-					SupplierID int,DCarrierZoneID int,AddressStreet varchar(80),
-					AddressFloor tinyint,AddressNumber varchar(10),
-					CityID int,PostalCode char(8),Contact varchar(200),
-					Schedule varchar(200),Phone varchar(200),
-					Fax varchar(200),Email varchar(200),Note varchar(250),
-					OwnCarrier bit,DirDispatch bit,Incomes bit,
-					PickupTime char(5),PickupRequest bit,PickupTimeStop bit,
-					ShipFileEmail varchar(250),ShipFileEsp bit,
-					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
-					ShipFileZip bit,ShipTxtHeader bit,ShipTxtSchema bit,
-					ShipTxtFixed bit,ShipTxtSeparator char(1)) x
-				Where a.CarrierID=x.CarrierID	
-			Set @Flag=@@Rowcount
-			Declare @EntityID int=(Select CarrierID 
-				From OpenXml (@iDoc,@XmlPath,2) With (CarrierID int))	
-			Exec sp_xml_removedocument @iDoc
-			Exec [log].[uspUpdCrudCarrierZones] @XmlPathCarrierZones,@XmlEntity,@EntityID,@UserLog
-		Commit Transaction
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Begin Try
-			Exec sp_xml_removedocument @idoc
-		End Try	Begin Catch	End Catch
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
 GO
 
 Create Or Alter Procedure [log].[uspDelCrudCarriers] 
@@ -343,6 +285,141 @@ Begin
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [log].[uspAddCrudCarriers]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathCarrierZones varchar(100),
+		@UserLog varchar(20),
+		@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Insert Into [log].[Carriers]
+				(name,active,shortname,supplierid,dcarrierzoneid,addressstreet,
+				addressnumber,addressfloor,cityid,postalcode,contact,
+				schedule,phone,fax,email,note,pickuptimestop,
+				pickuptime,pickuprequest,shipfileemail,shipfileesp,
+				shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
+				shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
+				owncarrier,dirdispatch,incomes,CreUser)
+				Select name,Active,shortname,supplierid,dcarrierzoneid,addressstreet,
+					addressnumber,addressfloor,cityid,postalcode,Contact,
+					schedule,phone,fax,email,note,pickuptimestop,
+					pickuptime,pickuprequest,shipfileemail,shipfileesp,
+					shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
+					shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
+					owncarrier,dirdispatch,incomes,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Name varchar(50),Active bit,ShortName varchar(20),
+					SupplierID int,	DCarrierZoneID int,AddressStreet varchar(80),
+					AddressFloor tinyint,AddressNumber varchar(10),
+					CityID int,PostalCode char(8),Contact varchar(200),
+					Schedule varchar(200),Phone varchar(200),
+					Fax varchar(200),Email varchar(200),Note varchar(250),
+					PickupTime char(5),PickupRequest bit,PickupTimeStop bit,
+					ShipFileEmail varchar(250),ShipFileEsp bit,
+					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
+					ShipFileZip bit,ShipTxtHeader bit,ShipTxtSchema bit,
+					ShipTxtFixed bit,ShipTxtSeparator char(1),
+					OwnCarrier bit,DirDispatch bit,incomes tinyint)
+			Declare @EntityID int=(Select Scope_Identity())
+			Set @RetVal=Convert(varchar(100),@EntityID)
+			Exec sp_xml_removedocument @iDoc
+			Exec [log].[uspUpdCrudCarrierZones] @XmlPathCarrierZones,@XmlEntity,@EntityID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [log].[uspUpdCrudCarriers]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathCarrierZones varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [log].[Carriers]
+				Set name=x.name,Active=x.Active,shortname=x.shortname,
+					owncarrier=x.owncarrier,supplierid=x.supplierid,
+					dcarrierzoneid=x.dcarrierzoneid,addressstreet=x.addressstreet,
+					addressnumber=x.addressnumber,pickuptimestop=x.pickuptimestop,
+					addressfloor=x.addressfloor,cityid=x.cityid,
+					postalcode=x.postalcode,contact=x.Contact,
+					schedule=x.schedule,phone=x.phone,fax=x.fax,
+					email=x.email,note=x.note,dirdispatch=x.dirdispatch,
+					pickuptime=x.pickuptime,pickuprequest=x.pickuprequest,
+					shipfileemail=x.shipfileemail,shipfileesp=x.shipfileesp,
+					shipfiletxt=x.shipfiletxt,shipfilexls=x.shipfilexls,
+					shipfilepdf=x.shipfilepdf,shipfilezip=x.shipfilezip,
+					shiptxtheader=x.shiptxtheader,shiptxtschema=x.shiptxtschema,
+					shiptxtfixed=x.shiptxtfixed,shiptxtseparator=x.shiptxtseparator,
+					incomes=x.incomes,UpdUser=@UserLog,UpdDate=GETDATE()
+				From [log].[Carriers] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (CarrierID int,Name varchar(50),Active bit,ShortName varchar(20),
+					SupplierID int,DCarrierZoneID int,AddressStreet varchar(80),
+					AddressFloor tinyint,AddressNumber varchar(10),
+					CityID int,PostalCode char(8),Contact varchar(200),
+					Schedule varchar(200),Phone varchar(200),
+					Fax varchar(200),Email varchar(200),Note varchar(250),
+					OwnCarrier bit,DirDispatch bit,Incomes tinyint,
+					PickupTime char(5),PickupRequest bit,PickupTimeStop bit,
+					ShipFileEmail varchar(250),ShipFileEsp bit,
+					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
+					ShipFileZip bit,ShipTxtHeader bit,ShipTxtSchema bit,
+					ShipTxtFixed bit,ShipTxtSeparator char(1)) x
+				Where a.CarrierID=x.CarrierID	
+			Set @Flag=@@Rowcount
+			Declare @EntityID int=(Select CarrierID 
+				From OpenXml (@iDoc,@XmlPath,2) With (CarrierID int))	
+			Exec sp_xml_removedocument @iDoc
+			Exec [log].[uspUpdCrudCarrierZones] @XmlPathCarrierZones,@XmlEntity,@EntityID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End

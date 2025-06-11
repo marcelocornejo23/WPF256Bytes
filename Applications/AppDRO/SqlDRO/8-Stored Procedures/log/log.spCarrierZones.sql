@@ -2,34 +2,8 @@
 	OBJECT_ID(N'[log].[uspGetCarrierZones]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspGetCarrierZones]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetCarriers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetCarriers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspGetCarriersDispatch]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspGetCarriersDispatch]
-GO
-
-Create Or Alter Procedure [log].[uspGetCarriers]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,
-			a.DirDispatch,a.DCarrierZoneID
-			From [log].[Carriers] a
-			Where a.Enabled=1
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
 GO
 
 Create Or Alter Procedure [log].[uspGetCarriersDispatch]

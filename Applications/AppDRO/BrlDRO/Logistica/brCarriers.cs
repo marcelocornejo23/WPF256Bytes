@@ -26,7 +26,6 @@ namespace BrlDRO
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
-                    oEntity.Incomes = Bdl256.fnHelper.ConvertToBool(dr["Incomes"]);
                     oEntity.DCarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierZoneID"]);
                     oEntities.Add(oEntity);
                 }
@@ -121,6 +120,62 @@ namespace BrlDRO
             return oEntities;
         }
         #endregion
+
+        #region GetCarriersDes
+        public List<EdlDRO.enCarrier> GetCarriersDes(string UserLog)
+        {
+            List<EdlDRO.enCarrier> oEntities = new List<EdlDRO.enCarrier>();
+            try
+            {
+                DalDRO.daCarriers oDal = new DalDRO.daCarriers();
+                DataTable dt = oDal.GetCarriersDes(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
+                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
+                    oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
+                    oEntity.DCarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierZoneID"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
+        #region GetCarriersIng
+        public List<EdlDRO.enCarrier> GetCarriersIng(string UserLog)
+        {
+            List<EdlDRO.enCarrier> oEntities = new List<EdlDRO.enCarrier>();
+            try
+            {
+                DalDRO.daCarriers oDal = new DalDRO.daCarriers();
+                DataTable dt = oDal.GetCarriersIng(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
+                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
+                    oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
+                    oEntity.DCarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierZoneID"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 
     public class brCrudCarriers : Brl256.brINPC
@@ -164,7 +219,7 @@ namespace BrlDRO
                     oEntity.PickupTimeStop = Bdl256.fnHelper.ConvertToBool(dr["PickupTimeStop"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
-                    oEntity.Incomes = Bdl256.fnHelper.ConvertToBool(dr["Incomes"]);
+                    oEntity.Incomes = Bdl256.fnHelper.ConvertToInt32(dr["Incomes"]);
 
                     oEntity.ShipFileEmail = dr["ShipFileEmail"].ToString().Trim();
                     oEntity.ShipFileEsp = Bdl256.fnHelper.ConvertToBool(dr["ShipFileEsp"]);

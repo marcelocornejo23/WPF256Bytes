@@ -192,10 +192,11 @@
                         cntIsRequired="true" txtMaxLength="20"      
                         valBinding="True"      
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="3" x:Name="Incomes" 
-                        Key="Solo Ingresos:" lblWidth="100"
-                        cntMargin="235,0,0,0" valBinding="True"
-                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
+                    <dro:ccCboIncomes Grid.Row="3" x:Name="Incomes" 
+                        Key="Tipo:" cntIsRequired="true"
+                        lblWidth="40" cntMargin="230,0,0,0"
+                        valBinding="true" valWidth="150"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
                     <dro:ccCboDCarrierZones Grid.Row="4" x:Name="DCarrierZoneID" 
                         Key="Distribuidor:" cntTabOrder="5"
                         valBinding="true" 

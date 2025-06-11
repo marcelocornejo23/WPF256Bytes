@@ -33,7 +33,8 @@ namespace AppDRO
             objReg = (EdlDRO.Ventas.cmRegWorkOrder)DataContext;
             objReg.dgWorkDocs.Where(x => x.DocLet == "R").Update(x => x.Copies = RCopies);
             objReg.dgWorkDocs.Where(x => x.DocLet != "R").Update(x => x.Copies = ICopies);
-            objReg.DocCopies = objReg.CarrierID > 1 ? 1 : 0;
+            objReg.DocCopies = 0;
+                //objReg.CarrierID > 1 ? 1 : 0;
             PrinterInv.UpdList(cnReg.MenuID, PrinterInv.cboParameter);
             PrinterRem.UpdList(cnReg.MenuID, PrinterRem.cboParameter);
             PrinterLab.UpdList(cnReg.MenuID, PrinterLab.cboParameter);

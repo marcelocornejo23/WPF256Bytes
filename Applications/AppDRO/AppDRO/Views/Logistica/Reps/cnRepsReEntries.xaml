@@ -23,7 +23,7 @@
             txtStringFormatDisabled="0;;#"
             ValueChanged="ShipID_ValueChanged"
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
-        <dro:ccCboCarriers Grid.Row="1" x:Name="CarrierID" 
+        <dro:ccCboCarriersDes Grid.Row="1" x:Name="CarrierID" 
             Key="Transporte:" cboMaxItemsCollection="100" 
             valBinding="true" valWidth="250" 
             RaiseValueChanged="CarrierID_RaiseValueChanged"

@@ -88,7 +88,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <dro:dgCboCarriers Style="{DynamicResource ComboBoxGridStyle}"  
+                            <dro:dgCboCarriersDes Style="{DynamicResource ComboBoxGridStyle}"  
                                 cboParentName="CarrierName"
                                 SelectedValue="{Binding Path=CarrierID, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged}"/>

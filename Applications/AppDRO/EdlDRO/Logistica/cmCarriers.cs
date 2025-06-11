@@ -22,7 +22,7 @@ namespace EdlDRO
         private int _dcarrierzoneid;
         private bool _owncarrier;
         private bool _dirdispatch;
-        private bool _incomes;
+
         public int CarrierID
         {
             get { return _carrierid; }
@@ -49,16 +49,6 @@ namespace EdlDRO
             {
                 _dirdispatch = value;
                 RaisePropertyChanged("DirDispatch");
-            }
-        }
-
-        public bool Incomes
-        {
-            get { return _incomes; }
-            set
-            {
-                _incomes = value;
-                RaisePropertyChanged("Incomes");
             }
         }
 
@@ -151,7 +141,7 @@ namespace EdlDRO
         private bool? _pickuptimestop;
         private bool? _owncarrier;
         private bool? _dirdispatch;
-        private bool? _incomes;
+        private int _incomes;
 
         private string _shipfileemail;
         private bool? _shipfileesp;
@@ -314,7 +304,7 @@ namespace EdlDRO
             set { _dirdispatch = value; RaisePropertyChanged("DirDispatch"); }
         }
 
-        public bool? Incomes
+        public int Incomes
         {
             get { return _incomes; }
             set { _incomes = value; RaisePropertyChanged("Incomes"); }

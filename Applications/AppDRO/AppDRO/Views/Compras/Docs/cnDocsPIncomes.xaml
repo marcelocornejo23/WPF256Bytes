@@ -1,0 +1,135 @@
+﻿<ui:cnDocs x:Class="AppDRO.cnDocsPIncomes"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="DocID"
+             cntQueryOrder="CreDate Desc,DocID Desc" 
+             cntAllowBtnState="True" 
+             cntAllowBtnAudit="True"           
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm"
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="SupplierName" 
+            Key="Proveedor:" cntTabOrder="6" Visibility="Collapsed" 
+            valWidth="200" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
+            Key="Pcia:" cntTabOrder="7" Visibility="Collapsed" 
+            txtTextAlignment="Center"
+            valWidth="25" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
+            Key="Localidad:" cntTabOrder="8" Visibility="Collapsed"
+            valWidth="120" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
+            Key="Estado:" Visibility="Collapsed" 
+            valWidth="20" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <Grid Grid.Row="0" Margin="10,5,10,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
+                    IsEntity="True" Height="75"              
+                    BarTitle="    P R O V E E D O R"   
+                    CntMain="AppDRO.cnEntSupplierDoc,AppDRO"     
+                    CntChild="AppERP.cnEntSupplierDet,AppERP"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <dro:ccCboPAgentSupp Grid.Row="1" x:Name="AgentID" 
+                    cntTabOrder="4"  valBinding="true" 
+                    cntIsRequired="true" cntMargin="50,0,0,0" 
+                    Style="{DynamicResource sntAgentStyle}"/>
+                <dro:ccCboCarriersIng Grid.Row="2" x:Name="CarrierID" 
+                    Key="Transporte:" lblWidth="80" 
+                    valBinding="true" cntIsRequired="true"
+                    cboMaxItemsCollection="200"
+                    valWidth="185" cntMargin="10,0,0,0" 
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblSpinner Grid.Row="2" x:Name="Boxes" 
+                    Key="Bultos:" cntMargin="325,0,0,0"
+                    valBinding="true" lblWidth="35" 
+                    valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" 
+                    txtStringFormatDisabled="000;;###"
+                    cntIsRequired="true"                         
+                    Style="{DynamicResource LbvSpinnerStyle}"/>
+                <dro:ccCboIncomesCond Grid.Row="3" x:Name="CondVehID" 
+                    Key="Cond.Vehículo:" lblWidth="80" 
+                    valBinding="true" cntIsRequired="true"
+                    valWidth="100" cntMargin="10,5,0,0" 
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <dro:ccCboIncomesCond Grid.Row="3" x:Name="CondEmbID" 
+                    Key="Cond.Embalaje:" lblWidth="80" 
+                    valBinding="true" cntIsRequired="true"
+                    valWidth="100" cntMargin="230,5,0,0" 
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblTextBox Grid.Row="4" x:Name="Note" 
+                    cntTabOrder="7" valBinding="True" lblWidth="80"
+                    valWidth="320" txtHeight="50" 
+                    cntMargin="10,0,0,0"           
+                    Style="{DynamicResource genNoteStyle}"/>
+                <Grid Grid.Row="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
+                            Key="Fecha:" valBinding="True"
+                            cntTabOrder="1" cntIsRequired="True" 
+                            cntMargin="0,0,0,0" lblWidth="50"
+                            cntIsGridQuery="true" cntIsReadOnly="True"
+                            Style="{DynamicResource wpfDateStyle}"/>
+                        <cc:ccCboHour Grid.Row="0" x:Name="DocHour" 
+                            valBinding="true" cntMargin="130,0,0,0" 
+                            Style="{DynamicResource wpfHourStyle}"/>
+                        <cc:ccCboMinute Grid.Row="0" x:Name="DocMinute" 
+                            valBinding="true" cntMargin="180,0,0,0" 
+                            cboMaxItemsCollection="60"
+                            Style="{DynamicResource wpfHourStyle}"/>
+                    </Grid>
+                    <erp:ccCboStdDoc Grid.Column="1" x:Name="StdID" 
+                        Key="Estado:" valBinding="True"
+                        lblWidth="40" valWidth="100"
+                        cntKeyQuery="E" cntIsGridQuery="True"
+                        cntIsReadOnly="True" cntMargin="40,0,0,0"
+                        cboSelectedValuePath="IdStr"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                </Grid>
+
+            </Grid>
+        </Grid>
+    </Grid>
+</ui:cnDocs>
+ 

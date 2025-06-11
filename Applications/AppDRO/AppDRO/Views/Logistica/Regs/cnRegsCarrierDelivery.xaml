@@ -104,7 +104,7 @@
             lblWidth="60"
             cntMargin="270,0,0,0" valBinding="true"
             Style="{DynamicResource genCities0Style}"/>
-        <dro:ccCboCarriers Grid.Row="1" x:Name="CarrierID" 
+        <dro:ccCboCarriersDes Grid.Row="1" x:Name="CarrierID" 
             Key="Transporte:" valBinding="true" 
             cntMargin="530,0,0,0" lblWidth="70" 
             cboMaxItemsCollection="100" cboActiveOnly="True"
