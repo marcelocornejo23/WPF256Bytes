@@ -51,6 +51,7 @@
     <Compile Include="AlfaBeta\cmProductDrug.cs" />
     <Compile Include="AlfaBeta\cmUpdAlaBeta.cs" />
     <Compile Include="Compras\cmIncomesCond.cs" />
+    <Compile Include="Compras\cmPIncomes.cs" />
     <Compile Include="Compras\cmPPricesList.cs" />
     <Compile Include="Compras\cmDevOrdTypes.cs" />
     <Compile Include="Compras\cmDocPur.cs" />

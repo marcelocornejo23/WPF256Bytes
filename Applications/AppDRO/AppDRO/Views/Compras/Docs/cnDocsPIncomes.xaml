@@ -70,7 +70,7 @@
                     Key="Transporte:" lblWidth="80" 
                     valBinding="true" cntIsRequired="true"
                     cboMaxItemsCollection="200"
-                    valWidth="185" cntMargin="10,0,0,0" 
+                    valWidth="220" cntMargin="10,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblSpinner Grid.Row="2" x:Name="Boxes" 
                     Key="Bultos:" cntMargin="325,0,0,0"
@@ -105,16 +105,16 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
+                        <cc:ccLblDatePicker Grid.Row="0" x:Name="FechaDia" 
                             Key="Fecha:" valBinding="True"
                             cntTabOrder="1" cntIsRequired="True" 
                             cntMargin="0,0,0,0" lblWidth="50"
                             cntIsGridQuery="true" cntIsReadOnly="True"
                             Style="{DynamicResource wpfDateStyle}"/>
-                        <cc:ccCboHour Grid.Row="0" x:Name="DocHour" 
+                        <cc:ccCboHour Grid.Row="0" x:Name="FechaHor" 
                             valBinding="true" cntMargin="130,0,0,0" 
                             Style="{DynamicResource wpfHourStyle}"/>
-                        <cc:ccCboMinute Grid.Row="0" x:Name="DocMinute" 
+                        <cc:ccCboMinute Grid.Row="0" x:Name="FechaMin" 
                             valBinding="true" cntMargin="180,0,0,0" 
                             cboMaxItemsCollection="60"
                             Style="{DynamicResource wpfHourStyle}"/>

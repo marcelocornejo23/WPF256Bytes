@@ -335,7 +335,7 @@ Begin
 					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
 					ShipFileZip bit,ShipTxtHeader bit,ShipTxtSchema bit,
 					ShipTxtFixed bit,ShipTxtSeparator char(1),
-					OwnCarrier bit,DirDispatch bit,incomes tinyint)
+					OwnCarrier bit,DirDispatch bit,Incomes tinyint)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc

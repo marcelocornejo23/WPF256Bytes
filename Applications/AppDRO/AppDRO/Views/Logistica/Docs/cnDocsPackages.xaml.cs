@@ -141,7 +141,8 @@ namespace AppDRO
                 objDoc.CarrierZoneID = CarrierID.oEntity.CarrierZoneID;
                 objDoc.CarrierZoneName = CarrierID.oEntity.CarrierZoneName;
             }
-            objDoc.DocCopies = objDoc.CarrierID == 1 ? 0 : 1;
+            objDoc.DocCopies = 0;
+                //objDoc.CarrierID == 1 ? 0 : 1;
         }
         #endregion
 

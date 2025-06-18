@@ -34,6 +34,7 @@ GO
 CREATE TABLE [pur].[Incomes](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('IT'),
+	[DocDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[AgentID] [snt].[AgentID] NOT NULL,
 	[CarrierID] [log].[CarrierID] NOT NULL,

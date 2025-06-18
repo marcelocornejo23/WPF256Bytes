@@ -1,0 +1,158 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
+using System.Linq;
+
+namespace BrlDRO.Compras
+{
+    public class brDocsIncomes : Brl256.brDocs
+    {
+        public brDocsIncomes()
+        {
+            _oDal = new DalDRO.Compras.daIncomes();
+        }
+
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Compras.cmIncome oEntity = new EdlDRO.Compras.cmIncome();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.FechaDia = Bdl256.fnHelper.ConvertToDateTime(dr["FechaDia"]);
+                    oEntity.FechaHor = Bdl256.fnHelper.ConvertToInt32(dr["FechaHor"]);
+                    oEntity.FechaMin = Bdl256.fnHelper.ConvertToInt32(dr["FechaMin"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oEntity.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
+                    oEntity.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                    oEntity.AgentAddressNote = dr["AgentAddressNote"].ToString().Trim();
+                    oEntity.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
+                    oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
+                    oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
+                    oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
+
+                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
+                    oEntity.CondVehID = Bdl256.fnHelper.ConvertToInt32(dr["CondVehID"]);
+                    oEntity.CondEmbID = Bdl256.fnHelper.ConvertToInt32(dr["CondEmbID"]);
+
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    if (oEntity.StdID.Length == 0) oEntity.StdID = " ";
+                    oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
+                    oEntity.StdNote = dr["StdNote"].ToString().Trim();
+                    oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);
+                    oEntity.Detour = dr["Detour"].ToString().Trim();
+                    oEntity.DetourID = Bdl256.fnHelper.ConvertToInt32(dr["DetourID"]);
+                    oEntity.Complaint = dr["Complaint"].ToString().Trim();
+                    oEntity.ComplaintID = Bdl256.fnHelper.ConvertToInt32(dr["ComplaintID"]);
+                    oEntity.Ticket = dr["Ticket"].ToString().Trim();
+                    oEntity.TicketID = Bdl256.fnHelper.ConvertToInt32(dr["TicketID"]);
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+
+        #region GetDetail
+        public void GetDetail(Edl256.FullObservableCollection<EdlDRO.Compras.dgIncomeDetail> oCollection, int DocID, string UserLog)
+        {
+            DalDRO.Compras.daIncomes oDal = new DalDRO.Compras.daIncomes();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.Compras.dgIncomeDetail> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgIncomeDetail>();
+                DataTable dt = oDal.GetDetail(DocID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Compras.dgIncomeDetail oEntity = new EdlDRO.Compras.dgIncomeDetail();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
+                    oEntity.RemLet = dr["RemLet"].ToString().Trim();
+                    oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);
+                    oEntity.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]);
+                    oEntity.InvLet = dr["InvLet"].ToString().Trim();
+                    oEntity.InvPto = Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]);
+                    oEntity.InvNum = Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.Item));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region AddData
+        public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalDRO.Compras.daIncomes oDal = new DalDRO.Compras.daIncomes();
+            string RetVal = "";
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathDetail = XmlPath + "/Detail/dgIncomeDetail";
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdData
+        public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalDRO.Compras.daIncomes oDal = new DalDRO.Compras.daIncomes();
+            int Flag = -1;
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathDetail = XmlPath + "/Detail/dgIncomeDetail";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
+        }
+        #endregion
+    }
+}

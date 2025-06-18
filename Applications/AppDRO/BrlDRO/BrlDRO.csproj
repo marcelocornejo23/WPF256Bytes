@@ -62,6 +62,7 @@
     <Compile Include="AlfaBeta\brUnitsOfMeasurement.cs" />
     <Compile Include="AlfaBeta\brUnitTypes.cs" />
     <Compile Include="AlfaBeta\brUpdAlfaBeta.cs" />
+    <Compile Include="Compras\brPDocIncomes.cs" />
     <Compile Include="Compras\brPIncomesCond.cs" />
     <Compile Include="Compras\brPPricesList.cs" />
     <Compile Include="Compras\brDocDevolucion.cs" />
