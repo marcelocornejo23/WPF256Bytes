@@ -66,57 +66,44 @@ IF EXISTS(SELECT 1 from sys.views where name='vInvDesProdsDet' and type='v')
 	DROP VIEW [sal].[vInvDesProdsDet]
 GO
 
---Create Or Alter View [sal].[vInvDesProdsDet]
---As
---	Select z.*,
---		Price=z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
---			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice),
---		TPrice=(z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
---			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
---		TAverageCost=z.AverageCost*(z.Quantity/z.Units),
---		TRent=((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
---			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost)*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
---		TUnits=(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)
---		From [sal].[InvDesProds] z
---		Left Outer Join [sal].[Invoices] y On z.DocID=y.DocID
---GO
-
 Create Or Alter View [sal].[vInvDesProdsDet]
 As
 	Select z.*,
-		Price=z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
-			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice),
+		Price=(z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))
+			*z.Units,
 		TPrice=(z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
-			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))*(z.Quantity)*(case when y.Doc='NC' then -1 else 1 end),
-		TAverageCost=z.AverageCost*(z.Quantity),
-		TRent=((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
-			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost)*(z.Quantity)*(case when y.Doc='NC' then -1 else 1 end),
-		TUnits=(z.Quantity)*(case when y.Doc='NC' then -1 else 1 end)
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))
+			*z.Units
+			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
+		TAverageCost=z.AverageCost
+			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
+		TRent=(((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost))
+			*z.Units
+			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
+		TUnits=(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)
 		From [sal].[InvDesProds] z
 		Left Outer Join [sal].[Invoices] y On z.DocID=y.DocID
 GO
-
---Create Or Alter View [sal].[vInvDesProdsSum]
---As
---	Select z.DocID,
---		TPrice=SUM((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
---			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)),
---		TAverageCost=SUM(z.AverageCost*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)),
---		TRent=SUM(((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
---			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost)*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end))
---		From [sal].[InvDesProds] z
---		Left Outer Join [sal].[Invoices] y On z.DocID=y.DocID
---		Group By z.DocID
---GO
 
 Create Or Alter View [sal].[vInvDesProdsSum]
 As
 	Select z.DocID,
 		TPrice=SUM((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
-			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))*(z.Quantity)*(case when y.Doc='NC' then -1 else 1 end)),
-		TAverageCost=SUM(z.AverageCost*(z.Quantity)*(case when y.Doc='NC' then -1 else 1 end)),
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))
+			*z.Units
+			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)
+			),
+		TAverageCost=SUM(z.AverageCost
+			*z.Units
+			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)
+			),
 		TRent=SUM(((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
-			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost)*(z.Quantity)*(case when y.Doc='NC' then -1 else 1 end))
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost)
+			*z.Units
+			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)
+			)
 		From [sal].[InvDesProds] z
 		Left Outer Join [sal].[Invoices] y On z.DocID=y.DocID
 		Group By z.DocID
@@ -187,6 +174,20 @@ Update [stt].[ProdClips]
 		Group By productid,laboratoryid,drugid) z
 	Where y.ProductID=z.ProductID
 GO
+--CORRECCIONES NOMBRES ACTUALIZADOS
+Update [stt].[ProdClips]
+	Set Name=z.ProdDesc
+	From [stt].[ProdClips] y,
+	(Select a.productid,a.ProdDesc,b.Name
+		From sal.InvDesProds a
+		Left Outer Join [stt].[ProdClips] b On a.ProductID=b.ProductID
+		Left Outer Join sal.Invoices c On a.DocID=c.DocID 
+		Where c.DocDate>'20240101' and a.Units=1
+			and RTRIM(a.ProdDesc)<>RTRIM(b.Name)
+		Group By a.productid,a.ProdDesc,b.Name) z
+	Where y.ProductID=z.ProductID
+GO
+
 
 Create Or Alter Procedure [stt].[uspGetProdClips]
 (
