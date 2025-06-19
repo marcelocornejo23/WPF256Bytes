@@ -1,21 +1,55 @@
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[dbo].[ufnGetUserAdmins]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [dbo].[ufnGetUserAdmins]
+GO
+Create Function [dbo].[ufnGetUserAdmins]
+(
+	@UserLog varchar(20)
+)
+Returns Table
+As
+Return
+(	
+	Select a.UserID From [dbo].[Users] a
+		Left Outer Join [dbo].[UserGroupAdmins] b On a.UserGroupID=b.UserGroupID
+			and b.UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
+		Where b.UserGroupID is not null
+)
+GO
+
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspRepUsers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspRepUsers]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspAddCrudUsers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspAddCrudUsers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspUpdCrudUsers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspUpdCrudUsers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspDelCrudUsers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspDelCrudUsers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspActCrudUsers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspActCrudUsers]
+	OBJECT_ID(N'[dbo].[uspGetUsers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetUsers]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetCrudUsers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetCrudUsers]
+GO
+Create Procedure [dbo].[uspGetUsers]
+(
+	@UserLog varchar(20)
+)
+As
+--EXEC [dbo].[uspGetUsers] 'MARCELO.CORNEJO'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.UserID,a.UserName,a.UserGroupID,a.Active,a.UpdUser,a.UpdDate
+			From [dbo].[Users] a
+			Where a.Active=1 
+				and a.UserID in (Select UserID From [dbo].[ufnGetUserAdmins](@UserLog))
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
 GO
 
 Create Procedure [dbo].[uspRepUsers]
@@ -25,6 +59,7 @@ Create Procedure [dbo].[uspRepUsers]
 	@UserLog varchar(20)
 )
 As
+--EXEC [dbo].[uspRepUsers] 0,0,0,'MARCELO.CORNEJO'
 Begin
 	Begin Try
 		Select a.UserID,a.UserName,a.Active,a.Resolution,a.FormZoom,a.OpenMenu,
@@ -38,6 +73,7 @@ Begin
 				when @Filter=2 then 1 else 0 end=1
 				and (@UserGroupID=0 or @UserGroupID=a.UserGroupID)
 				and (@UserProfileID=0 or @UserProfileID=a.UserProfileID))
+				and a.UserID in (Select UserID From [dbo].[ufnGetUserAdmins](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -45,6 +81,50 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
+GO
+
+Create Procedure [dbo].[uspGetCrudUsers] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
+		Set @Source='[dbo].[vUsers]'
+		Set @Columns='userid,username,active,enabled,usergroupid,usergroupname,
+			UserProfileid,UserProfilename,themeid,email,resolution,formzoom,
+			upduser,upddate,creuser,credate,openmenu' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+
+			' and a.UserID in (Select UserID From [dbo].[ufnGetUserAdmins]('+@UserLog+'))'
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspAddCrudUsers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspAddCrudUsers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspUpdCrudUsers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspUpdCrudUsers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspDelCrudUsers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspDelCrudUsers]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspActCrudUsers]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspActCrudUsers]
 GO
 
 Create Procedure [dbo].[uspAddCrudUsers]
@@ -200,31 +280,4 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudUsers] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Nocount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
-		Set @Source='[dbo].[vUsers]'
-		Set @Columns='userid,username,active,enabled,usergroupid,usergroupname,
-			UserProfileid,UserProfilename,themeid,email,resolution,formzoom,
-			upduser,upddate,creuser,credate,openmenu' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
 

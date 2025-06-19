@@ -46,6 +46,9 @@ Insert Into dbo.Menu
 	Values (1,4,'Usuarios Niveles','AppWPF','ucCrud','cnCrudUserLevels','UserLevel')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
+	Values (1,5,'Usuarios Administradores','AppWPF','ucRegs','cnRegsUsersAdmin','KeyAccess')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)
 	Values (1,5,'Permisos Grupos','AppWPF','ucRegs','cnRegsPermisGroup','Lock2')	
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon)

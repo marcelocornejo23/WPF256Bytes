@@ -60,6 +60,7 @@
     <Compile Include="brProcess.cs" />
     <Compile Include="brTemplates.cs" />
     <Compile Include="brThemes.cs" />
+    <Compile Include="brUserAdmins.cs" />
     <Compile Include="brUserGroups.cs" />
     <Compile Include="brUserProfiles.cs" />
     <Compile Include="brUserLevels.cs" />

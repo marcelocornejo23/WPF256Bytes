@@ -62,6 +62,7 @@
     <Compile Include="cmTemplate.cs" />
     <Compile Include="cmTheme.cs" />
     <Compile Include="cmUser.cs" />
+    <Compile Include="cmUserAdmin.cs" />
     <Compile Include="cmUserGroup.cs" />
     <Compile Include="cmUserProfile.cs" />
     <Compile Include="cmUserLevel.cs" />

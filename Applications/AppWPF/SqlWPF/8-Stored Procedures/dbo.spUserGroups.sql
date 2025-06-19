@@ -1,12 +1,88 @@
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[dbo].[ufnGetUserGroupAdmins]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [dbo].[ufnGetUserGroupAdmins]
+GO
+Create Function [dbo].[ufnGetUserGroupAdmins]
+(
+	@UserLog varchar(20)
+)
+Returns Table
+As
+Return
+(	
+	Select a.UserGroupID From [dbo].[UserGroups] a
+		Left Outer Join [dbo].[UserGroupAdmins] b On a.UserGroupID=b.UserGroupID
+			and b.UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
+		Where b.UserGroupID is not null
+)
+GO
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspUpdCrudUserGroupForms]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspUpdCrudUserGroupForms]
+	OBJECT_ID(N'[dbo].[uspGetUserGroups]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetUserGroups]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetCrudUserGroups]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetCrudUserGroups]
+GO
+Create Procedure [dbo].[uspGetUserGroups]
+(
+	@UserLog varchar(20)
+)
+As
+--EXEC [dbo].[uspGetUserGroups] 'MARCELO.CORNEJO'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select UserGroupID,Name,Active
+			From [dbo].[UserGroups]
+			Where Active=1
+				and UserGroupID in (Select UserGroupID From [dbo].[ufnGetUserGroupAdmins](@UserLog))
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+Create Procedure [dbo].[uspGetCrudUserGroups] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
+		Set @Source='[dbo].[vUserGroups]'
+		Set @Columns='usergroupid,name,active,enabled,printserverid,
+			locationid,locationname,upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+
+			' and a.UserGroupID in (Select UserGroupID From [dbo].[ufnGetUserGroupAdmins]('+@UserLog+'))'
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetCrudUserGroupForms]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetCrudUserGroupForms]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspGetUserGroups]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspGetUserGroups]
+	OBJECT_ID(N'[dbo].[uspUpdCrudUserGroupForms]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspUpdCrudUserGroupForms]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspAddCrudUserGroups]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspAddCrudUserGroups]
@@ -19,9 +95,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspActCrudUserGroups]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspActCrudUserGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspGetCrudUserGroups]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspGetCrudUserGroups]
 GO
 
 Create Procedure [dbo].[uspGetCrudUserGroupForms] 
@@ -99,27 +172,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-Create Procedure [dbo].[uspGetUserGroups]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select UserGroupID,Name,Active
-			From [dbo].[UserGroups]
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
 GO
 
 Create Procedure [dbo].[uspAddCrudUserGroups]
@@ -276,29 +328,3 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudUserGroups] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Nocount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(500),@Sql varchar(1000)
-		Set @Source='[dbo].[vUserGroups]'
-		Set @Columns='usergroupid,name,active,enabled,printserverid,
-			locationid,locationname,upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO

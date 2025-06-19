@@ -4,9 +4,6 @@
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetRegsPermissionGroups]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetRegsPermissionGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspUpdRegsPermissionGroups]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspUpdRegsPermissionGroups]
 GO
 
 Create Procedure [dbo].[uspRepPermissionGroups]
@@ -36,6 +33,7 @@ Begin
 			Where (a.UserGroupID=@UserGroupID or @UserGroupID=0)
 				and (a.UserProfileID=@UserProfileID or @UserProfileID=0)
 				and (b.PadID=@PadID OR @PadID=0)
+				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -76,6 +74,7 @@ Begin
 			Left Outer Join [dbo].[UserLevels] d On isnull(c.UserLevelID,3)=d.UserLevelID
 			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
 			Where a.PadID=@PadID or @PadID=0
+				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -88,6 +87,10 @@ End
 Return @Flag
 GO
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspUpdRegsPermissionGroups]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspUpdRegsPermissionGroups]
+GO
 Create Procedure [dbo].[uspUpdRegsPermissionGroups]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),

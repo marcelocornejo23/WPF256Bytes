@@ -1,12 +1,30 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[dbo].[ufnGetUserMenu]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [dbo].[ufnGetUserMenu]
+GO
+Create Function [dbo].[ufnGetUserMenu]
+(
+	@UserLog varchar(20)
+)
+Returns Table
+As
+Return
+(	
+	Select a.MenuID
+		From [dbo].[Menu] a
+		Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID
+			and UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
+		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1
+			or isnull(b.IsVisible,0)=1
+)
+GO
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspRepPermissions]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspRepPermissions]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetRegsPermissions]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetRegsPermissions]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspUpdRegsPermissions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspUpdRegsPermissions]
 GO
 
 Create Procedure [dbo].[uspRepPermissions]
@@ -45,6 +63,7 @@ Begin
 				and (f.UserGroupID=@UserGroupID or @UserGroupID=0)
 				and (f.UserProfileID=@UserProfileID or @UserProfileID=0)
 				and (b.PadID=@PadID OR @PadID=0)
+				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -97,6 +116,7 @@ Begin
 			Left Outer Join [dbo].[vUsersAccessFilters] z On @SUserID=z.UserID
 				and a.AccessFilterID=z.AccessFilterID
 			Where a.PadID=@PadID or @PadID=0
+				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
 		Union
 		Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
 			a.SubMenu,a.MenuID,MenuName=a.Header,a.OrdNum,
@@ -120,6 +140,7 @@ Begin
 			Left Outer Join [dbo].[UserLevels] d On c.UserLevelID=d.UserLevelID
 			Left Outer Join [dbo].[Templates] e On e.TemplateID=c.TemplateID
 			Where a.PadID=@PadID or @PadID=0
+				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -132,6 +153,10 @@ End
 Return @Flag
 GO
 
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspUpdRegsPermissions]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspUpdRegsPermissions]
+GO
 Create Procedure [dbo].[uspUpdRegsPermissions]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),

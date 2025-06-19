@@ -60,6 +60,7 @@
     <Compile Include="daProcess.cs" />
     <Compile Include="daTemplates.cs" />
     <Compile Include="daThemes.cs" />
+    <Compile Include="daUserAdmins.cs" />
     <Compile Include="daUserGroups.cs" />
     <Compile Include="daUserProfiles.cs" />
     <Compile Include="daUserLevels.cs" />
