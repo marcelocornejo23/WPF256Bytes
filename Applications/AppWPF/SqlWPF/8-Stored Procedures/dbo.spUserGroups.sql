@@ -52,6 +52,7 @@ Create Procedure [dbo].[uspGetCrudUserGroups]
 	@Condition varchar(200),@UserLog varchar(20)
 )
 As
+--EXEC [dbo].[uspGetCrudUserGroups] 'UserGroupID<>99999','MARCELO.CORNEJO'
 Begin
 	Set Nocount On
 	Declare @Flag int
@@ -61,7 +62,7 @@ Begin
 		Set @Columns='usergroupid,name,active,enabled,printserverid,
 			locationid,locationname,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+
-			' and a.UserGroupID in (Select UserGroupID From [dbo].[ufnGetUserGroupAdmins]('+@UserLog+'))'
+			' and UserGroupID in (Select UserGroupID From [dbo].[ufnGetUserGroupAdmins]('''+@UserLog+'''))'
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
 	End Try

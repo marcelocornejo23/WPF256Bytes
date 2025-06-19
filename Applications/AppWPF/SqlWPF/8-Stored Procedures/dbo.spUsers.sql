@@ -88,6 +88,7 @@ Create Procedure [dbo].[uspGetCrudUsers]
 	@Condition varchar(200),@UserLog varchar(20)
 )
 As
+--Exec [dbo].[uspGetCrudUsers] 'UserID<>99999','MARCELO.CORNEJO'
 Begin
 	Set Nocount On
 	Declare @Flag int
@@ -98,7 +99,7 @@ Begin
 			UserProfileid,UserProfilename,themeid,email,resolution,formzoom,
 			upduser,upddate,creuser,credate,openmenu' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+
-			' and a.UserID in (Select UserID From [dbo].[ufnGetUserAdmins]('+@UserLog+'))'
+			' and UserID in (Select UserID From [dbo].[ufnGetUserAdmins]('''+@UserLog+'''))'
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
 	End Try

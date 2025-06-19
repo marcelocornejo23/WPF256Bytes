@@ -79,6 +79,7 @@ Create Procedure [dbo].[uspGetRegsPermissions]
 		@PadID int,@UserLog varchar(20)
 	)
 As
+--EXEC [dbo].[uspGetRegsPermissions] 2,2,0,'MARCELO.CORNEJO'
 Begin
 	Set Nocount On
 	Declare @Flag int
