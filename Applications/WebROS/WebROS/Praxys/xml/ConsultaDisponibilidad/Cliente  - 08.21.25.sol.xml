@@ -1,0 +1,13 @@
+<SolicitudConsultaDisponibilidadProductos xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/SolicitudConsultaDisponibilidadProductos/v1.3">
+	<CodigoCliente />
+	<Renglones>
+		<Renglon>
+			<Producto>
+				<Troquel>9955950</Troquel>
+				<CodigoBarras>7792981025020</CodigoBarras>
+				<CodigoAlfabeta>55950</CodigoAlfabeta>
+			</Producto>
+			<Cantidad>1</Cantidad>
+		</Renglon>
+	</Renglones>
+</SolicitudConsultaDisponibilidadProductos>

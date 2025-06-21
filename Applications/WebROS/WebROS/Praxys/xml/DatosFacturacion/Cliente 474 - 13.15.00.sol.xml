@@ -1,0 +1,9 @@
+<SolicitudDatosFacturacion xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/SolicitudDatosFacturacion/v1.3">
+	<CodigoCliente>474</CodigoCliente>
+	<Pedidos>
+		<Pedido>
+			<NumeroPedido>6087172</NumeroPedido>
+			<NumeroReferencia>6087172</NumeroReferencia>
+		</Pedido>
+	</Pedidos>
+</SolicitudDatosFacturacion>

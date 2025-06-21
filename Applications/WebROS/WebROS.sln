@@ -1,0 +1,51 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35514.174
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlWEB", "SqlWEB\SqlWEB.sqlproj", "{02897D88-668B-4D4E-BB3D-5307A05B1622}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebROS", "WebROS\WebROS.csproj", "{1406A422-EC45-4955-99EA-86ECAAF739E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClienteWs", "ClienteWs\ClienteWs.csproj", "{8BD6293D-568D-45BC-9550-ED987EC9B475}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{02897D88-668B-4D4E-BB3D-5307A05B1622}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02897D88-668B-4D4E-BB3D-5307A05B1622}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02897D88-668B-4D4E-BB3D-5307A05B1622}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{02897D88-668B-4D4E-BB3D-5307A05B1622}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02897D88-668B-4D4E-BB3D-5307A05B1622}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02897D88-668B-4D4E-BB3D-5307A05B1622}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{1406A422-EC45-4955-99EA-86ECAAF739E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1406A422-EC45-4955-99EA-86ECAAF739E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1406A422-EC45-4955-99EA-86ECAAF739E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1406A422-EC45-4955-99EA-86ECAAF739E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8BD6293D-568D-45BC-9550-ED987EC9B475}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8BD6293D-568D-45BC-9550-ED987EC9B475}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8BD6293D-568D-45BC-9550-ED987EC9B475}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8BD6293D-568D-45BC-9550-ED987EC9B475}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 4
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = ClienteWs\\ClienteWs.csproj
+		SccProjectName1 = ClienteWs
+		SccLocalPath1 = ClienteWs
+		SccProjectUniqueName2 = SqlWEB\\SqlWEB.sqlproj
+		SccProjectName2 = SqlWEB
+		SccLocalPath2 = SqlWEB
+		SccProjectUniqueName3 = WebROS\\WebROS.csproj
+		SccProjectName3 = WebROS
+		SccLocalPath3 = WebROS
+	EndGlobalSection
+EndGlobal

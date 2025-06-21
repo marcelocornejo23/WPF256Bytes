@@ -1,0 +1,64 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--LISTVIEW-->
+
+    <DataTemplate x:Key="GridViewColumnHeaderStyle">
+        <StackPanel Orientation="Horizontal" Margin="-5,-5,-5,-5" Width="1000" Height="24">
+            <StackPanel.Background>
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="{DynamicResource ListGradientBackground1}" Offset="1"/>
+                    <GradientStop Color="{DynamicResource ListGradientBackground2}" Offset="0.5"/>
+                    <GradientStop Color="{DynamicResource ListGradientBackground3}" Offset="0.5"/>
+                </LinearGradientBrush>
+            </StackPanel.Background>
+            <TextBlock Margin="5,5,5,5" Text="{Binding}" Foreground="White" FontWeight="Bold"
+                VerticalAlignment="Center" HorizontalAlignment="Center" />
+        </StackPanel>
+    </DataTemplate>
+
+    <Style x:Key="ListViewItemStyle" TargetType="{x:Type ListViewItem}">
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Foreground" Value="Black"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="true">
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                            <GradientStop Color="{DynamicResource ListGradientBackground1}" Offset="1"/>
+                            <GradientStop Color="{DynamicResource ListGradientBackground2}" Offset="0.5"/>
+                            <GradientStop Color="{DynamicResource ListGradientBackground3}" Offset="0.5"/>
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="GridViewColumnHeaderStyleClasic" TargetType="{x:Type GridViewColumnHeader}">
+        <Setter Property="Background" Value="{DynamicResource ListHeaderBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ListHeaderForeground}"/>
+        <Setter Property="Height" Value="24" />
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="true">
+                <Setter Property="Background" Value="{DynamicResource ListMouseOverBackground}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    
+    <Style x:Key="ListViewItemStyleAlternating" TargetType="{x:Type ListViewItem}">
+        <Style.Triggers>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                <Setter Property="Background" Value="{DynamicResource ListAlternationBackground1}"></Setter>
+            </Trigger>
+            <Trigger Property="ItemsControl.AlternationIndex" Value="2">
+                <Setter Property="Background" Value="{DynamicResource ListAlternationBackground2}"></Setter>
+            </Trigger>
+        </Style.Triggers>
+        <Setter Property="Height" Value="30" />
+    </Style>    
+    
+</ResourceDictionary>

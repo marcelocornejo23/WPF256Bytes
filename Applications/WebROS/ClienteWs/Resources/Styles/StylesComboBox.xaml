@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style x:Key="ComboBoxBaseStyle" TargetType="{x:Type ComboBox}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="Background" Value="{DynamicResource TextBoxBaseBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBoxBaseForeground}"/>
+        <Style.Triggers>
+            <Trigger Property="IsFocused" Value="true">
+                <Setter Property="Background" Value="{DynamicResource TextBoxBaseFocusBackground}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextBoxBaseFocusForeground}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="{DynamicResource TextBoxBaseDisabledBackground}"/>
+                <Setter Property="Foreground" Value="{DynamicResource TextBoxBaseDisabledForeground}"/>
+            </Trigger>            
+        </Style.Triggers>
+    </Style>
+    
+</ResourceDictionary>

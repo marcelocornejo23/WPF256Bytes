@@ -1,0 +1,160 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{1406A422-EC45-4955-99EA-86ECAAF739E0}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebROS</RootNamespace>
+    <AssemblyName>WebROS</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <WcfConfigValidationEnabled>True</WcfConfigValidationEnabled>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <TargetFrameworkProfile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.IdentityModel.Selectors" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Praxys\xml\ConsultaDisponibilidad\Cliente  - 08.16.59.res.xml" />
+    <Content Include="Praxys\xml\ConsultaDisponibilidad\Cliente  - 08.16.59.sol.xml" />
+    <Content Include="Praxys\xml\ConsultaDisponibilidad\Cliente  - 08.21.25.res.xml" />
+    <Content Include="Praxys\xml\ConsultaDisponibilidad\Cliente  - 08.21.25.sol.xml" />
+    <Content Include="Praxys\xml\DatosFacturacion\Cliente 035 - 13.15.01.res.xml" />
+    <Content Include="Praxys\xml\DatosFacturacion\Cliente 035 - 13.15.01.sol.xml" />
+    <Content Include="Praxys\xml\DatosFacturacion\Cliente 474 - 13.15.00.sol.xml" />
+    <Content Include="Praxys\xml\DatosFacturacion\Cliente 474 - 13.15.01.res.xml" />
+    <Content Include="Praxys\xml\Pedidos\Pedido 6001050 - 06.44.05.sol.xml" />
+    <Content Include="Praxys\xml\Pedidos\Pedido 6001050 - 06.44.06.res.xml" />
+    <Content Include="Praxys\xml\Pedidos\Pedido 6087173 - 12.00.08.sol.xml" />
+    <Content Include="Praxys\xml\Pedidos\Pedido 6087173 - 12.00.19.res.xml" />
+    <Content Include="Praxys\xml\Pedidos\Pedido 6095671 - 07.30.07.sol.xml" />
+    <Content Include="Praxys\xml\Pedidos\Pedido 6095671 - 07.30.10.res.xml" />
+    <Content Include="WSPedidos.svc" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Biz\brPedidos.cs" />
+    <Compile Include="Classes\Helpers.cs" />
+    <Compile Include="Classes\xmlHelpers.cs" />
+    <Compile Include="Models\enConsultaDisponibilidad.cs" />
+    <Compile Include="Models\enDatosFacturacion.cs" />
+    <Compile Include="Models\enPedido.cs" />
+    <Compile Include="Models\xmlConsultaDisponibilidad.cs" />
+    <Compile Include="Models\xmlDatosFacturacion.cs" />
+    <Compile Include="Models\xmlPedido.cs" />
+    <Compile Include="Resources\DBDatos.cs" />
+    <Compile Include="Models\enParametro.cs" />
+    <Compile Include="UserValidator.cs" />
+    <Compile Include="WSPedidos.svc.cs">
+      <DependentUpon>WSPedidos.svc</DependentUpon>
+    </Compile>
+    <Compile Include="IWSPedidos.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Praxys\doc\ClientesROSFAR.xlsx" />
+    <Content Include="Praxys\doc\IGM - Implementación del servicio web de pedidos en droguerías - v1.4.pdf" />
+    <Content Include="Praxys\doc\Productos - Convenios IGM_VDM.xlsx" />
+    <Content Include="Praxys\doc\VDM Prueba Rosfar.xlsx" />
+    <Content Include="Praxys\doc\Clientes IGM-ROSFAR.xlsx" />
+    <Content Include="Praxys\doc\IGM-FARMACIAS-PADRON-20250617-DIFERENCIAS.xlsx" />
+    <Content Include="Praxys\doc\IGM-FARMACIAS-PADRON-20250617.xlsx" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>54464</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:54464/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

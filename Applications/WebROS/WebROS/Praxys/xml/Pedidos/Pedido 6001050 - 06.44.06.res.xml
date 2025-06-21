@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<RespuestaPedido xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/RespuestaPedidoADrogueria/v1.0">
+	<NodoPedido>0</NodoPedido>
+	<NumeroPedido>6001050</NumeroPedido>
+	<EstadoPedido>
+		<Codigo>0</Codigo>
+		<MotivoRechazo>0</MotivoRechazo>
+		<DescripcionRechazo />
+	</EstadoPedido>
+	<EstadoCliente>0</EstadoCliente>
+	<NumeroReferencia>6001050</NumeroReferencia>
+	<NumeroComprobante />
+	<FechaEntrega />
+	<YaSolicitado>0</YaSolicitado>
+	<Renglones>
+		<Renglon>
+			<NumeroRenglon>1</NumeroRenglon>
+			<Producto>
+				<Troquel>5701133</Troquel>
+				<CodigoBarras>7790375266523</CodigoBarras>
+				<CodigoAlfabeta>41833</CodigoAlfabeta>
+				<Nombre>NOVO HUMORAP 10 MG CPR X 28</Nombre>
+			</Producto>
+			<PrecioFacturado>1366</PrecioFacturado>
+			<CantidadFacturada>1</CantidadFacturada>
+			<CantidadEnFalta>0</CantidadEnFalta>
+			<CantidadEnConflicto>0</CantidadEnConflicto>
+			<MotivoConflicto>0</MotivoConflicto>
+		</Renglon>
+	</Renglones>
+</RespuestaPedido>

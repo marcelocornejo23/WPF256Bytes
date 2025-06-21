@@ -1,0 +1,33 @@
+<RespuestaPedido xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/RespuestaPedidoADrogueria/v1.0">
+	<NodoPedido>0</NodoPedido>
+	<NumeroPedido>6095671</NumeroPedido>
+	<EstadoPedido>
+		<Codigo>1</Codigo>
+		<MotivoRechazo>999</MotivoRechazo>
+		<DescripcionRechazo>PRODUCTO SIN STOCK.</DescripcionRechazo>
+	</EstadoPedido>
+	<EstadoCliente />
+	<NumeroReferencia>0</NumeroReferencia>
+	<NumeroComprobante />
+	<FechaEntrega />
+	<YaSolicitado>0</YaSolicitado>
+	<Renglones>
+		<Renglon>
+			<NumeroRenglon>1</NumeroRenglon>
+			<NumeroReferenciaRenglon>1</NumeroReferenciaRenglon>
+			<Producto>
+				<Troquel>9940741</Troquel>
+				<CodigoBarras>4015630981977</CodigoBarras>
+				<CodigoAlfabeta>40741</CodigoAlfabeta>
+				<Nombre />
+			</Producto>
+			<PrecioFacturado>0</PrecioFacturado>
+			<CantidadFacturada>0</CantidadFacturada>
+			<CantidadEnFalta>1</CantidadEnFalta>
+			<CantidadEnConflicto>0</CantidadEnConflicto>
+			<MotivoConflicto>PRODUCTO SIN STOCK.</MotivoConflicto>
+			<NumeroReferencia>0</NumeroReferencia>
+			<FechaEntrega>0</FechaEntrega>
+		</Renglon>
+	</Renglones>
+</RespuestaPedido>

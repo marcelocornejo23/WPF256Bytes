@@ -1,0 +1,57 @@
+﻿<UserControl x:Class="ClienteWs.ucPedido"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ClienteWs"
+             xmlns:baseCtrl="clr-namespace:ClienteWs"
+             mc:Ignorable="d" d:DesignHeight="350" d:DesignWidth="760">
+    <Grid Margin="10">
+        <Label Content="PEDIDO" Width="70" Height="24" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+        <TextBox x:Name="txtNroPedido" Width="60" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,0,0,0"/>
+        <Label Content="COD CLIENTE" Width="85" Height="24" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,30,0,0"/>
+        <TextBox x:Name="txtCodCliente" Width="60" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,30,0,0"/>
+        <Label Content="COD FACTURACION" Width="115" Height="24" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,60,0,0"/>
+        <TextBox x:Name="txtCodFacturacion" Width="60" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,60,0,0"/>
+        <Label Content="COD CONVENIO" Width="115" Height="24" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,90,0,0"/>
+        <TextBox x:Name="txtCodConvenio" Width="60" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,90,0,0"/>
+        <Label Content="CRITERIO REPOS" Width="115" Height="24" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,120,0,0"/>
+        <TextBox x:Name="txtCriterioRepos" Width="60" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,120,0,0"/>
+        <Label Content="TIPO PEDIDO" Width="115" Height="24" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,150,0,0"/>
+        <TextBox x:Name="txtTipoPedido" Width="60" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,150,0,0"/>
+        <Label Content="TIPO ENVIO" Width="115" Height="24" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,180,0,0"/>
+        <TextBox x:Name="txtTipoEnvio" Width="60" Height="22" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,180,0,0"/>
+        <Button x:Name="btnAddRenglon" Style="{StaticResource btnAdd}" HorizontalAlignment="Left" Margin="76,210,0,0" Height="18" Width="25" VerticalAlignment="Top" Click="btnAddRenglon_Click" Panel.ZIndex="10" />
+        <GroupBox x:Name="gbRenglones" Header="Renglones" Margin="10,210,0,35">
+            <Grid MinHeight="70" >
+                <WrapPanel Margin="10,0,0,0">
+                    <Label Content="Nro Reng" HorizontalContentAlignment="Center" Width="60" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,0,0,0"/>
+                    <Label Content="Troquel" HorizontalContentAlignment="Center" Width="60" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <Label Content="Cod Barras" HorizontalContentAlignment="Center" Width="90" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <Label Content="Alfabeta" HorizontalContentAlignment="Center" Width="60" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <Label Content="PVP" HorizontalContentAlignment="Center" Width="60" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <Label Content="Prec Ref" HorizontalContentAlignment="Center" Width="60" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <Label Content="Cantidad" HorizontalContentAlignment="Center" Width="60" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <Label Content="Nro Auto" HorizontalContentAlignment="Center" Width="100" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                    <Label Content="Reng Auto" HorizontalContentAlignment="Center" Width="65" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                </WrapPanel>
+
+                <StackPanel x:Name="spRenglones" Margin="10,0,0,0" Height="auto" MinHeight="60">
+                    <baseCtrl:ucRenglon Width="720" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,28,0,0" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+        <Button x:Name="btnSolicitarPedidoWeb" 
+            Content="SOLICITAR PEDIDO WEBSERVICE" 
+            Height="22" HorizontalAlignment="Center" 
+            Click="SolicitarPedidoWeb" 
+            Margin="10,0,10,0"
+            VerticalAlignment="Bottom"/>
+        <Button x:Name="btnSolicitarPedidoDeb" 
+            Content="SOLICITAR PEDIDO DEBUG" 
+            Height="22" HorizontalAlignment="Center" 
+            Click="SolicitarPedidoDeb" 
+            Margin="400,0,10,0"
+            VerticalAlignment="Bottom"/>
+    </Grid>
+</UserControl>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<RespuestaConsultaDisponibilidadProductos xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/RespuestaConsultaDisponibilidadProductos/v1.3">
+	<CodigoCliente />
+	<CodigoFacturacion />
+	<Renglones>
+		<Renglon>
+			<Producto>
+				<Troquel>6357971</Troquel>
+				<CodigoBarras>7795330000600</CodigoBarras>
+				<CodigoAlfabeta>51529</CodigoAlfabeta>
+				<Nombre>FAGOLIP PLUS CPR X 30</Nombre>
+			</Producto>
+			<CantidadDisponible>1</CantidadDisponible>
+			<PrecioAFacturar>1991.21</PrecioAFacturar>
+			<ConfirmacionDisponibilidad>1</ConfirmacionDisponibilidad>
+		</Renglon>
+		<Renglon>
+			<Producto>
+				<Troquel>2345262</Troquel>
+				<CodigoBarras>7792183487732</CodigoBarras>
+				<CodigoAlfabeta>33936</CodigoAlfabeta>
+				<Nombre>DIMAGRIR 3 MG CAP X 30</Nombre>
+			</Producto>
+			<CantidadDisponible>0</CantidadDisponible>
+			<PrecioAFacturar>2177.23</PrecioAFacturar>
+			<ConfirmacionDisponibilidad>2</ConfirmacionDisponibilidad>
+		</Renglon>
+	</Renglones>
+</RespuestaConsultaDisponibilidadProductos>

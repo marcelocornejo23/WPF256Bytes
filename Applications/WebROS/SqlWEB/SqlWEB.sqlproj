@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>SqlWEB</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{02897d88-668b-4d4e-bb3d-5307a05b1622}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>SqlWEB</RootNamespace>
+    <AssemblyName>SqlWEB</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="0-Data Base" />
+    <Folder Include="1-User Defined Types" />
+    <Folder Include="2-Tables" />
+    <Folder Include="3-Check Constraints" />
+    <Folder Include="4-Triggers" />
+    <Folder Include="5-Indexes" />
+    <Folder Include="6-Views" />
+    <Folder Include="7-Functions" />
+    <Folder Include="8-Stored Procedures" />
+    <Folder Include="9-Data" />
+    <Folder Include="8-Stored Procedures\igm" />
+    <Folder Include="8-Stored Procedures\erp" />
+    <Folder Include="8-Stored Procedures\dbo" />
+    <Folder Include="6-Views\igm" />
+    <Folder Include="6-Views\erp" />
+    <Folder Include="2-Tables\dbo" />
+    <Folder Include="2-Tables\img" />
+    <Folder Include="2-Tables\tmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\igm\igm.spUpdSolicitudPedidos.sql" />
+    <None Include="8-Stored Procedures\igm\igm.spGetRespuestaPedidos.sql" />
+    <None Include="8-Stored Procedures\igm\igm.spGetDatosFacturacion.sql" />
+    <None Include="8-Stored Procedures\igm\igm.spGetConsultaDisponibilidad.sql" />
+    <None Include="8-Stored Procedures\erp\erp.spUpdDatosFacturacion.sql" />
+    <None Include="8-Stored Procedures\erp\erp.spUpdDatosRemitos.sql" />
+    <None Include="8-Stored Procedures\erp\erp.spUpdProductosDisponiblidad.sql" />
+    <None Include="8-Stored Procedures\erp\erp.spUpdReservaPedidos.sql" />
+    <None Include="8-Stored Procedures\erp\erp.spUpdSolicitudPedidos.sql" />
+    <None Include="8-Stored Procedures\dbo\dbo.spErrorLog.sql" />
+    <None Include="8-Stored Procedures\dbo\dbo.spTesting.sql" />
+    <None Include="7-Functions\igm.fnGetEstadoCliente.sql" />
+    <None Include="1-User Defined Types\Default.sql" />
+    <None Include="6-Views\erp\erp.vFacturas.sql" />
+    <None Include="6-Views\erp\erp.vRemitos.sql" />
+    <None Include="6-Views\igm\igm.vClientes.sql" />
+    <None Include="6-Views\erp\igm.vOrders.sql" />
+    <None Include="6-Views\igm\igm.vPedidos.sql" />
+    <None Include="2-Tables\dbo\dbo.tbErrorLog.sql" />
+    <None Include="2-Tables\dbo\dbo.tbTesting.sql" />
+    <None Include="8-Stored Procedures\igm\igm.szRevisionEstadoPedidos.sql" />
+    <None Include="2-Tables\dbo\dbo.tbJobs.sql" />
+    <None Include="2-Tables\img\igm.tbFarmacias.sql" />
+    <None Include="9-Data\01-igm.Farmacias.sql" />
+    <None Include="9-Data\02-igm.Clientes.sql" />
+    <None Include="9-Data\03-igm.Productos.sql" />
+    <None Include="9-Data\99-borrar-erp.spUpdSolicitudPedidos.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\img\igm.tbClientes.sql" />
+    <None Include="2-Tables\img\igm.tbClientesConvenios.sql" />
+    <None Include="2-Tables\img\igm.tbCodigosEstados.sql" />
+    <None Include="2-Tables\img\igm.tbConflictos.sql" />
+    <None Include="2-Tables\img\igm.tbConvenios.sql" />
+    <None Include="2-Tables\img\igm.tbMotivosRechazos.sql" />
+    <None Include="2-Tables\img\img.tbDisponibilidadStock.sql" />
+    <None Include="2-Tables\img\img.tbEstadosClientes.sql" />
+    <None Include="2-Tables\img\img.tbPedidos.sql" />
+    <None Include="2-Tables\img\img.tbProductos.sql" />
+  </ItemGroup>
+</Project>

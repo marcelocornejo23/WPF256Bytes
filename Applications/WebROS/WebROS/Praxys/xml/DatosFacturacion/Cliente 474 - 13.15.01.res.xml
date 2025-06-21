@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<RespuestaDatosFacturacion xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/RespuestaDatosFacturacion/v1.2">
+	<CodigoCliente>474</CodigoCliente>
+	<Pedidos>
+		<Pedido>
+			<NodoPedido> 0</NodoPedido>
+			<NumeroPedido> 6087172</NumeroPedido>
+			<NumeroReferencia>6087172</NumeroReferencia>
+			<EstadoPedido> 1</EstadoPedido>
+			<Renglones>
+				<Renglon>
+					<NumeroRenglon> 1</NumeroRenglon>
+					<Producto>
+						<Troquel>9986590</Troquel>
+						<CodigoBarras>4015630067572</CodigoBarras>
+						<CodigoAlfabeta>53985     </CodigoAlfabeta>
+					</Producto>
+					<Facturacion>
+						<NumeroComprobante>A001309182381</NumeroComprobante>
+						<FechaComprobante>2020-08-01T11:59:05.9500000</FechaComprobante>
+						<CantidadFacturada> 1</CantidadFacturada>
+						<PrecioFacturado> 0.0000</PrecioFacturado>
+						<ImporteTotalRenglon>0.0000</ImporteTotalRenglon>
+						<ImporteNetoRenglon>0.0000</ImporteNetoRenglon>
+						<CantidadEnFalta> 0</CantidadEnFalta>
+						<CantidadEnConflicto> 0</CantidadEnConflicto>
+						<MotivoConflicto />
+					</Facturacion>
+				</Renglon>
+			</Renglones>
+		</Pedido>
+	</Pedidos>
+</RespuestaDatosFacturacion>

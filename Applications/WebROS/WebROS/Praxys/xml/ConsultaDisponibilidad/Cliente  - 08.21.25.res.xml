@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<RespuestaConsultaDisponibilidadProductos xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/RespuestaConsultaDisponibilidadProductos/v1.3">
+	<CodigoCliente />
+	<CodigoFacturacion />
+	<Renglones>
+		<Renglon>
+			<Producto>
+				<Troquel>9987515</Troquel>
+				<CodigoBarras>7792981025020</CodigoBarras>
+				<CodigoAlfabeta>55950</CodigoAlfabeta>
+				<Nombre>ENA N.DEPORT PROTEIN CHOCOLAT SOB X20 E.X12</Nombre>
+			</Producto>
+			<CantidadDisponible>1</CantidadDisponible>
+			<PrecioAFacturar>606.99</PrecioAFacturar>
+			<ConfirmacionDisponibilidad>1</ConfirmacionDisponibilidad>
+		</Renglon>
+	</Renglones>
+</RespuestaConsultaDisponibilidadProductos>

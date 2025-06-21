@@ -1,0 +1,26 @@
+<SolicitudPedido xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/SolicitudPedidoADrogueria/v1.3">
+	<NumeroPedido>6001050</NumeroPedido>
+	<CodigoCliente>450</CodigoCliente>
+	<CodigoFacturacion>9002</CodigoFacturacion>
+	<CodigoConvenio>101</CodigoConvenio>
+	<CriterioReposicion>0</CriterioReposicion>
+	<TipoPedido>R</TipoPedido>
+	<TipoEnvio>0</TipoEnvio>
+	<Renglones>
+		<Renglon>
+			<NumeroRenglon>1</NumeroRenglon>
+			<Producto>
+				<Troquel>5701133</Troquel>
+				<CodigoBarras>7790375266523</CodigoBarras>
+				<CodigoAlfabeta>41833</CodigoAlfabeta>
+				<PrecioPublico>1366.0000</PrecioPublico>
+				<PrecioReferencia>1366.0000</PrecioReferencia>
+			</Producto>
+			<Cantidad>1</Cantidad>
+			<Autorizacion>
+				<NumeroAutorizacion>00302413284029      </NumeroAutorizacion>
+				<RenglonAutorizacion>1</RenglonAutorizacion>
+			</Autorizacion>
+		</Renglon>
+	</Renglones>
+</SolicitudPedido>

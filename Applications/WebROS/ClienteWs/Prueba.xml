@@ -1,0 +1,26 @@
+﻿<SolicitudPedido xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">
+  <NumeroPedido>60010001</NumeroPedido>
+  <CodigoCliente>14</CodigoCliente>
+  <CodigoFacturacion>0</CodigoFacturacion>
+  <CodigoConvenio>102</CodigoConvenio>
+  <CriterioReposicion>0</CriterioReposicion>
+  <TipoPedido>R</TipoPedido>
+  <TipoEnvio>0</TipoEnvio>
+  <Renglones>
+    <SolicitudPedidoRenglon>
+      <Renglon>1</Renglon>
+      <Producto>
+        <Troquel>3164315</Troquel>
+        <CodigoBarras>7795990000019</CodigoBarras>
+        <CodigoAlfabeta>46651</CodigoAlfabeta>
+        <PrecioPublico>1366</PrecioPublico>
+        <PrecioReferencia>1366</PrecioReferencia>
+      </Producto>
+      <Cantidad>1</Cantidad>
+      <Autorizacion>
+        <NumeroAutorizacion>00302413284029</NumeroAutorizacion>
+        <RenglonAutorizacion>1</RenglonAutorizacion>
+      </Autorizacion>
+    </SolicitudPedidoRenglon>
+  </Renglones>
+</SolicitudPedido>

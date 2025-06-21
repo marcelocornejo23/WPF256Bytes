@@ -1,0 +1,21 @@
+<SolicitudConsultaDisponibilidadProductos xmlns="http://www.igmnet.com.ar/Esquemas/PedidosDroguerias/SolicitudConsultaDisponibilidadProductos/v1.3">
+	<CodigoCliente />
+	<Renglones>
+		<Renglon>
+			<Producto>
+				<Troquel>6357971</Troquel>
+				<CodigoBarras>7795330000600</CodigoBarras>
+				<CodigoAlfabeta>51529</CodigoAlfabeta>
+			</Producto>
+			<Cantidad>1</Cantidad>
+		</Renglon>
+		<Renglon>
+			<Producto>
+				<Troquel>2345262</Troquel>
+				<CodigoBarras>7792183487732</CodigoBarras>
+				<CodigoAlfabeta>33936</CodigoAlfabeta>
+			</Producto>
+			<Cantidad>1</Cantidad>
+		</Renglon>
+	</Renglones>
+</SolicitudConsultaDisponibilidadProductos>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="da0483b2-9e67-4178-a01b-fcb786612e85" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="https://servicios.rosfar.com.ar/WSPedidos.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="WSPedidos.disco" MetadataType="Disco" ID="dc96edfa-9175-4875-80d8-f5c714d6a28a" SourceId="1" SourceUrl="https://servicios.rosfar.com.ar/WSPedidos.svc?disco" />
+    <MetadataFile FileName="WSPedidos.wsdl" MetadataType="Wsdl" ID="fa1adafc-7fab-4243-ad37-44391c23da9e" SourceId="1" SourceUrl="https://servicios.rosfar.com.ar/WSPedidos.svc?wsdl" />
+    <MetadataFile FileName="WSPedidos.xsd" MetadataType="Schema" ID="9e2db05e-15df-4b18-86a8-6db34833e1df" SourceId="1" SourceUrl="https://servicios.rosfar.com.ar/WSPedidos.svc?xsd=xsd1" />
+    <MetadataFile FileName="WSPedidos2.xsd" MetadataType="Schema" ID="b513a2e1-3b24-423c-9754-2d7ee7a72174" SourceId="1" SourceUrl="https://servicios.rosfar.com.ar/WSPedidos.svc?xsd=xsd2" />
+    <MetadataFile FileName="WSPedidos1.xsd" MetadataType="Schema" ID="cb2f7fa5-cc9a-4770-8d89-536bc96a45ee" SourceId="1" SourceUrl="https://servicios.rosfar.com.ar/WSPedidos.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
