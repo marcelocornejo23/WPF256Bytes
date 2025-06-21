@@ -61,6 +61,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Connected Services\srvPedidos\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="IGM\brClientes.cs" />
     <Compile Include="IGM\brCodigosEstados.cs" />
     <Compile Include="IGM\brConflictos.cs" />
@@ -71,13 +76,13 @@
     <Compile Include="IGM\brPedidos.cs" />
     <Compile Include="IGM\brProcess.cs" />
     <Compile Include="IGM\brProductos.cs" />
-    <Compile Include="Testing\brTestActivia.cs" />
-    <Compile Include="brActivia.cs" />
-    <Compile Include="brHomologaciones.cs" />
-    <Compile Include="Testing\brTestRemitosElectronicas.cs" />
-    <Compile Include="Testing\brTestRecetasElectronicas.cs" />
-    <Compile Include="brRemitosElectronicas.cs" />
-    <Compile Include="brRecetasElectronicas.cs" />
+    <Compile Include="IGM\web\brConsultaDisponibilidad.cs" />
+    <Compile Include="IGM\web\brDatosFacturacion.cs" />
+    <Compile Include="IGM\web\brEstadoPedidos.cs" />
+    <Compile Include="IGM\web\brSolicitudPedidos.cs" />
+    <Compile Include="Osde\brActivia.cs" />
+    <Compile Include="Osde\brRecetasElectronicas.cs" />
+    <Compile Include="Osde\brRemitosElectronicas.cs" />
     <Compile Include="Connected Services\srvActivia\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -107,6 +112,19 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\srvPedidos\BrlROS.srvPedidos.Pedido.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\srvPedidos\WSPedidos.wsdl" />
+    <None Include="Connected Services\srvPedidos\WSPedidos.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\srvPedidos\WSPedidos1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\srvPedidos\WSPedidos2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Web References\ar.com.activiaweb.wsconectadotest\WSActiviaC.disco" />
   </ItemGroup>
   <ItemGroup>
@@ -147,6 +165,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\srvActivia\" />
+    <WCFMetadataStorage Include="Connected Services\srvPedidos\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Connected Services\srvActivia\WSActiviaC.disco" />
@@ -207,6 +226,20 @@
   <ItemGroup>
     <None Include="Web References\ar.com.activiaweb.homologaciones\WSActiviaC.disco" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\WSPedidos.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

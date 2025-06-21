@@ -60,8 +60,8 @@ GO
 
 Insert Into [256ROS].[dbo].[Menu]
 	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter,UpdUser)
-	Values (3,6,'','Test Recetas Electronicas','AppROS','ucRegs','cmRegsTestRecetasElectronicas','','','MC')
+	Values (3,6,'','Ordenes con Errores','AppROS','ucRegs','cmRegsRemitosElecErrores','','','MC')
 Insert Into [256ROS].[dbo].[Menu]
 	(PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter,UpdUser)
-	Values (3,7,'','Test Remitos Electronicas','AppROS','ucRegs','cmRegsTestRemitosElectronicas','','','MC')
+	Values (3,7,'','Presupuestos Testing','AppROS','ucDocs','cnDocsBudGets','Purchase','','MC')
 GO

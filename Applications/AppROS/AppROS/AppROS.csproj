@@ -20,7 +20,7 @@
     <SccAuxPath>SAK</SccAuxPath>
     <SccProvider>SAK</SccProvider>
     <PublishUrl>C:\256Bytes\Deploy\AppROS\</PublishUrl>
-    <Install>false</Install>
+    <Install>true</Install>
     <InstallFrom>Unc</InstallFrom>
     <UpdateEnabled>true</UpdateEnabled>
     <UpdateMode>Foreground</UpdateMode>
@@ -30,7 +30,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <InstallUrl>\\rosfar\NETLOGON\Aplicaciones\AppROS\</InstallUrl>
-    <ApplicationRevision>13</ApplicationRevision>
+    <ApplicationRevision>28</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -115,6 +115,10 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="Wpf256, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\DLL\Wpf256.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -122,6 +126,11 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Connected Services\srvActivia\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Connected Services\srvPedidos\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -136,9 +145,6 @@
     <Compile Include="CustomControls\IGM\cboProductos.cs" />
     <Compile Include="CustomControls\IGM\cboStdDoc.cs" />
     <Compile Include="Service.cs" />
-    <Compile Include="Views\cnProcRecetaElectronica.xaml.cs">
-      <DependentUpon>cnProcRecetaElectronica.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\IGM\Crud\cnCrudClientes.xaml.cs">
       <DependentUpon>cnCrudClientes.xaml</DependentUpon>
     </Compile>
@@ -190,32 +196,62 @@
     <Compile Include="Views\IGM\Proc\cnProcStockErpWeb.xaml.cs">
       <DependentUpon>cnProcStockErpWeb.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\IGM\Web\cnCrudWsProductDis.xaml.cs">
-      <DependentUpon>cnCrudWsProductDis.xaml</DependentUpon>
+    <Compile Include="Views\IGM\Temp\cnDocsBudGets.xaml.cs">
+      <DependentUpon>cnDocsBudGets.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Temp\cnGrdProduct.xaml.cs">
+      <DependentUpon>cnGrdProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Temp\cnGridSProducts.xaml.cs">
+      <DependentUpon>cnGridSProducts.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Temp\cnGridSProdAlt.xaml.cs">
+      <DependentUpon>cnGridSProdAlt.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Temp\cnGridSProdSst.xaml.cs">
+      <DependentUpon>cnGridSProdSst.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Temp\cnGrtProduct.xaml.cs">
+      <DependentUpon>cnGrtProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Temp\cnProductExp.xaml.cs">
+      <DependentUpon>cnProductExp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Temp\cnProductSto.xaml.cs">
+      <DependentUpon>cnProductSto.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Web\cnDocsWsPedidosFac.xaml.cs">
+      <DependentUpon>cnDocsWsPedidosFac.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Web\cnDocsWsPedidosRta.xaml.cs">
+      <DependentUpon>cnDocsWsPedidosRta.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\IGM\Web\cnDocsWsPedidosSol.xaml.cs">
       <DependentUpon>cnDocsWsPedidosSol.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Testing\cmRegsTestRemitosElectronicas.xaml.cs">
-      <DependentUpon>cmRegsTestRemitosElectronicas.xaml</DependentUpon>
+    <Compile Include="Views\IGM\Web\cnDocsWsProductDis.xaml.cs">
+      <DependentUpon>cnDocsWsProductDis.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Testing\cmRegsTestRecetasElectronicas.xaml.cs">
-      <DependentUpon>cmRegsTestRecetasElectronicas.xaml</DependentUpon>
+    <Compile Include="Views\Osde\cmRegsOrdernesErrores.xaml.cs">
+      <DependentUpon>cmRegsOrdernesErrores.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\cnTestPedidosArchOsde.xaml.cs">
-      <DependentUpon>cnTestPedidosArchOsde.xaml</DependentUpon>
+    <Compile Include="Views\Osde\cmRegsRecetasElectronicas.xaml.cs">
+      <DependentUpon>cmRegsRecetasElectronicas.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\cnProcPedidosArchOsde.xaml.cs">
+    <Compile Include="Views\Osde\cmRegsRemitosElectronicas.xaml.cs">
+      <DependentUpon>cmRegsRemitosElectronicas.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Osde\cnProcPedidosArchOsde.xaml.cs">
       <DependentUpon>cnProcPedidosArchOsde.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Osde\cnProcRecetaElectronica.xaml.cs">
+      <DependentUpon>cnProcRecetaElectronica.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Osde\cnTestPedidosArchOsde.xaml.cs">
+      <DependentUpon>cnTestPedidosArchOsde.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\cmRegsPedidosArchivos.xaml.cs">
       <DependentUpon>cmRegsPedidosArchivos.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\cmRegsRemitosElectronicas.xaml.cs">
-      <DependentUpon>cmRegsRemitosElectronicas.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\cmRegsRecetasElectronicas.xaml.cs">
-      <DependentUpon>cmRegsRecetasElectronicas.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\cnRegsPedidosFilesAnn.xaml.cs">
       <DependentUpon>cnRegsPedidosFilesAnn.xaml</DependentUpon>
@@ -231,12 +267,6 @@
     </Compile>
     <Compile Include="Views\Ventas\cnRegsPedidosFilesMar.xaml.cs">
       <DependentUpon>cnRegsPedidosFilesMar.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Testing\ucTesting0.xaml.cs">
-      <DependentUpon>ucTesting0.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Testing\ucTesting1.xaml.cs">
-      <DependentUpon>ucTesting1.xaml</DependentUpon>
     </Compile>
     <Compile Include="Web References\ar.com.activiaweb.wsconectado\Reference.cs">
       <AutoGen>True</AutoGen>
@@ -255,10 +285,6 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Views\cnProcRecetaElectronica.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Page Include="Views\IGM\Crud\cnCrudClientes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -327,7 +353,43 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\IGM\Web\cnCrudWsProductDis.xaml">
+    <Page Include="Views\IGM\Temp\cnDocsBudGets.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Temp\cnGrdProduct.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Temp\cnGridSProducts.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Temp\cnGridSProdAlt.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Temp\cnGridSProdSst.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Temp\cnGrtProduct.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Temp\cnProductExp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Temp\cnProductSto.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\IGM\Web\cnDocsWsPedidosFac.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Web\cnDocsWsPedidosRta.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -335,33 +397,37 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Testing\cmRegsTestRemitosElectronicas.xaml">
+    <Page Include="Views\IGM\Web\cnDocsWsProductDis.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Testing\cmRegsTestRecetasElectronicas.xaml">
+    <Page Include="Views\Osde\cmRegsOrdernesErrores.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\cnTestPedidosArchOsde.xaml">
+    <Page Include="Views\Osde\cmRegsRecetasElectronicas.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\cnProcPedidosArchOsde.xaml">
-      <SubType>Designer</SubType>
+    <Page Include="Views\Osde\cmRegsRemitosElectronicas.xaml">
       <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Osde\cnProcPedidosArchOsde.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Osde\cnProcRecetaElectronica.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Osde\cnTestPedidosArchOsde.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\cmRegsPedidosArchivos.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\cmRegsRemitosElectronicas.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\cmRegsRecetasElectronicas.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Ventas\cnRegsPedidosFilesAnn.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -380,14 +446,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\cnRegsPedidosFilesMar.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\Testing\ucTesting0.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\Testing\ucTesting1.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -412,6 +470,16 @@
     </EmbeddedResource>
     <None Include="AppROS_TemporaryKey.pfx" />
     <None Include="Connected Services\srvActivia\WSActiviaC.wsdl" />
+    <None Include="Connected Services\srvPedidos\WSPedidos.wsdl" />
+    <None Include="Connected Services\srvPedidos\WSPedidos.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\srvPedidos\WSPedidos1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\srvPedidos\WSPedidos2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -451,6 +519,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Connected Services\srvActivia\" />
+    <WCFMetadataStorage Include="Connected Services\srvPedidos\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Connected Services\srvActivia\WSActiviaC.disco" />
@@ -468,10 +537,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Framework\Wpf256\Wpf256.csproj">
-      <Project>{26f2a65f-48fb-4e4d-b7b1-3eb8764bf6b9}</Project>
-      <Name>Wpf256</Name>
-    </ProjectReference>
     <ProjectReference Include="..\BrlROS\BrlROS.csproj">
       <Project>{bbb86e7c-89be-41fc-864d-a3d94ec28ff4}</Project>
       <Name>BrlROS</Name>
@@ -504,6 +569,202 @@
   <ItemGroup>
     <None Include="Web References\ar.com.activiaweb.wsconectado\WSActiviaC.disco" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\WSPedidos.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\srvPedidos\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PublishFile Include="CrystalDecisions.CrystalReports.Engine">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.ClientDoc">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.CommLayer">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.CommonControls">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.CommonObjectModel">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.Controllers">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.CubeDefModel">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.DataDefModel">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.DataSetConversion">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.ObjectFactory">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.Prompting">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.ReportDefModel">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportAppServer.XmlSerialize">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.ReportSource">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="CrystalDecisions.Shared">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="log4net">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="SAPBusinessObjects.WPF.Viewer">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+    <PublishFile Include="SAPBusinessObjects.WPF.ViewerShared">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

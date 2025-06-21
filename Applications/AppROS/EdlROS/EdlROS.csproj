@@ -48,9 +48,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="cmRemitosElectronicas.cs" />
-    <Compile Include="cmRecetasElectronicas.cs" />
-    <Compile Include="enRecetas.cs" />
     <Compile Include="IGM\cmClientes.cs" />
     <Compile Include="IGM\cmCodigosEstados.cs" />
     <Compile Include="IGM\cmConflictos.cs" />
@@ -60,14 +57,23 @@
     <Compile Include="IGM\cmMotivosRechazos.cs" />
     <Compile Include="IGM\cmPedidos.cs" />
     <Compile Include="IGM\cmProductos.cs" />
-    <Compile Include="Testing\en02F.cs" />
-    <Compile Include="Testing\Xml02F.cs" />
-    <Compile Include="Testing\Xml03R.cs" />
-    <Compile Include="Testing\en03R.cs" />
+    <Compile Include="IGM\web\cmConsultaDisponibilidad.cs" />
+    <Compile Include="IGM\web\xmlConsultaDisponibilidad.cs" />
+    <Compile Include="IGM\web\xmlDatosFacturacion.cs" />
+    <Compile Include="IGM\web\xmlPedidos.cs" />
+    <Compile Include="Osde\cmRecetasElectronicas.cs" />
+    <Compile Include="Osde\cmRemitosElectronicas.cs" />
+    <Compile Include="Osde\enRecetas.cs" />
+    <Compile Include="Osde\Xml02Fbak.cs" />
+    <Compile Include="Osde\XML\en02F.cs" />
+    <Compile Include="Osde\XML\en03R.cs" />
+    <Compile Include="Osde\XML\Xml02F.cs" />
+    <Compile Include="Osde\XML\Xml03R.cs" />
+    <Compile Include="Osde\XML\Xml03S.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Testing\Xml03S.cs" />
     <Compile Include="Ventas\cmFilePedidosOsde.cs" />
     <Compile Include="Ventas\cmRegPedidosFiles.cs" />
+    <Compile Include="zVarios\Xml02F_borrar_original.cs" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

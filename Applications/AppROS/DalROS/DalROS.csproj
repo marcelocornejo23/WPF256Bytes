@@ -58,12 +58,13 @@
     <Compile Include="IGM\daProcess.cs" />
     <Compile Include="IGM\daMotivosRechazos.cs" />
     <Compile Include="IGM\daProductos.cs" />
-    <Compile Include="Testing\daTestActivia.cs" />
-    <Compile Include="daActivia.cs" />
-    <Compile Include="Testing\daTestRemitosElectronicas.cs" />
-    <Compile Include="Testing\daTestRecetasElectronicas.cs" />
-    <Compile Include="daRemitosElectronicas.cs" />
-    <Compile Include="daRecetasElectronicas.cs" />
+    <Compile Include="IGM\web\daConsultaDisponibilidad.cs" />
+    <Compile Include="IGM\web\daDatosFacturacion.cs" />
+    <Compile Include="IGM\web\daEstadoPedidos.cs" />
+    <Compile Include="IGM\web\daSolicitudPedidos.cs" />
+    <Compile Include="Osde\daActivia.cs" />
+    <Compile Include="Osde\daRecetasElectronicas.cs" />
+    <Compile Include="Osde\daRemitosElectronicas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Ventas\daPedidosArchivos.cs" />
   </ItemGroup>

@@ -78,10 +78,8 @@
     <Folder Include="9-Data\Osde" />
     <Folder Include="8-Stored Procedures\Osde" />
     <Folder Include="8-Stored Procedures\IGM" />
-    <Folder Include="8-Stored Procedures\WebRosfar" />
-    <Folder Include="2-Tables\IGM" />
+    <Folder Include="8-Stored Procedures\Web" />
     <Folder Include="7-Functions\IMG" />
-    <Folder Include="6-Views\IGM" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
@@ -108,26 +106,8 @@
     <None Include="9-Data\Osde\soc.dtOsde.sql" />
     <None Include="2-Tables\Osde\02-soc.tbArchivosPedidosOsde.sql" />
     <None Include="8-Stored Procedures\Osde\01-soc.spUpdArchivosPedidosOsde.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\erp.Views.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\igm.trPedidos.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\igm.spUpdSolicitudPedidos.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\erp.spProductosDisponibilidad.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\erp.spUpdReservaPedidos.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\erp.spUpdSolicitudPedidos.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\erp.spUpdDatosRemitos.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\erp.spUpdDatosFacturacion.sql" />
-    <None Include="8-Stored Procedures\WebRosfar\job.StockErpWeb.sql" />
-    <None Include="2-Tables\IGM\igm.tbConvenios.sql" />
-    <None Include="2-Tables\IGM\igm.tbCodigosEstados.sql" />
-    <None Include="2-Tables\IGM\igm.tbMotivosRechazos.sql" />
-    <None Include="2-Tables\IGM\igm.tbConflictos.sql" />
-    <None Include="2-Tables\IGM\img.tbEstadosClientes.sql" />
-    <None Include="2-Tables\IGM\img.tbDisponibilidadStock.sql" />
-    <None Include="2-Tables\IGM\img.tbPedidos.sql" />
-    <None Include="2-Tables\IGM\img.tbProductos.sql" />
+    <None Include="8-Stored Procedures\Web\job.StockErpWeb.sql" />
     <None Include="7-Functions\IMG\igm.fnPedidos.sql" />
-    <None Include="2-Tables\IGM\igm.tbClientes.sql" />
-    <None Include="2-Tables\IGM\igm.tbClientesConvenios.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spConvenios.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spConflictos.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spMotivosRechazos.sql" />
@@ -135,10 +115,10 @@
     <None Include="8-Stored Procedures\IGM\igm.spCodigosEstados.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spEstadosClientes.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spProductos.sql" />
-    <None Include="6-Views\IGM\igm.vClientes.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spClientes.sql" />
-    <None Include="6-Views\IGM\igm.vPedidos.sql" />
     <None Include="8-Stored Procedures\IGM\igm.spPedidos.sql" />
+    <None Include="8-Stored Procedures\Web\igm.spGetWsTest.sql" />
+    <None Include="8-Stored Procedures\84-soc-spRemitosErrores.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
