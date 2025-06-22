@@ -34,6 +34,7 @@ Begin
 				and (a.UserProfileID=@UserProfileID or @UserProfileID=0)
 				and (b.PadID=@PadID OR @PadID=0)
 				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
+				and a.UserGroupID In (Select UserGroupID From [dbo].[ufnGetUserGroupAdmins](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

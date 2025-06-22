@@ -297,6 +297,7 @@ namespace EdlWPF
         }
         #endregion
 
+        public List<enPermission> PermisAdmin = new List<enPermission>();
         public Edl256.FullObservableCollection<dgPermissionGroup> Permissions = new Edl256.FullObservableCollection<dgPermissionGroup>();
 
         #region ResetList

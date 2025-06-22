@@ -18,7 +18,7 @@
         <my:ccCboUserGroups Grid.Row="1" x:Name="UserGroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboUserProfiles Grid.Row="2" x:Name="UserProfileID" 
+        <my:ccCboUserProfilesPer Grid.Row="2" x:Name="UserProfileID" 
                 Key="Perfil:" valBinding="true" valWidth="250"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
     </Grid>

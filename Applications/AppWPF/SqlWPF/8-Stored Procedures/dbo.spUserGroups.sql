@@ -14,7 +14,8 @@ Return
 	Select a.UserGroupID From [dbo].[UserGroups] a
 		Left Outer Join [dbo].[UserGroupAdmins] b On a.UserGroupID=b.UserGroupID
 			and b.UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
-		Where b.UserGroupID is not null
+		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 
+			or b.UserGroupID is not null
 )
 GO
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 

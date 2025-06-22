@@ -5,6 +5,21 @@ using System.Text;
 
 namespace EdlWPF
 {
+    #region enPermission
+    public class enPermission
+    {
+        public int MenuID { get; set; }
+        public bool IsVisible { get; set; }
+        public bool IsEnabled { get; set; }
+        public bool IsEnabledQ { get; set; }
+        public bool IsEnabledR { get; set; }
+        public bool IsEnabledI { get; set; }
+        public bool IsEnabledU { get; set; }
+        public bool IsEnabledD { get; set; }
+        public bool IsEnabledS { get; set; }
+    }
+    #endregion
+
     #region cmPermission
     public class cmPermission : Edl256.cmBaseINPC
     {
@@ -148,6 +163,7 @@ namespace EdlWPF
     #region dgPermission
     public class dgPermission : Edl256.dgRow
     {
+        #region Fields
         private int _userid;
         private int _usergroupid;
         private int _userprofileid;
@@ -175,6 +191,7 @@ namespace EdlWPF
         private int _isfilter;
         private int _menuisfilter;
         private string _parentcontrol;
+        #endregion
 
         #region Validation Unique
         public int UserID
@@ -489,6 +506,7 @@ namespace EdlWPF
         }
         #endregion
 
+        public List<enPermission> PermisAdmin=new List<enPermission>();
         public Edl256.FullObservableCollection<dgPermission> Permissions = new Edl256.FullObservableCollection<dgPermission>();
         public Edl256.FullObservableCollection<dgPermission> PermissionGroups = new Edl256.FullObservableCollection<dgPermission>();
 
@@ -497,6 +515,7 @@ namespace EdlWPF
             Permissions.CollectionChanged += Permissions_CollectionChanged;
         }
 
+        #region CollectionChanged
         private void Permissions_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             CheckIsCustom();
@@ -523,6 +542,7 @@ namespace EdlWPF
                 }
             }
         }
+        #endregion
 
         #region ResetList
         public override void ResetList()

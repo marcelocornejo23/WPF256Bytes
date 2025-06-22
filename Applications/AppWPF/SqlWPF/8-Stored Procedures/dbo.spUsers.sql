@@ -1,4 +1,57 @@
 IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[dbo].[ufnGetUserAdmper]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [dbo].[ufnGetUserAdmper]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetUsersPer]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetUsersPer]
+
+GO
+Create Function [dbo].[ufnGetUserAdmper]
+(
+	@UserLog varchar(20)
+)
+Returns Table
+As
+Return
+(	
+	Select a.UserID From [dbo].[Users] a
+		Left Outer Join [dbo].[UserGroupAdmins] b On a.UserGroupID=b.UserGroupID
+			and b.UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
+		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 or 
+			(b.UserGroupID is not null	and 
+				a.UserProfileID>(Select UserProfileID From [dbo].[Users] Where rtrim(UserName)=@UserLog))
+
+)
+GO
+Create Procedure [dbo].[uspGetUsersPer]
+(
+	@UserLog varchar(20)
+)
+As
+--EXEC [dbo].[uspGetUsersPer] 'MARCELO.CORNEJO'
+--EXEC [dbo].[uspGetUsersPer] 'CLAUDIA.MARSHALL'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.UserID,a.UserName,a.UserGroupID,a.Active,a.UpdUser,a.UpdDate
+			From [dbo].[Users] a
+			Where a.Active=1 
+				and a.UserID in (Select UserID From [dbo].[ufnGetUserAdmper](@UserLog))
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+
+
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[dbo].[ufnGetUserAdmins]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION [dbo].[ufnGetUserAdmins]
@@ -14,10 +67,13 @@ Return
 	Select a.UserID From [dbo].[Users] a
 		Left Outer Join [dbo].[UserGroupAdmins] b On a.UserGroupID=b.UserGroupID
 			and b.UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
-		Where b.UserGroupID is not null
+		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 
+			or rtrim(a.UserName)=@UserLog or 
+			(b.UserGroupID is not null	and 
+				a.UserProfileID>(Select UserProfileID From [dbo].[Users] Where rtrim(UserName)=@UserLog))
+
 )
 GO
-
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspRepUsers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspRepUsers]
@@ -34,6 +90,7 @@ Create Procedure [dbo].[uspGetUsers]
 )
 As
 --EXEC [dbo].[uspGetUsers] 'MARCELO.CORNEJO'
+--EXEC [dbo].[uspGetUsers] 'CLAUDIA.MARSHALL'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -60,6 +117,7 @@ Create Procedure [dbo].[uspRepUsers]
 )
 As
 --EXEC [dbo].[uspRepUsers] 0,0,0,'MARCELO.CORNEJO'
+--EXEC [dbo].[uspRepUsers] 0,0,0,'CLAUDIA.MARSHALL'
 Begin
 	Begin Try
 		Select a.UserID,a.UserName,a.Active,a.Resolution,a.FormZoom,a.OpenMenu,
@@ -89,6 +147,7 @@ Create Procedure [dbo].[uspGetCrudUsers]
 )
 As
 --Exec [dbo].[uspGetCrudUsers] 'UserID<>99999','MARCELO.CORNEJO'
+--Exec [dbo].[uspGetCrudUsers] 'UserID<>99999','CLAUDIA.MARSHALL'
 Begin
 	Set Nocount On
 	Declare @Flag int

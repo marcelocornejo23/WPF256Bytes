@@ -20,6 +20,7 @@ namespace AppWPF
 {
     public partial class cnRegsPermissions : Wpf256.cnRegs
     {
+        EdlWPF.rgPermission objReg;
         public List<EdlWPF.dgPermission> _oEntCollection = new List<EdlWPF.dgPermission>();
         private ListCollectionView _collectionView;
 
@@ -33,6 +34,7 @@ namespace AppWPF
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            objReg = (EdlWPF.rgPermission)_oEntContext;
             btnBegin.ToolTip = Environment.NewLine +
                 "Seleccion Grupal, Ctrl + Doble Click Boton Izquierdo, Marca." + Environment.NewLine +
                 "Seleccion Grupal, Ctrl + Click Boton Derecho, Desmarca." + Environment.NewLine +
@@ -73,8 +75,7 @@ namespace AppWPF
         {
             try
             {
-                EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
-                if (obj.UserID == 0 || obj.SUserID == 0)
+                if (objReg.UserID == 0 || objReg.SUserID == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN USUARIO");
                     return;
@@ -82,8 +83,9 @@ namespace AppWPF
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
                 BrlWPF.brRegsPermissions oBiz = new BrlWPF.brRegsPermissions();
-                oBiz.GetData(obj, Wpf256.bcApplication._UserLog);
-                _oEntCollection.AddRange(obj.Permissions);
+                oBiz.GetAdmp(objReg.PermisAdmin, Wpf256.bcApplication._UserLog);
+                oBiz.GetData(objReg, Wpf256.bcApplication._UserLog);
+                _oEntCollection.AddRange(objReg.Permissions);
                 _collectionView = new ListCollectionView(_oEntCollection);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                 dtgParent.ItemsSource = _collectionView;
@@ -168,7 +170,8 @@ namespace AppWPF
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
                                     i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                     i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
-                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                    i.IsEnabledD = Enabled ? i.IsEnabledD : Enabled;
+                                    i.IsEnabledS = Enabled;
                                     i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
                             break;
@@ -283,18 +286,21 @@ namespace AppWPF
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
                                     i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                     i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
-                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                    i.IsEnabledD = Enabled ? i.IsEnabledD : Enabled;
+                                    i.IsEnabledS = Enabled;
                                     i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
                             }
                             else
                             {
                                 _oEntCollection.Where(w => w.MenuID == MenuID).ToList().
-                                ForEach(i => {
+                                ForEach(i =>
+                                {
                                     i.IsVisible = Enabled; i.IsEnabled = Enabled;
                                     i.IsEnabledQ = Enabled; i.IsEnabledR = Enabled;
                                     i.IsEnabledI = Enabled; i.IsEnabledU = Enabled;
-                                    i.IsEnabledD = Enabled; i.IsEnabledS = Enabled;
+                                    i.IsEnabledD = Enabled ? i.IsEnabledD : Enabled;
+                                    i.IsEnabledS = Enabled;
                                     i.IsShortCut = !Enabled ? false : i.IsShortCut;
                                 });
                             }
@@ -322,25 +328,113 @@ namespace AppWPF
                     }
                 }
             }
+            //controla los permisos asignados con los del administador y los anula si no pueden otorgarse
+            if (Enabled)
+            {
+                _oEntCollection.ToList().
+                ForEach(i =>
+                {
+                    EdlWPF.enPermission oPerAdm = objReg.PermisAdmin.Where(x => x.MenuID == i.MenuID).FirstOrDefault();
+                    if (oPerAdm == null)
+                    {
+                        oPerAdm = new EdlWPF.enPermission()
+                        {
+                            IsVisible = false,
+                            IsEnabled = false,
+                            IsEnabledQ = false,
+                            IsEnabledR = false,
+                            IsEnabledI = false,
+                            IsEnabledU = false,
+                            IsEnabledS = false,
+                            IsEnabledD = false,
+                        };
+                    }
+                    if (Edl256.Helper.ConvertToBool(i.IsVisible) & !oPerAdm.IsVisible)
+                        i.IsVisible = false;
+                    if (Edl256.Helper.ConvertToBool(i.IsEnabled) & !oPerAdm.IsEnabled)
+                        i.IsEnabled = false;
+                    if (Edl256.Helper.ConvertToBool(i.IsEnabledQ) & !oPerAdm.IsEnabledQ)
+                        i.IsEnabledQ = false;
+                    if (Edl256.Helper.ConvertToBool(i.IsEnabledR) & !oPerAdm.IsEnabledR)
+                        i.IsEnabledR = false;
+                    if (Edl256.Helper.ConvertToBool(i.IsEnabledI) & !oPerAdm.IsEnabledI)
+                        i.IsEnabledI = false;
+                    if (Edl256.Helper.ConvertToBool(i.IsEnabledU) & !oPerAdm.IsEnabledU)
+                        i.IsEnabledU = false;
+                    if (Edl256.Helper.ConvertToBool(i.IsEnabledS) & !oPerAdm.IsEnabledS)
+                        i.IsEnabledS = false;
+                    if (Edl256.Helper.ConvertToBool(i.IsEnabledD) & !oPerAdm.IsEnabledD)
+                        i.IsEnabledD = false;
+                });
+            }
             EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
             obj.CheckIsCustom();
+        }
+        #endregion
+
+        #region dtgParent_DataGridCellValue
+        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            //controla los permisos asignados con los del administador y los anula si no pueden otorgarse
+            int Index = dtgParent.SelectedIndex;
+            if (Index > -1)
+            {
+                string ValidErrorMsg = "";
+                int MenuID = _oEntCollection[Index].MenuID;
+                EdlWPF.enPermission oPerAdm = objReg.PermisAdmin.Where(x => x.MenuID == MenuID).FirstOrDefault();
+                if (oPerAdm == null)
+                {
+                    ValidErrorMsg = "USTED NO PUEDE ASIGNAR ESTE PERMISO";
+                }
+                else
+                {
+                    if ((Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsVisible) & !oPerAdm.IsVisible) ||
+                        (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabled) & !oPerAdm.IsEnabled) ||
+                        (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledQ) & !oPerAdm.IsEnabledQ) ||
+                        (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledR) & !oPerAdm.IsEnabledR) ||
+                        (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledI) & !oPerAdm.IsEnabledI) ||
+                        (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledU) & !oPerAdm.IsEnabledU) ||
+                        (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledS) & !oPerAdm.IsEnabledS) ||
+                        (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledD) & !oPerAdm.IsEnabledD))
+                    {
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsVisible) & !oPerAdm.IsVisible)
+                            _oEntCollection[Index].IsVisible = false;
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabled) & !oPerAdm.IsEnabled)
+                            _oEntCollection[Index].IsEnabled = false;
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledQ) & !oPerAdm.IsEnabledQ)
+                            _oEntCollection[Index].IsEnabledQ = false;
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledR) & !oPerAdm.IsEnabledR)
+                            _oEntCollection[Index].IsEnabledR = false;
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledI) & !oPerAdm.IsEnabledI)
+                            _oEntCollection[Index].IsEnabledI = false;
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledU) & !oPerAdm.IsEnabledU)
+                            _oEntCollection[Index].IsEnabledU = false;
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledS) & !oPerAdm.IsEnabledS)
+                            _oEntCollection[Index].IsEnabledS = false;
+                        if (Edl256.Helper.ConvertToBool(_oEntCollection[Index].IsEnabledD) & !oPerAdm.IsEnabledD)
+                            _oEntCollection[Index].IsEnabledD = false;
+
+                        ValidErrorMsg = "USTED NO PUEDE ASIGNAR ESTE PERMISO";
+                    }
+                }
+                dtgParent.ValidErrorMsg = ValidErrorMsg;
+            }
         }
         #endregion
 
         #region SetDefaultPermissions
         private void IsCustom_ValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
-            if (!obj.IsCustom)
+            if (!objReg.IsCustom)
             {
                 if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA APLICAR LOS PERMISOS POR DEFECTO") == MessageBoxResult.Yes)
                 {
-                    obj.Permissions.Clear();
-                    obj.Permissions.AddRange(obj.PermissionGroups);
-                    obj.Permissions.Update(x => x.UserID = obj.UserID);
+                    objReg.Permissions.Clear();
+                    objReg.Permissions.AddRange(objReg.PermissionGroups);
+                    objReg.Permissions.Update(x => x.UserID = objReg.UserID);
                     dtgParent.ItemsSource = "";
                     _oEntCollection.Clear();
-                    _oEntCollection.AddRange(obj.Permissions.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
+                    _oEntCollection.AddRange(objReg.Permissions.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum));
                     _collectionView = new ListCollectionView(_oEntCollection);
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                     dtgParent.ItemsSource = _collectionView;
@@ -367,8 +461,7 @@ namespace AppWPF
             int i = dtgParent.SelectedIndex;
             if (i > -1)
             {
-                EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
-                EdlWPF.dgPermission item = (EdlWPF.dgPermission)obj.PermissionGroups[i];
+                EdlWPF.dgPermission item = (EdlWPF.dgPermission)objReg.PermissionGroups[i];
                 if (_oEntCollection[i].IsVisible != item.IsVisible ||
                     _oEntCollection[i].IsEnabled != item.IsEnabled ||
                     _oEntCollection[i].IsEnabledQ != item.IsEnabledQ ||
@@ -382,13 +475,13 @@ namespace AppWPF
                     _oEntCollection[i].IsCustom = true;
                 else
                     _oEntCollection[i].IsCustom = false;
-                obj.CheckIsCustom();
+                objReg.CheckIsCustom();
             }
         }
         #endregion
         public override void Debug()
         {
-            EdlWPF.rgPermission obj = (EdlWPF.rgPermission)_oEntContext;
+
         }
     }
 }

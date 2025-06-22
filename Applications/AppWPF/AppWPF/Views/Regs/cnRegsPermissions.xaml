@@ -15,9 +15,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <my:ccCboUsers Grid.Row="0" x:Name="UserID" 
+        <my:ccCboUsersPer Grid.Row="0" x:Name="UserID" 
             Key="Usuario:" cntTabOrder="5" 
-            valWidth="200" lblWidth="50"
+            valWidth="200" lblWidth="50" 
             cntMargin="10,0,0,0" cboActiveOnly="true"
             valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
@@ -62,6 +62,7 @@
             Width="950" Height="490" CanUserAddRows="False"
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
+            DataGridCellValue="dtgParent_DataGridCellValue"
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>

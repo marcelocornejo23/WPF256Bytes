@@ -66,6 +66,31 @@ namespace BrlWPF
             return oEntities;
         }
         #endregion
+
+        #region GetUsersPer
+        public List<EdlWPF.enUser> GetUsersPer(string UserLog)
+        {
+            List<EdlWPF.enUser> oEntities = new List<EdlWPF.enUser>();
+            try
+            {
+                DalWPF.daUsers oDal = new DalWPF.daUsers();
+                DataTable dt = oDal.GetUsersPer(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlWPF.enUser oEntity = new EdlWPF.enUser();
+                    oEntity.UserID = Bdl256.fnHelper.ConvertToInt32(dr["UserID"]);
+                    oEntity.UserName = dr["UserName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 
     public class brCrudUsers : Brl256.brINPC

@@ -68,6 +68,36 @@ namespace BrlWPF
         }
         #endregion
 
+        #region GetAdmp
+        public void GetAdmp(List<EdlWPF.enPermission> oPermisAdmin, string UserLog)
+        {
+            try
+            {
+                oPermisAdmin.Clear();
+                DalWPF.daPermissions oDal = new DalWPF.daPermissions();
+                DataTable dt = oDal.GetAdmp(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlWPF.enPermission oEntity = new EdlWPF.enPermission();
+                    oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
+                    oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
+                    oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
+                    oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
+                    oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);
+                    oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledI"]);
+                    oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledU"]);
+                    oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledD"]);
+                    oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
+                    oPermisAdmin.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region UpdData
         public int UpdData(List<EdlWPF.dgPermissionGroup> oCollection, string UserLog)
         {
@@ -100,6 +130,8 @@ namespace BrlWPF
                     EdlWPF.cmPermission oEntity = new EdlWPF.cmPermission();
                     oEntity.UserGroupName = dr["UserGroupName"].ToString().Trim();
                     oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
+                    oEntity.UserProfileID = Bdl256.fnHelper.ConvertToInt32(dr["UserProfileID"]);
+                    oEntity.UserProfileName = dr["UserProfileName"].ToString().Trim();
                     oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);
                     oEntity.MenuName = dr["MenuName"].ToString().Trim();
@@ -201,6 +233,36 @@ namespace BrlWPF
         }
         #endregion
 
+        #region GetAdmp
+        public void GetAdmp(List<EdlWPF.enPermission> oPermisAdmin,string UserLog)
+        {
+            try
+            {
+                oPermisAdmin.Clear();
+                DalWPF.daPermissions oDal = new DalWPF.daPermissions();
+                DataTable dt = oDal.GetAdmp(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlWPF.enPermission oEntity = new EdlWPF.enPermission();
+                    oEntity.MenuID = Bdl256.fnHelper.ConvertToInt32(dr["MenuID"]);
+                    oEntity.IsVisible = Bdl256.fnHelper.ConvertToBool(dr["IsVisible"]);
+                    oEntity.IsEnabled = Bdl256.fnHelper.ConvertToBool(dr["IsEnabled"]);
+                    oEntity.IsEnabledQ = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledQ"]);
+                    oEntity.IsEnabledR = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledR"]);
+                    oEntity.IsEnabledI = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledI"]);
+                    oEntity.IsEnabledU = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledU"]);
+                    oEntity.IsEnabledD = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledD"]);
+                    oEntity.IsEnabledS = Bdl256.fnHelper.ConvertToBool(dr["IsEnabledS"]);
+                    oPermisAdmin.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region UpdData
         public int UpdData(List<EdlWPF.dgPermission> oCollection, string UserLog)
         {
@@ -234,6 +296,8 @@ namespace BrlWPF
                     EdlWPF.cmPermission oEntity = new EdlWPF.cmPermission();
                     oEntity.UserName = dr["UserName"].ToString().Trim();
                     oEntity.UserGroupName = dr["UserGroupName"].ToString().Trim();
+                    oEntity.UserProfileID = Bdl256.fnHelper.ConvertToInt32(dr["UserProfileID"]);
+                    oEntity.UserProfileName = dr["UserProfileName"].ToString().Trim();
                     oEntity.UserLevelName = dr["UserLevelName"].ToString().Trim();
                     oEntity.PadName = dr["PadName"].ToString().Trim();
                     oEntity.PadOrdNum = Bdl256.fnHelper.ConvertToInt32(dr["PadOrdNum"]);

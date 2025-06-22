@@ -25,6 +25,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetRegsPermissions]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetRegsPermissions]
+	IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspGetRegsPermisAdmin]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspGetRegsPermisAdmin]
 GO
 
 Create Procedure [dbo].[uspRepPermissions]
@@ -33,6 +36,8 @@ Create Procedure [dbo].[uspRepPermissions]
 	@UserGroupID tinyint,@UserProfileID tinyint,
 	@PadID Tinyint,@UserLog varchar(20)
 )
+--EXEC [dbo].[uspRepPermissions] 0,0,0,0,'MARCELO.CORNEJO'
+--EXEC [dbo].[uspRepPermissions] 0,0,0,0,'CLAUDIA.MARSHALL'
 As
 Begin
 	Begin Try
@@ -64,6 +69,7 @@ Begin
 				and (f.UserProfileID=@UserProfileID or @UserProfileID=0)
 				and (b.PadID=@PadID OR @PadID=0)
 				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
+				and a.UserID in (Select UserID From [dbo].[ufnGetUserAdmins](@UserLog))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -74,10 +80,10 @@ End
 GO
 
 Create Procedure [dbo].[uspGetRegsPermissions] 
-	(
-		@UserID int,@SUserID int,
-		@PadID int,@UserLog varchar(20)
-	)
+(
+	@UserID int,@SUserID int,
+	@PadID int,@UserLog varchar(20)
+)
 As
 --EXEC [dbo].[uspGetRegsPermissions] 2,2,0,'MARCELO.CORNEJO'
 Begin
@@ -153,6 +159,40 @@ Begin
 End
 Return @Flag
 GO
+
+Create Procedure [dbo].[uspGetRegsPermisAdmin] 
+(
+	@UserLog varchar(20)
+)
+As
+--EXEC [dbo].[uspGetRegsPermisAdmin] 'MARCELO.CORNEJO'
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Begin Try
+		Declare @UserID int=(Select Top 1 UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
+		If @UserID=1
+			Select MenuID,IsVisible=1,IsEnabled=1,
+				IsEnabledQ=1,IsEnabledR=1,IsEnabledI=1,IsEnabledU=1,IsEnabledS=1,IsEnabledD=1
+				From [dbo].[Menu]
+		Else
+			Select MenuID,IsVisible,IsEnabled,
+				IsEnabledQ,IsEnabledR,IsEnabledI,IsEnabledU,IsEnabledS,IsEnabledD
+				From [dbo].[Permissions]
+				Where UserID=@UserID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspUpdRegsPermissions]') AND type in (N'P', N'PC'))

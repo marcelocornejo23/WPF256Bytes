@@ -49,12 +49,14 @@ namespace AppWPF
                     BrlWPF.brRegsPermissions oBiz0 = new BrlWPF.brRegsPermissions();
                     List<EdlWPF.cmPermission> oCol0 = oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
                         obj.PadID, Wpf256.bcApplication._UserLog);
-                    var SortedList0 = oCol0.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
+                    var SortedList0 = oCol0.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserProfileID).
+                        ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
                     Reports.dsRepUtilidades.dtPermissionsDataTable dt0 = new Reports.dsRepUtilidades.dtPermissionsDataTable();
                     foreach (EdlWPF.cmPermission oEnt in SortedList0)
                     {
                         dt0.AdddtPermissionsRow(oEnt.UserName,
                             oEnt.UserGroupName,
+                            oEnt.UserProfileName,
                             oEnt.UserLevelName,
                             oEnt.PadName,
                             oEnt.MenuName,
@@ -76,11 +78,13 @@ namespace AppWPF
                     BrlWPF.brRegsPermissionGroups oBiz1 = new BrlWPF.brRegsPermissionGroups();
                     List<EdlWPF.cmPermission> oCol1 = oBiz1.RepData(obj.UserGroupID, obj.UserProfileID,
                         obj.PadID, Wpf256.bcApplication._UserLog);
-                    var SortedList1 = oCol1.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserLevelID).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
+                    var SortedList1 = oCol1.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserProfileID).
+                        ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
                     Reports.dsRepUtilidades.dtPermissionGroupsDataTable dt1 = new Reports.dsRepUtilidades.dtPermissionGroupsDataTable();
                     foreach (EdlWPF.cmPermission oEnt in SortedList1)
                     {
                         dt1.AdddtPermissionGroupsRow(oEnt.UserGroupName,
+                            oEnt.UserProfileName,
                             oEnt.UserLevelName,
                             oEnt.PadName,
                             oEnt.MenuName,

@@ -1,11 +1,7 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[dbo].[uspGetRegsUserGroupAdmins]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetRegsUserGroupAdmins]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[dbo].[uspUpdRegsUserGroupAdmins]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [dbo].[uspUpdRegsUserGroupAdmins]
 GO
-
 Create Procedure [dbo].[uspGetRegsUserGroupAdmins] 
 (
 	@UserID int,@UserLog varchar(20)
@@ -32,6 +28,12 @@ Begin
 	End Catch
 End
 Return @Flag
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[dbo].[uspUpdRegsUserGroupAdmins]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [dbo].[uspUpdRegsUserGroupAdmins]
 GO
 
 Create Procedure [dbo].[uspUpdRegsUserGroupAdmins]
