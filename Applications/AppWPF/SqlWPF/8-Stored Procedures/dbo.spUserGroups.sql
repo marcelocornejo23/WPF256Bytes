@@ -14,7 +14,8 @@ Return
 	Select a.UserGroupID From [dbo].[UserGroups] a
 		Left Outer Join [dbo].[UserGroupAdmins] b On a.UserGroupID=b.UserGroupID
 			and b.UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
-		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 
+		Where (Select case when UserGroupID=1 and UserProfileID=1 then 1 else 0 end 
+			From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 
 			or b.UserGroupID is not null
 )
 GO

@@ -15,7 +15,8 @@ As
 Return
 (	
 	Select a.UserProfileID From [dbo].[UserProfiles] a
-		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 or 
+		Where (Select case when UserGroupID=1 and UserProfileID=1 then 1 else 0 end
+		From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 or 
 		(UserProfileID>=(Select UserProfileID From [dbo].[Users] Where rtrim(UserName)=@UserLog))
 )
 GO
@@ -57,8 +58,9 @@ As
 Return
 (	
 	Select a.UserProfileID From [dbo].[UserProfiles] a
-		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 or 
-		(b.UserProfileID>(Select UserProfileID From [dbo].[Users] Where rtrim(UserName)=@UserLog))
+		Where (Select case when UserGroupID=1 and UserProfileID=1 then 1 else 0 end
+		From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 or 
+		(a.UserProfileID>(Select UserProfileID From [dbo].[Users] Where rtrim(UserName)=@UserLog))
 )
 GO
 

@@ -15,7 +15,8 @@ Return
 		From [dbo].[Menu] a
 		Left Outer Join [dbo].[Permissions] b On a.MenuID=b.MenuID
 			and UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
-		Where (Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1
+		Where (Select case when UserGroupID=1 and UserProfileID=1 then 1 else 0 end  
+			From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1
 			or isnull(b.IsVisible,0)=1
 )
 GO

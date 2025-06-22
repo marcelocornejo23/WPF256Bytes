@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlWPF;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -80,12 +81,14 @@ namespace AppWPF
                     Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN USUARIO");
                     return;
                 }
+                pgbBegin(10);
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
                 BrlWPF.brRegsPermissions oBiz = new BrlWPF.brRegsPermissions();
                 oBiz.GetAdmp(objReg.PermisAdmin, Wpf256.bcApplication._UserLog);
                 oBiz.GetData(objReg, Wpf256.bcApplication._UserLog);
                 _oEntCollection.AddRange(objReg.Permissions);
+                pgbUpdate(5);
                 _collectionView = new ListCollectionView(_oEntCollection);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                 dtgParent.ItemsSource = _collectionView;
@@ -107,6 +110,7 @@ namespace AppWPF
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
                 }
+                pgbEnd();
             }
             catch (Exception exCmd)
             {
@@ -476,6 +480,24 @@ namespace AppWPF
                 else
                     _oEntCollection[i].IsCustom = false;
                 objReg.CheckIsCustom();
+            }
+        }
+        #endregion
+
+        #region dtgParent_RowDetailsVisibilityChanged
+        private void dtgParent_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            DataGrid dgp = (DataGrid)sender;
+            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            {
+                try
+                {
+                    int itemMenuID= _oEntCollection[dtgParent.SelectedIndex].MenuID;
+                    EdlWPF.dgPermission item = (EdlWPF.dgPermission)objReg.PermissionGroups.Where(x => x.MenuID == itemMenuID).First();
+                    List<EdlWPF.dgPermission> oCol=new List<EdlWPF.dgPermission> { item };  
+                    dtg.ItemsSource = oCol;
+                }
+                catch { }
             }
         }
         #endregion

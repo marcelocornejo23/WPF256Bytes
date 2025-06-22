@@ -8,6 +8,72 @@
              xmlns:my="clr-namespace:AppWPF"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="PermissionTemplate">
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="10px"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10px"/>
+                </Grid.RowDefinitions>
+                <cc:bcDataGrid x:Name="dtgPermission" Grid.Row="1" 
+                    Width="950" Height="40" IsReadOnly="True"
+                    Style="{DynamicResource DataGridRowDetailTempBaseStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding PadName}" 
+                            Header="PAD" Width="150" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding MenuName}" 
+                            Header="MENU" Width="260" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="O" Width="8" 
+                            Binding="{Binding Flag}" IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                        <DataGridCheckBoxColumn Header="VIS" Width="30"
+                            Binding="{Binding IsVisible, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="HAB" Width="30"
+                            Binding="{Binding IsEnabled, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="ACC" Width="30"
+                            Binding="{Binding IsShortcut, UpdateSourceTrigger=PropertyChanged}"/>
+                        <cc:dgTemplateColumn Header="NIVEL" Width="84">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding UserLevelName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="FORMULARIO" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding TemplateName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridCheckBoxColumn Header="CON" Width="30"
+                            Binding="{Binding IsEnabledQ, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="REP" Width="30"
+                            Binding="{Binding IsEnabledR, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="ALT" Width="30"
+                            Binding="{Binding IsEnabledI, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="MOD" Width="30"
+                            Binding="{Binding IsEnabledU, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="EST" Width="30"
+                            Binding="{Binding IsEnabledS, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridCheckBoxColumn Header="ELI" Width="30"
+                            Binding="{Binding IsEnabledE, UpdateSourceTrigger=PropertyChanged}"/>
+                        <DataGridTextColumn Header="R" Width="10" 
+                            Binding="{Binding Flag2}" IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlag2Style}"/>
+                        <DataGridTextColumn Header="P" Width="10" 
+                            Binding="{Binding Flag3}" IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlag3Style}"/>
+                    </DataGrid.Columns>
+                </cc:bcDataGrid>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
     <Grid x:Name="grdChildProc" 
         Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
@@ -63,7 +129,9 @@
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
             DataGridCellValue="dtgParent_DataGridCellValue"
-            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
+            RowStyle="{StaticResource DataGridRowBaseStyle}"
+            RowDetailsTemplate="{StaticResource PermissionTemplate}" 
+            RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                       
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
@@ -73,7 +141,7 @@
                         </ItemsPanelTemplate>
                     </GroupStyle.Panel>
                 </GroupStyle>
-            </DataGrid.GroupStyle>            
+            </DataGrid.GroupStyle>
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding PadName}" 
                     Header="PAD" Width="150" IsReadOnly="True"

@@ -24,8 +24,8 @@
         <my:ccCboUserGroups Grid.Row="1" x:Name="UserGroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboUserLevels Grid.Row="2" x:Name="UserLevelID" 
-                Key="Nivel:" valBinding="true" valWidth="250"
+        <my:ccCboUserProfilesPer Grid.Row="2" x:Name="UserProfileID" 
+                Key="Perfil:" valBinding="true" valWidth="250"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboPadMenu Grid.Row="3" x:Name="PadID" 
                 Key="Modulo:" valBinding="true" valWidth="250"

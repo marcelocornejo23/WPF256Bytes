@@ -81,12 +81,14 @@ namespace AppWPF
                     Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UN GRUPO Y EL PERFIL DE USUARIO");
                     return;
                 }
+                pgbBegin(10);
                 dtgParent.ItemsSource = "";
                 _oEntCollection.Clear();
                 BrlWPF.brRegsPermissionGroups oBiz = new BrlWPF.brRegsPermissionGroups();
                 oBiz.GetAdmp(objReg.PermisAdmin, Wpf256.bcApplication._UserLog);
                 oBiz.GetData(objReg, Wpf256.bcApplication._UserLog);
                 _oEntCollection.AddRange(objReg.Permissions);
+                pgbUpdate(5);
                 _collectionView = new ListCollectionView(_oEntCollection);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("PadName"));
                 dtgParent.ItemsSource = _collectionView;
@@ -109,6 +111,7 @@ namespace AppWPF
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
                 }
+                pgbEnd();
             }
             catch (Exception exCmd)
             {
