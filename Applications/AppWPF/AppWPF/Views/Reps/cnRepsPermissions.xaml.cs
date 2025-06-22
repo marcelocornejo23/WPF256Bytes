@@ -28,6 +28,7 @@ namespace AppWPF
             _oEntContext = new EdlWPF.rfPermission();
             ReportTypes.Add(new Edl256.edReportType { Name = "PERMISOS DE USUARIOS", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "PERMISOS DE GRUPOS", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "PERMISOS ESPECIALES", VerticalOrientation = false });
             InitializeComponent();
         }
 
@@ -48,7 +49,7 @@ namespace AppWPF
                 case 0:
                     BrlWPF.brRegsPermissions oBiz0 = new BrlWPF.brRegsPermissions();
                     List<EdlWPF.cmPermission> oCol0 = oBiz0.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
-                        obj.PadID, Wpf256.bcApplication._UserLog);
+                        obj.PadID, false, Wpf256.bcApplication._UserLog);
                     var SortedList0 = oCol0.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserProfileID).
                         ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
                     Reports.dsRepUtilidades.dtPermissionsDataTable dt0 = new Reports.dsRepUtilidades.dtPermissionsDataTable();
@@ -99,6 +100,35 @@ namespace AppWPF
                             Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS));
                     }
                     FormRep.BuildReport(new Reports.rpPermissionGroups(), dt1, oCF);
+                    break;
+                case 2:
+                    BrlWPF.brRegsPermissions oBiz2 = new BrlWPF.brRegsPermissions();
+                    List<EdlWPF.cmPermission> oCol2 = oBiz2.RepData(obj.UserID, obj.UserGroupID, obj.UserProfileID,
+                        obj.PadID, true, Wpf256.bcApplication._UserLog);
+                    var SortedList2 = oCol2.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserProfileID).
+                        ThenBy(x => x.UserName).ThenBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
+                    Reports.dsRepUtilidades.dtPermissionsDataTable dt2 = new Reports.dsRepUtilidades.dtPermissionsDataTable();
+                    foreach (EdlWPF.cmPermission oEnt in SortedList2)
+                    {
+                        dt2.AdddtPermissionsRow(oEnt.UserName,
+                            oEnt.UserGroupName,
+                            oEnt.UserProfileName,
+                            oEnt.UserLevelName,
+                            oEnt.PadName,
+                            oEnt.MenuName,
+                            oEnt.TemplateName,
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsShortCut),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsVisible),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabled),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledQ),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledR),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledU),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledD),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsEnabledS),
+                            oEnt.IsFilter == 0 ? "" : oEnt.IsFilter.ToString(),
+                            Wpf256.BaseHelper.BoolToString((bool)oEnt.IsCustom));
+                    }
+                    FormRep.BuildReport(new Reports.rpPermissions(), dt2, oCF);
                     break;
             }
         }

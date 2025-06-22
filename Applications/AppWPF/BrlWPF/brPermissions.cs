@@ -284,13 +284,14 @@ namespace BrlWPF
 
         #region RepData
         public List<EdlWPF.cmPermission> RepData(int UserID, 
-            int UserGroupID, int UserLevelID, int PadID, string UserLog)
+            int UserGroupID, int UserLevelID, int PadID, 
+            bool IsCustom, string UserLog)
         {
             List<EdlWPF.cmPermission> oEntities = new List<EdlWPF.cmPermission>();
             try
             {
                 DalWPF.daPermissions oDal = new DalWPF.daPermissions();
-                DataTable dt = oDal.RepData(UserID, UserGroupID, UserLevelID, PadID, UserLog);
+                DataTable dt = oDal.RepData(UserID, UserGroupID, UserLevelID, PadID, IsCustom, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.cmPermission oEntity = new EdlWPF.cmPermission();

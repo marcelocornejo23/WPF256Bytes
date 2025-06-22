@@ -34,10 +34,12 @@ Create Procedure [dbo].[uspRepPermissions]
 (
 	@UserID int,
 	@UserGroupID tinyint,@UserProfileID tinyint,
-	@PadID Tinyint,@UserLog varchar(20)
+	@PadID Tinyint,@IsCustom bit,@UserLog varchar(20)
 )
---EXEC [dbo].[uspRepPermissions] 0,0,0,0,'MARCELO.CORNEJO'
---EXEC [dbo].[uspRepPermissions] 0,0,0,0,'CLAUDIA.MARSHALL'
+--EXEC [dbo].[uspRepPermissions] 0,0,0,0,0,'MARCELO.CORNEJO'
+--EXEC [dbo].[uspRepPermissions] 0,0,0,0,0,'CLAUDIA.MARSHALL'
+--EXEC [dbo].[uspRepPermissions] 0,0,0,0,1,'CLAUDIA.MARSHALL'
+
 As
 Begin
 	Begin Try
@@ -70,6 +72,7 @@ Begin
 				and (b.PadID=@PadID OR @PadID=0)
 				and a.MenuID In (Select MenuID From [dbo].[ufnGetUserMenu](@UserLog))
 				and a.UserID in (Select UserID From [dbo].[ufnGetUserAdmins](@UserLog))
+				and (a.IsCustom=@IsCustom or @IsCustom=0)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

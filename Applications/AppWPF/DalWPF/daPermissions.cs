@@ -186,7 +186,7 @@ namespace DalWPF
 
         #region RepData
         public DataTable RepData(int UserID, int UserGroupID, int UserProfileID,
-            int PadID, string UserLog)
+            int PadID, bool IsCustom, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -199,6 +199,7 @@ namespace DalWPF
                 oCmd.Parameters.Add("@UserGroupID", SqlDbType.TinyInt).Value = UserGroupID;
                 oCmd.Parameters.Add("@UserProfileID", SqlDbType.TinyInt).Value = UserProfileID;
                 oCmd.Parameters.Add("@PadID", SqlDbType.TinyInt).Value = PadID;
+                oCmd.Parameters.Add("@IsCustom", SqlDbType.Bit).Value = IsCustom;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
