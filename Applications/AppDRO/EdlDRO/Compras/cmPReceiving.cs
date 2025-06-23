@@ -535,6 +535,7 @@ namespace EdlDRO.Compras
     #region cmDocReceiving
     public class cmDocReceiving : cmReceiving
     {
+        public Compras.cmIncome Income = new Compras.cmIncome();
         public cmDocReceiving()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;

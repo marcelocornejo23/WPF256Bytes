@@ -133,7 +133,6 @@
                         cboSelectedValuePath="IdStr"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
-
             </Grid>
         </Grid>
     </Grid>

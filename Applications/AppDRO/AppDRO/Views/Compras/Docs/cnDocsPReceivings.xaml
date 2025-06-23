@@ -107,25 +107,13 @@
                             cntIsReadOnly="True"
                             valWidth="270" cntMargin="0,0,0,0" 
                             Style="{DynamicResource LbvComboBoxStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
-                            cntTabOrder="7" valBinding="True" lblWidth="80"
-                            valWidth="270" txtHeight="30" 
-                            cntMargin="10,0,0,0"           
-                            Style="{DynamicResource genNoteStyle}"/>
-                        <!--<dro:ccCboCarriersDest Grid.Row="3" x:Name="CarrierID" 
-                            Key="Transporte:" lblWidth="80" 
-                            valBinding="true" cntIsRequired="true"
-                            cboMaxItemsCollection="200"
-                            valWidth="185" cntMargin="10,0,0,0" 
-                            Style="{DynamicResource LbvComboBoxStyle}"/>
-                        <cc:ccLblSpinner Grid.Row="3" x:Name="Boxes" 
-                            Key="Bultos:" cntMargin="290,0,0,0"
-                            valBinding="true" lblWidth="35" 
-                            valWidth="30" txtMaxLength="3"
-                            txtStringFormatEnabled="###" 
-                            txtStringFormatDisabled="000;;###"
-                            cntIsRequired="true"                         
-                            Style="{DynamicResource LbvSpinnerStyle}"/>-->                        
+                        <cc:ccPopupExpander Grid.Row="2" x:Name="Template"  
+                            IsEntity="False" Height="50" Margin="10,0,0,5"     
+                            BarTitle="    I N G R E S O  T R A N S P O R T E" 
+                            InitEnabled="True"  
+                            CntMain="AppDRO.cnTempPIncomeDoc,AppDRO"     
+                            CntChild="AppDRO.cnTempPIncomeDet,AppDRO"           
+                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     </Grid>
                     <Grid Grid.Column="1">
                         <Grid.RowDefinitions>
@@ -226,6 +214,11 @@
                 </Grid>
             </Grid>
         </Grid>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
+            valBinding="True" lblWidth="80"
+            valWidth="1160" txtHeight="20" 
+            cntMargin="10,0,0,0"           
+            Style="{DynamicResource genNoteStyle}"/>
         <Grid Grid.Row="2" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -290,7 +283,7 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="760" Height="300" 
+                        Width="770" Height="300" 
                         DataGridColumnEdit="dtgDetail_New_DataGridColumnEdit"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -298,7 +291,7 @@
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                                <cc:dgTemplateColumn Header="PRODUCTO" Width="243" IsReadOnly="False">
+                                <cc:dgTemplateColumn Header="PRODUCTO" Width="253" IsReadOnly="False">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -377,7 +370,7 @@
                             Grid.Row="1" Margin="0,0,0,0" 
                             cntViewDef="stkViewL" cntViewNew="stkViewN"/>                        
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRem" 
-                            valWidth="55" cntMargin="683,0,0,0" valBinding="True"
+                            valWidth="55" cntMargin="693,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                     </Grid>
@@ -389,14 +382,14 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <cc:ccDataGrid x:Name="dtgDViewP" Grid.Row="0"
-                                Width="760" Height="300" IsReadOnly="True"
+                                Width="770" Height="300" IsReadOnly="True"
                                 Style="{DynamicResource DataGridStyle}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                     Header="Nº" Width="30"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                                    Header="PRODUCTO" Width="402" 
+                                    Header="PRODUCTO" Width="412" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <cc:dgTemplateColumn Header="CAN.REM" Width="50">
                                     <DataGridTemplateColumn.CellTemplate>
@@ -449,27 +442,27 @@
                             Grid.Row="1" Margin="0,0,0,0" 
                             cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupQtyRem" 
-                                valWidth="50" cntMargin="433,0,0,0" valBinding="True"
+                                valWidth="50" cntMargin="443,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupQtyIng" 
-                                valWidth="50" cntMargin="483,0,0,0" valBinding="True"
+                                valWidth="50" cntMargin="493,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyRet" 
-                                valWidth="50" cntMargin="533,0,0,0" valBinding="True"
+                                valWidth="50" cntMargin="543,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupSntPen" 
-                                valWidth="50" cntMargin="583,0,0,0" valBinding="True"
+                                valWidth="50" cntMargin="593,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SupSntErr" 
-                                valWidth="50" cntMargin="633,0,0,0" valBinding="True"
+                                valWidth="50" cntMargin="643,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyDis" 
-                                valWidth="50" cntMargin="683,0,0,0" valBinding="True"
+                                valWidth="50" cntMargin="693,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
                     </Grid>
@@ -481,7 +474,7 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
                             <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                                Width="760" Height="300" 
+                                Width="770" Height="300" 
                                 DataGridColumnEdit="dtgDetail_Edit_DataGridColumnEdit"
                                 RowStyle="{StaticResource DataGridRowBaseStyle}"
                                 RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 
@@ -496,7 +489,7 @@
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                                <cc:dgTemplateColumn Header="PRODUCTO" Width="236" IsReadOnly="False">
+                                <cc:dgTemplateColumn Header="PRODUCTO" Width="246" IsReadOnly="False">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -611,27 +604,27 @@
                                 Grid.Row="1" Margin="0,0,0,0" 
                                 cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRem" 
-                                valWidth="45" cntMargin="440,0,0,0" valBinding="True"
+                                valWidth="45" cntMargin="450,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyIng" 
-                                valWidth="45" cntMargin="485,0,0,0" valBinding="True"
+                                valWidth="45" cntMargin="495,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRet" 
-                                valWidth="45" cntMargin="530,0,0,0" valBinding="True"
+                                valWidth="45" cntMargin="540,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumSntPen" 
-                                valWidth="45" cntMargin="575,0,0,0" valBinding="True"
+                                valWidth="45" cntMargin="585,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumSntErr" 
-                                valWidth="45" cntMargin="620,0,0,0" valBinding="True"
+                                valWidth="45" cntMargin="630,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDis" 
-                                valWidth="45" cntMargin="665,0,0,0" valBinding="True"
+                                valWidth="45" cntMargin="675,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
                         </Grid>
@@ -644,11 +637,11 @@
                         </Grid.RowDefinitions>
                         <cc:ccDataGrid x:Name="dtgDViewS" Grid.Row="0" 
                                 CanUserAddRows="False" CanUserResizeColumns="True"
-                                Width="760" Height="300"  IsReadOnly="True"
+                                Width="770" Height="300"  IsReadOnly="True"
                                 Style="{DynamicResource DataGridStyle}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                                    Header="PRODUCTO" Width="214" IsReadOnly="True"
+                                    Header="PRODUCTO" Width="224" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <DataGridTextColumn Header="A" Width="7"
                                     Binding="{Binding FlagAct}" IsReadOnly="True"
@@ -678,14 +671,14 @@
                             Grid.Row="1" Margin="0,0,0,0" 
                             cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagAct" 
-                            cntMargin="235,0,0,0" valBinding="True"
+                            cntMargin="245,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagActStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
-                            valWidth="80" cntMargin="650,0,0,0" valBinding="True"
+                            valWidth="80" cntMargin="660,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 
-                            cntMargin="731,0,0,0" valBinding="True"
+                            cntMargin="741,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagSntStyle}"/>                        
                     </Grid>
                 </ui:bcStackPanel>
