@@ -66,6 +66,13 @@
                     cntTabOrder="4"  valBinding="true" Key="Agente:"
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
                     Style="{DynamicResource sntAgentStyle}"/>
+                <cc:ccPopupExpander Grid.Row="2" x:Name="TempCarrier"  
+                    PopType="5" Height="50" Margin="10,0,0,5"     
+                    BarTitle="    I N G R E S O  T R A N S P O R T E" 
+                    InitEnabled="True"  
+                    CntMain="AppDRO.cnTempPIncomeDoc,AppDRO"     
+                    CntChild="AppDRO.cnTempPIncomeDet,AppDRO"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>

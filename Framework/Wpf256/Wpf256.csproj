@@ -179,8 +179,14 @@
     <Compile Include="UserControls\Common\ucPopCus.xaml.cs">
       <DependentUpon>ucPopCus.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Common\ucPopDoc.xaml.cs">
+      <DependentUpon>ucPopDoc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Common\ucPopTit.xaml.cs" />
     <Compile Include="UserControls\Docs\cnDetTemplate.cs" />
+    <Compile Include="UserControls\Docs\ucDocDoc.xaml.cs">
+      <DependentUpon>ucDocDoc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Docs\ucQueryTemp.xaml.cs">
       <DependentUpon>ucQueryTemp.xaml</DependentUpon>
     </Compile>
@@ -256,8 +262,8 @@
     <Compile Include="UserControls\Common\ucPopEnt.xaml.cs">
       <DependentUpon>ucPopEnt.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Docs\ucDocEntity.xaml.cs">
-      <DependentUpon>ucDocEntity.xaml</DependentUpon>
+    <Compile Include="UserControls\Docs\ucDocEnt.xaml.cs">
+      <DependentUpon>ucDocEnt.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Procs\cnBaseProc.cs" />
     <Compile Include="UserControls\Procs\cnProf.cs" />
@@ -625,9 +631,17 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="UserControls\Common\ucPopDoc.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="UserControls\Common\ucPopTit.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Docs\ucDocDoc.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\Docs\ucQueryTemp.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -929,7 +943,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Docs\ucDocEntity.xaml">
+    <Page Include="UserControls\Docs\ucDocEnt.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

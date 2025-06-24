@@ -205,6 +205,18 @@ namespace Wpf256.CustomControls
                     ucp4.BtnRightAlignment = BtnRightAlignment;
                     Children.Add(ucp4);
                     break;
+                case 5:
+                    ucPopDoc ucp5 = new ucPopDoc();
+                    ucp5.BarTitle = BarTitle;
+                    ucp5.BarTitleBackground = BarTitleBackground;
+                    ucp5.BarTitleForeground = BarTitleForeground;
+                    ucp5.CntMain = CntMain;
+                    ucp5.CntChild = CntChild;
+                    ucp5.ChildTop = ChildTop;
+                    ucp5.Param1 = Param1;
+                    ucp5.Param2 = Param2;
+                    Children.Add(ucp5);
+                    break;
             }
             bcPopupExpander bcp = new bcPopupExpander();
             bcp.Placement = PopPlacementMode;

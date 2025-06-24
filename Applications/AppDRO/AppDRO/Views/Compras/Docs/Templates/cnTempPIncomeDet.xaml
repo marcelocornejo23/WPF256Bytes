@@ -17,21 +17,15 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <dro:ccCboCarriersIng Grid.Row="2" x:Name="CarrierID" 
+        <dro:ccCboCarriersIng Grid.Row="1" x:Name="CarrierID" 
             Key="Transporte:" lblWidth="75" 
             valBinding="true" cntIsRequired="true"
             cboMaxItemsCollection="200"
             valWidth="185" cntMargin="0,0,0,0" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblSpinner Grid.Row="2" x:Name="Boxes" 
+        <cc:ccLblSpinner Grid.Row="1" x:Name="Boxes" 
             Key="Bultos:" cntMargin="270,0,5,0"
             valBinding="true" lblWidth="35" 
             valWidth="30" txtMaxLength="3"
@@ -39,38 +33,33 @@
             txtStringFormatDisabled="000;;###"
             cntIsRequired="true"                         
             Style="{DynamicResource LbvSpinnerStyle}"/>
-        <dro:ccCboIncomesCond Grid.Row="3" x:Name="CondVehID" 
+        <dro:ccCboIncomesCond Grid.Row="2" x:Name="CondVehID" 
             Key="Cond.Vehículo:" lblWidth="75" 
             valBinding="true" cntIsRequired="true"
             valWidth="90" cntMargin="0,5,0,0" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboIncomesCond Grid.Row="3" x:Name="CondEmbID" 
+        <dro:ccCboIncomesCond Grid.Row="2" x:Name="CondEmbID" 
             Key="Cond.Embalaje:" lblWidth="75" 
             valBinding="true" cntIsRequired="true"
             valWidth="90" cntMargin="190,5,5,0" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="Note" 
+        <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
             valBinding="True" lblWidth="75"
             valWidth="280" txtHeight="50" 
             cntMargin="0,0,5,0"           
             Style="{DynamicResource genNoteStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="5" x:Name="FechaDia" 
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="FechaDia" 
             Key="Fecha:" valBinding="True"
             cntTabOrder="1" cntIsRequired="True" 
             cntMargin="0,0,0,0" lblWidth="75"
             cntIsGridQuery="False" cntIsReadOnly="True"
             Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccCboHour Grid.Row="5" x:Name="FechaHor" 
+        <cc:ccCboHour Grid.Row="4" x:Name="FechaHor" 
             valBinding="true" cntMargin="155,0,0,0" 
             Style="{DynamicResource wpfHourStyle}"/>
-        <cc:ccCboMinute Grid.Row="5" x:Name="FechaMin" 
+        <cc:ccCboMinute Grid.Row="4" x:Name="FechaMin" 
             valBinding="true" cntMargin="205,0,0,0" 
             cboMaxItemsCollection="60"
             Style="{DynamicResource wpfHourStyle}"/>
-        <cc:ccLblTextBox Grid.Row="5" x:Name="CreUser" 
-            Key="Usuario:" lblWidth="0" valWidth="95" 
-            cntMargin="260,0,5,0" valBinding="True" 
-            cntIsEnabled="False"
-            Style="{DynamicResource LbvTextBoxStyle}"/>        
     </Grid>
 </ui:cnDetTemplate>

@@ -94,7 +94,7 @@ namespace Wpf256
                             }
                             else
                             {
-                                ucDocEntity ud = new ucDocEntity();
+                                ucDocEnt ud = new ucDocEnt();
                                 DockPanel stp = (DockPanel)ud.FindName("dkpContainer");
                                 if (stp != null) stp.Children.Add(uc);
                                 stc.Children.Add(ud);

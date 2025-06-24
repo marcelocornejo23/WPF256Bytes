@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace Wpf256
 {
-    public partial class ucDocEntity : cnPopup
+    public partial class ucDocDoc : cnPopup
     {
-        public ucDocEntity()
+        public ucDocDoc()
         {
             InitializeComponent();
             Loaded += OnLoaded;

@@ -91,6 +91,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    TempCarrier.UpdTemp(this.FormID, objDoc.IngID);
                     objDoc.ItemsList();
                 }
                 catch (Exception exCmd)

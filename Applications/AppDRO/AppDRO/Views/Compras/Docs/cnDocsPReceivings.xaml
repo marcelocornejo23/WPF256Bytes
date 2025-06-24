@@ -107,8 +107,8 @@
                             cntIsReadOnly="True"
                             valWidth="270" cntMargin="0,0,0,0" 
                             Style="{DynamicResource LbvComboBoxStyle}"/>
-                        <cc:ccPopupExpander Grid.Row="2" x:Name="Template"  
-                            IsEntity="False" Height="50" Margin="10,0,0,5"     
+                        <cc:ccPopupExpander Grid.Row="2" x:Name="TempCarrier"  
+                            PopType="5" Height="50" Margin="10,0,0,5"     
                             BarTitle="    I N G R E S O  T R A N S P O R T E" 
                             InitEnabled="True"  
                             CntMain="AppDRO.cnTempPIncomeDoc,AppDRO"     

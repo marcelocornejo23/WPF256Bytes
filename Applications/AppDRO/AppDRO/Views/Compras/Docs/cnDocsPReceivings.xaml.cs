@@ -135,6 +135,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    TempCarrier.UpdTemp(this.FormID, objDoc.IngID);
                     objDoc.ItemsList();
                     //oBrl.GetOrders(objDoc.Orders, objDoc.DocID, Wpf256.bcApplication._UserLog);
 

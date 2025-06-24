@@ -46,11 +46,14 @@ namespace Bdl256
                 if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true"
                     && !String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"]))
                 {
-                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"];
-                }
-                else
-                {
-                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLtesting"];
+                    if (System.Configuration.ConfigurationManager.AppSettings["apptesting"].ToLower() == "true")
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLtesting"];
+                    }
+                    else
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"];
+                    }
                 }
             }
             else
@@ -74,13 +77,17 @@ namespace Bdl256
                 || Environment.UserDomainName.ToUpper() == "WS02"
                 || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
             {
-                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true")
+                if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true"
+                    && !String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["SQLSRVconnvpn"]))
                 {
-                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVconnvpn"];
-                }
-                else
-                {
-                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVtesting"];
+                    if (System.Configuration.ConfigurationManager.AppSettings["apptesting"].ToLower() == "true")
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVtesting"];
+                    }
+                    else
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVconnvpn"];
+                    }
                 }
             }
             else
