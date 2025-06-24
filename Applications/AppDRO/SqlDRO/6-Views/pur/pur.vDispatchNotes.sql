@@ -3,7 +3,7 @@ As
 	Select a.docid,a.doctyp,a.doclet,a.docpto,a.docnum,a.SupplierID,
 		b.stockid,b.docdate,SupplierName=isnull(c.Name,''),
 		ProvCode=isnull(d.ProvCode,''),
-		CityName=isnull(d.name,''),	b.agentid,b.carrierid,
+		CityName=isnull(d.name,''),	b.agentid,b.ingid,
 		b.InvLet,b.InvPto,b.InvNum,
 		b.upduser,b.upddate,b.creuser,b.credate,
 		AgentName=isnull(e.name,''),
@@ -15,7 +15,8 @@ As
 		AgentCuit=isnull(e.cuit,''),
 		AgentGln=isnull(e.Gln,''),
 		AgentTypeName=isnull(e.ATypeName,''),
-		CarrierName=isnull(f.name,'')
+		CarrierID=isnull(f.CarrierID,0),Boxes=isnull(f.Boxes,0),
+		CarrierName=isnull(g.name,'')
 		From [pur].[DispatchNotes] a
 		Left Outer Join (Select docid,supplierid,remlet,rempto,remnum,row_number()
 		over (partition by supplierid,remlet,rempto,remnum Order by supplierid,remlet,rempto,remnum,credate,docid) as rn
@@ -26,7 +27,8 @@ As
 		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
 		Left Outer Join [gen].[vCities] d On c.CityID=d.CityID
 		Left Outer Join [snt].[vAgents] e On b.AgentID=e.AgentID
-		Left Outer Join [log].[Carriers] f On b.CarrierID=f.CarrierID
+		Left Outer Join [pur].[Incomes] f On b.IngID=f.DocID
+		Left Outer Join [log].[Carriers] g On f.CarrierID=g.CarrierID
 		Where w.rn=1
 GO
 

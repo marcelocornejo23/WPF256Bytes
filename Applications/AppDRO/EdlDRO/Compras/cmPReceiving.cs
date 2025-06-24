@@ -160,6 +160,12 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Transporte
+        private int _ingid;
+        public int IngID
+        {
+            get { return _ingid; }
+            set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
         private int _carrierid;
         public int CarrierID
         {
@@ -171,6 +177,12 @@ namespace EdlDRO.Compras
         {
             get { return _carriername; }
             set { _carriername = value; RaisePropertyChanged("CarrierName"); }
+        }
+        private int _boxes;
+        public int Boxes
+        {
+            get { return _boxes; }
+            set { _boxes = value; RaisePropertyChanged("Boxes"); }
         }
         #endregion
     }
@@ -535,7 +547,7 @@ namespace EdlDRO.Compras
     #region cmDocReceiving
     public class cmDocReceiving : cmReceiving
     {
-        public Compras.cmIncome Income = new Compras.cmIncome();
+        public Compras.cmIncome Income = new cmIncome();
         public cmDocReceiving()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
@@ -738,6 +750,7 @@ namespace EdlDRO.Compras
             if (Series != null) Series.Clear();
             if (Orders != null) Orders.Clear();
             if (IncomesControl != null) IncomesControl.Clear();
+            Income = new Compras.cmIncome();
         }
         #endregion
 

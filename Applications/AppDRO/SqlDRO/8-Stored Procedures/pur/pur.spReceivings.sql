@@ -137,18 +137,18 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[Receivings]
 				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,AgentID,CarrierID,EventTypeID,DocDate,
+					LaboratoryID,AgentID,IngID,EventTypeID,DocDate,
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,Priority,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,AgentID,CarrierID,EventTypeID,DocDate,
+					LaboratoryID,AgentID,IngID,EventTypeID,DocDate,
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,
 					Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID int,SupplierID int,
-						SuppPayID int,LaboratoryID int,AgentID int,CarrierID int,
+						SuppPayID int,LaboratoryID int,AgentID int,IngID int,
 						EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,
 						InvLet char(1),InvPto int,InvNum int,Note varchar(250),
@@ -197,10 +197,11 @@ Begin
 					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					LaboratoryID=x.LaboratoryID,AgentID=x.AgentID,
-					EventTypeID=x.EventTypeID,Priority=x.Priority,DocDate=x.DocDate,
+					EventTypeID=x.EventTypeID,Priority=x.Priority,
+					DocDate=x.DocDate,IngID=x.IngID,
 					RemLet=x.RemLet,RemPto=x.RemPto,RemNum=x.RemNum,
 					InvLet=x.InvLet,InvPto=x.InvPto,InvNum=x.InvNum,
-					CarrierID=x.CarrierID,StdID=x.StdID,Note=x.Note,
+					StdID=x.StdID,Note=x.Note,
 					StdCauseID=x.StdCauseID,StdNote=x.StdNote,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Receivings] a,
@@ -208,7 +209,7 @@ Begin
 					With (DocID int,StockID int,WarehID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,AgentID int,
-						CarrierID int,EventTypeID int,DocDate smalldatetime,Priority int,
+						IngID int,EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,
 						InvLet char(1),InvPto int,InvNum int,
 						Note varchar(250),StdID char(1),StdCauseID int,StdNote varchar(250))  x
@@ -227,6 +228,37 @@ Begin
 		Declare @ErrorID int,@RaisError bit=1
 		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [pur].[uspGetDocsReceivings] 
+	(
+		@Condition varchar(200),@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Sql varchar(1000),@Index int=0
+		Set @Index=CharIndex('productid',Lower(@Condition))
+		if @Index>0
+			Set @Condition=substring(@Condition,1,@Index-1)+
+				'DocID In (Select DocID From '+
+				'[pur].[vDopReceivings] Where '+
+				substring(@Condition,@Index,len(@Condition)-@Index+1)+')'
+		Set @Source='[pur].[vDocReceivings]'
+		Set @Sql='Select * From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -257,37 +289,6 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [pur].[uspGetDocsReceivings] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Sql varchar(1000),@Index int=0
-		Set @Index=CharIndex('productid',Lower(@Condition))
-		if @Index>0
-			Set @Condition=substring(@Condition,1,@Index-1)+
-				'DocID In (Select DocID From '+
-				'[pur].[vDopReceivings] Where '+
-				substring(@Condition,@Index,len(@Condition)-@Index+1)+')'
-		Set @Source='[pur].[vDocReceivings]'
-		Set @Sql='Select * From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

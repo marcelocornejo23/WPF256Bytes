@@ -70,6 +70,7 @@
         <cc:ccLblTextBox Grid.Row="5" x:Name="CreUser" 
             Key="Usuario:" lblWidth="0" valWidth="95" 
             cntMargin="260,0,5,0" valBinding="True" 
+            cntIsEnabled="False"
             Style="{DynamicResource LbvTextBoxStyle}"/>        
     </Grid>
 </ui:cnDetTemplate>

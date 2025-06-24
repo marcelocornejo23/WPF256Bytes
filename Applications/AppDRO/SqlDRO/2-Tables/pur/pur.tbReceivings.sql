@@ -49,7 +49,7 @@ CREATE TABLE [pur].[Receivings](
 	[SuppPayID] [pur].[SupplierID] NOT NULL,	
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(3),
-	[CarrierID] [log].[CarrierID] NOT NULL,
+	[IngID] [gen].[DocID] NOT NULL DEFAULT(0),
 	[AgentID] [snt].[AgentID] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL default(2),
 	[DocCauseID] [gen].[StdCauseID],

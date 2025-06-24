@@ -8,7 +8,7 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
              xmlns:dro="clr-namespace:AppDRO"
              mc:Ignorable="d" 
-             cntQueryOrder="CreFech Desc,CustomerName,TenderNum"
+             cntQueryOrder="DocDate,CarrierName"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm" 
         Background="{DynamicResource DocEntBackgroundBrush}">
@@ -27,9 +27,16 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
+            Key="Fecha:" lblWidth="40" 
+            cntTabOrder="1" cntIsRequired="True" 
+            valBinding="True" cntIsGridQuery="True"
+            Visibility="Collapsed" 
+            Style="{DynamicResource wpfDateHourMinStyle}"/>        
         <dro:ccCboCarriersIng Grid.Row="2" x:Name="CarrierID" 
             Key="Transporte:" lblWidth="60" 
-            valBinding="true" cntIsRequired="true"
+            valBinding="true" cntIsEnabled="False"
+            cntIsRequired="true" cntIsGridQuery="true" 
             cboMaxItemsCollection="200"
             valWidth="180" cntMargin="0,0,0,0" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -39,7 +46,7 @@
             valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" 
             txtStringFormatDisabled="000;;###"
-            cntIsRequired="true"                         
+            cntIsRequired="true" cntIsEnabled="False"                        
             Style="{DynamicResource LbvSpinnerStyle}"/>
         <ui:ccBtnToolBar x:Name="btnSearch"
             Grid.Row="2" Margin="342,0,0,0" 

@@ -39,10 +39,27 @@ namespace AppDRO
                     {
                         case "IC":
                             EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                            objDocIC.Income = objDat;
+                            SerachEnabled = objDocIC.IngID == 0 ? true : false;
+                            if (objDocIC.IngID != 0 && objDocIC.Income.DocID == 0)
+                                UpdTemplate(objDocIC.IngID);
+                            else
+                            {
+                                objDat = objDocIC.Income;
+                                DataContext = objDat;
+                            }
+                            break;
+                        case "PC":
+                            EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                            SerachEnabled = objDocRC.IngID == 0 ? true : false;
+                            if (objDocRC.IngID != 0 && objDocRC.Income.DocID == 0)
+                                UpdTemplate(objDocRC.IngID);
+                            else
+                            {
+                                objDat = objDocRC.Income;
+                                DataContext = objDat;
+                            }
                             break;
                     }
-                    DataContext = objDat;
                     SetSearch(SerachEnabled);
                     SetCtrEnabled(SerachEnabled);
                 }
@@ -64,16 +81,24 @@ namespace AppDRO
                         {
                             case "IC":
                                 EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                                objDocIC.Income = objDat;
+                                objDat = objDocIC.Income;
+                                objDat.SupplierID = objDocIC.SupplierID;
+                                objDat.AgentID = objDocIC.AgentID;
+                                break;
+                            case "RC":
+                                EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                                objDat = objDocRC.Income;
+                                objDat.SupplierID = objDocRC.SupplierID;
+                                objDat.AgentID = objDocRC.AgentID;
                                 break;
                         }
                         string Condition = "StdID=''";
                         if (objDat.SupplierID != 0) Condition += " and SupplierID=" + objDat.SupplierID.ToString();
-                        if (objDat.AgentID != 0) Condition += " and AgentID=" + objDat.AgentID.ToString();
+                        //if (objDat.AgentID != 0) Condition += " and AgentID=" + objDat.AgentID.ToString();
                         oBiz = new BrlDRO.Compras.brDocsIncomes();
                         Search(Condition);
                         //btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
-                        //SetCtrEnabled(btnSearch.IsEnabled);
+                        SetCtrEnabled(btnSearch.IsEnabled);
                     }
                 }
             }
@@ -87,19 +112,17 @@ namespace AppDRO
         #region SetSearch
         public override void SetSearch(bool Enabled)
         {
-            //if (Enabled)
-            //{
-            //    SetDataGrid();
-            //    btnSearch.Visibility = Visibility.Visible;
-            //    CustomerID.Visibility = Visibility.Visible;
-            //    x_CustomerID.Visibility = Visibility.Collapsed;
-            //}
-            //else
-            //{
-            //    btnSearch.Visibility = Visibility.Collapsed;
-            //    CustomerID.Visibility = Visibility.Collapsed;
-            //    x_CustomerID.Visibility = Visibility.Visible;
-            //}
+            if (Enabled)
+            {
+                SetDataGrid();
+                btnSearch.Visibility = Visibility.Visible;
+                CarrierID.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                btnSearch.Visibility = Visibility.Collapsed;
+                CarrierID.Visibility = Visibility.Collapsed;
+            }
         }
         #endregion
 
@@ -117,10 +140,16 @@ namespace AppDRO
                     case "IC":
                         EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
                         objDocIC.Income = objDat;
-                        //objDocIC.DesTyp = objDat.DocTyp;
-                        //objDocIC.DesID = objDat.DocID;
-                        //objDocIC.DecPrice = objDat.DecPrice;
-                        //objDocIC.StockID = objDat.StockID;
+                        objDocIC.IngID = objDat.DocID;
+                        objDocIC.CarrierID = objDat.CarrierID;
+                        objDocIC.Boxes = objDat.Boxes;  
+                        break;
+                    case "RC":
+                        EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                        objDocRC.Income = objDat;
+                        objDocRC.IngID = objDat.DocID;
+                        objDocRC.CarrierID = objDat.CarrierID;
+                        objDocRC.Boxes = objDat.Boxes;
                         break;
                 }
             }
@@ -148,7 +177,11 @@ namespace AppDRO
                         {
                             case "IC":
                                 EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                                objDocIC.Income = objDat; ;
+                                objDocIC.Income = objDat;
+                                break;
+                            case "RC":
+                                EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                                objDocRC.Income = objDat;
                                 break;
                         }
                         DataContext = objDat;

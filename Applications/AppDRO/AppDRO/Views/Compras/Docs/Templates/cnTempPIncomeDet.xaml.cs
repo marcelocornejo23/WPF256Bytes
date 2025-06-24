@@ -37,12 +37,16 @@ namespace AppDRO
                     {
                         case "IC":
                             EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                            objDocIC.Income = objDat;
+                            objDat = objDocIC.Income;
+                            break;
+                        case "RC":
+                            EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                            objDat = objDocRC.Income;
                             break;
                     }
                     DataContext = objDat;
-                    //CarrierID.UpdList(objDat.CarrierID);
-                    SetCtrEnabled(false);
+                    SetCtrEnabled(objDat.DocID != 0 ? false : true);
+                    
                 }
             }
         }

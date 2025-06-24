@@ -3,7 +3,7 @@ As
 	Select a.DocID,a.DocTyp,a.StockID,a.InvTypeID,a.FacTypeID,a.FacItemID,a.DocDate,
 		a.RemLet,a.RemPto,a.RemNum,a.InvLet,a.InvPto,a.InvNum,
 		a.Supplierid,a.SuppPayID,a.LaboratoryID,a.AgentID,
-		a.CarrierID,a.EventTypeID,a.Priority,
+		a.IngID,a.EventTypeID,a.Priority,
 		SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
@@ -17,7 +17,8 @@ As
 		AgentCuit=isnull(e.cuit,''),
 		AgentGln=isnull(e.Gln,''),
 		AgentTypeName=isnull(e.ATypeName,''),
-		CarrierName=isnull(f.name,''),
+		CarrierID=isnull(f.CarrierID,0),Boxes=isnull(f.Boxes,0),
+		CarrierName=isnull(g.name,''),
 		a.Note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
 		From [pur].[Receivings] a
@@ -25,7 +26,8 @@ As
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [alf].[Laboratories] d On a.LaboratoryID=d.LaboratoryID
 		Left Outer Join [snt].[vAgents] e On a.AgentID=e.AgentID
-		Left Outer Join [log].[Carriers] f On a.CarrierID=f.CarrierID
+		Left Outer Join [pur].[Incomes] f On a.IngID=f.DocID
+		Left Outer Join [log].[Carriers] g On f.CarrierID=g.CarrierID
 GO
 
 Create Or Alter View [pur].[vDocReceivings]

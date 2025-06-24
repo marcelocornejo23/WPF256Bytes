@@ -88,6 +88,8 @@ namespace AppDRO
                 objDoc.InvTypeID = 0;
                 objDoc.LaboratoryID = 0;
                 objDoc.AgentID = 0;
+                objDoc.IngID = 0;
+                objDoc.Income = new EdlDRO.Compras.cmIncome();
             }
             SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
             bool SelFirstItem = true;   //fuerza que se elija el primer item
