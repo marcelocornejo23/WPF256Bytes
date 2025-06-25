@@ -187,6 +187,7 @@
     <Compile Include="UserControls\Docs\ucDocDoc.xaml.cs">
       <DependentUpon>ucDocDoc.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Docs\ucDocTem.cs" />
     <Compile Include="UserControls\Docs\ucQueryTemp.xaml.cs">
       <DependentUpon>ucQueryTemp.xaml</DependentUpon>
     </Compile>

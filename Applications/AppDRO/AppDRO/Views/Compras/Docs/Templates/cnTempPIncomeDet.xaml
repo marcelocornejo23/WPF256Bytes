@@ -1,4 +1,4 @@
-﻿<ui:cnDetTemplate x:Class="AppDRO.cnTempPIncomeDet"
+﻿<ui:ucDocTem x:Class="AppDRO.cnTempPIncomeDet"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -62,4 +62,4 @@
             cboMaxItemsCollection="60"
             Style="{DynamicResource wpfHourStyle}"/>
     </Grid>
-</ui:cnDetTemplate>
+</ui:ucDocTem>

@@ -88,8 +88,6 @@ namespace AppDRO
                 objDoc.InvTypeID = 0;
                 objDoc.LaboratoryID = 0;
                 objDoc.AgentID = 0;
-                objDoc.IngID = 0;
-                objDoc.Income = new EdlDRO.Compras.cmIncome();
             }
             SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
             bool SelFirstItem = true;   //fuerza que se elija el primer item
@@ -98,6 +96,13 @@ namespace AppDRO
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem, SelFirstItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
             AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+            //if (objDoc.SupplierID == 0) 
+            //{
+            //    objDoc.IngID = 0;
+            //    objDoc.CarrierID = 0;
+            //    objDoc.Boxes = 0; 
+            //    objDoc.Income = new EdlDRO.Compras.cmIncome();
+            //}
         }
         #endregion
 
@@ -135,7 +140,6 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    TempCarrier.UpdTemp(this.FormID, objDoc.IngID);
                     objDoc.ItemsList();
                     //oBrl.GetOrders(objDoc.Orders, objDoc.DocID, Wpf256.bcApplication._UserLog);
 

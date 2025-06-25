@@ -134,7 +134,6 @@ namespace AppDRO
                 objDat = (EdlDRO.Compras.cmIncome)_oEntCollection[ItemIndex];
                 DataContext = objDat;
                 CarrierID.UpdList(objDat.CarrierID);
-
                 switch (objDoc.DocTyp)
                 {
                     case "IC":
@@ -142,7 +141,7 @@ namespace AppDRO
                         objDocIC.Income = objDat;
                         objDocIC.IngID = objDat.DocID;
                         objDocIC.CarrierID = objDat.CarrierID;
-                        objDocIC.Boxes = objDat.Boxes;  
+                        objDocIC.Boxes = objDat.Boxes;
                         break;
                     case "RC":
                         EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;

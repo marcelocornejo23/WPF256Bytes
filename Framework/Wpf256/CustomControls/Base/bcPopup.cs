@@ -207,6 +207,7 @@ namespace Wpf256.CustomControls
                     break;
                 case 5:
                     ucPopDoc ucp5 = new ucPopDoc();
+                    ucp5.IsEntity = IsEntity;
                     ucp5.BarTitle = BarTitle;
                     ucp5.BarTitleBackground = BarTitleBackground;
                     ucp5.BarTitleForeground = BarTitleForeground;

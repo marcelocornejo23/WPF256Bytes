@@ -110,7 +110,7 @@
                         <cc:ccPopupExpander Grid.Row="2" x:Name="TempCarrier"  
                             PopType="5" Height="50" Margin="10,0,0,5"     
                             BarTitle="    I N G R E S O  T R A N S P O R T E" 
-                            InitEnabled="True"  
+                            InitEnabled="True" IsEntity="True"
                             CntMain="AppDRO.cnTempPIncomeDoc,AppDRO"     
                             CntChild="AppDRO.cnTempPIncomeDet,AppDRO"           
                             HorizontalAlignment="Left" VerticalAlignment="Top"/>

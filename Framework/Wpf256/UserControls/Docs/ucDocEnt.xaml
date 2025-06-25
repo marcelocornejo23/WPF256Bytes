@@ -35,7 +35,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="10px"/>            
+            <RowDefinition Height="10px"/>
         </Grid.RowDefinitions>
         <DockPanel Grid.Row="0" Name="dkpContainer" VerticalAlignment="Top"/>
         <DockPanel Grid.Row="1" Name="dkpButtons" VerticalAlignment="Top" HorizontalAlignment="Left">
