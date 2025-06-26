@@ -288,3 +288,97 @@ Begin
 End
 Return @Flag
 GO
+
+
+Create Or Alter Procedure [pur].[uspAddDocpIncomes]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20),@RetVal Varchar(100) output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @DocID int
+			Insert Into [pur].[Incomes]
+				(DocDate,SupplierID,AgentID,CarrierID,Boxes,
+					CondVehID,CondEmbID,Note,CreUser)
+				Select DocDate,SupplierID,AgentID,CarrierID,Boxes,
+					CondVehID,CondEmbID,Note,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (SupplierID int,AgentID int,CarrierID int,
+					Boxes int,CondVehID int,CondEmbID int,
+					Note varchar(250),DocDate datetime)		
+			Set @DocID=(Select Scope_Identity())								
+			Set @RetVal=Convert(char(12),@DocID)
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+Create Or Alter Procedure [pur].[uspUpdDocpIncomes]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int,@DocID int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int))
+			Update [pur].[Incomes]
+				Set SupplierID=x.SupplierID,AgentID=x.AgentID,CarrierID=x.CarrierID,
+					Boxes=x.Boxes,CondVehID=x.CondVehID,CondEmbID=x.CondEmbID,
+					StdID=x.StdID,Note=x.Note,DocDate=x.DocDate,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [pur].[Incomes] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,SupplierID int,AgentID int,CarrierID int,
+					Boxes int,CondVehID int,CondEmbID int,DocDate datetime,
+					Note varchar(250),StdID char(1))  x
+				Where a.DocID=x.DocID	
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

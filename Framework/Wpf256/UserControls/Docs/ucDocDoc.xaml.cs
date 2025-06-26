@@ -141,7 +141,7 @@ namespace Wpf256
 
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            foreach (ucDocDet uc in ControlsHelper.FindLogicalChildren<ucDocDet>(this))
+            foreach (ucDocTem uc in ControlsHelper.FindLogicalChildren<ucDocTem>(this))
             {
                 if (uc.ValidSave())
                 {

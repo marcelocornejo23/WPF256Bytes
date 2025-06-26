@@ -148,11 +148,12 @@ namespace DalDRO.Compras
         #endregion
     }
 
-    public class daDocIncomes : Bdl256.bdDocEnt
+    public class daDocIncomes : Bdl256.bdDocDoc
     {
         public daDocIncomes()
         {
             spGetData = "[pur].[uspGetDocsIncomes]";
+            spAddData = "[pur].[uspAddDocpIncomes]";
             spUpdData = "[pur].[uspUpdDocpIncomes]";
         }
     }

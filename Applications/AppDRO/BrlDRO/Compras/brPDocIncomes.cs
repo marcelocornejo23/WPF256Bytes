@@ -156,7 +156,7 @@ namespace BrlDRO.Compras
         #endregion
     }
 
-    public class brDocIncomes : Brl256.brDocEnt
+    public class brDocIncomes : Brl256.brDocDoc
     {
         public brDocIncomes()
         {

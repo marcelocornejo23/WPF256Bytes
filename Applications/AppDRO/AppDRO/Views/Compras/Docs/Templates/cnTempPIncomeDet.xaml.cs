@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256;
 
 namespace AppDRO
 {
@@ -53,6 +54,41 @@ namespace AppDRO
                 oBiz = new BrlDRO.Compras.brDocIncomes();
             }
             catch { }
+        }
+        #endregion
+
+        #region UpdTemplate 
+        public override void UpdTemplate(Edl256.cmDocs oEntity)
+        {
+            try
+            {
+                objDat=(EdlDRO.Compras.cmIncome)oEntity;
+                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+                if (ucp != null)
+                {
+                    Edl256.cmDocs objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        switch (objDoc.DocTyp)
+                        {
+                            case "IC":
+                                EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
+                                objDocIC.Income.CarrierID=objDat.CarrierID;
+                                objDocIC.Income.Boxes = objDat.Boxes;
+                                break;
+                            case "RC":
+                                EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                                objDocRC.Income.CarrierID = objDat.CarrierID;
+                                objDocRC.Income.Boxes = objDat.Boxes;
+                                break;
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
     }

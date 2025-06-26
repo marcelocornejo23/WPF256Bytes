@@ -7,17 +7,27 @@ using System.Windows.Controls;
 
 namespace Wpf256
 {
-    public class ucDocTem: UserControl
+    public class ucDocTem : UserControl
     {
-        public Edl256.cmBaseINPC oEntity;
-        public Brl256.brDocEnt oBiz;
+        public Edl256.cmDocs oEntity;
+        public Brl256.brDocDoc oBiz;
 
         #region Save
         public void Save()
         {
             try
             {
-                oBiz.UpdData(oEntity, Wpf256.bcApplication._UserLog);
+                if (oEntity.DocID == 0)
+                {
+                    string RetVal = "";
+                    RetVal = oBiz.AddData(oEntity, Wpf256.bcApplication._UserLog);
+                    oEntity.DocID = Edl256.Helper.ConvertToInt32(RetVal);
+                }
+                else
+                {
+                    oBiz.UpdData(oEntity, Wpf256.bcApplication._UserLog);
+                }
+                UpdTemplate(oEntity);
             }
             catch (Exception exCmd)
             {
@@ -62,5 +72,7 @@ namespace Wpf256
             return string.IsNullOrEmpty(MsgEmpty + MsgError);
         }
         #endregion
+
+        public virtual void UpdTemplate(Edl256.cmDocs oEntity) { }
     }
 }

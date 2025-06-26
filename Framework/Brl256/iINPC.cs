@@ -268,4 +268,60 @@ namespace Brl256
         }
         #endregion
     }
+
+    interface iDocDoc
+    {
+        #region Methods
+        Edl256.cmBaseINPC GetData(string Id, string UserLog);
+        string AddData(Edl256.cmBaseINPC oEntity, string UserLog);
+        int UpdData(Edl256.cmBaseINPC oEntity, string UserLog);
+        #endregion
+    }
+
+    public class brDocDoc : iDocDoc
+    {
+        public Bdl256.bdDocDoc _oDal;
+
+        #region GetData
+        public virtual Edl256.cmBaseINPC GetData(string Id, string UserLog) { return null; }
+        #endregion
+
+        #region AddData
+        public virtual string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            string RetVal = "";
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                RetVal = _oDal.AddData(XmlPath, XmlEntity, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region UpdData
+        public virtual int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
+                string XmlPath = oEntity.GetType().Name;
+                Flag = _oDal.UpdData(XmlPath, XmlEntity, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
+    }
 }
