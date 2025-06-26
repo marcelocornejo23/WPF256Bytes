@@ -73,13 +73,15 @@ namespace AppDRO
                         {
                             case "IC":
                                 EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                                objDocIC.Income.CarrierID=objDat.CarrierID;
-                                objDocIC.Income.Boxes = objDat.Boxes;
+                                objDocIC.IngID = objDat.DocID;
+                                objDocIC.CarrierID=objDat.CarrierID;
+                                objDocIC.Boxes = objDat.Boxes;
                                 break;
                             case "RC":
                                 EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                                objDocRC.Income.CarrierID = objDat.CarrierID;
-                                objDocRC.Income.Boxes = objDat.Boxes;
+                                objDocRC.IngID = objDat.DocID;
+                                objDocRC.CarrierID = objDat.CarrierID;
+                                objDocRC.Boxes = objDat.Boxes;
                                 break;
                         }
                     }
