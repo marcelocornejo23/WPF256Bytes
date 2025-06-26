@@ -28,41 +28,12 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            bool SerachEnabled = false;
+            bool SerachEnabled = true;
             ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                objDoc = (Edl256.cmDocs)ucp.DataContext;
-                if (objDoc != null)
-                {
-                    switch (objDoc.DocTyp)
-                    {
-                        case "IC":
-                            EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                            SerachEnabled = objDocIC.IngID == 0 ? true : false;
-                            if (objDocIC.IngID != 0 && objDocIC.Income.DocID == 0)
-                                UpdTemplate(objDocIC.IngID);
-                            else
-                            {
-                                objDat = objDocIC.Income;
-                                DataContext = objDat;
-                            }
-                            break;
-                        case "PC":
-                            EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                            SerachEnabled = objDocRC.IngID == 0 ? true : false;
-                            if (objDocRC.IngID != 0 && objDocRC.Income.DocID == 0)
-                                UpdTemplate(objDocRC.IngID);
-                            else
-                            {
-                                objDat = objDocRC.Income;
-                                DataContext = objDat;
-                            }
-                            break;
-                    }
-                    SetSearch(SerachEnabled);
-                    SetCtrEnabled(SerachEnabled);
-                }
+                SetSearch(SerachEnabled);
+                SetCtrEnabled(SerachEnabled);
             }
         }
         #endregion
@@ -74,6 +45,8 @@ namespace AppDRO
             {
                 if (ucp != null)
                 {
+                    int SupplierID = 0;
+                    int AgentID = 0;
                     objDoc = (Edl256.cmDocs)ucp.DataContext;
                     if (objDoc != null)
                     {
@@ -81,20 +54,20 @@ namespace AppDRO
                         {
                             case "IC":
                                 EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                                objDat = objDocIC.Income;
-                                objDat.SupplierID = objDocIC.SupplierID;
-                                objDat.AgentID = objDocIC.AgentID;
+                                //objDat = objDocIC.Income;
+                                SupplierID = objDocIC.SupplierID;
+                                AgentID = objDocIC.AgentID;
                                 break;
                             case "RC":
                                 EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                                objDat = objDocRC.Income;
-                                objDat.SupplierID = objDocRC.SupplierID;
-                                objDat.AgentID = objDocRC.AgentID;
+                                //objDat = objDocRC.Income;
+                                //objDat.SupplierID = objDocRC.SupplierID;
+                                //objDat.AgentID = objDocRC.AgentID;
                                 break;
                         }
                         string Condition = "StdID=''";
-                        if (objDat.SupplierID != 0) Condition += " and SupplierID=" + objDat.SupplierID.ToString();
-                        //if (objDat.AgentID != 0) Condition += " and AgentID=" + objDat.AgentID.ToString();
+                        if (SupplierID != 0) Condition += " and SupplierID=" + SupplierID.ToString();
+                        //if (AgentID != 0) Condition += " and AgentID=" + AgentID.ToString();
                         oBiz = new BrlDRO.Compras.brDocsIncomes();
                         Search(Condition);
                         //btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
@@ -115,13 +88,6 @@ namespace AppDRO
             if (Enabled)
             {
                 SetDataGrid();
-                btnSearch.Visibility = Visibility.Visible;
-                CarrierID.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                btnSearch.Visibility = Visibility.Collapsed;
-                CarrierID.Visibility = Visibility.Collapsed;
             }
         }
         #endregion
@@ -131,9 +97,8 @@ namespace AppDRO
         {
             if (ucp != null)
             {
+
                 objDat = (EdlDRO.Compras.cmIncome)_oEntCollection[ItemIndex];
-                DataContext = objDat;
-                CarrierID.UpdList(objDat.CarrierID);
                 switch (objDoc.DocTyp)
                 {
                     case "IC":
@@ -151,6 +116,7 @@ namespace AppDRO
                         objDocRC.Boxes = objDat.Boxes;
                         break;
                 }
+                CarrierID.UpdList(objDat.CarrierID);
             }
         }
         #endregion
@@ -166,7 +132,7 @@ namespace AppDRO
                     if (objDoc != null)
                     {
                         objDat = new EdlDRO.Compras.cmIncome();
-                        oBiz = new BrlDRO.Ventas.brDocsTenders();
+                        oBiz = new BrlDRO.Compras.brDocsIncomes();
                         string Condition = "DocID=" + DocID.ToString();
                         List<Edl256.cmBaseINPC> oCollection = new List<Edl256.cmBaseINPC>();
                         int ItemCount = oBiz.GetData(oCollection, Condition, bcApplication._UserLog);
@@ -183,7 +149,7 @@ namespace AppDRO
                                 objDocRC.Income = objDat;
                                 break;
                         }
-                        DataContext = objDat;
+                        //DataContext = objDat;
                     }
                 }
             }

@@ -53,6 +53,6 @@
             VerticalAlignment="Top"
             ToolTip="Buscar" IconName="iconSearch"
             Click="btnSearch_Click"
-            Style="{DynamicResource btnToolBarStyle}"/>        
+            Style="{DynamicResource btnToolBarStyle}"/>
     </Grid>
 </ui:cnDocTemplate>
