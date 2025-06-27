@@ -381,3 +381,38 @@ Begin
 End
 Return @Flag
 GO
+
+Create Or Alter Procedure [pur].[uspRepIncomes]
+(
+	@Report tinyint=0,
+	@SupplierID int,@CarrierID int,
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocID,a.DocTyp,a.StdID,
+			a.DocDate,a.FechaDia,a.FechaHor,a.FechaMin,
+			a.Supplierid,a.AgentID,a.CarrierID,
+			a.SupplierName,a.AgentName,a.CarrierName,
+			a.Boxes,a.CondVehName,a.CondEmbName,b.IngID,
+			b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum
+			From [pur].[vIncomes] a
+			Left Outer Join [pur].[vIncomesDetail] b On a.DocID=b.DocID
+			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and (@SupplierID=0 or a.SupplierID=@SupplierID)
+				and (@CarrierID=0 or a.CarrierID=@CarrierID)
+				and (@Report=0 
+					or (@Report=1 and a.StdID='')
+					or (@Report=2 and a.StdID='R'))
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+

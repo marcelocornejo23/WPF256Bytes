@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlDRO.Estadisticas;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -356,6 +357,69 @@ namespace EdlDRO.Compras
             if (Detail != null) Detail.Clear();
         }
         #endregion
+    }
+    #endregion
+
+    #region rfPIncomes
+    public class rfPIncomes : Edl256.cmReps
+    {
+        #region Fields
+        private int _supplierid;
+        private int _carrierid;
+        #endregion
+
+        #region Properties
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set
+            {
+                _supplierid = value;
+                RaisePropertyChanged("SupplierID");
+                IsParamsChanged = true;
+            }
+        }
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set
+            {
+                _carrierid = value;
+                RaisePropertyChanged("CarrierID");
+                IsParamsChanged = true;
+            }
+        }
+        #endregion
+     }
+    #endregion
+
+    #region rpIncomes
+    public class rpIncomes : cmProduct
+    {
+        public int DocID { get; set; }
+        public string DocTyp { get; set; }
+        public DateTime DocDate { get; set; }
+        public DateTime FechaDia { get; set; }
+        public int FechaHor { get; set; }
+        public int FechaMin { get; set; }
+        public string StdID { get; set; }
+        public int SupplierID { get; set; }
+        public string SupplierName { get; set; }
+        public int AgentID { get; set; }
+        public string AgentName { get; set; }
+        public int CarrierID { get; set; }
+        public string CarrierName { get; set; }
+        public int Boxes { get; set; }
+        public string CondVehName { get; set; }
+        public string CondEmbName { get; set; }
+        public int IngID { get; set; }
+        public string RemLet { get; set; }
+        public int RemPto { get; set; }
+        public int RemNum { get; set; }
+        public string InvLet { get; set; }
+        public int InvPto { get; set; }
+        public int InvNum { get; set; }
+
     }
     #endregion
 }

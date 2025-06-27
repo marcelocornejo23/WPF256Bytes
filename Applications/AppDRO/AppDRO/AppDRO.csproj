@@ -194,6 +194,11 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Compras\dsRepCompras.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRepCompras.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Deudores\dsComFactura.cs">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </Compile>
@@ -564,6 +569,9 @@
     </Compile>
     <Compile Include="Views\Compras\Docs\cnDocsRReceivings.xaml.cs">
       <DependentUpon>cnDocsRReceivings.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Compras\Docs\cnRepsPIncomes.xaml.cs">
+      <DependentUpon>cnRepsPIncomes.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\Templates\cnEntSupplierDoc.xaml.cs">
       <DependentUpon>cnEntSupplierDoc.xaml</DependentUpon>
@@ -1393,6 +1401,10 @@
     <Page Include="Views\Compras\Docs\cnDocsRReceivings.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Docs\cnRepsPIncomes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Compras\Docs\Templates\cnEntSupplierDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -2533,6 +2545,17 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpStockControl.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="Reports\Compras\dsRepCompras.xsc">
+      <DependentUpon>dsRepCompras.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Compras\dsRepCompras.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRepCompras.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Compras\dsRepCompras.xss">
+      <DependentUpon>dsRepCompras.xsd</DependentUpon>
+    </None>
     <None Include="Reports\Ventas\dsComRemito.xsc">
       <DependentUpon>dsComRemito.xsd</DependentUpon>
     </None>

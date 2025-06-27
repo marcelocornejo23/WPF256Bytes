@@ -231,4 +231,56 @@ namespace BrlDRO.Compras
         }
         #endregion
     }
+
+    public class brRepIncomes
+    {
+
+        #region RepData
+        public List<EdlDRO.Compras.rpIncomes> RepData(int Report,
+            int SupplierID, int CarrierID,
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlDRO.Compras.rpIncomes> oCollection = new List<EdlDRO.Compras.rpIncomes>();
+            try
+            {
+                DalDRO.Compras.daRepIncomes oDal = new DalDRO.Compras.daRepIncomes();
+                DataTable dt = oDal.RepData(Report, SupplierID, CarrierID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Compras.rpIncomes oEntity = new EdlDRO.Compras.rpIncomes();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.FechaDia = Bdl256.fnHelper.ConvertToDateTime(dr["FechaDia"]);
+                    oEntity.FechaHor = Bdl256.fnHelper.ConvertToInt32(dr["FechaHor"]);
+                    oEntity.FechaMin = Bdl256.fnHelper.ConvertToInt32(dr["FechaMin"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
+                    oEntity.CondVehName = dr["CondVehName"].ToString().Trim();
+                    oEntity.CondEmbName = dr["CondEmbName"].ToString().Trim();
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.RemLet = dr["RemLet"].ToString().Trim();
+                    oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);
+                    oEntity.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]);
+                    oEntity.InvLet = dr["InvLet"].ToString().Trim();
+                    oEntity.InvPto = Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]);
+                    oEntity.InvNum = Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+    }
 }
