@@ -152,6 +152,15 @@ namespace AppDRO
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
+                BrlDRO.Compras.brDocIncomes oBiz = new BrlDRO.Compras.brDocIncomes();
+                try
+                {
+                    objDoc.Income = (EdlDRO.Compras.cmIncome)oBiz.GetData(objDoc.IngID.ToString(), Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         //public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)

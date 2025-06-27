@@ -38,6 +38,7 @@ namespace AppDRO
             _oBrl = new BrlDRO.Compras.brDocsIncomes();
             InitializeComponent();
             objDoc = (EdlDRO.Compras.cmDocIncome)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters
@@ -63,6 +64,24 @@ namespace AppDRO
                 objDoc.AgentID = 0;
             }
             AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+        }
+        #endregion
+
+        #region ItemDetail
+        public override void ItemDetailShow()
+        {
+            if (objDoc.DocID != 0)
+            {
+                BrlDRO.Compras.brDocsIncomes oBrl = new BrlDRO.Compras.brDocsIncomes();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
         }
         #endregion
 
@@ -92,6 +111,10 @@ namespace AppDRO
                     RetVal = "El Comprobante no se encuentra Pendiente";
                     break;
             }
+            if(objDoc.Detail.Count>0)
+            {
+                RetVal = "*ESTE COMPROBANTE TIENE INGRESOS ASOCIADOS";
+            }
             return RetVal;
         }
         #endregion
@@ -104,6 +127,10 @@ namespace AppDRO
             if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
             if (obj.StdID == "X" || obj.StdID == "F")
                 return "El Comprobante no se encuentra Pendiente";
+            if (objDoc.Detail.Count > 0)
+            {
+                RetVal = "ESTE COMPROBANTE TIENE INGRESOS ASOCIADOS";
+            }
             return RetVal;
         }
         #endregion

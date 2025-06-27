@@ -34,7 +34,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.IngID,
+		Select a.DocID,a.IngID,a.IngStd,a.CreDate,
 			a.RemLet,a.RemPto,a.RemNum,a.InvLet,a.InvPto,a.InvNum
 			From [pur].[vIncomesDetail] a
 			Where a.DocID=@DocID 
@@ -72,10 +72,10 @@ Begin
 					and y.IngID=z.IngID
 				Where DocID=@DocID and z.IngID is null
 			Insert Into [pur].[IncomesDetail]
-				(DocID,IngID)
-				Select @DocID,x.IngID
+				(DocID,IngID,IngStd)
+				Select @DocID,x.IngID,x.IngStd
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (IngID int) x
+					With (IngID int,IngStd bit) x
 					Left Outer Join [pur].[IncomesDetail] y On @DocID=y.DocID
 						and x.IngID=y.IngID
 					Where y.IngID is null
@@ -124,7 +124,7 @@ Begin
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
-			Exec [pur].[uspUpdDocsIncomesDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			--Exec [pur].[uspUpdDocsIncomesDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -173,7 +173,7 @@ Begin
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
-			Exec [pur].[uspUpdDocsIncomesDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			--Exec [pur].[uspUpdDocsIncomesDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -334,7 +334,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [pur].[uspUpdDocpIncomes]
 (

@@ -103,26 +103,29 @@ namespace BrlDRO
             {
                 string Condition = "AgentID=" + Id;
                 DataTable dt = _oDal.GetData(Condition, UserLog);
-                DataRow dr = dt.Rows[0];
-                if (dr != null)
+                if (dt.Rows.Count > 0)
                 {
-                    oEntity.AgentID = Convert.ToInt32(dr["AgentID"].ToString());
-                    oEntity.Name = dr["AgentName"].ToString().Trim();
-                    oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
-                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
-                    oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
-                    oEntity.AddressNumber = dr["AddressNumber"].ToString().Trim();
-                    oEntity.AddressFloor = Bdl256.fnHelper.ConvertToInt32(dr["AddressFloor"]);
-                    oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
-                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
-                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.IvaID = Convert.ToInt32(dr["IvaID"].ToString());
-                    oEntity.Gln = dr["Gln"].ToString().Trim();
-                    oEntity.GlnActive = Bdl256.fnHelper.ConvertToBool(dr["GlnActive"]);
-                    oEntity.ATypeID = Convert.ToInt32(dr["ATypeID"].ToString());
+                    DataRow dr = dt.Rows[0];
+                    if (dr != null)
+                    {
+                        oEntity.AgentID = Convert.ToInt32(dr["AgentID"].ToString());
+                        oEntity.Name = dr["AgentName"].ToString().Trim();
+                        oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
+                        oEntity.CityName = dr["CityName"].ToString().Trim();
+                        oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                        oEntity.CityPostalCode = dr["CityPostalCode"].ToString().Trim();
+                        oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                        oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
+                        oEntity.AddressNumber = dr["AddressNumber"].ToString().Trim();
+                        oEntity.AddressFloor = Bdl256.fnHelper.ConvertToInt32(dr["AddressFloor"]);
+                        oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
+                        oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                        oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                        oEntity.IvaID = Convert.ToInt32(dr["IvaID"].ToString());
+                        oEntity.Gln = dr["Gln"].ToString().Trim();
+                        oEntity.GlnActive = Bdl256.fnHelper.ConvertToBool(dr["GlnActive"]);
+                        oEntity.ATypeID = Convert.ToInt32(dr["ATypeID"].ToString());
+                    }
                 }
             }
             catch (Exception ex)

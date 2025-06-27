@@ -236,6 +236,10 @@ namespace Wpf256
                 {
                     ctrl.IsEnabled = ctrlsEnabled;
                 }
+                foreach (Wpf256.ccBtnToolBar ctrl in ControlsHelper.FindLogicalChildren<Wpf256.ccBtnToolBar>(this))
+                {
+                    ctrl.IsEnabled = ctrlsEnabled;
+                }
             }
             catch { }
         }

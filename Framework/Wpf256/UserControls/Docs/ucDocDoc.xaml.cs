@@ -117,7 +117,20 @@ namespace Wpf256
         #region Buttons
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            btnEdit.IsEnabled = true;
+            bool Enabled = false;
+            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                Wpf256.cnChildForm cnChild = (Wpf256.cnChildForm)ucp.ucParent;
+                if (cnChild != null)
+                {
+                    if (cnChild.FormAction == Wpf256.Forms.Action.Insert || cnChild.FormAction == Wpf256.Forms.Action.Update)
+                    {
+                        Enabled = true;
+                    }
+                }
+            }
+            btnEdit.IsEnabled = Enabled;
             btnCancel.IsEnabled = false;
             btnSave.IsEnabled = false;
             SetCtrEnabled(Wpf256.Forms.Action.Init, false);
@@ -125,10 +138,22 @@ namespace Wpf256
 
         private void btnEdit_Click(object sender, RoutedEventArgs e)
         {
-            btnEdit.IsEnabled = false;
-            btnCancel.IsEnabled = true;
-            btnSave.IsEnabled = true;
-            SetCtrEnabled(Wpf256.Forms.Action.Update, true);
+            string RetVal = "";
+            foreach (ucDocTem uc in ControlsHelper.FindLogicalChildren<ucDocTem>(this))
+            {
+                RetVal = uc.ValidEdit();
+                if (!string.IsNullOrEmpty(RetVal))
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(RetVal);
+                }
+                else
+                {
+                    btnEdit.IsEnabled = false;
+                    btnCancel.IsEnabled = true;
+                    btnSave.IsEnabled = true;
+                    SetCtrEnabled(Wpf256.Forms.Action.Update, true);
+                }
+            }
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)

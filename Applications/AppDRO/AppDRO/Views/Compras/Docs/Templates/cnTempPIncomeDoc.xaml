@@ -1,4 +1,4 @@
-﻿<ui:cnDocTemplate x:Class="AppDRO.cnTempPIncomeDoc"
+﻿<ui:cnDocTem x:Class="AppDRO.cnTempPIncomeDoc"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -47,10 +47,12 @@
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Boxes" 
             Key="Bultos:" lblWidth="35"
-            cntMargin="245,0,0,0"
+            valBinding="true" cntIsEnabled="False"
+            cntIsGridQuery="True"
+            cntMargin="245,0,0,0" 
             valWidth="35" txtMaxLength="3"
             txtStringFormatEnabled="###" 
-            txtStringFormatDisabled="000;;###"     
+            txtStringFormatDisabled="###;;###"     
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="2" x:Name="IngStd" 
             Key="Pend:" lblWidth="0"
@@ -64,4 +66,4 @@
             Click="btnSearch_Click"
             Style="{DynamicResource btnToolBarStyle}"/>
     </Grid>
-</ui:cnDocTemplate>
+</ui:cnDocTem>

@@ -16,7 +16,7 @@ using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnTempPIncomeDoc : Wpf256.cnDocTemplate
+    public partial class cnTempPIncomeDoc : Wpf256.cnDocTem
     {
         private EdlDRO.Compras.cmIncome objDat;
         public cnTempPIncomeDoc()
@@ -28,43 +28,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //bool SerachEnabled = true;
-            //ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
-            //if (ucp != null)
-            //{
-            //    SetSearch(SerachEnabled);
-            //    SetCtrEnabled(SerachEnabled);
-            //}
-            bool SerachEnabled = false;
-            ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
-            if (ucp != null)
-            {
-                objDoc = (Edl256.cmDocs)ucp.DataContext;
-                if (objDoc != null)
-                {
-                    switch (objDoc.DocTyp)
-                    {
-                        case "IC":
-                            EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                            SerachEnabled = objDocIC.IngID == 0 ? true : false;
-                            if (objDocIC.IngID != 0 && objDocIC.Income.DocID == 0)
-                                UpdTemplate(objDocIC.IngID);
-                            else
-                                objDat = objDocIC.Income;
-                            break;
-                        case "RC":
-                            EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                            SerachEnabled = objDocRC.IngID == 0 ? true : false;
-                            if (objDocRC.IngID != 0 && objDocRC.Income.DocID == 0)
-                                UpdTemplate(objDocRC.IngID);
-                            else
-                                objDat = objDocRC.Income;
-                            break;
-                    }
-                    SetSearch(SerachEnabled);
-                    SetCtrEnabled(SerachEnabled);
-                }
-            }
+            OnLoaded();
         }
         #endregion
 
@@ -93,12 +57,18 @@ namespace AppDRO
                                 AgentID = objDocRC.AgentID;
                                 break;
                         }
+                    }
+                    if (SupplierID == 0 || AgentID==0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL PROVEEDOR Y EL AGENTE SANITARIO");
+                    }
+                    else
+                    {
                         string Condition = "StdID=''";
-                        if (SupplierID != 0) Condition += " and SupplierID=" + SupplierID.ToString();
+                        Condition += " and SupplierID=" + SupplierID.ToString();
                         //if (AgentID != 0) Condition += " and AgentID=" + AgentID.ToString();
                         oBiz = new BrlDRO.Compras.brDocsIncomes();
                         Search(Condition);
-                        //btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
                         SetCtrEnabled(btnSearch.IsEnabled);
                     }
                 }
@@ -106,16 +76,6 @@ namespace AppDRO
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
-        }
-        #endregion
-
-        #region SetSearch
-        public override void SetSearch(bool Enabled)
-        {
-            if (Enabled)
-            {
-                SetDataGrid();
             }
         }
         #endregion
@@ -128,34 +88,6 @@ namespace AppDRO
 
                 objDat = (EdlDRO.Compras.cmIncome)_oEntCollection[ItemIndex];
                 UpdData();
-            }
-        }
-        #endregion
-
-        #region UpdTemplate 
-        public override void UpdTemplate(int DocID)
-        {
-            try
-            {
-                if (ucp != null)
-                {
-                    objDoc = (Edl256.cmDocs)ucp.DataContext;
-                    if (objDoc != null)
-                    {
-                        objDat = new EdlDRO.Compras.cmIncome();
-                        oBiz = new BrlDRO.Compras.brDocsIncomes();
-                        string Condition = "DocID=" + DocID.ToString();
-                        List<Edl256.cmBaseINPC> oCollection = new List<Edl256.cmBaseINPC>();
-                        int ItemCount = oBiz.GetData(oCollection, Condition, bcApplication._UserLog);
-                        if (ItemCount > 0)
-                            objDat = (EdlDRO.Compras.cmIncome)oCollection[0];
-                        UpdData();
-                    }
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion

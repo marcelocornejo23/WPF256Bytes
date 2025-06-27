@@ -66,6 +66,13 @@ namespace Wpf256
         }
         #endregion
 
+        #region ValidEdit
+        public string ValidEdit()
+        {
+            return ValidEditTemplate();
+        }
+        #endregion
+
         #region ValidSave
         public bool ValidSave()
         {
@@ -103,6 +110,7 @@ namespace Wpf256
         }
         #endregion
 
+        public virtual string ValidEditTemplate() { return ""; }
         public virtual void SetTemplate(Edl256.cmDocs objDoc, Wpf256.ucPopup ucp) { }
         public virtual void UpdTemplate(Edl256.cmDocs oEntity) { }
     }

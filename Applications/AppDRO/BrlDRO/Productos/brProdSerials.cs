@@ -182,40 +182,43 @@ namespace BrlDRO
             {
                 string Condition = "SerialID=" + Id;
                 DataTable dt = _oDal.GetData(Condition, UserLog);
-                DataRow dr = dt.Rows[0];
-                if (dr != null)
+                if (dt.Rows.Count > 0)
                 {
-                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
-                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
-                    oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
-                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
-                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
-                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
-                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
-                    oEntity.Detail = dr["Detail"].ToString().Trim();
-                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
-                    oEntity.BatchName = dr["BatchName"].ToString().Trim();
-                    oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
-                    oEntity.VtoDate = Bdl256.fnHelper.ConvertToDD_MM_YY(dr["VtoDate"]);
-                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
-                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
-                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
-                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
-                    oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
-                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
-                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
-                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
-                    oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
-                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
-                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
-                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
-                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
-                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
-                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    DataRow dr = dt.Rows[0];
+                    if (dr != null)
+                    {
+                        oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                        oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                        oEntity.Doc = dr["Doc"].ToString().Trim();
+                        oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
+                        oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                        oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
+                        oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                        oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                        oEntity.Detail = dr["Detail"].ToString().Trim();
+                        oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                        oEntity.BatchName = dr["BatchName"].ToString().Trim();
+                        oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
+                        oEntity.VtoDate = Bdl256.fnHelper.ConvertToDD_MM_YY(dr["VtoDate"]);
+                        oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                        oEntity.StockName = dr["StockName"].ToString().Trim();
+                        oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                        oEntity.WarehName = dr["WarehName"].ToString().Trim();
+                        oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                        oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                        oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                        oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                        oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                        oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                        oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                        oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                        oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                        oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                        oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                        oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                        oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                        oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    }
                 }
             }
             catch (Exception ex)

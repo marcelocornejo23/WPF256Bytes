@@ -67,10 +67,13 @@ namespace SntDRO
             {
                 daBaseHelper oDal = new daBaseHelper();
                 DataTable dt = oDal.GetParameters();
-                DataRow dr = dt.Rows[0];
-                oEntity.SNTDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["SNTDateIni"]);
-                oEntity.SNTPassword = dr["SNTPassword"].ToString().Trim();
-                oEntity.SNTMaxTransmits = Bdl256.fnHelper.ConvertToInt32(dr["SNTMaxTransmits"]);
+                if (dt.Rows.Count > 0)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oEntity.SNTDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["SNTDateIni"]);
+                    oEntity.SNTPassword = dr["SNTPassword"].ToString().Trim();
+                    oEntity.SNTMaxTransmits = Bdl256.fnHelper.ConvertToInt32(dr["SNTMaxTransmits"]);
+                }
             }
             catch (Exception ex)
             {

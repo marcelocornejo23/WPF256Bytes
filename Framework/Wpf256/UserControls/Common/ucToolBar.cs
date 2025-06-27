@@ -113,7 +113,7 @@ namespace Wpf256
                 bcChildWindow ucParentChildWindow = ControlsHelper.FindParentChildWindow(ucParentToolBar);
                 if (ucParentChildWindow != null)
                 {
-                    
+
                     if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) || (!cnChild.cntAllowBtnSave) ||
                         (ucParentChildWindow._oPermission.IsEnabledI == false & ucParentChildWindow._oPermission.IsEnabledU == false))
                         btnVisibilitySave = Visibility.Collapsed;
@@ -173,7 +173,7 @@ namespace Wpf256
                     }
                 }
             }
-            if (btnVisibilitySave == Visibility.Collapsed & btnVisibilitySpecProc01 == Visibility.Collapsed) 
+            if (btnVisibilitySave == Visibility.Collapsed & btnVisibilitySpecProc01 == Visibility.Collapsed)
             {
                 btnVisibilityUndo = Visibility.Collapsed;
                 btnVisibilityCancel = Visibility.Collapsed;
@@ -412,7 +412,7 @@ namespace Wpf256
                         bool PrinterAfterUpdate = false;
                         if (oPar != null) PrinterAfterUpdate = oPar.PrintAfterUpdate;
                         bool enabled = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Init
-                            || FormAction == Wpf256.Forms.Action.Query 
+                            || FormAction == Wpf256.Forms.Action.Query
                             || (FormAction == Wpf256.Forms.Action.Update & PrinterAfterUpdate)) & _ItemCount > 0);
                         btnEnabled = FormAction == Wpf256.Forms.Action.Insert ? false : enabled;
                         if (!cnChild.cntPrinterInForm)
@@ -511,6 +511,7 @@ namespace Wpf256
         {
             bool Flag = false;
             string Msg = "";
+            bool IsValid = true;
             if (cnChild != null)
             {
                 switch (tbBtnName)
@@ -599,9 +600,21 @@ namespace Wpf256
                         string ValidEdit = cnChild.ValidEdit();
                         if (ValidEdit != "")
                         {
-                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE EDITARSE", ValidEdit);
+                            if (ValidEdit.Substring(0, 1) == "*")
+                            {
+                                ValidEdit = ValidEdit.Substring(1, ValidEdit.Length - 1);
+                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA EDITAR ESTE REGISTRO", ValidEdit) == MessageBoxResult.No)
+                                {
+                                    IsValid = false;
+                                }
+                            }
+                            else
+                            {
+                                IsValid = false;
+                                Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE EDITARSE", ValidEdit);
+                            }
                         }
-                        else
+                        if (IsValid)
                         {
                             cnChild.FormAction = Wpf256.Forms.Action.Update;
                             cnChild.GetParameters();
@@ -621,14 +634,13 @@ namespace Wpf256
                         }
                         break;
                     case "tbDelete":
-                        bool IsValid = true;
                         string ValidDel = cnChild.ValidDelete();
                         if (ValidDel != "")
                         {
                             if (ValidDel.Substring(0, 1) == "*")
                             {
                                 ValidDel = ValidDel.Substring(1, ValidDel.Length - 1);
-                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE REGISTRO",ValidDel) == MessageBoxResult.No)
+                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE REGISTRO", ValidDel) == MessageBoxResult.No)
                                 {
                                     IsValid = false;
                                 }
@@ -647,7 +659,7 @@ namespace Wpf256
                                 IsValid = false;
                             }
                         }
-                        if(IsValid)
+                        if (IsValid)
                         {
                             Flag = cnChild.ItemDelete(_ItemIndex);
                             if (Flag)

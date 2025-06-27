@@ -50,6 +50,10 @@ namespace Wpf256
                     ctrEn++;
                     Wpf256.ControlsHelper.SetCtrEnabled(FormAction, ctrlsEnabled, ctrl, ctrEn);
                 }
+                foreach (Wpf256.ccBtnToolBar ctrl in ControlsHelper.FindLogicalChildren<Wpf256.ccBtnToolBar>(this))
+                {
+                    ctrl.IsEnabled = ctrlsEnabled;
+                }
             }
             catch (Exception ex)
             {

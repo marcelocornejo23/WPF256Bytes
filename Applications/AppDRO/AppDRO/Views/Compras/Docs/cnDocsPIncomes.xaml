@@ -11,7 +11,8 @@
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc,DocID Desc" 
              cntAllowBtnState="True" 
-             cntAllowBtnAudit="True"           
+             cntAllowBtnAudit="True"    
+             cntAllowBtnDuplicate="False"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -135,6 +136,36 @@
                 </Grid>
             </Grid>
         </Grid>
+        <cc:bcDataGrid x:Name="dtgDetail" Grid.Row="1" 
+            Margin="10,5,10,0" Width="382" Height="80" 
+            CanUserAddRows="False" IsReadOnly="True"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding IngID, StringFormat='{}{0:00000000;;#}'}"
+                    Header="INGRESO" Width="70" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding RemLet}" 
+                    Header="R" Width="20" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding RemPto, StringFormat='{}{0:0000;;#}'}"
+                    Header="PTO" Width="40" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding RemNum, StringFormat='{}{0:00000000;;#}'}"
+                    Header="REMITO" Width="70" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding InvLet}" 
+                    Header="R" Width="20" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding InvPto, StringFormat='{}{0:0000;;#}'}"
+                    Header="PTO" Width="40" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding InvNum, StringFormat='{}{0:00000000;;#}'}"
+                    Header="FACTURA" Width="70" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridCheckBoxColumn Header="PEN" Width="30" 
+                    Binding="{Binding IngStd, UpdateSourceTrigger=PropertyChanged}"/>
+            </DataGrid.Columns>
+        </cc:bcDataGrid>
     </Grid>
 </ui:cnDocs>
  

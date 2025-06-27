@@ -117,7 +117,20 @@ namespace Wpf256
         #region Buttons
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            btnEdit.IsEnabled = true;
+            bool Enabled = false;
+            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                Wpf256.cnChildForm cnChild = (Wpf256.cnChildForm)ucp.ucParent;
+                if (cnChild != null)
+                {
+                    if (cnChild.FormAction == Wpf256.Forms.Action.Insert || cnChild.FormAction == Wpf256.Forms.Action.Update)
+                    {
+                        Enabled = true;
+                    }
+                }
+            }
+            btnEdit.IsEnabled = Enabled;
             btnCancel.IsEnabled = false;
             btnSave.IsEnabled = false;
             SetCtrEnabled(Wpf256.Forms.Action.Init, false);

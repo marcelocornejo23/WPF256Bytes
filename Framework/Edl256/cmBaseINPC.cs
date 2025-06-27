@@ -308,12 +308,12 @@ namespace Edl256
         private int _docid;
         private int _docnum;
         private string _doctyp;
-        private string _note;
+        private string _note = "";
         private string _creuser;
         private DateTime _credate;
         private string _upduser;
         private DateTime _upddate;
-        private string _stdid;
+        private string _stdid = "";
         private int _stdcauseid;
         private string _stdnote;
         private int _stdwflowid;

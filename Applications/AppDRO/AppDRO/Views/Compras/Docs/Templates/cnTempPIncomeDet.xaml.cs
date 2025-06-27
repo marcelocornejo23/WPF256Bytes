@@ -25,6 +25,62 @@ namespace AppDRO
             InitializeComponent();
         }
 
+        #region ValidEditTemplate
+        public override string ValidEditTemplate()
+        {
+            string RetVal = "";
+            try
+            {
+                objDat = (EdlDRO.Compras.cmIncome)oEntity;
+                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+                if (ucp != null)
+                {
+                    int SupplierID = 0;
+                    int AgentID = 0;
+                    Edl256.cmDocs objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        switch (objDoc.DocTyp)
+                        {
+                            case "IC":
+                                EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
+                                SupplierID = objDocIC.SupplierID;
+                                AgentID = objDocIC.AgentID;
+                                break;
+                            case "RC":
+                                EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                                SupplierID = objDocRC.SupplierID;
+                                AgentID = objDocRC.AgentID;
+                                break;
+                        }
+                    }
+                    if (SupplierID == 0 || AgentID == 0)
+                    {
+                        RetVal = "DEBE INGRESAR EL PROVEEDOR Y EL AGENTE SANITARIO";
+                    }
+                    else
+                    {
+                        if (objDat.DocID == 0)
+                        {
+                            objDat.FechaDia = DateTime.Now;
+                            objDat.FechaHor = Convert.ToInt32(DateTime.Now.Hour);
+                            objDat.FechaMin = Convert.ToInt32(DateTime.Now.Minute);
+                            objDat.CondVehID = 1;
+                            objDat.CondEmbID = 1;
+                        }
+                        objDat.SupplierID = SupplierID;
+                        objDat.AgentID = AgentID;
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region SetTemplate
         public override void SetTemplate(cmDocs objDoc, Wpf256.ucPopup ucp)
         {
