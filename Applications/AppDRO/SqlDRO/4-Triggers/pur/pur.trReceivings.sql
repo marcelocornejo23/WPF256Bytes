@@ -10,6 +10,58 @@ Begin
 					and i.RemLet=r.DocLet and i.RemPto=r.DocPto and i.RemNum=r.DocNum
 				Where i.RemNum>0 and i.StdID<>'A' and r.DocID is null
 				Group By i.SupplierID,i.RemLet,i.RemPto,i.RemNum
+		Insert Into [pur].[IncomesDetail]
+			(DocID,IngID,IngStd)
+			Select DocID=i.IngID,IngID=i.DocID,i.IngStd
+				From Inserted i
+				Left Outer Join [pur].[IncomesDetail] b On b.DocID=i.IngID
+					and b.IngID=i.DocID
+				Where i.IngID>0 and b.DocID is null
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [pur].[fuReceivings] On [pur].[Receivings] For Update As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete a From [pur].[IncomesDetail] a
+			Left Outer Join Deleted d
+			On a.DocID=d.IngID and a.IngID=d.DocID
+			Where a.DocID=d.IngID
+				and a.IngID=d.DocID
+		Insert Into [pur].[IncomesDetail]
+			(DocID,IngID,IngStd)
+			Select DocID=i.IngID,IngID=i.DocID,i.IngStd
+				From Inserted i
+				Left Outer Join [pur].[IncomesDetail] b On b.DocID=i.IngID
+					and b.IngID=i.DocID
+				Where i.IngID>0 and b.DocID is null
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [pur].[fdReceivings] On [pur].[Receivings] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete a From [pur].[IncomesDetail] a
+			Left Outer Join Deleted d
+			On a.DocID=d.IngID and a.IngID=d.DocID
+			Where a.DocID=d.IngID
+				and a.IngID=d.DocID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

@@ -346,6 +346,7 @@
     <None Include="2-Tables\pur\pur.tbIncomesCond.sql" />
     <None Include="6-Views\pur\pur.vIncomes.sql" />
     <None Include="8-Stored Procedures\pur\pur.spIncomes.sql" />
+    <None Include="4-Triggers\pur\pur.trIncomes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

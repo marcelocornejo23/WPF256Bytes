@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace Wpf256
@@ -11,6 +12,35 @@ namespace Wpf256
     {
         public Edl256.cmDocs oEntity;
         public Brl256.brDocDoc oBiz;
+
+        public ucDocTem()
+        {
+            Loaded += OnLoaded;
+        }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+                if (ucp != null)
+                {
+                    Edl256.cmDocs objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        SetTemplate(objDoc, ucp);
+                        cnPopup cnp = Wpf256.ControlsHelper.FindParentcnPopup(this);
+                        if (cnp != null)
+                        {
+                            cnp.DataContext = DataContext;
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+        #endregion
 
         #region Save
         public void Save()
@@ -73,6 +103,7 @@ namespace Wpf256
         }
         #endregion
 
+        public virtual void SetTemplate(Edl256.cmDocs objDoc, Wpf256.ucPopup ucp) { }
         public virtual void UpdTemplate(Edl256.cmDocs oEntity) { }
     }
 }

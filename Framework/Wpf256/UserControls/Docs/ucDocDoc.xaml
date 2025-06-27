@@ -64,6 +64,5 @@
                 Style="{DynamicResource LbrRegTempStyle}"/>
         </DockPanel>
         <DockPanel Grid.Row="5" Background="Black"/>
-        
     </Grid>
 </ui:cnPopup>

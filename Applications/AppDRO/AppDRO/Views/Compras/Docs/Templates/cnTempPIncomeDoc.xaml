@@ -27,6 +27,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="IngID" 
+            Key="Ingreso Transporte:" 
+            lblWidth="0" valWidth="0"
+            valBinding="True" cntIsRequired="True" 
+            Style="{DynamicResource genDocIDStyle}"/>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
             Key="Fecha:" lblWidth="40" 
             cntTabOrder="1" cntIsRequired="True" 
@@ -36,18 +41,22 @@
         <dro:ccCboCarriersIng Grid.Row="2" x:Name="CarrierID" 
             Key="Transporte:" lblWidth="60" 
             valBinding="true" cntIsEnabled="False"
-            cntIsRequired="true" cntIsGridQuery="true" 
+            cntIsGridQuery="true" 
             cboMaxItemsCollection="200"
-            valWidth="180" cntMargin="0,0,0,0" 
+            valWidth="175" cntMargin="0,0,0,0" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblSpinner Grid.Row="2" x:Name="Boxes" 
-            Key="Bultos:" cntMargin="250,0,0,0"
-            valBinding="true" lblWidth="35" 
-            valWidth="30" txtMaxLength="3"
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Boxes" 
+            Key="Bultos:" lblWidth="35"
+            cntMargin="245,0,0,0"
+            valWidth="35" txtMaxLength="3"
             txtStringFormatEnabled="###" 
-            txtStringFormatDisabled="000;;###"
-            cntIsRequired="true" cntIsEnabled="False"                        
-            Style="{DynamicResource LbvSpinnerStyle}"/>
+            txtStringFormatDisabled="000;;###"     
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="IngStd" 
+            Key="Pend:" lblWidth="0"
+            cntMargin="320,0,0,0"
+            valBinding="True" cntTipNote="PENDIENTE"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <ui:ccBtnToolBar x:Name="btnSearch"
             Grid.Row="2" Margin="342,0,0,0" 
             VerticalAlignment="Top"

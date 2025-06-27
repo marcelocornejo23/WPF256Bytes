@@ -28,12 +28,42 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            bool SerachEnabled = true;
+            //bool SerachEnabled = true;
+            //ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            //if (ucp != null)
+            //{
+            //    SetSearch(SerachEnabled);
+            //    SetCtrEnabled(SerachEnabled);
+            //}
+            bool SerachEnabled = false;
             ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                SetSearch(SerachEnabled);
-                SetCtrEnabled(SerachEnabled);
+                objDoc = (Edl256.cmDocs)ucp.DataContext;
+                if (objDoc != null)
+                {
+                    switch (objDoc.DocTyp)
+                    {
+                        case "IC":
+                            EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
+                            SerachEnabled = objDocIC.IngID == 0 ? true : false;
+                            if (objDocIC.IngID != 0 && objDocIC.Income.DocID == 0)
+                                UpdTemplate(objDocIC.IngID);
+                            else
+                                objDat = objDocIC.Income;
+                            break;
+                        case "RC":
+                            EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                            SerachEnabled = objDocRC.IngID == 0 ? true : false;
+                            if (objDocRC.IngID != 0 && objDocRC.Income.DocID == 0)
+                                UpdTemplate(objDocRC.IngID);
+                            else
+                                objDat = objDocRC.Income;
+                            break;
+                    }
+                    SetSearch(SerachEnabled);
+                    SetCtrEnabled(SerachEnabled);
+                }
             }
         }
         #endregion
@@ -54,15 +84,13 @@ namespace AppDRO
                         {
                             case "IC":
                                 EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                                //objDat = objDocIC.Income;
                                 SupplierID = objDocIC.SupplierID;
                                 AgentID = objDocIC.AgentID;
                                 break;
                             case "RC":
                                 EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                                //objDat = objDocRC.Income;
-                                //objDat.SupplierID = objDocRC.SupplierID;
-                                //objDat.AgentID = objDocRC.AgentID;
+                                SupplierID = objDocRC.SupplierID;
+                                AgentID = objDocRC.AgentID;
                                 break;
                         }
                         string Condition = "StdID=''";
@@ -99,29 +127,12 @@ namespace AppDRO
             {
 
                 objDat = (EdlDRO.Compras.cmIncome)_oEntCollection[ItemIndex];
-                switch (objDoc.DocTyp)
-                {
-                    case "IC":
-                        EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                        objDocIC.Income = objDat;
-                        objDocIC.IngID = objDat.DocID;
-                        objDocIC.CarrierID = objDat.CarrierID;
-                        objDocIC.Boxes = objDat.Boxes;
-                        break;
-                    case "RC":
-                        EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                        objDocRC.Income = objDat;
-                        objDocRC.IngID = objDat.DocID;
-                        objDocRC.CarrierID = objDat.CarrierID;
-                        objDocRC.Boxes = objDat.Boxes;
-                        break;
-                }
-                CarrierID.UpdList(objDat.CarrierID);
+                UpdData();
             }
         }
         #endregion
 
-        #region UpdTemplate verrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr
+        #region UpdTemplate 
         public override void UpdTemplate(int DocID)
         {
             try
@@ -138,18 +149,7 @@ namespace AppDRO
                         int ItemCount = oBiz.GetData(oCollection, Condition, bcApplication._UserLog);
                         if (ItemCount > 0)
                             objDat = (EdlDRO.Compras.cmIncome)oCollection[0];
-                        switch (objDoc.DocTyp)
-                        {
-                            case "IC":
-                                EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                                objDocIC.Income = objDat;
-                                break;
-                            case "RC":
-                                EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                                objDocRC.Income = objDat;
-                                break;
-                        }
-                        //DataContext = objDat;
+                        UpdData();
                     }
                 }
             }
@@ -157,6 +157,30 @@ namespace AppDRO
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
+        }
+        #endregion
+
+        #region UpdData
+        private void UpdData()
+        {
+            switch (objDoc.DocTyp)
+            {
+                case "IC":
+                    EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
+                    objDocIC.Income = objDat;
+                    objDocIC.IngID = objDat.DocID;
+                    objDocIC.CarrierID = objDat.CarrierID;
+                    objDocIC.Boxes = objDat.Boxes;
+                    break;
+                case "RC":
+                    EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                    objDocRC.Income = objDat;
+                    objDocRC.IngID = objDat.DocID;
+                    objDocRC.CarrierID = objDat.CarrierID;
+                    objDocRC.Boxes = objDat.Boxes;
+                    break;
+            }
+            CarrierID.UpdList(objDat.CarrierID);
         }
         #endregion
     }

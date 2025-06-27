@@ -60,6 +60,8 @@ GO
 CREATE TABLE [pur].[IncomesDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[IngID] [gen].[DocID] NOT NULL,
+	[IngStd] [bit] NOT NULL,
+	[CreDate] [dbo].[CreDate],
  CONSTRAINT [PK_pur.IncomesDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [IngID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

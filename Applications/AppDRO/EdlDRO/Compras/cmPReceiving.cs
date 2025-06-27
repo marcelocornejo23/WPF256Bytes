@@ -25,6 +25,8 @@ namespace EdlDRO.Compras
         {
             DocTyp = "IC";
         }
+
+        #region Fields
         private int _eventtypeid;
         private DateTime _docdate;
         private int _supppayid;
@@ -36,7 +38,9 @@ namespace EdlDRO.Compras
         private int _invpto;
         private int _invnum;
         private int _ordid;
+        #endregion
 
+        #region Properties
         public int EventTypeID
         {
             get { return _eventtypeid; }
@@ -92,6 +96,7 @@ namespace EdlDRO.Compras
             get { return _ordid; }
             set { _ordid = value; RaisePropertyChanged("OrdID"); }
         }
+        #endregion
 
         #region Agente
         private int _agentid;
@@ -165,6 +170,13 @@ namespace EdlDRO.Compras
         {
             get { return _ingid; }
             set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        private bool _ingstd;
+        public bool IngStd
+        {
+            get { return _ingstd; }
+            set { _ingstd = value; RaisePropertyChanged("IngStd"); }
         }
         private int _carrierid;
         public int CarrierID

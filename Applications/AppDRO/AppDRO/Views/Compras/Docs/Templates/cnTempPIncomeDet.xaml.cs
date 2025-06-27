@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Edl256;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,38 +23,25 @@ namespace AppDRO
         public cnTempPIncomeDet()
         {
             InitializeComponent();
-            Loaded += OnLoaded;
         }
 
-        #region OnLoaded
-        private void OnLoaded(object sender, RoutedEventArgs e)
+        #region SetTemplate
+        public override void SetTemplate(cmDocs objDoc, Wpf256.ucPopup ucp)
         {
-            try
+            switch (objDoc.DocTyp)
             {
-                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
-                if (ucp != null)
-                {
-                    Edl256.cmDocs objDoc = (Edl256.cmDocs)ucp.DataContext;
-                    if (objDoc != null)
-                    {
-                        switch (objDoc.DocTyp)
-                        {
-                            case "IC":
-                                EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
-                                objDat = objDocIC.Income;
-                                break;
-                            case "RC":
-                                EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
-                                objDat = objDocRC.Income;
-                                break;
-                        }
-                        DataContext = objDat;
-                    }
-                }
-                oEntity = (EdlDRO.Compras.cmIncome)DataContext;
-                oBiz = new BrlDRO.Compras.brDocIncomes();
+                case "IC":
+                    EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
+                    objDat = objDocIC.Income;
+                    break;
+                case "RC":
+                    EdlDRO.Compras.cmDocDispatchNote objDocRC = (EdlDRO.Compras.cmDocDispatchNote)ucp.DataContext;
+                    objDat = objDocRC.Income;
+                    break;
             }
-            catch { }
+            DataContext = objDat;
+            oEntity = (EdlDRO.Compras.cmIncome)DataContext;
+            oBiz = new BrlDRO.Compras.brDocIncomes();
         }
         #endregion
 
@@ -62,7 +50,7 @@ namespace AppDRO
         {
             try
             {
-                objDat=(EdlDRO.Compras.cmIncome)oEntity;
+                objDat = (EdlDRO.Compras.cmIncome)oEntity;
                 Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
                 if (ucp != null)
                 {
@@ -74,7 +62,7 @@ namespace AppDRO
                             case "IC":
                                 EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
                                 objDocIC.IngID = objDat.DocID;
-                                objDocIC.CarrierID=objDat.CarrierID;
+                                objDocIC.CarrierID = objDat.CarrierID;
                                 objDocIC.Boxes = objDat.Boxes;
                                 break;
                             case "RC":

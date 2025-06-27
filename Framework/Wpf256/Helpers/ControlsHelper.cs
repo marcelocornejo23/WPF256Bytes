@@ -290,6 +290,19 @@ namespace Wpf256
         }
         #endregion
 
+        #region FindParentcnPopup
+        public static cnPopup FindParentcnPopup(DependencyObject child)
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            if (parent == null) return null;
+            cnPopup parentControl = parent as cnPopup;
+            if (parentControl != null)
+                return parentControl;
+            else
+                return FindParentcnPopup(parent);
+        }
+        #endregion
+
         #region FindParent
         public static T FindParent<T>(DependencyObject child) where T : DependencyObject
         {

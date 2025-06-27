@@ -247,6 +247,8 @@ namespace EdlDRO.Compras
     {
         #region Fields
         private int _ingid;
+        private bool _ingstd;
+        private DateTime _credate;
         private string _remlet;
         private int _rempto;
         private int _remnum;
@@ -260,6 +262,16 @@ namespace EdlDRO.Compras
         {
             get { return _ingid; }
             set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
+        public bool IngStd
+        {
+            get { return _ingstd; }
+            set { _ingstd = value; RaisePropertyChanged("IngStd"); }
+        }
+        public DateTime CreDate
+        {
+            get { return _credate; }
+            set { _credate = value; RaisePropertyChanged("CreDate"); }
         }
         public string RemLet
         {

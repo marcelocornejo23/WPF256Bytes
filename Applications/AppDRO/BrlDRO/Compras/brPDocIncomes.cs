@@ -90,6 +90,8 @@ namespace BrlDRO.Compras
                     EdlDRO.Compras.dgIncomeDetail oEntity = new EdlDRO.Compras.dgIncomeDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
+                    oEntity.IngStd = Bdl256.fnHelper.ConvertToBool(dr["IngStd"]);
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.RemLet = dr["RemLet"].ToString().Trim();
                     oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);
                     oEntity.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]);
@@ -98,7 +100,7 @@ namespace BrlDRO.Compras
                     oEntity.InvNum = Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.Item));
+                oCollection.AddRange(oEntities.OrderBy(x => x.CreDate));
             }
             catch (Exception ex)
             {

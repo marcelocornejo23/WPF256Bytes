@@ -50,6 +50,7 @@ CREATE TABLE [pur].[Receivings](
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(3),
 	[IngID] [gen].[DocID] NOT NULL DEFAULT(0),
+	[IngStd] [bit] NOT NULL DEFAULT(0),
 	[AgentID] [snt].[AgentID] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL default(2),
 	[DocCauseID] [gen].[StdCauseID],

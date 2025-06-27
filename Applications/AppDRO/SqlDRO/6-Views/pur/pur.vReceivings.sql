@@ -3,7 +3,7 @@ As
 	Select a.DocID,a.DocTyp,a.StockID,a.InvTypeID,a.FacTypeID,a.FacItemID,a.DocDate,
 		a.RemLet,a.RemPto,a.RemNum,a.InvLet,a.InvPto,a.InvNum,
 		a.Supplierid,a.SuppPayID,a.LaboratoryID,a.AgentID,
-		a.IngID,a.EventTypeID,a.Priority,
+		a.IngID,a.IngStd,a.EventTypeID,a.Priority,
 		SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),

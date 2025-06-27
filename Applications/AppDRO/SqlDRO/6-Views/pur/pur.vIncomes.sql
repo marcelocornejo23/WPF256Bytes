@@ -54,7 +54,7 @@ GO
 
 Create Or Alter View [pur].[vIncomesDetail]
 As
-	Select a.DocID,a.IngID,
+	Select a.DocID,a.IngID,a.IngStd,a.CreDate,
 		RemLet=isnull(b.RemLet,''),RemPto=isnull(b.RemPto,0),RemNum=isnull(b.RemNum,0),
 		InvLet=isnull(b.InvLet,''),InvPto=isnull(b.InvPto,0),InvNum=isnull(b.InvNum,0)
 		From [pur].[IncomesDetail] a

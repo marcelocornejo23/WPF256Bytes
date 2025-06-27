@@ -116,8 +116,6 @@ End
 Return @Flag
 GO
 
-
-
 Create Or Alter Procedure [pur].[uspAddDocsReceivings]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -137,18 +135,20 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[Receivings]
 				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,AgentID,IngID,EventTypeID,DocDate,
+					LaboratoryID,AgentID,EventTypeID,DocDate,IngID,IngStd,
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,Priority,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,AgentID,IngID,EventTypeID,DocDate,
+					LaboratoryID,AgentID,EventTypeID,DocDate,
+					isnull(IngID,0),isnull(IngStd,0),
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,
 					Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID int,SupplierID int,
-						SuppPayID int,LaboratoryID int,AgentID int,IngID int,
+						SuppPayID int,LaboratoryID int,AgentID int,
+						IngID int,IngStd bit,
 						EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,
 						InvLet char(1),InvPto int,InvNum int,Note varchar(250),
@@ -198,7 +198,8 @@ Begin
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					LaboratoryID=x.LaboratoryID,AgentID=x.AgentID,
 					EventTypeID=x.EventTypeID,Priority=x.Priority,
-					DocDate=x.DocDate,IngID=x.IngID,
+					DocDate=x.DocDate,
+					IngID=isnull(x.IngID,0),IngStd=isnull(x.IngStd,0),
 					RemLet=x.RemLet,RemPto=x.RemPto,RemNum=x.RemNum,
 					InvLet=x.InvLet,InvPto=x.InvPto,InvNum=x.InvNum,
 					StdID=x.StdID,Note=x.Note,
@@ -209,7 +210,8 @@ Begin
 					With (DocID int,StockID int,WarehID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,AgentID int,
-						IngID int,EventTypeID int,DocDate smalldatetime,Priority int,
+						IngID int,IngStd bit,
+						EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,
 						InvLet char(1),InvPto int,InvNum int,
 						Note varchar(250),StdID char(1),StdCauseID int,StdNote varchar(250))  x

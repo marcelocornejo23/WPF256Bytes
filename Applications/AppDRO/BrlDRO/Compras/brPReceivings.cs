@@ -76,6 +76,7 @@ namespace BrlDRO.Compras
                     oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
 
                     oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
+                    oEntity.IngStd = Bdl256.fnHelper.ConvertToBool(dr["IngStd"]);
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
