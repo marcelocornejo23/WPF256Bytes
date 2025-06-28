@@ -199,6 +199,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepCompras.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Compras\rpPIncomes.cs">
+      <DependentUpon>rpPIncomes.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Deudores\dsComFactura.cs">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </Compile>
@@ -570,7 +576,7 @@
     <Compile Include="Views\Compras\Docs\cnDocsRReceivings.xaml.cs">
       <DependentUpon>cnDocsRReceivings.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Docs\cnRepsPIncomes.xaml.cs">
+    <Compile Include="Views\Compras\Reps\cnRepsPIncomes.xaml.cs">
       <DependentUpon>cnRepsPIncomes.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\Templates\cnEntSupplierDoc.xaml.cs">
@@ -1402,7 +1408,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\Docs\cnRepsPIncomes.xaml">
+    <Page Include="Views\Compras\Reps\cnRepsPIncomes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -2373,6 +2379,10 @@
     <EmbeddedResource Include="Reports\Acreedores\rpSuppliersGen.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpSuppliersGen.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Compras\rpPIncomes.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpPIncomes.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpCustomersGen.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

@@ -297,6 +297,16 @@ namespace Wpf256
                 StrZero(Date.Hour, 2) + StrZero(Date.Minute, 2) +
                 StrZero(Date.Second, 2) + StrZero(Date.Millisecond, 3);
         }
+        public static string DateToTimeYYYYMMDDHHMM(DateTime Date)
+        {
+            return StrZero(Date.Year, 4) + StrZero(Date.Month, 2) + StrZero(Date.Day, 2) +
+                StrZero(Date.Hour, 2) + StrZero(Date.Minute, 2);
+        }
+        public static string DateToTimeDDMMYYYYHHMM(DateTime Date)
+        {
+            return StrZero(Date.Day, 2) + StrZero(Date.Month, 2) + StrZero(Date.Year, 4) +
+                StrZero(Date.Hour, 2) + StrZero(Date.Minute, 2) ;
+        }
         public static string DateToANSI(DateTime Date)
         {
             return Date.ToString("yyyy-MM-dd HH:mm:ss.fff");

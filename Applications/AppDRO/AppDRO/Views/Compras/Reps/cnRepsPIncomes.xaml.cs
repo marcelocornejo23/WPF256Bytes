@@ -30,9 +30,9 @@ namespace AppDRO
             _oDefContext = def;
             _oEntContext = new EdlDRO.Compras.rfPIncomes();
             objRep = (EdlDRO.Compras.rfPIncomes)_oEntContext;
-            ReportTypes.Add(new Edl256.edReportType { Name = "RECEPCION DE INGRESOS" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS PENDIENTES" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS RECHAZADOS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "RECEPCION DE INGRESOS", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS PENDIENTES", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS RECHAZADOS", VerticalOrientation = false });
             InitializeComponent();
         }
 
@@ -43,27 +43,25 @@ namespace AppDRO
             List<EdlDRO.Compras.rpIncomes> oCol = oBiz.RepData(objRep.Report,
                 objRep.SupplierID, objRep.CarrierID,
                 objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
-            var SortedList=oCol.OrderBy(x => x.DocDate);
+            var SortedList = oCol.OrderBy(x => x.DocDate).ThenBy(x => x.DocID).ThenBy(x => x.IngID);
             Reports.Compras.dsRepCompras.dtIncomesDataTable dt = new Reports.Compras.dsRepCompras.dtIncomesDataTable();
             foreach (EdlDRO.Compras.rpIncomes oEnt in SortedList)
             {
                 dt.AdddtIncomesRow(Wpf256.BaseHelper.StrZero(oEnt.DocID, 8),
-                    oEnt.FechaDia,
-                    Wpf256.BaseHelper.StrZero(oEnt.FechaHor, 2),
-                    Wpf256.BaseHelper.StrZero(oEnt.FechaMin, 2),
+                    oEnt.DocDate,
                     oEnt.Boxes,
                     oEnt.CondVehName, oEnt.CondEmbName,
                     Wpf256.BaseHelper.StrZero(oEnt.SupplierID, 2), oEnt.SupplierName,
                     Wpf256.BaseHelper.StrZero(oEnt.AgentID, 2), oEnt.AgentName,
                     Wpf256.BaseHelper.StrZero(oEnt.CarrierID, 2), oEnt.CarrierName,
-                    oEnt.StdID, Wpf256.BaseHelper.StrZero(oEnt.IngID, 8),
-                    oEnt.RemNum > 0 ? oEnt.RemLet + Wpf256.BaseHelper.StrZero(oEnt.RemPto, 8) + Wpf256.BaseHelper.StrZero(oEnt.RemNum, 8) : "",
-                    oEnt.InvNum > 0 ? oEnt.InvLet + Wpf256.BaseHelper.StrZero(oEnt.InvPto, 8) + Wpf256.BaseHelper.StrZero(oEnt.InvNum, 8) : ""
+                    oEnt.StdID, Wpf256.BaseHelper.StrZero(oEnt.IngID, 8, true),
+                    oEnt.RemNum > 0 ? oEnt.RemLet + Wpf256.BaseHelper.StrZero(oEnt.RemPto, 5) + Wpf256.BaseHelper.StrZero(oEnt.RemNum, 8) : "",
+                    oEnt.InvNum > 0 ? oEnt.InvLet + Wpf256.BaseHelper.StrZero(oEnt.InvPto, 5) + Wpf256.BaseHelper.StrZero(oEnt.InvNum, 8) : ""
                     );
             }
-            oCF.Add(new Edl256.dtColumnFormat { Caption = "FechaDia", MaxLength = 8, Format = "D" });
+            oCF.Add(new Edl256.dtColumnFormat { Caption = "Fecha", MaxLength = 12, Format = "H" });
             oCF.Add(new Edl256.dtColumnFormat { Caption = "Bultos", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
-            FormRep.BuildReport(new Reports.Logistica.rpDispatchs(), dt, oCF);
+            FormRep.BuildReport(new Reports.Compras.rpPIncomes(), dt, oCF);
         }
         #endregion
     }

@@ -281,11 +281,7 @@ namespace AppDRO.Reports.Compras {
             
             private global::System.Data.DataColumn columnRegistro;
             
-            private global::System.Data.DataColumn columnFechaDia;
-            
-            private global::System.Data.DataColumn columnFechaHor;
-            
-            private global::System.Data.DataColumn columnFechaMin;
+            private global::System.Data.DataColumn columnFecha;
             
             private global::System.Data.DataColumn columnBultos;
             
@@ -356,25 +352,9 @@ namespace AppDRO.Reports.Compras {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn FechaDiaColumn {
+            public global::System.Data.DataColumn FechaColumn {
                 get {
-                    return this.columnFechaDia;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn FechaHorColumn {
-                get {
-                    return this.columnFechaHor;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn FechaMinColumn {
-                get {
-                    return this.columnFechaMin;
+                    return this.columnFecha;
                 }
             }
             
@@ -519,30 +499,11 @@ namespace AppDRO.Reports.Compras {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public dtIncomesRow AdddtIncomesRow(
-                        string Registro, 
-                        System.DateTime FechaDia, 
-                        string FechaHor, 
-                        string FechaMin, 
-                        int Bultos, 
-                        string CondVeh, 
-                        string CodEmb, 
-                        string IdProveedor, 
-                        string Proveedor, 
-                        string IdAgente, 
-                        string Agente, 
-                        string IDTransporte, 
-                        string Transporte, 
-                        string Estado, 
-                        string Ingreso, 
-                        string Remito, 
-                        string Factura) {
+            public dtIncomesRow AdddtIncomesRow(string Registro, System.DateTime Fecha, int Bultos, string CondVeh, string CodEmb, string IdProveedor, string Proveedor, string IdAgente, string Agente, string IDTransporte, string Transporte, string Estado, string Ingreso, string Remito, string Factura) {
                 dtIncomesRow rowdtIncomesRow = ((dtIncomesRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Registro,
-                        FechaDia,
-                        FechaHor,
-                        FechaMin,
+                        Fecha,
                         Bultos,
                         CondVeh,
                         CodEmb,
@@ -579,9 +540,7 @@ namespace AppDRO.Reports.Compras {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             internal void InitVars() {
                 this.columnRegistro = base.Columns["Registro"];
-                this.columnFechaDia = base.Columns["FechaDia"];
-                this.columnFechaHor = base.Columns["FechaHor"];
-                this.columnFechaMin = base.Columns["FechaMin"];
+                this.columnFecha = base.Columns["Fecha"];
                 this.columnBultos = base.Columns["Bultos"];
                 this.columnCondVeh = base.Columns["CondVeh"];
                 this.columnCodEmb = base.Columns["CodEmb"];
@@ -602,12 +561,8 @@ namespace AppDRO.Reports.Compras {
             private void InitClass() {
                 this.columnRegistro = new global::System.Data.DataColumn("Registro", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnRegistro);
-                this.columnFechaDia = new global::System.Data.DataColumn("FechaDia", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFechaDia);
-                this.columnFechaHor = new global::System.Data.DataColumn("FechaHor", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFechaHor);
-                this.columnFechaMin = new global::System.Data.DataColumn("FechaMin", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnFechaMin);
+                this.columnFecha = new global::System.Data.DataColumn("Fecha", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFecha);
                 this.columnBultos = new global::System.Data.DataColumn("Bultos", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnBultos);
                 this.columnCondVeh = new global::System.Data.DataColumn("CondVeh", typeof(string), null, global::System.Data.MappingType.Element);
@@ -635,8 +590,6 @@ namespace AppDRO.Reports.Compras {
                 this.columnFactura = new global::System.Data.DataColumn("Factura", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFactura);
                 this.columnRegistro.MaxLength = 8;
-                this.columnFechaHor.MaxLength = 2;
-                this.columnFechaMin.MaxLength = 2;
                 this.columnCondVeh.MaxLength = 20;
                 this.columnCodEmb.MaxLength = 20;
                 this.columnIdProveedor.MaxLength = 5;
@@ -807,49 +760,17 @@ namespace AppDRO.Reports.Compras {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public System.DateTime FechaDia {
+            public System.DateTime Fecha {
                 get {
                     try {
-                        return ((global::System.DateTime)(this[this.tabledtIncomes.FechaDiaColumn]));
+                        return ((global::System.DateTime)(this[this.tabledtIncomes.FechaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'FechaDia\' in table \'dtIncomes\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Fecha\' in table \'dtIncomes\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtIncomes.FechaDiaColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string FechaHor {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtIncomes.FechaHorColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'FechaHor\' in table \'dtIncomes\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtIncomes.FechaHorColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string FechaMin {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtIncomes.FechaMinColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'FechaMin\' in table \'dtIncomes\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtIncomes.FechaMinColumn] = value;
+                    this[this.tabledtIncomes.FechaColumn] = value;
                 }
             }
             
@@ -1075,38 +996,14 @@ namespace AppDRO.Reports.Compras {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsFechaDiaNull() {
-                return this.IsNull(this.tabledtIncomes.FechaDiaColumn);
+            public bool IsFechaNull() {
+                return this.IsNull(this.tabledtIncomes.FechaColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetFechaDiaNull() {
-                this[this.tabledtIncomes.FechaDiaColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsFechaHorNull() {
-                return this.IsNull(this.tabledtIncomes.FechaHorColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetFechaHorNull() {
-                this[this.tabledtIncomes.FechaHorColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsFechaMinNull() {
-                return this.IsNull(this.tabledtIncomes.FechaMinColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetFechaMinNull() {
-                this[this.tabledtIncomes.FechaMinColumn] = global::System.Convert.DBNull;
+            public void SetFechaNull() {
+                this[this.tabledtIncomes.FechaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

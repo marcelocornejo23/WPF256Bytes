@@ -266,6 +266,7 @@ namespace BrlDRO.Compras
                     oEntity.CondVehName = dr["CondVehName"].ToString().Trim();
                     oEntity.CondEmbName = dr["CondEmbName"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
                     oEntity.RemLet = dr["RemLet"].ToString().Trim();
                     oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);
                     oEntity.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]);

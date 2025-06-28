@@ -247,6 +247,9 @@ namespace Wpf256
                 case "D":
                     FileName = FileName + "_" + BaseHelper.DateToYYYYMMDD(Date);
                     break;
+                case "H":
+                    FileName = FileName + "_" + BaseHelper.DateToTimeYYYYMMDDHHMM(Date);
+                    break;
                 case "T":
                     FileName = FileName + "_" + BaseHelper.DateToTime(Date);
                     break;
