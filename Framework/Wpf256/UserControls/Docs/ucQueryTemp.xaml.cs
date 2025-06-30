@@ -98,7 +98,7 @@ namespace Wpf256
                                     {
                                         if (chw is bcChildWindow)
                                         {
-                                            foreach (cnDocTemplate ctrl in Wpf256.ControlsHelper.FindLogicalChildren<cnDocTemplate>(chw))
+                                            foreach (cnDocBas ctrl in Wpf256.ControlsHelper.FindLogicalChildren<cnDocBas>(chw))
                                             {
                                                 ctrl.ItemShow(ItemIndex);
                                                 break;

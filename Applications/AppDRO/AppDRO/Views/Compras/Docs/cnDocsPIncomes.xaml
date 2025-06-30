@@ -10,7 +10,7 @@
              mc:Ignorable="d" 
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc,DocID Desc" 
-             cntAllowBtnState="True" 
+             cntAllowBtnState="True" cntAllowBtnFinalize="True"
              cntAllowBtnAudit="True"    
              cntAllowBtnDuplicate="False"
              d:DesignHeight="300" d:DesignWidth="300">

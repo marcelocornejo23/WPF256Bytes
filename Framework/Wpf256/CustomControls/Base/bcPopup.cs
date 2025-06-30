@@ -285,7 +285,7 @@ namespace Wpf256.CustomControls
                                         {
                                             if (chw is bcChildWindow)
                                             {
-                                                foreach (cnDocTemplate ctrl in Wpf256.ControlsHelper.FindLogicalChildren<cnDocTemplate>(chw))
+                                                foreach (cnDocEnt ctrl in Wpf256.ControlsHelper.FindLogicalChildren<cnDocEnt>(chw))
                                                 {
                                                     ctrl.UpdTemplate(DocID);
                                                     break;

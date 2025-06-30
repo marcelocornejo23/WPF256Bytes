@@ -184,6 +184,7 @@
     </Compile>
     <Compile Include="UserControls\Common\ucPopTit.xaml.cs" />
     <Compile Include="UserControls\Docs\cnDetTemplate.cs" />
+    <Compile Include="UserControls\Docs\cnDocBas.cs" />
     <Compile Include="UserControls\Docs\ucDocDoc.xaml.cs">
       <DependentUpon>ucDocDoc.xaml</DependentUpon>
     </Compile>
@@ -196,7 +197,7 @@
     <Compile Include="UserControls\Docs\cnDocs.cs" />
     <Compile Include="UserControls\Docs\ucDocDet.cs" />
     <Compile Include="UserControls\Docs\ucDocExp.cs" />
-    <Compile Include="UserControls\Docs\cnDocTemplate.cs" />
+    <Compile Include="UserControls\Docs\cnDocEnt.cs" />
     <Compile Include="UserControls\Menu\cnRegsKeyBindings.xaml.cs">
       <DependentUpon>cnRegsKeyBindings.xaml</DependentUpon>
     </Compile>

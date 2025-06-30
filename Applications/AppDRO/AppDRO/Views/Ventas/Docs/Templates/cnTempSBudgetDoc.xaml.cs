@@ -16,7 +16,7 @@ using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnTempSBudGetDoc : Wpf256.cnDocTemplate
+    public partial class cnTempSBudGetDoc : Wpf256.cnDocEnt
     {
         private EdlDRO.Ventas.cmBudGet objDat;
         public cnTempSBudGetDoc()

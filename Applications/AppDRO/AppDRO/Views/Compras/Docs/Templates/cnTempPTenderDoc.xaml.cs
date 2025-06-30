@@ -17,7 +17,7 @@ using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnTempPTenderDoc : Wpf256.cnDocTemplate
+    public partial class cnTempPTenderDoc : Wpf256.cnDocEnt
     {
         private EdlDRO.Ventas.cmTender objDat;
         public cnTempPTenderDoc()

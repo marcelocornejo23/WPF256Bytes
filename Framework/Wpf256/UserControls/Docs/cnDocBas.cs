@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 
 namespace Wpf256
 {
-    public class cnDocTemplate : UserControl
+    public class cnDocBas : UserControl
     {
         public ucPopup ucp;
         public cnINPC ucParent;
@@ -26,7 +26,7 @@ namespace Wpf256
         public Brl256.brDocs oBiz;
 
         public static DependencyProperty cntQueryOrderProperty =
-    DependencyProperty.Register("cntQueryOrder", typeof(string), typeof(cnDocTemplate), new UIPropertyMetadata(""));
+    DependencyProperty.Register("cntQueryOrder", typeof(string), typeof(cnDocTem), new UIPropertyMetadata(""));
         public string cntQueryOrder
         {
             get { return (string)base.GetValue(cntQueryOrderProperty); }
@@ -245,8 +245,6 @@ namespace Wpf256
         }
         #endregion
 
-        public virtual void SetSearch(bool Enabled) { }
         public virtual void ItemShow(int Index) { }
-        public virtual void UpdTemplate(int DocID) { }
     }
 }
