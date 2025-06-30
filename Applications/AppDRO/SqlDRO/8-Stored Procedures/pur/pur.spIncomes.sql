@@ -406,7 +406,9 @@ Begin
 				and (@CarrierID=0 or a.CarrierID=@CarrierID)
 				and (@Report=0 
 					or (@Report=1 and a.StdID='')
-					or (@Report=2 and a.StdID='R'))
+					or (@Report=2 and a.StdID='X')
+					or (@Report=3 and a.StdID='R')
+					or (@Report=4 and a.StdID='A'))
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

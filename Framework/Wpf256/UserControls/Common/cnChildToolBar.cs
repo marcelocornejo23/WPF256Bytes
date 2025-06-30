@@ -163,6 +163,15 @@ namespace Wpf256
             get { return (bool)base.GetValue(cntAllowBtnFinalizeProperty); }
             set { SetValue(cntAllowBtnFinalizeProperty, value); }
         }
+
+        public static DependencyProperty cntStdBtnFinalizeProperty =
+            DependencyProperty.Register("cntStdBtnFinalize", typeof(string), typeof(cnChildToolBar), new UIPropertyMetadata("F"));
+        public string cntStdBtnFinalize
+        {
+            get { return (string)base.GetValue(cntStdBtnFinalizeProperty); }
+            set { SetValue(cntStdBtnFinalizeProperty, value); }
+        }
+
         public static DependencyProperty cntAllowBtnWithHoldProperty =
             DependencyProperty.Register("cntAllowBtnWithHold", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(false));
         public bool cntAllowBtnWithHold

@@ -770,7 +770,7 @@ namespace Wpf256
                                 switch (tbBtnTag)
                                 {
                                     case "Finalize":
-                                        Flag = cnChild.ItemFinalize(_ItemIndex, "F");
+                                        Flag = cnChild.ItemFinalize(_ItemIndex, cnChild.cntStdBtnFinalize);
                                         break;
                                     case "UnFinalize":
                                         Flag = cnChild.ItemUnFinalize(_ItemIndex);

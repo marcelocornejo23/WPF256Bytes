@@ -32,7 +32,9 @@ namespace AppDRO
             objRep = (EdlDRO.Compras.rfPIncomes)_oEntContext;
             ReportTypes.Add(new Edl256.edReportType { Name = "RECEPCION DE INGRESOS", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS PENDIENTES", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS CUMPLIDOS", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS RECHAZADOS", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "INGRESOS ANULADOS", VerticalOrientation = false });
             InitializeComponent();
         }
 
