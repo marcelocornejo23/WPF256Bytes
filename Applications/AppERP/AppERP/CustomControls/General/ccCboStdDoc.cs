@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using Wpf256;
 using Wpf256.CustomControls;
 
 namespace AppERP
@@ -17,7 +18,7 @@ namespace AppERP
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            Wpf256.cnChildForm ucParent = Wpf256.ControlsHelper.FindParentcnChildForm(this);
+            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
                 Edl256.cmDocs objDoc = (Edl256.cmDocs)ucParent._oEntContext;
@@ -27,15 +28,26 @@ namespace AppERP
                     if (!String.IsNullOrEmpty(objDoc.DocTyp))
                     {
                         List<EdlERP.enStdDoc> oEntities = oBrl.GetList(objDoc.DocTyp, Wpf256.bcApplication._UserLog);
+                        //if (ucParent.FormAction == Wpf256.Forms.Action.Insert || ucParent.FormAction == Wpf256.Forms.Action.Update)
+                        //{
+                        //    foreach (EdlERP.enStdDoc oEntity in oEntities)
+                        //    {
+                        //        if(oEntity.StdID=="F" || oEntity.StdID == "X" || oEntity.StdID == "A")
+                        //        {
+                        //            oEntity.DisEnabled = true;
+                        //        }
+                        //    }
+                        //}
                         Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                         if (val != null)
                         {
-                            foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.StdID))
+                            foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.StdID).ThenBy(x => x.DisEnabled))
                             {
                                 val._oItems.Add(new Edl256.edComboBox()
                                 {
                                     IdStr = oEntity.StdID,
                                     Name = oEntity.Name.ToString(),
+                                    IsEnabled = !oEntity.DisEnabled,
                                 });
                             }
                             val.SelectedValuePath = "IdStr";

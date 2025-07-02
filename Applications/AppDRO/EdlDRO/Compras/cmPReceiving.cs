@@ -166,13 +166,16 @@ namespace EdlDRO.Compras
 
         #region Transporte
         private int _ingid;
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int IngID
         {
             get { return _ingid; }
             set { _ingid = value; RaisePropertyChanged("IngID"); }
         }
-        [Edl256.Help(HelpText = "NotQuery")]
         private bool _ingstd;
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool IngStd
         {
             get { return _ingstd; }
