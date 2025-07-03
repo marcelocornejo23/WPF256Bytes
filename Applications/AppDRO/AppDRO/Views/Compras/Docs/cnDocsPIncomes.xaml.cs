@@ -47,6 +47,7 @@ namespace AppDRO
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("IT");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
+            //StdID.UpdList(objDoc.StdID);
         }
         #endregion
 

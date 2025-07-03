@@ -138,8 +138,6 @@ namespace AppDRO
             else
             {
                 pgbBegin(10);
-
-
                 pgbUpdate(5);
                 BrlDRO.Ventas.brRegPricesBase oBrl = new BrlDRO.Ventas.brRegPricesBase();
                 try
@@ -157,12 +155,9 @@ namespace AppDRO
                         btnSearch.IsEnabled = false;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;
-                        //btnTroq.IsEnabled = true;
-                        //btnHosp.IsEnabled = true;
-                        //btnTodo.IsEnabled = true;
-                        btnTroq.IsEnabled = false;
-                        btnHosp.IsEnabled = false;
-                        btnTodo.IsEnabled = false;
+                        btnTroq.IsEnabled = UserLevelID == 1 ? true : false;
+                        btnHosp.IsEnabled = UserLevelID == 1 ? true : false;
+                        btnTodo.IsEnabled = UserLevelID == 1 ? true : false;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();
                         Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);

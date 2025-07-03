@@ -9,6 +9,5 @@ namespace EdlERP
     {
         public string StdID { get; set; }
         public string Name { get; set; }
-        public bool DisEnabled { get; set; }
     }
 }
