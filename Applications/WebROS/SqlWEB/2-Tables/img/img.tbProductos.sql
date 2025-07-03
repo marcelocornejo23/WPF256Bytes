@@ -15,6 +15,7 @@ CREATE TABLE [igm].[Productos](
 	[IdDisponibilidad] [int] NOT NULL default(0),
 	[PrecioAFacturar] money NOT NULL default(0),
 	[StoDate] [datetime] NULL,
+	[SinFalta] [bit] NOT NULL Default(0),
 	[ProductID] [int] NOT NULL Default(0),
 	[Active] [dbo].[Active],
 	[Enabled] [dbo].[Enabled],

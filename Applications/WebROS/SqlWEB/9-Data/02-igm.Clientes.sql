@@ -2,11 +2,18 @@
 Insert Into [igm].[Clientes]
 	(CodigoCliente,CodigoFacturacion,CustomerID,Descripcion,Localidad,Prv,Direccion,Note)
 	Select a.IdCliente,CodigoFacturacion=0,b.CustomerID,
-		Descripcion=b.name,Localidad=b.stateid,Prv=b.stateid,
+		Descripcion=b.name,Localidad=b.cityid,Prv=b.stateid,
 		Direccion=b.Address,Note=case when a.ERPDiferencias=0 then '' else a.note end
 		From [igm].[Farmacias] a
 		Left Outer Join [ERPRosfar].[Sales].[vCustomers] b On a.CustomerID=b.CustomerID
 		Where a.CustomerID>0 and a.ERPVinculado=1
+GO
+
+update igm.clientes set Localidad=z.localidad
+from igm.clientes y,
+(select a.codigocliente,localidad=b.cityname from igm.clientes a
+Left Outer Join [ERPRosfar].[Sales].[vCustomers] b On a.CustomerID=b.CustomerID) z
+where y.CodigoCliente=z.CodigoCliente and y.localidad in ('SF','SL')
 GO
 
 Select * From [igm].[Clientes]

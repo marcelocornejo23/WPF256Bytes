@@ -29,6 +29,7 @@ Insert Into [igm].[Convenios] (CodigoConvenio,Descripcion,InvTypeID,Prv)	Values 
 Insert Into [igm].[Convenios] (CodigoConvenio,Descripcion,InvTypeID,Prv)	Values (193,'DOSEP INSULINAS',233,'SL')
 Insert Into [igm].[Convenios] (CodigoConvenio,Descripcion,InvTypeID,Prv)	Values (194,'DOSEP TIRAS REACTIVAS',233,'SL')
 Insert Into [igm].[Convenios] (CodigoConvenio,Descripcion,InvTypeID,Prv)	Values (230,'DOSEP HIPOGLUCEMIANTES',233,'SL')
+Insert Into [igm].[Convenios] (CodigoConvenio,Descripcion,InvTypeID,Prv)	Values (238,'DOSEP HOSPITALARIO ROSFAR',233,'SL')
 
 Insert Into [igm].[Convenios] (CodigoConvenio,Descripcion,InvTypeID,Prv)	Values (220,'DOSPU INSULINAS',234,'SL')
 Insert Into [igm].[Convenios] (CodigoConvenio,Descripcion,InvTypeID,Prv)	Values (222,'DOSPU TIRAS REACTIVAS',233,'SL')

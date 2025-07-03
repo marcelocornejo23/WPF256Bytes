@@ -14,7 +14,9 @@ Begin
 				(Name,TaxName,PamiCode,ProvCode,Gln,CityID,Active,DocType,UpdUser,Note)
 				Select Name=case when len(b.Descripcion)>40 then substring(b.Descripcion,1,40) else b.Descripcion end,
 					TaxName=case when len(b.Descripcion)>40 then substring(b.Descripcion,1,40) else b.Descripcion end,
-					PamiCode=c.CodigoPami,ProvCode=convert(varchar(10),b.CodigoCliente),
+					PamiCode=c.CodigoPami,
+					ProvCode='WS'+convert(varchar(8),b.CodigoCliente),
+					--ProvCode=convert(varchar(10),b.CodigoCliente),
 					Gln=isnull(c.Gln,''),CityID=@CityID,Active=0,DocType=0,UpdUser=@CreUser,
 					Note='LOCALIDAD: '+rtrim(c.Localidad)+' PROVINCIA: '+rtrim(c.Provincia)+
 						' DIRECCION: '+c.Direccion
@@ -35,7 +37,8 @@ Begin
 					Left Outer Join [igm].[Farmacias] c On a.CodigoCliente=convert(int,c.IdCliente)
 					Left Outer Join [ERPRosfar].[Sales].[Customers] d On 
 						d.Name=case when len(b.Descripcion)>40 then substring(b.Descripcion,1,40) else b.Descripcion end
-						and rtrim(d.ProvCode)=rtrim(convert(varchar(10),b.CodigoCliente))
+						and rtrim(d.ProvCode)='WS'+rtrim(convert(varchar(8),b.CodigoCliente))
+						--and rtrim(d.ProvCode)=rtrim(convert(varchar(10),b.CodigoCliente))
 						and d.Note='LOCALIDAD: '+rtrim(c.Localidad)+
 							' PROVINCIA: '+rtrim(c.Provincia)+' DIRECCION: '+c.Direccion
 					Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0
@@ -187,4 +190,3 @@ Begin
 	End Catch
 End
 GO
-

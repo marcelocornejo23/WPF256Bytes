@@ -23,7 +23,8 @@ Begin
 					Left Outer Join [igm].[Productos] c On b.CodigoAlfabeta=c.CodigoAlfabeta
 					Left Outer Join [erp].[vFacturas] d On a.DocID=d.DocID
 						and c.ProductID=d.ProductID
-					Where a.DocID>0 and isnull(a.NumeroComprobanteFactura,'')='') z
+					Where a.DocID>0 and isnull(a.NumeroComprobanteFactura,'')=''
+						and d.DocID is not null) z
 				Where y.IdPedido=z.IdPedido
 			Update [igm].[Pedidos]
 				Set FechaFactura=z.FechaFactura,
@@ -36,6 +37,7 @@ Begin
 					From [igm].[Pedidos] a
 					Left Outer Join [erp].[vFacturas] b On a.DocID=b.DocID
 					Where a.DocID>0 and isnull(a.NumeroComprobanteFactura,'')=''
+						and b.DocID is not null
 					Group By a.IdPedido,
 						b.NumeroComprobanteFactura,b.FechaFactura) z
 				Where y.IdPedido=z.IdPedido

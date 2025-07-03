@@ -45,7 +45,7 @@ Begin
 						CriterioReposicion varchar(20),
 						TipoPedido char(1),TipoEnvio int) x
 					Left Outer Join [igm].[Pedidos] y On x.NumeroPedido=y.NumeroPedido
-						and y.YaSolicitado=0
+						and y.YaSolicitado=0 and y.IdEstadoPedido<>@IdEstadoPedidoRechazado
 			Insert Into [igm].[PedidosRenglones]
 				(IdPedido,NumeroPedido,NumeroRenglon,CodigoAlfaBeta,CodigoBarras,
 					Troquel,PrecioPublico,PrecioReferencia,CantidadPedida,
@@ -111,9 +111,11 @@ Begin
 							CantidadFacturada=CantidadPedida-z.CantidadEnFalta-z.CantidadEnConflicto
 						From [igm].[PedidosRenglones] y,
 						(Select a.IdPedido,a.CodigoAlfabeta,CantidadEnFalta=case
+							when b.SinFalta=1 then 0
 							when b.CodigoAlfaBeta is null then 0 
-							when a.CantidadPedida>b.CantidadDisponible
-							then a.CantidadPedida-b.CantidadDisponible else 0 end,
+							when a.CantidadPedida>case when b.CantidadDisponible<0 then 0 else b.CantidadDisponible end
+							then a.CantidadPedida-case when b.CantidadDisponible<0 then 0 else b.CantidadDisponible end 
+							else 0 end,
 							CantidadEnConflicto=case when b.CodigoAlfaBeta is null
 								then a.CantidadPedida else 0 end,
 							MotivoConflicto=case when b.CodigoAlfaBeta is null

@@ -22,6 +22,10 @@
     <SqlServerVerification>False</SqlServerVerification>
     <IncludeCompositeObjects>True</IncludeCompositeObjects>
     <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <OutputPath>bin\Release\</OutputPath>
@@ -103,6 +107,7 @@
     <None Include="9-Data\02-igm.Clientes.sql" />
     <None Include="9-Data\03-igm.Productos.sql" />
     <None Include="9-Data\99-borrar-erp.spUpdSolicitudPedidos.sql" />
+    <None Include="2-Tables\img\igm.tbLaboratorios.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\img\igm.tbClientes.sql" />
