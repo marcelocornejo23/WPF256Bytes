@@ -110,7 +110,6 @@
     <None Include="2-Tables\img\igm.tbLaboratorios.sql" />
     <None Include="2-Tables\img\igm.tbProvincias.sql" />
     <None Include="2-Tables\img\igm.tbLocalidades.sql" />
-    <None Include="8-Stored Procedures\igm\igm.spReportes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\img\igm.tbClientes.sql" />
