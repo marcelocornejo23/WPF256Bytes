@@ -80,6 +80,7 @@
     <Folder Include="8-Stored Procedures\IGM" />
     <Folder Include="8-Stored Procedures\Web" />
     <Folder Include="7-Functions\IMG" />
+    <Folder Include="6-Views\IGM" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
@@ -119,6 +120,8 @@
     <None Include="8-Stored Procedures\IGM\igm.spPedidos.sql" />
     <None Include="8-Stored Procedures\Web\igm.spGetWsTest.sql" />
     <None Include="8-Stored Procedures\84-soc-spRemitosErrores.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.rpPedidos.sql" />
+    <None Include="8-Stored Procedures\IGM\igm.spReportes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />
