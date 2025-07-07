@@ -66,6 +66,7 @@ namespace AppDRO
         {
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
             AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+            SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
         }
         #endregion
 
