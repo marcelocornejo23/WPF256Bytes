@@ -42,5 +42,69 @@ namespace Wpf256.CustomControls
             get { return (System.Windows.Media.Geometry)base.GetValue(IconStyleProperty); }
             set { SetValue(IconStyleProperty, value); }
         }
+
+        public bcMenuBtn()
+        {
+            Click += OnClick;
+        }
+
+        #region btnDuplicate
+        private void OnClick(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                UserControl uxParentContainer = ControlsHelper.FindParentUserControl(this);
+                var Con = (Wpf256.MdiContainer)uxParentContainer.FindName("cntMain");
+                if (Con != null)
+                {
+                    int index = 0, maxZindex = Panel.GetZIndex(Con.Children[0]);
+                    for (int i = 0; i < Con.Children.Count; i++)
+                    {
+                        int zindex = Panel.GetZIndex(Con.Children[i]);
+                        if (zindex > maxZindex)
+                        {
+                            maxZindex = zindex;
+                            index = i;
+                        }
+                    }
+                    var mdi = (Wpf256.MdiForm)Con.Children[index];
+                    if (mdi != null)
+                    {
+                        string FormID = mdi.FormID;
+                        string CtrlName = FormID.Substring(0, FormID.IndexOf('-'));
+                        string IconName = mdi.IconName;
+                        Wpf256.MdiChild mdiChild = Con.Children[index];
+                        if (mdiChild is MdiForm)
+                        {
+                            string HelpKeywordIndex = mdiChild.HelpKeywordIndex;
+                            string PadMenu = HelpKeywordIndex.Substring(0, HelpKeywordIndex.IndexOf("_") - 1);
+                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                            {
+                                int MenuID = chw.MenuID;
+                                string MenuHeader = chw.Title;
+                                Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                if (grd != null)
+                                {
+                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                    {
+                                        if (chf is cnChildForm)
+                                        {
+                                            cnChildForm cn = (cnChildForm)chf;
+                                            ucMenuTop.MenuEvent(Con, CtrlName, PadMenu,
+                                                MenuHeader, cn.MenuID, cn.TemplateID,
+                                                IconName, cn.MenuParameter);
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+        #endregion
     }
 }

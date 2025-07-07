@@ -163,74 +163,10 @@ namespace Wpf256
             //else
             //    ThemeValueChanged(this, new DependencyPropertyChangedEventArgs(ThemeProperty, Theme, ThemeType.Luna));
 
-            //MouseDoubleClick += MdiContainer_MouseDoubleClick;
-
             Loaded += MdiContainer_Loaded;
             SizeChanged += MdiContainer_SizeChanged;
             KeyDown += new System.Windows.Input.KeyEventHandler(MdiContainer_KeyDown);
             AllowWindowStateMax = true;
-        }
-        #endregion
-
-        #region MdiContainer_MouseDoubleClick
-        private void MdiContainer_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            try
-            {
-                if (Children.Count == 0)
-                    return;
-
-                int index = 0, maxZindex = Panel.GetZIndex(Children[0]);
-                for (int i = 0; i < Children.Count; i++)
-                {
-                    int zindex = Panel.GetZIndex(Children[i]);
-                    if (zindex > maxZindex)
-                    {
-                        maxZindex = zindex;
-                        index = i;
-                    }
-                }
-
-                var mdi = (Wpf256.MdiForm)Children[index];
-                if (mdi != null)
-                {
-                    string FormID = mdi.FormID;
-                    string CtrlName = FormID.Substring(0, FormID.IndexOf('-'));
-                    string IconName = mdi.IconName;
-                    Wpf256.MdiChild mdiChild = Children[index];
-                    var Con = (Wpf256.MdiContainer)mdiChild.FindName("cntMain");
-                    if (Con != null)
-                    {
-                        if (mdiChild is MdiForm)
-                        {
-                            string HelpKeywordIndex = mdiChild.HelpKeywordIndex;
-                            string PadMenu = HelpKeywordIndex.Substring(0, HelpKeywordIndex.IndexOf("_") - 1);
-                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
-                            {
-                                int MenuID = chw.MenuID;
-                                string MenuHeader = chw.Title;
-                                Grid grd = (Grid)chw.FindName("grdChildWindow");
-                                if (grd != null)
-                                {
-                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
-                                    {
-                                        if (chf is cnChildForm)
-                                        {
-                                            cnChildForm cn = (cnChildForm)chf;
-                                            ucMenuTop.MenuEvent(Con, CtrlName, PadMenu,
-                                                MenuHeader, cn.MenuID, cn.TemplateID,
-                                                IconName, cn.MenuParameter);
-                                            break;
-                                        }
-                                    }
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-            catch { }
         }
         #endregion
 

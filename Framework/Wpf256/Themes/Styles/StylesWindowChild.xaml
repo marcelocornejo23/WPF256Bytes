@@ -237,7 +237,6 @@
                                         TextTrimming="CharacterEllipsis" Grid.Column="1"
                                         TextWrapping="NoWrap" Text="{TemplateBinding Title}"/>
                                     <Thumb Name="DragTitle" Height="30" VerticalAlignment="Top" Opacity="0" Grid.Column="1"/>
-                                    <Button Name="DuplicateButton" Style="{DynamicResource btnDuplicateStyle}" Grid.Column="2" VerticalAlignment="Top"/>
                                     <!--<Button Name="HelpAppButton" Style="{DynamicResource btnHelpAppStyle}" Grid.Column="2" VerticalAlignment="Top"/>
                                     <Button Name="HelpDocButton" Style="{DynamicResource btnHelpDocStyle}" Grid.Column="3" VerticalAlignment="Top"/>-->
                                 </Grid>
