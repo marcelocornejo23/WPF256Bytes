@@ -9,6 +9,9 @@ using System.Windows.Media;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Drawing.Imaging;
+using System.Reflection;
 
 namespace Wpf256
 {
@@ -235,6 +238,8 @@ namespace Wpf256
 
         #region Top Buttons
 
+        private Button duplicateButton;
+
         private Button helpappButton;
 
         private Button helpdocButton;
@@ -331,6 +336,7 @@ namespace Wpf256
         {
             base.OnApplyTemplate();
 
+            duplicateButton = (Button)Template.FindName("DuplicateButton", this);
             helpappButton = (Button)Template.FindName("HelpAppButton", this);
             helpdocButton = (Button)Template.FindName("HelpDocButton", this);
             debugButton = (Button)Template.FindName("DebugButton", this);
@@ -339,6 +345,9 @@ namespace Wpf256
             maximizeButton = (Button)Template.FindName("MaximizeButton", this);
             closeButton = (Button)Template.FindName("CloseButton", this);
             buttonsPanel = (StackPanel)Template.FindName("ButtonsPanel", this);
+
+            if (duplicateButton != null)
+                duplicateButton.Click += new RoutedEventHandler(duplicateButton_Click);
 
             if (helpappButton != null)
                 helpappButton.Click += new RoutedEventHandler(helpappButton_Click);
@@ -898,6 +907,55 @@ namespace Wpf256
         {
             MdiContainer.Focus(this);
         }
+
+        #region btnDuplicate
+        private void duplicateButton_Click(object sender, RoutedEventArgs e)
+        {
+            UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
+            var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
+            if (Con != null)
+            {
+                for (int i = 0; i < Con.Children.Count; i++)
+                {
+                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                    if (mdiChild is MdiForm)
+                    {
+                        var mdi = (Wpf256.MdiForm)Con.Children[i];
+                        string FormID = mdiChild.FormID;
+                        string CtrlName = FormID.Substring(0, FormID.IndexOf('-'));
+                        string IconName = mdi.IconName;
+                        if (mdiChild.FormID == FormID)
+                        {
+                            string HelpKeywordIndex = mdiChild.HelpKeywordIndex;
+                            string PadMenu = HelpKeywordIndex.Substring(0, HelpKeywordIndex.IndexOf("_") - 1);
+                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                            {
+                                Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                if (grd != null)
+                                {
+                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                    {
+                                        int MenuID = chw.MenuID;
+                                        string MenuHeader = chw.Title;
+                                        if (chf is cnChildForm)
+                                        {
+                                            cnChildForm cn = (cnChildForm)chf;
+                                            ucMenuTop.MenuEvent(Con, CtrlName, PadMenu,
+                                                MenuHeader, cn.MenuID, cn.TemplateID,
+                                                IconName, cn.MenuParameter);
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
 
         #region btnDebug
         private void debugButton_Click(object sender, RoutedEventArgs e)

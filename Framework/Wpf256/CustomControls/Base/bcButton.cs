@@ -12,6 +12,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using SAPBusinessObjects.WPF.Viewer;
+using System.Reflection;
 
 namespace Wpf256.CustomControls
 {
@@ -236,7 +238,8 @@ namespace Wpf256.CustomControls
                         string MenuHeader = this.ToolTip.ToString();
                         Type type = Type.GetType("Wpf256." + _ParentControl + ",Wpf256");
                         Type ctrl = Type.GetType(_Assembly + "." + _UserControl + "," + _Assembly);
-                        string FormID = _ParentControl + _UserControl + (bcApplication._OpenForms + 1).ToString();
+                        //string FormID = _ParentControl + _UserControl + (bcApplication._OpenForms + 1).ToString();
+                        string FormID = _Assembly + "_" + _ParentControl + "_" + _UserControl + "-" + (bcApplication._OpenForms + 1).ToString();
                         Wpf256.bcChildWindow ucChildWindow = (Wpf256.bcChildWindow)Activator.CreateInstance(type, true);
                         ucChildWindow.FormID = FormID;
                         ucChildWindow.MenuID = MenuID;

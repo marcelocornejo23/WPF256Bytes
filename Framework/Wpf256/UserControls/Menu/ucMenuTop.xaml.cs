@@ -100,7 +100,8 @@ namespace Wpf256
                         }
                         if (MenuOK)
                         {
-                            string FormID = ParentControl + UserControl + (bcApplication._OpenForms + 1).ToString();
+                            //string FormID = ParentControl + UserControl + (bcApplication._OpenForms + 1).ToString();
+                            string FormID = Assembly + "_" + ParentControl + "_" + UserControl + "-" + (bcApplication._OpenForms + 1).ToString();
                             Wpf256.bcChildWindow ucChildWindow = (Wpf256.bcChildWindow)Activator.CreateInstance(type, true);
                             ucChildWindow.FormID = FormID;
                             ucChildWindow.MenuID = MenuID;

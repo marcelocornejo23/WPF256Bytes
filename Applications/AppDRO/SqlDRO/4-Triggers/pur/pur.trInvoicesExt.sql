@@ -42,9 +42,9 @@ Begin
 	Begin Try
 		Update [pur].[Receivings] Set StdID='F'
 			From [pur].[Receivings] Where DocID In
-			(Select DisID From Inserted a
+			(Select IngID From Inserted a
 				Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
-				Where b.Doc='FC' Group By DisID)
+				Where b.Doc='FC' and IngID>0 Group By IngID)
 		-- ACTUALIZAR COSTOS DE PRODUCTOS
 		-- CANCELAR DEVOLUCION CON NOTA DE CREDITO
 	End Try
@@ -63,9 +63,9 @@ Begin
 	Begin Try
 		Update [pur].[Receivings] Set StdID='X'
 			From [pur].[Receivings] Where DocID In
-			(Select DisID From Deleted a
+			(Select IngID From Deleted a
 				Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
-				Where b.Doc='FC' Group By DisID)
+				Where b.Doc='FC' and IngID>0 Group By IngID)
 		-- ACTUALIZAR COSTOS DE PRODUCTOS
 		-- CANCELAR DEVOLUCION CON NOTA DE CREDITO
 	End Try
