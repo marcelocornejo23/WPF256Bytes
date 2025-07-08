@@ -20,8 +20,9 @@ Return
 			and b.UserID=(Select UserID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
 		Where (Select case when UserGroupID=1 and UserProfileID=1 then 1 else 0 end
 			From [dbo].[Users] Where rtrim(UserName)=@UserLog)=1 or 
-			(b.UserGroupID is not null	and 
-				a.UserProfileID>(Select UserProfileID From [dbo].[Users] Where rtrim(UserName)=@UserLog))
+			(b.UserGroupID is not null and 
+				(a.UserProfileID>(Select UserProfileID From [dbo].[Users] Where rtrim(UserName)=@UserLog)
+				or a.UserProfileID=1))
 
 )
 GO
