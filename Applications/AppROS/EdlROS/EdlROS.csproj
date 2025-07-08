@@ -54,9 +54,13 @@
     <Compile Include="IGM\cmConvenios.cs" />
     <Compile Include="IGM\cmDisponibilidadStock.cs" />
     <Compile Include="IGM\cmEstadosClientes.cs" />
+    <Compile Include="IGM\cmFarmacias.cs" />
+    <Compile Include="IGM\cmLaboratorios.cs" />
+    <Compile Include="IGM\cmLocalidades.cs" />
     <Compile Include="IGM\cmMotivosRechazos.cs" />
     <Compile Include="IGM\cmPedidos.cs" />
     <Compile Include="IGM\cmProductos.cs" />
+    <Compile Include="IGM\cmProvincias.cs" />
     <Compile Include="IGM\web\cmConsultaDisponibilidad.cs" />
     <Compile Include="IGM\web\xmlConsultaDisponibilidad.cs" />
     <Compile Include="IGM\web\xmlDatosFacturacion.cs" />

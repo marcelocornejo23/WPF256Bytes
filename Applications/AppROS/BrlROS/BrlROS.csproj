@@ -72,6 +72,9 @@
     <Compile Include="IGM\brConvenios.cs" />
     <Compile Include="IGM\brDisponibilidadStock.cs" />
     <Compile Include="IGM\brEstadosClientes.cs" />
+    <Compile Include="IGM\brFarmacias.cs" />
+    <Compile Include="IGM\brLaboratorios.cs" />
+    <Compile Include="IGM\brLocalidades.cs" />
     <Compile Include="IGM\brMotivosRechazos.cs" />
     <Compile Include="IGM\brPedidos.cs" />
     <Compile Include="IGM\brProcess.cs" />
@@ -79,6 +82,7 @@
     <Compile Include="IGM\web\brConsultaDisponibilidad.cs" />
     <Compile Include="IGM\web\brDatosFacturacion.cs" />
     <Compile Include="IGM\web\brEstadoPedidos.cs" />
+    <Compile Include="IGM\brProvincias.cs" />
     <Compile Include="IGM\web\brSolicitudPedidos.cs" />
     <Compile Include="Osde\brActivia.cs" />
     <Compile Include="Osde\brRecetasElectronicas.cs" />

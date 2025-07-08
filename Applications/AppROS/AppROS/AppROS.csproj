@@ -145,8 +145,11 @@
     <Compile Include="CustomControls\IGM\cboCustomers.cs" />
     <Compile Include="CustomControls\IGM\cboDisponibilidadStock.cs" />
     <Compile Include="CustomControls\IGM\cboEstadosClientes.cs" />
+    <Compile Include="CustomControls\IGM\cboLaboratorios.cs" />
+    <Compile Include="CustomControls\IGM\cboLocalidades.cs" />
     <Compile Include="CustomControls\IGM\cboMotivosRechazos.cs" />
     <Compile Include="CustomControls\IGM\cboProductos.cs" />
+    <Compile Include="CustomControls\IGM\cboProvincias.cs" />
     <Compile Include="CustomControls\IGM\cboStdDoc.cs" />
     <Compile Include="Reports\IGM\dsRepsIGM.cs">
       <DependentUpon>dsRepsIGM.xsd</DependentUpon>
