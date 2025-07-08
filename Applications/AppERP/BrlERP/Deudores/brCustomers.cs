@@ -611,6 +611,7 @@ namespace BrlERP
                     oEntity.LimCredDay = Bdl256.fnHelper.ConvertToInt32(dr["LimCredDay"]);
                     oEntity.GenDaysTol = Bdl256.fnHelper.ConvertToInt32(dr["GenDaysTol"]);
                     oEntity.OwnChecks = Bdl256.fnHelper.ConvertToBoolean(dr["OwnChecks"]);
+                    oEntity.DatAdic = dr["DatAdic"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

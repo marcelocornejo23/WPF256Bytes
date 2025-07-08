@@ -202,7 +202,7 @@ Begin
 			limcredctr,limcredinv,limcredval,limcredday,gendaystol,ivaname,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
-			spersonid,persale,perpaid' 
+			spersonid,persale,perpaid,datadic' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

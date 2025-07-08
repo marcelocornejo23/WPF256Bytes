@@ -288,6 +288,7 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region FindMenuSide
         public static MenuSide FindMenuSide(DependencyObject child)
         {
             DependencyObject parent = VisualTreeHelper.GetParent(child);
@@ -298,5 +299,6 @@ namespace Wpf256.CustomControls
             else
                 return FindMenuSide(parent);
         }
+        #endregion
     }
 }

@@ -122,6 +122,7 @@ namespace AppERP
             obj.LimCredVal = oCustomer.LimCredVal;
             obj.GenDaysTol = oCustomer.GenDaysTol;
             obj.SPersonID = oCustomer.SPersonID;
+            obj.DatAdic = oCustomer.DatAdic;
             obj.Note = oCustomer.Note;
             btnBegin.IsEnabled = obj.CustomerID == 0 ? false : true;
             SPersonID.UpdList(obj.SPersonID, true);

@@ -55,6 +55,10 @@ namespace Bdl256
                         sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconnvpn"];
                     }
                 }
+                else
+                {
+                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconstring"];
+                }
             }
             else
             {

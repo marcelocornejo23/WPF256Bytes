@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256.CustomControls;
 
 namespace Wpf256
 {
@@ -69,8 +70,26 @@ namespace Wpf256
             }
         }
         #endregion
+
+        #region btnUserBack
+        private void btnUserBack_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                foreach (TouchMenu ctrl in ControlsHelper.FindVisualChildren<TouchMenu>(MenuFly))
+                {
+                    ctrl.Build(ctrl._SubMenu != "" ? ctrl._PadName : "", "");
+                }
+            }
+            catch { }
+        }
+        #endregion
     }
 
+    public class ccBtnUserBack : Button
+    {
+
+    }
     public class ccBtnSetting : Button
     {
         public ccBtnSetting()

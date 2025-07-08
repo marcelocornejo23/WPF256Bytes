@@ -24,7 +24,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vCustomers' and type='v')
 	DROP VIEW [sal].[vCustomers]
 GO
 
-Create View [sal].[vCustomers]
+Create or Alter View [sal].[vCustomers]
 As
 	Select a.Customerid,a.name,a.active,a.enabled,a.custtypeid,
 		a.admdoc,a.taxname,a.cuit,a.ivaid,IvaName=isnull(d.Name,''),
@@ -56,7 +56,8 @@ As
 		AccDeuID=isnull(z.AccDeuID,''),AccDeuName=isnull(z.AccDeuName,''),
 		AccAcrID=case when isnull(z.AccAcrID,'')<>'' then isnull(z.AccAcrID,'') else isnull(w.AccVtaID,'') end,
 		AccAcrName=case when isnull(z.AccAcrID,'')<>'' then isnull(z.AccAcrName,'') else isnull(x.Name,'') end,
-		SPersonID=isnull(z.SPersonID,0),PerSale=isnull(z.PerSale,0),PerPaid=isnull(z.PerPaid,0)
+		SPersonID=isnull(z.SPersonID,0),PerSale=isnull(z.PerSale,0),PerPaid=isnull(z.PerPaid,0),
+		DatAdic=''
 		From [sal].[Customers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[Customers] c On a.CustPayID=c.CustomerID 

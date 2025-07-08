@@ -17,6 +17,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Interop;
 using System.Globalization;
 using System.IO;
+using Wpf256.CustomControls;
 
 namespace Wpf256
 {

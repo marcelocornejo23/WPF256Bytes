@@ -64,6 +64,7 @@ namespace EdlERP
         private string _custpayname;
         private bool? _ownchecks;
         private bool? _fce;
+        private string _datadic;
         #endregion
 
         #region Properties
@@ -352,6 +353,11 @@ namespace EdlERP
         {
             get { return _custpayname; }
             set { _custpayname = value; RaisePropertyChanged("CustPayName"); }
+        }
+        public string DatAdic
+        {
+            get { return _datadic; }
+            set { _datadic = value; RaisePropertyChanged("DatAdic"); }
         }
         #endregion
 

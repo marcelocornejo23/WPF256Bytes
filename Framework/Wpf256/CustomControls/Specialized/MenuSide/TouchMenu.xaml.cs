@@ -19,8 +19,8 @@ namespace Wpf256.CustomControls
     {
         public List<Edl256.edMenu> oEntities;
         private int ColumnMax = bcApplication.MenuTouchColumn;
-        private string _PadName;
-        private string _SubMenu;
+        public string _PadName;
+        public string _SubMenu;
         public TouchMenu()
         {
             InitializeComponent();
