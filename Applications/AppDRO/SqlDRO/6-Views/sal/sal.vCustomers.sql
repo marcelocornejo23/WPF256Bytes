@@ -51,12 +51,13 @@ As
 		AccAcrName=case when isnull(z.AccAcrID,'')<>'' then isnull(z.AccAcrName,'') else isnull(x.Name,'') end,
 		SPersonID=isnull(z.SPersonID,0),PerSale=isnull(z.PerSale,0),PerPaid=isnull(z.PerPaid,0),
 		Discount3=isnull(z.Discount3,0),Discount4=isnull(z.Discount4,0),
-		PListID=isnull(z.PListID,0)
+		PListID=isnull(z.PListID,0),DatAdic=isnull(f.Name,'')
 		From [sal].[Customers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[Customers] c On a.CustPayID=c.CustomerID 
 		Left Outer Join [acc].[Iva] d On a.IvaID=d.IvaID
 		Left Outer Join [dbo].[Parameters] e On e.ParameterID=1
+		Left Outer Join [sal].[PricesList] f On a.PListID=f.PListID
 		Left Outer Join [acc].[ParIngBrutos] w On b.ProvinceID=w.ProvinceID
 		Left Outer Join [acc].[Accounts] x On w.AccVtaID=x.AccountID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID

@@ -219,7 +219,7 @@ Begin
 			invprod,invtypeid,smanagerid,amanagerid,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
-			spersonid,persale,perpaid,utilic'			
+			spersonid,persale,perpaid,utilic,datadic'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

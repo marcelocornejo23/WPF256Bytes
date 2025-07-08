@@ -28,7 +28,7 @@ Begin
 								and (b.Incidence=1 or (@IngID>0 and a.DocID=@IngID))
 						)
 					Group By a.DocID)
-				and (@IngID=0 or @IngID=DocID)
+				OR (@IngID=0 or @IngID=DocID)
 	End Try
 	Begin Catch
 		Set @Flag=-1
