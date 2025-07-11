@@ -38,6 +38,8 @@ Begin
 				Group By a.StockID,a.ProductID,a.QtySRes
 				Having a.QtySRes<>case when sum(b.QtySRes) is null then 0 else SUM(b.QtySRes) end) b
 				Where a.StockID=b.StockID and a.ProductID=b.ProductID
+			Insert Into [dbo].[Jobs] (JobName) 
+				Values('[WebRosfar].[erp].[uspUpdControlStock]')
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -46,7 +48,7 @@ Begin
 			@ErrorSeverity Int,@ErrorState Int
 		Exec [dbo].[uspErrorLog] @ErrorID Output
 		Insert Into [dbo].[Jobs] (JobName,ErrorLogID) 
-			Values('[WebRosfar].[erp].[uspUpdProductosDisponibilidad]',@ErrorID)
+			Values('[WebRosfar].[erp].[uspUpdControlStock]',@ErrorID)
 		Select @ErrorMessage='Error Nº: '+Right('00000000'+Convert(varchar(8),@ErrorID),8)+
 			' No se pudo grabar este proceso',
 			@ErrorSeverity=Error_Severity(),@ErrorState=Error_State();
