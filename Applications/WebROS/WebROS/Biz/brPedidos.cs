@@ -249,6 +249,8 @@ namespace WebROS.Biz
                         oFacturacion.CantidadEnConflicto = (int)Helpers.GetValueSafely<int>(dr, "CantidadEnConflicto");
                         oFacturacion.MotivoConflicto = (int)Helpers.GetValueSafely<int>(dr, "MotivoConflicto");
                         oRenglon.NumeroRenglon = (int)Helpers.GetValueSafely<int>(dr, "NumeroRenglon");
+                        oFacturacion.ImporteNetoRenglon = (decimal)Helpers.GetValueSafely<decimal>(dr, "ImporteNetoRenglon");
+                        oFacturacion.ImporteTotalRenglon = (decimal)Helpers.GetValueSafely<decimal>(dr, "ImporteTotalRenglon");
                         oRenglon.Facturacion = oFacturacion;
                         oRenglones.Add(oRenglon);
                     }

@@ -12,7 +12,7 @@ Begin
 					CantidadEntregada=z.CantidadFacturada,
 					CantidadFacturada=z.CantidadFacturada,
 					ImporteNetoRenglon=round(z.PrecioFacturado*z.CantidadFacturada,2),
-					ImporteTotalRenglon=round(z.PrecioFacturado*z.CantidadFacturada,2)
+					ImporteTotalRenglon=round(z.PrecioPublico*z.CantidadFacturada,2)
 				From [igm].[PedidosRenglones] y,
 				(Select IdPedido=a.IdPedido,
 					PrecioPublico=d.PrecioPublico,PrecioReferencia=d.PrecioReferencia,
