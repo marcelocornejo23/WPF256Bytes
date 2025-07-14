@@ -122,7 +122,6 @@ ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Gtin]
 GO
 
 
---SE PERMITE QUE UN PRODUCTOS QUE NO SEAN ETICOS GENERALES PUEDAN TENER EL MISMO CODIGO DE ALFABETA
 IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
 	OBJECT_ID(N'[pro].[CK_pro.Products_AlfaBetaID]') 
 	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
@@ -132,21 +131,30 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION  [pro].[ufnChkProductsAlfaBetaID]
 GO
-Create Or Alter Function [pro].[ufnChkProductsAlfaBetaID]
+Create or Alter Function [pro].[ufnChkProductsAlfaBetaID]
 	(@AlfaBetaID int,@Active bit,@ProductID int,@HTypeID int)
 Returns Int
 AS
+--SE PERMITE QUE DOS PRODUCTOS PUEDAN TENER EL MISMO CODIGO DE ALFABETA
+--ESTANDO AMBOS ACTIVOS SI PERTENECEN A OTRO TIPO DE PRODUCTOS
+--EJ: NO PUEDE HABER DOS PRODUCTOS ETICOS CON EL MISMO CODIGO ALFABETA
+--PERO SI QUE UNO SEA ETICO Y OTRO TROQUEL ANULADO
 Begin
 	Declare @RetVal Int
 	Set @RetVal=(Select Top 1 AlfaBetaID 
 		From [pro].[Products] 
 		Where AlfaBetaID=@AlfaBetaID and Active=1 
-			and @HTypeID>1 and HTypeID<>1
+			and HTypeID=@HTypeID
 			and ProductID<>@ProductID
 			and @Active=1)
 	If @RetVal is null Set @RetVal=99999999
 	Return (@RetVal)
 End
+GO
+
+Declare @RetVal int
+Set @RetVal=[pro].[ufnChkProductsAlfaBetaID](46213,1,80808,3)
+Select @RetVal
 GO
 Alter Table [pro].[Products]
 	With NoCheck Add Constraint [CK_pro.Products_AlfaBetaID]
