@@ -72,31 +72,28 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="AppWPF">
-      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\AppWPF.exe</HintPath>
+      <HintPath>bin\DLL\AppWPF.exe</HintPath>
     </Reference>
     <Reference Include="Bdl256">
-      <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Bdl256.dll</HintPath>
+      <HintPath>bin\DLL\Bdl256.dll</HintPath>
     </Reference>
     <Reference Include="Brl256">
-      <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Brl256.dll</HintPath>
-    </Reference>
-    <Reference Include="BrlWPF">
-      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\BrlWPF.dll</HintPath>
+      <HintPath>bin\DLL\Brl256.dll</HintPath>
     </Reference>
     <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="CrystalDecisions.ReportSource, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="CrystalDecisions.Shared, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="Dal256">
-      <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Dal256.dll</HintPath>
+      <HintPath>bin\DLL\Dal256.dll</HintPath>
     </Reference>
     <Reference Include="DalWPF">
-      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\DalWPF.dll</HintPath>
+      <HintPath>bin\DLL\DalWPF.dll</HintPath>
     </Reference>
     <Reference Include="Edl256">
-      <HintPath>..\..\..\Framework\Wpf256\bin\Debug\Edl256.dll</HintPath>
+      <HintPath>bin\DLL\Edl256.dll</HintPath>
     </Reference>
     <Reference Include="EdlWPF">
-      <HintPath>..\..\AppWPF\AppWPF\bin\Debug\EdlWPF.dll</HintPath>
+      <HintPath>bin\DLL\EdlWPF.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
@@ -119,8 +116,7 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
-    <Reference Include="Wpf256, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="Wpf256">
       <HintPath>bin\DLL\Wpf256.dll</HintPath>
     </Reference>
   </ItemGroup>
@@ -145,6 +141,7 @@
     <Compile Include="CustomControls\IGM\cboCustomers.cs" />
     <Compile Include="CustomControls\IGM\cboDisponibilidadStock.cs" />
     <Compile Include="CustomControls\IGM\cboEstadosClientes.cs" />
+    <Compile Include="CustomControls\IGM\cboEstadosPedidos.cs" />
     <Compile Include="CustomControls\IGM\cboLaboratorios.cs" />
     <Compile Include="CustomControls\IGM\cboLocalidades.cs" />
     <Compile Include="CustomControls\IGM\cboMotivosRechazos.cs" />
@@ -177,8 +174,8 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\IGM\rpFarmacias.cs">
-      <DependentUpon>rpFarmacias.rpt</DependentUpon>
+    <Compile Include="Reports\IGM\rpClientes.cs">
+      <DependentUpon>rpClientes.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -195,8 +192,8 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\rpComputers.cs">
-      <DependentUpon>rpComputers.rpt</DependentUpon>
+    <Compile Include="Reports\IGM\rpFarmacias.cs">
+      <DependentUpon>rpFarmacias.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -270,6 +267,15 @@
     </Compile>
     <Compile Include="Views\IGM\Proc\cnProcStockErpWeb.xaml.cs">
       <DependentUpon>cnProcStockErpWeb.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Reps\cnRepsPedidosWeb.xaml.cs">
+      <DependentUpon>cnRepsPedidosWeb.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Reps\cnRepsProductosWeb.xaml.cs">
+      <DependentUpon>cnRepsProductosWeb.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\IGM\Reps\cnRepsFarmaciasWeb.xaml.cs">
+      <DependentUpon>cnRepsFarmaciasWeb.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\IGM\Temp\cnDocsBudGets.xaml.cs">
       <DependentUpon>cnDocsBudGets.xaml</DependentUpon>
@@ -428,6 +434,18 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\IGM\Reps\cnRepsPedidosWeb.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Reps\cnRepsProductosWeb.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\IGM\Reps\cnRepsFarmaciasWeb.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\IGM\Temp\cnDocsBudGets.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -555,9 +573,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpProductos.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\IGM\rpFarmacias.rpt">
+    <EmbeddedResource Include="Reports\IGM\rpClientes.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpFarmacias.cs</LastGenOutput>
+      <LastGenOutput>rpClientes.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rpPermissions.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -567,9 +585,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpPrinters.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\rpComputers.rpt">
+    <EmbeddedResource Include="Reports\IGM\rpFarmacias.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpComputers.cs</LastGenOutput>
+      <LastGenOutput>rpFarmacias.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\rpMenu.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

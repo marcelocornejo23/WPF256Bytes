@@ -1,0 +1,69 @@
+﻿<ui:cnReps x:Class="AppROS.cnRepsPedidosWeb"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"             
+    xmlns:ros="clr-namespace:AppROS"
+    mc:Ignorable="d" 
+    d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
+            Key="Desde:" valBinding="True"
+            cntMargin="57,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateEnd" 
+            Key="Hasta:" valBinding="True"
+            cntMargin="230,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>        
+        <ros:ccCboConvenios Grid.Row="1" x:Name="CodigoConvenio" 
+            Key="Convenio:" valBinding="true" 
+            Margin="-5,0,0,0" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <ros:ccCboClientes Grid.Row="2" x:Name="CodigoCliente" 
+            Key="Farmacia:" valBinding="true" 
+            cntMargin="-5,5,0,0" valWidth="250"
+            cntTipNote="Las Búsquedas Pueden Realizarse Ingresando el Código Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"               
+            cboIsPreLoaded="False"
+            cboIsNumericSearch="True"
+            cboMinLengthToSearch="3" 
+            Key1="Codigo:" val1Path="ValStr0" lbl1Width="53" val1Width="40"
+            Key2="Localidad:" val2Path="ValStr3" lbl2Width="55" val2Width="163"
+            Key3="P:" val3Path="ValStr2" lbl3Width="15" val3Width="25" val3HorizontalAlignment="Center"
+            col0Header="codigo" col1Header="nombre" col2Header="pcia" col3Header="localidad"
+            col0Width="45" col1Width="200" col2Width="35" col3Width="200"
+            value1Path="descripcion" value2Path="prv" value3Path="localidad"
+            Style="{DynamicResource LbvComboMCEStyle}"/>                           
+        <ros:ccCboEstadosPedidos Grid.Row="3" x:Name="IdEstadoPedido" 
+            Key="Estado Pedido:" valBinding="true" 
+            Margin="-5,5,0,0" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <ros:ccCboMotivosRechazos Grid.Row="4" x:Name="IdMotivoRechazo" 
+            Key="Motivo Rechazo:" valBinding="true" 
+            Margin="-5,5,0,0" valWidth="250"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <ros:ccCboProductos Grid.Row="5" x:Name="CodigoAlfaBeta" 
+            Key="Producto:" valBinding="true" 
+            Margin="-5,5,0,0" valWidth="250"     
+            cboIsPreLoaded="False"
+            cboIsNumericSearch="True"
+            cboMinLengthToSearch="3"                            
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
+        <ros:ccCboLaboratorios Grid.Row="6" x:Name="CodigoLaboratorio" 
+            Key="Laboratorio:" valBinding="true"
+            Margin="-5,5,0,0" valWidth="250"                               
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+    </Grid>
+</ui:cnReps>
