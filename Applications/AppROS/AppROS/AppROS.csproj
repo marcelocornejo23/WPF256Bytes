@@ -156,8 +156,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepsIGM.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Reports\IGM\rpIgmPedidosDet.cs">
-      <DependentUpon>rpIgmPedidosDet.rpt</DependentUpon>
+    <Compile Include="Reports\IGM\rpIgmPedidosPro.cs">
+      <DependentUpon>rpIgmPedidosPro.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -537,9 +537,9 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\IGM\rpIgmPedidosDet.rpt">
+    <EmbeddedResource Include="Reports\IGM\rpIgmPedidosPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpIgmPedidosDet.cs</LastGenOutput>
+      <LastGenOutput>rpIgmPedidosPro.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\IGM\rpIgmPedidosSum.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

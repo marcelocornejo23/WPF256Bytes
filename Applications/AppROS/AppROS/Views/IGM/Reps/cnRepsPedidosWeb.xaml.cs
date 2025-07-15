@@ -25,16 +25,17 @@ namespace AppROS
             _oDefContext = def;
             _oEntContext = new EdlROS.IGM.rfPedidos();
             objRep = (EdlROS.IGM.rfPedidos)_oEntContext;
-            ReportTypes.Add(new Edl256.edReportType { Name = "PEDIDOS RECIBIDO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "PEDIDOS PRODUCTOS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "PEDIDOS FARMACIAS", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "PEDIDOS PRODUCTOS", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "PRODUCTOS FALTANTES" });
+            ReportFilter = "PENDIENTES,TODOS LOS PEDIDOS";
             InitializeComponent();
         }
 
         #region SelReport
         public override void SelReport(Wpf256.ucReps FormRep)
         {
-            CodigoConvenio.IsEnabled= objRep.Report == 0 || objRep.Report == 1 ? true : false;
+            CodigoConvenio.IsEnabled = objRep.Report == 0 || objRep.Report == 1 ? true : false;
             CodigoCliente.IsEnabled = objRep.Report == 0 || objRep.Report == 1 ? true : false;
             IdEstadoPedido.IsEnabled = objRep.Report == 0 || objRep.Report == 1 ? true : false;
             IdMotivoRechazo.IsEnabled = objRep.Report == 0 || objRep.Report == 1 ? true : false;
@@ -51,20 +52,20 @@ namespace AppROS
                 case 0:
                     #region PedidosSum
                     BrlROS.IGM.brRepPedidos oBiz0 = new BrlROS.IGM.brRepPedidos();
-                    List<EdlROS.IGM.rpPedidosSum> oCol0 = oBiz0.RepDataSum(objRep.Report,
+                    List<EdlROS.IGM.rpPedidosSum> oCol0 = oBiz0.RepDataSum(objRep.Filter,
                         objRep.CodigoConvenio, objRep.CodigoCliente,
-                        objRep.IdEstadoPedido,objRep.IdMotivoRechazo,
-                        objRep.DateIni, objRep.DateIni, Wpf256.bcApplication._UserLog);
+                        objRep.IdEstadoPedido, objRep.IdMotivoRechazo,
+                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
                     var SortedList0 = oCol0.OrderBy(x => x.CreDate);
                     Reports.IGM.dsRepsIGM.dtPedidosDataTable dt0 = new Reports.IGM.dsRepsIGM.dtPedidosDataTable();
                     foreach (EdlROS.IGM.rpPedidosSum item in SortedList0)
                     {
                         dt0.AdddtPedidosRow(item.CreDate, Wpf256.BaseHelper.StrZero(item.IdPedido, 8),
                             Wpf256.BaseHelper.StrZero(item.NumeroPedido, 6), item.AutorizacionNumero,
-                            Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente, 
+                            Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente,
                             item.Prv, item.Localidad, item.CodigpConvenio,
                             item.Convenio, item.EstadoPedido, item.DescripcionMotivoRechazo,
-                            Wpf256.BaseHelper.StrZero(item.DocID, 8),
+                            Wpf256.BaseHelper.StrZero(item.DocID, 8, true),
                             item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmPedidosSum(), dt0, oCF);
@@ -73,38 +74,38 @@ namespace AppROS
                 case 1:
                     #region PedidosDet
                     BrlROS.IGM.brRepPedidos oBiz1 = new BrlROS.IGM.brRepPedidos();
-                    List<EdlROS.IGM.rpPedidosDet> oCol1 = oBiz1.RepDataDet(objRep.Report,
+                    List<EdlROS.IGM.rpPedidosDet> oCol1 = oBiz1.RepDataDet(objRep.Filter,
                         objRep.CodigoConvenio, objRep.CodigoCliente,
                         objRep.IdEstadoPedido, objRep.IdMotivoRechazo,
                         objRep.CodigoAlfaBeta, objRep.CodigoLaboratorio,
-                        objRep.DateIni, objRep.DateIni, Wpf256.bcApplication._UserLog);
+                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
                     var SortedList1 = oCol1.OrderBy(x => x.CreDate);
                     Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable dt1 = new Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable();
                     foreach (EdlROS.IGM.rpPedidosDet item in SortedList1)
                     {
                         dt1.AdddtPedidosRenglonesRow(item.CreDate, Wpf256.BaseHelper.StrZero(item.IdPedido, 5),
                             Wpf256.BaseHelper.StrZero(item.NumeroPedido, 6), item.AutorizacionNumero,
-                            Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente, 
+                            Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente,
                             item.Prv, item.Localidad, item.CodigpConvenio,
                             item.Convenio, item.EstadoPedido, item.DescripcionMotivoRechazo,
-                            Wpf256.BaseHelper.StrZero(item.DocID, 8),
+                            Wpf256.BaseHelper.StrZero(item.DocID, 8, true),
                             item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura,
                             Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Producto, item.Laboratorio,
                             item.CantidadPedida, item.CantidadEnFalta, item.CantidadEntregada);
                     }
-                    FormRep.BuildReport(new Reports.IGM.rpIgmPedidosDet(), dt1, oCF);
+                    FormRep.BuildReport(new Reports.IGM.rpIgmPedidosPro(), dt1, oCF);
                     break;
                 #endregion
                 case 2:
                     #region PedidosFal
                     BrlROS.IGM.brRepPedidos oBiz2 = new BrlROS.IGM.brRepPedidos();
                     List<EdlROS.IGM.rpPedidosFal> oCol2 = oBiz2.RepDataFal(objRep.CodigoLaboratorio,
-                        objRep.DateIni,objRep.DateIni, Wpf256.bcApplication._UserLog);
+                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
                     var SortedList2 = oCol2.OrderBy(x => x.Producto);
                     Reports.IGM.dsRepsIGM.dtPedidosFaltantesDataTable dt2 = new Reports.IGM.dsRepsIGM.dtPedidosFaltantesDataTable();
                     foreach (EdlROS.IGM.rpPedidosFal item in SortedList2)
                     {
-                        dt2.AdddtPedidosFaltantesRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Producto, 
+                        dt2.AdddtPedidosFaltantesRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Producto,
                             item.CodigoLaboratorio, item.Laboratorio, item.CantidadEnFalta);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmPedidosFal(), dt2, oCF);
