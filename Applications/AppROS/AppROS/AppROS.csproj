@@ -168,50 +168,26 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\IGM\rpProductos.cs">
-      <DependentUpon>rpProductos.rpt</DependentUpon>
+    <Compile Include="Reports\IGM\rpIgmPedidosFal.cs">
+      <DependentUpon>rpIgmPedidosFal.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\IGM\rpClientes.cs">
-      <DependentUpon>rpClientes.rpt</DependentUpon>
+    <Compile Include="Reports\IGM\rpIgmProductos.cs">
+      <DependentUpon>rpIgmProductos.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\rpPermissions.cs">
-      <DependentUpon>rpPermissions.rpt</DependentUpon>
+    <Compile Include="Reports\IGM\rpIgmClientes.cs">
+      <DependentUpon>rpIgmClientes.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\rpPrinters.cs">
-      <DependentUpon>rpPrinters.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\IGM\rpFarmacias.cs">
-      <DependentUpon>rpFarmacias.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\rpMenu.cs">
-      <DependentUpon>rpMenu.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\rpPermissionGroups.cs">
-      <DependentUpon>rpPermissionGroups.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\rpUsers.cs">
-      <DependentUpon>rpUsers.rpt</DependentUpon>
+    <Compile Include="Reports\IGM\rpIgmFarmacias.cs">
+      <DependentUpon>rpIgmFarmacias.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -569,37 +545,21 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpIgmPedidosSum.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\IGM\rpProductos.rpt">
+    <EmbeddedResource Include="Reports\IGM\rpIgmPedidosFal.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpProductos.cs</LastGenOutput>
+      <LastGenOutput>rpIgmPedidosFal.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\IGM\rpClientes.rpt">
+    <EmbeddedResource Include="Reports\IGM\rpIgmProductos.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpClientes.cs</LastGenOutput>
+      <LastGenOutput>rpIgmProductos.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\rpPermissions.rpt">
+    <EmbeddedResource Include="Reports\IGM\rpIgmClientes.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpPermissions.cs</LastGenOutput>
+      <LastGenOutput>rpIgmClientes.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\rpPrinters.rpt">
+    <EmbeddedResource Include="Reports\IGM\rpIgmFarmacias.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpPrinters.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\IGM\rpFarmacias.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpFarmacias.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\rpMenu.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpMenu.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\rpPermissionGroups.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpPermissionGroups.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\rpUsers.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpUsers.cs</LastGenOutput>
+      <LastGenOutput>rpIgmFarmacias.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="AppROS_TemporaryKey.pfx" />
     <None Include="Connected Services\srvActivia\WSActiviaC.wsdl" />

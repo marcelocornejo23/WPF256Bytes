@@ -24,11 +24,12 @@ namespace BrlROS.IGM
                     oEntity.CodigoCliente = Bdl256.fnHelper.ConvertToInt32(dr["IdCliente"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
-                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
+                    oEntity.Descripcion = dr["Nombre"].ToString().Trim();
                     oEntity.Direccion = dr["Direccion"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Localidad = dr["Localidad"].ToString().Trim();
                     oEntity.Prv = dr["Prv"].ToString().Trim();
+                    oEntity.Provincia = dr["Provincia"].ToString().Trim();
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.Gln = dr["Gln"].ToString().Trim();
                     oEntity.CodigoPami = dr["CodigoPami"].ToString().Trim();

@@ -19,6 +19,7 @@ namespace EdlROS.IGM
         public string Direccion { get; set; }
         public string Localidad { get; set; }
         public string Prv { get; set; }
+        public string Provincia { get; set; }
         public bool ErpVinculado { get; set; }
         public bool ErpDiferencias { get; set; }
     }

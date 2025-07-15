@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AppWPF.Reports {
+namespace AppROS.Reports.IGM {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace AppWPF.Reports {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpMenu : ReportClass {
+    public class rpIgmClientes : ReportClass {
         
-        public rpMenu() {
+        public rpIgmClientes() {
         }
         
         public override string ResourceName {
             get {
-                return "rpMenu.rpt";
+                return "rpIgmClientes.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppWPF.Reports {
         
         public override string FullResourceName {
             get {
-                return "AppWPF.Reports.rpMenu.rpt";
+                return "AppROS.Reports.IGM.rpIgmClientes.rpt";
             }
             set {
                 // Do nothing
@@ -50,7 +50,7 @@ namespace AppWPF.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S01 {
+        public CrystalDecisions.CrystalReports.Engine.Section S100_Section1 {
             get {
                 return this.ReportDefinition.Sections[0];
             }
@@ -58,7 +58,7 @@ namespace AppWPF.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S02 {
+        public CrystalDecisions.CrystalReports.Engine.Section S200_Section2 {
             get {
                 return this.ReportDefinition.Sections[1];
             }
@@ -74,7 +74,7 @@ namespace AppWPF.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S06 {
+        public CrystalDecisions.CrystalReports.Engine.Section S300_Section3 {
             get {
                 return this.ReportDefinition.Sections[3];
             }
@@ -90,7 +90,7 @@ namespace AppWPF.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S10 {
+        public CrystalDecisions.CrystalReports.Engine.Section S400_Section4 {
             get {
                 return this.ReportDefinition.Sections[5];
             }
@@ -98,7 +98,7 @@ namespace AppWPF.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section S11 {
+        public CrystalDecisions.CrystalReports.Engine.Section S500_Section5 {
             get {
                 return this.ReportDefinition.Sections[6];
             }
@@ -106,9 +106,9 @@ namespace AppWPF.Reports {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpMenu : Component, ICachedReport {
+    public class CachedrpIgmClientes : Component, ICachedReport {
         
-        public CachedrpMenu() {
+        public CachedrpIgmClientes() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppWPF.Reports {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpMenu rpt = new rpMenu();
+            rpIgmClientes rpt = new rpIgmClientes();
             rpt.Site = this.Site;
             return rpt;
         }

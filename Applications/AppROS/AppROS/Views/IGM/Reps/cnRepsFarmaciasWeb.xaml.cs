@@ -56,13 +56,13 @@ namespace AppROS
                         switch (objRep.Orders)
                         {
                             case 1:
-                                grupo = item.Prv;
+                                grupo = item.Provincia;
                                 break;
                         }
                         dt0.AdddtFarmaciasRow(Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.CustomerID, item.Descripcion,
                             item.Direccion, item.Localidad, item.Prv, "", "", "", grupo);
                     }
-                    FormRep.BuildReport(new Reports.IGM.rpClientes(), dt0, oCF);
+                    FormRep.BuildReport(new Reports.IGM.rpIgmClientes(), dt0, oCF);
                     break;
                 #endregion
                 case 1:
@@ -91,7 +91,7 @@ namespace AppROS
                         dt1.AdddtFarmaciasRow(Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.CustomerID, item.Descripcion,
                             item.Direccion, item.Localidad, item.Prv, item.Cuit, item.Gln, item.CodigoPami, grupo);
                     }
-                    FormRep.BuildReport(new Reports.IGM.rpFarmacias(), dt1, oCF);
+                    FormRep.BuildReport(new Reports.IGM.rpIgmFarmacias(), dt1, oCF);
                     break;
                     #endregion
             }

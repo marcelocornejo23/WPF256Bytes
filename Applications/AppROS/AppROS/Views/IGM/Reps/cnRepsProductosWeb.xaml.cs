@@ -26,7 +26,7 @@ namespace AppROS
             _oEntContext = new EdlROS.IGM.rfProductos();
             objRep = (EdlROS.IGM.rfProductos)_oEntContext;
             ReportTypes.Add(new Edl256.edReportType { Name = "PRODUCTOS CONVENIOS" });
-            ReportOrders = "PRODUCTO,LABORATORIO";
+            ReportOrders = "PRODUCTO,LABORATORIO,STOCK";
             InitializeComponent();
         }
 
@@ -46,6 +46,9 @@ namespace AppROS
                         case 1:
                             SortedList0 = oCol0.OrderBy(x => x.Laboratorio).ThenBy(x => x.Descripcion);
                             break;
+                        case 2:
+                            SortedList0 = oCol0.OrderByDescending(x => x.CantidadDisponible);
+                            break;
                     }
                     Reports.IGM.dsRepsIGM.dtProductosDataTable dt0 = new Reports.IGM.dsRepsIGM.dtProductosDataTable();
                     foreach (EdlROS.IGM.enProductos item in SortedList0)
@@ -60,7 +63,7 @@ namespace AppROS
                         dt0.AdddtProductosRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Descripcion, !item.SinFalta, item.CodigoBarras,
                             item.Troquel, item.Laboratorio, item.Stock, item.Reservado, item.CantidadDisponible, grupo);
                     }
-                    FormRep.BuildReport(new Reports.IGM.rpProductos(), dt0, oCF);
+                    FormRep.BuildReport(new Reports.IGM.rpIgmProductos(), dt0, oCF);
                     break;
                 #endregion
             }

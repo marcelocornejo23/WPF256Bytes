@@ -67,7 +67,7 @@ namespace AppROS
                             Wpf256.BaseHelper.StrZero(item.DocID, 8),
                             item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura);
                     }
-                    FormRep.BuildReport(new Reports.IGM.rpProductos(), dt0, oCF);
+                    FormRep.BuildReport(new Reports.IGM.rpIgmPedidosSum(), dt0, oCF);
                     break;
                 #endregion
                 case 1:
@@ -92,7 +92,7 @@ namespace AppROS
                             Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Producto, item.Laboratorio,
                             item.CantidadPedida, item.CantidadEnFalta, item.CantidadEntregada);
                     }
-                    FormRep.BuildReport(new Reports.IGM.rpProductos(), dt1, oCF);
+                    FormRep.BuildReport(new Reports.IGM.rpIgmPedidosDet(), dt1, oCF);
                     break;
                 #endregion
                 case 2:
@@ -107,7 +107,7 @@ namespace AppROS
                         dt2.AdddtPedidosFaltantesRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Producto, 
                             item.CodigoLaboratorio, item.Laboratorio, item.CantidadEnFalta);
                     }
-                    FormRep.BuildReport(new Reports.IGM.rpProductos(), dt2, oCF);
+                    FormRep.BuildReport(new Reports.IGM.rpIgmPedidosFal(), dt2, oCF);
                     break;
                     #endregion
             }

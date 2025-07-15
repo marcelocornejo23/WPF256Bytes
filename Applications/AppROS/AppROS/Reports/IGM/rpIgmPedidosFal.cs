@@ -16,14 +16,14 @@ namespace AppROS.Reports.IGM {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpProductos : ReportClass {
+    public class rpIgmPedidosFal : ReportClass {
         
-        public rpProductos() {
+        public rpIgmPedidosFal() {
         }
         
         public override string ResourceName {
             get {
-                return "rpProductos.rpt";
+                return "rpIgmPedidosFal.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppROS.Reports.IGM {
         
         public override string FullResourceName {
             get {
-                return "AppROS.Reports.IGM.rpProductos.rpt";
+                return "AppROS.Reports.IGM.rpIgmPedidosFal.rpt";
             }
             set {
                 // Do nothing
@@ -106,9 +106,9 @@ namespace AppROS.Reports.IGM {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpProductos : Component, ICachedReport {
+    public class CachedrpIgmPedidosFal : Component, ICachedReport {
         
-        public CachedrpProductos() {
+        public CachedrpIgmPedidosFal() {
         }
         
         [Browsable(false)]
@@ -145,7 +145,7 @@ namespace AppROS.Reports.IGM {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpProductos rpt = new rpProductos();
+            rpIgmPedidosFal rpt = new rpIgmPedidosFal();
             rpt.Site = this.Site;
             return rpt;
         }
