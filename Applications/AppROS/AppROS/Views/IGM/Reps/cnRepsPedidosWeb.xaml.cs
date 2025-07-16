@@ -28,6 +28,7 @@ namespace AppROS
             ReportTypes.Add(new Edl256.edReportType { Name = "PEDIDOS FARMACIAS", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "PEDIDOS PRODUCTOS", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "PRODUCTOS FALTANTES" });
+            ReportOrders = "FECHA ASCENDENTE,FECHA DESCENDENTE";
             ReportFilter = "PENDIENTES,TODOS LOS PEDIDOS";
             InitializeComponent();
         }
@@ -41,6 +42,8 @@ namespace AppROS
             IdMotivoRechazo.IsEnabled = objRep.Report == 0 || objRep.Report == 1 ? true : false;
             CodigoAlfaBeta.IsEnabled = objRep.Report == 1 ? true : false;
             CodigoLaboratorio.IsEnabled = objRep.Report == 1 || objRep.Report == 2 ? true : false;
+            OrdersEnabled = objRep.Report == 0 || objRep.Report == 1 ? true : false;
+            FilterEnabled = objRep.Report == 0 || objRep.Report == 1 ? true : false;
         }
         #endregion
 
@@ -57,16 +60,19 @@ namespace AppROS
                         objRep.IdEstadoPedido, objRep.IdMotivoRechazo,
                         objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
                     var SortedList0 = oCol0.OrderBy(x => x.CreDate);
+                    if (objRep.Orders == 1) SortedList0 = oCol0.OrderByDescending(x => x.CreDate);
                     Reports.IGM.dsRepsIGM.dtPedidosDataTable dt0 = new Reports.IGM.dsRepsIGM.dtPedidosDataTable();
                     foreach (EdlROS.IGM.rpPedidosSum item in SortedList0)
                     {
+                        string flag = item.EstadoPedido.Substring(0, 1);
+                        if (flag == "P" & item.DocID == 0) flag = "W";
                         dt0.AdddtPedidosRow(item.CreDate, Wpf256.BaseHelper.StrZero(item.IdPedido, 8),
                             Wpf256.BaseHelper.StrZero(item.NumeroPedido, 6), item.AutorizacionNumero,
                             Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente,
                             item.Prv, item.Localidad, item.CodigpConvenio,
                             item.Convenio, item.EstadoPedido, item.DescripcionMotivoRechazo,
                             Wpf256.BaseHelper.StrZero(item.DocID, 8, true),
-                            item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura);
+                            item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura, flag);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmPedidosSum(), dt0, oCF);
                     break;
@@ -80,9 +86,12 @@ namespace AppROS
                         objRep.CodigoAlfaBeta, objRep.CodigoLaboratorio,
                         objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
                     var SortedList1 = oCol1.OrderBy(x => x.CreDate);
+                    if (objRep.Orders == 1) SortedList1 = oCol1.OrderByDescending(x => x.CreDate);
                     Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable dt1 = new Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable();
                     foreach (EdlROS.IGM.rpPedidosDet item in SortedList1)
                     {
+                        string flag = item.EstadoPedido.Substring(0, 1);
+                        if (flag == "P" & item.DocID == 0) flag = "W";
                         dt1.AdddtPedidosRenglonesRow(item.CreDate, Wpf256.BaseHelper.StrZero(item.IdPedido, 5),
                             Wpf256.BaseHelper.StrZero(item.NumeroPedido, 6), item.AutorizacionNumero,
                             Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente,
@@ -91,7 +100,7 @@ namespace AppROS
                             Wpf256.BaseHelper.StrZero(item.DocID, 8, true),
                             item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura,
                             Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Producto, item.Laboratorio,
-                            item.CantidadPedida, item.CantidadEnFalta, item.CantidadEntregada);
+                            item.CantidadPedida, item.CantidadEnFalta, item.CantidadEntregada, flag);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmPedidosPro(), dt1, oCF);
                     break;
