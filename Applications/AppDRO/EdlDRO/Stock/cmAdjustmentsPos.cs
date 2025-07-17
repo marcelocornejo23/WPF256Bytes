@@ -109,6 +109,10 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgAdjustmentPosDetail> Detail = new Edl256.FullObservableCollection<dgAdjustmentPosDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQuantity");
             if (DocID != 0)
             {
@@ -219,6 +223,7 @@ namespace EdlDRO
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

@@ -177,6 +177,10 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgDesOrdersDetail> Detail = new Edl256.FullObservableCollection<dgDesOrdersDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQtyRet");
             RaisePropertyChanged("SumQtyDes");
             RaisePropertyChanged("SumQtyFal");
@@ -316,6 +320,7 @@ namespace EdlDRO
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

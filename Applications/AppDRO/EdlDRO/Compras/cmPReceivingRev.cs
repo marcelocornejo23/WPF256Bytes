@@ -252,6 +252,11 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgReceivingRevDetail> Series = new Edl256.FullObservableCollection<dgReceivingRevDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQtyRem");
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyRet");
@@ -368,6 +373,16 @@ namespace EdlDRO.Compras
         {
             if (Detail != null) Detail.Clear();
             if (PGroup != null) PGroup.Clear();
+        }
+        #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                TotalList();
+            }
         }
         #endregion
     }

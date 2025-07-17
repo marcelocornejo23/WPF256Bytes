@@ -84,7 +84,7 @@ namespace AppDRO
                         case "PC":
                             EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                             BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
-                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.DocDate, objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID, 
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
@@ -210,7 +210,7 @@ namespace AppDRO
                         EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                         BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                         if (KeyPostSearch == Key.Multiply)
-                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.DocDate, objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
@@ -428,7 +428,7 @@ namespace AppDRO
                         case "PC":
                             EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                             BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
-                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.DocDate, objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
@@ -554,7 +554,7 @@ namespace AppDRO
                         EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                         BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                         if (KeyPostSearch == Key.Multiply)
-                            oEntities = oBrlCom.GetProductsInf(objCom.SupplierID,
+                            oEntities = oBrlCom.GetProductsInf(objCom.DocDate, objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else

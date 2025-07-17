@@ -427,6 +427,10 @@ namespace EdlDRO.Compras
 
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -660,6 +664,7 @@ namespace EdlDRO.Compras
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

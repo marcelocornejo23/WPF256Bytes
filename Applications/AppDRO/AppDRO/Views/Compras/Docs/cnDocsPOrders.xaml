@@ -120,11 +120,12 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
+                <!--cntIsReadOnly="True"-->
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" lblWidth="40" cntMargin="0,0,0,0"
                     cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
-                    cntIsReadOnly="True"
+                    cntIsReadOnly="False"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
                     cntTabOrder="1" valBinding="true" 
@@ -235,7 +236,7 @@
                             <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellStyle>
                                     <Style>
                                         <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
@@ -247,6 +248,12 @@
                                         <TextBlock Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxDecimal Text="{Binding Path=UnitPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>                                
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DTO" Width="45">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -408,12 +415,18 @@
                             <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="75" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="75" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxDecimal Text="{Binding Path=UnitPrice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DTO" Width="45">
                                 <DataGridTemplateColumn.CellTemplate>

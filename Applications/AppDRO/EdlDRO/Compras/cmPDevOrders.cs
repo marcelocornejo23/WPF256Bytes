@@ -222,6 +222,10 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -358,6 +362,7 @@ namespace EdlDRO.Compras
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

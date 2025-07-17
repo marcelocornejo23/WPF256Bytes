@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlERP.Afip;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,6 +19,8 @@ namespace AppDRO
 {
     public partial class cnDocsPOrders : Wpf256.cnDocs
     {
+        //TESTING DOCDATE READONLY XML, UPDATEPRICES
+
         private EdlDRO.Compras.cmDocOrder objDoc;
         private List<EdlDRO.enTemplate> _Templates = new List<EdlDRO.enTemplate>();
         public cnDocsPOrders()
@@ -48,10 +51,11 @@ namespace AppDRO
                 BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
                 _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("OC");
                 EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-                if (FormAction == Wpf256.Forms.Action.Update)
-                {
-                    UpdatePrices();
-                }
+                //TESTING////////////////////////////////////////
+                //if (FormAction == Wpf256.Forms.Action.Update)
+                //{
+                //    UpdatePrices();
+                //}
                 BrlDRO.Compras.brTemplates oBit = new BrlDRO.Compras.brTemplates();
                 _Templates = oBit.GetList(Wpf256.bcApplication._UserLog);
             }

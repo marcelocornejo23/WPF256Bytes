@@ -26,7 +26,6 @@ namespace EdlDRO.Compras
             DocTyp = "PC";
         }
         public int EventTypeID = 0;
-        private DateTime _docdate;
         private int _templateid;
         private int _paytypeid;
         private int _paymethid;
@@ -36,11 +35,6 @@ namespace EdlDRO.Compras
         private int _decprice;
         private int _priority;
         private decimal _amount;
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
-        }
         public int DaysDue
         {
             get { return _daysdue; }
@@ -276,13 +270,17 @@ namespace EdlDRO.Compras
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQtyOrd");
-            RaisePropertyChanged("SumQtyFal");
-            RaisePropertyChanged("SumTotOrd");
+            TotalList();
         }
         #endregion
 
         #region SubTotales
+        private void TotalList()
+        {
+            RaisePropertyChanged("SumQtyOrd");
+            RaisePropertyChanged("SumQtyFal");
+            RaisePropertyChanged("SumTotOrd");
+        }
         public int SumQtyOrd
         {
             get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyOrd).Sum(); }
@@ -390,6 +388,7 @@ namespace EdlDRO.Compras
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

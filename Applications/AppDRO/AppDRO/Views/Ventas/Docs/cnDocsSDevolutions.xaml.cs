@@ -227,7 +227,7 @@ namespace AppDRO
                         objDoc.Detail[IndexRow].QtyRdv = IsLeftClick ? 0 : objDoc.Detail[IndexRow].QtyIng;
                         break;
                 }
-                objDoc.SetSum();
+                objDoc.TotalList();
             }
         }
         #endregion

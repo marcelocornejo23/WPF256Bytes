@@ -57,7 +57,14 @@ namespace Bdl256
                 }
                 else
                 {
-                    sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconstring"];
+                    if (System.Configuration.ConfigurationManager.AppSettings["apptesting"].ToLower() == "true")
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLtesting"];
+                    }
+                    else
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLconstring"];
+                    }
                 }
             }
             else
@@ -91,6 +98,16 @@ namespace Bdl256
                     else
                     {
                         sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVconnvpn"];
+                    }
+                }
+                {
+                    if (System.Configuration.ConfigurationManager.AppSettings["apptesting"].ToLower() == "true")
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVtesting"];
+                    }
+                    else
+                    {
+                        sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVconstring"];
                     }
                 }
             }

@@ -397,6 +397,10 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgDevolutionDetail> Detail = new Edl256.FullObservableCollection<dgDevolutionDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -525,6 +529,10 @@ namespace EdlDRO.Compras
             {
                 i++;
                 item.Item = i;
+            }
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                TotalList();
             }
         }
         #endregion

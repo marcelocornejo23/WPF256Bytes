@@ -128,7 +128,11 @@ namespace EdlDRO.Ventas
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQtyPre");
+            TotalList();
+        }
+        private void TotalList()
+        {
+            RaisePropertyChanged("SumQuantity");
             RaisePropertyChanged("SumTotal");
             if (!IsGenByCode)
             {
@@ -315,6 +319,7 @@ namespace EdlDRO.Ventas
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

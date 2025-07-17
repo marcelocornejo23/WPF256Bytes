@@ -407,6 +407,10 @@ namespace EdlDRO.Ventas
         }
         private void PGroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQtyDoc");
             RaisePropertyChanged("SumQtyDev");
             RaisePropertyChanged("SumQtyDis");

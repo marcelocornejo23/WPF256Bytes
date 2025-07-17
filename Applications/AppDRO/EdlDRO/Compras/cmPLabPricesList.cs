@@ -31,7 +31,6 @@ namespace EdlDRO.Compras
         public decimal DiscDrog;
         private bool? _labfilter;
         private string _listnum;
-        private DateTime _docdate;
         private int _ptypeid;
         private int _llistid;
         private int _plistid;
@@ -62,11 +61,6 @@ namespace EdlDRO.Compras
         {
             get { return _listnum; }
             set { _listnum = value; RaisePropertyChanged("ListNum"); }
-        }
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
         public int PTypeID
         {

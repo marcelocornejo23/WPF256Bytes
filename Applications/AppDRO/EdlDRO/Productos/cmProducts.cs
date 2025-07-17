@@ -3236,10 +3236,13 @@ namespace EdlDRO
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("PriceUnix");
-                _disc1 = UnitPrice > 0 ? Math.Round(((100 * Price / UnitPrice) - 100) * -1, 7) : 0;
-                _disc2 = 0;
-                RaisePropertyChanged("Disc1");
-                RaisePropertyChanged("Disc2");
+                if (_disc1 == 0)
+                {
+                    _disc1 = UnitPrice > 0 ? Math.Round(((100 * Price / UnitPrice) - 100) * -1, 7) : 0;
+                    _disc2 = 0;
+                    RaisePropertyChanged("Disc1");
+                    RaisePropertyChanged("Disc2");
+                }
                 UpdTotPrice();
             }
         }
@@ -3261,15 +3264,19 @@ namespace EdlDRO
             set
             {
                 _price = value;
-                _disc1 = UnitPrice > 0 ? Math.Round(((100 * _price / UnitPrice) - 100) * -1, 7) : 0;
-                _disc2 = 0;
+                if (_disc1 == 0)
+                {
+                    _disc1 = UnitPrice > 0 ? Math.Round(((100 * _price / UnitPrice) - 100) * -1, 7) : 0;
+                    _disc2 = 0;
+                    RaisePropertyChanged("Disc1");
+                    RaisePropertyChanged("Disc2");
+                }
                 _priceunid = Units > 0 ? Math.Round(_price / Units, DecPrice) : 0;
                 _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
                 RaisePropertyChanged("Price");
-                RaisePropertyChanged("Disc1");
-                RaisePropertyChanged("Disc2");
                 RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("PUtil");
+
             }
         }
 
@@ -3292,13 +3299,16 @@ namespace EdlDRO
             set
             {
                 _priceunid = value;
-                _disc1 = UnidPrice > 0 ? ((100 * _priceunid / UnidPrice) - 100) * -1 : 0;
-                _disc2 = 0;
+                if (_disc1 == 0)
+                {
+                    _disc1 = UnidPrice > 0 ? ((100 * _priceunid / UnidPrice) - 100) * -1 : 0;
+                    _disc2 = 0;
+                    RaisePropertyChanged("Disc1");
+                    RaisePropertyChanged("Disc2");
+                }
                 _price = Units > 0 ? Math.Round(_priceunid * Units, DecPrice) : 0;
                 _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
                 RaisePropertyChanged("Price");
-                RaisePropertyChanged("Disc1");
-                RaisePropertyChanged("Disc2");
                 RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("PUtil");
             }
@@ -3327,16 +3337,22 @@ namespace EdlDRO
                 if (PriceUnit)
                 {
                     _priceunid = value;
-                    _disc1 = UnidPrice > 0 ? ((100 * _priceunid / UnidPrice) - 100) * -1 : 0;
-                    _disc2 = 0;
+                    if (_disc1 == 0)
+                    {
+                        _disc1 = UnidPrice > 0 ? ((100 * _priceunid / UnidPrice) - 100) * -1 : 0;
+                        _disc2 = 0;
+                    }
                     _price = Units > 0 ? Math.Round(_priceunid * Units, DecPrice) : 0;
                     _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
                 }
                 else
                 {
                     _price = value;
-                    _disc1 = UnitPrice > 0 ? ((100 * _price / UnitPrice) - 100) * -1 : 0;
-                    _disc2 = 0;
+                    if (_disc1 == 0)
+                    {
+                        _disc1 = UnitPrice > 0 ? ((100 * _price / UnitPrice) - 100) * -1 : 0;
+                        _disc2 = 0;
+                    }
                     _priceunid = Units > 0 ? Math.Round(_price / Units, DecPrice) : 0;
                     _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
                 }

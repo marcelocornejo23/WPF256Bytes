@@ -10,7 +10,7 @@ namespace DalDRO.Compras
     public class daProducts
     {
         #region GetProductsInf
-        public DataTable GetProductsInf(
+        public DataTable GetProductsInf(string DocDate,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, 
             int StockID, int LaboratoryID, int DrugID,
@@ -23,6 +23,7 @@ namespace DalDRO.Compras
                 SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductsInf]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@DocDate", SqlDbType.Char, 8).Value = DocDate;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;

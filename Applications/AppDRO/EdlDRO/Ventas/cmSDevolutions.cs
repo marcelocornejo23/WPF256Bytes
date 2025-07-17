@@ -348,10 +348,10 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevolutionDetail> Detail = new Edl256.FullObservableCollection<dgDevolutionDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            SetSum();
+            TotalList();
         }
 
-        public void SetSum()
+        public void TotalList()
         {
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyDis");
@@ -422,6 +422,10 @@ namespace EdlDRO.Ventas
             {
                 i++;
                 item.Item = i;
+            }
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                TotalList();
             }
         }
         #endregion

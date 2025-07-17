@@ -475,17 +475,16 @@ namespace EdlDRO.Ventas
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            UpdTotales();
+            TotalList();
         }
-        #endregion
-
-        public void UpdTotales()
+        public void TotalList()
         {
             RaisePropertyChanged("SumQtyOrd");
             RaisePropertyChanged("SumQtyTen");
             RaisePropertyChanged("SumTotOrd");
             RaisePropertyChanged("SumTotTen");
         }
+        #endregion
 
         #region SubTotales
         public int SumQtyPli
@@ -553,16 +552,13 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region ItemsList
-        //public override void ItemsList()
-        //{
-        //    if (Edl256.Helper.ConvertToBool(InEdition))
-        //    {
-        //        for (int i = 0; i < Detail.Count; i++)
-        //        {
-        //            Detail[i].Item = i + 1;
-        //        }
-        //    }
-        //}
+        public override void ItemsList()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                TotalList();
+            }
+        }
         #endregion
 
         #region ChildrenQueryCondition

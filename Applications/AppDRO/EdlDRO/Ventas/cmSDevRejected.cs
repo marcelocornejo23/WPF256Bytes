@@ -392,6 +392,11 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevRejectedDetail> Detail = new Edl256.FullObservableCollection<dgDevRejectedDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+
+        private void TotalList()
+        {
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -520,6 +525,7 @@ namespace EdlDRO.Ventas
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

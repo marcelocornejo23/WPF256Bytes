@@ -161,7 +161,7 @@ namespace AppDRO
                     {
                         item.QtyTen = Edl256.Helper.CalculateApproximate(item.QtyOrd, item.Units, true, true);
                     }
-                    objDoc.UpdTotales();
+                    objDoc.TotalList();
                     switch (RetVal)
                     {
                         case 0:

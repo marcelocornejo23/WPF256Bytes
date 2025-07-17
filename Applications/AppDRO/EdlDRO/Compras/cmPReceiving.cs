@@ -28,7 +28,6 @@ namespace EdlDRO.Compras
 
         #region Fields
         private int _eventtypeid;
-        private DateTime _docdate;
         private int _supppayid;
         private int _priority;
         private string _remlet;
@@ -45,11 +44,6 @@ namespace EdlDRO.Compras
         {
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
-        }
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
         public int SuppPayID
         {
@@ -576,6 +570,11 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgIncomeControl> IncomesControl = new Edl256.FullObservableCollection<dgIncomeControl>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQtyRem");
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyRet");
@@ -835,6 +834,7 @@ namespace EdlDRO.Compras
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

@@ -108,6 +108,10 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgLossesDetail> Detail = new Edl256.FullObservableCollection<dgLossesDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQuantity");
             RaisePropertyChanged("FlagSnt");
             if (DocID != 0)
@@ -242,6 +246,7 @@ namespace EdlDRO
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

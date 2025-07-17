@@ -384,6 +384,10 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgDestructionDetail> Detail = new Edl256.FullObservableCollection<dgDestructionDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -512,6 +516,10 @@ namespace EdlDRO
             {
                 i++;
                 item.Item = i;
+            }
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                TotalList();
             }
         }
         #endregion

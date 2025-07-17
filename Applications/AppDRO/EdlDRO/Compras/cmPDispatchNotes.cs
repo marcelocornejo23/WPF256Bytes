@@ -14,17 +14,12 @@ namespace EdlDRO.Compras
         {
             DocTyp = "RC";
         }
-        private DateTime _docdate;
+
         private string _doclet;
         private int _docpto;
         private string _invlet;
         private int _invpto;
         private int _invnum;
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
-        }
         public string DocLet
         {
             get { return _doclet; }

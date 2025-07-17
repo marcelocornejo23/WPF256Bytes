@@ -209,6 +209,10 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgIncomeControl> IncomesControl = new Edl256.FullObservableCollection<dgIncomeControl>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQtyInv");
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyRet");
@@ -369,6 +373,7 @@ namespace EdlDRO
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

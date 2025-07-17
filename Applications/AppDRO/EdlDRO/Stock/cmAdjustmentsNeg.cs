@@ -166,6 +166,11 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgAdjustmentNegDetail> Detail = new Edl256.FullObservableCollection<dgAdjustmentNegDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            TotalList();
+        }
+
+        private void TotalList()
+        {
             RaisePropertyChanged("SumQtyNeg");
             RaisePropertyChanged("SumQtyPos");
             RaisePropertyChanged("SumQtyFal");
@@ -308,6 +313,7 @@ namespace EdlDRO
                 {
                     Detail[i].Item = i + 1;
                 }
+                TotalList();
             }
         }
         #endregion

@@ -9,6 +9,7 @@ namespace EdlDRO.Compras
 {
     public class cmDocPur : EdlDRO.cmDroDocs
     {
+        private DateTime _docdate;
         private int _invtypeid;
         private int _factypeid;
         private int _facitemid;
@@ -21,6 +22,11 @@ namespace EdlDRO.Compras
         private string _cityname;
         private int _suppsttid;
         private string _laboratoryname;
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
         public int InvTypeID
         {
             get { return _invtypeid; }
