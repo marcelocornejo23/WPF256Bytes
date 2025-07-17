@@ -16,33 +16,33 @@ Begin
 					TaxName=case when len(b.Descripcion)>40 then substring(b.Descripcion,1,40) else b.Descripcion end,
 					PamiCode=c.CodigoPami,
 					ProvCode='WS'+convert(varchar(8),b.CodigoCliente),
-					--ProvCode=convert(varchar(10),b.CodigoCliente),
 					Gln=isnull(c.Gln,''),CityID=@CityID,Active=0,DocType=0,UpdUser=@CreUser,
 					Note='LOCALIDAD: '+rtrim(c.Localidad)+' PROVINCIA: '+rtrim(c.Provincia)+
 						' DIRECCION: '+c.Direccion
 					From [igm].[Pedidos] a
 					Left Outer Join [igm].[Clientes] b On a.CodigoCliente=b.CodigoCliente
 					Left Outer Join [igm].[Farmacias] c On a.CodigoCliente=convert(int,c.IdCliente)
+					Left Outer Join [ERPRosfar].[Sales].[Customers] d On c.CodigoPami=d.PamiCode
+						and d.active=1
 					Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0
-						and b.CustomerID=0
+						and b.CustomerID=0 and d.CustomerID is null
 					Group By b.Descripcion,b.CustomerID,c.CodigoPami,b.CodigoCliente,
 						c.Localidad,c.Provincia,c.Direccion,c.GLN
 		    --CLIENTES---------------------------------------------------------------------------------------
 			Update [igm].[Clientes]
 				Set CustomerID=z.CustomerID
 				From [igm].[Clientes] y,
-				(Select CodigoCliente=a.CodigoCliente,CustomerID=isnull(d.CustomerID,0)
+				(Select CodigoCliente=a.CodigoCliente,CustomerID=d.CustomerID
 					From [igm].[Pedidos] a
 					Left Outer Join [igm].[Clientes] b On a.CodigoCliente=b.CodigoCliente
 					Left Outer Join [igm].[Farmacias] c On a.CodigoCliente=convert(int,c.IdCliente)
 					Left Outer Join [ERPRosfar].[Sales].[Customers] d On 
 						d.Name=case when len(b.Descripcion)>40 then substring(b.Descripcion,1,40) else b.Descripcion end
 						and rtrim(d.ProvCode)='WS'+rtrim(convert(varchar(8),b.CodigoCliente))
-						--and rtrim(d.ProvCode)=rtrim(convert(varchar(10),b.CodigoCliente))
 						and d.Note='LOCALIDAD: '+rtrim(c.Localidad)+
 							' PROVINCIA: '+rtrim(c.Provincia)+' DIRECCION: '+c.Direccion
 					Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0
-						and b.CustomerID=0
+						and b.CustomerID=0 and isnull(d.CustomerID,0)>0
 					Group By a.CodigoCliente,d.CustomerID) z
 				Where y.CodigoCliente=z.CodigoCliente and z.CustomerID>0
 			--CONVENIOS CLIENTES------------------------------------------------------------------------------
@@ -56,6 +56,7 @@ Begin
 					Left Outer Join [ERPRosfar].[Sales].[InvTypeCust] z  On b.InvTypeID=z.InvTypeID
 						and d.CustomerID=z.CustomerID
 					Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0
+						and d.CustomerID>0
 						and z.InvTypeID is null
 					Group By b.InvTypeID,d.CustomerID
 
@@ -71,7 +72,9 @@ Begin
 						Order By b.IdPedido,b.NumeroRenglon) as rn
 						From [igm].[Pedidos] a
 						Left Outer Join [igm].[PedidosRenglones] b On a.IdPedido=b.IdPedido
-						Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0) y
+						Left Outer Join [igm].[Clientes] c On a.CodigoCliente=c.CodigoCliente
+						Where a.IdEstadoPedido=@IdEstadoPedidoOk 
+							and a.DocID=0 and c.CustomerID>0) y
 					Left Outer Join [igm].[Convenios] b On y.CodigoConvenio=b.CodigoConvenio
 					Left Outer Join [ERPRosfar].[Sales].[InvTypes] c On b.InvTypeID=c.InvTypeID
 					Left Outer Join [ERPRosfar].[MedInsurances].[Prescriptions] z On 
@@ -104,7 +107,9 @@ Begin
 						Order By b.IdPedido,b.NumeroRenglon) as rn
 						From [igm].[Pedidos] a
 						Left Outer Join [igm].[PedidosRenglones] b On a.IdPedido=b.IdPedido
-						Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0) y
+						Left Outer Join [igm].[Clientes] c On a.CodigoCliente=c.CodigoCliente
+						Where a.IdEstadoPedido=@IdEstadoPedidoOk 
+							and a.DocID=0 and c.CustomerID>0) y
 					Left Outer Join [igm].[Convenios] b On y.CodigoConvenio=b.CodigoConvenio
 					Left Outer Join [ERPRosfar].[Sales].[InvTypes] c On b.InvTypeID=c.InvTypeID
 					Left Outer Join [igm].[Clientes] d On y.CodigoCliente=d.CodigoCliente
@@ -130,7 +135,9 @@ Begin
 						Order By b.IdPedido,b.NumeroRenglon) as rn
 						From [igm].[Pedidos] a
 						Left Outer Join [igm].[PedidosRenglones] b On a.IdPedido=b.IdPedido
-						Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0) y
+						Left Outer Join [igm].[Clientes] c On a.CodigoCliente=c.CodigoCliente
+						Where a.IdEstadoPedido=@IdEstadoPedidoOk 
+							and a.DocID=0 and c.CustomerID>0) y
 					Left Outer Join [igm].[Convenios] b On y.CodigoConvenio=b.CodigoConvenio
 					Left Outer Join [ERPRosfar].[Sales].[InvTypes] c On b.InvTypeID=c.InvTypeID
 					Left Outer Join [ERPRosfar].[MedInsurances].[Prescriptions] z On z.InvType=c.InvType
@@ -154,7 +161,9 @@ Begin
 						Order By b.IdPedido,b.NumeroRenglon) as rn
 						From [igm].[Pedidos] a
 						Left Outer Join [igm].[PedidosRenglones] b On a.IdPedido=b.IdPedido
-						Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0) y
+						Left Outer Join [igm].[Clientes] c On a.CodigoCliente=c.CodigoCliente
+						Where a.IdEstadoPedido=@IdEstadoPedidoOk 
+							and a.DocID=0 and c.CustomerID>0) y
 						Left Outer Join [igm].[Convenios] b On y.CodigoConvenio=b.CodigoConvenio
 						Left Outer Join [ERPRosfar].[Sales].[InvTypes] c On b.InvTypeID=c.InvTypeID
 						Left Outer Join [ERPRosfar].[MedInsurances].[Prescriptions] z On z.InvType=c.InvType

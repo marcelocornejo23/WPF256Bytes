@@ -1,10 +1,42 @@
-﻿ALTER Procedure [erp].[uspUpdDatosFacturacion]
+﻿ALTER View [igm].[vOrdersAnn]
+As
+	Select a.IdPedido,b.AnnUser,b.AnnDate
+		From [igm].[Pedidos] a
+		Left Outer Join  [ERPRosfar].[Sales].[Orders] b On a.DocID=b.DocID
+		Where a.IdEstadoPedido=1 and b.state='A'
+GO
+
+ALTER Procedure [erp].[uspUpdDatosFacturacion]
 As
 --EXEC [erp].[uspUpdDatosFacturacion]
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Begin Transaction
+			Declare @IdEstadoPedidoOk int=1,@IdEstadoPedidoAnulado int=5
+			Update [igm].[PedidosRenglones]
+				Set CantidadEnFalta=CantidadPedida,
+					CantidadFacturada=0,CantidadEntregada=0
+				From [igm].[PedidosRenglones] y,
+				(Select a.idPedido
+					From [igm].[vOrdersAnn] a
+					Left Outer Join [igm].[Pedidos] y On a.IdPedido=y.IdPedido
+					Where y.IdEstadoPedido=@IdEstadoPedidoOk
+						and y.StdID='W') z
+				Where y.IdPedido=z.IdPedido
+			Update [igm].[Pedidos]
+				Set ResUser='',ResDate=NULL,StdID='A',
+					IdEstadoPedido=@IdEstadoPedidoAnulado,IdMotivoRechazo=996,
+					DescripcionMotivoRechazo='FALTANTES DE STOCK',
+					UpdUser=z.AnnUser,UpdDate=z.AnnDate
+				From [igm].[Pedidos] y,
+				(Select a.idPedido,a.AnnUser,a.AnnDate
+					From [igm].[vOrdersAnn] a
+					Left Outer Join [igm].[Pedidos] y On a.IdPedido=y.IdPedido
+					Where y.IdEstadoPedido=@IdEstadoPedidoOk
+						and y.StdID='W') z
+				Where y.IdPedido=z.IdPedido
+
 			Declare @IdEstadoPedidoFacturado int=4,@StdID char(1)='X'
 			Update [igm].[PedidosRenglones]
 				Set PrecioPublico=z.PrecioPublico,PrecioReferencia=z.PrecioReferencia,
