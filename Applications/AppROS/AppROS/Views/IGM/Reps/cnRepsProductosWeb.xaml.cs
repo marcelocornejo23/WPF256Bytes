@@ -26,6 +26,8 @@ namespace AppROS
             _oEntContext = new EdlROS.IGM.rfProductos();
             objRep = (EdlROS.IGM.rfProductos)_oEntContext;
             ReportTypes.Add(new Edl256.edReportType { Name = "PRODUCTOS CONVENIOS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "PRODUCTOS EXCLUSIVOS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "PRODUCTOS NO COMERCIALIZADOS" });
             ReportOrders = "PRODUCTO,LABORATORIO,STOCK";
             InitializeComponent();
         }
@@ -36,9 +38,12 @@ namespace AppROS
             switch (objRep.Report)
             {
                 case 0:
+                case 1:
+                case 2:
                     #region Productos
                     BrlROS.IGM.brProductos oBiz0 = new BrlROS.IGM.brProductos();
-                    List<EdlROS.IGM.enProductos> oCol0 = oBiz0.RepData(objRep.CodigoLaboratorio,
+                    List<EdlROS.IGM.enProductos> oCol0 = oBiz0.RepData(objRep.Report,
+                        objRep.CodigoLaboratorio,
                         Wpf256.bcApplication._UserLog);
                     var SortedList0 = oCol0.OrderBy(x => x.Descripcion);
                     switch (objRep.Orders)
@@ -60,7 +65,8 @@ namespace AppROS
                                 grupo = item.Laboratorio;
                                 break;
                         }
-                        dt0.AdddtProductosRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Descripcion, !item.SinFalta, item.CodigoBarras,
+                        dt0.AdddtProductosRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Descripcion, 
+                            !item.SinFalta, item.NoComercializado, item.CodigoBarras,
                             item.Troquel, item.Laboratorio, item.Stock, item.Reservado, item.CantidadDisponible, grupo);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmProductos(), dt0, oCF);

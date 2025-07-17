@@ -59,7 +59,7 @@ namespace AppROS
                                 grupo = item.Provincia;
                                 break;
                         }
-                        dt0.AdddtFarmaciasRow(Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.CustomerID, item.Descripcion,
+                        dt0.AdddtFarmaciasRow(Wpf256.BaseHelper.StrZero(item.CodigoCliente, 6), item.CustomerID, item.Descripcion,
                             item.Direccion, item.Localidad, item.Prv, "", "", "", grupo);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmClientes(), dt0, oCF);
@@ -88,7 +88,7 @@ namespace AppROS
                                 grupo = item.Prv;
                                 break;
                         }
-                        dt1.AdddtFarmaciasRow(Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.CustomerID, item.Descripcion,
+                        dt1.AdddtFarmaciasRow(Wpf256.BaseHelper.StrZero(item.CodigoCliente, 6), item.CustomerID, item.Descripcion,
                             item.Direccion, item.Localidad, item.Prv, item.Cuit, item.Gln, item.CodigoPami, grupo);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmFarmacias(), dt1, oCF);

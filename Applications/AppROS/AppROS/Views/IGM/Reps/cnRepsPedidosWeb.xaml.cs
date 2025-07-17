@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256.CustomControls;
 
 namespace AppROS
 {
@@ -64,15 +65,30 @@ namespace AppROS
                     Reports.IGM.dsRepsIGM.dtPedidosDataTable dt0 = new Reports.IGM.dsRepsIGM.dtPedidosDataTable();
                     foreach (EdlROS.IGM.rpPedidosSum item in SortedList0)
                     {
+                        bool demorado = false;
+                        TimeSpan difFechaCre = DateTime.Now - item.CreDate;
+                        int horas = (int)difFechaCre.TotalHours;
+                        if (item.DocID == 0 & horas > 1) demorado = true;
+                        if (!demorado)
+                        {
+                            TimeSpan difFechaRes = DateTime.Now - item.ResDate;
+                            int dias = (int)difFechaRes.TotalDays;
+                            if (item.DocID != 0 & !string.IsNullOrEmpty(item.ResUser) &
+                                    string.IsNullOrEmpty(item.NumeroComprobanteFactura) &
+                                    dias > 3) demorado = true;
+                        }
                         string flag = item.EstadoPedido.Substring(0, 1);
-                        if (flag == "P" & item.DocID == 0) flag = "W";
+                        if (flag == "P" & item.DocID == 0 & item.CustomerID == 0) flag = "G";
+                        if (flag == "P" & demorado) flag = "T";
+                        if (flag == "P" & item.DocID == 0) flag = "S";
+                        if (flag == "P" & item.DocID != 0 & string.IsNullOrEmpty(item.ResUser)) flag = "W";
                         dt0.AdddtPedidosRow(item.CreDate, Wpf256.BaseHelper.StrZero(item.IdPedido, 8),
-                            Wpf256.BaseHelper.StrZero(item.NumeroPedido, 6), item.AutorizacionNumero,
+                            Wpf256.BaseHelper.StrZero(item.NumeroPedido, 8), item.AutorizacionNumero,
                             Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente,
                             item.Prv, item.Localidad, item.CodigpConvenio,
                             item.Convenio, item.EstadoPedido, item.DescripcionMotivoRechazo,
                             Wpf256.BaseHelper.StrZero(item.DocID, 8, true),
-                            item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura, flag);
+                            item.ResDate, item.ResUser, item.FechaFactura, item.NumeroComprobanteFactura, flag);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmPedidosSum(), dt0, oCF);
                     break;
@@ -90,15 +106,30 @@ namespace AppROS
                     Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable dt1 = new Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable();
                     foreach (EdlROS.IGM.rpPedidosDet item in SortedList1)
                     {
+                        bool demorado = false;
+                        TimeSpan difFechaCre = DateTime.Now - item.CreDate;
+                        int horas = (int)difFechaCre.TotalHours;
+                        if (item.DocID == 0 & horas > 1) demorado = true;
+                        if (!demorado)
+                        {
+                            TimeSpan difFechaRes = DateTime.Now - item.ResDate;
+                            int dias = (int)difFechaRes.TotalDays;
+                            if (item.DocID != 0 & !string.IsNullOrEmpty(item.ResUser) &
+                                    string.IsNullOrEmpty(item.NumeroComprobanteFactura) &
+                                    dias > 3) demorado = true;
+                        }
                         string flag = item.EstadoPedido.Substring(0, 1);
-                        if (flag == "P" & item.DocID == 0) flag = "W";
+                        if (flag == "P" & item.DocID == 0 & item.CustomerID == 0) flag = "G";
+                        if (flag == "P" & demorado) flag = "T";
+                        if (flag == "P" & item.DocID == 0) flag = "S";
+                        if (flag == "P" & item.DocID != 0 & string.IsNullOrEmpty(item.ResUser)) flag = "W";
                         dt1.AdddtPedidosRenglonesRow(item.CreDate, Wpf256.BaseHelper.StrZero(item.IdPedido, 5),
-                            Wpf256.BaseHelper.StrZero(item.NumeroPedido, 6), item.AutorizacionNumero,
+                            Wpf256.BaseHelper.StrZero(item.NumeroPedido, 8), item.AutorizacionNumero,
                             Wpf256.BaseHelper.StrZero(item.CodigoCliente, 5), item.Cliente,
                             item.Prv, item.Localidad, item.CodigpConvenio,
                             item.Convenio, item.EstadoPedido, item.DescripcionMotivoRechazo,
                             Wpf256.BaseHelper.StrZero(item.DocID, 8, true),
-                            item.ResDate, item.FechaFactura, item.NumeroComprobanteFactura,
+                            item.ResDate, item.ResUser, item.FechaFactura, item.NumeroComprobanteFactura,
                             Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Producto, item.Laboratorio,
                             item.CantidadPedida, item.CantidadEnFalta, item.CantidadEntregada, flag);
                     }
