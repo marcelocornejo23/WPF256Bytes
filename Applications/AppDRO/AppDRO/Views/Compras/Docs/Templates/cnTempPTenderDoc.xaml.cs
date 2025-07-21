@@ -95,7 +95,7 @@ namespace AppDRO
                         if (!string.IsNullOrEmpty(objDat.TenderNum)) Condition += " and TenderNum='" + objDat.TenderNum.ToString().Trim() + "'";
                         oBiz = new BrlDRO.Ventas.brDocsTenders();
                         Search(Condition);
-                        btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
+                        //btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
                         SetCtrEnabled(btnSearch.IsEnabled);
                     }
                 }
@@ -114,14 +114,14 @@ namespace AppDRO
             {
                 SetDataGrid();
                 btnSearch.Visibility = Visibility.Visible;
-                CustomerID.Visibility = Visibility.Visible;
-                x_CustomerID.Visibility = Visibility.Collapsed;
+                //CustomerID.Visibility = Visibility.Visible;
+                //x_CustomerID.Visibility = Visibility.Collapsed;
             }
             else
             {
                 btnSearch.Visibility = Visibility.Collapsed;
-                CustomerID.Visibility = Visibility.Collapsed;
-                x_CustomerID.Visibility = Visibility.Visible;
+                //CustomerID.Visibility = Visibility.Collapsed;
+                //x_CustomerID.Visibility = Visibility.Visible;
             }
         }
         #endregion
@@ -186,6 +186,8 @@ namespace AppDRO
                                 break;
                         }
                         DataContext = objDat;
+                        //x_
+                        CustomerID.UpdList(objDat.CustomerID);
                     }
                 }
             }

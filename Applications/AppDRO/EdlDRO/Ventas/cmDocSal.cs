@@ -149,6 +149,7 @@ namespace EdlDRO.Ventas
             get { return _daysval; }
             set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
+
         [Edl256.Help(HelpText = "NotQuery")]
         public int TemplateID
         {

@@ -48,6 +48,8 @@ namespace EdlDRO.Compras
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int TemplateID
         {
             get { return _templateid; }

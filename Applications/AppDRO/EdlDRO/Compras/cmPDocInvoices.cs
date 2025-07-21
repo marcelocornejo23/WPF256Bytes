@@ -151,6 +151,8 @@ namespace EdlDRO.Compras
             get { return _stockid; }
             set { _stockid = value; RaisePropertyChanged("StockID"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int TemplateID
         {
             get { return _templateid; }

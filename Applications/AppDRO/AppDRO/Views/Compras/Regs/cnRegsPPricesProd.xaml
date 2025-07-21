@@ -192,7 +192,8 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1375" Height="500" Margin="10,0,10,0"
-                CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
+                CanUserAddRows="False" CanUserDeleteRows="False" 
+                CanUserResizeColumns="True" CanUserSortColumns="True"
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="7"
                 MouseDoubleClick="dtgParent_MouseDoubleClick"
                 MouseRightButtonUp="dtgParent_MouseRightButtonUp"                             

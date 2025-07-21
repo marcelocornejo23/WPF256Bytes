@@ -770,4 +770,36 @@ namespace BrlDRO
         }
         #endregion
     }
+
+    public class brPurCustomers
+    {
+        #region GetList
+        public List<EdlERP.enCustomer> GetList(int EntityID, string UserLog)
+        {
+            List<EdlERP.enCustomer> oEntities = new List<EdlERP.enCustomer>();
+            try
+            {
+                string SearchText=EntityID.ToString();
+                bool SearchByID = true;
+                DalDRO.daDocCustomers oDal = new DalDRO.daDocCustomers();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enCustomer oEntity = new EdlERP.enCustomer();
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
 }

@@ -58,6 +58,8 @@ namespace EdlDRO.Compras
             get { return _supppayid; }
             set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int TemplateID
         {
             get { return _templateid; }
