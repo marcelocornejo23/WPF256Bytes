@@ -107,6 +107,39 @@ namespace AppDRO
         }
         #endregion
 
+        #region btnSearch_MouseRightButtonDown
+        private void btnSearch_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                DataContext = new EdlDRO.Ventas.cmTender();
+                objDat = (EdlDRO.Ventas.cmTender)DataContext;
+                if (ucp != null)
+                {
+                    objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        switch (objDoc.DocTyp)
+                        {
+                            case "OC":
+                                EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)objDoc;
+                                objDocOC.Tender = objDat;
+                                break;
+                            case "PC":
+                                EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)objDoc;
+                                objDocPC.Tender = objDat;
+                                break;
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
         #region SetSearch
         public override void SetSearch(bool Enabled)
         {
@@ -175,39 +208,6 @@ namespace AppDRO
                         }
                         DataContext = objDat;
                         CustomerID.UpdList(objDat.CustomerID);
-                    }
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
-        }
-        #endregion
-
-        #region btnSearch_MouseRightButtonDown
-        private void btnSearch_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            try
-            {
-                DataContext = new EdlDRO.Ventas.cmTender();
-                objDat = (EdlDRO.Ventas.cmTender)DataContext;
-                if (ucp != null)
-                {
-                    objDoc = (Edl256.cmDocs)ucp.DataContext;
-                    if (objDoc != null)
-                    {
-                        switch (objDoc.DocTyp)
-                        {
-                            case "OC":
-                                EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)objDoc;
-                                objDocOC.Tender = objDat;
-                                break;
-                            case "PC":
-                                EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)objDoc;
-                                objDocPC.Tender = objDat;
-                                break;
-                        }
                     }
                 }
             }

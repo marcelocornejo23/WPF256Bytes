@@ -95,24 +95,38 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (FacTipoID.oEntity.AccAcrID != null)
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
-                string BarTitle = Template.BarTitle;
-                foreach (EdlDRO.enTemplate item in _Templates.Where(x => x.TemplateID == objDoc.TemplateID))
+                if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    Template.BarTitle = "    " + item.BarTitle;
-                    Template.CntMain = item.CntMain;
-                    Template.CntChild = item.CntChild;
-                }
-                if (BarTitle != Template.BarTitle)
-                {
-                    Template.Setup();
+                    objDoc.FacTypeID = FacTipoID.oEntity.FacTypeID;
+                    objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
+                    objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                    objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
+                    objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
+                    objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
+                    objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
+                    InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.SupplierID, FacTipoID.oEntity.InvTypeID, true);
                 }
             }
-            if (String.IsNullOrEmpty(objDoc.FacTipoID))
+            else
             {
-                objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
+                if (String.IsNullOrEmpty(objDoc.FacTipoID))
+                {
+                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
+                }
+            }
+            objDoc.TemplateID = FacTipoID.oEntity.TemplateID == 0 ? 1 : FacTipoID.oEntity.TemplateID;
+            string BarTitle = Template.BarTitle;
+            foreach (EdlDRO.enTemplate item in _Templates.Where(x => x.TemplateID == objDoc.TemplateID))
+            {
+                Template.BarTitle = "    " + item.BarTitle;
+                Template.CntMain = item.CntMain;
+                Template.CntChild = item.CntChild;
+            }
+            if (BarTitle != Template.BarTitle)
+            {
+                Template.Setup();
             }
         }
         #endregion

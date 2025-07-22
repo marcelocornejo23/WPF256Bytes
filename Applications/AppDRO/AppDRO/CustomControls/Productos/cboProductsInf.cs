@@ -417,20 +417,10 @@ namespace AppDRO
                 BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
                 try
                 {
-                    int LaboratoryID = 0;
-                    int StockID = 0;
+                    EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                    int StockID = objDoc.StockID == 0 ? 1 : objDoc.StockID;
+                    int LaboratoryID = objDoc.LaboratoryID;
                     int DrugID = 0;
-                    Edl256.cmDocs objDoc = (Edl256.cmDocs)ucParent._oEntContext;
-                    switch (objDoc.DocTyp)
-                    {
-                        case "FC":
-                            break;
-                        default:
-                            EdlDRO.cmDroDocs objDro = (EdlDRO.cmDroDocs)ucParent._oEntContext;
-                            StockID = objDro.StockID == 0 ? 1 : objDro.StockID;
-                            LaboratoryID = objDro.LaboratoryID;
-                            break;
-                    }
                     List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
                     switch (objDoc.DocTyp)
                     {
@@ -440,15 +430,6 @@ namespace AppDRO
                             BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                             oEntities = oBrlCom.GetProductsInf(objCom.DocDate, objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
-                                StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
-                            break;
-                        case "FC":
-                            string DesTyp = "";
-                            int DesID = 0;
-                            EdlDRO.Compras.cmDocInvoice objFac = (EdlDRO.Compras.cmDocInvoice)ucParent._oEntContext;
-                            BrlDRO.Compras.brProducts oBrlFac = new BrlDRO.Compras.brProducts();
-                            oEntities = oBrlFac.GetProductsInf(objFac.DocDate, objFac.SupplierID,
-                                objFac.FacTypeID, objFac.FacItemID, DesTyp, DesID,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
                         case "LI":
@@ -996,6 +977,169 @@ namespace AppDRO
                 RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
             }
             catch { }
+        }
+        #endregion
+    }
+
+    public class dgCboProductFact : Wpf256.CustomControls.dgComboMul
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboProductFact));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
+            try
+            {
+                int LaboratoryID = 0;
+                int StockID = 0;
+                int DrugID = 0;
+                string DesTyp = "";
+                int DesID = 0;
+                List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
+                EdlDRO.Compras.cmDocInvoice objDoc = (EdlDRO.Compras.cmDocInvoice)ucParent._oEntContext;
+                BrlDRO.Compras.brProducts oBrlDoc = new BrlDRO.Compras.brProducts();
+                oEntities = oBrlDoc.GetProductsInf(objDoc.DocDate, objDoc.SupplierID,
+                    objDoc.FacTypeID, objDoc.FacItemID, DesTyp, DesID,
+                    StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
+                AddItems(oEntities);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region AddItems
+        private void AddItems(List<EdlDRO.enProductInf> oEntities)
+        {
+            var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ToList();
+            foreach (EdlDRO.enProductInf oEntity in SortedList)
+            {
+                _oItems.Add(new Edl256.edComboBox()
+                {
+                    IdInt = oEntity.ProductID,
+                    IdStr = oEntity.ProductID.ToString(),
+                    Name = oEntity.Name.ToString(),
+                    Active = oEntity.Active,
+                    ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
+                    ValStr1 = oEntity.Name.ToString(),
+                    ValStr2 = oEntity.Detail.ToString(),
+                    ValStr3 = oEntity.LaboratoryName.ToString(),
+                    ValStr4 = oEntity.HType.ToString(),
+                    ValStr5 = Wpf256.BaseHelper.LSpace(oEntity.QtySRes.ToString("######"), 6),
+                    ValStr6 = Wpf256.BaseHelper.LSpace(oEntity.QtySSeg.ToString("######"), 6),
+                    ValStr7 = Wpf256.BaseHelper.LSpace(oEntity.QtyDisp.ToString("######"), 6),
+                    ValStr8 = oEntity.DecPrice == 3 ? oEntity.Price.ToString("#,###,###.000;;#") : oEntity.Price.ToString("##,###,###.00;;#"),
+
+                    ValInt3 = oEntity.LaboratoryID,
+                    ValInt4 = oEntity.DrugID,
+                    ValStrh = oEntity.DrugName.ToString(),
+                    ValInt5 = oEntity.CTempID,
+                    ValStrk = oEntity.CTempName.ToString(),
+                    ValStro = oEntity.CTempNote.ToString(),
+                    ValInt6 = oEntity.HTypeID,
+                    ValStrl = oEntity.Gtin.ToString(),
+                    ValStrm = oEntity.BarCode.ToString(),
+                    ValStrn = oEntity.Troquel.ToString(),
+                    ValLog0 = (bool)oEntity.SNTInf,
+                    ValLog1 = (bool)oEntity.Serialized,
+                    ValLog2 = (bool)oEntity.Labelled,
+                    ValStra = oEntity.HTypeName.ToString(),
+                    ValInt7 = oEntity.Units,
+                    ValStrb = oEntity.Power.ToString(),
+                    ValStrc = oEntity.Certificate.ToString(),
+                    ValInt8 = oEntity.DosageID,
+                    ValStrd = oEntity.DosageName.ToString(),
+                    ValStre = oEntity.DosageUnit.ToString(),
+                    ValInt9 = oEntity.MUnitID,
+                    ValStrf = oEntity.MUnitName.ToString(),
+                    ValInta = oEntity.CTypeID,
+                    ValStrg = oEntity.CTypeName.ToString(),
+                    ValIntb = oEntity.STypeID,
+                    ValStri = oEntity.STypeName.ToString(),
+                    ValIntc = oEntity.UTypeID,
+                    ValStrj = oEntity.UTypeName.ToString(),
+                    ValLog3 = oEntity.TempLack,
+                    ValLog4 = oEntity.Fragile,
+                    ValIntd = oEntity.PDrugID,
+                    ValInte = oEntity.QtySRes,
+                    ValIntf = oEntity.QtySSeg,
+                    ValIntg = oEntity.QtyDisp,
+                    ValStr9 = oEntity.PriceType,
+                    ValInth = oEntity.DecPrice,
+                    ValDec0 = oEntity.UnitPrice,
+                    ValDec1 = oEntity.Disc1,
+                    ValDec2 = oEntity.Disc2,
+                    ValDec3 = oEntity.UnitPCost,
+                    ValDec4 = oEntity.AverageCost,
+                    ValLog5 = oEntity.PriceUnq,
+                    ValStrp = oEntity.UnitName.ToString(),
+                    ValStrq = oEntity.DosageComp.ToString(),
+                    ValStrr = oEntity.CostType,
+                    ValDte0 = oEntity.UnitPCostDate,
+                    ValDte1 = oEntity.UnitPriceDate,
+                    Flag = oEntity.Flag.ToString()
+                });
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            if (dgParent.SelectedIndex > -1)
+            {
+                this.contador = this.contador + 1;
+                if (this.contador > 1)
+                {
+                    int a = 1;
+                }
+                EdlDRO.Compras.dgInvoiceDetail obj = (EdlDRO.Compras.dgInvoiceDetail)dgParent.Items[dgParent.SelectedIndex];
+                obj.ProductName = oEntity.ValStr1;
+                // mostraba el titulo presentacion y despues detail
+                obj.Detail = oEntity.ValStrh;
+                obj.HTypeID = oEntity.ValInt3;
+                obj.LaboratoryID = oEntity.ValInt4;
+                obj.LaboratoryName = oEntity.ValStr8;
+                obj.DrugID = oEntity.ValInt5;
+                obj.DrugName = oEntity.ValStr9;
+                obj.CTempID = oEntity.ValInt6;
+                obj.CTempName = oEntity.ValStra;
+                obj.CTempNote = oEntity.ValStrb;
+                obj.Gtin = oEntity.ValStrc;
+                obj.BarCode = oEntity.ValStrd;
+                obj.Troquel = oEntity.ValStre;
+                obj.SNTInf = oEntity.ValLog0;
+                obj.Serialized = oEntity.ValLog1;
+                obj.Labelled = oEntity.ValLog2;
+                #region Precios
+                obj.DecPrice = oEntity.ValInth;
+                obj.UnitPrice = oEntity.ValDec0;
+                obj.Disc1 = oEntity.ValDec1;
+                obj.Disc2 = oEntity.ValDec2;
+                obj.UnitPCost = oEntity.ValDec3;
+                obj.AverageCost = oEntity.ValDec4;
+                obj.PriceType = oEntity.ValStr9;
+                obj.CostType = oEntity.ValStrr;
+                obj.UnitPCostDate = oEntity.ValDte0;
+                obj.UnitPriceDate = oEntity.ValDte1;
+                #endregion
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            }
         }
         #endregion
     }
