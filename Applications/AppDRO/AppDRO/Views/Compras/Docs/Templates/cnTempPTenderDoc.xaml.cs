@@ -110,19 +110,7 @@ namespace AppDRO
         #region SetSearch
         public override void SetSearch(bool Enabled)
         {
-            if (Enabled)
-            {
-                SetDataGrid();
-                btnSearch.Visibility = Visibility.Visible;
-                //CustomerID.Visibility = Visibility.Visible;
-                //x_CustomerID.Visibility = Visibility.Collapsed;
-            }
-            else
-            {
-                btnSearch.Visibility = Visibility.Collapsed;
-                //CustomerID.Visibility = Visibility.Collapsed;
-                //x_CustomerID.Visibility = Visibility.Visible;
-            }
+            SetDataGrid();
         }
         #endregion
 
@@ -186,8 +174,40 @@ namespace AppDRO
                                 break;
                         }
                         DataContext = objDat;
-                        //x_
                         CustomerID.UpdList(objDat.CustomerID);
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region btnSearch_MouseRightButtonDown
+        private void btnSearch_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                DataContext = new EdlDRO.Ventas.cmTender();
+                objDat = (EdlDRO.Ventas.cmTender)DataContext;
+                if (ucp != null)
+                {
+                    objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        switch (objDoc.DocTyp)
+                        {
+                            case "OC":
+                                EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)objDoc;
+                                objDocOC.Tender = objDat;
+                                break;
+                            case "PC":
+                                EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)objDoc;
+                                objDocPC.Tender = objDat;
+                                break;
+                        }
                     }
                 }
             }

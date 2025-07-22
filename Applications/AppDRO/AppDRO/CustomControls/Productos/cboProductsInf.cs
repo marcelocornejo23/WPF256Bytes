@@ -417,10 +417,20 @@ namespace AppDRO
                 BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
                 try
                 {
-                    EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
-                    int StockID = objDoc.StockID == 0 ? 1 : objDoc.StockID;
-                    int LaboratoryID = objDoc.LaboratoryID;
+                    int LaboratoryID = 0;
+                    int StockID = 0;
                     int DrugID = 0;
+                    Edl256.cmDocs objDoc = (Edl256.cmDocs)ucParent._oEntContext;
+                    switch (objDoc.DocTyp)
+                    {
+                        case "FC":
+                            break;
+                        default:
+                            EdlDRO.cmDroDocs objDro = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                            StockID = objDro.StockID == 0 ? 1 : objDro.StockID;
+                            LaboratoryID = objDro.LaboratoryID;
+                            break;
+                    }
                     List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
                     switch (objDoc.DocTyp)
                     {
@@ -430,6 +440,15 @@ namespace AppDRO
                             BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
                             oEntities = oBrlCom.GetProductsInf(objCom.DocDate, objCom.SupplierID,
                                 objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID,
+                                StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
+                            break;
+                        case "FC":
+                            string DesTyp = "";
+                            int DesID = 0;
+                            EdlDRO.Compras.cmDocInvoice objFac = (EdlDRO.Compras.cmDocInvoice)ucParent._oEntContext;
+                            BrlDRO.Compras.brProducts oBrlFac = new BrlDRO.Compras.brProducts();
+                            oEntities = oBrlFac.GetProductsInf(objFac.DocDate, objFac.SupplierID,
+                                objFac.FacTypeID, objFac.FacItemID, DesTyp, DesID,
                                 StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                             break;
                         case "LI":

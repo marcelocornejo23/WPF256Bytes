@@ -70,10 +70,8 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            bool SelItem = false;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                SelItem = true;
                 if (oSupplier.Name != null)
                 {
                     objDoc.SupplierID = oSupplier.SupplierID;
@@ -81,13 +79,27 @@ namespace AppDRO
                     objDoc.PayTypeID = oSupplier.PayTypeID;
                     objDoc.DaysDue = oSupplier.DaysDue;
                 }
-                UpdatePrices();
+                else
+                {
+                    objDoc.InvTypeID = 0;
+                    objDoc.FacTypeID = 0;
+                    objDoc.FacItemID = 0;
+                    objDoc.LaboratoryID = 0;    
+                    objDoc.PayTypeID = 0;
+                    objDoc.PayMethID = 0;
+                    objDoc.Detail.Clear();
+                }
+                FacTipoID.UpdList(objDoc.SupplierID, true, true);
             }
-            if (FormAction != Wpf256.Forms.Action.Update)
+            else
             {
-                objDoc.InvTypeID = 0;
-                objDoc.FacTypeID = 0;
-                objDoc.LaboratoryID = 0;
+                FacTipoID.UpdList(objDoc.SupplierID, true, false);
+            }
+            bool SelItem = false;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                SelItem = true;
+                UpdatePrices();
             }
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
@@ -97,6 +109,7 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))

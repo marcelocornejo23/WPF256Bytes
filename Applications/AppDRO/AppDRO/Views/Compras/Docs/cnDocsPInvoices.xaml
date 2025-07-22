@@ -9,7 +9,9 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntAllowBtnDelete="False" cntAllowBtnDuplicate="False"
-             cntAllowBtnEdit="False" cntAllowBtnNew="False"
+           
+             cntAllowBtnEdit="True" cntAllowBtnNew="True"
+           
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc" 
              cntAllowBtnState="True" 
@@ -260,8 +262,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboProducts x:Name="cbo" dtgRowReset="True"
-                                            Style="{DynamicResource prodgProductStyle}"/>
+                                        <dro:dgCboProductsPre x:Name="cbo" dtgRowReset="True"
+                                            Style="{DynamicResource prodgProductInfStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

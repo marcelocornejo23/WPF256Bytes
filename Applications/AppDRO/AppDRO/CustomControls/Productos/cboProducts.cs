@@ -101,8 +101,17 @@ namespace AppDRO
             BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
             try
             {
-                EdlDRO.cmDroDocs ent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
-                int LaboratoryID = ent.LaboratoryID;
+                int LaboratoryID = 0;
+                Edl256.cmDocs objDoc=(Edl256.cmDocs)ucParent._oEntContext;
+                switch(objDoc.DocTyp)
+                {
+                    case "FC":
+                        break;
+                    default:
+                        EdlDRO.cmDroDocs entDro = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                        LaboratoryID = entDro.LaboratoryID;
+                        break;  
+                }
                 List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID, SearchText, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)

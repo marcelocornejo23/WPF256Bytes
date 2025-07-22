@@ -130,9 +130,9 @@ namespace AppDRO
         #region SetSearch
         public override void SetSearch(bool Enabled)
         {
+            SetDataGrid();
             if (Enabled)
             {
-                SetDataGrid();
                 btnSearch.Visibility = Visibility.Visible;
                 TenderTypeID.Visibility = Visibility.Visible;
                 x_TenderTypeID.Visibility = Visibility.Collapsed;
