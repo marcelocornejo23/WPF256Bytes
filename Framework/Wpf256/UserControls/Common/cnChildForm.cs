@@ -171,12 +171,8 @@ namespace Wpf256
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
                                 Uri uri = new Uri(UrlSource, UriKind.Absolute);
-                                //rv.PreviewMouseDoubleClick += ViewerCore_PreviewMouseDoubleClick;
-                                //rv.MouseDoubleClick += ViewerCore_MouseDoubleClick;
-                                //rv.MouseLeftButtonDown += ViewerCore_MouseLeftButtonDown;
                                 rv.LostFocus += WebForm_LostFocus;
                                 rv.WebView.Source = uri;
-                                rv.WebView.Focusable = false;
                                 ti.Header = TabName;
                                 ti.Focusable = true;
                                 ti.Focus();
@@ -194,23 +190,6 @@ namespace Wpf256
         private void WebForm_LostFocus(object sender, RoutedEventArgs e)
         {
             int toto= 0;
-        }
-        #endregion
-
-        #region ViewCore
-        private void ViewerCore_PreviewMouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            e.Handled = false;
-        }
-
-        private void ViewerCore_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            e.Handled = false;
-        }
-
-        private void ViewerCore_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            e.Handled = false;
         }
         #endregion
     }
