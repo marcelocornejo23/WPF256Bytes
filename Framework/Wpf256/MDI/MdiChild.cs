@@ -12,6 +12,9 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Drawing.Imaging;
 using System.Reflection;
+using Wpf256.CustomControls;
+using CrystalDecisions.ReportAppServer;
+using System.Security.Policy;
 
 namespace Wpf256
 {
@@ -344,10 +347,10 @@ namespace Wpf256
             buttonsPanel = (StackPanel)Template.FindName("ButtonsPanel", this);
 
             if (helpappButton != null)
-                helpappButton.Click += new RoutedEventHandler(helpappButton_Click);
+                helpappButton.Click += new RoutedEventHandler(btnHelpApp_Click);
 
             if (helpdocButton != null)
-                helpdocButton.Click += new RoutedEventHandler(helpdocButton_Click);
+                helpdocButton.Click += new RoutedEventHandler(btnHelpDoc_Click);
 
             if (debugButton != null)
             {
@@ -941,31 +944,85 @@ namespace Wpf256
         }
         #endregion
 
-        #region Top Button Events
-        private void helpappButton_Click(object sender, RoutedEventArgs e)
+        #region btnHelpApp
+        private void btnHelpApp_Click(object sender, RoutedEventArgs e)
         {
-            string HelpFilePath = Directory.GetCurrentDirectory() + "\\" + HelpChmFile;
-            try
+            UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
+            var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
+            if (Con != null)
             {
-                if (!File.Exists(HelpFilePath))
+                for (int i = 0; i < Con.Children.Count; i++)
                 {
-                    var data = Properties.Resources.HelpAppWPF;
-                    using (var stream = new FileStream(HelpChmFile, FileMode.Create))
+                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                    if (mdiChild is MdiForm)
                     {
-                        stream.Write(data, 0, data.Count());
-                        stream.Flush();
+                        if (mdiChild.FormID == FormID)
+                        {
+                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                            {
+                                Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                if (grd != null)
+                                {
+                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                    {
+                                        if (chf is cnChildForm)
+                                        {
+                                            cnChildForm cn = (cnChildForm)chf;
+                                            cn.WebHelpApp();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                            break;
+                        }
                     }
                 }
             }
-            catch { }
-            System.Windows.Forms.Help.ShowHelp(null, HelpFilePath,
-                System.Windows.Forms.HelpNavigator.KeywordIndex, HelpKeywordIndex);
         }
-        private void helpdocButton_Click(object sender, RoutedEventArgs e)
+        #endregion
+
+        #region btnHelpDoc
+        private void btnHelpDoc_Click(object sender, RoutedEventArgs e)
         {
-
+            UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
+            var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
+            if (Con != null)
+            {
+                for (int i = 0; i < Con.Children.Count; i++)
+                {
+                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                    if (mdiChild is MdiForm)
+                    {
+                        if (mdiChild.FormID == FormID)
+                        {
+                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                            {
+                                Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                if (grd != null)
+                                {
+                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                    {
+                                        if (chf is cnChildForm)
+                                        {
+                                            cnChildForm cn = (cnChildForm)chf;
+                                            cn.WebHelpDoc();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
         }
+        #endregion
 
+        #region minimizeButton
         /// <summary>
         /// Handles the Click event of the minimizeButton control.
         /// </summary>
@@ -978,7 +1035,9 @@ namespace Wpf256
             else
                 WindowState = WindowState.Minimized;
         }
+        #endregion
 
+        #region maximizeButton
         /// <summary>
         /// Handles the Click event of the maximizeButton control.
         /// </summary>
@@ -991,6 +1050,9 @@ namespace Wpf256
             else
                 WindowState = WindowState.Maximized;
         }
+        #endregion
+
+        #region closeButton
 
         /// <summary>
         /// Handles the Click event of the closeButton control.
@@ -1037,7 +1099,35 @@ namespace Wpf256
                         }
                     }
                 }
-            }
+                if (this is MdiWeb)
+                {
+                    MdiWeb war = (MdiWeb)this;
+                    if (Win != null)
+                    {
+                        var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                        if (Men != null)
+                        {
+                            var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                            if (Con != null)
+                            {
+                                for (int i = 0; i < Con.Children.Count; i++)
+                                {
+                                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                                    if (mdiChild is MdiForm)
+                                    {
+                                        if (mdiChild.FormID == ParentFormID)
+                                        {
+                                            foreach (cnChildForm web in ControlsHelper.FindVisualChildren<cnChildForm>(mdiChild))
+                                            {
+                                                web._WebFormlVisible=false;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
 
             ClosingEventArgs eventArgs = new ClosingEventArgs(ClosingEvent);
             RaiseEvent(eventArgs);
@@ -1049,9 +1139,9 @@ namespace Wpf256
 
             RaiseEvent(new RoutedEventArgs(ClosedEvent));
         }
-
         #endregion
 
+        #region MdiChild_KeyDown
         static void MdiChild_KeyDown(object sender, KeyEventArgs e)
         {
             MdiChild mdiChild = (MdiChild)sender;
@@ -1066,7 +1156,9 @@ namespace Wpf256
                     break;
             }
         }
+        #endregion
 
+        #region Close
         public void Close()
         {
             if (Buttons != null)
@@ -1074,7 +1166,27 @@ namespace Wpf256
             QueryClose();
             Container.Children.Remove(this);
         }
+        #endregion
 
+        #region QueryClose
         public virtual void QueryClose() { }
+        #endregion
+
+        #region ViewCore
+        private void ViewerCore_PreviewMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = false;
+        }
+
+        private void ViewerCore_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = false;
+        }
+
+        private void ViewerCore_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = false;
+        }
+        #endregion
     }
 }

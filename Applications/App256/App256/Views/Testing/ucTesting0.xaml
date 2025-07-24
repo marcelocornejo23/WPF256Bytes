@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"                   
     xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
     xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
     xmlns:my="clr-namespace:App256"             
@@ -27,91 +28,25 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <TextBox AllowDrop="True" x:Name="RtbInputFile"      
-            HorizontalAlignment="Stretch"  Grid.Row="1" 
-            HorizontalScrollBarVisibility="Visible"  
-            VerticalScrollBarVisibility="Visible" />
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DocLet" 
-            Key="Comprobante:" valWidth="20" valBinding="True"
-            txtTextAlignment="Center" txtMaxLength="1"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="Doc" 
-            valWidth="25" valBinding="True"
-            cntMargin="125,0,0,0" lblWidth="0"
-            txtTextAlignment="Center" txtMaxLength="2"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DocPto" 
-            valBinding="True" cntMargin="155,0,0,0" 
-            Style="{DynamicResource genDocPtoStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="3" x:Name="FCE" 
-            cntTabOrder="2" Key="Fact de Credito:"
-            cntMargin="200,0,0,0" lblWidth="80"
-            valBinding="True"      
-            Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="4" x:Name="DocDate" 
-            Key="Fecha:" lblWidth="50" valBinding="True"
-            Style="{DynamicResource wpfDateNowStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="4" x:Name="DocVto" 
-            Key="Vto:" lblWidth="50" valBinding="True"
-            cntMargin="170,0,0,0"
-            Style="{DynamicResource wpfDateNowStyle}"/>
-       
-        
-        <cc:ccLblDatePicker Grid.Row="5" x:Name="PerIni" 
-            Key="Periodo Desde:" lblWidth="100" valBinding="True"
-            Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="5" x:Name="PerEnd"
-            Key="Hasta:" lblWidth="50" valBinding="True"
-            cntMargin="170,0,0,0"
-            Style="{DynamicResource wpfDateStyle}"/>
-
-        <cc:ccLblTextBox Grid.Row="6" x:Name="CuitReceptor" 
-            Key="Cuit Cliente:"
-            lblWidth="100"  valBinding="True"     
-            Style="{DynamicResource accCuitStyle}"/>
-        <cc:ccLblTextBox Grid.Row="7" x:Name="ImpTotal" 
-            Key="Importe Total:" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="8" x:Name="ImpNeto1" 
-            Key="Importe Neto:" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="9" x:Name="ImpIva1" 
-            Key="Iva 21.00 %:" valBinding="True"
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="10" x:Name="ImpNeto2" 
-            Key="Importe Neto:" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="11" x:Name="ImpIva2" 
-            Key="Iva 10.50 %:" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="12" x:Name="ImpTotConc" 
-            Key="Otros Conceptos:" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="13" x:Name="ImpTrib" 
-            Key="Otros Tributos:" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="14" x:Name="ImpOpEx" 
-            Key="Importe Exento" valBinding="True" 
-            Style="{DynamicResource wpfAmount2DecStyle}"/>        
-
-        <Button Grid.Row="15" x:Name="btnCae" Margin="-75,10,0,10"
-            Width="90" Height="20" Content="Obtener Cae" 
-            Click="btnCae_Click" />
-        <cc:ccLblTextBox Grid.Row="16" x:Name="Cae" 
-            Key="CAE:" valWidth="100" valBinding="True"
-            txtTextAlignment="Center" txtMaxLength="14"
-            lblWidth="30"
-            cntMargin="10,0,0,10" cntIsReadOnly="True"
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="16" x:Name="CaeVto" 
-            Key="Vto:" lblWidth="50" valBinding="True"
-            cntMargin="120,0,0,0" cntIsReadOnly="True"
-            Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblTextBox Grid.Row="16" x:Name="DocNum" 
-            Key="Numero:" lblWidth="50" cntIsReadOnly="True"
-            valBinding="True" cntMargin="250,0,0,0" 
-            Style="{DynamicResource genDocNumStyle}"/>
+        <StackPanel Grid.Row="1">
+            <TextBox x:Name="addressTextBox" Width="600" />
+            <Button Content="Go" Click="GoButton_Click" />
+            <wv2:WebView2 x:Name="myBrowser" Width="600" Height="500"/>
+        </StackPanel>
     </Grid>
 </ui:bcChildWindow>

@@ -1,0 +1,134 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace Wpf256
+{
+    public partial class ucWebForm : UserControl
+    {
+        public string ParentFormID;
+        public double WinWidth;
+        public double WinHeight;
+        public int ZoomFactor;
+        public bool Report;
+
+        public string FormID = "";
+        public string TabName = "";
+        public string UrlSource = "";
+
+        public ucWebForm()
+        {
+            InitializeComponent();
+            Loaded += OnLoaded;
+        }
+
+        #region Loaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                this.Width = WinWidth;
+                this.Height = WinHeight;
+                SetWeb();
+            }
+            catch { }
+        }
+        #endregion
+
+        #region TabWeb
+        public void TabWeb()
+        {
+            try
+            {
+                try
+                {
+                    cnWebForm rv = new cnWebForm();
+                    rv.Height = this.Height - 20;
+                    rv.Width = this.Width;
+                    foreach (FrameworkElement tc in ControlsHelper.FindLogicalChildren<FrameworkElement>(rv))
+                    {
+                        if (tc is TabControl)
+                        {
+                            TabControl var = (TabControl)tc;
+                            Style s = new Style();
+                            s.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Collapsed));
+                            var.ItemContainerStyle = s;
+                            break;
+                        }
+                    }
+                    CustomControls.bcTabItem ti = new CustomControls.bcTabItem();
+                    ti.Style = (Style)FindResource("TabItemRepsStyle");
+                    ti.Content = rv;
+                    int j = tabChildReps.Items.Count;
+                    tabChildReps.Items.Add(ti);
+                    tabChildReps.SelectedItem = ti;
+                }
+                catch { }
+            }
+            catch { }
+        }
+        #endregion
+
+        #region SetWeb
+        private void SetWeb()
+        {
+            try
+            {
+                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                if (Win != null)
+                {
+                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                    if (Men != null)
+                    {
+                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+
+                        if (Con != null)
+                        {
+                            for (int i = 0; i < Con.Children.Count; i++)
+                            {
+                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                if (mdiChild is MdiForm)
+                                {
+                                    if (mdiChild.FormID == FormID)
+                                    {
+                                        foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                                        {
+                                            Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                            if (grd != null)
+                                            {
+                                                foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                                {
+                                                    if (chf is cnChildForm)
+                                                    {
+                                                        cnChildForm cn = (cnChildForm)chf;
+                                                        cn.PreviewWeb(this, TabName, UrlSource);
+                                                        break;
+                                                    }
+                                                }
+                                            }
+                                            break;
+                                        }
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch { }
+        }
+        #endregion
+    }
+}

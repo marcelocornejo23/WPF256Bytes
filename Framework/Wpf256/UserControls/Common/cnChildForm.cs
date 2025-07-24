@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 
 namespace Wpf256
 {
-    public class cnChildForm: UserControl
+    public class cnChildForm : UserControl
     {
         public int MenuID = 0;
         public int UserLevelID = 0;
@@ -30,8 +30,184 @@ namespace Wpf256
         public Forms.Action FormAction;
         public Forms.Action _FormAction;
         public virtual void SetResolution() { }
+
+        public string UrlHelpApp = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf";
+        public string UrlHelpDoc = "https://www.youtube.com/watch?v=yo0JkFMFM3A";
+        private bool HelpAppVisible = false;
+        private bool HelpDocVisible = false;
+
+        public void WebHelpApp()
+        {
+            if (!HelpAppVisible)
+            {
+                WebForm("AYUDA DEL SISTEMA", UrlHelpApp);
+                HelpAppVisible = true;
+            }
+
+        }
+        public void WebHelpDoc()
+        {
+            if (!HelpDocVisible)
+            {
+                WebForm("AYUDA DEL PROCEDIMIENTO", UrlHelpDoc);
+                HelpDocVisible = true;
+            }
+        }
+
+        #region WebForm
+        public bool _WebFormlVisible = false;
+        private void WebForm(string TabName, string UrlSource)
+        {
+            try
+            {
+                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                #region OpenWebForm
+                if (!_WebFormlVisible)
+                {
+                    _WebFormlVisible = true;
+                    if (Win != null)
+                    {
+                        var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                        if (Men != null)
+                        {
+                            var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                            if (Con != null)
+                            {
+                                for (int i = 0; i < Con.Children.Count; i++)
+                                {
+                                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                                    if (mdiChild is MdiForm)
+                                    {
+                                        if (mdiChild.FormID == this.FormID)
+                                        {
+                                            mdiChild.MdiFormVisible = true;
+                                            break;
+                                        }
+                                    }
+                                }
+                                int ReportZoomFactor = 100;
+                                double ReportWinWidth = 0;
+                                double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
+                                ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
+                                ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
+                                ucWebForm oWebWin = new ucWebForm();
+                                oWebWin.FormID = this.FormID;
+                                oWebWin.TabName = TabName;
+                                oWebWin.UrlSource = UrlSource;
+                                oWebWin.Report = true;
+                                oWebWin.WinWidth = ReportWinWidth;
+                                oWebWin.WinHeight = ReportWinHeight;
+                                oWebWin.ZoomFactor = ReportZoomFactor;
+                                oWebWin.ParentFormID = this.FormID;
+                                Con.Children.Add(new Wpf256.MdiWeb
+                                {
+                                    ParentFormID = this.FormID,
+                                    FormID = "Web" + this.FormID,
+                                    Title = "Visualizador Web",
+                                    Content = oWebWin,
+                                    Width = oWebWin.Width,
+                                    Height = oWebWin.Height,
+                                    Resizable = false,
+                                    MaximizeBox = false,
+                                });
+                            }
+                        }
+                    }
+                }
+                #endregion
+                #region SetWebForm
+                if (Win != null)
+                {
+                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                    if (Men != null)
+                    {
+                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                        if (Con != null)
+                        {
+                            for (int i = 0; i < Con.Children.Count; i++)
+                            {
+                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                if (mdiChild is MdiWeb)
+                                {
+                                    if (mdiChild.FormID == "Web" + FormID)
+                                    {
+                                        foreach (ucWebForm rep in ControlsHelper.FindVisualChildren<ucWebForm>(mdiChild))
+                                        {
+                                            PreviewWeb(rep, TabName, UrlSource);
+                                        }
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                #endregion
+            }
+            catch { }
+        }
+        #endregion
+
+        #region PreviewWeb
+        public void PreviewWeb(ucWebForm rep, string TabName, string UrlSource)
+        {
+            try
+            {
+                /// <summary>
+                /// para el primer WEB hay que esperar que este disponible ucWebForm
+                /// por eso se ejecuta desde su evento load, para los web siguientes
+                /// siempre que no se haya cerrado la ventana, los mismos se cargan desde
+                /// el boton web
+                /// </summary>
+                rep.TabWeb();
+                foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(rep))
+                {
+                    int i = 0;
+                    foreach (TabItem ti in ControlsHelper.FindLogicalChildren<TabItem>(tc))
+                    {
+                        i++;
+                        if (i == tc.Items.Count)
+                        {
+                            foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
+                            {
+                                Uri uri = new Uri(UrlSource, UriKind.Absolute);
+                                rv.PreviewMouseDoubleClick += ViewerCore_PreviewMouseDoubleClick;
+                                rv.MouseDoubleClick += ViewerCore_MouseDoubleClick;
+                                rv.MouseLeftButtonDown += ViewerCore_MouseLeftButtonDown;
+                                ti.Header = TabName;
+                                rv.webView.Source = uri;
+                                rv.Focusable = true;
+                                rv.Focus();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                CustomControls.TaskDialog.ShowException("WEB " + TabName, exCmd);
+            }
+        }
+        #endregion
+
+        #region ViewCore
+        private void ViewerCore_PreviewMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = false;
+        }
+
+        private void ViewerCore_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = false;
+        }
+
+        private void ViewerCore_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = false;
+        }
+        #endregion
     }
 
     public class cnDockForm : DockPanel
     { }
- }
+}

@@ -237,8 +237,8 @@
                                         TextTrimming="CharacterEllipsis" Grid.Column="1"
                                         TextWrapping="NoWrap" Text="{TemplateBinding Title}"/>
                                     <Thumb Name="DragTitle" Height="30" VerticalAlignment="Top" Opacity="0" Grid.Column="1"/>
-                                    <!--<Button Name="HelpAppButton" Style="{DynamicResource btnHelpAppStyle}" Grid.Column="2" VerticalAlignment="Top"/>
-                                    <Button Name="HelpDocButton" Style="{DynamicResource btnHelpDocStyle}" Grid.Column="3" VerticalAlignment="Top"/>-->
+                                    <Button Name="HelpAppButton" Style="{DynamicResource btnHelpAppStyle}" Grid.Column="2" VerticalAlignment="Top"/>
+                                    <Button Name="HelpDocButton" Style="{DynamicResource btnHelpDocStyle}" Grid.Column="3" VerticalAlignment="Top"/>
                                 </Grid>
 
                             <StackPanel Name="ButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,2"  VerticalAlignment="Top">
@@ -377,6 +377,41 @@
                                 <cc:bcBtnPath x:Name="CloseButton" Style="{DynamicResource winToolBarStyle}" 
                                     IconName="iconClose" Margin="0,0,10,0" ToolTip="Cerrar"/>
                             </StackPanel>                            
+                            <Border Name="ContentBorder" Margin="1,30,1,1" Background="{TemplateBinding Background}" 
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentControl Content="{TemplateBinding Content}" />
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="{x:Type my:MdiWeb}">
+        <Setter Property="Width" Value="300" />
+        <Setter Property="Height" Value="300" />
+        <Setter Property="MinWidth" Value="150" />
+        <Setter Property="MinHeight" Value="35" />
+        <Setter Property="Background" Value="{StaticResource ChildBackground}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type my:MdiWeb}">
+                    <Border Name="BaseBorder" BorderThickness="1" CornerRadius="5,5,0,0" 
+                            Background="{DynamicResource ViewBarTitleBackgroundBrush}" 
+                            BorderBrush="{StaticResource BackBorderBrush}">
+                        <Grid>
+                            <Grid Name="HeaderContent" Height="28" Margin="10,5,0,0" VerticalAlignment="Top" IsHitTestVisible="False">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Name="Header" Grid.Column="1" Margin="0,0,0,0" TextTrimming="CharacterEllipsis" 
+                                       TextWrapping="NoWrap" Text="{TemplateBinding Title}" FontWeight="Bold"/>
+                            </Grid>
+                            <StackPanel Name="ButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,2"  VerticalAlignment="Top">
+                                <cc:bcBtnPath x:Name="CloseButton" Style="{DynamicResource winToolBarStyle}" 
+                                    IconName="iconClose" Margin="0,0,10,0" ToolTip="Cerrar"/>
+                            </StackPanel>
                             <Border Name="ContentBorder" Margin="1,30,1,1" Background="{TemplateBinding Background}" 
                                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                                 <ContentControl Content="{TemplateBinding Content}" />

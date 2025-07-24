@@ -318,7 +318,6 @@ namespace Wpf256
                             }
                         }
                     }
-
                 }
             }
             catch (Exception exCmd)

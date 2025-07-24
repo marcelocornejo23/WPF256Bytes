@@ -96,17 +96,22 @@ namespace Wpf256
                             double TopMargin = this.Position.Y;
                             bool MdiOther = false;
 
-                            #region MdiQuery MdiReport
+                            #region MdiQuery MdiReport MdiWeb
                             for (int i = 0; i < Con.Children.Count; i++)
                             {
                                 Wpf256.MdiChild mdiChild = Con.Children[i];
-                                if (mdiChild is MdiQuery || mdiChild is MdiReport)
+                                if (mdiChild is MdiQuery || mdiChild is MdiReport || mdiChild is MdiWeb)
                                 {
                                     if (mdiChild.ParentFormID == this.FormID)
                                     {
                                         MdiOther = true;
                                         double LeftFactor = this.ActualWidth;
                                         if (mdiChild is MdiReport)
+                                        {
+                                            LeftFactor = mdiChild.ActualWidth + this.ActualWidth < Win.ActualWidth ? this.ActualWidth :
+                                                Win.ActualWidth - mdiChild.ActualWidth - LeftSecond;
+                                        }
+                                        if (mdiChild is MdiWeb)
                                         {
                                             LeftFactor = mdiChild.ActualWidth + this.ActualWidth < Win.ActualWidth ? this.ActualWidth :
                                                 Win.ActualWidth - mdiChild.ActualWidth - LeftSecond;
@@ -202,7 +207,7 @@ namespace Wpf256
                             for (int i = 0; i < Con.Children.Count; i++)
                             {
                                 Wpf256.MdiChild mdiChild = Con.Children[i];
-                                if (mdiChild is MdiQuery || mdiChild is MdiReport || mdiChild is MdiFiles)
+                                if (mdiChild is MdiQuery || mdiChild is MdiReport || mdiChild is MdiFiles || mdiChild is MdiWeb)
                                 {
                                     if (mdiChild.ParentFormID == this.FormID)
                                     {
