@@ -37,6 +37,20 @@ namespace Wpf256
         public bool HelpAppVisible = false;
         public bool HelpDocVisible = false;
 
+        public cnChildForm() 
+        {
+            Unloaded += CnChildForm_Unloaded;
+        }
+
+        private void CnChildForm_Unloaded(object sender, RoutedEventArgs e)
+        {
+            if (navegador != null)
+            {
+                navegador.ClosecnForm = true;
+                navegador.Close();
+            }
+        }
+
         public void WebHelpApp()
         {
             if (!HelpAppVisible)
@@ -65,7 +79,6 @@ namespace Wpf256
             if (navegador == null || !navegador.IsLoaded)
             {
                 navegador = new WinBrowser(this);
-                navegador.FormID = this.FormID;
                 navegador.Show();
             }
             PreviewWeb(navegador, TabName, UrlSource);

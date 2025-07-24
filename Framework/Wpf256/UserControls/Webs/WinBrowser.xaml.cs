@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CrystalDecisions.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,11 +17,9 @@ namespace Wpf256
 {
     public partial class WinBrowser : Window
     {
-        private Wpf256.bcMainWindow MainWindow;
-
+        public string FormID;
         private cnChildForm cnForm;
-
-        public string FormID = "";
+        public bool ClosecnForm = false;
         public string TabName = "";
         public string UrlSource = "";
 
@@ -50,8 +49,11 @@ namespace Wpf256
         {
             try
             {
-                cnForm.HelpAppVisible = false;
-                cnForm.HelpDocVisible = false;
+                if (!ClosecnForm)
+                {
+                    cnForm.HelpAppVisible = false;
+                    cnForm.HelpDocVisible = false;
+                }
             }
             catch { }
         }
