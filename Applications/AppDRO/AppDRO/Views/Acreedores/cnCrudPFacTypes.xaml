@@ -24,7 +24,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="FacTypeID" 
                         cntTabOrder="1" cntMargin="40,0,0,0"
@@ -66,7 +66,7 @@
                     <cc:ccLblCheckBox Grid.Row="6" x:Name="PriceUnit" 
                         Key="Cotizacion por Unidad:" lblWidth="120"
                         valBinding="True" cntMargin="215,0,0,0"
-                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab1" Header="Comercial"
