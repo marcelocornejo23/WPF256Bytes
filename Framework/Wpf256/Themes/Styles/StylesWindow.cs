@@ -126,6 +126,36 @@ namespace Wpf256
         }
         #endregion
 
+        #region WinBrowser
+        private void CloseWinBrowser(object sender, RoutedEventArgs e)
+        {
+            var window = (Window)((FrameworkElement)sender).TemplatedParent;
+            window.Close();
+        }
+
+        private void MinimizeWinBrowser(object sender, RoutedEventArgs e)
+        {
+            var window = (Window)((FrameworkElement)sender).TemplatedParent;
+            window.WindowState = WindowState.Minimized;
+        }
+
+        private void MaximizeWinBrowser(object sender, RoutedEventArgs e)
+        {
+            var window = (Window)((FrameworkElement)sender).TemplatedParent;
+            // Check the current state of the window. If the window is currently maximized, return the
+            // window to it's normal state when the maximize button is clicked, otherwise maximize the window.
+            if (window.WindowState == WindowState.Maximized)
+            {
+                window.WindowState = WindowState.Normal;
+            }
+            else
+            {
+                window.Focus();
+                window.WindowState = WindowState.Maximized;
+            }
+        }
+        #endregion
+
         #region EventWindow
         private void MoveWindow(object sender, MouseButtonEventArgs e)
         {

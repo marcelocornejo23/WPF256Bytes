@@ -32,7 +32,7 @@ namespace Wpf256
         public virtual void SetResolution() { }
 
         public bool WebFormVisible = false;
-        public string UrlHelpApp = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf";
+        public string UrlHelpApp = "https://www.youtube.com/watch?v=AwQ51MVut3I";
         public string UrlHelpDoc = "https://www.youtube.com/watch?v=yo0JkFMFM3A";
         public bool HelpAppVisible = false;
         public bool HelpDocVisible = false;
@@ -50,7 +50,10 @@ namespace Wpf256
         {
             if (!HelpDocVisible)
             {
-                WebForm("AYUDA DEL PROCEDIMIENTO", UrlHelpDoc);
+                // WinForm abre el browser en una ventana externa a la ventana principal de la aplicacion
+                WinForm("AYUDA DEL PROCEDIMIENTO", UrlHelpDoc);
+                //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
+                //WebForm("AYUDA DEL PROCEDIMIENTO", UrlHelpDoc);
                 HelpDocVisible = true;
             }
         }
@@ -61,7 +64,8 @@ namespace Wpf256
         {
             if (navegador == null || !navegador.IsLoaded)
             {
-                navegador = new WinBrowser();
+                navegador = new WinBrowser(this);
+                navegador.FormID = this.FormID;
                 navegador.Show();
             }
             PreviewWeb(navegador, TabName, UrlSource);

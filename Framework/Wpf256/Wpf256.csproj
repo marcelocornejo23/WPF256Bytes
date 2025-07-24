@@ -127,9 +127,6 @@
     <Compile Include="BaseClass\bcMainWindow.cs" />
     <Compile Include="BaseClass\bcQueryWindow.cs" />
     <Compile Include="BaseClass\bcLogonWindow.cs" />
-    <Compile Include="UserControls\Webs\BrowserWindow.xaml.cs">
-      <DependentUpon>BrowserWindow.xaml</DependentUpon>
-    </Compile>
     <Compile Include="CustomControls\Base\bcListBox.cs" />
     <Compile Include="CustomControls\Base\bcMaskTextBox.cs" />
     <Compile Include="CustomControls\Base\bcPopup.cs" />
@@ -434,10 +431,6 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <Page Include="UserControls\Webs\BrowserWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="CustomControls\Common\StylesLblComboBox.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

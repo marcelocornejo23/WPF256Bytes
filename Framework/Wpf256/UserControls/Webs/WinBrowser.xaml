@@ -6,7 +6,8 @@
     xmlns:ui="clr-namespace:Wpf256" 
     xmlns:cc="clr-namespace:Wpf256.CustomControls" 
     mc:Ignorable="d"
-    Title="WinBrowser" Height="450" Width="800">
+    Title="WinBrowser" Height="450" Width="800"
+    Style="{DynamicResource SkinWinBrowserStyle}">
     <Grid VerticalAlignment="Top" HorizontalAlignment="Left">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>

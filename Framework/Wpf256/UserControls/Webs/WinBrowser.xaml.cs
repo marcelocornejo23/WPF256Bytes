@@ -16,14 +16,20 @@ namespace Wpf256
 {
     public partial class WinBrowser : Window
     {
+        private Wpf256.bcMainWindow MainWindow;
+
+        private cnChildForm cnForm;
+
         public string FormID = "";
         public string TabName = "";
         public string UrlSource = "";
 
-        public WinBrowser()
+        public WinBrowser(cnChildForm cnFormCallMe)
         {
             InitializeComponent();
+            cnForm = cnFormCallMe;  
             Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
         }
 
         #region Loaded
@@ -34,6 +40,18 @@ namespace Wpf256
                 this.Width = bcApplication.WinBrowserWidth;
                 this.Height = bcApplication.WinBrowserHeight;
                 SetWeb();
+            }
+            catch { }
+        }
+        #endregion
+
+        #region UnLoaded
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                cnForm.HelpAppVisible = false;
+                cnForm.HelpDocVisible = false;
             }
             catch { }
         }
