@@ -1053,7 +1053,6 @@ namespace Wpf256
         #endregion
 
         #region closeButton
-
         /// <summary>
         /// Handles the Click event of the closeButton control.
         /// </summary>
@@ -1061,11 +1060,11 @@ namespace Wpf256
         /// <param name="e">The <see cref="System.Windows.RoutedEventArgs"/> instance containing the event data.</param>
         private void closeButton_Click(object sender, RoutedEventArgs e)
         {
+            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
             if (this is MdiReport)
             {
                 MdiReport var = (MdiReport)this;
                 string ParentFormID = this.ParentFormID;
-                bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
                 if (Win != null)
                 {
                     var Men = (ucMenuTop)Win.FindName("ucMainMenu");
@@ -1099,28 +1098,31 @@ namespace Wpf256
                         }
                     }
                 }
-                if (this is MdiWeb)
+            }
+
+            if (this is MdiWeb)
+            {
+                MdiWeb war = (MdiWeb)this;
+                if (Win != null)
                 {
-                    MdiWeb war = (MdiWeb)this;
-                    if (Win != null)
+                    var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                    if (Men != null)
                     {
-                        var Men = (ucMenuTop)Win.FindName("ucMainMenu");
-                        if (Men != null)
+                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                        if (Con != null)
                         {
-                            var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                            if (Con != null)
+                            for (int i = 0; i < Con.Children.Count; i++)
                             {
-                                for (int i = 0; i < Con.Children.Count; i++)
+                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                if (mdiChild is MdiForm)
                                 {
-                                    Wpf256.MdiChild mdiChild = Con.Children[i];
-                                    if (mdiChild is MdiForm)
+                                    if (mdiChild.FormID == ParentFormID)
                                     {
-                                        if (mdiChild.FormID == ParentFormID)
+                                        foreach (cnChildForm web in ControlsHelper.FindVisualChildren<cnChildForm>(mdiChild))
                                         {
-                                            foreach (cnChildForm web in ControlsHelper.FindVisualChildren<cnChildForm>(mdiChild))
-                                            {
-                                                web._WebFormlVisible=false;
-                                            }
+                                            web.WebFormVisible = false;
+                                            web.HelpAppVisible = false;
+                                            web.HelpDocVisible = false;
                                         }
                                     }
                                 }
@@ -1128,6 +1130,7 @@ namespace Wpf256
                         }
                     }
                 }
+            }
 
             ClosingEventArgs eventArgs = new ClosingEventArgs(ClosingEvent);
             RaiseEvent(eventArgs);

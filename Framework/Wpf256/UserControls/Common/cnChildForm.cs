@@ -31,10 +31,11 @@ namespace Wpf256
         public Forms.Action _FormAction;
         public virtual void SetResolution() { }
 
+        public bool WebFormVisible = false;
         public string UrlHelpApp = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf";
         public string UrlHelpDoc = "https://www.youtube.com/watch?v=yo0JkFMFM3A";
-        private bool HelpAppVisible = false;
-        private bool HelpDocVisible = false;
+        public bool HelpAppVisible = false;
+        public bool HelpDocVisible = false;
 
         public void WebHelpApp()
         {
@@ -55,16 +56,15 @@ namespace Wpf256
         }
 
         #region WebForm
-        public bool _WebFormlVisible = false;
         private void WebForm(string TabName, string UrlSource)
         {
             try
             {
                 bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
                 #region OpenWebForm
-                if (!_WebFormlVisible)
+                if (!WebFormVisible)
                 {
-                    _WebFormlVisible = true;
+                    WebFormVisible = true;
                     if (Win != null)
                     {
                         var Men = (ucMenuTop)Win.FindName("ucMainMenu");
