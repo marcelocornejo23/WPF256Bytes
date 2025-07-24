@@ -13,6 +13,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Markup;
+using Microsoft.Web.WebView2.Core;
 
 namespace Wpf256
 {
@@ -64,6 +65,8 @@ namespace Wpf256
         public static double ScreenWorkAreaHeight;
         public static double ScreenWorkAreaWidth;
         public static int ScreenNumber;
+        public static double WinBrowserWidth = Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["WinBrowserWidth"]);
+        public static double WinBrowserHeight = Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["WinBrowserHeight"]);
         #endregion
 
         /// <summary>
@@ -82,8 +85,6 @@ namespace Wpf256
             typeof(FrameworkElement),
             new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
             #endregion
-
-            //System.Windows.FrameworkCompatibilityPreferences.KeepTextBoxDisplaySynchronizedWithTextProperty = false;
 
             EventManager.RegisterClassHandler(typeof(TextBox),
                 TextBox.GotFocusEvent,

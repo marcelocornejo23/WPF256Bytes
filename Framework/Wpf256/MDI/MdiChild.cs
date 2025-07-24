@@ -945,6 +945,7 @@ namespace Wpf256
         #endregion
 
         #region btnHelpApp
+        private BrowserWindow navegador;
         private void btnHelpApp_Click(object sender, RoutedEventArgs e)
         {
             UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);

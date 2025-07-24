@@ -41,7 +41,7 @@ namespace Wpf256
         {
             if (!HelpAppVisible)
             {
-                WebForm("AYUDA DEL SISTEMA", UrlHelpApp);
+                WinForm("AYUDA DEL SISTEMA", UrlHelpApp);
                 HelpAppVisible = true;
             }
 
@@ -54,6 +54,58 @@ namespace Wpf256
                 HelpDocVisible = true;
             }
         }
+
+        #region WinForm
+        private WinBrowser navegador;
+        private void WinForm(string TabName, string UrlSource)
+        {
+            if (navegador == null || !navegador.IsLoaded)
+            {
+                navegador = new WinBrowser();
+                navegador.Show();
+            }
+            PreviewWeb(navegador, TabName, UrlSource);
+        }
+        #endregion
+
+        #region PreviewWeb
+        public void PreviewWeb(WinBrowser rep, string TabName, string UrlSource)
+        {
+            try
+            {
+                /// <summary>
+                /// para el primer WEB hay que esperar que este disponible ucWebForm
+                /// por eso se ejecuta desde su evento load, para los web siguientes
+                /// siempre que no se haya cerrado la ventana, los mismos se cargan desde
+                /// el boton web
+                /// </summary>
+                rep.TabWeb();
+                foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(rep))
+                {
+                    int i = 0;
+                    foreach (TabItem ti in ControlsHelper.FindLogicalChildren<TabItem>(tc))
+                    {
+                        i++;
+                        if (i == tc.Items.Count)
+                        {
+                            foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
+                            {
+                                Uri uri = new Uri(UrlSource, UriKind.Absolute);
+                                rv.WebView.Source = uri;
+                                ti.Header = TabName;
+                                ti.Focusable = true;
+                                ti.Focus();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                CustomControls.TaskDialog.ShowException("WEB " + TabName, exCmd);
+            }
+        }
+        #endregion
 
         #region WebForm
         private void WebForm(string TabName, string UrlSource)
@@ -171,7 +223,6 @@ namespace Wpf256
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
                                 Uri uri = new Uri(UrlSource, UriKind.Absolute);
-                                rv.LostFocus += WebForm_LostFocus;
                                 rv.WebView.Source = uri;
                                 ti.Header = TabName;
                                 ti.Focusable = true;
@@ -185,11 +236,6 @@ namespace Wpf256
             {
                 CustomControls.TaskDialog.ShowException("WEB " + TabName, exCmd);
             }
-        }
-
-        private void WebForm_LostFocus(object sender, RoutedEventArgs e)
-        {
-            int toto= 0;
         }
         #endregion
     }

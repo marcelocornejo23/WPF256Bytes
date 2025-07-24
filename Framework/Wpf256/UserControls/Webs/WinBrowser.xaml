@@ -1,0 +1,19 @@
+﻿<Window x:Class="Wpf256.WinBrowser"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="clr-namespace:Wpf256" 
+    xmlns:cc="clr-namespace:Wpf256.CustomControls" 
+    mc:Ignorable="d"
+    Title="WinBrowser" Height="450" Width="800">
+    <Grid VerticalAlignment="Top" HorizontalAlignment="Left">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="1"  VerticalAlignment="Stretch" Background="LightGray">
+            <TabControl x:Name="tabChildReps"/>
+        </DockPanel>
+    </Grid>
+</Window>

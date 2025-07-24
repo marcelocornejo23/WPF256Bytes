@@ -127,6 +127,9 @@
     <Compile Include="BaseClass\bcMainWindow.cs" />
     <Compile Include="BaseClass\bcQueryWindow.cs" />
     <Compile Include="BaseClass\bcLogonWindow.cs" />
+    <Compile Include="UserControls\Webs\BrowserWindow.xaml.cs">
+      <DependentUpon>BrowserWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CustomControls\Base\bcListBox.cs" />
     <Compile Include="CustomControls\Base\bcMaskTextBox.cs" />
     <Compile Include="CustomControls\Base\bcPopup.cs" />
@@ -221,6 +224,9 @@
     </Compile>
     <Compile Include="UserControls\Webs\ucWebForm.xaml.cs">
       <DependentUpon>ucWebForm.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Webs\WinBrowser.xaml.cs">
+      <DependentUpon>WinBrowser.xaml</DependentUpon>
     </Compile>
     <Compile Include="WinLogin.xaml.cs">
       <DependentUpon>WinLogin.xaml</DependentUpon>
@@ -428,6 +434,10 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <Page Include="UserControls\Webs\BrowserWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="CustomControls\Common\StylesLblComboBox.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -683,6 +693,10 @@
     <Page Include="UserControls\Webs\ucWebForm.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Webs\WinBrowser.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="WinLogin.xaml">
       <SubType>Designer</SubType>
