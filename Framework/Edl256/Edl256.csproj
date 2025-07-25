@@ -60,6 +60,7 @@
     <Compile Include="cmMenuUser.cs" />
     <Compile Include="edAfipFCE.cs" />
     <Compile Include="edFile.cs" />
+    <Compile Include="edHelpUrl.cs" />
     <Compile Include="edLocation.cs" />
     <Compile Include="edMenu.cs" />
     <Compile Include="edPermission.cs" />

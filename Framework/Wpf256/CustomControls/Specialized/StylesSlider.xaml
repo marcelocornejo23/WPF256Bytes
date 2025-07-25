@@ -54,7 +54,7 @@
         <Setter Property="sliValue" Value="100"/>
         <Setter Property="sliMinimum" Value="70"/>
         <Setter Property="sliMaximum" Value="200"/>
-        <Setter Property="sliWidth" Value="75"/>
+        <Setter Property="sliWidth" Value="60"/>
     </Style>
     
 </ResourceDictionary>

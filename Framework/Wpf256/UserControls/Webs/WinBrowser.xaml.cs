@@ -51,8 +51,10 @@ namespace Wpf256
             {
                 if (!ClosecnForm)
                 {
-                    cnForm.HelpAppVisible = false;
+                    cnForm.HelpDatVisible = false;
                     cnForm.HelpDocVisible = false;
+                    cnForm.HelpIsoVisible = false;
+                    cnForm.HelpAppVisible = false;
                 }
             }
             catch { }

@@ -14,6 +14,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Globalization;
 using System.Text.RegularExpressions;
+using System.Runtime.ConstrainedExecution;
 
 namespace Wpf256.CustomControls
 {
@@ -97,6 +98,11 @@ namespace Wpf256.CustomControls
                     if (elementWithFocus != null)
                         elementWithFocus.MoveFocus(request);
                     e.Handled = true;
+                    ccLblTextBox ctr = ControlsHelper.FindParentccLblTextBox(this);
+                    if (ctr != null)
+                    {
+                        ctr.OnKeyDownEnter();
+                    }
                     break;
             }
         }

@@ -18,6 +18,8 @@ namespace Wpf256
 {
     public class cnChildForm : UserControl
     {
+        #region Properties
+        private List<Edl256.enHelpUrl> ColHelpUrl = new List<Edl256.enHelpUrl>(); 
         public int MenuID = 0;
         public int UserLevelID = 0;
         public string FormID = "";
@@ -32,17 +34,56 @@ namespace Wpf256
         public virtual void SetResolution() { }
 
         public bool WebFormVisible = false;
-        public string UrlHelpApp = "https://www.youtube.com/watch?v=AwQ51MVut3I";
-        public string UrlHelpDoc = "https://www.youtube.com/watch?v=yo0JkFMFM3A";
-        public bool HelpAppVisible = false;
+
+        public bool HelpDatVisible = false;
         public bool HelpDocVisible = false;
+        public bool HelpIsoVisible = false;
+        public bool HelpAppVisible = false;
+        #endregion
 
         public cnChildForm() 
         {
-            Unloaded += CnChildForm_Unloaded;
+            Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
         }
 
-        private void CnChildForm_Unloaded(object sender, RoutedEventArgs e)
+        #region Loaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            ColHelpUrl.Add(new Edl256.enHelpUrl 
+            {   HelpType= "HelpDat",
+                HelpUrl= "https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf"}
+            );
+            ColHelpUrl.Add(new Edl256.enHelpUrl
+            {
+                HelpType = "HelpDoc",
+                HelpUrl = "https://assets.una.edu.ar/files/file/rectorado/2017/cino/2018-re-cino-lya-fase-1-dad-borges-emma-zunz.pdf"
+            });
+            ColHelpUrl.Add(new Edl256.enHelpUrl
+            {
+                HelpType = "HelpDoc",
+                HelpUrl = "https://alfabeta.net/home/"
+            });
+            ColHelpUrl.Add(new Edl256.enHelpUrl
+            {
+                HelpType = "HelpIso",
+                HelpUrl = "https://www.argentina.gob.ar/anmat/sistema-nacional-de-trazabilidad/sistema-nacional-de-trazabilidad-de-medicamentos/"
+            });
+            ColHelpUrl.Add(new Edl256.enHelpUrl
+            {
+                HelpType = "HelpSis",
+                HelpUrl = "https://www.youtube.com/watch?v=yo0JkFMFM3A"
+            });
+            ColHelpUrl.Add(new Edl256.enHelpUrl
+            {
+                HelpType = "HelpApp",
+                HelpUrl = "https://www.youtube.com/watch?v=AwQ51MVut3I"
+            });
+        }
+        #endregion
+
+        #region UnLoad
+        private void OnUnloaded(object sender, RoutedEventArgs e)
         {
             if (navegador != null)
             {
@@ -50,27 +91,85 @@ namespace Wpf256
                 navegador.Close();
             }
         }
+        #endregion
 
+        #region WebHelpDat
+        public void WebHelpDat()
+        {
+            if (!HelpDatVisible)
+            {
+                OpenWebView("HelpDat", "DATOS");
+                HelpDatVisible = true;
+            }
+        }
+        #endregion
+
+        #region WebHelpDoc
+        public void WebHelpDoc()
+        {
+            // WinForm abre el browser en una ventana externa a la ventana principal de la aplicacion
+            if (!HelpDocVisible)
+            {
+                OpenWebView("HelpDoc", "DOCUMENTACION");
+                HelpDocVisible = true;
+            }
+            //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
+            //if (!HelpDocVisible)
+            //{
+            //    OpenWebForm("HelpDoc", "DOCUMENTACION");
+            //    HelpDocVisible = true;
+            //}
+        }
+        #endregion
+
+        #region WebHelpIso
+        public void WebHelpIso()
+        {
+            if (!HelpIsoVisible)
+            {
+                OpenWebView("HelpIso", "ISO");
+                HelpIsoVisible = true;
+            }
+        }
+        #endregion
+
+        #region WebHelpApp
         public void WebHelpApp()
         {
             if (!HelpAppVisible)
             {
-                WinForm("AYUDA DEL SISTEMA", UrlHelpApp);
+                OpenWebView("HelpSis", "FORMULARIO");
+                OpenWebView("HelpApp", "SISTEMA");
                 HelpAppVisible = true;
             }
-
         }
-        public void WebHelpDoc()
+        #endregion
+
+        #region OpenWebView
+        private void OpenWebView(string HelpType, string TabName)
         {
-            if (!HelpDocVisible)
+            foreach (Edl256.enHelpUrl item in ColHelpUrl)
             {
-                // WinForm abre el browser en una ventana externa a la ventana principal de la aplicacion
-                WinForm("AYUDA DEL PROCEDIMIENTO", UrlHelpDoc);
-                //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
-                //WebForm("AYUDA DEL PROCEDIMIENTO", UrlHelpDoc);
-                HelpDocVisible = true;
+                if (item.HelpType == HelpType)
+                {
+                    WinForm(TabName, item.HelpUrl);
+                }
             }
         }
+        #endregion
+
+        #region OpenWebForm
+        private void OpenWebForm(string HelpType, string TabName)
+        {
+            foreach (Edl256.enHelpUrl item in ColHelpUrl)
+            {
+                if (item.HelpType == HelpType)
+                {
+                    WebForm(TabName, item.HelpUrl);
+                }
+            }
+        }
+        #endregion
 
         #region WinForm
         private WinBrowser navegador;
@@ -79,6 +178,7 @@ namespace Wpf256
             if (navegador == null || !navegador.IsLoaded)
             {
                 navegador = new WinBrowser(this);
+                navegador.FormID = FormID;
                 navegador.Show();
             }
             PreviewWeb(navegador, TabName, UrlSource);

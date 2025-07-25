@@ -26,8 +26,6 @@ namespace Wpf256
         public bool MdiFormVisible = false;
         public string HelpChmFile = "appWPF.chm";
         public string HelpKeywordIndex = "";
-        //public double OriginalWidth = 0;
-        //public double OriginalHeight = 0;
 
         #region Constants
 
@@ -240,10 +238,10 @@ namespace Wpf256
         #region Member Declarations
 
         #region Top Buttons
-
-        private Button helpappButton;
-
+        private Button helpdatButton;
         private Button helpdocButton;
+        private Button helpisoButton;
+        private Button helpappButton;
 
         private Button debugButton;
 
@@ -256,7 +254,6 @@ namespace Wpf256
         private Button closeButton;
 
         private StackPanel buttonsPanel;
-
         #endregion
 
         /// <summary>
@@ -337,8 +334,10 @@ namespace Wpf256
         {
             base.OnApplyTemplate();
 
-            helpappButton = (Button)Template.FindName("HelpAppButton", this);
+            helpdatButton = (Button)Template.FindName("HelpDatButton", this);
             helpdocButton = (Button)Template.FindName("HelpDocButton", this);
+            helpisoButton = (Button)Template.FindName("HelpIsoButton", this);
+            helpappButton = (Button)Template.FindName("HelpAppButton", this);
             debugButton = (Button)Template.FindName("DebugButton", this);
             sliSize = (CustomControls.ccSliderForm)Template.FindName("sliSize", this);
             minimizeButton = (Button)Template.FindName("MinimizeButton", this);
@@ -346,11 +345,14 @@ namespace Wpf256
             closeButton = (Button)Template.FindName("CloseButton", this);
             buttonsPanel = (StackPanel)Template.FindName("ButtonsPanel", this);
 
-            if (helpappButton != null)
-                helpappButton.Click += new RoutedEventHandler(btnHelpApp_Click);
-
+            if (helpdatButton != null)
+                helpdatButton.Click += new RoutedEventHandler(btnHelpDat_Click);
             if (helpdocButton != null)
                 helpdocButton.Click += new RoutedEventHandler(btnHelpDoc_Click);
+            if (helpisoButton != null)
+                helpisoButton.Click += new RoutedEventHandler(btnHelpIso_Click);
+            if (helpappButton != null)
+                helpappButton.Click += new RoutedEventHandler(btnHelpApp_Click);
 
             if (debugButton != null)
             {
@@ -944,8 +946,8 @@ namespace Wpf256
         }
         #endregion
 
-        #region btnHelpApp
-        private void btnHelpApp_Click(object sender, RoutedEventArgs e)
+        #region btnHelpDat
+        private void btnHelpDat_Click(object sender, RoutedEventArgs e)
         {
             UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
             var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
@@ -968,7 +970,7 @@ namespace Wpf256
                                         if (chf is cnChildForm)
                                         {
                                             cnChildForm cn = (cnChildForm)chf;
-                                            cn.WebHelpApp();
+                                            cn.WebHelpDat();
                                             break;
                                         }
                                     }
@@ -1008,6 +1010,84 @@ namespace Wpf256
                                         {
                                             cnChildForm cn = (cnChildForm)chf;
                                             cn.WebHelpDoc();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region btnHelpIso
+        private void btnHelpIso_Click(object sender, RoutedEventArgs e)
+        {
+            UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
+            var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
+            if (Con != null)
+            {
+                for (int i = 0; i < Con.Children.Count; i++)
+                {
+                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                    if (mdiChild is MdiForm)
+                    {
+                        if (mdiChild.FormID == FormID)
+                        {
+                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                            {
+                                Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                if (grd != null)
+                                {
+                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                    {
+                                        if (chf is cnChildForm)
+                                        {
+                                            cnChildForm cn = (cnChildForm)chf;
+                                            cn.WebHelpIso();
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region btnHelpApp
+        private void btnHelpApp_Click(object sender, RoutedEventArgs e)
+        {
+            UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
+            var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
+            if (Con != null)
+            {
+                for (int i = 0; i < Con.Children.Count; i++)
+                {
+                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                    if (mdiChild is MdiForm)
+                    {
+                        if (mdiChild.FormID == FormID)
+                        {
+                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                            {
+                                Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                if (grd != null)
+                                {
+                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                    {
+                                        if (chf is cnChildForm)
+                                        {
+                                            cnChildForm cn = (cnChildForm)chf;
+                                            cn.WebHelpApp();
                                             break;
                                         }
                                     }

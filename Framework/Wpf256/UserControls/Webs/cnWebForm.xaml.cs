@@ -18,9 +18,45 @@ namespace Wpf256
 {
     public partial class cnWebForm : UserControl
     {
+        private Edl256.cmHelpUrl objDat;
         public cnWebForm()
         {
+            objDat=new Edl256.cmHelpUrl();
+
+            DataContext = new Edl256.cmHelpUrl();
             InitializeComponent();
+            objDat = (Edl256.cmHelpUrl)DataContext;
+            Loaded += OnLoaded;
+
         }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            objDat.HelpUrl=WebView.Source.ToString();
+        }
+        #endregion
+
+        #region HelpUrl_RaiseKeyDownEnter
+        private void HelpUrl_RaiseKeyDownEnter(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(objDat.HelpUrl))
+                {
+                    if(!objDat.HelpUrl.Contains("https://"))
+                    {
+                        objDat.HelpUrl = "https://" + objDat.HelpUrl;
+                    }
+                    Uri uri = new Uri(objDat.HelpUrl, UriKind.Absolute);
+                    WebView.Source = uri;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
+            }
+        }
+        #endregion
     }
 }

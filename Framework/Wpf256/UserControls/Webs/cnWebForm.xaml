@@ -4,9 +4,21 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"  
+    xmlns:my="clr-namespace:Wpf256"  
+    xmlns:cc="clr-namespace:Wpf256.CustomControls"               
     mc:Ignorable="d" 
     d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <wv2:WebView2 Name="WebView"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="600px"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="HelpUrl" 
+            Key="Direccion:" lblWidth="0" 
+            cntMargin="0,0,0,0" valWidth="1000" 
+            valBinding="True" 
+            RaiseKeyDownEnter="HelpUrl_RaiseKeyDownEnter" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <wv2:WebView2 Grid.Row="1" Name="WebView"/>
     </Grid>
 </UserControl>

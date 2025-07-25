@@ -418,7 +418,7 @@
         </Grid>
     </ControlTemplate>
 
-    <!-- Window Style -->
+    <!-- WindowBase Style -->
     <Style x:Key="SkinWindowBaseStyle" TargetType="Window">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="True" />

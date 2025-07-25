@@ -27,6 +27,23 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region RaiseKeyDownEnter
+        public static readonly RoutedEvent RaiseKeyDownEnterEvent = EventManager.RegisterRoutedEvent("RaiseKeyDownEnter", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccLblTextBox));
+        public event RoutedEventHandler RaiseKeyDownEnter
+        {
+            add { AddHandler(RaiseKeyDownEnterEvent, value); }
+            remove { RemoveHandler(RaiseKeyDownEnterEvent, value); }
+        }
+        #endregion
+
+        #region OnKeyDownEnter
+        public void OnKeyDownEnter()
+        {
+            RaiseEvent(new RoutedEventArgs(RaiseKeyDownEnterEvent));
+        }
+        #endregion
+
         #region Properties
         int _valHeight = 20;
         #endregion
