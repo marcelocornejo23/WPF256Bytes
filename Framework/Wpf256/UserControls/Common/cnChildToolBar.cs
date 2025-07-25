@@ -254,6 +254,10 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            if(bcApplication.HelpDat.ToLower() == "true" || bcApplication.HelpDoc.ToLower() == "true")
+            {
+                SetBtnHelpDatDoc(); 
+            }
             if (TemplateID != 0)
             {
                 Brl256.brTemplates oBr = new Brl256.brTemplates();
@@ -611,6 +615,46 @@ namespace Wpf256
                                 Resizable = false,
                                 MaximizeBox = false,
                             });
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region SetBtnHelpDatDoc
+        private void SetBtnHelpDatDoc()
+        {
+            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+            if (Win != null)
+            {
+                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                if (Men != null)
+                {
+                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                    if (Con != null)
+                    {
+                        for (int i = 0; i < Con.Children.Count; i++)
+                        {
+                            Wpf256.MdiChild mdiChild = Con.Children[i];
+                            if (mdiChild is MdiForm)
+                            {
+                                if (mdiChild.FormID == FormID)
+                                {
+                                    foreach (Button btn in ControlsHelper.FindVisualChildren<Button>(mdiChild))
+                                    {
+                                        if (btn.Name == "HelpDatButton" & bcApplication.HelpDat.ToLower() == "true")
+                                        {
+                                            btn.Visibility = Visibility.Visible;
+                                        }
+                                        if (btn.Name == "HelpDocButton" & bcApplication.HelpDoc.ToLower() == "true")
+                                        {
+                                            btn.Visibility = Visibility.Visible;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
