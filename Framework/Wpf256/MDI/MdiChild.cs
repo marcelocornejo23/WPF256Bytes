@@ -15,6 +15,7 @@ using System.Reflection;
 using Wpf256.CustomControls;
 using CrystalDecisions.ReportAppServer;
 using System.Security.Policy;
+using System.Runtime.InteropServices.WindowsRuntime;
 
 namespace Wpf256
 {
@@ -26,6 +27,7 @@ namespace Wpf256
         public bool MdiFormVisible = false;
         public string HelpChmFile = "appWPF.chm";
         public string HelpKeywordIndex = "";
+        private bool IsChildToolBar=false;
 
         #region Constants
 
@@ -346,13 +348,25 @@ namespace Wpf256
             buttonsPanel = (StackPanel)Template.FindName("ButtonsPanel", this);
 
             if (helpdatButton != null)
+            {
                 helpdatButton.Click += new RoutedEventHandler(btnHelpDat_Click);
+                if (bcApplication.HelpDat.ToLower() == "false" || !IsChildToolBar) helpdatButton.Visibility = Visibility.Collapsed;
+            }
             if (helpdocButton != null)
+            {
                 helpdocButton.Click += new RoutedEventHandler(btnHelpDoc_Click);
+                if (bcApplication.HelpDoc.ToLower() == "false" || !IsChildToolBar) helpdocButton.Visibility = Visibility.Collapsed;
+            }
             if (helpisoButton != null)
+            {
                 helpisoButton.Click += new RoutedEventHandler(btnHelpIso_Click);
+                if (bcApplication.HelpIso.ToLower() == "false") helpisoButton.Visibility = Visibility.Collapsed;
+            }
             if (helpappButton != null)
+            {
                 helpappButton.Click += new RoutedEventHandler(btnHelpApp_Click);
+                if (bcApplication.HelpApp.ToLower() == "false") helpappButton.Visibility = Visibility.Collapsed;
+            }
 
             if (debugButton != null)
             {
@@ -1269,6 +1283,46 @@ namespace Wpf256
         private void ViewerCore_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             e.Handled = false;
+        }
+        #endregion
+
+        #region EvaluateIsChildToolBar
+        private bool EvaluateIsChildToolBar()
+        {
+            bool RetVal = false;
+            UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
+            var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
+            if (Con != null)
+            {
+                for (int i = 0; i < Con.Children.Count; i++)
+                {
+                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                    if (mdiChild is MdiForm)
+                    {
+                        if (mdiChild.FormID == FormID)
+                        {
+                            foreach (bcChildWindow chw in ControlsHelper.FindVisualChildren<bcChildWindow>(mdiChild))
+                            {
+                                Grid grd = (Grid)chw.FindName("grdChildWindow");
+                                if (grd != null)
+                                {
+                                    foreach (FrameworkElement chf in ControlsHelper.FindVisualChildren<FrameworkElement>(grd))
+                                    {
+                                        if (chf is cnChildToolBar)
+                                        {
+                                            RetVal = true;
+                                            break;
+                                        }
+                                    }
+                                }
+                                break;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            return RetVal;
         }
         #endregion
     }
