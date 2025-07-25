@@ -21,7 +21,7 @@ namespace Wpf256
         private Edl256.cmHelpUrl objDat;
         public cnWebForm()
         {
-            objDat=new Edl256.cmHelpUrl();
+            objDat = new Edl256.cmHelpUrl();
 
             DataContext = new Edl256.cmHelpUrl();
             InitializeComponent();
@@ -33,50 +33,25 @@ namespace Wpf256
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            objDat.HelpUrl=WebView.Source.ToString();
+            objDat.HelpUrl = WebView.Source.ToString();
+            ReSizeControls();
+        }
+        #endregion
+
+        #region ReSizeControls
+        private void ReSizeControls()
+        {
+            double btnNavigation = (double)110;
+            if (BtnDeleteLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
+            if (BtnSaveLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
+            double HelpUrlWidth = this.Width - btnNavigation;
+            HelpUrl.valWidth = HelpUrlWidth;  
+            HelpUrl.OnApplyTemplate();
         }
         #endregion
 
         #region HelpUrl_RaiseKeyDownEnter
         private void HelpUrl_RaiseKeyDownEnter(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (!string.IsNullOrEmpty(objDat.HelpUrl))
-                {
-                    if(!objDat.HelpUrl.Contains("https://"))
-                    {
-                        objDat.HelpUrl = "https://" + objDat.HelpUrl;
-                    }
-                    Uri uri = new Uri(objDat.HelpUrl, UriKind.Absolute);
-                    WebView.Source = uri;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
-            }
-        }
-        #endregion
-
-        private void BtnAtras_Click(object sender, RoutedEventArgs e)
-        {
-            if (WebView.CanGoBack)
-                WebView.GoBack();
-        }
-
-        private void BtnAdelante_Click(object sender, RoutedEventArgs e)
-        {
-            if (WebView.CanGoForward)
-                WebView.GoForward();
-        }
-
-        private void BtnRecargar_Click(object sender, RoutedEventArgs e)
-        {
-            WebView.Reload();
-        }
-
-        private void BtnIr_Click(object sender, RoutedEventArgs e)
         {
             try
             {
@@ -95,5 +70,85 @@ namespace Wpf256
                 Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
             }
         }
+        #endregion
+
+        #region BtnBackward
+        private void BtnBackward_Click(object sender, RoutedEventArgs e)
+        {
+            if (WebView.CanGoBack)
+                WebView.GoBack();
+        }
+        #endregion
+
+        #region BtnForward
+        private void BtnForward_Click(object sender, RoutedEventArgs e)
+        {
+            if (WebView.CanGoForward)
+                WebView.GoForward();
+        }
+        #endregion
+
+        #region BtnReLoad
+        private void BtnReLoad_Click(object sender, RoutedEventArgs e)
+        {
+            WebView.Reload();
+        }
+        #endregion
+
+        #region BtnGo
+        private void BtnGo_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(objDat.HelpUrl))
+                {
+                    if (!objDat.HelpUrl.Contains("https://"))
+                    {
+                        objDat.HelpUrl = "https://" + objDat.HelpUrl;
+                    }
+                    Uri uri = new Uri(objDat.HelpUrl, UriKind.Absolute);
+                    WebView.Source = uri;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
+            }
+        }
+        #endregion
+
+        #region BtnDeleteLink
+        private void BtnDeleteLink_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA QUITAR ESTA PAGINA") == MessageBoxResult.Yes)
+                {
+
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+
+        #region BtnSaveLink
+        private void BtnSaveLink_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA AGREGAR ESTA PAGINA") == MessageBoxResult.Yes)
+                {
+
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
     }
 }

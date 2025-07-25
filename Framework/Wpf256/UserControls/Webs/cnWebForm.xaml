@@ -14,16 +14,17 @@
             <RowDefinition Height="600px"/>
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" Grid.Row="0">
-            <Button Content="Atrás" Click="BtnAtras_Click" Margin="2"/>
-            <Button Content="Adelante" Click="BtnAdelante_Click" Margin="2"/>
-            <Button Content="Recargar" Click="BtnRecargar_Click" Margin="2"/>
+            <Button x:Name="BtnBackward" Click="BtnBackward_Click" Style="{DynamicResource btnBackwardStyle}" Margin="1"/>
+            <Button x:Name="BtnForward" Click="BtnForward_Click" Style="{DynamicResource btnForwardStyle}" Margin="1"/>
+            <Button x:Name="BtnReload" Click="BtnReLoad_Click" Style="{DynamicResource btnReLoadStyle}" Margin="1"/>
             <cc:ccLblTextBox Grid.Row="0" x:Name="HelpUrl" 
                 Key="Direccion:" lblWidth="0" 
-                cntMargin="0,0,0,0" valWidth="1000" 
+                cntMargin="5,4,5,0" valWidth="100" 
                 valBinding="True" 
                 RaiseKeyDownEnter="HelpUrl_RaiseKeyDownEnter" 
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <Button Content="Ir" Click="BtnIr_Click" Margin="2"/>
+            <Button x:Name="BtnDeleteLink" Click="BtnDeleteLink_Click" Style="{DynamicResource btnDeleteLinkStyle}" Margin="1"/>
+            <Button x:Name="BtnSaveLink" Click="BtnSaveLink_Click" Style="{DynamicResource btnSaveLinkStyle}" Margin="1"/>
         </StackPanel>
         <wv2:WebView2 Grid.Row="1" Name="WebView"/>
     </Grid>

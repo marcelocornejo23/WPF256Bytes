@@ -501,4 +501,96 @@
         </Setter>
     </Style>
 
+    <Style x:Key="btnBackwardStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Retroceder Página"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectStyle}"/>
+                        <Path Data="M22.844998,0L23.995999,1.6369934 3.484985,16.061981 23.960996,30.359009 22.815,32 0,16.066986z"
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="btnForwardStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Avanzar Página"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectStyle}"/>
+                        <Path Data="M1.1510009,0L23.996,16.066986 1.1809997,32 0.035003664,30.358978 20.511,16.061981 0,1.6369934z"
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="btnReLoadStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Recargar Página"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectStyle}"/>
+                        <Path Data="M14.982971,0L16.75,0.22299242C16.914978,0.26799038 17.08197,0.30999785 17.247986,0.35199022 17.612976,0.44299349 17.990967,0.53599581 18.356018,0.66200307 23.35199,2.3639992 26.544006,5.8190019 27.848999,10.931994 27.979004,11.440997 28.052979,11.957995 28.119995,12.485996L30.794006,8.5549953 32,9.3759945 27.835022,15.494999 21.284973,11.037997 22.106018,9.8329952 26.377991,12.739002C26.205994,11.099993 25.742004,9.5809963 24.935974,8.142 23.335999,5.289995 20.984009,3.3430033 17.945984,2.3600016 11.617981,0.31399565 4.8599854,3.5670023 2.5360107,9.7549923 1.6589966,12.093997 1.5039673,14.507007 2.0759888,16.927006 2.6439819,19.334005 3.8519897,21.420004 5.6679688,23.123998 7.4569702,24.802999 9.6289673,25.872 12.125,26.301002L12.352966,26.341011 12.137024,28.069999 11.367004,27.948005C11.33197,27.933006 11.299988,27.920006 11.276978,27.916008 8.3109741,27.30001 5.7839966,25.875997 3.7630005,23.681005 1.46698,21.190008 0.20898438,18.218008 0.023986816,14.847004 0.0050048828,14.478 0.0029907227,14.108997 0.0029907227,13.737995L0,13.218998 0.25598145,11.354007C0.27301025,11.308001 0.29199219,11.265002 0.30200195,11.218997 0.79400635,8.8230007 1.8439941,6.6989916 3.4179688,4.9059918 6.0410156,1.9169928 9.3720093,0.27800017 13.322998,0.028991698 13.872986,-0.0070035726 14.429993,0.0039980166 14.982971,0z"
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="btnDeleteLinkStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Eliminar Link"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectStyle}"/>
+                        <Path Data="M15.999989,8.999995L17.999989,8.999995 17.999989,27.999995 15.999989,27.999995z M10.999989,8.999995L12.999989,8.999995 12.999989,27.999995 10.999989,27.999995z M5.9999887,8.999995L7.9999884,8.999995 7.9999884,27.999995 5.9999887,27.999995z M4.0388826,6L4.961903,29.99998 19.03815,29.99998 19.961172,6 17,6 7.0000004,6z M10,2.0000002C8.9314688,2,8.0562638,2.8418136,8.0026072,3.8972182L8.0000008,3.9999804 15.999999,3.9999804 15.997393,3.8972182C15.943736,2.8418136,15.068531,2,14,2.0000002z M10,0L14,0C16.137063,0,17.887473,1.6836271,17.994786,3.7944365L17.999999,3.9999804 21.000192,3.9999804 21.000579,3.9999999 22.999999,3.9999999C23.553001,4 23.999999,4.447 23.999999,4.9999998 23.999999,5.5530001 23.553001,6 22.999999,6L21.962201,6 20.999185,31.038005C20.979196,31.574992,20.53717,31.99998,20.000173,31.99998L3.9998797,31.99998C3.4628825,31.99998,3.0218649,31.574992,3.0008683,31.038005L2.0378505,6 1.0000003,6C0.44700027,6 3.5762787E-07,5.5530001 0,4.9999998 3.5762787E-07,4.447 0.44700027,4 1.0000003,3.9999999L2.999475,3.9999999 2.9998612,3.9999804 6.0000008,3.9999804 6.0052141,3.7944365C6.1125277,1.6836271,7.8629378,0,10,0z"
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+    <Style x:Key="btnSaveLinkStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Grabar Link"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectStyle}"/>
+                        <Path Data="M29.042969,18.955L23.935974,24.063003 21.518982,21.642006 20.575989,22.583 23.935974,25.942001 29.985962,19.897001z M25.281006,15.865003C28.974976,15.865003 32,18.890005 32,22.583 32,26.277 28.974976,29.302002 25.281006,29.302002 21.588013,29.302002 18.562988,26.277 18.562988,22.583 18.562988,18.890005 21.588013,15.865003 25.281006,15.865003z M16.515991,0L20.190002,0 20.190002,8.1180008 16.515991,8.1180008z M2.5189819,0L6.7879944,0 6.7879944,7.8380025C6.7879944,8.9980028,7.7279968,9.9380014,8.8880005,9.9380014L19.594971,9.9380014C20.755005,9.9380014,21.695007,8.9980028,21.695007,7.8380025L21.695007,0 24.588013,0 28.482971,3.8950015 28.482971,15.188001C27.500977,14.760999 26.419006,14.521002 25.281982,14.521002 20.835999,14.521002 17.219971,18.136999 17.219971,22.583 17.219971,24.768005 18.096008,26.750007 19.513,28.203003L2.5189819,28.203003C1.1279907,28.203003,0,27.076004,0,25.684006L0,2.5190015C0,1.1279986,1.1279907,1.9563436E-07,2.5189819,0z"
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+
+
 </ResourceDictionary>
