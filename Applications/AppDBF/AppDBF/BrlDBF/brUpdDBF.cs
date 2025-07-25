@@ -477,5 +477,105 @@ namespace BrlDBF
             return RetVal;
         }
         #endregion
+
+        #region UpdFavBos
+        public string UpdFavBos(string Path, string UserLog)
+        {
+            string RetVal = "";
+            try
+            {
+                string SQLDBF = Path + "SQLFAV";
+                string sBase = SQLDBF;
+
+                #region GetDataFromSQL
+                List<EdlDBF.enUpdSqlFav> oCollection = new List<EdlDBF.enUpdSqlFav>();
+                DalDBF.daUpdDBF oDal = new DalDBF.daUpdDBF();
+                DataTable dt = oDal.GetInvDesProd(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDBF.enUpdSqlFav oEntity = new EdlDBF.enUpdSqlFav();
+                    oEntity.COD = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.COM = dr["Doc"].ToString().Trim();
+                    oEntity.SUC = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.NRO = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.FEC = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.REM = Bdl256.fnHelper.ConvertToInt32(dr["DocRem"]);
+                    oEntity.ART = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.PRE = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                    oEntity.DE1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                    oEntity.DE2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                    oEntity.CPR = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
+                    oEntity.LOT = dr["Batch"].ToString().Trim();
+                    oEntity.VTO = dr["ExpDate"].ToString().Trim();
+                    oEntity.CAN = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
+                    oEntity.UNL = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.OBS = dr["Note"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+                #endregion
+
+                #region actualiza SQLFAVBOS
+                string CMDDelete = "DELETE FROM " + SQLDBF;
+                string CMDBase = "INSERT INTO " + SQLDBF + " (COD,COM,SUC,NRO,REM,ART,PRE,DE1,DE2,CPR,LOT,VTO,CAN,UNL,OBS) VALUES (";
+                string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
+                    System.IO.Path.GetDirectoryName(sBase);
+                string dbCmd = "";
+                int codini = 0;
+                int codend = 500;
+                //for (int i = 0; i < 10; i++)
+                //{
+                    using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
+                    {
+                        try
+                        {
+                            if (codend == 500)
+                            {
+                                dbConn.Open();
+                                System.Data.Odbc.OdbcCommand oDel = new System.Data.Odbc.OdbcCommand(CMDDelete, dbConn);
+                                oDel.ExecuteNonQuery();
+                                dbConn.Close();
+                            }
+
+                            dbConn.Open();
+                            foreach (EdlDBF.enUpdSqlFav item in oCollection)
+                            {
+                                dbCmd = CMDBase +
+                                    item.COD.ToString() + "," +
+                                    "'" + item.COM + "'," +
+                                    item.SUC.ToString() + "," +
+                                    item.NRO.ToString() + "," +
+                                    item.REM.ToString() + "," +
+                                    item.ART.ToString() + "," +
+                                    item.PRE.ToString().Replace(",", ".") + "," +
+                                    item.DE1.ToString().Replace(",", ".") + "," +
+                                    item.DE2.ToString().Replace(",", ".") + "," +
+                                    item.CPR.ToString().Replace(",", ".") + "," +
+                                    "'" + item.LOT + "'," +
+                                    "'" + item.VTO + "'," +
+                                    item.CAN.ToString() + "," +
+                                    item.UNL.ToString() + "," +
+                                    "'" + item.OBS + "')";
+                                System.Data.Odbc.OdbcCommand oCmd = new System.Data.Odbc.OdbcCommand(dbCmd, dbConn);
+                                oCmd.ExecuteNonQuery();
+                            }
+                            dbConn.Close();
+                            codini += 500;
+                            codend += 500;
+                        }
+                        catch (Exception ex)
+                        {
+                            throw ex;
+                        }
+                    }
+                //}
+                #endregion
+            }
+            catch (Exception exCmd)
+            {
+                RetVal = exCmd.Message;
+            }
+            return RetVal;
+        }
+        #endregion
     }
 }

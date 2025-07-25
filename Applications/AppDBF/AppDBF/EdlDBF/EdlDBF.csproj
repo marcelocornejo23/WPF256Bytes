@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="enUpdDBF.cs" />
+    <Compile Include="enUpdFAV.cs" />
     <Compile Include="enUpdSQL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
