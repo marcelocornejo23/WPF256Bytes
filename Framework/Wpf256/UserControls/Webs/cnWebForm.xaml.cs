@@ -47,6 +47,8 @@ namespace Wpf256
             double HelpUrlWidth = this.Width - btnNavigation;
             HelpUrl.valWidth = HelpUrlWidth;  
             HelpUrl.OnApplyTemplate();
+            WebView.Width = this.Width - 5;
+            WebView.Height = this.Height - 65;
         }
         #endregion
 
