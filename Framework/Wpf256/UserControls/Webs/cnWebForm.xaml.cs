@@ -22,7 +22,6 @@ namespace Wpf256
         public cnWebForm()
         {
             objDat = new Edl256.cmHelpUrl();
-
             DataContext = new Edl256.cmHelpUrl();
             InitializeComponent();
             objDat = (Edl256.cmHelpUrl)DataContext;

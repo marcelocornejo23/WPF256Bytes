@@ -95,12 +95,12 @@ namespace Wpf256
                             break;
                         }
                     }
-                    CustomControls.bcTabItem ti = new CustomControls.bcTabItem();
-                    ti.Style = (Style)FindResource("TabItemRepsStyle");
+                    CustomControls.bcTabWeb ti = new CustomControls.bcTabWeb();
+                    ti.Style = (Style)FindResource("TabItemWebsStyle");
                     ti.Content = rv;
-                    int j = tabChildReps.Items.Count;
-                    tabChildReps.Items.Add(ti);
-                    tabChildReps.SelectedItem = ti;
+                    int j = tabChildWebs.Items.Count;
+                    tabChildWebs.Items.Add(ti);
+                    tabChildWebs.SelectedItem = ti;
                 }
                 catch { }
             }

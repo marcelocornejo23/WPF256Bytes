@@ -22,7 +22,6 @@ namespace Wpf256.CustomControls
             GotFocus += OnGotFocus;
         }
 
-
         #region OnGotFocus
         private void OnGotFocus(object sender, RoutedEventArgs e)
         {
@@ -30,6 +29,7 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region SetControls
         private void SetControls()
         {
             foreach (CustomControls.ccLblTextBlock lbl in ControlsHelper.FindVisualChildren<CustomControls.ccLblTextBlock>(this))
@@ -99,6 +99,21 @@ namespace Wpf256.CustomControls
                     }
                 }
             }
+        }
+        #endregion
+    }
+
+    public class bcTabWeb : bcTabItem
+    {
+        public bool CanDuplicate = false;
+        public bcTabWeb()
+        {
+            MouseDoubleClick += OnMouseDoubleClick;
+        }
+
+        private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            int a = 1;
         }
     }
 }

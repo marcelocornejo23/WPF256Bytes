@@ -20,6 +20,7 @@ namespace Edl256
     {
         private string _formid;
         private string _helptype;
+        private string _helptab;
         private string _helpurl;
 
         public string FormID
@@ -31,6 +32,11 @@ namespace Edl256
         {
             get { return _helptype; }
             set { _helptype = value; RaisePropertyChanged("HelpType"); }
+        }
+        public string HelpTab
+        {
+            get { return _helptab; }
+            set { _helptab = value; RaisePropertyChanged("HelpTab"); }
         }
         public string HelpUrl
         {

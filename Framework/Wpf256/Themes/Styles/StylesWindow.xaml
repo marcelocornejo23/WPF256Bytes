@@ -516,11 +516,9 @@
         <ControlTemplate.Resources>
             <GridLength x:Key="BorderWidth">7</GridLength>
         </ControlTemplate.Resources>
-        <Grid x:Name="WindowRoot" Style="{DynamicResource WindowRoot}" 
-              SizeChanged="OnWindowSizeChanged" Loaded="OnWindowLoaded">
+        <Grid x:Name="WindowRoot" Style="{DynamicResource WindowRoot}">
             <Border x:Name="WindowFrame" Style="{DynamicResource WindowBorder}">
                 <Grid x:Name="WindowLayout">
-
                     <!-- The title bar. -->
                     <Grid Margin="0" VerticalAlignment="Top">
                         <Border Style="{DynamicResource WindowTitleBarBackgroundBorder}" 
@@ -557,18 +555,6 @@
                             <ContentPresenter />
                         </AdornerDecorator>
                     </Border>
-
-                    <!-- Grips -->
-                    <!-- Sides --><!--
-                    <Rectangle x:Name="leftSizeGrip" Style="{StaticResource RectBorderStyle}" Width="7" HorizontalAlignment="Left"/>
-                    <Rectangle x:Name="rightSizeGrip" Style="{StaticResource RectBorderStyle}" Width="7" HorizontalAlignment="Right"/>
-                    <Rectangle x:Name="topSizeGrip" Style="{StaticResource RectBorderStyle}" Height="7" VerticalAlignment="Top"/>
-                    <Rectangle x:Name="bottomSizeGrip" Style="{StaticResource RectBorderStyle}" Height="7" VerticalAlignment="Bottom"/>
-                    --><!--Corners --><!--
-                    <Rectangle Name="topLeftSizeGrip" Style="{StaticResource RectBorderStyle}" Width="7" Height="7" HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                    <Rectangle Name="bottomRightSizeGrip" Style="{StaticResource RectBorderStyle}"  Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
-                    <Rectangle Name="topRightSizeGrip" Style="{StaticResource RectBorderStyle}"  Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Top"/>
-                    <Rectangle Name="bottomLeftSizeGrip" Style="{StaticResource RectBorderStyle}"  Width="7" Height="7" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>-->
                 </Grid>
             </Border>
         </Grid>
@@ -577,9 +563,9 @@
     <!-- SkinWinBrowserStyle -->
     <Style x:Key="SkinWinBrowserStyle" TargetType="Window">
         <Setter Property="WindowStyle" Value="None" />
-        <Setter Property="AllowsTransparency" Value="False" />
-        <Setter Property="ResizeMode" Value="CanResizeWithGrip" />
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="AllowsTransparency" Value="False"/>
+        <Setter Property="ResizeMode" Value="CanResize"/>
+        <Setter Property="Background" Value="Transparent"/>
         <Setter Property="MinHeight" Value="150"/>
         <Setter Property="MinWidth" Value="250"/>
         <Setter Property="Opacity" Value="1.0" />
