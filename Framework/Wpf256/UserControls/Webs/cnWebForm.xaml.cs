@@ -27,6 +27,7 @@ namespace Wpf256
             InitializeComponent();
             objDat = (Edl256.cmHelpUrl)DataContext;
             Loaded += OnLoaded;
+            SizeChanged += OnSizeChanged;
 
         }
 
@@ -34,6 +35,13 @@ namespace Wpf256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             objDat.HelpUrl = WebView.Source.ToString();
+            ReSizeControls();
+        }
+        #endregion
+
+        #region OnSizeChanged
+        private void OnSizeChanged(object sender, SizeChangedEventArgs e)
+        {
             ReSizeControls();
         }
         #endregion

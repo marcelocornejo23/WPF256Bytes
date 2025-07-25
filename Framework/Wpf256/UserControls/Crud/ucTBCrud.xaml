@@ -24,10 +24,10 @@
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <Separator x:Name="spSave" Margin="3,0,3,0"/>
                 <my:ccBtnToolBar x:Name="tbEdit" 
-                    ToolTip="Editar [Ctrl+Insertar]" IconName="iconEdit"                
+                    ToolTip="Editar [Ctrl+Insertar]" IconName="iconEdit"
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbNew" 
-                    ToolTip="Nuevo [Ctrl+Inicio]" IconName="iconNew"                
+                    ToolTip="Nuevo [Ctrl+Inicio]" IconName="iconNew"
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbSave"
                     ToolTip="Guardar [Ctrl+Fin]" IconName="iconSave"                

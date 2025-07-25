@@ -29,9 +29,10 @@ namespace Wpf256
             cnForm = cnFormCallMe;  
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
+            SizeChanged += OnSizeChanged;
         }
 
-        #region Loaded
+        #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             try
@@ -44,7 +45,7 @@ namespace Wpf256
         }
         #endregion
 
-        #region UnLoaded
+        #region OnUnLoaded
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
             try
@@ -58,6 +59,18 @@ namespace Wpf256
                 }
             }
             catch { }
+        }
+        #endregion
+
+        #region OnSizeChanged
+        private void OnSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            foreach (cnWebForm uc in Wpf256.ControlsHelper.FindVisualChildren<cnWebForm>(this))
+            {
+                uc.Height = this.Height - 20;
+                uc.Width = this.Width;
+                break;
+            }
         }
         #endregion
 

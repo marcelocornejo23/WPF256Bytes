@@ -19,7 +19,7 @@ namespace Wpf256.Properties {
     // class via a tool like ResGen or Visual Studio.
     // To add or remove a member, edit your .ResX file then rerun ResGen
     // with the /str option, or rebuild your VS project.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Resources {
@@ -1502,6 +1502,15 @@ namespace Wpf256.Properties {
         public static string iconUndo {
             get {
                 return ResourceManager.GetString("iconUndo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to M5.0825796,17.736008L5.0860019,17.736008 5.0830035,17.737z M13.867998,0C17.572001,-9.9564801E-12 21.051996,1.4430084 23.671999,4.0630035 24.903,5.2890015 25.860001,6.7120056 26.540001,8.2490082L30.936996,3.3289948 32,17.067001 18.67,17.067001 23.267,11.917007C22.890001,10.100006 22.001001,8.423996 20.654001,7.0800018 18.840998,5.2680054 16.433001,4.2700043 13.866999,4.2700043 11.300998,4.2700043 8.8930006,5.2669983 7.0810041,7.0800018 5.2660022,8.8939972 4.2630038,11.304001 4.2630038,13.871002 4.2630038,15. [rest of string was truncated]&quot;;.
+        /// </summary>
+        public static string iconUnFinalize {
+            get {
+                return ResourceManager.GetString("iconUnFinalize", resourceCulture);
             }
         }
         
