@@ -58,5 +58,42 @@ namespace Wpf256
             }
         }
         #endregion
+
+        private void BtnAtras_Click(object sender, RoutedEventArgs e)
+        {
+            if (WebView.CanGoBack)
+                WebView.GoBack();
+        }
+
+        private void BtnAdelante_Click(object sender, RoutedEventArgs e)
+        {
+            if (WebView.CanGoForward)
+                WebView.GoForward();
+        }
+
+        private void BtnRecargar_Click(object sender, RoutedEventArgs e)
+        {
+            WebView.Reload();
+        }
+
+        private void BtnIr_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(objDat.HelpUrl))
+                {
+                    if (!objDat.HelpUrl.Contains("https://"))
+                    {
+                        objDat.HelpUrl = "https://" + objDat.HelpUrl;
+                    }
+                    Uri uri = new Uri(objDat.HelpUrl, UriKind.Absolute);
+                    WebView.Source = uri;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
+            }
+        }
     }
 }

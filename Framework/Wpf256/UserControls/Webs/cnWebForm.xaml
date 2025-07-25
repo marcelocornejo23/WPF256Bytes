@@ -13,12 +13,18 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="600px"/>
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="HelpUrl" 
-            Key="Direccion:" lblWidth="0" 
-            cntMargin="0,0,0,0" valWidth="1000" 
-            valBinding="True" 
-            RaiseKeyDownEnter="HelpUrl_RaiseKeyDownEnter" 
-            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <Button Content="Atrás" Click="BtnAtras_Click" Margin="2"/>
+            <Button Content="Adelante" Click="BtnAdelante_Click" Margin="2"/>
+            <Button Content="Recargar" Click="BtnRecargar_Click" Margin="2"/>
+            <cc:ccLblTextBox Grid.Row="0" x:Name="HelpUrl" 
+                Key="Direccion:" lblWidth="0" 
+                cntMargin="0,0,0,0" valWidth="1000" 
+                valBinding="True" 
+                RaiseKeyDownEnter="HelpUrl_RaiseKeyDownEnter" 
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <Button Content="Ir" Click="BtnIr_Click" Margin="2"/>
+        </StackPanel>
         <wv2:WebView2 Grid.Row="1" Name="WebView"/>
     </Grid>
 </UserControl>
