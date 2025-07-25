@@ -37,7 +37,9 @@ EXEC sys.sp_addextendedproperty
  ,@level2type=N'COLUMN',@level2name=N'HistoryTableMonth'
 GO
 
+Delete [man].[Parameters]
 Insert Into [man].[Parameters] (AgentProfileName,JobsMonitorEmail,BackupRootFolder,BackupTypeFolder) 
-	Values ('SQL256Bytes','marcelo.cornejo@256bytes.com.ar','C:\Office365\OneDrive - 256Bytes\SQLBacks\256Bytes',0)
+	Values ('Profile256Bytes','marcelo.cornejo@256bytes.com.ar','D:\OneDrive\MarceloCornejo\OneDrive - 256Bytes\SQLBacks\256Bytes',0)
 Select * From [man].[Parameters]
 GO
+
