@@ -1,4 +1,5 @@
 ﻿using CrystalDecisions.Shared;
+using Edl256;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,13 +21,14 @@ namespace Wpf256
         public string FormID;
         private cnChildForm cnForm;
         public bool ClosecnForm = false;
-        public string TabName = "";
-        public string UrlSource = "";
+        private cmWebDoc objDat;
 
-        public WinBrowser(cnChildForm cnFormCallMe)
+        public WinBrowser(cnChildForm cnFormCallMe, cmWebDoc WebDoc)
         {
             InitializeComponent();
-            cnForm = cnFormCallMe;  
+            cnForm = cnFormCallMe;
+            FormID = WebDoc.FormID;
+            objDat = WebDoc;
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
             SizeChanged += OnSizeChanged;
@@ -140,7 +142,7 @@ namespace Wpf256
                                                     if (chf is cnChildForm)
                                                     {
                                                         cnChildForm cn = (cnChildForm)chf;
-                                                        cn.PreviewWeb(this, TabName, UrlSource);
+                                                        cn.PreviewWeb(this, objDat);
                                                         break;
                                                     }
                                                 }

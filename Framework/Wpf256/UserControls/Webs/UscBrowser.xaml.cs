@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Edl256;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,21 +16,22 @@ using System.Windows.Shapes;
 
 namespace Wpf256
 {
-    public partial class ucWebForm : UserControl
+    public partial class UscBrowser : UserControl
     {
         public string ParentFormID;
         public double WinWidth;
         public double WinHeight;
         public int ZoomFactor;
-        public bool Report;
 
         public string FormID = "";
-        public string TabName = "";
-        public string UrlSource = "";
+        private cmWebDoc objDat;
 
-        public ucWebForm()
+        public UscBrowser(cmWebDoc WebDoc)
         {
             InitializeComponent();
+            FormID = WebDoc.FormID;
+            objDat = WebDoc;
+
             Loaded += OnLoaded;
         }
 
@@ -70,6 +72,7 @@ namespace Wpf256
                     CustomControls.bcTabWeb  ti = new CustomControls.bcTabWeb();
                     ti.Style = (Style)FindResource("TabItemWebsStyle");
                     ti.Content = rv;
+                    ti.TabDuplicate = objDat.TabDuplicate;
                     int j = tabChildWebs.Items.Count;
                     tabChildWebs.Items.Add(ti);
                     tabChildWebs.SelectedItem = ti;
@@ -112,7 +115,7 @@ namespace Wpf256
                                                     if (chf is cnChildForm)
                                                     {
                                                         cnChildForm cn = (cnChildForm)chf;
-                                                        cn.PreviewWeb(this, TabName, UrlSource);
+                                                        cn.PreviewWeb(this, objDat);
                                                         break;
                                                     }
                                                 }

@@ -19,7 +19,7 @@ namespace Wpf256
     public class cnChildForm : UserControl
     {
         #region Properties
-        private List<Edl256.enHelpUrl> ColHelpUrl = new List<Edl256.enHelpUrl>(); 
+        private List<Edl256.cmWebDoc> ColWebDocs = new List<Edl256.cmWebDoc>();
         public int MenuID = 0;
         public int UserLevelID = 0;
         public string FormID = "";
@@ -41,7 +41,7 @@ namespace Wpf256
         public bool HelpAppVisible = false;
         #endregion
 
-        public cnChildForm() 
+        public cnChildForm()
         {
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
@@ -50,34 +50,54 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ColHelpUrl.Add(new Edl256.enHelpUrl 
-            {   HelpType= "HelpDat",
-                HelpUrl= "https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf"}
+            ColWebDocs.Add(new Edl256.cmWebDoc
+            {
+                FormID = this.FormID,
+                DocType = "HelpDat",
+                TabHeader = "DATOS",
+                TabDuplicate = true,
+                UrlAddress = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf"
+            }
             );
-            ColHelpUrl.Add(new Edl256.enHelpUrl
+            ColWebDocs.Add(new Edl256.cmWebDoc
             {
-                HelpType = "HelpDoc",
-                HelpUrl = "https://assets.una.edu.ar/files/file/rectorado/2017/cino/2018-re-cino-lya-fase-1-dad-borges-emma-zunz.pdf"
+                FormID = this.FormID,
+                DocType = "HelpDoc",
+                TabHeader = "DOCUMENTOS",
+                TabDuplicate = true,
+                UrlAddress = "https://assets.una.edu.ar/files/file/rectorado/2017/cino/2018-re-cino-lya-fase-1-dad-borges-emma-zunz.pdf"
             });
-            ColHelpUrl.Add(new Edl256.enHelpUrl
+            ColWebDocs.Add(new Edl256.cmWebDoc
             {
-                HelpType = "HelpDoc",
-                HelpUrl = "https://alfabeta.net/home/"
+                FormID = this.FormID,
+                DocType = "HelpDoc",
+                TabHeader = "DOCUMENTOS",
+                TabDuplicate = true,
+                UrlAddress = "https://alfabeta.net/home/"
             });
-            ColHelpUrl.Add(new Edl256.enHelpUrl
+            ColWebDocs.Add(new Edl256.cmWebDoc
             {
-                HelpType = "HelpIso",
-                HelpUrl = "https://www.argentina.gob.ar/anmat/sistema-nacional-de-trazabilidad/sistema-nacional-de-trazabilidad-de-medicamentos/"
+                FormID = this.FormID,
+                DocType = "HelpIso",
+                TabHeader = "ISO",
+                TabDuplicate = true,
+                UrlAddress = "https://www.argentina.gob.ar/anmat/sistema-nacional-de-trazabilidad/sistema-nacional-de-trazabilidad-de-medicamentos/"
             });
-            ColHelpUrl.Add(new Edl256.enHelpUrl
+            ColWebDocs.Add(new Edl256.cmWebDoc
             {
-                HelpType = "HelpSis",
-                HelpUrl = "https://www.youtube.com/watch?v=yo0JkFMFM3A"
+                FormID = this.FormID,
+                DocType = "HelpSis",
+                TabHeader = "SISTEMA",
+                TabDuplicate = false,
+                UrlAddress = "https://www.youtube.com/watch?v=yo0JkFMFM3A"
             });
-            ColHelpUrl.Add(new Edl256.enHelpUrl
+            ColWebDocs.Add(new Edl256.cmWebDoc
             {
-                HelpType = "HelpApp",
-                HelpUrl = "https://www.youtube.com/watch?v=AwQ51MVut3I"
+                FormID = this.FormID,
+                DocType = "HelpApp",
+                TabHeader = "APLICACION",
+                TabDuplicate = false,
+                UrlAddress = "https://www.youtube.com/watch?v=AwQ51MVut3I"
             });
         }
         #endregion
@@ -98,7 +118,7 @@ namespace Wpf256
         {
             if (!HelpDatVisible)
             {
-                OpenWebView("HelpDat", "DATOS");
+                OpenWebView("HelpDat");
                 HelpDatVisible = true;
             }
         }
@@ -110,13 +130,14 @@ namespace Wpf256
             // WinForm abre el browser en una ventana externa a la ventana principal de la aplicacion
             if (!HelpDocVisible)
             {
-                OpenWebView("HelpDoc", "DOCUMENTACION");
+                OpenWebView("HelpDoc");
                 HelpDocVisible = true;
             }
             //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
+            //FALLA CUANDO ENVIO DOS PAGINAS, SOLO CARGA LA PRIMERA
             //if (!HelpDocVisible)
             //{
-            //    OpenWebForm("HelpDoc", "DOCUMENTACION");
+            //    OpenWebForm("HelpDoc");
             //    HelpDocVisible = true;
             //}
         }
@@ -127,7 +148,7 @@ namespace Wpf256
         {
             if (!HelpIsoVisible)
             {
-                OpenWebView("HelpIso", "ISO");
+                OpenWebView("HelpIso");
                 HelpIsoVisible = true;
             }
         }
@@ -138,34 +159,34 @@ namespace Wpf256
         {
             if (!HelpAppVisible)
             {
-                OpenWebView("HelpSis", "FORMULARIO");
-                OpenWebView("HelpApp", "SISTEMA");
+                OpenWebView("HelpSis");
+                OpenWebView("HelpApp");
                 HelpAppVisible = true;
             }
         }
         #endregion
 
         #region OpenWebView
-        private void OpenWebView(string HelpType, string TabName)
+        private void OpenWebView(string DocType)
         {
-            foreach (Edl256.enHelpUrl item in ColHelpUrl)
+            foreach (Edl256.cmWebDoc item in ColWebDocs)
             {
-                if (item.HelpType == HelpType)
+                if (item.DocType == DocType)
                 {
-                    WinForm(TabName, item.HelpUrl);
+                    WinForm(item);
                 }
             }
         }
         #endregion
 
         #region OpenWebForm
-        private void OpenWebForm(string HelpType, string TabName)
+        private void OpenWebForm(string DocType)
         {
-            foreach (Edl256.enHelpUrl item in ColHelpUrl)
+            foreach (Edl256.cmWebDoc item in ColWebDocs)
             {
-                if (item.HelpType == HelpType)
+                if (item.DocType == DocType)
                 {
-                    WebForm(TabName, item.HelpUrl);
+                    WebForm(item);
                 }
             }
         }
@@ -173,20 +194,19 @@ namespace Wpf256
 
         #region WinForm
         private WinBrowser navegador;
-        private void WinForm(string TabName, string UrlSource)
+        private void WinForm(Edl256.cmWebDoc WebDoc)
         {
             if (navegador == null || !navegador.IsLoaded)
             {
-                navegador = new WinBrowser(this);
-                navegador.FormID = FormID;
+                navegador = new WinBrowser(this, WebDoc);
                 navegador.Show();
             }
-            PreviewWeb(navegador, TabName, UrlSource);
+            PreviewWeb(navegador, WebDoc);
         }
         #endregion
 
         #region PreviewWeb
-        public void PreviewWeb(WinBrowser rep, string TabName, string UrlSource)
+        public void PreviewWeb(WinBrowser win, Edl256.cmWebDoc WebDoc)
         {
             try
             {
@@ -196,20 +216,20 @@ namespace Wpf256
                 /// siempre que no se haya cerrado la ventana, los mismos se cargan desde
                 /// el boton web
                 /// </summary>
-                rep.TabWeb();
-                foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(rep))
+                win.TabWeb();
+                foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(win))
                 {
                     int i = 0;
-                    foreach (TabItem ti in ControlsHelper.FindLogicalChildren<TabItem>(tc))
+                    foreach (Wpf256.CustomControls.bcTabWeb ti in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcTabWeb>(tc))
                     {
                         i++;
                         if (i == tc.Items.Count)
                         {
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
-                                Uri uri = new Uri(UrlSource, UriKind.Absolute);
-                                rv.WebView.Source = uri;
-                                ti.Header = TabName;
+                                rv.DataContext = WebDoc;
+                                ti.Header = WebDoc.TabHeader;
+                                ti.TabDuplicate = WebDoc.TabDuplicate;
                                 ti.Focusable = true;
                                 ti.Focus();
                             }
@@ -219,13 +239,13 @@ namespace Wpf256
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("WEB " + TabName, exCmd);
+                CustomControls.TaskDialog.ShowException("WEB " + WebDoc.TabHeader, exCmd);
             }
         }
         #endregion
 
         #region WebForm
-        private void WebForm(string TabName, string UrlSource)
+        private void WebForm(Edl256.cmWebDoc WebDoc)
         {
             try
             {
@@ -259,11 +279,7 @@ namespace Wpf256
                                 double ReportWinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHeight;
                                 ReportWinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHWidth;
                                 ReportZoomFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].RepViewHZoomFactor;
-                                ucWebForm oWebWin = new ucWebForm();
-                                oWebWin.FormID = this.FormID;
-                                oWebWin.TabName = TabName;
-                                oWebWin.UrlSource = UrlSource;
-                                oWebWin.Report = true;
+                                UscBrowser oWebWin = new UscBrowser(WebDoc);
                                 oWebWin.WinWidth = ReportWinWidth;
                                 oWebWin.WinHeight = ReportWinHeight;
                                 oWebWin.ZoomFactor = ReportZoomFactor;
@@ -300,9 +316,9 @@ namespace Wpf256
                                 {
                                     if (mdiChild.FormID == "Web" + FormID)
                                     {
-                                        foreach (ucWebForm rep in ControlsHelper.FindVisualChildren<ucWebForm>(mdiChild))
+                                        foreach (UscBrowser wfo in ControlsHelper.FindVisualChildren<UscBrowser>(mdiChild))
                                         {
-                                            PreviewWeb(rep, TabName, UrlSource);
+                                               PreviewWeb(wfo, WebDoc);
                                         }
                                         break;
                                     }
@@ -318,7 +334,7 @@ namespace Wpf256
         #endregion
 
         #region PreviewWeb
-        public void PreviewWeb(ucWebForm rep, string TabName, string UrlSource)
+        public void PreviewWeb(UscBrowser rep, Edl256.cmWebDoc WebDoc)
         {
             try
             {
@@ -332,16 +348,16 @@ namespace Wpf256
                 foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(rep))
                 {
                     int i = 0;
-                    foreach (TabItem ti in ControlsHelper.FindLogicalChildren<TabItem>(tc))
+                    foreach (Wpf256.CustomControls.bcTabWeb ti in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcTabWeb>(tc))
                     {
                         i++;
                         if (i == tc.Items.Count)
                         {
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
-                                Uri uri = new Uri(UrlSource, UriKind.Absolute);
-                                rv.WebView.Source = uri;
-                                ti.Header = TabName;
+                                rv.DataContext = WebDoc;
+                                ti.Header = WebDoc.TabHeader;
+                                ti.TabDuplicate = WebDoc.TabDuplicate;
                                 ti.Focusable = true;
                                 ti.Focus();
                             }
@@ -351,7 +367,7 @@ namespace Wpf256
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("WEB " + TabName, exCmd);
+                CustomControls.TaskDialog.ShowException("WEB " + WebDoc.TabHeader, exCmd);
             }
         }
         #endregion

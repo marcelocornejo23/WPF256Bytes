@@ -219,8 +219,8 @@
     <Compile Include="UserControls\Webs\cnWebForm.xaml.cs">
       <DependentUpon>cnWebForm.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Webs\ucWebForm.xaml.cs">
-      <DependentUpon>ucWebForm.xaml</DependentUpon>
+    <Compile Include="UserControls\Webs\UscBrowser.xaml.cs">
+      <DependentUpon>UscBrowser.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Webs\WinBrowser.xaml.cs">
       <DependentUpon>WinBrowser.xaml</DependentUpon>
@@ -683,7 +683,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Webs\ucWebForm.xaml">
+    <Page Include="UserControls\Webs\UscBrowser.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

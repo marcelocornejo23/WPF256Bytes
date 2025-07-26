@@ -105,15 +105,20 @@ namespace Wpf256.CustomControls
 
     public class bcTabWeb : bcTabItem
     {
-        public bool CanDuplicate = false;
+        public bool TabDuplicate;
         public bcTabWeb()
         {
             MouseDoubleClick += OnMouseDoubleClick;
         }
 
+        #region OnMouseDoubleClick
         private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            int a = 1;
+            if(TabDuplicate)
+            {
+                int a = 1;
+            }
         }
+        #endregion
     }
 }

@@ -18,13 +18,10 @@ namespace Wpf256
 {
     public partial class cnWebForm : UserControl
     {
-        private Edl256.cmHelpUrl objDat;
+        private Edl256.cmWebDoc objDat;
         public cnWebForm()
         {
-            objDat = new Edl256.cmHelpUrl();
-            DataContext = new Edl256.cmHelpUrl();
             InitializeComponent();
-            objDat = (Edl256.cmHelpUrl)DataContext;
             Loaded += OnLoaded;
             SizeChanged += OnSizeChanged;
 
@@ -33,8 +30,9 @@ namespace Wpf256
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            objDat.HelpUrl = WebView.Source.ToString();
+            objDat = (Edl256.cmWebDoc)DataContext;
             ReSizeControls();
+            Navigate();
         }
         #endregion
 
@@ -45,32 +43,54 @@ namespace Wpf256
         }
         #endregion
 
+        #region Navigate
+        private void Navigate()
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(objDat.UrlAddress))
+                {
+                    if (!objDat.UrlAddress.Contains("https://"))
+                    {
+                        objDat.UrlAddress = "https://" + objDat.UrlAddress;
+                    }
+                    Uri uri = new Uri(objDat.UrlAddress, UriKind.Absolute);
+                    WebView.Source = uri;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
+            }
+        }
+        #endregion
+
         #region ReSizeControls
         private void ReSizeControls()
         {
             double btnNavigation = (double)110;
             if (BtnDeleteLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
             if (BtnSaveLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
-            double HelpUrlWidth = this.Width - btnNavigation;
-            HelpUrl.valWidth = HelpUrlWidth;  
-            HelpUrl.OnApplyTemplate();
+            double UrlAddressWidth = this.Width - btnNavigation;
+            UrlAddress.valWidth = UrlAddressWidth;  
+            UrlAddress.OnApplyTemplate();
             WebView.Width = this.Width - 5;
             WebView.Height = this.Height - 65;
         }
         #endregion
 
-        #region HelpUrl_RaiseKeyDownEnter
-        private void HelpUrl_RaiseKeyDownEnter(object sender, RoutedEventArgs e)
+        #region UrlAddress_RaiseKeyDownEnter
+        private void UrlAddress_RaiseKeyDownEnter(object sender, RoutedEventArgs e)
         {
             try
             {
-                if (!string.IsNullOrEmpty(objDat.HelpUrl))
+                if (!string.IsNullOrEmpty(objDat.UrlAddress))
                 {
-                    if (!objDat.HelpUrl.Contains("https://"))
+                    if (!objDat.UrlAddress.Contains("https://"))
                     {
-                        objDat.HelpUrl = "https://" + objDat.HelpUrl;
+                        objDat.UrlAddress = "https://" + objDat.UrlAddress;
                     }
-                    Uri uri = new Uri(objDat.HelpUrl, UriKind.Absolute);
+                    Uri uri = new Uri(objDat.UrlAddress, UriKind.Absolute);
                     WebView.Source = uri;
                 }
             }
@@ -107,22 +127,7 @@ namespace Wpf256
         #region BtnGo
         private void BtnGo_Click(object sender, RoutedEventArgs e)
         {
-            try
-            {
-                if (!string.IsNullOrEmpty(objDat.HelpUrl))
-                {
-                    if (!objDat.HelpUrl.Contains("https://"))
-                    {
-                        objDat.HelpUrl = "https://" + objDat.HelpUrl;
-                    }
-                    Uri uri = new Uri(objDat.HelpUrl, UriKind.Absolute);
-                    WebView.Source = uri;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
-            }
+            Navigate();
         }
         #endregion
 
