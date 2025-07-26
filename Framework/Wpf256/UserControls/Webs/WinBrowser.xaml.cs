@@ -97,9 +97,10 @@ namespace Wpf256
                             break;
                         }
                     }
-                    CustomControls.bcTabWeb ti = new CustomControls.bcTabWeb();
+                    CustomControls.bcTabWebWin ti = new CustomControls.bcTabWebWin();
                     ti.Style = (Style)FindResource("TabItemWebsStyle");
                     ti.Content = rv;
+                    ti.Web = this;
                     int j = tabChildWebs.Items.Count;
                     tabChildWebs.Items.Add(ti);
                     tabChildWebs.SelectedItem = ti;
@@ -156,6 +157,17 @@ namespace Wpf256
                         }
                     }
                 }
+            }
+            catch { }
+        }
+        #endregion
+
+        #region AddTab
+        public void AddTab(cmWebDoc objTab)
+        {
+            try
+            {
+                cnForm.PreviewWeb(this, objTab);
             }
             catch { }
         }

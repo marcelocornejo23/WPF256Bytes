@@ -24,14 +24,15 @@ namespace Wpf256
         public int ZoomFactor;
 
         public string FormID = "";
+        private cnChildForm cnForm;
         private cmWebDoc objDat;
 
-        public UscBrowser(cmWebDoc WebDoc)
+        public UscBrowser(cnChildForm cnFormCallMe, cmWebDoc WebDoc)
         {
             InitializeComponent();
+            cnForm = cnFormCallMe;
             FormID = WebDoc.FormID;
             objDat = WebDoc;
-
             Loaded += OnLoaded;
         }
 
@@ -69,10 +70,10 @@ namespace Wpf256
                             break;
                         }
                     }
-                    CustomControls.bcTabWeb  ti = new CustomControls.bcTabWeb();
+                    CustomControls.bcTabWebUsc  ti = new CustomControls.bcTabWebUsc();
                     ti.Style = (Style)FindResource("TabItemWebsStyle");
                     ti.Content = rv;
-                    ti.TabDuplicate = objDat.TabDuplicate;
+                    ti.Web = this;
                     int j = tabChildWebs.Items.Count;
                     tabChildWebs.Items.Add(ti);
                     tabChildWebs.SelectedItem = ti;
@@ -129,6 +130,17 @@ namespace Wpf256
                         }
                     }
                 }
+            }
+            catch { }
+        }
+        #endregion
+
+        #region AddTab
+        public void AddTab(cmWebDoc objTab)
+        {
+            try
+            {
+                cnForm.PreviewWeb(this, objTab);
             }
             catch { }
         }

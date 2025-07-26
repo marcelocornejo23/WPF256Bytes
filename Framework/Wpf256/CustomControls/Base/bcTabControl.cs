@@ -105,7 +105,7 @@ namespace Wpf256.CustomControls
 
     public class bcTabWeb : bcTabItem
     {
-        public bool TabDuplicate;
+        public Edl256.cmWebDoc WebDoc;
         public bcTabWeb()
         {
             MouseDoubleClick += OnMouseDoubleClick;
@@ -114,11 +114,37 @@ namespace Wpf256.CustomControls
         #region OnMouseDoubleClick
         private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if(TabDuplicate)
+            if(WebDoc.TabDuplicate)
             {
-                int a = 1;
+                try
+                {
+                    Edl256.cmWebDoc objDat = new Edl256.cmWebDoc();
+                    Edl256.InpcHelper.CopyObject(WebDoc, objDat);
+                    objDat.UrlAddress = "https://newellsoldboys.com.ar/";
+                    AddTab(objDat);
+                }
+                catch { }
             }
         }
         #endregion
+
+        public virtual void AddTab(Edl256.cmWebDoc objDat) { }
+    }
+
+    public class bcTabWebWin : bcTabWeb
+    {
+        public WinBrowser Web;
+        public override void AddTab(Edl256.cmWebDoc objDat) 
+        { 
+            Web.AddTab(objDat);
+        }
+    }
+    public class bcTabWebUsc : bcTabWeb
+    {
+        public UscBrowser Web;
+        public override void AddTab(Edl256.cmWebDoc objDat)
+        {
+            Web.AddTab(objDat);
+        }
     }
 }
