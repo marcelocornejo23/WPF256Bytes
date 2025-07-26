@@ -108,19 +108,19 @@ namespace Wpf256.CustomControls
         public Edl256.cmWebDoc WebDoc;
         public bcTabWeb()
         {
-            MouseDoubleClick += OnMouseDoubleClick;
+            MouseRightButtonDown += OnMouseRightButtonDown;
         }
 
-        #region OnMouseDoubleClick
-        private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        #region OnMouseRightButtonDown
+        private void OnMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if(WebDoc.TabDuplicate)
+            if (WebDoc.TabDuplicate)
             {
                 try
                 {
                     Edl256.cmWebDoc objDat = new Edl256.cmWebDoc();
                     Edl256.InpcHelper.CopyObject(WebDoc, objDat);
-                    objDat.UrlAddress = "https://newellsoldboys.com.ar/";
+                    objDat.UrlAddress = "https://clarin.com";
                     AddTab(objDat);
                 }
                 catch { }

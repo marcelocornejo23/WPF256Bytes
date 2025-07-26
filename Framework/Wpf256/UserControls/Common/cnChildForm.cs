@@ -128,18 +128,18 @@ namespace Wpf256
         public void WebHelpDoc()
         {
             // WinForm abre el browser en una ventana externa a la ventana principal de la aplicacion
-            //if (!HelpDocVisible)
-            //{
-            //    OpenWebView("HelpDoc");
-            //    HelpDocVisible = true;
-            //}
-            //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
-            //FALLA CUANDO ENVIO DOS PAGINAS, SOLO CARGA LA PRIMERA
             if (!HelpDocVisible)
             {
-                OpenWebForm("HelpDoc");
+                OpenWebView("HelpDoc");
                 HelpDocVisible = true;
             }
+            //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
+            //FALLA CUANDO ENVIO DOS PAGINAS, SOLO CARGA LA PRIMERA
+            //if (!HelpDocVisible)
+            //{
+            //    OpenWebForm("HelpDoc");
+            //    HelpDocVisible = true;
+            //}
         }
         #endregion
 
