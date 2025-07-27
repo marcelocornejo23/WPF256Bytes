@@ -20,7 +20,7 @@ Begin
 	Begin Try
 		Select a.UserID,a.UserName,a.UserGroupID,a.UserProfileID,
 			a.Active,a.Enabled,a.ThemeID,ThemeSkin=isnull(b.Skin,''),
-			a.Resolution,a.FormZoom,a.OpenMenu
+			a.Resolution,a.FormZoom,a.OpenMenu,a.DocAdmin
 			From [dbo].[Users] a
 			Left Outer Join [dbo].[Themes] b on a.ThemeID=b.ThemeID
 			Where a.UserName=@UserLog
@@ -44,7 +44,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select UserID,UserName,UserGroupID,UserProfileID,
-			Active,Enabled,ThemeID,Resolution,FormZoom,OpenMenu
+			Active,Enabled,ThemeID,Resolution,FormZoom,
+			OpenMenu,DocAdmin
 			From [dbo].[Users] 
 	End Try
 	Begin Catch
@@ -73,11 +74,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [dbo].[Users]
 				Set ThemeID=x.ThemeID,OpenMenu=x.OpenMenu,
+					DocAdmin=x.DocAdmin,
 					Resolution=x.Resolution,FormZoom=x.FormZoom,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [dbo].[Users] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (UserID int,ThemeID int,
+					With (UserID int,ThemeID int,DocAdmin bit,
 					Resolution varchar(15),FormZoom int,OpenMenu bit) x
 				Where a.UserID=x.UserID	
 			Set @Flag=@@Rowcount

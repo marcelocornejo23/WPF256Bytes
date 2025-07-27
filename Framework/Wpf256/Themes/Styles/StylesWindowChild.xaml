@@ -129,6 +129,24 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="btnHelpDatGrayStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Datos"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectGrayStyle}"/>
+                        <Path Data="M0,2.4680732L1.2969971,2.4680732 1.2969971,22.602019C3.4710083,22.732022 10.593994,23.55102 16.182983,28.579009 20.546021,23.964022 28.437012,22.854024 30.703003,22.630019L30.703003,2.4680732 32,2.4680732 32,23.834017 31.392029,23.872019C31.29303,23.879016,21.811035,24.566018,17.130981,29.481007L16.203979,30.388001C9.9730225,24.003016,0.73699951,23.874018,0.64501953,23.874018L0,23.87002z M28.973022,7.7122028E-05C29.328979,0.0010767093,29.689026,0.012078269,30.054016,0.035080785L30.054016,21.846024C30.054016,21.846024,22.893005,21.279023,16.541016,26.630007L16.541016,4.2520657C16.541016,4.2520657,21.744995,-0.020918781,28.973022,7.7122028E-05z M3.3510132,7.7122028E-05C10.578979,-0.020918781,15.78302,4.2520657,15.78302,4.2520657L15.78302,26.630007C9.4310303,21.279023,2.2700195,21.846024,2.2700195,21.846024L2.2700195,0.035080785C2.6350098,0.012078269,2.9960327,0.0010767093,3.3510132,7.7122028E-05z" 
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
 
     <Style x:Key="btnHelpDocStyle" TargetType="Button">
         <Setter Property="Width" Value="22"/>
@@ -148,6 +166,24 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="btnHelpDocGrayStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Documentacion"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectGrayStyle}"/>
+                        <Path Data="M7,0C10.86,0,14,3.556,14,7.9259996L14,20.344C14,20.896 13.552,21.344 13,21.344 12.448,21.344 12,20.896 12,20.344L12,7.9259996C12,4.659 9.757,2 7,2 4.243,2 2,4.659 2,7.9259996L2,17 2,21 2,27.056999C2,28.68 3.346,30 5,30 6.654,30 8,28.68 8,27.056999L8,22 8,17 8,8.875C8,8.3930054 7.5510254,8 7,8 6.4489746,8 6,8.3930054 6,8.875L6,23C6,23.552002 5.552002,24 5,24 4.447998,24 4,23.552002 4,23L4,8.875C4,7.289978 5.3460083,6 7,6 8.6539917,6 10,7.289978 10,8.875L10,17 10,22 10,27.056999C10,29.783001 7.757,32 5,32 2.243,32 0,29.783001 0,27.056999L0,21 0,17 0,7.9259996C0,3.556,3.14,0,7,0z"
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
 
     <Style x:Key="btnHelpIsoStyle" TargetType="Button">
         <Setter Property="Width" Value="22"/>
@@ -167,6 +203,24 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="btnHelpIsoGrayStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="ISO"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectGrayStyle}"/>
+                        <Path Data="M6.576047,25.865999L24.788991,25.865999 24.788991,27.826996 6.576047,27.826996z M2.3830557,0L24.788991,0 24.788991,24.032 2.5300284,24.032 2.5300284,29.849999 26.813039,29.849999 26.813039,3.6679984 28.838,3.6679984 28.838,29.849999 28.838,32 26.813039,32 2.5290518,32 2.5290518,29.849999 0,29.849999 0,24.032 0,23.399996 0,1.9830012C9.2266419E-08,1.9830012 0.40600577,0.88899971 0.75805667,0.53700258 1.1800533,0.11600491 2.3830557,0 2.3830557,0z"
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
 
     <Style x:Key="btnHelpAppStyle" TargetType="Button">
         <Setter Property="Width" Value="22"/>
@@ -186,6 +240,24 @@
             </Setter.Value>
         </Setter>
     </Style>
+    <Style x:Key="btnHelpAppGrayStyle" TargetType="Button">
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Margin" Value="0,0,0,0"/>
+        <Setter Property="ToolTip" Value="Sistema"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border Style="{DynamicResource btnToolBarBordStyle}"/>
+                        <Rectangle Style="{DynamicResource btnToolBarRectGrayStyle}"/>
+                        <Path Data="M14.580002,23.394012L14.580002,26.235001 17.18399,26.235001 17.18399,23.394012z M16.117996,5.7660065C14.539993,5.7660065 13.278992,6.2390137 12.332993,7.1880035 10.991989,8.5250092 10.320999,10.223007 10.320999,12.27301L13.043991,12.27301C13.043991,10.695007 13.437988,9.5130005 14.22699,8.7230072 14.697998,8.25 15.289001,8.0130005 16,8.0130005 16.867996,8.0130005 17.537003,8.25 18.009995,8.7230072 18.561996,9.2750092 18.838989,10.106003 18.838989,11.207001 18.838989,12.077011 18.522995,12.827011 17.89299,13.455002 16.789001,14.561005 16.039001,15.429001 15.644989,16.061005 15.090988,16.92601 14.817001,18.228012 14.817001,19.964005L16.947998,19.964005C16.947998,18.545013 17.302002,17.478012 18.009995,16.767014 18.955994,15.824005 19.705994,15.074005 20.259995,14.522003 21.205002,13.574005 21.679001,12.432007 21.679001,11.090012 21.679001,9.5130005 21.166,8.2109985 20.14299,7.1880035 19.194992,6.2390137 17.853989,5.7660065 16.117996,5.7660065z M16,0C24.819992,0 32,7.178009 32,16.001007 32,24.822006 24.819992,32 16,32 7.1759949,32 0,24.822006 0,16.001007 0,7.178009 7.1759949,0 16,0z" 
+                            Style="{DynamicResource btnToolBarPathStyle}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
 
     <Style x:Key="btnDebugStyle" TargetType="Button">
         <Setter Property="Width" Value="22"/>

@@ -1,0 +1,151 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[doc].[uspGetDocLinks]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [doc].[uspGetDocLinks]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[doc].[uspUpdDocLinks]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [doc].[uspUpdDocLinks]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[doc].[uspDelDocLinks]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [doc].[uspDelDocLinks]
+GO
+
+Create Procedure [doc].[uspGetDocLinks]
+(
+	@LinkID varchar(100),
+	@UserLog varchar(20)
+)
+--Exec [doc].[uspGetDocLinks] 'AppERP_ucDocs_cnDocsPInvDocs','MC' 
+As
+Begin
+	Begin Try
+		Declare @LinkApp varchar(10)
+		Set @LinkApp=substring(@LinkID,charindex('_',@LinkID)+1,
+			charindex('_',@LinkID, charindex('_',@LinkID)+1)-
+			charindex('_',@LinkID)-1)
+		Select a.DocGroupID,DocGroupName=a.Name,a.Duplicate,
+			b.DocTypeID,DocTypeName=b.Name,
+			LinkID=case when c.LinkID is not null then c.LinkID
+				when b.DocTypeID=1 then @LinkApp else @LinkID end,
+			Header=isnull(c.Header,b.Name),
+			UserLevelID=isnull(c.UserLevelID,a.UserLevelID),
+			OrdNum=isnull(c.OrdNum,b.OrdNum),
+			UrlAddress=isnull(c.UrlAddress,''),
+			ExpDate=c.ExpDate,
+			UrlNewLink=d.UrlAddress
+			From [doc].[DocGroups] a
+			Left Outer Join [doc].[DocTypes] b On a.DocGroupID=b.DocGroupID
+				and b.Active=1
+			Left Outer Join [doc].[DocLinks] c On a.DocGroupID=b.DocGroupID
+				and b.DocTypeID=c.DocTypeID 
+				and case when c.LinkID is not null then c.LinkID
+					when b.DocTypeID=1 then @LinkApp else @LinkID end=c.LinkID
+				and c.LinkID<>''
+			Left Outer Join [doc].[DocLinks] d On d.LinkID=''
+			Where a.Active=1 
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Procedure [doc].[uspUpdDocLinks]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On	
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [doc].[DocLinks]
+				Set LinkID=x.LinkID,Name=x.Name,
+					Header=case when x.DocTypeName=x.Header 
+						then '' else x.Header end,
+					DocTypeID=x.DocTypeID,UserLevelID=x.UserLevelID,
+					OrdNum=x.OrdNum,UrlAddress=x.UrlAddress,
+					UpdUser=@UserLog,UpdDate=GETDATE()
+				From [doc].[DocLinks] a,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (LinkID varchar(100),
+						Name varchar(50),Header varchar(50),
+						DocTypeID int,DocTypeName varchar(50),
+						UserLevelID int,OrdNum int,
+						UrlAddress varchar(250),ExpDate date) x
+				Where a.LinkID=x.LinkID	and a.UrlAddress=x.UrlAddress
+			Insert Into [doc].[DocLinks]
+				(LinkID,Name,Header,DocTypeID,UserLevelID,
+					OrdNum,UrlAddress,ExpDate,CreUser)
+				Select x.LinkID,x.Name,
+					Header=case when x.DocTypeName=x.Header 
+						then '' else x.Header end,
+					x.DocTypeID,x.UserLevelID,
+					x.OrdNum,x.UrlAddress,x.ExpDate,@UserLog
+				From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,LinkID varchar(100),
+						Name varchar(50),Header varchar(50),
+						DocTypeID int,DocTypeName varchar(50),
+						UserLevelID int,OrdNum int,
+						UrlAddress varchar(250),ExpDate date) x
+				Left Outer Join [doc].[DocLinks] y On x.LinkID=y.LinkID
+					and x.UrlAddress=y.UrlAddress
+				Where y.LinkID is null
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		IF @@trancount > 0 ROLLBACK TRANSACTION
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Procedure [doc].[uspDelDocLinks]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete a From [doc].[DocLinks] a
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (LinkID varchar(10),UrlAddress varchar(250)) b
+					On a.LinkID=b.LinkID and a.UrlAddress=b.UrlAddress
+				Where a.LinkID=b.LinkID and a.UrlAddress=b.UrlAddress
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

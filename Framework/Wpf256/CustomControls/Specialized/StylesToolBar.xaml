@@ -70,6 +70,30 @@
         </Style.Triggers>
     </Style>
 
+    <Style TargetType="Rectangle" x:Key="btnToolBarRectGrayStyle">
+        <Setter Property="Width" Value="17"/>
+        <Setter Property="Height" Value="17"/>
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Fill" Value="Transparent"/>
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsMouseOver" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Fill" Value="Black"/>
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsEnabled" Value="True" />
+                    <Condition Property="IsMouseOver" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Fill" Value="DimGray"/>
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
     <Style TargetType="Path" x:Key="btnToolBarPathStyle">
         <Setter Property="Width" Value="14"/>
         <Setter Property="Height" Value="14"/>

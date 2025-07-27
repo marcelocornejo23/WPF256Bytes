@@ -19,7 +19,7 @@ namespace Wpf256
     public class cnChildForm : UserControl
     {
         #region Properties
-        private List<Edl256.cmWebDoc> ColWebDocs = new List<Edl256.cmWebDoc>();
+        private List<Edl256.cmDocLink> ColDocLinks = new List<Edl256.cmDocLink>();
         public int MenuID = 0;
         public int UserLevelID = 0;
         public string FormID = "";
@@ -35,10 +35,15 @@ namespace Wpf256
 
         public bool WebFormVisible = false;
 
+        public bool HelpAppVisible = false;
+        public bool HelpIsoVisible = false;
         public bool HelpDatVisible = false;
         public bool HelpDocVisible = false;
-        public bool HelpIsoVisible = false;
-        public bool HelpAppVisible = false;
+
+        public bool HelpAppExist = false;
+        public bool HelpIsoExist = false;
+        public bool HelpDocExist = false;
+        public bool HelpDatExist = false;
         #endregion
 
         public cnChildForm()
@@ -50,55 +55,46 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ColWebDocs.Add(new Edl256.cmWebDoc
+            Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
+            try
             {
-                FormID = this.FormID,
-                DocType = "HelpDat",
-                TabHeader = "DATOS",
-                TabDuplicate = true,
-                UrlAddress = "https://learn.microsoft.com/en-us/microsoft-edge/webview2/get-started/wpf"
+                if (bcApplication.HelpApp.ToLower() == "true" || bcApplication.HelpIso.ToLower() == "true" ||
+                    bcApplication.HelpDat.ToLower() == "true" || bcApplication.HelpDoc.ToLower() == "true")
+                {
+                    string LinkID = FormID.Substring(0, FormID.IndexOf("-"));
+                    ColDocLinks = oBrl.GetData(LinkID, bcApplication._UserLog);
+                    foreach (Edl256.cmDocLink item in ColDocLinks)
+                    {
+                        switch(item.DocGroupID)
+                        {
+                            case 1:
+                                if(!string.IsNullOrEmpty(item.UrlAddress))
+                                    HelpAppExist = true;
+                                break;
+                            case 2:
+                                if (!string.IsNullOrEmpty(item.UrlAddress))
+                                    HelpIsoExist = true;
+                                break;
+                            case 3:
+                                if (!string.IsNullOrEmpty(item.UrlAddress))
+                                    HelpDocExist = true;
+                                break;
+                            case 4:
+                                if (!string.IsNullOrEmpty(item.UrlAddress))
+                                    HelpDatExist = true;
+                                break;
+                        }
+                    }
+                }
             }
-            );
-            ColWebDocs.Add(new Edl256.cmWebDoc
+            catch (Exception exCmd)
             {
-                FormID = this.FormID,
-                DocType = "HelpDoc",
-                TabHeader = "DOCUMENTOS",
-                TabDuplicate = true,
-                UrlAddress = "https://assets.una.edu.ar/files/file/rectorado/2017/cino/2018-re-cino-lya-fase-1-dad-borges-emma-zunz.pdf"
-            });
-            ColWebDocs.Add(new Edl256.cmWebDoc
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
             {
-                FormID = this.FormID,
-                DocType = "HelpDoc",
-                TabHeader = "DOCUMENTOS",
-                TabDuplicate = true,
-                UrlAddress = "https://alfabeta.net/home/"
-            });
-            ColWebDocs.Add(new Edl256.cmWebDoc
-            {
-                FormID = this.FormID,
-                DocType = "HelpIso",
-                TabHeader = "ISO",
-                TabDuplicate = true,
-                UrlAddress = "https://www.argentina.gob.ar/anmat/sistema-nacional-de-trazabilidad/sistema-nacional-de-trazabilidad-de-medicamentos/"
-            });
-            ColWebDocs.Add(new Edl256.cmWebDoc
-            {
-                FormID = this.FormID,
-                DocType = "HelpSis",
-                TabHeader = "SISTEMA",
-                TabDuplicate = false,
-                UrlAddress = "https://www.youtube.com/watch?v=yo0JkFMFM3A"
-            });
-            ColWebDocs.Add(new Edl256.cmWebDoc
-            {
-                FormID = this.FormID,
-                DocType = "HelpApp",
-                TabHeader = "APLICACION",
-                TabDuplicate = false,
-                UrlAddress = "https://www.youtube.com/watch?v=AwQ51MVut3I"
-            });
+                oBrl = null;
+            }
         }
         #endregion
 
@@ -167,11 +163,11 @@ namespace Wpf256
         #endregion
 
         #region OpenWebView
-        private void OpenWebView(string DocType)
+        private void OpenWebView(string DocTypeName)
         {
-            foreach (Edl256.cmWebDoc item in ColWebDocs)
+            foreach (Edl256.cmDocLink item in ColDocLinks)
             {
-                if (item.DocType == DocType)
+                if (item.DocTypeName == DocTypeName)
                 {
                     WinForm(item);
                 }
@@ -180,11 +176,11 @@ namespace Wpf256
         #endregion
 
         #region OpenWebForm
-        private void OpenWebForm(string DocType)
+        private void OpenWebForm(string DocTypeName)
         {
-            foreach (Edl256.cmWebDoc item in ColWebDocs)
+            foreach (Edl256.cmDocLink item in ColDocLinks)
             {
-                if (item.DocType == DocType)
+                if (item.DocTypeName == DocTypeName)
                 {
                     WebForm(item);
                 }
@@ -194,7 +190,7 @@ namespace Wpf256
 
         #region WinForm
         private WinBrowser navegador;
-        private void WinForm(Edl256.cmWebDoc WebDoc)
+        private void WinForm(Edl256.cmDocLink WebDoc)
         {
             if (navegador == null || !navegador.IsLoaded)
             {
@@ -206,7 +202,7 @@ namespace Wpf256
         #endregion
 
         #region PreviewWeb
-        public void PreviewWeb(WinBrowser win, Edl256.cmWebDoc WebDoc)
+        public void PreviewWeb(WinBrowser win, Edl256.cmDocLink WebDoc)
         {
             try
             {
@@ -228,7 +224,7 @@ namespace Wpf256
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
                                 rv.DataContext = WebDoc;
-                                ti.Header = WebDoc.TabHeader;
+                                ti.Header = WebDoc.Header;
                                 ti.WebDoc = WebDoc;
                                 ti.Focusable = true;
                                 ti.Focus();
@@ -239,13 +235,13 @@ namespace Wpf256
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("WEB " + WebDoc.TabHeader, exCmd);
+                CustomControls.TaskDialog.ShowException("WEB " + WebDoc.Header, exCmd);
             }
         }
         #endregion
 
         #region WebForm
-        private void WebForm(Edl256.cmWebDoc WebDoc)
+        private void WebForm(Edl256.cmDocLink WebDoc)
         {
             try
             {
@@ -318,7 +314,7 @@ namespace Wpf256
                                     {
                                         foreach (UscBrowser wfo in ControlsHelper.FindVisualChildren<UscBrowser>(mdiChild))
                                         {
-                                               PreviewWeb(wfo, WebDoc);
+                                            PreviewWeb(wfo, WebDoc);
                                         }
                                         break;
                                     }
@@ -334,7 +330,7 @@ namespace Wpf256
         #endregion
 
         #region PreviewWeb
-        public void PreviewWeb(UscBrowser rep, Edl256.cmWebDoc WebDoc)
+        public void PreviewWeb(UscBrowser rep, Edl256.cmDocLink WebDoc)
         {
             try
             {
@@ -356,7 +352,7 @@ namespace Wpf256
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
                                 rv.DataContext = WebDoc;
-                                ti.Header = WebDoc.TabHeader;
+                                ti.Header = WebDoc.Header;
                                 ti.WebDoc = WebDoc;
                                 ti.Focusable = true;
                                 ti.Focus();
@@ -367,7 +363,51 @@ namespace Wpf256
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException("WEB " + WebDoc.TabHeader, exCmd);
+                CustomControls.TaskDialog.ShowException("WEB " + WebDoc.Header, exCmd);
+            }
+        }
+        #endregion
+
+        #region SetBtnHelpIsoApp
+        private void SetBtnHelpIsoApp()
+        {
+            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+            if (Win != null)
+            {
+                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                if (Men != null)
+                {
+                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                    if (Con != null)
+                    {
+                        for (int i = 0; i < Con.Children.Count; i++)
+                        {
+                            Wpf256.MdiChild mdiChild = Con.Children[i];
+                            if (mdiChild is MdiForm)
+                            {
+                                if (mdiChild.FormID == FormID)
+                                {
+                                    foreach (Button btn in ControlsHelper.FindVisualChildren<Button>(mdiChild))
+                                    {
+                                        if (btn.Name == "HelpIsoButton" & bcApplication.HelpDat.ToLower() == "true" &
+                                            (HelpIsoExist || (bool)bcApplication._oUserLog.DocAdmin))
+                                        {
+                                            if (!HelpIsoExist) btn.Style = (Style)FindResource("btnHelpIsoGrayStyle");
+                                            btn.Visibility = Visibility.Visible;
+                                        }
+                                        if (btn.Name == "HelpAppButton" & bcApplication.HelpDoc.ToLower() == "true" &
+                                            (HelpAppExist || (bool)bcApplication._oUserLog.DocAdmin))
+                                        {
+                                            if (!HelpAppExist) btn.Style = (Style)FindResource("btnHelpAppGrayStyle");
+                                            btn.Visibility = Visibility.Visible;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
         #endregion

@@ -105,7 +105,7 @@ namespace Wpf256.CustomControls
 
     public class bcTabWeb : bcTabItem
     {
-        public Edl256.cmWebDoc WebDoc;
+        public Edl256.cmDocLink WebDoc;
         public bcTabWeb()
         {
             MouseRightButtonDown += OnMouseRightButtonDown;
@@ -114,13 +114,13 @@ namespace Wpf256.CustomControls
         #region OnMouseRightButtonDown
         private void OnMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (WebDoc.TabDuplicate)
+            if (WebDoc.Duplicate & (bool)Wpf256.bcApplication._oUserLog.DocAdmin)
             {
                 try
                 {
-                    Edl256.cmWebDoc objDat = new Edl256.cmWebDoc();
+                    Edl256.cmDocLink objDat = new Edl256.cmDocLink();
                     Edl256.InpcHelper.CopyObject(WebDoc, objDat);
-                    objDat.UrlAddress = "https://clarin.com";
+                    objDat.UrlAddress = objDat.UrlNewLink;
                     AddTab(objDat);
                 }
                 catch { }
@@ -128,13 +128,13 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
-        public virtual void AddTab(Edl256.cmWebDoc objDat) { }
+        public virtual void AddTab(Edl256.cmDocLink objDat) { }
     }
 
     public class bcTabWebWin : bcTabWeb
     {
         public WinBrowser Web;
-        public override void AddTab(Edl256.cmWebDoc objDat) 
+        public override void AddTab(Edl256.cmDocLink objDat) 
         { 
             Web.AddTab(objDat);
         }
@@ -142,7 +142,7 @@ namespace Wpf256.CustomControls
     public class bcTabWebUsc : bcTabWeb
     {
         public UscBrowser Web;
-        public override void AddTab(Edl256.cmWebDoc objDat)
+        public override void AddTab(Edl256.cmDocLink objDat)
         {
             Web.AddTab(objDat);
         }

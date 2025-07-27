@@ -70,6 +70,8 @@
     <Folder Include="z-Deploy" />
     <Folder Include="T-Temporal Tables" />
     <Folder Include="Python" />
+    <Folder Include="2-Tables\doc" />
+    <Folder Include="8-Stored Procedures\doc" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256ZZZ.dbSize.sql" />
@@ -117,6 +119,10 @@
     <None Include="8-Stored Procedures\dbo.spPrinterTrays.sql" />
     <None Include="6-Views\dbo.vPrinterTrays.sql" />
     <None Include="2-Tables\dbo.tbUserGroupAdmins.sql" />
+    <None Include="2-Tables\doc\doc.tbDocGroups.sql" />
+    <None Include="2-Tables\doc\doc.tbDocTypes.sql" />
+    <None Include="2-Tables\doc\doc.tbDocLinks.sql" />
+    <None Include="8-Stored Procedures\doc\doc.spDocLinks.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />

@@ -21,9 +21,9 @@ namespace Wpf256
         public string FormID;
         private cnChildForm cnForm;
         public bool ClosecnForm = false;
-        private cmWebDoc objDat;
+        private cmDocLink objDat;
 
-        public WinBrowser(cnChildForm cnFormCallMe, cmWebDoc WebDoc)
+        public WinBrowser(cnChildForm cnFormCallMe, cmDocLink WebDoc)
         {
             InitializeComponent();
             cnForm = cnFormCallMe;
@@ -163,7 +163,7 @@ namespace Wpf256
         #endregion
 
         #region AddTab
-        public void AddTab(cmWebDoc objTab)
+        public void AddTab(cmDocLink objTab)
         {
             try
             {

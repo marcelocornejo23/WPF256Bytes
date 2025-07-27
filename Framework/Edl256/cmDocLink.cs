@@ -1,0 +1,104 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using System.Text;
+
+namespace Edl256
+{
+    #region cmDocLink
+    public class cmDocLink : Edl256.cmBaseINPC
+    {
+        #region Fields
+        private string _linkid;
+        private string _urladdress;
+        private string _name;
+        private string _header;
+        private int _userlevelid;
+        private int _ordnum;
+        private int _doctypeid;
+        private string _doctypename;
+        private int _docgroupid;
+        private string _docgroupname;
+        private bool _duplicate;
+        private string _urlnewlink;
+        private DateTime _expdate;
+        private string _urlinilink;
+        #endregion
+
+        #region Properties
+        public string LinkID
+        {
+            get { return _linkid; }
+            set { _linkid = value; RaisePropertyChanged("LinkID"); }
+        }
+        public string UrlAddress
+        {
+            get { return _urladdress; }
+            set { _urladdress = value; RaisePropertyChanged("UrlAddress"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string Header
+        {
+            get { return _header; }
+            set { _header = value; RaisePropertyChanged("Header"); }
+        }
+        public int UserLevelID
+        {
+            get { return _userlevelid; }
+            set { _userlevelid = value; RaisePropertyChanged("UserLevelID"); }
+        }
+        public int OrdNum
+        {
+            get { return _ordnum; }
+            set { _ordnum = value; RaisePropertyChanged("OrdNum"); }
+        }
+        public int DocTypeID
+        {
+            get { return _doctypeid; }
+            set { _doctypeid = value; RaisePropertyChanged("DocTypeID"); }
+        }
+        public string DocTypeName
+        {
+            get { return _doctypename; }
+            set { _doctypename = value; RaisePropertyChanged("DocTypeName"); }
+        }
+        public int DocGroupID
+        {
+            get { return _docgroupid; }
+            set { _docgroupid = value; RaisePropertyChanged("DocGroupID"); }
+        }
+        public string DocGroupName
+        {
+            get { return _docgroupname; }
+            set { _docgroupname = value; RaisePropertyChanged("DocGroupName"); }
+        }
+        public bool Duplicate
+        {
+            get { return _duplicate; }
+            set { _duplicate = value; RaisePropertyChanged("Duplicate"); }
+        }
+        public string UrlNewLink
+        {
+            get { return _urlnewlink; }
+            set { _urlnewlink = value; RaisePropertyChanged("UrlNewLink"); }
+        }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public string UrlIniLink
+        {
+            get { return _urlinilink; }
+            set { _urlinilink = value; RaisePropertyChanged("UrlIniLink"); }
+        }
+        #endregion
+    }
+    #endregion
+}

@@ -254,9 +254,9 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            if(bcApplication.HelpDat.ToLower() == "true" || bcApplication.HelpDoc.ToLower() == "true")
+            if (bcApplication.HelpDat.ToLower() == "true" || bcApplication.HelpDoc.ToLower() == "true")
             {
-                SetBtnHelpDatDoc(); 
+                SetBtnHelpDatDoc();
             }
             if (TemplateID != 0)
             {
@@ -643,12 +643,16 @@ namespace Wpf256
                                 {
                                     foreach (Button btn in ControlsHelper.FindVisualChildren<Button>(mdiChild))
                                     {
-                                        if (btn.Name == "HelpDatButton" & bcApplication.HelpDat.ToLower() == "true")
+                                        if (btn.Name == "HelpDatButton" & bcApplication.HelpDat.ToLower() == "true" &
+                                            (HelpDatExist || (bool)bcApplication._oUserLog.DocAdmin))
                                         {
+                                            if (!HelpDatExist) btn.Style = (Style)FindResource("btnHelpDatGrayStyle");
                                             btn.Visibility = Visibility.Visible;
                                         }
-                                        if (btn.Name == "HelpDocButton" & bcApplication.HelpDoc.ToLower() == "true")
+                                        if (btn.Name == "HelpDocButton" & bcApplication.HelpDoc.ToLower() == "true" &
+                                            (HelpDocExist || (bool)bcApplication._oUserLog.DocAdmin))
                                         {
+                                            if (!HelpDocExist) btn.Style = (Style)FindResource("btnHelpDocGrayStyle");
                                             btn.Visibility = Visibility.Visible;
                                             break;
                                         }

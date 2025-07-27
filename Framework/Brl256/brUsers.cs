@@ -56,6 +56,7 @@ namespace Brl256
                     oEntity.ThemeSkin = dr["ThemeSkin"].ToString().Trim();
                     oEntity.Resolution = dr["Resolution"].ToString().Trim();
                     oEntity.FormZoom = Bdl256.fnHelper.ConvertToInt32(dr["FormZoom"]);
+                    oEntity.DocAdmin = Bdl256.fnHelper.ConvertToBoolean(dr["DocAdmin"]);
                 }
             }
             catch (Exception ex)

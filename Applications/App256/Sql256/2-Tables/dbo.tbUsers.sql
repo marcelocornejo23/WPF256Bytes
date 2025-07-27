@@ -30,6 +30,7 @@ CREATE TABLE [dbo].[Users](
 	[Resolution] [varchar](15) NOT NULL default(''),
 	[FormZoom] [int] NOT NULL default(100),
 	[OpenMenu] [bit] NOT NULL default (1),
+	[DocAdmin] [bit] default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

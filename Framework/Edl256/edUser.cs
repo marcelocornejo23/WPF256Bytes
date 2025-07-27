@@ -31,6 +31,7 @@ namespace Edl256
         private string _email;
         private string _resolution;
         private int _formzoom;
+        private bool? _docadmin;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int UserID
@@ -57,6 +58,11 @@ namespace Edl256
         {
             get { return _openmenu; }
             set { _openmenu = value; RaisePropertyChanged("OpenMenu"); }
+        }
+        public bool? DocAdmin
+        {
+            get { return _docadmin; }
+            set { _docadmin = value; RaisePropertyChanged("DocAdmin"); }
         }
         public int UserProfileID
         {

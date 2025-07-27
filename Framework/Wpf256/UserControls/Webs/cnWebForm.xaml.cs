@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -18,7 +19,7 @@ namespace Wpf256
 {
     public partial class cnWebForm : UserControl
     {
-        private Edl256.cmWebDoc objDat;
+        private Edl256.cmDocLink objDat;
         public cnWebForm()
         {
             InitializeComponent();
@@ -30,7 +31,15 @@ namespace Wpf256
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            objDat = (Edl256.cmWebDoc)DataContext;
+            objDat = (Edl256.cmDocLink)DataContext;
+            if (string.IsNullOrEmpty(objDat.UrlAddress))
+                objDat.UrlAddress = objDat.UrlNewLink;
+            if (!(bool)Wpf256.bcApplication._oUserLog.DocAdmin)
+            {
+                UrlAddress.IsEnabled = false;
+                BtnDeleteLink.Visibility = Visibility.Collapsed;
+                BtnSaveLink.Visibility = Visibility.Collapsed;
+            }
             ReSizeControls();
             Navigate();
         }
@@ -72,7 +81,7 @@ namespace Wpf256
             if (BtnDeleteLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
             if (BtnSaveLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
             double UrlAddressWidth = this.Width - btnNavigation;
-            UrlAddress.valWidth = UrlAddressWidth;  
+            UrlAddress.valWidth = UrlAddressWidth;
             UrlAddress.OnApplyTemplate();
             WebView.Width = this.Width - 5;
             WebView.Height = this.Height - 65;
@@ -134,16 +143,26 @@ namespace Wpf256
         #region BtnDeleteLink
         private void BtnDeleteLink_Click(object sender, RoutedEventArgs e)
         {
+            Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
             try
             {
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA QUITAR ESTA PAGINA") == MessageBoxResult.Yes)
+                if (objDat.UrlAddress != objDat.UrlIniLink)
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "EL LINK ORIGINAL HA SIDO MODIFICADO, NO PUEDE ELIMINARSE");
+                else
                 {
-
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA QUITAR ESTA LINK") == MessageBoxResult.Yes)
+                    {
+                        oBrl.DelData(objDat, bcApplication._UserLog);
+                    }
                 }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
             }
         }
         #endregion
@@ -151,16 +170,31 @@ namespace Wpf256
         #region BtnSaveLink
         private void BtnSaveLink_Click(object sender, RoutedEventArgs e)
         {
+            Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
             try
             {
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA AGREGAR ESTA PAGINA") == MessageBoxResult.Yes)
+                if (String.IsNullOrEmpty(objDat.UrlAddress))
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "EL LINK NO PUEDE ESTAR VACIO");
+                else
                 {
-
+                    if (objDat.UrlAddress == objDat.UrlNewLink)
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "DEBE AGREGAR UN NUEVO LINK");
+                    else
+                    {
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA AGREGAR ESTE LINK") == MessageBoxResult.Yes)
+                        {
+                            oBrl.UpdData(objDat, bcApplication._UserLog);
+                        }
+                    }
                 }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
             }
         }
         #endregion
