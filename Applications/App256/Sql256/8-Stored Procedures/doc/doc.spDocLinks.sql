@@ -81,9 +81,10 @@ Begin
 					With (LinkID varchar(100),
 						Name varchar(50),Header varchar(50),
 						DocTypeID int,DocTypeName varchar(50),
-						UserLevelID int,OrdNum int,
-						UrlAddress varchar(250),ExpDate date) x
-				Where a.LinkID=x.LinkID	and a.UrlAddress=x.UrlAddress
+						UserLevelID int,OrdNum int,ExpDate date,
+						UrlAddress varchar(250),
+						UrlIniLink varchar(250)) x
+				Where a.LinkID=x.LinkID	and a.UrlAddress=x.UrlIniLink
 			Insert Into [doc].[DocLinks]
 				(LinkID,Name,Header,DocTypeID,UserLevelID,
 					OrdNum,UrlAddress,ExpDate,CreUser)
@@ -96,10 +97,11 @@ Begin
 					With (DocID int,LinkID varchar(100),
 						Name varchar(50),Header varchar(50),
 						DocTypeID int,DocTypeName varchar(50),
-						UserLevelID int,OrdNum int,
-						UrlAddress varchar(250),ExpDate date) x
+						UserLevelID int,OrdNum int,ExpDate date,
+						UrlAddress varchar(250),
+						UrlIniLink varchar(250)) x
 				Left Outer Join [doc].[DocLinks] y On x.LinkID=y.LinkID
-					and x.UrlAddress=y.UrlAddress
+					and x.UrlIniLink=y.UrlAddress
 				Where y.LinkID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

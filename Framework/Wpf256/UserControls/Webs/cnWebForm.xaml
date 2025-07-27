@@ -17,11 +17,11 @@
             <Button x:Name="BtnBackward" Click="BtnBackward_Click" Style="{DynamicResource btnBackwardStyle}" Margin="1"/>
             <Button x:Name="BtnForward" Click="BtnForward_Click" Style="{DynamicResource btnForwardStyle}" Margin="1"/>
             <Button x:Name="BtnReload" Click="BtnReLoad_Click" Style="{DynamicResource btnReLoadStyle}" Margin="1"/>
-            <cc:ccLblTextBox Grid.Row="0" x:Name="UrlAddress" 
+            <cc:ccLblTextBox Grid.Row="0" x:Name="UrlNavigate" 
                 Key="Direccion:" lblWidth="0" 
                 cntMargin="5,4,5,0" valWidth="100" 
                 valBinding="True" 
-                RaiseKeyDownEnter="UrlAddress_RaiseKeyDownEnter" 
+                RaiseKeyDownEnter="UrlNavigate_RaiseKeyDownEnter" 
                 Style="{DynamicResource LbvTextBoxStyle}"/>
             <Button x:Name="BtnDeleteLink" Click="BtnDeleteLink_Click" Style="{DynamicResource btnDeleteLinkStyle}" Margin="1"/>
             <Button x:Name="BtnSaveLink" Click="BtnSaveLink_Click" Style="{DynamicResource btnSaveLinkStyle}" Margin="1"/>

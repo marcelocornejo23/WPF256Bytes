@@ -31,11 +31,11 @@ namespace Wpf256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             objDat = (Edl256.cmDocLink)DataContext;
-            if (string.IsNullOrEmpty(objDat.UrlAddress))
-                objDat.UrlAddress = objDat.UrlNewLink;
+            if (string.IsNullOrEmpty(objDat.UrlNavigate))
+                objDat.UrlNavigate = objDat.UrlNewLink;
             if (!(bool)Wpf256.bcApplication._oUserLog.DocAdmin)
             {
-                UrlAddress.IsEnabled = false;
+                UrlNavigate.IsEnabled = false;
                 BtnDeleteLink.Visibility = Visibility.Collapsed;
                 BtnSaveLink.Visibility = Visibility.Collapsed;
             }
@@ -56,13 +56,13 @@ namespace Wpf256
         {
             try
             {
-                if (!string.IsNullOrEmpty(objDat.UrlAddress))
+                if (!string.IsNullOrEmpty(objDat.UrlNavigate))
                 {
-                    if (!objDat.UrlAddress.Contains("https://"))
+                    if (!objDat.UrlNavigate.Contains("https://"))
                     {
-                        objDat.UrlAddress = "https://" + objDat.UrlAddress;
+                        objDat.UrlNavigate = "https://" + objDat.UrlNavigate;
                     }
-                    Uri uri = new Uri(objDat.UrlAddress, UriKind.Absolute);
+                    Uri uri = new Uri(objDat.UrlNavigate, UriKind.Absolute);
                     WebView.Source = uri;
                 }
             }
@@ -79,26 +79,26 @@ namespace Wpf256
             double btnNavigation = (double)110;
             if (BtnDeleteLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
             if (BtnSaveLink.Visibility == Visibility.Visible) btnNavigation += (double)24;
-            double UrlAddressWidth = this.Width - btnNavigation;
-            UrlAddress.valWidth = UrlAddressWidth;
-            UrlAddress.OnApplyTemplate();
+            double UrlNavigateWidth = this.Width - btnNavigation;
+            UrlNavigate.valWidth = UrlNavigateWidth;
+            UrlNavigate.OnApplyTemplate();
             WebView.Width = this.Width - 5;
             WebView.Height = this.Height - 65;
         }
         #endregion
 
-        #region UrlAddress_RaiseKeyDownEnter
-        private void UrlAddress_RaiseKeyDownEnter(object sender, RoutedEventArgs e)
+        #region UrlNavigate_RaiseKeyDownEnter
+        private void UrlNavigate_RaiseKeyDownEnter(object sender, RoutedEventArgs e)
         {
             try
             {
-                if (!string.IsNullOrEmpty(objDat.UrlAddress))
+                if (!string.IsNullOrEmpty(objDat.UrlNavigate))
                 {
-                    if (!objDat.UrlAddress.Contains("https://"))
+                    if (!objDat.UrlNavigate.Contains("https://"))
                     {
-                        objDat.UrlAddress = "https://" + objDat.UrlAddress;
+                        objDat.UrlNavigate = "https://" + objDat.UrlNavigate;
                     }
-                    Uri uri = new Uri(objDat.UrlAddress, UriKind.Absolute);
+                    Uri uri = new Uri(objDat.UrlNavigate, UriKind.Absolute);
                     WebView.Source = uri;
                 }
             }
@@ -128,7 +128,11 @@ namespace Wpf256
         #region BtnReLoad
         private void BtnReLoad_Click(object sender, RoutedEventArgs e)
         {
-            WebView.Reload();
+            try
+            {
+                WebView.Reload();
+            }
+            catch { }
         }
         #endregion
 
@@ -145,7 +149,7 @@ namespace Wpf256
             Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
             try
             {
-                if (objDat.UrlAddress != objDat.UrlIniLink)
+                if (objDat.UrlNavigate != objDat.UrlIniLink)
                     Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "EL LINK ORIGINAL HA SIDO MODIFICADO, NO PUEDE ELIMINARSE");
                 else
                 {
@@ -172,16 +176,17 @@ namespace Wpf256
             Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
             try
             {
-                if (String.IsNullOrEmpty(objDat.UrlAddress))
+                if (String.IsNullOrEmpty(objDat.UrlNavigate))
                     Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "EL LINK NO PUEDE ESTAR VACIO");
                 else
                 {
-                    if (objDat.UrlAddress == objDat.UrlNewLink)
+                    if (objDat.UrlNavigate == objDat.UrlNewLink)
                         Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "DEBE AGREGAR UN NUEVO LINK");
                     else
                     {
                         if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA AGREGAR ESTE LINK") == MessageBoxResult.Yes)
                         {
+                            objDat.UrlNavigate = objDat.UrlNavigate.ToString();
                             oBrl.UpdData(objDat, bcApplication._UserLog);
                         }
                     }

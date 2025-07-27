@@ -23,12 +23,14 @@ namespace Brl256
                     oEntity.LinkID = dr["LinkID"].ToString().Trim();
                     oEntity.UrlAddress = dr["UrlAddress"].ToString().Trim();
                     oEntity.UrlIniLink = dr["UrlAddress"].ToString().Trim();
+                    oEntity.UrlNavigate = dr["UrlAddress"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Header = dr["Header"].ToString().Trim();
                     oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DocGroupID = Bdl256.fnHelper.ConvertToInt32(dr["DocGroupID"]);
                     oEntity.DocGroupName = dr["DocGroupName"].ToString().Trim();
+                    oEntity.Duplicate = Bdl256.fnHelper.ConvertToBool(dr["Duplicate"]);
                     oEntity.DocTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
                     oEntity.DocTypeName = dr["DocTypeName"].ToString().Trim();
                     oEntity.UrlNewLink = dr["UrlNewLink"].ToString().Trim();

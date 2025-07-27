@@ -14,6 +14,9 @@ namespace Edl256
 
         #region Fields
         private string _linkid;
+        private string _datasource;
+        private string _dataid;
+        private string _fieldname;
         private string _urladdress;
         private string _name;
         private string _header;
@@ -24,8 +27,9 @@ namespace Edl256
         private int _docgroupid;
         private string _docgroupname;
         private bool _duplicate;
-        private string _urlnewlink;
         private DateTime _expdate;
+        private string _urlnewlink;
+        private string _urlnavigate;
         private string _urlinilink;
         #endregion
 
@@ -34,6 +38,21 @@ namespace Edl256
         {
             get { return _linkid; }
             set { _linkid = value; RaisePropertyChanged("LinkID"); }
+        }
+        public string DataSource
+        {
+            get { return _datasource; }
+            set { _datasource = value; RaisePropertyChanged("DataSource"); }
+        }
+        public string DataID
+        {
+            get { return _dataid; }
+            set { _dataid = value; RaisePropertyChanged("DataID"); }
+        }
+        public string FieldName
+        {
+            get { return _fieldname; }
+            set { _fieldname = value; RaisePropertyChanged("FieldName"); }
         }
         public string UrlAddress
         {
@@ -85,15 +104,20 @@ namespace Edl256
             get { return _duplicate; }
             set { _duplicate = value; RaisePropertyChanged("Duplicate"); }
         }
+        public DateTime ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
         public string UrlNewLink
         {
             get { return _urlnewlink; }
             set { _urlnewlink = value; RaisePropertyChanged("UrlNewLink"); }
         }
-        public DateTime ExpDate
+        public string UrlNavigate
         {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            get { return _urlnavigate; }
+            set { _urlnavigate = value; RaisePropertyChanged("UrlNavigate"); }
         }
         public string UrlIniLink
         {
