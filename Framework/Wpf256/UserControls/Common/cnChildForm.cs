@@ -65,10 +65,11 @@ namespace Wpf256
                     ColDocLinks = oBrl.GetData(LinkID, bcApplication._UserLog);
                     foreach (Edl256.cmDocLink item in ColDocLinks)
                     {
-                        switch(item.DocGroupID)
+                        item.FormID = FormID;
+                        switch (item.DocGroupID)
                         {
                             case 1:
-                                if(!string.IsNullOrEmpty(item.UrlAddress))
+                                if (!string.IsNullOrEmpty(item.UrlAddress))
                                     HelpAppExist = true;
                                 break;
                             case 2:
@@ -85,6 +86,7 @@ namespace Wpf256
                                 break;
                         }
                     }
+                    SetBtnHelpIsoApp();
                 }
             }
             catch (Exception exCmd)
@@ -114,7 +116,7 @@ namespace Wpf256
         {
             if (!HelpDatVisible)
             {
-                OpenWebView("HelpDat");
+                OpenWebView(5);
                 HelpDatVisible = true;
             }
         }
@@ -126,14 +128,14 @@ namespace Wpf256
             // WinForm abre el browser en una ventana externa a la ventana principal de la aplicacion
             if (!HelpDocVisible)
             {
-                OpenWebView("HelpDoc");
+                OpenWebView(4);
                 HelpDocVisible = true;
             }
             //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
             //FALLA CUANDO ENVIO DOS PAGINAS, SOLO CARGA LA PRIMERA
             //if (!HelpDocVisible)
             //{
-            //    OpenWebForm("HelpDoc");
+            //    OpenWebForm(4);
             //    HelpDocVisible = true;
             //}
         }
@@ -144,7 +146,7 @@ namespace Wpf256
         {
             if (!HelpIsoVisible)
             {
-                OpenWebView("HelpIso");
+                OpenWebView(3);
                 HelpIsoVisible = true;
             }
         }
@@ -155,19 +157,19 @@ namespace Wpf256
         {
             if (!HelpAppVisible)
             {
-                OpenWebView("HelpSis");
-                OpenWebView("HelpApp");
+                OpenWebView(2);
+                OpenWebView(1);
                 HelpAppVisible = true;
             }
         }
         #endregion
 
         #region OpenWebView
-        private void OpenWebView(string DocTypeName)
+        private void OpenWebView(int DocTypeID)
         {
             foreach (Edl256.cmDocLink item in ColDocLinks)
             {
-                if (item.DocTypeName == DocTypeName)
+                if (item.DocTypeID == DocTypeID)
                 {
                     WinForm(item);
                 }
@@ -176,11 +178,11 @@ namespace Wpf256
         #endregion
 
         #region OpenWebForm
-        private void OpenWebForm(string DocTypeName)
+        private void OpenWebForm(int DocTypeID)
         {
             foreach (Edl256.cmDocLink item in ColDocLinks)
             {
-                if (item.DocTypeName == DocTypeName)
+                if (item.DocTypeID == DocTypeID)
                 {
                     WebForm(item);
                 }
@@ -389,18 +391,26 @@ namespace Wpf256
                                 {
                                     foreach (Button btn in ControlsHelper.FindVisualChildren<Button>(mdiChild))
                                     {
-                                        if (btn.Name == "HelpIsoButton" & bcApplication.HelpDat.ToLower() == "true" &
+                                        if (btn.Name == "HelpIsoButton")
+                                        {
+                                            if (bcApplication.HelpDat.ToLower() == "true" &
                                             (HelpIsoExist || (bool)bcApplication._oUserLog.DocAdmin))
-                                        {
-                                            if (!HelpIsoExist) btn.Style = (Style)FindResource("btnHelpIsoGrayStyle");
-                                            btn.Visibility = Visibility.Visible;
+                                            {
+                                                if (!HelpIsoExist) btn.Style = (Style)FindResource("btnHelpIsoGrayStyle");
+                                                btn.Visibility = Visibility.Visible;
+                                            }
+                                            else btn.Visibility = Visibility.Collapsed;
                                         }
-                                        if (btn.Name == "HelpAppButton" & bcApplication.HelpDoc.ToLower() == "true" &
-                                            (HelpAppExist || (bool)bcApplication._oUserLog.DocAdmin))
+                                        if (btn.Name == "HelpAppButton")
                                         {
-                                            if (!HelpAppExist) btn.Style = (Style)FindResource("btnHelpAppGrayStyle");
-                                            btn.Visibility = Visibility.Visible;
-                                            break;
+                                            if (bcApplication.HelpDoc.ToLower() == "true" &
+                                            (HelpAppExist || (bool)bcApplication._oUserLog.DocAdmin))
+                                            {
+                                                if (!HelpAppExist) btn.Style = (Style)FindResource("btnHelpAppGrayStyle");
+                                                btn.Visibility = Visibility.Visible;
+                                                break;
+                                            }
+                                            else btn.Visibility = Visibility.Collapsed;
                                         }
                                     }
                                 }

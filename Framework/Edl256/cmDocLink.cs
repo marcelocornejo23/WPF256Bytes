@@ -10,6 +10,8 @@ namespace Edl256
     #region cmDocLink
     public class cmDocLink : Edl256.cmBaseINPC
     {
+        public string FormID { get; set; }
+
         #region Fields
         private string _linkid;
         private string _urladdress;

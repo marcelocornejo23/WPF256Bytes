@@ -14,7 +14,9 @@ Create Procedure [doc].[uspGetDocLinks]
 	@LinkID varchar(100),
 	@UserLog varchar(20)
 )
+--Exec [doc].[uspGetDocLinks] 'AppERP_ucDocs_cnDocsSInvDocs','MC' 
 --Exec [doc].[uspGetDocLinks] 'AppERP_ucDocs_cnDocsPInvDocs','MC' 
+--Exec [doc].[uspGetDocLinks] 'AppERP_ucCrud_cnCrudCustomers','MC'
 As
 Begin
 	Begin Try
@@ -26,7 +28,9 @@ Begin
 			b.DocTypeID,DocTypeName=b.Name,
 			LinkID=case when c.LinkID is not null then c.LinkID
 				when b.DocTypeID=1 then @LinkApp else @LinkID end,
-			Header=isnull(c.Header,b.Name),
+			Name=isnull(c.Name,''),
+			Header=case when isnull(c.Header,'')='' 
+				then b.Name else c.Header end,
 			UserLevelID=isnull(c.UserLevelID,a.UserLevelID),
 			OrdNum=isnull(c.OrdNum,b.OrdNum),
 			UrlAddress=isnull(c.UrlAddress,''),
@@ -37,8 +41,7 @@ Begin
 				and b.Active=1
 			Left Outer Join [doc].[DocLinks] c On a.DocGroupID=b.DocGroupID
 				and b.DocTypeID=c.DocTypeID 
-				and case when c.LinkID is not null then c.LinkID
-					when b.DocTypeID=1 then @LinkApp else @LinkID end=c.LinkID
+				and case when b.DocTypeID=1 then @LinkApp else @LinkID end=c.LinkID
 				and c.LinkID<>''
 			Left Outer Join [doc].[DocLinks] d On d.LinkID=''
 			Where a.Active=1 
