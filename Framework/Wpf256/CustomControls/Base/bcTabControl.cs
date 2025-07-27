@@ -134,8 +134,41 @@ namespace Wpf256.CustomControls
     public class bcTabWebWin : bcTabWeb
     {
         public WinBrowser Web;
-        public override void AddTab(Edl256.cmDocLink objDat) 
-        { 
+        private double WinHeight;
+        private double WinWidth;
+
+        public bcTabWebWin()
+        {
+            GotFocus += OnGotFocus;
+        }
+
+        #region OnGotFocus
+        private void OnGotFocus(object sender, RoutedEventArgs e)
+        {
+            if (WinHeight == 0)
+            {
+                WinHeight = Web.Height;
+                WinWidth = Web.Width;
+            }
+            else
+            {
+                if (WinHeight != Web.Height || WinWidth != Web.Width)
+                {
+                    foreach (cnWebForm uc in Wpf256.ControlsHelper.FindLogicalChildren<cnWebForm>(Web))
+                    {
+                        if (uc.Height != Web.Height - 20 || uc.Width != Web.Width)
+                        {
+                            uc.Height = Web.Height - 20;
+                            uc.Width = Web.Width;
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
+        public override void AddTab(Edl256.cmDocLink objDat)
+        {
             Web.AddTab(objDat);
         }
     }

@@ -25,7 +25,6 @@ namespace Wpf256
             InitializeComponent();
             Loaded += OnLoaded;
             SizeChanged += OnSizeChanged;
-
         }
 
         #region OnLoaded
@@ -75,7 +74,7 @@ namespace Wpf256
         #endregion
 
         #region ReSizeControls
-        private void ReSizeControls()
+        public void ReSizeControls()
         {
             double btnNavigation = (double)110;
             if (BtnDeleteLink.Visibility == Visibility.Visible) btnNavigation += (double)24;

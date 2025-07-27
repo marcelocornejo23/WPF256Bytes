@@ -157,8 +157,8 @@ namespace Wpf256
         {
             if (!HelpAppVisible)
             {
-                OpenWebView(2);
                 OpenWebView(1);
+                OpenWebView(2);
                 HelpAppVisible = true;
             }
         }
@@ -171,7 +171,10 @@ namespace Wpf256
             {
                 if (item.DocTypeID == DocTypeID)
                 {
-                    WinForm(item);
+                    if ((bool)bcApplication._oUserLog.DocAdmin || !String.IsNullOrEmpty(item.UrlAddress))
+                    {
+                        WinForm(item);
+                    }
                 }
             }
         }
@@ -184,7 +187,10 @@ namespace Wpf256
             {
                 if (item.DocTypeID == DocTypeID)
                 {
-                    WebForm(item);
+                    if ((bool)bcApplication._oUserLog.DocAdmin || !String.IsNullOrEmpty(item.UrlAddress))
+                    {
+                        WinForm(item);
+                    }
                 }
             }
         }
