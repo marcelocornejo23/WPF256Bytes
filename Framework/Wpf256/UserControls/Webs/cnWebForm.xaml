@@ -23,8 +23,10 @@
                 valBinding="True" 
                 RaiseKeyDownEnter="UrlNavigate_RaiseKeyDownEnter" 
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <Button x:Name="BtnDeleteLink" Click="BtnDeleteLink_Click" Style="{DynamicResource btnDeleteLinkStyle}" Margin="1"/>
-            <Button x:Name="BtnSaveLink" Click="BtnSaveLink_Click" Style="{DynamicResource btnSaveLinkStyle}" Margin="1"/>
+            <Button x:Name="BtnDeleteLink" Click="BtnDeleteLink_Click" IsTabStop="False"
+                Style="{DynamicResource btnDeleteLinkStyle}" Margin="1"/>
+            <Button x:Name="BtnSaveLink" Click="BtnSaveLink_Click" IsTabStop="False"
+                Style="{DynamicResource btnSaveLinkStyle}" Margin="1"/>
         </StackPanel>
         <wv2:WebView2 Grid.Row="1" Name="WebView"/>
     </Grid>

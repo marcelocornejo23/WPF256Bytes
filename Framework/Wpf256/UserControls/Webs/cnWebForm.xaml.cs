@@ -30,17 +30,73 @@ namespace Wpf256
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            objDat = (Edl256.cmDocLink)DataContext;
-            if (string.IsNullOrEmpty(objDat.UrlNavigate))
-                objDat.UrlNavigate = objDat.UrlNewLink;
-            if (!(bool)Wpf256.bcApplication._oUserLog.DocAdmin)
+            try
             {
-                UrlNavigate.IsEnabled = false;
-                BtnDeleteLink.Visibility = Visibility.Collapsed;
-                BtnSaveLink.Visibility = Visibility.Collapsed;
+                objDat = (Edl256.cmDocLink)DataContext;
+                if (string.IsNullOrEmpty(objDat.UrlNavigate))
+                    objDat.UrlNavigate = objDat.UrlNewLink;
+                if (!(bool)Wpf256.bcApplication._oUserLog.DocAdmin)
+                {
+                    UrlNavigate.IsEnabled = false;
+                    BtnDeleteLink.Visibility = Visibility.Collapsed;
+                    BtnSaveLink.Visibility = Visibility.Collapsed;
+                }
+                ReSizeControls();
+                Navigate();
+
+                //WebView.CoreWebView2InitializationCompleted += (s, args) =>
+                //{
+                //    if (args.IsSuccess)
+                //    {
+                //        MessageBox.Show("VOY A NAVEGAR");
+                //        Navigate();
+                //    }
+                //};
+                //WebView.EnsureCoreWebView2Async();
+                //await WebView.EnsureCoreWebView2Async();
+
+                //await WebView.EnsureCoreWebView2Async();
+
+                //if (WebView.CoreWebView2 != null)
+                //{
+                //    string version = WebView.CoreWebView2.Environment.BrowserVersionString;
+                //    MessageBox.Show("Versión WebView2: " + version);
+                //}
+                //else
+                //{
+                //    MessageBox.Show("WebView2 no se inicializó correctamente.");
+                //}
+
+
+                //Navigate();
+
+
+                //WebView.CoreWebView2InitializationCompleted += (s, args) =>
+                //{
+                //    if (args.IsSuccess)
+                //    {
+                //        MessageBox.Show("VOY A NAVEGAR");
+                //        Navigate();
+                //    }
+                //    else
+                //    {
+                //        MessageBox.Show("Error inicializando WebView2: ");
+                //    }
+                //};
+
+                //try
+                //{
+                //    await WebView.EnsureCoreWebView2Async(); // esto es fundamental
+                //}
+                //catch (Exception ex)
+                //{
+                //    MessageBox.Show("Error llamando a EnsureCoreWebView2Async: " + ex.Message);
+                //}
             }
-            ReSizeControls();
-            Navigate();
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("LA DIRECCION DE NAVEGACION NO ES VALIDA", exCmd);
+            }
         }
         #endregion
 
@@ -130,16 +186,32 @@ namespace Wpf256
         {
             try
             {
+                //WebView.CoreWebView2InitializationCompleted += (s, args) =>
+                //{
+                //    if (args.IsSuccess)
+                //        WebView.Reload();
+                //};
+                //WebView.EnsureCoreWebView2Async();
                 WebView.Reload();
             }
-            catch { }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
         }
         #endregion
 
         #region BtnGo
         private void BtnGo_Click(object sender, RoutedEventArgs e)
         {
-            Navigate();
+            try
+            {
+                Navigate();
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
         }
         #endregion
 
@@ -184,10 +256,17 @@ namespace Wpf256
                         Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "DEBE AGREGAR UN NUEVO LINK");
                     else
                     {
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA AGREGAR ESTE LINK") == MessageBoxResult.Yes)
+                        if (objDat.UrlNavigate == objDat.UrlAddress)
                         {
-                            objDat.UrlNavigate = objDat.UrlNavigate.ToString();
-                            oBrl.UpdData(objDat, bcApplication._UserLog);
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ACTUALIZACION DE DOCUMENTACION", "EL LINK NO HA SIDO MODIFICADO");
+                        }
+                        else
+                        {
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION DE DOCUMENTACION", "DESEA AGREGAR ESTE LINK") == MessageBoxResult.Yes)
+                            {
+                                objDat.UrlAddress = objDat.UrlNavigate.ToString();
+                                oBrl.UpdData(objDat, bcApplication._UserLog);
+                            }
                         }
                     }
                 }
