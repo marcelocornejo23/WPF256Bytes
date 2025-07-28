@@ -88,6 +88,7 @@ namespace Bdl256
                 || Environment.UserDomainName.ToUpper() == "WS02"
                 || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
             {
+                string vpn = System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower();
                 if (System.Configuration.ConfigurationManager.AppSettings["appprodvpn"].ToLower() == "true"
                     && !String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["SQLSRVconnvpn"]))
                 {
@@ -100,6 +101,7 @@ namespace Bdl256
                         sqlconstr = System.Configuration.ConfigurationManager.AppSettings["SQLSRVconnvpn"];
                     }
                 }
+                else
                 {
                     if (System.Configuration.ConfigurationManager.AppSettings["apptesting"].ToLower() == "true")
                     {

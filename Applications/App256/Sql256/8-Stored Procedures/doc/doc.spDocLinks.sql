@@ -43,7 +43,7 @@ Begin
 				and b.DocTypeID=c.DocTypeID 
 				and case when b.DocTypeID=1 then @LinkApp else @LinkID end=c.LinkID
 				and c.LinkID<>''
-			Left Outer Join [doc].[DocLinks] d On d.LinkID=''
+			Left Outer Join [doc].[DocLinks] d On d.DocTypeID=1 and d.LinkID=''
 			Where a.Active=1 
 	End Try
 	Begin Catch
@@ -70,37 +70,55 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [doc].[DocLinks]
-				Set LinkID=x.LinkID,Name=x.Name,
+				Set	Name=x.Name,
 					Header=case when x.DocTypeName=x.Header 
 						then '' else x.Header end,
-					DocTypeID=x.DocTypeID,UserLevelID=x.UserLevelID,
+					DocTypeID=x.DocTypeID,
+					UserGroupID=x.UserGroupID,
+					UserProfileID=x.UserProfileID,
+					UserLevelID=x.UserLevelID,
 					OrdNum=x.OrdNum,UrlAddress=x.UrlAddress,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [doc].[DocLinks] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (LinkID varchar(100),
+					With (LinkID varchar(100),DataSource varchar(50),
+						DataID int,FieldName varchar(20),
+						UserGroupID int,UserProfileID int,
+						UserLevelID int,DocTypeName varchar(50),
 						Name varchar(50),Header varchar(50),
-						DocTypeID int,DocTypeName varchar(50),
-						UserLevelID int,OrdNum int,ExpDate date,
+						DocTypeID int,OrdNum int,ExpDate date,
 						UrlAddress varchar(250),
 						UrlIniLink varchar(250)) x
-				Where a.LinkID=x.LinkID	and a.UrlAddress=x.UrlIniLink
+				Where a.LinkID=x.LinkID	
+					and a.DataSource=x.DataSource
+					and a.DataID=x.DataID
+					and a.FieldName=x.FieldName
+					and a.UrlAddress=x.UrlIniLink
 			Insert Into [doc].[DocLinks]
-				(LinkID,Name,Header,DocTypeID,UserLevelID,
+				(LinkID,DataSource,DataID,FieldName,
+					Name,Header,DocTypeID,UserGroupID,
+					UserProfileID,UserLevelID,
 					OrdNum,UrlAddress,ExpDate,CreUser)
-				Select x.LinkID,x.Name,
+				Select x.LinkID,x.DataSource,x.DataID,
+					x.FieldName,x.Name,
 					Header=case when x.DocTypeName=x.Header 
 						then '' else x.Header end,
-					x.DocTypeID,x.UserLevelID,
+					x.DocTypeID,x.UserGroupID,
+					x.UserProfileID,x.UserLevelID,
 					x.OrdNum,x.UrlAddress,x.ExpDate,@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,LinkID varchar(100),
+					With (LinkID varchar(100),DataSource varchar(50),
+						DataID int,FieldName varchar(20),
+						UserGroupID int,UserProfileID int,
+						UserLevelID int,DocTypeName varchar(50),
 						Name varchar(50),Header varchar(50),
-						DocTypeID int,DocTypeName varchar(50),
-						UserLevelID int,OrdNum int,ExpDate date,
+						DocTypeID int,OrdNum int,ExpDate date,
 						UrlAddress varchar(250),
 						UrlIniLink varchar(250)) x
 				Left Outer Join [doc].[DocLinks] y On x.LinkID=y.LinkID
+					and x.DataSource=y.DataSource
+					and x.DataID=y.DataID
+					and x.FieldName=y.FieldName
 					and x.UrlIniLink=y.UrlAddress
 				Where y.LinkID is null
 			Set @Flag=@@Rowcount
@@ -136,9 +154,19 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Delete a From [doc].[DocLinks] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
-					With (LinkID varchar(10),UrlAddress varchar(250)) b
-					On a.LinkID=b.LinkID and a.UrlAddress=b.UrlAddress
-				Where a.LinkID=b.LinkID and a.UrlAddress=b.UrlAddress
+					With (LinkID varchar(100),DataSource varchar(50),
+						DataID int,FieldName varchar(20),
+						UrlIniLink varchar(250)) b
+					On a.LinkID=b.LinkID 
+						and a.DataSource=b.DataSource
+						and a.DataID=b.DataID
+						and a.FieldName=b.FieldName
+						and a.UrlAddress=b.UrlIniLink
+				Where a.LinkID=b.LinkID 
+					and a.DataSource=b.DataSource
+					and a.DataID=b.DataID
+					and a.FieldName=b.FieldName
+					and a.UrlAddress=b.UrlIniLink
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
