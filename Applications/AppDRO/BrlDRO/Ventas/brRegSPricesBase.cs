@@ -67,6 +67,10 @@ namespace BrlDRO.Ventas
                     oItem.CostCtrlDays = Bdl256.fnHelper.ConvertToInt32(dr["CostCtrlDays"]);
                     oItem.UCostCli = Bdl256.fnHelper.ConvertToBool(dr["UCostCli"]);
                     oItem.UpdReplCosN = Bdl256.fnHelper.ConvertToBool(dr["UpdReplCosN"]);
+                    oItem.ProdClipID = Bdl256.fnHelper.ConvertToInt32(dr["ProdClipID"]);
+                    oItem.ProdClipName = dr["ProductName"].ToString().Trim();
+                    oItem.ClipUnits = Bdl256.fnHelper.ConvertToInt32(dr["ClipUnits"]);
+                    oItem.ClipStock = Bdl256.fnHelper.ConvertToInt32(dr["ClipStock"]);
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();

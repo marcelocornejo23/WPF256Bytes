@@ -43,55 +43,6 @@ namespace Wpf256
                 }
                 ReSizeControls();
                 Navigate();
-
-                //WebView.CoreWebView2InitializationCompleted += (s, args) =>
-                //{
-                //    if (args.IsSuccess)
-                //    {
-                //        MessageBox.Show("VOY A NAVEGAR");
-                //        Navigate();
-                //    }
-                //};
-                //WebView.EnsureCoreWebView2Async();
-                //await WebView.EnsureCoreWebView2Async();
-
-                //await WebView.EnsureCoreWebView2Async();
-
-                //if (WebView.CoreWebView2 != null)
-                //{
-                //    string version = WebView.CoreWebView2.Environment.BrowserVersionString;
-                //    MessageBox.Show("Versión WebView2: " + version);
-                //}
-                //else
-                //{
-                //    MessageBox.Show("WebView2 no se inicializó correctamente.");
-                //}
-
-
-                //Navigate();
-
-
-                //WebView.CoreWebView2InitializationCompleted += (s, args) =>
-                //{
-                //    if (args.IsSuccess)
-                //    {
-                //        MessageBox.Show("VOY A NAVEGAR");
-                //        Navigate();
-                //    }
-                //    else
-                //    {
-                //        MessageBox.Show("Error inicializando WebView2: ");
-                //    }
-                //};
-
-                //try
-                //{
-                //    await WebView.EnsureCoreWebView2Async(); // esto es fundamental
-                //}
-                //catch (Exception ex)
-                //{
-                //    MessageBox.Show("Error llamando a EnsureCoreWebView2Async: " + ex.Message);
-                //}
             }
             catch (Exception exCmd)
             {

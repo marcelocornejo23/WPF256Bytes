@@ -30,7 +30,11 @@ Begin
 				when e.HTypeID=1 and f.DaysUpdCostTroq>0 then f.DaysUpdCostTroq
 				when e.HTypeID<>1 and f.DaysUpdCostHosp>0 then f.DaysUpdCostHosp
 				when e.HTypeID=1 then p.DaysUpdCostTroq
-				when e.HTypeID<>1 then p.DaysUpdCostHosp end
+				when e.HTypeID<>1 then p.DaysUpdCostHosp end,
+			ProdClipID=isnull(y.COD,0),ProdClipName=isnull(y.NOM,''),
+			ClipUnits=isnull(y.UNI,0),ClipCost=isnull(y.COC,0),
+			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
+				-isnull(y.REV,0)-isnull(y.DEC,0)
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -43,6 +47,8 @@ Begin
 		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
 		Left Outer Join [alf].[DosageForms] i On e.DosageID=i.DosageID
 		Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
+		Left Outer Join [pro].[ProductsErpHos] x On e.ProductID=x.ProductID
+		Left Outer Join [256DBF].[dbf].[prdStoBOS] y On isnull(x.ProdCliID,case when e.ProductID<80000 then e.ProductID else 0 end)=y.COD
 		Where a.PListID=@PListID and e.InPriceList=1
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)
@@ -289,6 +295,15 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pro].[Products]
+				Set InfNote=z.InfNote
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,InfNote=x.InfNote
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,InfNote varchar(250)) x
+					Left Outer Join [pro].[Products] p On x.ProductID=p.ProductID
+					Where x.ProductID=p.ProductID and x.InfNote<>p.InfNote) z
+				Where y.ProductID=z.ProductID
 			Update [pro].[Products]
 				Set HTypeID=z.HTypeID
 				From [pro].[Products] y,

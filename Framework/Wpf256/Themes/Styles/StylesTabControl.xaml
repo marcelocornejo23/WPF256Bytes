@@ -29,12 +29,12 @@
                         </ContentPresenter>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsSelected" Value="True">
+                        <Trigger Property="IsSelected" Value="False">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource SelectedBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="cc:ccLblTextBlock.lblForeground" Value="{DynamicResource SelectedForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectedForegroundBrush}"/>
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="False">
+                        <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="cc:ccLblTextBlock.lblForeground" Value="{DynamicResource ControlForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
@@ -114,12 +114,12 @@
                         </ContentPresenter>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsSelected" Value="True">
+                        <Trigger Property="IsSelected" Value="False">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource SelectedBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="cc:ccLblTextBlock.lblForeground" Value="{DynamicResource SelectedForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectedForegroundBrush}"/>
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="False">
+                        <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="cc:ccLblTextBlock.lblForeground" Value="{DynamicResource ControlForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
@@ -150,12 +150,12 @@
                         <Trigger Property="Header" Value="">
                             <Setter Property="Visibility" Value="Collapsed"/>
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="True">
+                        <Trigger Property="IsSelected" Value="False">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource SelectedBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="Foreground" Value="{DynamicResource SelectedForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectedForegroundBrush}"/>
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="False">
+                        <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
@@ -186,12 +186,12 @@
                         <Trigger Property="Header" Value="">
                             <Setter Property="Visibility" Value="Collapsed"/>
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="True">
+                        <Trigger Property="IsSelected" Value="False">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource SelectedBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="Foreground" Value="{DynamicResource SelectedForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectedForegroundBrush}"/>
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="False">
+                        <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Border" Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
                             <Setter TargetName="LblTabHeader" Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>

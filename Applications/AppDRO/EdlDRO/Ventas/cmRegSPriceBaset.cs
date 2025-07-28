@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -177,6 +178,13 @@ namespace EdlDRO.Ventas
         public bool UpdReplCosN { get; set; }
         #endregion
 
+        #region ProdClipper
+        public int ProdClipID { get; set; }
+        public string ProdClipName { get; set; }
+        public int ClipUnits { get; set; }
+        public int ClipStock { get; set; }
+        #endregion
+
         #region Lista
         public int PListID { get; set; }
         public int DaysDue { get; set; }
@@ -252,6 +260,13 @@ namespace EdlDRO.Ventas
         private decimal _l1priceuni;
         private bool _l1applyptope;
         private decimal _l1ptope;
+        #endregion
+
+        #region Fields ProdClipper
+        private int _prodclipid;
+        private string _prodclipname;
+        private int _clipunits;
+        private int _clipstock;
         #endregion
 
         #region Properties Productos
@@ -631,6 +646,29 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
+        #region Properties ProdClipper
+        public int ProdClipID
+        {
+            get { return _prodclipid; }
+            set { _prodclipid = value; RaisePropertyChanged("ProdClipID"); }
+        }
+        public string ProdClipName
+        {
+            get { return _prodclipname; }
+            set { _prodclipname = value; RaisePropertyChanged("ProdClipName"); }
+        }
+        public int ClipUnits
+        {
+            get { return _clipunits; }
+            set { _clipunits = value; RaisePropertyChanged("ClipUnits"); }
+        }
+        public int ClipStock
+        {
+            get { return _clipstock; }
+            set { _clipstock = value; RaisePropertyChanged("ClipStock"); }
+        }
+        #endregion
+
         #region Flag
         public string Flag
         {
@@ -783,6 +821,10 @@ namespace EdlDRO.Ventas
                         UpdReplCosN = y.First().UpdReplCosN,
                         Discontinued = y.First().Discontinued,
                         InPriceList = y.First().InPriceList,
+                        ProdClipID = y.First().ProdClipID,
+                        ProdClipName = y.First().ProdClipName,
+                        ClipUnits = y.First().ClipUnits,
+                        ClipStock = y.First().ClipStock,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
@@ -825,6 +867,7 @@ namespace EdlDRO.Ventas
                     ited.Disc2 = item.L1Disc2;
                     ited.SaleType = item.SaleType;
                     ited.InPriceList = item.InPriceList;    
+                    ited.InfNote = item.InfNote;
                 }
             }
         }

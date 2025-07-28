@@ -120,7 +120,9 @@ namespace Wpf256.CustomControls
                 {
                     Edl256.cmDocLink objDat = new Edl256.cmDocLink();
                     Edl256.InpcHelper.CopyObject(WebDoc, objDat);
-                    objDat.UrlAddress = objDat.UrlNewLink;
+                    objDat.UrlNavigate = objDat.UrlNewLink;
+                    objDat.UrlAddress = "";
+                    objDat.UrlIniLink = "";
                     AddTab(objDat);
                 }
                 catch { }
