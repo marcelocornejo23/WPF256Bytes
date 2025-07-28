@@ -15,11 +15,13 @@ namespace Edl256
         #region Fields
         private string _linkid;
         private string _datasource;
-        private string _dataid;
+        private int _dataid;
         private string _fieldname;
         private string _urladdress;
         private string _name;
         private string _header;
+        private int _usergroupid;
+        private int _userprofileid;
         private int _userlevelid;
         private int _ordnum;
         private int _doctypeid;
@@ -44,7 +46,7 @@ namespace Edl256
             get { return _datasource; }
             set { _datasource = value; RaisePropertyChanged("DataSource"); }
         }
-        public string DataID
+        public int DataID
         {
             get { return _dataid; }
             set { _dataid = value; RaisePropertyChanged("DataID"); }
@@ -68,6 +70,16 @@ namespace Edl256
         {
             get { return _header; }
             set { _header = value; RaisePropertyChanged("Header"); }
+        }
+        public int UserGroupID
+        {
+            get { return _usergroupid; }
+            set { _usergroupid = value; RaisePropertyChanged("UserGroupID"); }
+        }
+        public int UserProfileID
+        {
+            get { return _userprofileid; }
+            set { _userprofileid = value; RaisePropertyChanged("UserProfileID"); }
         }
         public int UserLevelID
         {

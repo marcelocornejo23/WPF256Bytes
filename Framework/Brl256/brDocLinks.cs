@@ -21,11 +21,16 @@ namespace Brl256
                 {
                     Edl256.cmDocLink oEntity = new Edl256.cmDocLink();
                     oEntity.LinkID = dr["LinkID"].ToString().Trim();
+                    oEntity.DataSource = dr["DataSource"].ToString().Trim();
+                    oEntity.DataID = Bdl256.fnHelper.ConvertToInt32(dr["DataID"]);
+                    oEntity.FieldName = dr["FieldName"].ToString().Trim();
                     oEntity.UrlAddress = dr["UrlAddress"].ToString().Trim();
                     oEntity.UrlIniLink = dr["UrlAddress"].ToString().Trim();
                     oEntity.UrlNavigate = dr["UrlAddress"].ToString().Trim();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Header = dr["Header"].ToString().Trim();
+                    oEntity.UserGroupID = Bdl256.fnHelper.ConvertToInt32(dr["UserGroupID"]);
+                    oEntity.UserProfileID = Bdl256.fnHelper.ConvertToInt32(dr["UserProfileID"]);
                     oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DocGroupID = Bdl256.fnHelper.ConvertToInt32(dr["DocGroupID"]);
