@@ -31,7 +31,7 @@
             valWidth="68" txtMaxLength="9"
             txtStringFormatEnabled="#########" txtStringFormatDisabled="000000000;;#########" 
             cntIsGridQuery="False"             
-            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblCheckBox Grid.Row="2" x:Name="Active" 
             cntTabOrder="3" 
             cntMargin="190,0,10,0"

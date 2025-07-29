@@ -123,6 +123,6 @@
                     cntIsGridQuery="False"
                     txtStringFormatEnabled="########" 
                     txtStringFormatDisabled="00000000;;########"     
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
     </Grid>
 </ui:cnCRUD>

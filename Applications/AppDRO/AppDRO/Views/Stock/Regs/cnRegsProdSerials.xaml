@@ -118,7 +118,7 @@
                 Key="ID:" lblWidth="20" 
                 IsEnabled="False" cntMargin="315,0,0,0"
                 txtStringFormatDisabled="00000;;#####"     
-                Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             <cc:ccLblCheckBox Grid.Row="5" x:Name="SNTInf" 
                 Key="SNT:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"

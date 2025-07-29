@@ -13,6 +13,25 @@
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <Style x:Key="genDocIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="cntIsPrimaryKey" Value="true"/>
+        <Setter Property="valWidth" Value="60"/>
+        <Setter Property="txtMaxLength" Value="8"/>
+        <Setter Property="txtStringFormatEnabled" Value="########"/>
+        <Setter Property="txtStringFormatDisabled" Value="00000000;;########"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
+    </Style>
+
+    <Style x:Key="genDatIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="valWidth" Value="60"/>
+        <Setter Property="txtMaxLength" Value="8"/>
+        <Setter Property="txtStringFormatEnabled" Value="########"/>
+        <Setter Property="txtStringFormatDisabled" Value="00000000;;########"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
+    </Style>
+
     <Style x:Key="genAddressStreetStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxStyle}">
         <Setter Property="Key" Value="Calle:"/>
@@ -113,15 +132,6 @@
         <Setter Property="cntIsReadOnly" Value="True"/>
     </Style>
     
-    <Style x:Key="genDocIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
-        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
-        <Setter Property="valWidth" Value="60"/>
-        <Setter Property="txtMaxLength" Value="8"/>
-        <Setter Property="txtStringFormatEnabled" Value="########"/>
-        <Setter Property="txtStringFormatDisabled" Value="00000000;;########"/>
-        <Setter Property="cntIsReadOnly" Value="True"/>
-    </Style>
-
     <Style x:Key="genPrice2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
         <Setter Property="Key" Value="Precio:"/>

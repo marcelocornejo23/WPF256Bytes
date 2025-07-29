@@ -16,6 +16,7 @@
     <Style x:Key="wpfIDAutoIncrementalStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
         <Setter Property="Key" Value="ID:"/>
+        <Setter Property="cntIsPrimaryKey" Value="true"/>        
         <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
         <Setter Property="cntTipNote" Value="El ID del registro es un campo autoincremental controlado por la aplicacion"/>
         <Setter Property="valBinding" Value="true"/>

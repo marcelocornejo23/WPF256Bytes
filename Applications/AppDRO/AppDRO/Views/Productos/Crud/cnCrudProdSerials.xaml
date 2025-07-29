@@ -98,7 +98,7 @@
             cntTabOrder="9"
             valBinding="true"
             cntIsRequired="true"                         
-            Style="{DynamicResource genDocIDStyle}"/>
+            Style="{DynamicResource genDatIDStyle}"/>
         <cc:ccLblTextBox Grid.Row="6" x:Name="PackID" 
             cntTabOrder="10"
             valBinding="true"

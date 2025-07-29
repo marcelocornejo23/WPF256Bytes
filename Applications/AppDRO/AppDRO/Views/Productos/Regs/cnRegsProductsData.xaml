@@ -19,7 +19,7 @@
                     valWidth="50" cntMargin="-5,0,0,0" IsEnabled="False"
                     txtTextAlignment="Center"
                     txtStringFormatDisabled="00000;;#####" lblWidth="0"    
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="ClipName" 
                     cntMargin="45,0,0,0" lblWidth="0"
                     valWidth="440" IsEnabled="False"

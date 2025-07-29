@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Drawing;
 
 namespace Wpf256.CustomControls
 {
@@ -46,6 +47,13 @@ namespace Wpf256.CustomControls
 
         #region Properties
         int _valHeight = 20;
+        public static DependencyProperty cntIsPrimaryKeyProperty =
+            DependencyProperty.Register("cntIsPrimaryKey", typeof(bool), typeof(ccLblBase), new UIPropertyMetadata(false));
+        public bool cntIsPrimaryKey
+        {
+            get { return (bool)base.GetValue(cntIsPrimaryKeyProperty); }
+            set { SetValue(cntIsPrimaryKeyProperty, value); }
+        }
         #endregion
 
         #region OnApplyTemplate
@@ -187,11 +195,36 @@ namespace Wpf256.CustomControls
                         this.valValidationError = val.ToolTip.ToString();
                     else this.valValidationError = "";
                 }
+                if(!IsEnabled & cntIsPrimaryKey)
+                {
+                    IsPrimaryKeyChanged();
+                }
                 val.ValueChanged();
             }
             RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }
         #endregion
+
+        #region IsPrimaryKeyChanged
+        private void IsPrimaryKeyChanged()
+        {
+            try
+            {
+                bcTextBox val = this.Template.FindName("txt", this) as bcTextBox;
+                if (val != null)
+                {
+                    int DataID = Wpf256.BaseHelper.ConvertToInt32(val.Text);
+                    Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
+                    if (ucParent != null)
+                    {
+                        ucParent.IsPrimaryKeyChanged(DataID);
+                    }
+                }
+            }
+            catch {}
+        }
+        #endregion
+
     }
 
     public class ccLblTextSearch : ccLblTextBox

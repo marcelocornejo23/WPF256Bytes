@@ -31,7 +31,7 @@
             Key="Ingreso Transporte:" 
             lblWidth="0" valWidth="0"
             valBinding="True" cntIsRequired="True" 
-            Style="{DynamicResource genDocIDStyle}"/>
+            Style="{DynamicResource genDatIDStyle}"/>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
             Key="Fecha:" lblWidth="40" 
             cntTabOrder="1" cntIsRequired="True" 

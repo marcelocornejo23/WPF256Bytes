@@ -30,8 +30,7 @@
             Key="Presupuesto:" lblWidth="60" 
             cntTabOrder="4" valBinding="True" 
             cntMargin="0,0,10,0" cntIsGridQuery="True"
-            Style="{DynamicResource genDocIDStyle}"/>
-
+            Style="{DynamicResource genDatIDStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="PurchaseOrder" 
             Key="Orden de Compra:" lblWidth="90" 
             valBinding="True" valWidth="90"

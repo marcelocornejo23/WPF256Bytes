@@ -23,6 +23,7 @@ namespace Wpf256
         public int MenuID = 0;
         public int UserLevelID = 0;
         public string FormID = "";
+        public int DataID = 0;
         public int TemplateID = 0;
         public string MenuParameter = "";
         public Edl256.cmBaseINPC _oEntContext;
