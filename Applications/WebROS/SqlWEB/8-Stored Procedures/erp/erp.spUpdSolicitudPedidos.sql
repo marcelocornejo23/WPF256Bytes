@@ -23,7 +23,7 @@ Begin
 					Left Outer Join [igm].[Clientes] b On a.CodigoCliente=b.CodigoCliente
 					Left Outer Join [igm].[Farmacias] c On a.CodigoCliente=convert(int,c.IdCliente)
 					Left Outer Join [ERPRosfar].[Sales].[Customers] d On c.CodigoPami=d.PamiCode
-						and d.active=1
+						and d.active=1 and c.CodigoPami<>''
 					Where a.IdEstadoPedido=@IdEstadoPedidoOk and a.DocID=0
 						and b.CustomerID=0 and d.CustomerID is null
 					Group By b.Descripcion,b.CustomerID,c.CodigoPami,b.CodigoCliente,
