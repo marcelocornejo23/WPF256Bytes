@@ -65,13 +65,13 @@ namespace AppROS
                                 grupo = item.Laboratorio;
                                 break;
                         }
-                        dt0.AdddtProductosRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Descripcion, 
+                        dt0.AdddtProductosRow(Wpf256.BaseHelper.StrZero(item.CodigoAlfaBeta, 5), item.Descripcion,
                             !item.SinFalta, item.NoComercializado, item.CodigoBarras,
                             item.Troquel, item.Laboratorio, item.Stock, item.Reservado, item.CantidadDisponible, grupo);
                     }
                     FormRep.BuildReport(new Reports.IGM.rpIgmProductos(), dt0, oCF);
                     break;
-                #endregion
+                    #endregion
             }
         }
         #endregion

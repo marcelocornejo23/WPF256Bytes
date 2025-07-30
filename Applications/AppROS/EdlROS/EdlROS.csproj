@@ -36,7 +36,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Edl256">
-      <HintPath>..\AppROS\bin\Debug\Edl256.dll</HintPath>
+      <HintPath>..\AppROS\bin\DLL\Edl256.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -79,6 +79,8 @@
     <Compile Include="Ventas\cmRegPedidosFiles.cs" />
     <Compile Include="zVarios\Xml02F_borrar_original.cs" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
