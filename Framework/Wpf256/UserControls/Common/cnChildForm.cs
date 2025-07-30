@@ -404,7 +404,7 @@ namespace Wpf256
                                     {
                                         if (btn.Name == "HelpIsoButton")
                                         {
-                                            if (bcApplication.HelpDat.ToLower() == "true" &
+                                            if (bcApplication.HelpIso.ToLower() == "true" &
                                             (HelpIsoExist || (bool)bcApplication._oUserLog.DocAdmin))
                                             {
                                                 if (!HelpIsoExist) btn.Style = (Style)FindResource("btnHelpIsoGrayStyle");
@@ -414,7 +414,7 @@ namespace Wpf256
                                         }
                                         if (btn.Name == "HelpAppButton")
                                         {
-                                            if (bcApplication.HelpDoc.ToLower() == "true" &
+                                            if (bcApplication.HelpApp.ToLower() == "true" &
                                             (HelpAppExist || (bool)bcApplication._oUserLog.DocAdmin))
                                             {
                                                 if (!HelpAppExist) btn.Style = (Style)FindResource("btnHelpAppGrayStyle");

@@ -30,7 +30,7 @@
     <!--Controls-->
     <Color x:Key="FocusedBackgroundColor">#FF7C16D4</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
-    <Color x:Key="SelectedBackgroundColor">DarkGray</Color>
+    <Color x:Key="SelectedBackgroundColor">#FF7C16D4</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
     <Color x:Key="PressedBackgroundColor">#FF7C16D4</Color>
     <Color x:Key="PressedForegroundColor">White</Color>

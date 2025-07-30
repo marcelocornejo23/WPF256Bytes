@@ -30,8 +30,8 @@
     <!--Controls-->
     <Color x:Key="FocusedBackgroundColor">DeepSkyBlue</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
-    <Color x:Key="SelectedBackgroundColor">LightGray</Color>
-    <Color x:Key="SelectedForegroundColor">Black</Color>
+    <Color x:Key="SelectedBackgroundColor">Blue</Color>
+    <Color x:Key="SelectedForegroundColor">White</Color>
     <Color x:Key="PressedBackgroundColor">lightblue</Color>
     <Color x:Key="PressedForegroundColor">black</Color>
     <Color x:Key="MouseOverBackgroundColor">Black</Color>
