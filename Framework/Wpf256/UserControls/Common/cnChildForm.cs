@@ -232,8 +232,10 @@ namespace Wpf256
                         {
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
+                                WebDoc.DataID = this.DataID;
+                                string DataHeader = WebDoc.DataID == 0 ? "" : " " + this.DataID.ToString();
                                 rv.DataContext = WebDoc;
-                                ti.Header = WebDoc.Header;
+                                ti.Header = WebDoc.Header + DataHeader;
                                 ti.WebDoc = WebDoc;
                                 ti.Focusable = true;
                                 ti.Focus();
@@ -360,8 +362,10 @@ namespace Wpf256
                         {
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
+                                WebDoc.DataID=this.DataID;
+                                string DataHeader = WebDoc.DataID == 0 ? "" : " " + this.DataID.ToString();
                                 rv.DataContext = WebDoc;
-                                ti.Header = WebDoc.Header;
+                                ti.Header = WebDoc.Header + DataHeader;
                                 ti.WebDoc = WebDoc;
                                 ti.Focusable = true;
                                 ti.Focus();
@@ -426,6 +430,14 @@ namespace Wpf256
                     }
                 }
             }
+        }
+        #endregion
+
+        #region IsPrimaryKeyChanged
+        public void IsPrimaryKeyChanged(int DataID)
+        {
+            this.DataID=DataID;
+            //MessageBox.Show("Primarkey Has Changed, your value is " + DataID.ToString());
         }
         #endregion
     }

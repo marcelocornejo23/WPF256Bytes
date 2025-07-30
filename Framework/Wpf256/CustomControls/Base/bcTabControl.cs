@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 
 namespace Wpf256.CustomControls
 {
+    #region bcTabItem
     public class bcTabItem : TabItem
     {
         public bcTabItem()
@@ -102,8 +103,60 @@ namespace Wpf256.CustomControls
         }
         #endregion
     }
+    #endregion
 
-    public class bcTabWeb : bcTabItem
+    #region bcTabClosed
+    public class bcTabClosed : bcTabItem
+    {
+        public bcTabClosed()
+        {
+            this.Loaded += OnLoaded;
+        }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            var closeButton = FindVisualChild<Button>(this);
+            if (closeButton != null)
+            {
+                closeButton.Click += (s, args) =>
+                {
+                    var tabControl = this.Parent as TabControl;
+                    tabControl?.Items.Remove(this);
+                };
+            }
+        }
+        #endregion
+
+        #region FindVisualChild
+        private T FindVisualChild<T>(DependencyObject parent) where T : DependencyObject
+        {
+            int count = VisualTreeHelper.GetChildrenCount(parent);
+            for (int i = 0; i < count; i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+                if (child is T typedChild)
+                    return typedChild;
+
+                var result = FindVisualChild<T>(child);
+                if (result != null)
+                    return result;
+            }
+            return null;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region bcTabRep
+    public class bcTabRep: bcTabClosed
+    {
+
+    }
+    #endregion
+
+    #region bcTabWeb
+    public class bcTabWeb : bcTabClosed
     {
         public Edl256.cmDocLink WebDoc;
         public bcTabWeb()
@@ -132,7 +185,9 @@ namespace Wpf256.CustomControls
 
         public virtual void AddTab(Edl256.cmDocLink objDat) { }
     }
+    #endregion
 
+    #region bcTabWebWin
     public class bcTabWebWin : bcTabWeb
     {
         public WinBrowser Web;
@@ -174,6 +229,9 @@ namespace Wpf256.CustomControls
             Web.AddTab(objDat);
         }
     }
+    #endregion
+
+    #region bcTabWebUsc
     public class bcTabWebUsc : bcTabWeb
     {
         public UscBrowser Web;
@@ -182,4 +240,5 @@ namespace Wpf256.CustomControls
             Web.AddTab(objDat);
         }
     }
+    #endregion
 }

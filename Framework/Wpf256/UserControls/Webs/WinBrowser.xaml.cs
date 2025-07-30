@@ -2,6 +2,7 @@
 using Edl256;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,6 +10,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
+using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -39,6 +41,10 @@ namespace Wpf256
         {
             try
             {
+                if (TabChildWebs.Items is INotifyCollectionChanged notifyCollection)
+                {
+                    notifyCollection.CollectionChanged += TabChildWebs_CollectionChanged;
+                }
                 this.Width = bcApplication.WinBrowserWidth;
                 this.Height = bcApplication.WinBrowserHeight;
                 SetWeb();
@@ -88,9 +94,9 @@ namespace Wpf256
                     rv.Width = this.Width;
                     foreach (FrameworkElement tc in ControlsHelper.FindLogicalChildren<FrameworkElement>(rv))
                     {
-                        if (tc is TabControl)
+                        if (tc is System.Windows.Controls.TabControl)
                         {
-                            TabControl var = (TabControl)tc;
+                            System.Windows.Controls.TabControl var = (System.Windows.Controls.TabControl)tc;
                             Style s = new Style();
                             s.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Collapsed));
                             var.ItemContainerStyle = s;
@@ -98,12 +104,12 @@ namespace Wpf256
                         }
                     }
                     CustomControls.bcTabWebWin ti = new CustomControls.bcTabWebWin();
-                    ti.Style = (Style)FindResource("TabItemWebsStyle");
+                    ti.Style = (Style)FindResource("TabItemClosStyle");
                     ti.Content = rv;
                     ti.Web = this;
-                    int j = tabChildWebs.Items.Count;
-                    tabChildWebs.Items.Add(ti);
-                    tabChildWebs.SelectedItem = ti;
+                    int j = TabChildWebs.Items.Count;
+                    TabChildWebs.Items.Add(ti);
+                    TabChildWebs.SelectedItem = ti;
                 }
                 catch { }
             }
@@ -170,6 +176,16 @@ namespace Wpf256
                 cnForm.PreviewWeb(this, objTab);
             }
             catch { }
+        }
+        #endregion
+
+        #region TabChildWebs_CollectionChanged
+        private void TabChildWebs_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (TabChildWebs.Items.Count == 0)
+            {
+                this.Close();
+            }
         }
         #endregion
     }

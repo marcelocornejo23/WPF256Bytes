@@ -176,7 +176,7 @@ namespace Wpf256
                                                         Orientation = ReportTypes[Report.SelectedIndex].Orientation,
                                                         ParentFormID = this.FormID,
                                                         FormID = "Report" + ReportTypes[Report.SelectedIndex].Orientation + this.FormID,
-                                                        Title = "Reporte",
+                                                        Title = "Reportes",
                                                         Content = oReportWin,
                                                         Width = oReportWin.Width,
                                                         Height = oReportWin.Height,

@@ -42,7 +42,6 @@ namespace Wpf256
         public bool _IsSetPrinter = false;
         public bool _IsPrintOtherDocs = false;
         public bool _IsExistPrintOtherDocs = false;
-        public int DataID = 0;
         #endregion
 
         #region Properties
@@ -620,13 +619,6 @@ namespace Wpf256
                     }
                 }
             }
-        }
-        #endregion
-
-        #region IsPrimaryKeyChanged
-        public void IsPrimaryKeyChanged(int DataID)
-        {
-            //MessageBox.Show("Primarkey Has Changed, your value is " + DataID.ToString());
         }
         #endregion
 

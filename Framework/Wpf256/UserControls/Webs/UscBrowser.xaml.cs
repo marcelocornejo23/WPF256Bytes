@@ -1,6 +1,7 @@
 ﻿using Edl256;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -41,6 +42,10 @@ namespace Wpf256
         {
             try
             {
+                if (TabChildWebs.Items is INotifyCollectionChanged notifyCollection)
+                {
+                    notifyCollection.CollectionChanged += TabChildWebs_CollectionChanged;
+                }
                 this.Width = WinWidth;
                 this.Height = WinHeight;
                 SetWeb();
@@ -71,12 +76,12 @@ namespace Wpf256
                         }
                     }
                     CustomControls.bcTabWebUsc  ti = new CustomControls.bcTabWebUsc();
-                    ti.Style = (Style)FindResource("TabItemWebsStyle");
+                    ti.Style = (Style)FindResource("TabItemClosStyle");
                     ti.Content = rv;
                     ti.Web = this;
-                    int j = tabChildWebs.Items.Count;
-                    tabChildWebs.Items.Add(ti);
-                    tabChildWebs.SelectedItem = ti;
+                    int j = TabChildWebs.Items.Count;
+                    TabChildWebs.Items.Add(ti);
+                    TabChildWebs.SelectedItem = ti;
                 }
                 catch { }
             }
@@ -143,6 +148,19 @@ namespace Wpf256
                 cnForm.PreviewWeb(this, objTab);
             }
             catch { }
+        }
+        #endregion
+
+        #region TabChildWebs_CollectionChanged
+        private void TabChildWebs_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (TabChildWebs.Items.Count == 0)
+            {
+                if (this.Parent is ContentControl contentControl)
+                {
+                    contentControl.Content = null;
+                }
+            }
         }
         #endregion
     }

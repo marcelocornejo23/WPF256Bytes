@@ -15,7 +15,7 @@
             <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
                 <TabControl x:Name="tabChildForm"  Background="Transparent">
                     <cc:bcTabItem x:Name="grdTab0" Header="Comercial"
-                        Style="{DynamicResource TabItemRepsStyle}">
+                        Style="{DynamicResource TabItemTempStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="5px"/>
@@ -80,7 +80,7 @@
                         </Grid>
                     </cc:bcTabItem>
                     <cc:bcTabItem x:Name="grdTab1" Header="Contabilidad"
-                        Style="{DynamicResource TabItemRepsStyle}">
+                        Style="{DynamicResource TabItemTempStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="5px"/>
@@ -107,7 +107,7 @@
                         </Grid>
                     </cc:bcTabItem>
                     <cc:bcTabItem x:Name="grdTab2" Header="Tipo"
-                        Style="{DynamicResource TabItemRepsStyle}">
+                        Style="{DynamicResource TabItemTempStyle}">
                         <Grid Background="LightGray">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="5px"/>

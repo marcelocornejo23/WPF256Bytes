@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -34,6 +35,10 @@ namespace Wpf256
         {
             try
             {
+                if (TabChildReps.Items is INotifyCollectionChanged notifyCollection)
+                {
+                    notifyCollection.CollectionChanged += TabChildReps_CollectionChanged;
+                }
                 this.Width = WinWidth;
                 this.Height = WinHeight;
                 SetReport();
@@ -77,12 +82,12 @@ namespace Wpf256
                         break;
                     }
                 }
-                CustomControls.bcTabItem ti = new CustomControls.bcTabItem();
-                ti.Style = (Style)FindResource("TabItemRepsStyle");
+                CustomControls.bcTabRep ti = new CustomControls.bcTabRep();
+                ti.Style = (Style)FindResource("TabItemClosStyle");
                 ti.Content = rv;
-                int j = tabChildReps.Items.Count;
-                tabChildReps.Items.Add(ti);
-                tabChildReps.SelectedItem = ti;
+                int j = TabChildReps.Items.Count;
+                TabChildReps.Items.Add(ti);
+                TabChildReps.SelectedItem = ti;
             }
             catch { }
         }
@@ -132,6 +137,79 @@ namespace Wpf256
                 }
             }
             catch { }
+        }
+        #endregion
+
+        #region TabChildReps_CollectionChanged
+        private void TabChildReps_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            if (TabChildReps.Items.Count == 0)
+            {
+                bool FlagClose = false;
+                try
+                {
+                    bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+                    if (Win != null)
+                    {
+                        var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                        if (Men != null)
+                        {
+                            string Orientation = "";
+                            var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                            if (Con != null)
+                            {
+                                for (int i = 0; i < Con.Children.Count; i++)
+                                {
+                                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                                    if (mdiChild is MdiReport)
+                                    {
+                                        MdiReport var = (MdiReport)mdiChild;
+                                        Orientation = var.Orientation;
+                                        break;
+                                    }
+                                }
+                                for (int i = 0; i < Con.Children.Count; i++)
+                                {
+                                    Wpf256.MdiChild mdiChild = Con.Children[i];
+                                    if (mdiChild is MdiForm)
+                                    {
+                                        if (mdiChild.FormID == ParentFormID)
+                                        {
+                                            foreach (ucReps rep in ControlsHelper.FindVisualChildren<ucReps>(mdiChild))
+                                            {
+                                                if (Orientation == "VERTICAL")
+                                                    rep._ReportFormVerticalVisible = false;
+                                                else
+                                                    rep._ReportFormHorizontalVisible = false;
+                                                if (!rep._ReportFormVerticalVisible & !rep._ReportFormHorizontalVisible)
+                                                {
+                                                    FlagClose = true;
+                                                }
+                                            }
+                                            break;
+                                        }
+                                    }
+                                }
+                                if (FlagClose)
+                                {
+                                    for (int i = 0; i < Con.Children.Count; i++)
+                                    {
+                                        Wpf256.MdiChild mdiChild = Con.Children[i];
+                                        if (mdiChild is MdiReport)
+                                        {
+                                            if (mdiChild.ParentFormID == ParentFormID)
+                                            {
+                                                mdiChild.Close();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                catch { }
+            }
         }
         #endregion
     }

@@ -12,7 +12,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <DockPanel Grid.Row="1"  VerticalAlignment="Stretch" Background="LightGray">
-            <TabControl x:Name="tabChildWebs"/>
+            <TabControl x:Name="TabChildWebs"/>
         </DockPanel>
     </Grid>
 </UserControl>
