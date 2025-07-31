@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Microsoft.Web.WebView2.WinForms;
 
 namespace Wpf256.CustomControls
 {
@@ -116,33 +117,38 @@ namespace Wpf256.CustomControls
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            var closeButton = FindVisualChild<Button>(this);
-            if (closeButton != null)
+            try
             {
-                closeButton.Click += (s, args) =>
+                var closeButton = ControlsHelper.FindVisualChild<Button>(this);
+                if (closeButton != null)
                 {
-                    var tabControl = this.Parent as TabControl;
-                    tabControl?.Items.Remove(this);
-                };
+                    closeButton.Click += (s, args) =>
+                    {
+                        var tabControl = this.Parent as TabControl;
+                        RemoveWeb();
+                        tabControl?.Items.Remove(this);
+                    };
+                }
             }
+            catch { }
         }
         #endregion
 
-        #region FindVisualChild
-        private T FindVisualChild<T>(DependencyObject parent) where T : DependencyObject
+        #region RemoveWeb
+        public void RemoveWeb()
         {
-            int count = VisualTreeHelper.GetChildrenCount(parent);
-            for (int i = 0; i < count; i++)
+            foreach (cnWebForm cn in Wpf256.ControlsHelper.FindLogicalChildren<cnWebForm>(this))
             {
-                var child = VisualTreeHelper.GetChild(parent, i);
-                if (child is T typedChild)
-                    return typedChild;
-
-                var result = FindVisualChild<T>(child);
-                if (result != null)
-                    return result;
+                if (cn.WebView != null)
+                {
+                    if (cn.WebView.CoreWebView2 != null)
+                    {
+                        cn.WebView.CoreWebView2.Navigate("about:blank");
+                        cn.WebView.CoreWebView2.Stop();
+                    }
+                    cn.WebView.Dispose();
+                }
             }
-            return null;
         }
         #endregion
     }

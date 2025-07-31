@@ -20,6 +20,7 @@ namespace Wpf256
     {
         #region Properties
         public List<Edl256.cmDocLink> ColDocLinks = new List<Edl256.cmDocLink>();
+        private Edl256.cmDocLink WebDat = new Edl256.cmDocLink();
         public int MenuID = 0;
         public int UserLevelID = 0;
         public string FormID = "";
@@ -84,6 +85,8 @@ namespace Wpf256
                         }
                     }
                     SetBtnHelpIsoAppInf();
+                    Edl256.InpcHelper.CopyObject(ColDocLinks.Where(x => x.DocGroupID == 4).First(), WebDat);
+                    ColDocLinks.Remove(ColDocLinks.Where(x => x.DocGroupID == 4).First());
                 }
             }
             catch (Exception exCmd)
@@ -115,16 +118,11 @@ namespace Wpf256
             {
                 if (ColDocLinks.Where(x => x.DocTypeID == 5).Count() == 0)
                 {
-                    Edl256.cmDocLink WebDoc = new Edl256.cmDocLink();
-                    Edl256.InpcHelper.CopyObject(ColDocLinks[0], WebDoc);
-                    WebDoc.DataID = this.DataID;
-                    WebDoc.DocGroupID = 4;
-                    WebDoc.DocTypeID = 5;
-                    WebDoc.UrlAddress = "";
-                    ColDocLinks.Add(WebDoc);
+                    WebDat.DataID = this.DataID;
+                    ColDocLinks.Add(WebDat);
                 }
             }
-            if (!HelpDatVisible)
+            if (!HelpDatVisible & this.DataID != 0)
             {
                 OpenWebView(5);
                 HelpDatVisible = true;

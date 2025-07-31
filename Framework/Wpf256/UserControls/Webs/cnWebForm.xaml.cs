@@ -25,7 +25,6 @@ namespace Wpf256
             InitializeComponent();
             Loaded += OnLoaded;
             SizeChanged += OnSizeChanged;
-            Unloaded += OnUnloaded;
         }
 
         #region OnLoaded
@@ -56,28 +55,6 @@ namespace Wpf256
         private void OnSizeChanged(object sender, SizeChangedEventArgs e)
         {
             ReSizeControls();
-        }
-        #endregion
-
-        #region OnUnloaded
-        private void OnUnloaded(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (WebView != null)
-                {
-                    if (WebView.CoreWebView2 != null)
-                    {
-                        WebView.CoreWebView2.Navigate("about:blank");
-
-                        //Uri uri = new Uri("about:blank", UriKind.Absolute);
-                        //WebView.Source = uri;
-                        WebView.CoreWebView2.Stop();
-                    }
-                    //WebView.Dispose();
-                }
-            }
-            catch { }
         }
         #endregion
 

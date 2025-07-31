@@ -35,7 +35,21 @@ namespace Wpf256
             FormID = WebDoc.FormID;
             objDat = WebDoc;
             Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
         }
+
+        #region OnUnloaded
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            foreach (var item in TabChildWebs.Items)
+            {
+                if (item is CustomControls.bcTabClosed tab)
+                {
+                    tab.RemoveWeb();
+                }
+            }
+        }
+        #endregion
 
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)

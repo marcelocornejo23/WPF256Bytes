@@ -34,6 +34,7 @@ namespace Wpf256
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
             SizeChanged += OnSizeChanged;
+            
         }
 
         #region OnLoaded
@@ -64,6 +65,13 @@ namespace Wpf256
                     cnForm.HelpInfVisible = false;
                     cnForm.HelpIsoVisible = false;
                     cnForm.HelpAppVisible = false;
+                }
+                foreach (var item in TabChildWebs.Items)
+                {
+                    if (item is CustomControls.bcTabClosed tab)
+                    {
+                        tab.RemoveWeb();
+                    }
                 }
             }
             catch { }
