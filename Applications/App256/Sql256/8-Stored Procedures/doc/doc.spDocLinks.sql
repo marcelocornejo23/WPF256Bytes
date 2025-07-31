@@ -2,6 +2,9 @@
 	OBJECT_ID(N'[doc].[uspGetDocLinks]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [doc].[uspGetDocLinks]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[doc].[uspGetDatLinks]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [doc].[uspGetDatLinks]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[doc].[uspUpdDocLinks]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [doc].[uspUpdDocLinks]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -28,9 +31,14 @@ Begin
 			b.DocTypeID,DocTypeName=b.Name,
 			LinkID=case when c.LinkID is not null then c.LinkID
 				when b.DocTypeID=1 then @LinkApp else @LinkID end,
+			DataSource=isnull(c.DataSource,''),
+			DataID=isnull(c.DataID,0),
+			FieldName=isnull(c.FieldName,''),
 			Name=isnull(c.Name,''),
 			Header=case when isnull(c.Header,'')='' 
 				then b.Name else c.Header end,
+			UserGroupID=isnull(c.UserGroupID,0),
+			UserProfileID=isnull(c.UserProfileID,0),
 			UserLevelID=isnull(c.UserLevelID,a.UserLevelID),
 			OrdNum=isnull(c.OrdNum,b.OrdNum),
 			UrlAddress=isnull(c.UrlAddress,''),
@@ -42,9 +50,46 @@ Begin
 			Left Outer Join [doc].[DocLinks] c On a.DocGroupID=b.DocGroupID
 				and b.DocTypeID=c.DocTypeID 
 				and case when b.DocTypeID=1 then @LinkApp else @LinkID end=c.LinkID
-				and c.LinkID<>''
+				and c.LinkID<>'' and c.DataID=0
 			Left Outer Join [doc].[DocLinks] d On d.DocTypeID=1 and d.LinkID=''
-			Where a.Active=1 
+			Where a.DocGroupID<4 and a.Active=1 
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+
+Create Procedure [doc].[uspGetDatLinks]
+(
+	@LinkID varchar(100),@DataID int,
+	@UserGroupID int,@UserProfileID int,@UserLevelID int,
+	@UserLog varchar(20)
+)
+--Exec [doc].[uspGetDocLinks] 'AppDRO_ucCrud_cnCrudCustomers',111,'MC'
+--Exec [doc].[uspGetDocLinks] 'AppDRO_ucCrud_cnCrudCustomers',12,'MC'
+As
+Begin
+	Begin Try
+		Select a.LinkID,a.DataSource,a.DataID,a.FieldName,a.Name,
+			Header=case when isnull(a.Header,'')='' 
+				then b.Name else a.Header end,
+			a.UrlAddress,a.OrdNum,a.ExpDate,
+			UrlNewLink=d.UrlAddress,
+			a.DocTypeID,DocTypeName=b.Name,
+			b.DocGroupID,DocGroupName=c.Name,c.Duplicate,
+			a.UserGroupID,a.UserProfileID,a.UserLevelID
+			From [doc].[DocLinks] a
+			Left Outer Join [doc].[DocTypes] b On a.DocTypeID=b.DocTypeID
+			Left Outer Join [doc].[DocGroups] c On b.DocGroupID=c.DocGroupID
+			Left Outer Join [doc].[DocLinks] d On d.DocTypeID=1 and d.LinkID=''
+			Where a.LinkID=@LinkID and a.DataID=@DataID 
+				and (a.UserGroupID=0 or a.UserGroupID=@UserGroupID)
+				and (a.UserProfileID=0 or a.UserProfileID=@UserProfileID)
+				and (a.UserLevelID=0 or a.UserLevelid=@UserLevelID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

@@ -19,6 +19,7 @@ namespace Wpf256
     public class cnChildToolBar : cnChildForm
     {
         #region Fields
+        private List<Edl256.cmDocLink> ColDatLinks = new List<Edl256.cmDocLink>();
         public System.ComponentModel.BackgroundWorker BGW = new System.ComponentModel.BackgroundWorker();
         public List<Edl256.cmBaseINPC> _oEntCollection = new List<Edl256.cmBaseINPC>();
         public List<Edl256.edTemplate> _oCtrCollection = new List<Edl256.edTemplate>();
@@ -254,9 +255,9 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            if (bcApplication.HelpDat.ToLower() == "true" || bcApplication.HelpDoc.ToLower() == "true")
+            if (bcApplication.HelpDat.ToLower() == "true")
             {
-                SetBtnHelpDatDoc();
+                SetBtnHelpDat();
             }
             if (TemplateID != 0)
             {
@@ -622,8 +623,8 @@ namespace Wpf256
         }
         #endregion
 
-        #region SetBtnHelpDatDoc
-        private void SetBtnHelpDatDoc()
+        #region SetBtnHelpDat
+        private void SetBtnHelpDat()
         {
             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
             if (Win != null)
@@ -647,22 +648,64 @@ namespace Wpf256
                                             (HelpDatExist || (bool)bcApplication._oUserLog.DocAdmin))
                                         {
                                             if (!HelpDatExist) btn.Style = (Style)FindResource("btnHelpDatGrayStyle");
+                                            else btn.Style = (Style)FindResource("btnHelpDatStyle");
                                             btn.Visibility = Visibility.Visible;
-                                        }
-                                        if (btn.Name == "HelpDocButton" & bcApplication.HelpDoc.ToLower() == "true" &
-                                            (HelpDocExist || (bool)bcApplication._oUserLog.DocAdmin))
-                                        {
-                                            if (!HelpDocExist) btn.Style = (Style)FindResource("btnHelpDocGrayStyle");
-                                            btn.Visibility = Visibility.Visible;
-                                            break;
                                         }
                                     }
+                                    this.ColDocLinks.RemoveAll(x => x.DataID != 0 & x.DataID != this.DataID);
+                                    this.ColDocLinks.AddRange(ColDatLinks);
                                 }
                             }
                         }
                     }
                 }
             }
+        }
+        #endregion
+
+        #region IsPrimaryKeyChanged
+        public void IsPrimaryKeyChanged(int DataID)
+        {
+            HelpDatExist = false;
+            this.DataID = DataID;
+            ColDatLinks.Clear();
+            if (DataID != 0)
+            {
+                int UserLevelID = bcApplication._oPermissions.Where(x => x.MenuID == MenuID).Select(x => x.UserLevelID).First();
+                Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
+                try
+                {
+                    if (bcApplication.HelpDat.ToLower() == "true")
+                    {
+                        string LinkID = FormID.Substring(0, FormID.IndexOf("-"));
+                        ColDatLinks = oBrl.GetData(LinkID, DataID,
+                            bcApplication._oUserLog.UserGroupID,
+                            bcApplication._oUserLog.UserProfileID,
+                            UserLevelID,
+                            bcApplication._UserLog);
+                        foreach (Edl256.cmDocLink item in ColDatLinks)
+                        {
+                            item.FormID = FormID;
+                            switch (item.DocGroupID)
+                            {
+                                case 4:
+                                    if (!string.IsNullOrEmpty(item.UrlAddress))
+                                        HelpDatExist = true;
+                                    break;
+                            }
+                        }
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
+            }
+            SetBtnHelpDat();
         }
         #endregion
     }

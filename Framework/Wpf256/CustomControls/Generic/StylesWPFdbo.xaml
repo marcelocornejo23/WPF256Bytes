@@ -13,7 +13,7 @@
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-    <Style x:Key="wpfIDAutoIncrementalStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+    <Style x:Key="wpfEntIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
         <Setter Property="Key" Value="ID:"/>
         <Setter Property="cntIsPrimaryKey" Value="true"/>        
@@ -24,7 +24,7 @@
         <Setter Property="cntIsReadOnly" Value="true"/>
     </Style>
 
-    <Style x:Key="wpfIHAutoIncrementalStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+    <Style x:Key="wpfDatIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbhTextBoxIntegerStyle}">
     <Setter Property="Key" Value="ID:"/>
     <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>

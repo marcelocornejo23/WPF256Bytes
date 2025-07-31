@@ -240,7 +240,7 @@ namespace Wpf256
 
         #region Top Buttons
         private Button helpdatButton;
-        private Button helpdocButton;
+        private Button helpinfButton;
         private Button helpisoButton;
         private Button helpappButton;
 
@@ -336,7 +336,7 @@ namespace Wpf256
             base.OnApplyTemplate();
 
             helpdatButton = (Button)Template.FindName("HelpDatButton", this);
-            helpdocButton = (Button)Template.FindName("HelpDocButton", this);
+            helpinfButton = (Button)Template.FindName("HelpInfButton", this);
             helpisoButton = (Button)Template.FindName("HelpIsoButton", this);
             helpappButton = (Button)Template.FindName("HelpAppButton", this);
             debugButton = (Button)Template.FindName("DebugButton", this);
@@ -351,10 +351,10 @@ namespace Wpf256
                 helpdatButton.Click += new RoutedEventHandler(btnHelpDat_Click);
                 helpdatButton.Visibility = Visibility.Collapsed;
             }
-            if (helpdocButton != null)
+            if (helpinfButton != null)
             {
-                helpdocButton.Click += new RoutedEventHandler(btnHelpDoc_Click);
-                helpdocButton.Visibility = Visibility.Collapsed;
+                helpinfButton.Click += new RoutedEventHandler(btnHelpInf_Click);
+                if (bcApplication.HelpInf.ToLower() != "true") helpinfButton.Visibility = Visibility.Collapsed;
             }
             if (helpisoButton != null)
             {
@@ -998,8 +998,8 @@ namespace Wpf256
         }
         #endregion
 
-        #region btnHelpDoc
-        private void btnHelpDoc_Click(object sender, RoutedEventArgs e)
+        #region btnHelpInf
+        private void btnHelpInf_Click(object sender, RoutedEventArgs e)
         {
             UserControl ucParentContainer = ControlsHelper.FindParentUserControl(this);
             var Con = (Wpf256.MdiContainer)ucParentContainer.FindName("cntMain");
@@ -1022,7 +1022,7 @@ namespace Wpf256
                                         if (chf is cnChildForm)
                                         {
                                             cnChildForm cn = (cnChildForm)chf;
-                                            cn.WebHelpDoc();
+                                            cn.WebHelpInf();
                                             break;
                                         }
                                     }
@@ -1215,7 +1215,7 @@ namespace Wpf256
                                         {
                                             web.WebFormVisible = false;
                                             web.HelpAppVisible = false;
-                                            web.HelpDocVisible = false;
+                                            web.HelpInfVisible = false;
                                         }
                                     }
                                 }

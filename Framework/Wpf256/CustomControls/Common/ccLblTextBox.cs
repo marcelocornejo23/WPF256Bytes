@@ -214,10 +214,15 @@ namespace Wpf256.CustomControls
                 if (val != null)
                 {
                     int DataID = Wpf256.BaseHelper.ConvertToInt32(val.Text);
-                    Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
-                    if (cnChild != null)
+                    Wpf256.cnChildForm cnForm = Wpf256.ControlsHelper.FindParentcnChildForm(this);
+                    if (cnForm != null)
                     {
-                        cnChild.IsPrimaryKeyChanged(DataID);
+                        cnForm.DataID = DataID; 
+                        Wpf256.cnChildToolBar cnChild = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
+                        if (cnChild != null)
+                        {
+                            cnChild.IsPrimaryKeyChanged(DataID);
+                        }
                     }
                 }
             }

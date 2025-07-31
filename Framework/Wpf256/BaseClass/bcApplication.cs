@@ -63,7 +63,7 @@ namespace Wpf256
         public static System.Windows.Media.Brush ReportHeaderForeground = System.Windows.Media.Brushes.White;
         public static int MilliSecondHumanKeyPress = 60;
         public static string HelpDat = System.Configuration.ConfigurationManager.AppSettings["HelpDat"];
-        public static string HelpDoc = System.Configuration.ConfigurationManager.AppSettings["HelpDoc"];
+        public static string HelpInf = System.Configuration.ConfigurationManager.AppSettings["HelpInf"];
         public static string HelpIso = System.Configuration.ConfigurationManager.AppSettings["HelpIso"];
         public static string HelpApp = System.Configuration.ConfigurationManager.AppSettings["HelpApp"];
         public static double ScreenWorkAreaHeight;

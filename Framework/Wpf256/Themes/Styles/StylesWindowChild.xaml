@@ -148,11 +148,11 @@
         </Setter>
     </Style>    
 
-    <Style x:Key="btnHelpDocStyle" TargetType="Button">
+    <Style x:Key="btnHelpInfStyle" TargetType="Button">
         <Setter Property="Width" Value="22"/>
         <Setter Property="Height" Value="22"/>
         <Setter Property="Margin" Value="0,0,0,0"/>
-        <Setter Property="ToolTip" Value="Documentacion"/>
+        <Setter Property="ToolTip" Value="Info"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -166,11 +166,11 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <Style x:Key="btnHelpDocGrayStyle" TargetType="Button">
+    <Style x:Key="btnHelpInfGrayStyle" TargetType="Button">
         <Setter Property="Width" Value="22"/>
         <Setter Property="Height" Value="22"/>
         <Setter Property="Margin" Value="0,0,0,0"/>
-        <Setter Property="ToolTip" Value="Documentacion"/>
+        <Setter Property="ToolTip" Value="Info"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -352,8 +352,8 @@
                                     <Thumb Name="DragTitle" Height="30" VerticalAlignment="Top" Opacity="0" Grid.Column="1"/>
                                     <Button Name="HelpIsoButton" Style="{DynamicResource btnHelpIsoStyle}" Grid.Column="2" VerticalAlignment="Top"/>
                                     <Button Name="HelpAppButton" Style="{DynamicResource btnHelpAppStyle}" Grid.Column="3" VerticalAlignment="Top"/>
-                                    <Button Name="HelpDatButton" Style="{DynamicResource btnHelpDatStyle}" Grid.Column="4" VerticalAlignment="Top"/>
-                                    <Button Name="HelpDocButton" Style="{DynamicResource btnHelpDocStyle}" Grid.Column="5" VerticalAlignment="Top"/>
+                                    <Button Name="HelpInfButton" Style="{DynamicResource btnHelpInfStyle}" Grid.Column="4" VerticalAlignment="Top"/>
+                                    <Button Name="HelpDatButton" Style="{DynamicResource btnHelpDatStyle}" Grid.Column="5" VerticalAlignment="Top"/>
                             </Grid>
 
                             <StackPanel Name="ButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,2"  VerticalAlignment="Top">

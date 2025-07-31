@@ -19,7 +19,7 @@ namespace Wpf256
     public class cnChildForm : UserControl
     {
         #region Properties
-        private List<Edl256.cmDocLink> ColDocLinks = new List<Edl256.cmDocLink>();
+        public List<Edl256.cmDocLink> ColDocLinks = new List<Edl256.cmDocLink>();
         public int MenuID = 0;
         public int UserLevelID = 0;
         public string FormID = "";
@@ -39,11 +39,11 @@ namespace Wpf256
         public bool HelpAppVisible = false;
         public bool HelpIsoVisible = false;
         public bool HelpDatVisible = false;
-        public bool HelpDocVisible = false;
+        public bool HelpInfVisible = false;
 
         public bool HelpAppExist = false;
         public bool HelpIsoExist = false;
-        public bool HelpDocExist = false;
+        public bool HelpInfExist = false;
         public bool HelpDatExist = false;
         #endregion
 
@@ -60,10 +60,10 @@ namespace Wpf256
             try
             {
                 if (bcApplication.HelpApp.ToLower() == "true" || bcApplication.HelpIso.ToLower() == "true" ||
-                    bcApplication.HelpDat.ToLower() == "true" || bcApplication.HelpDoc.ToLower() == "true")
+                    bcApplication.HelpInf.ToLower() == "true")
                 {
                     string LinkID = FormID.Substring(0, FormID.IndexOf("-"));
-                    ColDocLinks = oBrl.GetData(LinkID, bcApplication._UserLog);
+                    ColDocLinks = oBrl.GetDocs(LinkID, bcApplication._UserLog);
                     foreach (Edl256.cmDocLink item in ColDocLinks)
                     {
                         item.FormID = FormID;
@@ -79,15 +79,11 @@ namespace Wpf256
                                 break;
                             case 3:
                                 if (!string.IsNullOrEmpty(item.UrlAddress))
-                                    HelpDocExist = true;
-                                break;
-                            case 4:
-                                if (!string.IsNullOrEmpty(item.UrlAddress))
-                                    HelpDatExist = true;
+                                    HelpInfExist = true;
                                 break;
                         }
                     }
-                    SetBtnHelpIsoApp();
+                    SetBtnHelpIsoAppInf();
                 }
             }
             catch (Exception exCmd)
@@ -123,21 +119,21 @@ namespace Wpf256
         }
         #endregion
 
-        #region WebHelpDoc
-        public void WebHelpDoc()
+        #region WebHelpInf
+        public void WebHelpInf()
         {
             // WinForm abre el browser en una ventana externa a la ventana principal de la aplicacion
-            if (!HelpDocVisible)
+            if (!HelpInfVisible)
             {
                 OpenWebView(4);
-                HelpDocVisible = true;
+                HelpInfVisible = true;
             }
             //WebForm abre el browser en una ventana dentro de la ventana principal de la aplicacion
             //FALLA CUANDO ENVIO DOS PAGINAS, SOLO CARGA LA PRIMERA
-            //if (!HelpDocVisible)
+            //if (!HelpInfVisible)
             //{
             //    OpenWebForm(4);
-            //    HelpDocVisible = true;
+            //    HelpInfVisible = true;
             //}
         }
         #endregion
@@ -381,8 +377,8 @@ namespace Wpf256
         }
         #endregion
 
-        #region SetBtnHelpIsoApp
-        private void SetBtnHelpIsoApp()
+        #region SetBtnHelpIsoAppInf
+        private void SetBtnHelpIsoAppInf()
         {
             bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
             if (Win != null)
@@ -419,7 +415,16 @@ namespace Wpf256
                                             {
                                                 if (!HelpAppExist) btn.Style = (Style)FindResource("btnHelpAppGrayStyle");
                                                 btn.Visibility = Visibility.Visible;
-                                                break;
+                                            }
+                                            else btn.Visibility = Visibility.Collapsed;
+                                        }
+                                        if (btn.Name == "HelpInfButton")
+                                        {
+                                            if (bcApplication.HelpInf.ToLower() == "true" &
+                                            (HelpInfExist || (bool)bcApplication._oUserLog.DocAdmin))
+                                            {
+                                                if (!HelpInfExist) btn.Style = (Style)FindResource("btnHelpInfGrayStyle");
+                                                btn.Visibility = Visibility.Visible;
                                             }
                                             else btn.Visibility = Visibility.Collapsed;
                                         }
@@ -430,14 +435,6 @@ namespace Wpf256
                     }
                 }
             }
-        }
-        #endregion
-
-        #region IsPrimaryKeyChanged
-        public void IsPrimaryKeyChanged(int DataID)
-        {
-            this.DataID=DataID;
-            //MessageBox.Show("Primarkey Has Changed, your value is " + DataID.ToString());
         }
         #endregion
     }

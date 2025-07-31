@@ -29,9 +29,9 @@
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
     <!--Controls-->
     <Color x:Key="FocusedBackgroundColor">#FFD10000</Color>
-    <Color x:Key="FocusedForegroundColor">#FFD10000</Color>
-    <Color x:Key="SelectedBackgroundColor">White</Color>
-    <Color x:Key="SelectedForegroundColor">Black</Color>
+    <Color x:Key="FocusedForegroundColor">white</Color>
+    <Color x:Key="SelectedBackgroundColor">#FFD10000</Color>
+    <Color x:Key="SelectedForegroundColor">White</Color>
     <Color x:Key="PressedBackgroundColor">pink</Color>
     <Color x:Key="PressedForegroundColor">black</Color>
     <Color x:Key="MouseOverBackgroundColor">Black</Color>
