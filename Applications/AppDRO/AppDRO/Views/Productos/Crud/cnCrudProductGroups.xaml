@@ -41,7 +41,7 @@
                 <cc:ccLblTextBox Grid.Row="0" x:Name="GroupID" 
                     valWidth="25" txtMaxLength="2" lblWidth="70" cntMargin="0,0,0,0"
                     txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                    Style="{DynamicResource wpfEntIDStyle}"/>
                 <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" HorizontalAlignment="Left"
                     cntMargin="245,0,10,0"
                     valBinding="True"      

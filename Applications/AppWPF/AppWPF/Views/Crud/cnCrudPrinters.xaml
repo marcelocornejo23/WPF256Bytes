@@ -37,7 +37,7 @@
                     <cc:ccLblTextBox Grid.Row="1" x:Name="PrinterID" 
                             valWidth="25" txtMaxLength="2"
                             txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"  
-                            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                            Style="{DynamicResource wpfEntIDStyle}"/>
                         <cc:ccLblCheckBox Grid.Row="1" x:Name="Active"  
                             cntMargin="240,0,10,0"
                             Style="{DynamicResource wpfActiveStyle}"/>

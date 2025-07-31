@@ -51,7 +51,7 @@
             cntTabOrder="1"
             valWidth="52" txtMaxLength="7"
             txtStringFormatEnabled="#######" txtStringFormatDisabled="0000000;;#######"     
-            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            Style="{DynamicResource wpfEntIDStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Cancel" 
             Key="Cancelado:" lblWidth="55"
             cntTabOrder="2" cntKeyQuery="Can"

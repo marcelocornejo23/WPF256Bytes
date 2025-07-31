@@ -20,7 +20,7 @@
                     cntTabOrder="1" lblWidth="50" cntMargin="0,0,0,0"
                     valWidth="25" txtMaxLength="2"
                     txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                    Style="{DynamicResource wpfEntIDStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" lblWidth="50"
                     Key="Nombre:" cntTabOrder="3" cntMargin="0,0,0,0"
                     cntIsGridQuery="true"     

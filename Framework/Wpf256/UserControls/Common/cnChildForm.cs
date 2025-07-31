@@ -111,6 +111,19 @@ namespace Wpf256
         #region WebHelpDat
         public void WebHelpDat()
         {
+            if ((bool)bcApplication._oUserLog.DocAdmin & this.DataID != 0 & ColDocLinks.Count > 0)
+            {
+                if (ColDocLinks.Where(x => x.DocTypeID == 5).Count() == 0)
+                {
+                    Edl256.cmDocLink WebDoc = new Edl256.cmDocLink();
+                    Edl256.InpcHelper.CopyObject(ColDocLinks[0], WebDoc);
+                    WebDoc.DataID = this.DataID;
+                    WebDoc.DocGroupID = 4;
+                    WebDoc.DocTypeID = 5;
+                    WebDoc.UrlAddress = "";
+                    ColDocLinks.Add(WebDoc);
+                }
+            }
             if (!HelpDatVisible)
             {
                 OpenWebView(5);
@@ -164,14 +177,11 @@ namespace Wpf256
         #region OpenWebView
         private void OpenWebView(int DocTypeID)
         {
-            foreach (Edl256.cmDocLink item in ColDocLinks)
+            foreach (Edl256.cmDocLink item in ColDocLinks.Where(x => x.DocTypeID == DocTypeID))
             {
-                if (item.DocTypeID == DocTypeID)
+                if ((bool)bcApplication._oUserLog.DocAdmin || !String.IsNullOrEmpty(item.UrlAddress))
                 {
-                    if ((bool)bcApplication._oUserLog.DocAdmin || !String.IsNullOrEmpty(item.UrlAddress))
-                    {
-                        WinForm(item);
-                    }
+                    WinForm(item);
                 }
             }
         }
@@ -180,14 +190,11 @@ namespace Wpf256
         #region OpenWebForm
         private void OpenWebForm(int DocTypeID)
         {
-            foreach (Edl256.cmDocLink item in ColDocLinks)
+            foreach (Edl256.cmDocLink item in ColDocLinks.Where(x => x.DocTypeID == DocTypeID))
             {
-                if (item.DocTypeID == DocTypeID)
+                if ((bool)bcApplication._oUserLog.DocAdmin || !String.IsNullOrEmpty(item.UrlAddress))
                 {
-                    if ((bool)bcApplication._oUserLog.DocAdmin || !String.IsNullOrEmpty(item.UrlAddress))
-                    {
-                        WinForm(item);
-                    }
+                    WebForm(item);
                 }
             }
         }
@@ -358,7 +365,7 @@ namespace Wpf256
                         {
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
-                                WebDoc.DataID=this.DataID;
+                                WebDoc.DataID = this.DataID;
                                 string DataHeader = WebDoc.DataID == 0 ? "" : " " + this.DataID.ToString();
                                 rv.DataContext = WebDoc;
                                 ti.Header = WebDoc.Header + DataHeader;

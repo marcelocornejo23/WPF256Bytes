@@ -689,7 +689,7 @@ namespace Wpf256
                             switch (item.DocGroupID)
                             {
                                 case 4:
-                                    if (!string.IsNullOrEmpty(item.UrlAddress))
+                                    if (!string.IsNullOrEmpty(item.UrlIniLink))
                                         HelpDatExist = true;
                                     break;
                             }

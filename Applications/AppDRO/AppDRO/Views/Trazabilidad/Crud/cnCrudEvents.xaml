@@ -23,7 +23,7 @@
             cntTabOrder="1"
             valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"    
-            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            Style="{DynamicResource wpfEntIDStyle}"/>
         <local:ccCboEventTypes Grid.Row="1" x:Name="EventTypeID" 
             Key="Tipo de Eventos:" cntTabOrder="2" 
             valBinding="true" valWidth="430"

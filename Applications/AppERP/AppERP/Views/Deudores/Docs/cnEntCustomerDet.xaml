@@ -28,7 +28,7 @@
             cntTabOrder="1" cntMargin="50,0,0,0"
             valWidth="45" txtMaxLength="5"
             txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
-            Style="{DynamicResource wpfIHAutoIncrementalStyle}"/>
+            Style="{DynamicResource wpfDatIDStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
             Key="Nombre / Razón Social:" cntTabOrder="3" cntMargin="105,0,10,0"
             cntIsGridQuery="true" txtMaxLength="40"    

@@ -54,7 +54,7 @@
             valWidth="68" txtMaxLength="9"
             txtStringFormatEnabled="#########" txtStringFormatDisabled="000000000;;#########" 
             cntIsGridQuery="False"             
-            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            Style="{DynamicResource wpfEntIDStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
             cntTabOrder="3" 
             cntMargin="170,0,10,0"

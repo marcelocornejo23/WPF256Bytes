@@ -24,7 +24,7 @@
             cntTabOrder="0" Visibility="Collapsed" 
             valWidth="40" txtMaxLength="4" cntIsGridQuery="true"
             txtStringFormatEnabled="####" txtStringFormatDisabled="0000;;####"     
-            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>        
+            Style="{DynamicResource wpfEntIDStyle}"/>        
         <Grid Grid.Row="0" Margin="10,5,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>

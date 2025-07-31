@@ -69,9 +69,12 @@ namespace Wpf256
                     if (WebView.CoreWebView2 != null)
                     {
                         WebView.CoreWebView2.Navigate("about:blank");
+
+                        //Uri uri = new Uri("about:blank", UriKind.Absolute);
+                        //WebView.Source = uri;
                         WebView.CoreWebView2.Stop();
                     }
-                    WebView.Dispose();
+                    //WebView.Dispose();
                 }
             }
             catch { }

@@ -20,7 +20,7 @@
                     cntTabOrder="1"
                     valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"    
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                    Style="{DynamicResource wpfEntIDStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="LimCred" 
                     cntTabOrder="2" 
                     Key="Control de Limite de Credito:"

@@ -29,7 +29,7 @@
                 cntTabOrder="1"
                 valWidth="30" txtMaxLength="3" 
                 txtStringFormatEnabled="###" txtStringFormatDisabled="000;;###"     
-                Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                Style="{DynamicResource wpfEntIDStyle}"/>
             <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
                 cntTabOrder="2" cntMargin="130,0,10,0"
                 Style="{DynamicResource wpfActiveStyle}"/>
