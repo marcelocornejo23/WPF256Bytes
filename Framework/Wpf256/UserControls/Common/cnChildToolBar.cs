@@ -706,6 +706,15 @@ namespace Wpf256
                 }
             }
             SetBtnHelpDat();
+            if(HelpDatVisible)
+            {
+                foreach (Edl256.cmDocLink item in ColDocLinks.Where(x=>x.DocTypeID==5))
+                {
+                    WinForm(item);
+                    //WebForm(item);
+                }
+                RemoveTabDat();
+            }
         }
         #endregion
     }

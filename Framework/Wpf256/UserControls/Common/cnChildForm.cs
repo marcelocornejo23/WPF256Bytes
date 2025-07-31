@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Wpf256.CustomControls;
 
 
 namespace Wpf256
@@ -36,16 +37,15 @@ namespace Wpf256
         public virtual void SetResolution() { }
 
         public bool WebFormVisible = false;
-
         public bool HelpAppVisible = false;
         public bool HelpIsoVisible = false;
         public bool HelpDatVisible = false;
         public bool HelpInfVisible = false;
-
         public bool HelpAppExist = false;
         public bool HelpIsoExist = false;
         public bool HelpInfExist = false;
         public bool HelpDatExist = false;
+        private int _DocDataID;
         #endregion
 
         public cnChildForm()
@@ -83,6 +83,7 @@ namespace Wpf256
                                     HelpInfExist = true;
                                 break;
                         }
+                        if (item.DocGroupName == "DATOS") _DocDataID = item.DocGroupID;
                     }
                     SetBtnHelpIsoAppInf();
                     Edl256.InpcHelper.CopyObject(ColDocLinks.Where(x => x.DocGroupID == 4).First(), WebDat);
@@ -200,7 +201,7 @@ namespace Wpf256
 
         #region WinForm
         private WinBrowser navegador;
-        private void WinForm(Edl256.cmDocLink WebDoc)
+        public void WinForm(Edl256.cmDocLink WebDoc)
         {
             if (navegador == null || !navegador.IsLoaded)
             {
@@ -234,9 +235,9 @@ namespace Wpf256
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
                                 WebDoc.DataID = this.DataID;
-                                string DataHeader = WebDoc.DataID == 0 ? "" : " " + this.DataID.ToString();
+                                string Header = WebDoc.DocGroupID == _DocDataID ? this.DataID.ToString() : WebDoc.Header;
                                 rv.DataContext = WebDoc;
-                                ti.Header = WebDoc.Header + DataHeader;
+                                ti.Header = Header;
                                 ti.WebDoc = WebDoc;
                                 ti.Focusable = true;
                                 ti.Focus();
@@ -252,8 +253,35 @@ namespace Wpf256
         }
         #endregion
 
+        #region RemoveTabDat
+        public void RemoveTabDat()
+        {
+            try
+            {
+                foreach (System.Windows.Controls.TabControl tc in ControlsHelper.FindLogicalChildren<System.Windows.Controls.TabControl>(navegador))
+                {
+                    for (int i = tc.Items.Count - 1; i >= 0; i--)
+                    {
+                        if (tc.Items[i] is bcTabWeb tab)
+                        {
+                            if (tab.WebDoc.DocGroupID == _DocDataID & this.DataID != tab.WebDoc.DataID)
+                            {
+                                tab.RemoveWeb();
+                                tc.Items.RemoveAt(i);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+
         #region WebForm
-        private void WebForm(Edl256.cmDocLink WebDoc)
+        public void WebForm(Edl256.cmDocLink WebDoc)
         {
             try
             {
@@ -364,9 +392,9 @@ namespace Wpf256
                             foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
                             {
                                 WebDoc.DataID = this.DataID;
-                                string DataHeader = WebDoc.DataID == 0 ? "" : " " + this.DataID.ToString();
+                                string Header = WebDoc.DocGroupID == _DocDataID ? this.DataID.ToString() : WebDoc.Header;
                                 rv.DataContext = WebDoc;
-                                ti.Header = WebDoc.Header + DataHeader;
+                                ti.Header = Header;
                                 ti.WebDoc = WebDoc;
                                 ti.Focusable = true;
                                 ti.Focus();
