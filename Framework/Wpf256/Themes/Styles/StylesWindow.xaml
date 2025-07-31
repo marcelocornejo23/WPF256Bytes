@@ -295,19 +295,26 @@
               SizeChanged="OnWindowSizeChanged" Loaded="OnWindowLoaded">
             <Border x:Name="WindowFrame" Style="{DynamicResource WindowBorder}">
                 <Grid x:Name="WindowLayout">
-
                     <!-- The title bar. -->
                     <Grid Margin="0" VerticalAlignment="Top">
                         <Border Style="{DynamicResource WindowTitleBarBackgroundBorder}" 
-                                MouseLeftButtonDown="MoveWindow" MouseMove="OnBorderMouseMove" />
-                        <Button Click="btnIcon_Click" Style="{DynamicResource btnIconStyle}">
-                            <Image x:Name="IconApp" Style="{DynamicResource imgIconStyle}"/>
-                        </Button>
-                        <TextBlock x:Name="TitleWindow" Text="{TemplateBinding Title}" 
-                            Foreground="{DynamicResource WindowBarTitleForegroundBrush}" 
-                            Margin="40,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" 
-                            FontWeight="Bold" MouseLeftButtonDown="MoveWindow"/>
-
+                                MouseLeftButtonDown="MoveWindow" MouseMove="OnBorderMouseMove"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Click="btnIcon_Click" Style="{DynamicResource btnIconStyle}">
+                                <Image x:Name="IconApp" Style="{DynamicResource imgIconStyle}"/>
+                            </Button>
+                            <TextBlock Grid.Column="0" x:Name="TitleWindow" Text="{TemplateBinding Title}" 
+                                Foreground="{DynamicResource WindowBarTitleForegroundBrush}" 
+                                Margin="40,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" 
+                                FontWeight="Bold" MouseLeftButtonDown="MoveWindow"/>
+                            <Button Grid.Column="1" Name="btnHelpApp" Click="btnHelpApp_Click"
+                                Style="{DynamicResource btnHelpAppStyle}" 
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0,1,0"/>
+                        </Grid>
                         <!-- Window state buttons -->
                         <StackPanel Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
                             <Button Style="{DynamicResource btnIconStyle}" Height="24" Width="24">

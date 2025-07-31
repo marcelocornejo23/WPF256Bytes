@@ -116,6 +116,9 @@ namespace Wpf256
         /// </summary>
         public void OnLoaded(object sender, RoutedEventArgs e)
         {
+            string helpappbutton = System.Configuration.ConfigurationManager.AppSettings["HelpApp"].ToString().ToLower();
+            Button btn = (Button)this.Template.FindName("btnHelpApp", this);
+            if (btn != null) btn.Visibility = helpappbutton != "true" ? Visibility.Collapsed : Visibility.Visible;
             CreateShortcut();
             int tooltipduration = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["tooltipduration"]);
             ToolTipService.ShowDurationProperty.OverrideMetadata(

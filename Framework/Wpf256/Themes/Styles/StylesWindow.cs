@@ -62,31 +62,35 @@ namespace Wpf256
 
         private void WindowClose(object sender)
         {
-            var window = (Window)((FrameworkElement)sender).TemplatedParent;
-            Wpf256.bcMainWindow Win = (Wpf256.bcMainWindow)window;
-            if (Win != null)
+            try
             {
-                var Men = (Wpf256.ucMenuTop)Win.FindName("ucMainMenu");
-                if (Men != null)
+                var window = (Window)((FrameworkElement)sender).TemplatedParent;
+                Wpf256.bcMainWindow Win = (Wpf256.bcMainWindow)window;
+                if (Win != null)
                 {
-                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
-                    if (Con != null)
+                    var Men = (Wpf256.ucMenuTop)Win.FindName("ucMainMenu");
+                    if (Men != null)
                     {
-                        for (int i = 0; i < Con.Children.Count; i++)
+                        var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                        if (Con != null)
                         {
-                            Wpf256.MdiChild mdi = Con.Children[i];
-                            if (mdi is MdiForm)
+                            for (int i = 0; i < Con.Children.Count; i++)
                             {
-                                foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(mdi))
+                                Wpf256.MdiChild mdi = Con.Children[i];
+                                if (mdi is MdiForm)
                                 {
-                                    cnp.Cancel();
-                                    break;
+                                    foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(mdi))
+                                    {
+                                        cnp.Cancel();
+                                        break;
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
+            catch { }
         }
         private void CloseWindow(object sender, RoutedEventArgs e)
         {
@@ -309,6 +313,17 @@ namespace Wpf256
                     win.Owner = window;
                     win.ShowDialog();
                 }
+            }
+            catch (Exception) { }
+        }
+        #endregion
+
+        #region btnHelpApp
+        private void btnHelpApp_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                MessageBox.Show("HELLO EVERYONE");
             }
             catch (Exception) { }
         }
