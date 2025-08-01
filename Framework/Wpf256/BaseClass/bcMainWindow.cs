@@ -29,6 +29,7 @@ namespace Wpf256
         private static ResourceDictionary currentResourceDictionary;
         public bool SetScreenLogin = false;
         public List<Edl256.cmDocLink> ColDocLinks = new List<Edl256.cmDocLink>();
+        private bool btnApp = false;
 
         #region Constructor
         /// <summary>
@@ -119,8 +120,11 @@ namespace Wpf256
         {
             string helpappbutton = System.Configuration.ConfigurationManager.AppSettings["HelpApp"].ToString().ToLower();
             Button btn = (Button)this.Template.FindName("btnHelpApp", this);
-            if (btn != null) btn.Visibility = helpappbutton != "true" ? Visibility.Collapsed : Visibility.Visible;
-            if (btn.Visibility != Visibility.Visible) HelpApp();
+            if (btn != null)
+            {
+                btn.Visibility = helpappbutton != "true" ? Visibility.Collapsed : Visibility.Visible;
+                btnApp = helpappbutton != "true" ? false : true;
+            }
             CreateShortcut();
             int tooltipduration = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["tooltipduration"]);
             ToolTipService.ShowDurationProperty.OverrideMetadata(
@@ -212,6 +216,7 @@ namespace Wpf256
                 ResourceDictionary them = new ResourceDictionary();
                 them.Source = new Uri(@"/Wpf256;component/Themes/ThemeBase.xaml", UriKind.Relative);
                 Application.Current.Resources.MergedDictionaries[1] = them;
+                if (btnApp) HelpApp();
             }
             catch (Exception exCmd)
             {
@@ -449,9 +454,13 @@ namespace Wpf256
             Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
             try
             {
+                bool helpDatExist = false;
                 string LinkID = "AppWPF";
-                ColDocLinks = oBrl.GetDocs(LinkID, bcApplication._UserLog);
-                bool helpDatExist=ColDocLinks.Count > 0?true:false;
+                ColDocLinks = oBrl.GetApps(LinkID, bcApplication._UserLog);
+                if (ColDocLinks.Count > 0)
+                {
+                    if (!String.IsNullOrEmpty(ColDocLinks[0].UrlAddress)) helpDatExist = true;
+                }
                 Button btn = (Button)this.Template.FindName("btnHelpApp", this);
                 if (btn != null)
                 {
@@ -459,14 +468,14 @@ namespace Wpf256
                     {
                         if ((bool)bcApplication._oUserLog.DocAdmin)
                         {
-                            btn.Style = (Style)FindResource("btnHelpDatGrayStyle");
+                            btn.Style = (Style)FindResource("btnHelpAppGrayStyle");
                         }
-                        else btn.Visibility=Visibility.Collapsed;
+                        else btn.Visibility = Visibility.Collapsed;
                     }
                 }
             }
             catch (Exception) { }
-            finally {oBrl=null;}
+            finally { oBrl = null; }
         }
         #endregion
     }

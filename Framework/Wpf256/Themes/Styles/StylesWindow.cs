@@ -321,7 +321,63 @@ namespace Wpf256
         #region btnHelpApp
         private void btnHelpApp_Click(object sender, RoutedEventArgs e)
         {
+            bcMainWindow Win = (Wpf256.bcMainWindow)((FrameworkElement)sender).TemplatedParent;
+            if (Win != null)
+            {
+                foreach (Edl256.cmDocLink item in Win.ColDocLinks)
+                {
+                    if ((bool)bcApplication._oUserLog.DocAdmin || !String.IsNullOrEmpty(item.UrlAddress))
+                    {
+                        WinForm(item);
+                    }
+                }
+            }
+        }
+        #endregion
 
+        #region WinForm
+        private WinBrowser navegador;
+        private void WinForm(Edl256.cmDocLink WebDoc)
+        {
+            if (navegador == null || !navegador.IsLoaded)
+            {
+                navegador = new WinBrowser(null, WebDoc);
+                navegador.Show();
+            }
+            PreviewWeb(navegador, WebDoc);
+        }
+        #endregion
+
+        #region PreviewWeb
+        private void PreviewWeb(WinBrowser win, Edl256.cmDocLink WebDoc)
+        {
+            try
+            {
+                win.TabWeb();
+                foreach (TabControl tc in ControlsHelper.FindLogicalChildren<TabControl>(win))
+                {
+                    int i = 0;
+                    foreach (Wpf256.CustomControls.bcTabWeb ti in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcTabWeb>(tc))
+                    {
+                        i++;
+                        if (i == tc.Items.Count)
+                        {
+                            foreach (cnWebForm rv in ControlsHelper.FindLogicalChildren<cnWebForm>(ti))
+                            {
+                                rv.DataContext = WebDoc;
+                                ti.Header = WebDoc.Header;
+                                ti.WebDoc = WebDoc;
+                                ti.Focusable = true;
+                                ti.Focus();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                CustomControls.TaskDialog.ShowException("WEB " + WebDoc.Header, exCmd);
+            }
         }
         #endregion
     }

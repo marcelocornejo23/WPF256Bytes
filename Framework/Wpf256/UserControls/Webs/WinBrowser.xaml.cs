@@ -34,7 +34,7 @@ namespace Wpf256
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
             SizeChanged += OnSizeChanged;
-            
+
         }
 
         #region OnLoaded
@@ -59,7 +59,7 @@ namespace Wpf256
         {
             try
             {
-                if (!ClosecnForm)
+                if (!ClosecnForm && cnForm != null)
                 {
                     cnForm.HelpDatVisible = false;
                     cnForm.HelpInfVisible = false;
