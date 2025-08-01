@@ -26,7 +26,7 @@ CREATE TABLE [doc].[DocGroups](
 ) ON [PRIMARY]
 GO
 
-Insert Into [doc].[DocGroups] (Name,UserLevelID,OrdNum,Duplicate) values ('SISTEMA',1,2,0)
+Insert Into [doc].[DocGroups] (Name,UserLevelID,OrdNum,Duplicate) values ('SISTEMA',1,2,1)
 Insert Into [doc].[DocGroups] (Name,UserLevelID,OrdNum,Duplicate) values ('ISO',1,1,1)
 Insert Into [doc].[DocGroups] (Name,UserLevelID,OrdNum,Duplicate) values ('DOCUMENTOS',2,3,1)
 Insert Into [doc].[DocGroups] (Name,UserLevelID,OrdNum,Duplicate) values ('DATOS',2,4,1)
