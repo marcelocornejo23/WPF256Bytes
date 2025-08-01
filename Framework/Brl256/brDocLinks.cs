@@ -9,6 +9,48 @@ namespace Brl256
 {
     public class brDocLinks
     {
+        #region GetApps
+        public List<Edl256.cmDocLink> GetApps(string LinkID, string UserLog)
+        {
+            List<Edl256.cmDocLink> oEntities = new List<Edl256.cmDocLink>();
+            try
+            {
+                Dal256.daDocLinks oDal = new Dal256.daDocLinks();
+                DataTable dt = oDal.GetApps(LinkID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    Edl256.cmDocLink oEntity = new Edl256.cmDocLink();
+                    oEntity.LinkID = dr["LinkID"].ToString().Trim();
+                    oEntity.DataSource = dr["DataSource"].ToString().Trim();
+                    oEntity.DataID = Bdl256.fnHelper.ConvertToInt32(dr["DataID"]);
+                    oEntity.FieldName = dr["FieldName"].ToString().Trim();
+                    oEntity.UrlAddress = dr["UrlAddress"].ToString().Trim();
+                    oEntity.UrlIniLink = dr["UrlAddress"].ToString().Trim();
+                    oEntity.UrlNavigate = dr["UrlAddress"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Header = dr["Header"].ToString().Trim();
+                    oEntity.UserGroupID = Bdl256.fnHelper.ConvertToInt32(dr["UserGroupID"]);
+                    oEntity.UserProfileID = Bdl256.fnHelper.ConvertToInt32(dr["UserProfileID"]);
+                    oEntity.UserLevelID = Bdl256.fnHelper.ConvertToInt32(dr["UserLevelID"]);
+                    oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntity.DocGroupID = Bdl256.fnHelper.ConvertToInt32(dr["DocGroupID"]);
+                    oEntity.DocGroupName = dr["DocGroupName"].ToString().Trim();
+                    oEntity.Duplicate = Bdl256.fnHelper.ConvertToBool(dr["Duplicate"]);
+                    oEntity.DocTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
+                    oEntity.DocTypeName = dr["DocTypeName"].ToString().Trim();
+                    oEntity.UrlNewLink = dr["UrlNewLink"].ToString().Trim();
+                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
         #region GetDocs
         public List<Edl256.cmDocLink> GetDocs(string LinkID, string UserLog)
         {

@@ -321,11 +321,7 @@ namespace Wpf256
         #region btnHelpApp
         private void btnHelpApp_Click(object sender, RoutedEventArgs e)
         {
-            try
-            {
-                MessageBox.Show("HELLO EVERYONE");
-            }
-            catch (Exception) { }
+
         }
         #endregion
     }

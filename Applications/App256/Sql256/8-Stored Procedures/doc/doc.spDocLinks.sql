@@ -227,3 +227,50 @@ Begin
 	End Catch
 End	
 GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[doc].[uspGetAppLinks]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [doc].[uspGetAppLinks]
+GO
+Create Procedure [doc].[uspGetAppLinks]
+(
+	@LinkID varchar(100),
+	@UserLog varchar(20)
+)
+--Exec [doc].[uspGetAppLinks] 'AppWPF','MC' 
+As
+Begin
+	Begin Try
+		Select a.DocGroupID,DocGroupName=a.Name,a.Duplicate,
+			b.DocTypeID,DocTypeName=b.Name,
+			LinkID=@LinkID,
+			DataSource=isnull(c.DataSource,''),
+			DataID=isnull(c.DataID,0),
+			FieldName=isnull(c.FieldName,''),
+			Name=isnull(c.Name,''),
+			Header=case when isnull(c.Header,'')='' 
+				then b.Name else c.Header end,
+			UserGroupID=isnull(c.UserGroupID,0),
+			UserProfileID=0,
+			UserLevelID=0,
+			OrdNum=0,
+			UrlAddress=isnull(c.UrlAddress,''),
+			ExpDate=c.ExpDate,
+			UrlNewLink=d.UrlAddress
+			From [doc].[DocGroups] a
+			Left Outer Join [doc].[DocTypes] b On a.DocGroupID=b.DocGroupID
+				and b.Active=1
+			Left Outer Join [doc].[DocLinks] c On a.DocGroupID=b.DocGroupID
+				and b.DocTypeID=c.DocTypeID 
+				and @LinkID=c.LinkID
+				and c.LinkID<>'' and c.DataID=0
+			Left Outer Join [doc].[DocLinks] d On d.DocTypeID=1 and d.LinkID=''
+			Where a.DocGroupID=1 and b.DocTypeID=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

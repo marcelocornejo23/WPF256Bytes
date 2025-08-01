@@ -28,6 +28,7 @@ namespace Wpf256
         //public static DispatcherTimer _Timer = new DispatcherTimer();
         private static ResourceDictionary currentResourceDictionary;
         public bool SetScreenLogin = false;
+        public List<Edl256.cmDocLink> ColDocLinks = new List<Edl256.cmDocLink>();
 
         #region Constructor
         /// <summary>
@@ -119,6 +120,7 @@ namespace Wpf256
             string helpappbutton = System.Configuration.ConfigurationManager.AppSettings["HelpApp"].ToString().ToLower();
             Button btn = (Button)this.Template.FindName("btnHelpApp", this);
             if (btn != null) btn.Visibility = helpappbutton != "true" ? Visibility.Collapsed : Visibility.Visible;
+            if (btn.Visibility != Visibility.Visible) HelpApp();
             CreateShortcut();
             int tooltipduration = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["tooltipduration"]);
             ToolTipService.ShowDurationProperty.OverrideMetadata(
@@ -438,6 +440,33 @@ namespace Wpf256
                 (String.IsNullOrEmpty(bcApplication._UserLog) ? "" : " Usuario: " + bcApplication._UserLog);
             if (bcApplication.AppTesting)
                 Title += " (M O D O  D E  P R U E B A)";
+        }
+        #endregion
+
+        #region HelpApp
+        public void HelpApp()
+        {
+            Brl256.brDocLinks oBrl = new Brl256.brDocLinks();
+            try
+            {
+                string LinkID = "AppWPF";
+                ColDocLinks = oBrl.GetDocs(LinkID, bcApplication._UserLog);
+                bool helpDatExist=ColDocLinks.Count > 0?true:false;
+                Button btn = (Button)this.Template.FindName("btnHelpApp", this);
+                if (btn != null)
+                {
+                    if (!helpDatExist)
+                    {
+                        if ((bool)bcApplication._oUserLog.DocAdmin)
+                        {
+                            btn.Style = (Style)FindResource("btnHelpDatGrayStyle");
+                        }
+                        else btn.Visibility=Visibility.Collapsed;
+                    }
+                }
+            }
+            catch (Exception) { }
+            finally {oBrl=null;}
         }
         #endregion
     }
