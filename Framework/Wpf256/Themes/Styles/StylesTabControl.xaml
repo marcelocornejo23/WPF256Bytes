@@ -200,7 +200,7 @@
                                 HorizontalAlignment="Right"
                                 Background="Transparent"
                                 BorderThickness="0"
-                                Foreground="Black"
+                                Foreground="{DynamicResource SelectedForegroundBrush}"
                                 Cursor="Hand"
                                 ToolTip="Cerrar">
                                 <Button.Template>

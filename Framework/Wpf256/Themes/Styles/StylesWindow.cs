@@ -241,6 +241,12 @@ namespace Wpf256
                 if (btn != null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnClo", window);
                 if (btn != null) btn.Visibility = window.Title == "Combinaciones de Teclas" ? Visibility.Visible : Visibility.Collapsed;
+                string helpappbutton = System.Configuration.ConfigurationManager.AppSettings["HelpApp"].ToString().ToLower();
+                btn = (Button)window.Template.FindName("btnHelpApp", window);
+                if (btn != null)
+                {
+                    btn.Visibility = Visibility.Collapsed;
+                }
             }
             // Update constraints.
             UpdateWindowConstraints(window);
