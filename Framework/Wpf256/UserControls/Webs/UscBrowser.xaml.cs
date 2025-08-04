@@ -45,7 +45,7 @@ namespace Wpf256
             {
                 if (item is CustomControls.bcTabClosed tab)
                 {
-                    tab.RemoveWeb();
+                    tab.RemoveChildControls();
                 }
             }
         }

@@ -175,14 +175,25 @@ namespace Wpf256
                                     {
                                         if (mdiChild.FormID == ParentFormID)
                                         {
-                                            foreach (ucReps rep in ControlsHelper.FindVisualChildren<ucReps>(mdiChild))
+                                            if (Report)
                                             {
-                                                if (Orientation == "VERTICAL")
-                                                    rep._ReportFormVerticalVisible = false;
-                                                else
-                                                    rep._ReportFormHorizontalVisible = false;
-                                                if (!rep._ReportFormVerticalVisible & !rep._ReportFormHorizontalVisible)
+                                                foreach (ucReps rep in ControlsHelper.FindVisualChildren<ucReps>(mdiChild))
                                                 {
+                                                    if (Orientation == "VERTICAL")
+                                                        rep._ReportFormVerticalVisible = false;
+                                                    else
+                                                        rep._ReportFormHorizontalVisible = false;
+                                                    if (!rep._ReportFormVerticalVisible & !rep._ReportFormHorizontalVisible)
+                                                    {
+                                                        FlagClose = true;
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                foreach (cnDocs rep in ControlsHelper.FindVisualChildren<cnDocs>(mdiChild))
+                                                {
+                                                    rep.WinMdiOpen = false;
                                                     FlagClose = true;
                                                 }
                                             }

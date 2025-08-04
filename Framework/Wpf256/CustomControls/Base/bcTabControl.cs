@@ -125,7 +125,7 @@ namespace Wpf256.CustomControls
                     closeButton.Click += (s, args) =>
                     {
                         var tabControl = this.Parent as TabControl;
-                        RemoveWeb();
+                        RemoveChildControls();
                         tabControl?.Items.Remove(this);
                     };
                 }
@@ -134,23 +134,7 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
-        #region RemoveWeb
-        public void RemoveWeb()
-        {
-            foreach (cnWebForm cn in Wpf256.ControlsHelper.FindLogicalChildren<cnWebForm>(this))
-            {
-                if (cn.WebView != null)
-                {
-                    if (cn.WebView.CoreWebView2 != null)
-                    {
-                        cn.WebView.CoreWebView2.Navigate("about:blank");
-                        cn.WebView.CoreWebView2.Stop();
-                    }
-                    cn.WebView.Dispose();
-                }
-            }
-        }
-        #endregion
+        public virtual void RemoveChildControls() { }
     }
     #endregion
 
@@ -189,6 +173,23 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region RemoveChildControls
+        public override void RemoveChildControls()
+        {
+            foreach (cnWebForm cn in Wpf256.ControlsHelper.FindLogicalChildren<cnWebForm>(this))
+            {
+                if (cn.WebView != null)
+                {
+                    if (cn.WebView.CoreWebView2 != null)
+                    {
+                        cn.WebView.CoreWebView2.Navigate("about:blank");
+                        cn.WebView.CoreWebView2.Stop();
+                    }
+                    cn.WebView.Dispose();
+                }
+            }
+        }
+        #endregion
         public virtual void AddTab(Edl256.cmDocLink objDat) { }
     }
     #endregion
@@ -230,10 +231,12 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region AddTab
         public override void AddTab(Edl256.cmDocLink objDat)
         {
             Web.AddTab(objDat);
         }
+        #endregion
     }
     #endregion
 
@@ -241,10 +244,13 @@ namespace Wpf256.CustomControls
     public class bcTabWebUsc : bcTabWeb
     {
         public UscBrowser Web;
+
+        #region AddTab
         public override void AddTab(Edl256.cmDocLink objDat)
         {
             Web.AddTab(objDat);
         }
+        #endregion
     }
     #endregion
 }

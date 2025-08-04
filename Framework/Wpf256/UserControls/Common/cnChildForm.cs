@@ -266,7 +266,7 @@ namespace Wpf256
                         {
                             if (tab.WebDoc.DocGroupID == _DocDataID & this.DataID != tab.WebDoc.DataID)
                             {
-                                tab.RemoveWeb();
+                                tab.RemoveChildControls();
                                 tc.Items.RemoveAt(i);
                             }
                         }
