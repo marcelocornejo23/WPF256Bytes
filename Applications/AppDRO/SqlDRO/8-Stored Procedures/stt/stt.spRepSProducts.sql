@@ -26,7 +26,7 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
 	@ProvinceID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -62,6 +62,7 @@ Begin
 				and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 				and (@DrugID=0 or @DrugID=y.DrugID)
 				and (@PTypeID=0 or @PTypeID=y.PTypeID)
+				and (@HTypeID=0 or @HTypeID=y.HTypeID)
 				and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 			Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 				c.Name,d.Name,f.Name,g.Name,
@@ -83,7 +84,7 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsMen]
 	@ProvinceID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -140,6 +141,7 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
@@ -164,7 +166,7 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsWek]
 	@ProvinceID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -213,6 +215,7 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
@@ -236,7 +239,7 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsWed]
 	@ProvinceID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -287,6 +290,7 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
@@ -310,7 +314,7 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsDay]
 	@ProvinceID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -385,6 +389,7 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,

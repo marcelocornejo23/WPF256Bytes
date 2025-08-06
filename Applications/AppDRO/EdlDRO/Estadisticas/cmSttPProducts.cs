@@ -18,6 +18,7 @@ namespace EdlDRO.Estadisticas
         private int _laboratoryid;
         private int _drugid;
         private int _ptypeid;
+        private int _htypeid;
         private int _groupprodid;
         #endregion
 
@@ -102,6 +103,16 @@ namespace EdlDRO.Estadisticas
                 IsParamsChanged = true;
             }
         }
+        public int HTypeID
+        {
+            get { return _htypeid; }
+            set
+            {
+                _htypeid = value;
+                RaisePropertyChanged("HTypeID");
+                IsParamsChanged = true;
+            }
+        }
         public int GroupProdID
         {
             get { return _groupprodid; }
@@ -137,6 +148,7 @@ namespace EdlDRO.Estadisticas
         public string LaboratoryName { get; set; }
         public string DrugName { get; set; }
         public string PTypeName { get; set; }
+        public string HTypeName { get; set; }
     }
     #endregion
 
@@ -155,6 +167,7 @@ namespace EdlDRO.Estadisticas
         public string LaboratoryName { get; set; }
         public string DrugName { get; set; }
         public string PTypeName { get; set; }
+        public string HTypeName { get; set; }
     }
     #endregion
 
@@ -173,6 +186,7 @@ namespace EdlDRO.Estadisticas
         public string LaboratoryName { get; set; }
         public string DrugName { get; set; }
         public string PTypeName { get; set; }
+        public string HTypeName { get; set; }
     }
     #endregion
 
@@ -191,6 +205,8 @@ namespace EdlDRO.Estadisticas
         public string LaboratoryName { get; set; }
         public string DrugName { get; set; }
         public string PTypeName { get; set; }
+
+        public string HTypeName { get; set; }
     }
     #endregion
 
@@ -209,6 +225,7 @@ namespace EdlDRO.Estadisticas
         public string LaboratoryName { get; set; }
         public string DrugName { get; set; }
         public string PTypeName { get; set; }
+        public string HTypeName { get; set; }
     }
     #endregion
 }

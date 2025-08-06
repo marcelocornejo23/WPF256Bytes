@@ -53,7 +53,7 @@ namespace DalDRO.Estadisticas
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
-            int PTypeID, int GroupProdID,
+            int PTypeID, int HTypeID, int GroupProdID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -93,6 +93,7 @@ namespace DalDRO.Estadisticas
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.Int).Value = PTypeID;
+                oCmd.Parameters.Add("@HTypeID", SqlDbType.Int).Value = HTypeID;
                 oCmd.Parameters.Add("@GroupProdID", SqlDbType.Int).Value = GroupProdID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;

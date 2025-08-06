@@ -24,6 +24,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
@@ -67,7 +68,11 @@
             Key="Tipo de Producto:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboProductGroups Grid.Row="11" x:Name="GroupProdID" 
+        <dro:ccCboProdSaleTypes Grid.Column="11" x:Name="HTypeID" 
+            Key="Comercializacion:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
+            Style="{DynamicResource RbvComboBoxStyle}"/>        
+        <dro:ccCboProductGroups Grid.Row="12" x:Name="GroupProdID" 
             Key="Grupo de Producto:" valBinding="true" valWidth="250"
             Style="{DynamicResource genEntityGroupsStyle}"/>
     </Grid>

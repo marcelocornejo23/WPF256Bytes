@@ -34,9 +34,9 @@ namespace AppDRO
             SubRepTypes.Add(new Edl256.edReportType { Name = "UNIDADES" });
             SubRepTypes.Add(new Edl256.edReportType { Name = "VENTAS", UserLevelID = 1 });
             SubRepTypes.Add(new Edl256.edReportType { Name = "RENTABILIDAD", UserLevelID = 1 });
-            ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
+            ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,TIPO DE COMERCIALIZACION,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
             ReportOrdSub = "VALOR,ALFABETICAMENTE";
-            ReportGroups = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
+            ReportGroups = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,TIPO DE COMERCIALIZACION,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
             InitializeComponent();
         }
 
@@ -56,7 +56,7 @@ namespace AppDRO
                             obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupCustID, obj.CustTypeID, obj.ProvinceID,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
-                            obj.PTypeID, obj.GroupProdID,
+                            obj.PTypeID, obj.HTypeID, obj.GroupProdID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                     }
                     List<EdlERP.Estadisticas.rpSttSum> oCol0 = new List<EdlERP.Estadisticas.rpSttSum>();
@@ -107,6 +107,16 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.ProductID, x.ProductName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                            EntityName = y.First().ProductName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -116,7 +126,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -126,7 +136,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -136,7 +146,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -146,7 +156,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -192,6 +202,15 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.LaboratoryName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityName = y.First().LaboratoryName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.LaboratoryName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -200,7 +219,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.LaboratoryName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -209,7 +228,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.LaboratoryName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -218,7 +237,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.LaboratoryName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -227,7 +246,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.LaboratoryName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -272,6 +291,15 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.DrugName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityName = y.First().DrugName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.DrugName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -280,7 +308,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.DrugName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -289,7 +317,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.DrugName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -298,7 +326,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.DrugName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -307,7 +335,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.DrugName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -352,6 +380,15 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.PTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityName = y.First().PTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.PTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -360,7 +397,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.PTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -369,7 +406,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.PTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -378,7 +415,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.PTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -387,7 +424,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.PTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -400,6 +437,95 @@ namespace AppDRO
                             break;
                         #endregion
                         case 4:
+                            #region TIPOS DE COMERCIALIZACION
+                            switch (obj.Orders)
+                            {
+                                case 0:
+                                case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = "",
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 1:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().LaboratoryName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 2:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().DrugName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 3:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().PTypeName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().CustomerName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 6:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().InvTypeName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 7:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().SPersonName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 8:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().CustTypeName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 9:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.HTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().ProvinceName,
+                                            EntityName = y.First().HTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                            }
+                            break;
+                        #endregion
+                        case 5:
                             #region CLIENTES
                             switch (obj.Orders)
                             {
@@ -444,6 +570,16 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.CustomerID, x.CustomerName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityID = Edl256.Helper.StrZero(y.First().CustomerID, 5),
+                                            EntityName = y.First().CustomerName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerID, x.CustomerName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -453,7 +589,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.CustomerID, x.CustomerName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -463,7 +599,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.CustomerID, x.CustomerName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -473,7 +609,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.CustomerID, x.CustomerName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -483,7 +619,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.CustomerID, x.CustomerName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -496,7 +632,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 5:
+                        case 6:
                             #region TIPOS DE VENTAS
                             switch (obj.Orders)
                             {
@@ -537,7 +673,16 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.InvTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityName = y.First().InvTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
                                 case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -546,7 +691,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.InvTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -555,7 +700,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.InvTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -564,7 +709,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.InvTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -576,7 +721,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 6:
+                        case 7:
                             #region VENDEDORES
                             switch (obj.Orders)
                             {
@@ -617,6 +762,15 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.SPersonName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityName = y.First().SPersonName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.SPersonName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -625,7 +779,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -634,7 +788,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.SPersonName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -643,7 +797,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.SPersonName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -652,7 +806,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.SPersonName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -664,7 +818,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 7:
+                        case 8:
                             #region TIPOS DE CLIENTES
                             switch (obj.Orders)
                             {
@@ -705,7 +859,16 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
-                                case 7:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.CustTypeName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityName = y.First().CustTypeName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -714,7 +877,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.CustTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -723,7 +886,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.CustTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -732,7 +895,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 8:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.CustTypeName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -744,7 +907,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 8:
+                        case 9:
                             #region PROVINCIAS
                             switch (obj.Orders)
                             {
@@ -785,7 +948,16 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
-                                case 8:
+                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.ProvinceName })
+                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                        {
+                                            ParentName = y.First().HTypeName,
+                                            EntityName = y.First().ProvinceName,
+                                            TOT = y.Sum(z => z.TOT)
+                                        }).ToList();
+                                    break;
+                                case 5:
+                                case 9:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -794,7 +966,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 5:
+                                case 6:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.ProvinceName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -803,7 +975,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 6:
+                                case 7:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.ProvinceName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -812,7 +984,7 @@ namespace AppDRO
                                             TOT = y.Sum(z => z.TOT)
                                         }).ToList();
                                     break;
-                                case 7:
+                                case 8:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.ProvinceName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
@@ -849,7 +1021,7 @@ namespace AppDRO
                             obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupCustID, obj.CustTypeID, obj.ProvinceID,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
-                            obj.PTypeID, obj.GroupProdID,
+                            obj.PTypeID, obj.HTypeID, obj.GroupProdID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                     }
                     List<EdlERP.Estadisticas.rpSttMen> oCol1 = new List<EdlERP.Estadisticas.rpSttMen>();
@@ -1588,7 +1760,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 4:
+                        case 5:
                             #region CLIENTES
                             switch (obj.Orders)
                             {
@@ -1793,7 +1965,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 5:
+                        case 6:
                             #region TIPOS DE VENTAS
                             switch (obj.Orders)
                             {
@@ -1969,7 +2141,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 6:
+                        case 7:
                             #region VENDEDORES
                             switch (obj.Orders)
                             {
@@ -2146,7 +2318,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 7:
+                        case 8:
                             #region TIPOS DE CLIENTES
                             switch (obj.Orders)
                             {
@@ -2323,7 +2495,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 8:
+                        case 9:
                             #region PROVINCIAS
                             switch (obj.Orders)
                             {
@@ -2528,7 +2700,7 @@ namespace AppDRO
                             obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupCustID, obj.CustTypeID, obj.ProvinceID,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
-                            obj.PTypeID, obj.GroupProdID,
+                            obj.PTypeID, obj.HTypeID, obj.GroupProdID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                     }
                     List<EdlERP.Estadisticas.rpSttWek> oCol2 = new List<EdlERP.Estadisticas.rpSttWek>();
@@ -3069,7 +3241,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 4:
+                        case 5:
                             #region CLIENTES
                             switch (obj.Orders)
                             {
@@ -3220,7 +3392,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 5:
+                        case 6:
                             #region TIPOS DE VENTAS
                             switch (obj.Orders)
                             {
@@ -3348,7 +3520,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 6:
+                        case 7:
                             #region VENDEDORES
                             switch (obj.Orders)
                             {
@@ -3476,7 +3648,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 7:
+                        case 8:
                             #region TIPOS DE CLIENTES
                             switch (obj.Orders)
                             {
@@ -3604,7 +3776,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 8:
+                        case 9:
                             #region PROVINCIAS
                             switch (obj.Orders)
                             {
@@ -3758,7 +3930,7 @@ namespace AppDRO
                             obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupCustID, obj.CustTypeID, obj.ProvinceID,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
-                            obj.PTypeID, obj.GroupProdID,
+                            obj.PTypeID, obj.HTypeID, obj.GroupProdID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                     }
                     List<EdlERP.Estadisticas.rpSttWed> oCol3 = new List<EdlERP.Estadisticas.rpSttWed>();
@@ -4365,7 +4537,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 4:
+                        case 5:
                             #region CLIENTES
                             switch (obj.Orders)
                             {
@@ -4534,7 +4706,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 5:
+                        case 6:
                             #region TIPOS DE VENTAS
                             switch (obj.Orders)
                             {
@@ -4678,7 +4850,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 6:
+                        case 7:
                             #region VENDEDORES
                             switch (obj.Orders)
                             {
@@ -4822,7 +4994,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 7:
+                        case 8:
                             #region TIPOS DE CLIENTES
                             switch (obj.Orders)
                             {
@@ -4966,7 +5138,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 8:
+                        case 9:
                             #region PROVINCIAS
                             switch (obj.Orders)
                             {
@@ -5136,7 +5308,7 @@ namespace AppDRO
                             obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupCustID, obj.CustTypeID, obj.ProvinceID,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
-                            obj.PTypeID, obj.GroupProdID,
+                            obj.PTypeID, obj.HTypeID, obj.GroupProdID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                     }
                     List<EdlERP.Estadisticas.rpSttDay> oCol4 = new List<EdlERP.Estadisticas.rpSttDay>();
@@ -6535,7 +6707,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 4:
+                        case 5:
                             #region CLIENTES
                             switch (obj.Orders)
                             {
@@ -6920,7 +7092,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 5:
+                        case 6:
                             #region TIPOS DE VENTAS
                             switch (obj.Orders)
                             {
@@ -7256,7 +7428,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 6:
+                        case 7:
                             #region VENDEDORES
                             switch (obj.Orders)
                             {
@@ -7592,7 +7764,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 7:
+                        case 8:
                             #region TIPOS DE CLIENTES
                             switch (obj.Orders)
                             {
@@ -7928,7 +8100,7 @@ namespace AppDRO
                             }
                             break;
                         #endregion
-                        case 8:
+                        case 9:
                             #region PROVINCIAS
                             switch (obj.Orders)
                             {

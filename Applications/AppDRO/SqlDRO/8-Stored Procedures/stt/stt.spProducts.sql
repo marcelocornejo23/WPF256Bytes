@@ -113,36 +113,55 @@ IF EXISTS(SELECT 1 from sys.views where name='vProdClips' and type='v')
 	DROP VIEW [sal].[vProdClips]
 GO
 
-Create Or Alter View [sal].[vProdClips]
+--Create Or Alter View [sal].[vProdClips]
+--As
+--	Select a.ProductID,a.Name,a.LaboratoryID,a.DrugID,a.PTypeID,
+--		LaboratoryName=isnull(b.name,''),
+--		DrugName=isnull(c.name,''),
+--		PTypeName=isnull(d.name,'')
+--		From [stt].[ProdClips] a
+--		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+--		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+--		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+--	--Union
+--	--Select a.ProductID,Name=rtrim(a.Name)+' '+rtrim(a.Detail),a.LaboratoryID,a.DrugID,a.PTypeID,
+--	--	LaboratoryName=isnull(b.name,''),
+--	--	DrugName=isnull(c.name,''),
+--	--	PTypeName=isnull(d.name,'')
+--	--	From [pro].[Products] a
+--	--	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+--	--	Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+--	--	Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+--GO
+--Create Or Alter View [sal].[vProdClips]
+--As
+--	Select a.ProductID,a.Name,a.LaboratoryID,a.DrugID,a.PTypeID,
+--		LaboratoryName=isnull(b.name,''),
+--		DrugName=isnull(c.name,''),
+--		PTypeName=isnull(d.name,'')
+--		From [stt].[ProdClips] a
+--		Left Outer Join [stt].[LabClips] b On a.LaboratoryID=b.LaboratoryID
+--		Left Outer Join [stt].[DrugClips] c On a.DrugID=c.DrugID
+--		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+--GO
+
+Create or Alter View [sal].[vProdClips]
 As
 	Select a.ProductID,a.Name,a.LaboratoryID,a.DrugID,a.PTypeID,
+		HTypeID=isnull(y.HTypeID,99),
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
-		PTypeName=isnull(d.name,'')
-		From [stt].[ProdClips] a
-		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
-		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
-	--Union
-	--Select a.ProductID,Name=rtrim(a.Name)+' '+rtrim(a.Detail),a.LaboratoryID,a.DrugID,a.PTypeID,
-	--	LaboratoryName=isnull(b.name,''),
-	--	DrugName=isnull(c.name,''),
-	--	PTypeName=isnull(d.name,'')
-	--	From [pro].[Products] a
-	--	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-	--	Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
-	--	Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
-GO
-Create Or Alter View [sal].[vProdClips]
-As
-	Select a.ProductID,a.Name,a.LaboratoryID,a.DrugID,a.PTypeID,
-		LaboratoryName=isnull(b.name,''),
-		DrugName=isnull(c.name,''),
-		PTypeName=isnull(d.name,'')
+		PTypeName=isnull(d.name,''),
+		SaleTypeName=isnull(z.name,'')
 		From [stt].[ProdClips] a
 		Left Outer Join [stt].[LabClips] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [stt].[DrugClips] c On a.DrugID=c.DrugID
 		Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+		Left Outer Join [pro].[ProductsErpHos] x On a.ProductID=x.ProdCliID
+		Left Outer Join [pro].[Products] y On y.ProductID=case when 
+			a.ProductID>70000 and x.ProductID is null then 0 
+			else isnull(x.ProductID,a.ProductID) end
+		Left Outer Join [pro].[SaleTypes] z On z.HTypeID=isnull(y.HTypeID,99)
 GO
 
 

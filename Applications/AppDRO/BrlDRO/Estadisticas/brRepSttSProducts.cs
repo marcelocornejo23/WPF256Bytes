@@ -45,7 +45,7 @@ namespace BrlDRO.Estadisticas
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
-            int PTypeID, int GroupProdID,
+            int PTypeID, int HTypeID, int GroupProdID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Estadisticas.rpSProductsSum> oCollection = new List<EdlDRO.Estadisticas.rpSProductsSum>();
@@ -56,7 +56,7 @@ namespace BrlDRO.Estadisticas
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID, 
                     ProductID, LaboratoryID, DrugID,
-                    PTypeID, GroupProdID,
+                    PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -92,7 +92,7 @@ namespace BrlDRO.Estadisticas
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
-            int PTypeID, int GroupProdID,
+            int PTypeID, int HTypeID, int GroupProdID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Estadisticas.rpSProductsMen> oCollection = new List<EdlDRO.Estadisticas.rpSProductsMen>();
@@ -103,7 +103,7 @@ namespace BrlDRO.Estadisticas
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
-                    PTypeID, GroupProdID,
+                    PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -151,7 +151,7 @@ namespace BrlDRO.Estadisticas
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
-            int PTypeID, int GroupProdID,
+            int PTypeID, int HTypeID, int GroupProdID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Estadisticas.rpSProductsWek> oCollection = new List<EdlDRO.Estadisticas.rpSProductsWek>();
@@ -162,7 +162,7 @@ namespace BrlDRO.Estadisticas
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
-                    PTypeID, GroupProdID,
+                    PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -204,7 +204,7 @@ namespace BrlDRO.Estadisticas
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
-            int PTypeID, int GroupProdID,
+            int PTypeID, int HTypeID, int GroupProdID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Estadisticas.rpSProductsWed> oCollection = new List<EdlDRO.Estadisticas.rpSProductsWed>();
@@ -215,7 +215,7 @@ namespace BrlDRO.Estadisticas
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
-                    PTypeID, GroupProdID,
+                    PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -259,7 +259,7 @@ namespace BrlDRO.Estadisticas
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
-            int PTypeID, int GroupProdID,
+            int PTypeID, int HTypeID, int GroupProdID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlDRO.Estadisticas.rpSProductsDay> oCollection = new List<EdlDRO.Estadisticas.rpSProductsDay>();
@@ -270,7 +270,7 @@ namespace BrlDRO.Estadisticas
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
-                    PTypeID, GroupProdID,
+                    PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
