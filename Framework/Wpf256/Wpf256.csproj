@@ -156,6 +156,9 @@
     <Compile Include="CustomControls\Common\ccLblSpinner.cs" />
     <Compile Include="CustomControls\Common\ccLblTextBlock.cs" />
     <Compile Include="CustomControls\Common\ccLblTextBox.cs" />
+    <Compile Include="CustomControls\Common\ucDateRangeSelector.xaml.cs">
+      <DependentUpon>ucDateRangeSelector.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CustomControls\Specialized\MenuSide\TouchMenu.xaml.cs">
       <DependentUpon>TouchMenu.xaml</DependentUpon>
     </Compile>
@@ -466,6 +469,10 @@
     <Page Include="CustomControls\Common\StylesLblListBox.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomControls\Common\ucDateRangeSelector.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="CustomControls\Generic\StylesERPsal.xaml">
       <Generator>MSBuild:Compile</Generator>

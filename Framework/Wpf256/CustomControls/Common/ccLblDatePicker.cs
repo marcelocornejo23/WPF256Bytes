@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Controls.Primitives;
 
 namespace Wpf256.CustomControls
 {
@@ -47,7 +48,13 @@ namespace Wpf256.CustomControls
         #region ctrlMouseRightButtonDown
         private void ctrlMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            int a = 1;
+            Popup pop = this.Template.FindName("pop", this) as Popup;
+            if (pop != null)
+            {
+                pop.StaysOpen = true;
+                pop.IsOpen = true;
+                pop.Focus();
+            }
         }
         #endregion
 

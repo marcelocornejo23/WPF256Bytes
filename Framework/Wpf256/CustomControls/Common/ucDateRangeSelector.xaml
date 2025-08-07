@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="Wpf256.CustomControls.ucDateRangeSelector"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:cc="clr-namespace:Wpf256.CustomControls"
+    mc:Ignorable="d" 
+    d:DesignHeight="450" d:DesignWidth="800">
+    <Border BorderBrush="Black" BorderThickness="1" Background="White">
+        <StackPanel Orientation="Horizontal" Margin="10">
+            <StackPanel>
+                <cc:ccLblTextBox x:Name="DateIni" 
+                    Key="Desde:" lblWidth="35" 
+                    txtMask="00/00/00"
+                    valWidth="55" valBinding="True" 
+                    txtStringFormatDisabled="dd/MM/yy"
+                    txtStringFormatEnabled="dd/MM/yy"
+                    cntMargin="0,0,0,0"
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+                <Calendar x:Name="IniCalendar" 
+                    SelectedDatesChanged="IniCalendar_SelectedDateChanged"/>
+            </StackPanel>
+            <StackPanel Margin="20,0,0,0">
+                <cc:ccLblTextBox x:Name="DateEnd" 
+                    Key="Hasta:" lblWidth="35"
+                    txtMask="00/00/00"
+                    valWidth="55" valBinding="True" 
+                    txtStringFormatDisabled="dd/MM/yy"
+                    txtStringFormatEnabled="dd/MM/yy"
+                    cntMargin="85,0,0,0"
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+                <Calendar x:Name="EndCalendar" 
+                    SelectedDatesChanged="EndCalendar_SelectedDateChanged"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -27,6 +27,9 @@
                             UpdateSourceTrigger=PropertyChanged}" HorizontalContentAlignment="Center"
                             Style="{DynamicResource TextBoxBaseStyle}" 
                             VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                        <Popup x:Name="pop" PlacementTarget="{Binding ElementName=dtp}" StaysOpen="False">
+                            <cc:ucDateRangeSelector/>
+                        </Popup>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsEnabled" Value="False">
