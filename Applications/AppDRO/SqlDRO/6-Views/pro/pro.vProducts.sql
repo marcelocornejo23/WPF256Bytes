@@ -26,6 +26,7 @@ As
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
 		PTypeName=isnull(f.name,''),
+		HTypeName=isnull(l.name,''),
 		DosageName=isnull(d.name,''),
 		DosageUnit=case when isnull(d.unitname,'')='' then isnull(d.name,'') else d.unitname end,
 		DosageComp=case when isnull(d.DosageComp,'')='' then 
@@ -55,6 +56,7 @@ As
 		Left Outer Join [alf].[UnitTypes] i On a.UTypeID=i.UTypeID
 		Left Outer Join [alf].[TherapeuticClass] j On a.TClassID=j.TClassID
 		Left Outer Join [alf].[AdministrationMethods] k On a.AMethID=k.AMethID
+		Left Outer Join [pro].[SaleTypes] l On l.HTypeID=a.HTypeID
 		Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 		Left Outer Join [pro].[ProductsErpHos] z On a.ProductID=z.ProductID
 			and a.ProdCliID=z.ProdCliID

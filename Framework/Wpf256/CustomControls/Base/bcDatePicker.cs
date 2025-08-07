@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Microsoft.Windows.Controls;
+using System.Speech.Synthesis;
 
 namespace Wpf256.CustomControls
 {
@@ -225,6 +226,7 @@ namespace Wpf256.CustomControls
             SelectedDateChanged += OnSelectDateChanged;
             CalendarOpened += OnCalendarOpened;
             MouseDoubleClick += OnMouseDoubleClick;
+            
         }
 
         #region OnMouseDoubleClick
@@ -248,8 +250,9 @@ namespace Wpf256.CustomControls
                 SelectedDate = DateTime.Now;
             else
             {
-                if (SelectedDate == null)
-                    SelectedDate = new DateTime(2001, 01, 01);
+                if (SelectedDate == null ||
+                ((DateTime)SelectedDate).ToString("dd/MM/yy") == "01/01/01")
+                    SelectedDate = DateTime.Now;
             }
         }
         #endregion

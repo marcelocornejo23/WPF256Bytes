@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace EdlERP.Deudores
 {
     #region enInvoice
-    public class enInvoice: Edl256.enDocs
+    public class enInvoice : Edl256.enDocs
     {
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
@@ -35,7 +35,7 @@ namespace EdlERP.Deudores
             DocTyp = "FV";
         }
 
-        public int IvaTaxID=1;   // Iva Debito Fiscal
+        public int IvaTaxID = 1;   // Iva Debito Fiscal
         public bool FDiscount;
         public bool Autorizado;
 
@@ -133,7 +133,7 @@ namespace EdlERP.Deudores
             {
                 _factipoid = value;
                 RaisePropertyChanged("FacTipoID");
-                if (!String.IsNullOrEmpty(_factipoid) && _factipoid.Length==6)
+                if (!String.IsNullOrEmpty(_factipoid) && _factipoid.Length == 6)
                 {
                     _factypeid = Edl256.Helper.ConvertToInt32(_factipoid.Substring(0, 3));
                     _facitemid = Edl256.Helper.ConvertToInt32(_factipoid.Substring(3, 3));
@@ -175,7 +175,7 @@ namespace EdlERP.Deudores
             get
             {
                 string RetVal = "";
-                if(!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
+                if (!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
                 {
                     RetVal = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(DocNum, 8);
                 }
@@ -212,14 +212,17 @@ namespace EdlERP.Deudores
             set
             {
                 _docdate = value;
-                if (_docdate != null)
-                {
-                    _duedate = _docdate.AddDays(_daysdue);
-                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysdue : _daysfin);
-                }
                 RaisePropertyChanged("DocDate");
-                RaisePropertyChanged("DueDate");
-                RaisePropertyChanged("FinDate");
+                if (InEdition != null && (bool)InEdition)
+                {
+                    if (_docdate != null)
+                    {
+                        _duedate = _docdate.AddDays(_daysdue);
+                        _findate = _docdate.AddDays(_daysfin == 0 ? _daysdue : _daysfin);
+                    }
+                    RaisePropertyChanged("DueDate");
+                    RaisePropertyChanged("FinDate");
+                }
             }
         }
         public DateTime DueDate
@@ -416,7 +419,7 @@ namespace EdlERP.Deudores
         {
             get
             {
-                decimal retval = _amount - (_amountgrav + _amountngra +_amountiva + _amountpiva + _amountpibr + _amountpmun + _amountiint + _amountotri);
+                decimal retval = _amount - (_amountgrav + _amountngra + _amountiva + _amountpiva + _amountpibr + _amountpmun + _amountiint + _amountotri);
                 return retval;
             }
         }
@@ -591,8 +594,8 @@ namespace EdlERP.Deudores
         private decimal _perpaid;
         private bool? _asocfce;
         private int _asocdocid;
-        private string _asocdoc="";
-        private string _asocdoclet="";
+        private string _asocdoc = "";
+        private string _asocdoclet = "";
         private int _asocdocpto;
         private int _asocdocnum;
         private int _asoccbtetipo;
@@ -672,7 +675,7 @@ namespace EdlERP.Deudores
         private int _custtypeid;
         private int _provinceid;
         private string _doc;
-        private string _stdid="";
+        private string _stdid = "";
         #endregion
 
         #region Properties

@@ -152,7 +152,7 @@ As
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
 		PTypeName=isnull(d.name,''),
-		SaleTypeName=isnull(z.name,'')
+		HTypeName=isnull(z.name,'')
 		From [stt].[ProdClips] a
 		Left Outer Join [stt].[LabClips] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [stt].[DrugClips] c On a.DrugID=c.DrugID
@@ -165,7 +165,7 @@ As
 GO
 
 
-
+Select * From [stt].[ProdClips]
 Delete From [stt].[ProdClips]
 Insert Into [stt].[ProdClips]
 	(ProductID,Name,LaboratoryID,DrugID,PTypeID)

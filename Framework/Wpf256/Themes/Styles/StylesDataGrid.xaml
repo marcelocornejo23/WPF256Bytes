@@ -122,6 +122,12 @@
         </Setter>
     </Style>
 
+    <Style x:Key="DataGridDetBasStyle" TargetType="{x:Type DataGrid}"
+        BasedOn="{StaticResource DataGridStyle}">
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="RowStyle" Value="{StaticResource DataGridRowBaseStyle}"/>
+    </Style>
+
     <Style x:Key="DataGridDetailStyle" TargetType="{x:Type DataGrid}"
         BasedOn="{StaticResource DataGridStyle}">
         <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>

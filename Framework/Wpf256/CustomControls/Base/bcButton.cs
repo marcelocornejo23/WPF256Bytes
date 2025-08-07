@@ -27,6 +27,13 @@ namespace Wpf256.CustomControls
             get { return (bool)base.GetValue(IsSelectedViewProperty); }
             set { SetValue(IsSelectedViewProperty, value); }
         }
+        public static DependencyProperty UserLevelIDProperty =
+            DependencyProperty.Register("UserLevelID", typeof(int), typeof(ccBtnView));
+        public int UserLevelID
+        {
+            get { return (int)base.GetValue(UserLevelIDProperty); }
+            set { SetValue(UserLevelIDProperty, value); }
+        }
         #endregion
     }
 

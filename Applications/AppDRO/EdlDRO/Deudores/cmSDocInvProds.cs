@@ -110,6 +110,7 @@ namespace EdlDRO.Deudores
             {
                 _averagecost = value; RaisePropertyChanged("AverageCost");
                 RaisePropertyChanged("Rent");
+                RaisePropertyChanged("PerRent");
             }
         }
         public bool DiscFinc
@@ -126,6 +127,7 @@ namespace EdlDRO.Deudores
                 RaisePropertyChanged("UnitPrice");
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("Rent");
+                RaisePropertyChanged("PerRent");
             }
         }
         public decimal Disc1
@@ -137,6 +139,7 @@ namespace EdlDRO.Deudores
                 RaisePropertyChanged("Disc1");
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("Rent");
+                RaisePropertyChanged("PerRent");
             }
         }
         public decimal Disc2
@@ -148,6 +151,7 @@ namespace EdlDRO.Deudores
                 RaisePropertyChanged("Disc2");
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("Rent");
+                RaisePropertyChanged("PerRent");
             }
         }
         public int DecPrice
@@ -159,6 +163,7 @@ namespace EdlDRO.Deudores
                 RaisePropertyChanged("DecPrice");
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("Rent");
+                RaisePropertyChanged("PerRent");
             }
         }
         public decimal Price
@@ -190,6 +195,35 @@ namespace EdlDRO.Deudores
             get
             {
                 decimal RetVal = Math.Round(UnitPrice * Quantity, 2);
+                return RetVal;
+            }
+        }
+        public decimal TotalAverageCost
+        {
+            get
+            {
+                decimal RetVal = Math.Round(AverageCost * Quantity, 2);
+                return RetVal;
+            }
+        }
+
+        public decimal PerRent
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (AverageCost > 0)
+                {
+                    RetVal= Math.Round(100 * Rent / AverageCost, 2);
+                }
+                return RetVal;
+            }
+        }
+        public decimal TotalRent
+        {
+            get
+            {
+                decimal RetVal = Math.Round(Rent * Quantity, 2);
                 return RetVal;
             }
         }
@@ -275,13 +309,39 @@ namespace EdlDRO.Deudores
         {
             RaisePropertyChanged("SumQuantity");
             RaisePropertyChanged("SumTotal");
+            RaisePropertyChanged("SumTotalAverageCost");
+            RaisePropertyChanged("SumTotalRent");
+            RaisePropertyChanged("SumTotalPerRent");
         }
         #endregion
 
         #region SubTotales
+        public decimal SumTotalAverageCost
+        {
+            get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => x.TotalAverageCost).Sum(); }
+        }
+        public decimal SumTotalRent
+        {
+            get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => x.TotalRent).Sum(); }
+        }
         public int SumQuantity
         {
             get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => x.Quantity).Sum(); }
+        }
+        public decimal SumTotalPerRent
+        {
+            get
+            {
+                decimal RetVal = 0;
+                AmountAverageCost = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => Math.Round(x.AverageCost * x.Quantity, 2)).Sum();
+                AmountRent = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProdDesc)).Select(x => Math.Round(x.Rent * x.Quantity, 2)).Sum();
+                RetVal = 0;
+                if (AmountAverageCost > 0)
+                {
+                    RetVal = Math.Round(100 * AmountRent / AmountAverageCost, 2);
+                }
+                return RetVal;
+            }
         }
         public decimal SumTotal
         {

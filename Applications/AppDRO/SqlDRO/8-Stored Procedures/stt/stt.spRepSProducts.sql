@@ -15,7 +15,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [stt].[uspRepSInvProdsDay]
 GO
 
---Exec [stt].[uspRepSInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,0,'20191001','20191031','mc'
+--Exec [stt].[uspRepSInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,0,0,'20191001','20191031','mc'
 --GO
 
 Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
@@ -39,6 +39,7 @@ Begin
 			SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
 			z.ProductID,ProductName=isnull(y.Name,''),PTypeName=isnull(y.PTypeName,''),
 			LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
+			HTypeName=isnull(y.HTypeName,''),
 			Amount=case when @STypes=0 then sum(z.TUnits) 
 				when @STypes=1 then sum(z.TPrice)
 				when @STypes=2 then sum(z.TRent) end
@@ -52,6 +53,7 @@ Begin
 			Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and a.StdID Not In ('A','C')
+				and z.DocID is not null
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
@@ -66,7 +68,7 @@ Begin
 				and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 			Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 				c.Name,d.Name,f.Name,g.Name,
-				z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName
+				z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -94,7 +96,7 @@ Begin
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
-			YeaNum,
+			HTypeName,YeaNum,
 			ENE=case when [01] is null then 0 else [01] end,
 			FEB=case when [02] is null then 0 else [02] end,
 			MAR=case when [03] is null then 0 else [03] end,
@@ -116,6 +118,7 @@ Begin
 				PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),
 				DrugName=isnull(y.DrugName,''),
+				HTypeName=isnull(y.HTypeName,''),
 				YeaNum=datepart(year,a.DocDate),
 				MesNum=datepart(month,a.DocDate),
 				Amount=case when @STypes=0 then sum(z.TUnits) 
@@ -130,6 +133,7 @@ Begin
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+					and z.DocID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -145,7 +149,7 @@ Begin
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
-					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT
@@ -176,7 +180,7 @@ Begin
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
-			YeaNum,MesNum,
+			HTypeName,YeaNum,MesNum,
 			S01=case when [01] is null then 0 else [01] end,
 			S02=case when [02] is null then 0 else [02] end,
 			S03=case when [03] is null then 0 else [03] end,
@@ -189,6 +193,7 @@ Begin
 				SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
 				ProductID=z.ProductID,ProductName=isnull(y.Name,''),PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
+				HTypeName=isnull(y.HTypeName,''),
 				YeaNum=datepart(year,a.DocDate),
 				MesNum=datepart(month,a.DocDate),
 				SemNum=dbo.ufnGetWeekMonth(a.DocDate),
@@ -204,6 +209,7 @@ Begin
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+					and z.DocID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -219,7 +225,7 @@ Begin
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
-					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For SemNum
 					In ([01],[02],[03],[04],[05])) as PT
 	End Try
@@ -249,7 +255,7 @@ Begin
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
-			YeaNum,MesNum,SemNum,
+			HTypeName,YeaNum,MesNum,SemNum,
 			LUN=case when [LUN] is null then 0 else [LUN] end,
 			MAR=case when [MAR] is null then 0 else [MAR] end,
 			MIE=case when [MIE] is null then 0 else [MIE] end,
@@ -263,6 +269,7 @@ Begin
 				SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
 				ProductID=z.ProductID,ProductName=isnull(y.Name,''),PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
+				HTypeName=isnull(y.HTypeName,''),
 				YeaNum=datepart(year,a.DocDate),
 				MesNum=datepart(month,a.DocDate),
 				SemNum=dbo.ufnGetWeekMonth(a.DocDate),
@@ -279,6 +286,7 @@ Begin
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+					and z.DocID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -294,7 +302,7 @@ Begin
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
-					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For DayNom
 					In ([LUN],[MAR],[MIE],[JUE],[VIE],[SAB])) as PT
 	End Try
@@ -324,7 +332,7 @@ Begin
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
-			YeaNum,MesNum,
+			HTypeName,YeaNum,MesNum,
 			D01=case when [01] is null then 0 else [01] end,
 			D02=case when [02] is null then 0 else [02] end,
 			D03=case when [03] is null then 0 else [03] end,
@@ -363,6 +371,7 @@ Begin
 				SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
 				ProductID=z.ProductID,ProductName=isnull(y.Name,''),PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
+				HTypeName=isnull(y.HTypeName,''),
 				YeaNum=datepart(year,a.DocDate),
 				MesNum=datepart(month,a.DocDate),
 				DayNum=Right('00'+Convert(varchar(2),datepart(day,a.DocDate)),2),
@@ -378,6 +387,7 @@ Begin
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+					and z.DocID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -393,7 +403,7 @@ Begin
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
-					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For DayNum
 					In ([01],[02],[03],[04],[05],[06],[07],[08],[09],[10],
 						[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],

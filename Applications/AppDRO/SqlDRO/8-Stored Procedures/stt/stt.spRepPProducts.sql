@@ -15,7 +15,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [stt].[uspRepPInvProdsDay]
 GO
 
---Exec [stt].[uspRepPInvProdsSum] 0,0,0,0,0,0,0,0,0,0,'20240101','20241231','MC'
+--Exec [stt].[uspRepPInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,'20240101','20241231','MC'
 --GO
 
 Create Or Alter Procedure [stt].[uspRepPInvProdsSum]
@@ -25,7 +25,7 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsSum]
 	@GroupSuppID int,@SuppTypeID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -35,7 +35,7 @@ Begin
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,''),
-			InvTypeName=isnull(g.Name,''),
+			InvTypeName=isnull(g.Name,''),HTypeName=isnull(y.HTypeName,''),
 			z.ProductID,ProductName=isnull(y.ProdDesc,''),PTypeName=isnull(y.PTypeName,''),
 			LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
 			Amount=sum(z.QtyIng)
@@ -57,10 +57,11 @@ Begin
 				and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 				and (@DrugID=0 or @DrugID=y.DrugID)
 				and (@PTypeID=0 or @PTypeID=y.PTypeID)
+				and (@HTypeID=0 or @HTypeID=y.HTypeID)
 				and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 			Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 				c.Name,d.Name,g.Name,
-				z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName
+				z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -77,7 +78,7 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsMen]
 	@GroupSuppID int,@SuppTypeID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -85,7 +86,7 @@ As
 Begin
 	Begin Try
 		Select SupplierID,SupplierName,CityName,ProvCode,
-			ProvinceName,SuppTypeName,InvTypeName,
+			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
 			YeaNum,
 			ENE=case when [01] is null then 0 else [01] end,
@@ -104,7 +105,7 @@ Begin
 			Select a.SupplierID,SupplierName=isnull(b.Name,''),
 				CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 				ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,''),
-				InvTypeName=isnull(g.Name,''),
+				InvTypeName=isnull(g.Name,''),HTypeName=isnull(y.HTypeName,''),
 				ProductID=z.ProductID,ProductName=isnull(y.ProdDesc,''),
 				PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),
@@ -129,10 +130,11 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
-					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT
@@ -152,7 +154,7 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsWek]
 	@GroupSuppID int,@SuppTypeID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -160,7 +162,7 @@ As
 Begin
 	Begin Try
 		Select SupplierID,SupplierName,CityName,ProvCode,
-			ProvinceName,SuppTypeName,InvTypeName,
+			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
 			YeaNum,MesNum,
 			S01=case when [01] is null then 0 else [01] end,
@@ -172,7 +174,7 @@ Begin
 			Select a.SupplierID,SupplierName=isnull(b.Name,''),
 				CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 				ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,''),
-				InvTypeName=isnull(g.Name,''),
+				InvTypeName=isnull(g.Name,''),HTypeName=isnull(y.HTypeName,''),
 				ProductID=z.ProductID,ProductName=isnull(y.ProdDesc,''),PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
 				YeaNum=datepart(year,a.DocDate),
@@ -196,10 +198,11 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
-					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For SemNum
 					In ([01],[02],[03],[04],[05])) as PT
 	End Try
@@ -218,7 +221,7 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsWed]
 	@GroupSuppID int,@SuppTypeID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -226,7 +229,7 @@ As
 Begin
 	Begin Try
 		Select SupplierID,SupplierName,CityName,ProvCode,
-			ProvinceName,SuppTypeName,InvTypeName,
+			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
 			YeaNum,MesNum,SemNum,
 			LUN=case when [LUN] is null then 0 else [LUN] end,
@@ -239,7 +242,7 @@ Begin
 			Select a.SupplierID,SupplierName=isnull(b.Name,''),
 				CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 				ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,''),
-				InvTypeName=isnull(g.Name,''),
+				InvTypeName=isnull(g.Name,''),HTypeName=isnull(y.HTypeName,''),
 				ProductID=z.ProductID,ProductName=isnull(y.ProdDesc,''),PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
 				YeaNum=datepart(year,a.DocDate),
@@ -264,10 +267,11 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
-					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For DayNom
 					In ([LUN],[MAR],[MIE],[JUE],[VIE],[SAB])) as PT
 	End Try
@@ -286,7 +290,7 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsDay]
 	@GroupSuppID int,@SuppTypeID int,
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
-	@GroupProdID int,
+	@HTypeID int,@GroupProdID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -294,7 +298,7 @@ As
 Begin
 	Begin Try
 		Select SupplierID,SupplierName,CityName,ProvCode,
-			ProvinceName,SuppTypeName,InvTypeName,
+			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
 			YeaNum,MesNum,
 			D01=case when [01] is null then 0 else [01] end,
@@ -332,7 +336,7 @@ Begin
 			Select a.SupplierID,SupplierName=isnull(b.Name,''),
 				CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 				ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,''),
-				InvTypeName=isnull(g.Name,''),
+				InvTypeName=isnull(g.Name,''),HTypeName=isnull(y.HTypeName,''),
 				ProductID=z.ProductID,ProductName=isnull(y.ProdDesc,''),PTypeName=isnull(y.PTypeName,''),
 				LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
 				YeaNum=datepart(year,a.DocDate),
@@ -356,10 +360,11 @@ Begin
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
+					and (@HTypeID=0 or @HTypeID=y.HTypeID)
 					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
-					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName
+					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(Amount) For DayNum
 					In ([01],[02],[03],[04],[05],[06],[07],[08],[09],[10],
 						[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],

@@ -3,7 +3,7 @@
     xmlns:cc="clr-namespace:Wpf256.CustomControls">
 
     <cc:StringDateConverter x:Key="StringDateConverter"/>
-    
+
     <Style x:Key="LbvDatePickerStyle" TargetType="{x:Type cc:ccLblDatePicker}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Template">
@@ -41,7 +41,6 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        
     </Style>
 
     <Style x:Key="LbhDatePickerStyle" TargetType="{x:Type cc:ccLblDatePicker}">

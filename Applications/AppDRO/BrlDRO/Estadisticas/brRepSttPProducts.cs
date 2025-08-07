@@ -44,6 +44,7 @@ namespace BrlDRO.Estadisticas
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
+                    oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.TOT = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oCollection.Add(oEntity);
                 }
@@ -90,6 +91,7 @@ namespace BrlDRO.Estadisticas
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
+                    oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.YeaNum = Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
                     oEntity.ENE = Bdl256.fnHelper.ConvertToDecimal(dr["ENE"]);
                     oEntity.FEB = Bdl256.fnHelper.ConvertToDecimal(dr["FEB"]);
@@ -148,6 +150,7 @@ namespace BrlDRO.Estadisticas
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
+                    oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.YeaNum = Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
                     oEntity.MesNum = Bdl256.fnHelper.ConvertToInt32(dr["MesNum"]);
                     oEntity.S01 = Bdl256.fnHelper.ConvertToDecimal(dr["S01"]);
@@ -200,6 +203,7 @@ namespace BrlDRO.Estadisticas
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
+                    oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.YeaNum= Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
                     oEntity.MesNum = Bdl256.fnHelper.ConvertToInt32(dr["MesNum"]);
                     oEntity.SemNum = Bdl256.fnHelper.ConvertToInt32(dr["SemNum"]);
@@ -254,6 +258,7 @@ namespace BrlDRO.Estadisticas
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
+                    oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.YeaNum = Bdl256.fnHelper.ConvertToInt32(dr["YeaNum"]);
                     oEntity.MesNum = Bdl256.fnHelper.ConvertToInt32(dr["MesNum"]);
                     oEntity.D01 = Bdl256.fnHelper.ConvertToDecimal(dr["D01"]);

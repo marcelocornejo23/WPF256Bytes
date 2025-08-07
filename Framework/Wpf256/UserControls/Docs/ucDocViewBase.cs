@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using Wpf256.CustomControls;
 
 namespace Wpf256
 {
@@ -66,6 +67,7 @@ namespace Wpf256
                     SetStk(Action, stkView, stk.Name);
                 }
             }
+            SetPermission();
         }
 
         private void SetStk(Forms.Action Action, string stkView, string stkName)
@@ -82,6 +84,34 @@ namespace Wpf256
                     {
                         btn.Visibility = Action == Forms.Action.Query ? Visibility.Visible : Visibility.Hidden;
                         btn.IsSelectedView = btn.Name == btnSelected ? true : false;
+                    }
+                }
+            }
+        }
+
+        private void SetPermission()
+        {
+            foreach (CustomControls.ccBtnView btn in ControlsHelper.FindLogicalChildren<CustomControls.ccBtnView>(this))
+            {
+                if (btn.UserLevelID != 0)
+                {
+                    Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
+                    if (cnChild != null)
+                    {
+                        if (cnChild.UserLevelID > btn.UserLevelID)
+                        {
+                            btn.Visibility = Visibility.Collapsed;
+                            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
+                            if (ucParent != null)
+                            {
+                                string stkName = btn.Name.Replace("btn", "stk");
+                                StackPanel stk = (StackPanel)ucParent.FindName(stkName);
+                                if (stk != null)
+                                {
+                                    stk.Visibility = Visibility.Collapsed;
+                                }
+                            }
+                        }
                     }
                 }
             }

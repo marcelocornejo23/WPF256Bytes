@@ -39,7 +39,8 @@ namespace AppDRO
             _oBrl = new BrlDRO.Ventas.brDocsInvProds();
             InitializeComponent();
             objDoc = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
-            dtgParent.ItemsSource = objDoc.Detail;
+            dtgDViewV.ItemsSource = objDoc.Detail;
+            dtgDViewR.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters
@@ -138,29 +139,6 @@ namespace AppDRO
                 if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
-                }
-            }
-        }
-        #endregion
-
-        #region dtgParent_DataGridCellValue
-        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
-        {
-            //EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            if (_IvaTasas.Count > 0)
-            {
-                //objDoc.IvaTaxID = par.IvaTaxIDSal;
-                //objDoc.Taxes = _Taxes;
-                for (int i = 0; i < objDoc.Detail.Count; i++)
-                {
-                    if (_IvaTasaID != 0)
-                    {
-                        if (objDoc.Detail[i].IvaTasaID == 0)
-                            objDoc.Detail[i].IvaTasaID = _IvaTasaID;
-                        objDoc.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.Tasa).First();  //.Single();
-                        objDoc.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).First();  //.Single();
-                        objDoc.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.Name).First();  //.Single();
-                    }
                 }
             }
         }
@@ -353,17 +331,17 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgParent_SelectionChanged
-        private void dtgParent_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        #region dtgDViewV_SelectionChanged
+        private void dtgDViewV_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             string Remito = "";
-            if (dtgParent.SelectedIndex > -1)
+            if (dtgDViewV.SelectedIndex > -1)
             {
-                if (objDoc.Detail.Count>0 && objDoc.Detail[dtgParent.SelectedIndex].RemNum != 0)
+                if (objDoc.Detail.Count>0 && objDoc.Detail[dtgDViewV.SelectedIndex].RemNum != 0)
                 {
-                    Remito = Wpf256.BaseHelper.StrZero(objDoc.Detail[dtgParent.SelectedIndex].RemPto, 2) + "-" +
-                        Wpf256.BaseHelper.StrZero(objDoc.Detail[dtgParent.SelectedIndex].RemNum, 8) + " " +
-                        objDoc.Detail[dtgParent.SelectedIndex].RemDate.ToShortDateString();
+                    Remito = Wpf256.BaseHelper.StrZero(objDoc.Detail[dtgDViewV.SelectedIndex].RemPto, 2) + "-" +
+                        Wpf256.BaseHelper.StrZero(objDoc.Detail[dtgDViewV.SelectedIndex].RemNum, 8) + " " +
+                        objDoc.Detail[dtgDViewV.SelectedIndex].RemDate.ToShortDateString();
                 }
             }
             objDoc.Remito = Remito;

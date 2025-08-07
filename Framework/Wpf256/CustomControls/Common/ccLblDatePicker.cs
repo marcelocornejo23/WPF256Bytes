@@ -29,7 +29,7 @@ namespace Wpf256.CustomControls
         int _valWidth = 75;
         #endregion
 
-        #region OnApplyTemplate
+        #region ctrlGotFocus
         protected void ctrlGotFocus(object sender, RoutedEventArgs e)
         {
             bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
@@ -42,10 +42,20 @@ namespace Wpf256.CustomControls
                 }
             }
         }
+        #endregion
 
+        #region ctrlMouseRightButtonDown
+        private void ctrlMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            int a = 1;
+        }
+        #endregion
+
+        #region OnApplyTemplate
         public override void OnApplyTemplate()
         {
             GotFocus += ctrlGotFocus;
+            MouseRightButtonDown += ctrlMouseRightButtonDown;
             base.OnApplyTemplate();
             bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
             if (val != null)

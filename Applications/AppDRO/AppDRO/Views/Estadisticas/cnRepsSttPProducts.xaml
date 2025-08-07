@@ -61,7 +61,7 @@
             Key="Tipo de Producto:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboProdSaleTypes Grid.Column="11" x:Name="HTypeID" 
+        <dro:ccCboProdSaleTypes Grid.Row="11" x:Name="HTypeID" 
             Key="Comercializacion:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
             Style="{DynamicResource RbvComboBoxStyle}"/>
