@@ -9,26 +9,24 @@
     <Border BorderBrush="Black" BorderThickness="1" Background="White">
         <StackPanel Orientation="Horizontal" Margin="10">
             <StackPanel>
-                <cc:ccLblTextBox x:Name="DateIni" 
+                <cc:ccLblDatePicker x:Name="DateIni" 
                     Key="Desde:" lblWidth="35" 
-                    txtMask="00/00/00"
-                    valWidth="55" valBinding="True" 
+                    valWidth="50" valBinding="True" 
                     txtStringFormatDisabled="dd/MM/yy"
                     txtStringFormatEnabled="dd/MM/yy"
                     cntMargin="0,0,0,0"
-                    Style="{DynamicResource LbvTextBoxStyle}"/>
-                <Calendar x:Name="IniCalendar" 
+                    Style="{DynamicResource LbvDatePickerStyle}"/>
+                <Calendar x:Name="IniCalendar"  
                     SelectedDatesChanged="IniCalendar_SelectedDateChanged"/>
             </StackPanel>
             <StackPanel Margin="20,0,0,0">
-                <cc:ccLblTextBox x:Name="DateEnd" 
+                <cc:ccLblDatePicker x:Name="DateEnd" 
                     Key="Hasta:" lblWidth="35"
-                    txtMask="00/00/00"
-                    valWidth="55" valBinding="True" 
+                    valWidth="50" valBinding="True" 
                     txtStringFormatDisabled="dd/MM/yy"
                     txtStringFormatEnabled="dd/MM/yy"
                     cntMargin="85,0,0,0"
-                    Style="{DynamicResource LbvTextBoxStyle}"/>
+                    Style="{DynamicResource LbvDatePickerStyle}"/>
                 <Calendar x:Name="EndCalendar" 
                     SelectedDatesChanged="EndCalendar_SelectedDateChanged"/>
             </StackPanel>

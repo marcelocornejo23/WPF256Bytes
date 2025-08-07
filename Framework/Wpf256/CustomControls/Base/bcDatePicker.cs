@@ -324,4 +324,97 @@ namespace Wpf256.CustomControls
         }
         #endregion
     }
+
+    public class bcDateCalendar : System.Windows.Controls.Calendar
+    {
+        public bool dtpDateNow = false;
+        public bcDateCalendar()
+        {
+            Loaded += OnLoaded;
+            KeyUp += OnKeyUp;
+            SelectedDatesChanged += OnSelectDatesChanged;
+            MouseDoubleClick += OnMouseDoubleClick;
+
+        }
+
+        #region OnMouseDoubleClick
+        private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            //primero se ejecuta el evento global mousedoubleclick donde text=""
+            foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(this))
+            {
+                SelectedDate = new DateTime(2001, 01, 01);
+                txt.Text = ((DateTime)SelectedDate).ToString("dd/MM/yy");
+                break;
+            }
+        }
+        #endregion
+
+        #region OnKeyUp
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(this))
+            {
+                string Value = txt.Text.ToString();
+                if (!Value.Contains("_"))
+                {
+                    try
+                    {
+                        DateTime date = Convert.ToDateTime(Value);
+                        SelectedDate = SelectedDate = date;
+                    }
+                    catch
+                    {
+                        if (txt.SelectionStart == 6)
+                        {
+                            CustomControls.TaskDialog.ShowWarning("LA FECHA INGRESADA ES INVALIDA");
+                            SelectedDate = new DateTime(2001, 01, 01);
+                            txt.Text = ((DateTime)SelectedDate).ToString("dd/MM/yy");
+                        }
+                    }
+                }
+                break;
+            }
+        }
+        #endregion
+
+        #region OnSelectDatesChanged
+        private void OnSelectDatesChanged(object sender, SelectionChangedEventArgs e)
+        {
+            foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(this))
+            {
+                string displayvalue = "";
+                if (SelectedDate != null)
+                {
+                    txt.Text = ((DateTime)SelectedDate).ToString("dd/MM/yy");
+                    displayvalue = txt.Text;
+                }
+                ccLblBase ctr = ControlsHelper.FindParentccLblBase(this);
+                if (ctr != null)
+                {
+                    ctr.DisplayValue = displayvalue;
+                }
+                break;
+            }
+        }
+        #endregion
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(this))
+            {
+                if (SelectedDate == null || ((DateTime)SelectedDate).ToString("dd/MM/yy") == "01/01/01")
+                {
+                    if (dtpDateNow)
+                        SelectedDate = DateTime.Now;
+                    else
+                        SelectedDate = new DateTime(2001, 01, 01);
+                }
+                txt.Text = ((DateTime)SelectedDate).ToString("dd/MM/yy");
+                break;
+            }
+        }
+        #endregion
+    }
 }
