@@ -102,4 +102,79 @@ namespace Wpf256.CustomControls
         }
         #endregion
     }
+
+    public class ccLblDateCalendar : ccLblBase
+    {
+        #region Properties
+        public static DependencyProperty dtpDateNowProperty =
+            DependencyProperty.Register("dtpDateNow", typeof(bool), typeof(ccLblDateCalendar), new PropertyMetadata(false));
+        public bool dtpDateNow
+        {
+            get { return (bool)GetValue(dtpDateNowProperty); }
+            set { SetValue(dtpDateNowProperty, value); }
+        }
+        int _valHeight = 20;
+        int _valWidth = 50;
+        int _calHeight = 60;
+        int _calWidth = 80;
+        #endregion
+
+        #region ctrlGotFocus
+        protected void ctrlGotFocus(object sender, RoutedEventArgs e)
+        {
+            bcDateCalendar val = this.Template.FindName("dtp", this) as bcDateCalendar;
+            if (val != null)
+            {
+                foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(val))
+                {
+                    txt.Focus();
+                    break;
+                }
+            }
+        }
+        #endregion
+
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            GotFocus += ctrlGotFocus;
+            base.OnApplyTemplate();
+            bcDateCalendar val = this.Template.FindName("dtp", this) as bcDateCalendar;
+            if (val != null)
+            {
+                val.dtpDateNow = dtpDateNow;
+                if (valBinding)
+                {
+                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
+                    Binding myBinding = new Binding();
+                    myBinding.Path = new PropertyPath(pathName);
+                    myBinding.Mode = BindingMode.TwoWay;
+                    myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
+                    BindingOperations.SetBinding(val, bcDateCalendar.SelectedDateProperty, myBinding);
+                }
+                val.IsEnabled = cntIsEnabled;
+                val.FontSize = valFontSize;
+                //val.Width = _calWidth;
+                //val.Height = _calHeight;
+            }
+            bcTextBox txt = this.Template.FindName("txt", this) as bcTextBox;
+            if (txt != null)
+            {
+                if (valBinding)
+                {
+                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
+                    Binding myBinding = new Binding();
+                    myBinding.Path = new PropertyPath(pathName);
+                    myBinding.Mode = BindingMode.TwoWay;
+                    myBinding.Converter = new StringDateConverter();
+                    myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
+                    BindingOperations.SetBinding(txt, TextBox.TextProperty, myBinding);
+                }
+                txt.FontSize = valFontSize;
+                txt.Width = _valWidth;
+                txt.Height = _valHeight;
+            }
+        }
+        #endregion
+    }
 }

@@ -226,7 +226,6 @@ namespace Wpf256.CustomControls
             SelectedDateChanged += OnSelectDateChanged;
             CalendarOpened += OnCalendarOpened;
             MouseDoubleClick += OnMouseDoubleClick;
-            
         }
 
         #region OnMouseDoubleClick
