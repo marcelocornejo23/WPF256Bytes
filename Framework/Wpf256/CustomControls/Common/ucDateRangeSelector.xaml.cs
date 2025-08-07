@@ -17,6 +17,8 @@ namespace Wpf256.CustomControls
 {
     public partial class ucDateRangeSelector : UserControl
     {
+        public bcDatePicker dtp;
+        public Edl256.cmDateRange objCal;
         public Edl256.cmDateRange objDat;
         public ucDateRangeSelector()
         {
@@ -30,6 +32,8 @@ namespace Wpf256.CustomControls
             if (IniCalendar.SelectedDate.HasValue)
             {
                 objDat.DateIni = IniCalendar.SelectedDate.Value;
+                objCal.DateIni=objDat.DateIni;
+                dtp.SelectedDate=objDat.DateIni;
             }
         }
 
@@ -38,6 +42,7 @@ namespace Wpf256.CustomControls
             if (EndCalendar.SelectedDate.HasValue)
             {
                 objDat.DateEnd = EndCalendar.SelectedDate.Value;
+                objCal.DateEnd = objDat.DateEnd;
             }
         }
     }

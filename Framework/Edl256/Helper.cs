@@ -1183,6 +1183,23 @@ namespace Edl256
         }
         #endregion
 
+        #region CopyObject
+        public static void CopyObjINot(INotifyPropertyChanged objSource, INotifyPropertyChanged objTarget)
+        {
+            Edl256.cmBaseINot obl = (Edl256.cmBaseINot)objTarget;
+            var propInfo = objSource.GetType().GetProperties();
+            foreach (var item in propInfo)
+            {
+                // tuve que excluir la propiedad item porque si duplico un registro 
+                // me da un error "ambiguos match found"
+                if (item.CanWrite && item.Name != "Item")
+                {
+                    objTarget.GetType().GetProperty(item.Name).SetValue(objTarget, item.GetValue(objSource, null), null);
+                }
+            }
+        }
+        #endregion
+
         #region SetProperty
         public static void SetProperty(INotifyPropertyChanged obj, string PropertyName, string Value)
         {
