@@ -1,4 +1,5 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -30,7 +31,6 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
-
         #region Properties
         public static DependencyProperty dtpDateNowProperty =
             DependencyProperty.Register("dtpDateNow", typeof(bool), typeof(ccLblDatePicker), new PropertyMetadata(false));
@@ -38,6 +38,13 @@ namespace Wpf256.CustomControls
         {
             get { return (bool)GetValue(dtpDateNowProperty); }
             set { SetValue(dtpDateNowProperty, value); }
+        }
+        public static DependencyProperty RangeSelectorProperty =
+            DependencyProperty.Register("RangeSelector", typeof(bool), typeof(ccLblDatePicker), new PropertyMetadata(true));
+        public bool RangeSelector
+        {
+            get { return (bool)GetValue(RangeSelectorProperty); }
+            set { SetValue(RangeSelectorProperty, value); }
         }
         int _valHeight = 20;
         int _valWidth = 75;
@@ -61,31 +68,34 @@ namespace Wpf256.CustomControls
         #region ctrlMouseRightButtonDown
         private void ctrlMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            DateTime DateValue = new DateTime(2001, 01, 01);
-            bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
-            if (val != null && val.Text != null)
+            if (RangeSelector)
             {
-                DateValue = (DateTime)val.SelectedDate;
-            }
-            DateValue = DateValue.Date;
-            Popup pop = this.Template.FindName("pop", this) as Popup;
-            if (pop != null)
-            {
-                pop.StaysOpen = true;
-                pop.IsOpen = true;
-                foreach (ucDateRangeSelector uc in ControlsHelper.FindLogicalChildren<ucDateRangeSelector>(pop))
+                DateTime DateValue = new DateTime(2001, 01, 01);
+                bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
+                if (val != null && val.Text != null)
                 {
-                    objDat.DateIni = DateValue;
-                    if (objDat.DateEnd == null || ((DateTime)objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
-                    {
-                        objDat.DateEnd = objDat.DateIni;
-                    }
-                    uc.dtp = val;
-                    uc.objCal = objDat;
-                    Edl256.InpcHelper.CopyObjINot(objDat, uc.objDat);
-                    break;
+                    DateValue = (DateTime)val.SelectedDate;
                 }
-                pop.Focus();
+                DateValue = DateValue.Date;
+                Popup pop = this.Template.FindName("pop", this) as Popup;
+                if (pop != null)
+                {
+                    pop.StaysOpen = true;
+                    pop.IsOpen = true;
+                    foreach (ucDateRangeSelector uc in ControlsHelper.FindLogicalChildren<ucDateRangeSelector>(pop))
+                    {
+                        objDat.DateIni = DateValue;
+                        if (objDat.DateEnd == null || ((DateTime)objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
+                        {
+                            objDat.DateEnd = objDat.DateIni;
+                        }
+                        uc.dtp = val;
+                        uc.objCal = objDat;
+                        Edl256.InpcHelper.CopyObjINot(objDat, uc.objDat);
+                        break;
+                    }
+                    pop.Focus();
+                }
             }
         }
         #endregion
@@ -97,6 +107,8 @@ namespace Wpf256.CustomControls
             if (txt != null)
             {
                 txt.ValueChanged();
+                DateTime DateIni = (DateTime)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
+                objDat.DateIni = DateIni;
             }
             RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }
@@ -109,6 +121,9 @@ namespace Wpf256.CustomControls
             GotFocus += ctrlGotFocus;
             MouseRightButtonDown += ctrlMouseRightButtonDown;
             base.OnApplyTemplate();
+
+            if (this.Name.ToString().ToLower() == "dateini" || this.Name.ToString().ToLower() == "dateend")
+                RangeSelector = false;
 
             #region bcDatePicker
             bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;

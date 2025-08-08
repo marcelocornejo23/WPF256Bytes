@@ -16,6 +16,7 @@ using System.Reflection;
 using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.ReportAppServer.ClientDoc;
 using CrystalDecisions.Shared;
+using System.Drawing.Drawing2D;
 
 namespace Wpf256
 {
@@ -334,7 +335,7 @@ namespace Wpf256
             int ItemCount = 0;
             try
             {
-                string Condition = Brl256.brHelper.GetCondition(_oEntContext);
+                string Condition = Brl256.brHelper.GetCondition(_oEntContext, true);
                 if (String.IsNullOrWhiteSpace(Condition) & !String.IsNullOrEmpty(cntEmptyCondition))
                 {
                     Condition = cntEmptyCondition;
@@ -342,6 +343,24 @@ namespace Wpf256
                 if (!String.IsNullOrEmpty(cntBaseCondition))
                 {
                     Condition += String.IsNullOrWhiteSpace(Condition) ? cntBaseCondition : " and " + cntBaseCondition;
+                }
+                string ConditionDates = "";
+                foreach (Wpf256.CustomControls.ccLblDatePicker ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblDatePicker>(this))
+                {
+                    if (ctrl.objDat.DateIni != null && ((DateTime)ctrl.objDat.DateIni).ToString("dd/MM/yy") != "01/01/01")
+                    {
+                        if (ctrl.objDat.DateEnd == null || ((DateTime)ctrl.objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
+                        {
+                            ctrl.objDat.DateEnd = ctrl.objDat.DateIni;
+                        }
+                        string ConditionDate = ctrl.Name + ">='" + ctrl.objDat.DateIni.ToString("yyyyMMdd") + "' and " +
+                                    ctrl.Name + "<'" + ctrl.objDat.DateEnd.AddDays(1).ToString("yyyyMMdd") + "'";
+                        ConditionDates += String.IsNullOrWhiteSpace(ConditionDates) ? ConditionDate : " and " + ConditionDate;
+                    }
+                }
+                if (!String.IsNullOrEmpty(ConditionDates))
+                {
+                    Condition += String.IsNullOrWhiteSpace(Condition) ? ConditionDates : " and " + ConditionDates;
                 }
                 if (String.IsNullOrWhiteSpace(Condition))
                     Wpf256.CustomControls.TaskDialog.Show("NO HA INGRESADO NINGUN PARAMETRO DE BUSQUEDA");

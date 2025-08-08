@@ -22,13 +22,13 @@
                     Style="{StaticResource ModernCalendarStyle}"
                         CalendarDayButtonStyle="{StaticResource ModernCalendarDayButtonStyle}"/>
             </StackPanel>
-            <StackPanel Margin="20,0,0,0">
+            <StackPanel Margin="10,0,0,0">
                 <cc:ccLblDatePicker x:Name="DateEnd" 
                     Key="Hasta:" lblWidth="35"
                     valWidth="50" valBinding="True" 
                     txtStringFormatDisabled="dd/MM/yy"
                     txtStringFormatEnabled="dd/MM/yy"
-                    cntMargin="85,0,0,0" cntTabOrder="2"
+                    cntMargin="105,0,0,0" cntTabOrder="2"
                     ValueChanged="DateEnd_ValueChanged"
                     Style="{DynamicResource LbvDatePickerStyle}"/>
                 <Calendar x:Name="EndCalendar" 

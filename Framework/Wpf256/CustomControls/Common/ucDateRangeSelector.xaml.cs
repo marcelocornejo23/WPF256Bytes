@@ -27,6 +27,7 @@ namespace Wpf256.CustomControls
             objDat = (Edl256.cmDateRange)DataContext;
         }
 
+        #region IniCalendar_SelectedDateChanged
         private void IniCalendar_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
         {
             if (IniCalendar.SelectedDate.HasValue)
@@ -36,7 +37,9 @@ namespace Wpf256.CustomControls
                 dtp.SelectedDate=objDat.DateIni;
             }
         }
+        #endregion
 
+        #region EndCalendar_SelectedDateChanged
         private void EndCalendar_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
         {
             if (EndCalendar.SelectedDate.HasValue)
@@ -45,17 +48,22 @@ namespace Wpf256.CustomControls
                 objCal.DateEnd = objDat.DateEnd;
             }
         }
+        #endregion
 
+        #region DateIni_ValueChanged
         private void DateIni_ValueChanged(object sender, RoutedEventArgs e)
         {
             IniCalendar.SelectedDate = objDat.DateIni;
             IniCalendar.DisplayDate = objDat.DateIni;
         }
+        #endregion
 
+        #region DateEnd_ValueChanged
         private void DateEnd_ValueChanged(object sender, RoutedEventArgs e)
         {
             EndCalendar.SelectedDate = objDat.DateEnd;
             EndCalendar.DisplayDate = objDat.DateEnd;
         }
+        #endregion
     }
 }

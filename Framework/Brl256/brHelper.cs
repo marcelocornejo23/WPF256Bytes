@@ -18,7 +18,7 @@ namespace Brl256
     public class brHelper
     {
         #region GetCondition
-        public static string GetCondition(Edl256.cmBaseINPC obj)
+        public static string GetCondition(Edl256.cmBaseINPC obj, bool ExcluseDates=false)
         {
             string Separator = "*!*";
             string Condition = "";
@@ -123,12 +123,15 @@ namespace Brl256
                                 Value = item.Name + "=" + item.GetValue(obj).ToString().Replace(",",".").Trim();
                             break;
                         case "System.DateTime":
-                            if ((DateTime)item.GetValue(obj) > new DateTime(2001, 01, 01))
+                            if (!ExcluseDates)
                             {
-                                DateTime dtini = (DateTime)item.GetValue(obj);
-                                DateTime dtend = dtini.AddDays(1);
-                                Value = item.Name + ">='" + dtini.ToString("yyyyMMdd") + "' and " +
-                                    item.Name + "<'" + dtend.ToString("yyyyMMdd") + "'";
+                                if ((DateTime)item.GetValue(obj) > new DateTime(2001, 01, 01))
+                                {
+                                    DateTime dtini = (DateTime)item.GetValue(obj);
+                                    DateTime dtend = dtini.AddDays(1);
+                                    Value = item.Name + ">='" + dtini.ToString("yyyyMMdd") + "' and " +
+                                        item.Name + "<'" + dtend.ToString("yyyyMMdd") + "'";
+                                }
                             }
                             break;
                     }
