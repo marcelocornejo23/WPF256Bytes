@@ -52,16 +52,11 @@
     <!-- Estilo global para Calendar -->
     <Style x:Key="ModernCalendarStyle" TargetType="Calendar">
         <Setter Property="CalendarDayButtonStyle" Value="{StaticResource ModernCalendarDayButtonStyle}"/>
-        <Setter Property="BorderBrush" Value="Gray"/>
         <Setter Property="BorderThickness" Value="1"/>
-    </Style>
-
-    <!--<Style TargetType="Calendar" x:Key="ModernCalendarStyle">
-        <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Background" Value="White"/>
         <Setter Property="BorderBrush" Value="#DDD"/>
         <Setter Property="Padding" Value="5"/>
-    </Style>-->
+    </Style>
 
     <!-- Estilo global para DatePicker usando el estilo de Calendar -->
     <Style TargetType="cc:bcDatePicker">
