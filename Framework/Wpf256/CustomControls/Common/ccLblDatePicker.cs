@@ -20,6 +20,17 @@ namespace Wpf256.CustomControls
     {
         public Edl256.cmDateRange objDat;
 
+        #region RaiseValueChanged
+        public static readonly RoutedEvent ValueChangedEvent = EventManager.RegisterRoutedEvent("ValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccLblDatePicker));
+        public event RoutedEventHandler ValueChanged
+        {
+            add { AddHandler(ValueChangedEvent, value); }
+            remove { RemoveHandler(ValueChangedEvent, value); }
+        }
+        #endregion
+
+
         #region Properties
         public static DependencyProperty dtpDateNowProperty =
             DependencyProperty.Register("dtpDateNow", typeof(bool), typeof(ccLblDatePicker), new PropertyMetadata(false));
@@ -79,6 +90,18 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region txt_TextChanged
+        private void txt_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            bcTextBox txt = this.Template.FindName("txt", this) as bcTextBox;
+            if (txt != null)
+            {
+                txt.ValueChanged();
+            }
+            RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
+        }
+        #endregion
+
         #region OnApplyTemplate
         public override void OnApplyTemplate()
         {
@@ -86,6 +109,8 @@ namespace Wpf256.CustomControls
             GotFocus += ctrlGotFocus;
             MouseRightButtonDown += ctrlMouseRightButtonDown;
             base.OnApplyTemplate();
+
+            #region bcDatePicker
             bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
             if (val != null)
             {
@@ -104,6 +129,9 @@ namespace Wpf256.CustomControls
                 val.Width = _valWidth;
                 val.Height = _valHeight;
             }
+            #endregion
+
+            #region bcTextBox
             bcTextBox txt = this.Template.FindName("txt", this) as bcTextBox;
             if (txt != null)
             {
@@ -120,7 +148,109 @@ namespace Wpf256.CustomControls
                 txt.FontSize = valFontSize;
                 txt.Width = _valWidth;
                 txt.Height = _valHeight;
+                txt.TextChanged += txt_TextChanged;
             }
+            #endregion
+
+            #region Popup
+            Popup pop = this.Template.FindName("pop", this) as Popup;
+            if (pop != null)
+            {
+                pop.Closed += (s, e) =>
+                {
+                    Application.Current.MainWindow.PreviewMouseDown -= MainWindow_PreviewMouseDown;
+                    Application.Current.MainWindow.PreviewLostKeyboardFocus -= MainWindow_PreviewLostKeyboardFocus;
+                };
+                pop.Opened += (s, e) =>
+                {
+                    //Capturar clicks fuera
+                    Application.Current.MainWindow.PreviewMouseDown += MainWindow_PreviewMouseDown;
+                    //Capturar cambio de foco global
+                    Application.Current.MainWindow.PreviewLostKeyboardFocus += MainWindow_PreviewLostKeyboardFocus;
+                    if (pop.Child is FrameworkElement child)
+                    {
+                        child.IsKeyboardFocusWithinChanged += (sender2, e2) =>
+                        {
+                            bool focoDentro = (bool)e2.NewValue;
+
+                            // Si el foco se fue COMPLETAMENTE fuera del popup y fuera del control que lo abrió
+                            if (!focoDentro &&
+                                !IsDescendantOf(Keyboard.FocusedElement as DependencyObject, pop.PlacementTarget as DependencyObject))
+                            {
+                                pop.IsOpen = false;
+                            }
+                        };
+                    }
+                };
+            }
+            #endregion
+        }
+        #endregion
+
+        #region MainWindow_PreviewMouseDown
+        private void MainWindow_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            Popup pop = this.Template.FindName("pop", this) as Popup;
+            if (pop != null && pop.IsOpen)
+            {
+                var clickedElement = e.OriginalSource as DependencyObject;
+
+                if (IsInPopup(clickedElement, pop) ||
+                    IsDescendantOf(clickedElement, pop.PlacementTarget as DependencyObject))
+                {
+                    return; // Click dentro → no cerrar
+                }
+
+                pop.IsOpen = false;
+            }
+        }
+        #endregion
+
+        #region MainWindow_PreviewLostKeyboardFocus
+        private void MainWindow_PreviewLostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            Popup pop = this.Template.FindName("pop", this) as Popup;
+            if (pop != null && pop.IsOpen)
+            {
+                if (IsInPopup(e.NewFocus as DependencyObject, pop) ||
+                    IsDescendantOf(e.NewFocus as DependencyObject, pop.PlacementTarget as DependencyObject))
+                {
+                    return; // Sigue dentro, no cerramos
+                }
+                pop.IsOpen = false; // Fuera → cerramos
+            }
+        }
+        #endregion
+
+        #region IsInPopup
+        private bool IsInPopup(DependencyObject element, Popup popup)
+        {
+            if (element == null || popup?.Child == null)
+                return false;
+            // Recorre la cadena de padres hasta llegar al hijo directo del popup
+            DependencyObject current = element;
+            while (current != null)
+            {
+                if (current == popup.Child)
+                    return true;
+                current = LogicalTreeHelper.GetParent(current) ?? VisualTreeHelper.GetParent(current);
+            }
+            return false;
+        }
+        #endregion
+
+        #region IsDescendantOf
+        private bool IsDescendantOf(DependencyObject element, DependencyObject ancestor)
+        {
+            if (element == null || ancestor == null) return false;
+            DependencyObject current = element;
+            while (current != null)
+            {
+                if (current == ancestor)
+                    return true;
+                current = LogicalTreeHelper.GetParent(current) ?? VisualTreeHelper.GetParent(current);
+            }
+            return false;
         }
         #endregion
     }

@@ -366,7 +366,8 @@ Begin
 						Disc1 decimal(19,7),Disc2 decimal(9,2)) z
 					Left Outer Join [sal].[PricesListProducts] y On 
 						y.PListID=z.PListID and y.ProductID=z.ProductID
-				Where y.ProductID is null
+					Where y.ProductID is null
+					Group By z.PListID,z.ProductID,z.Disc1,z.Disc2
 			Exec sp_xml_removedocument @iDoc
 			Delete [sal].[PricesListProducts]
 				Where ProductID In 

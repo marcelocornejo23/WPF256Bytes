@@ -45,5 +45,17 @@ namespace Wpf256.CustomControls
                 objCal.DateEnd = objDat.DateEnd;
             }
         }
+
+        private void DateIni_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            IniCalendar.SelectedDate = objDat.DateIni;
+            IniCalendar.DisplayDate = objDat.DateIni;
+        }
+
+        private void DateEnd_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            EndCalendar.SelectedDate = objDat.DateEnd;
+            EndCalendar.DisplayDate = objDat.DateEnd;
+        }
     }
 }

@@ -2,5 +2,6 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256" 
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256" 
              StartupUri="Main.xaml">
 </ui:bcApplication>

@@ -4,6 +4,70 @@
 
     <cc:StringDateConverter x:Key="StringDateConverter"/>
 
+    <Style x:Key="ModernCalendarDayButtonStyle" TargetType="CalendarDayButton">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Foreground" Value="#333"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CalendarDayButton">
+                    <Border x:Name="Root"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="50"
+                        Padding="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- Día actual -->
+                        <Trigger Property="IsToday" Value="True">
+                            <Setter TargetName="Root" Property="BorderThickness" Value="2"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource MouseOverBackgroundBrush}"/>
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource MouseOverForegroundBrush}"/>
+                        </Trigger>
+                        <!-- Día seleccionado -->
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource SelectedBackgroundBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SelectedForegroundBrush}"/>
+                            <Setter TargetName="Root" Property="BorderThickness" Value="0"/>
+                        </Trigger>
+                        <!-- Hover -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#E3F2FD"/>
+                        </Trigger>
+                        <!-- Deshabilitados -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#AAA"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Estilo global para Calendar -->
+    <Style x:Key="ModernCalendarStyle" TargetType="Calendar">
+        <Setter Property="CalendarDayButtonStyle" Value="{StaticResource ModernCalendarDayButtonStyle}"/>
+        <Setter Property="BorderBrush" Value="Gray"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!--<Style TargetType="Calendar" x:Key="ModernCalendarStyle">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#DDD"/>
+        <Setter Property="Padding" Value="5"/>
+    </Style>-->
+
+    <!-- Estilo global para DatePicker usando el estilo de Calendar -->
+    <Style TargetType="cc:bcDatePicker">
+        <Setter Property="CalendarStyle" Value="{StaticResource ModernCalendarStyle}"/>
+    </Style>
+
     <Style x:Key="LbvDatePickerStyle" TargetType="{x:Type cc:ccLblDatePicker}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Template">
@@ -70,4 +134,6 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+
 </ResourceDictionary>

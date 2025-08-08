@@ -1183,7 +1183,7 @@ namespace Edl256
         }
         #endregion
 
-        #region CopyObject
+        #region CopyObjINot
         public static void CopyObjINot(INotifyPropertyChanged objSource, INotifyPropertyChanged objTarget)
         {
             Edl256.cmBaseINot obl = (Edl256.cmBaseINot)objTarget;
