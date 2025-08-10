@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Bdl256
@@ -122,6 +123,8 @@ namespace Bdl256
         #region Methods
         DataTable GetList(string UserLog);
         DataTable GetData(string Condition, string UserLog);
+        DataTable GetData(string Condition, string UserLog, bool Pages, int MaxRowsUI);
+        Task<DataTable> GetDataAsync(string Condition, string UserLog, bool Pages, CancellationToken cancellationToken);
         int ActData(string XmlPath, string XmlEntity, bool? Active, bool? Enabled, string UserLog);
         int ActData(string XmlPath, string XmlEntity, string StdID, string UserLog);
         int DelData(string XmlPath, string XmlEntity, string UserLog);
@@ -274,6 +277,175 @@ namespace Bdl256
             catch (Exception ex)
             {
                 throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region GetDataPages
+        public DataTable GetData(string Condition, string UserLog, bool Pages, int MaxRowsUI)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                using (SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(spGetData, oCon))
+                {
+                    oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Condition", SqlDbType.NVarChar, 500).Value = Condition;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar, 20).Value = UserLog;
+                    SqlParameter pPageNum = oCmd.Parameters.Add("@PageNum", SqlDbType.Int);
+                    SqlParameter pMaxRows = oCmd.Parameters.Add("@MaxRows", SqlDbType.Int);
+                    pMaxRows.Direction = ParameterDirection.Output;
+                    oCon.Open();
+
+                    if (!Pages)
+                    {
+                        pPageNum.Value = 1;
+                        using (SqlDataAdapter da = new SqlDataAdapter(oCmd))
+                        {
+                            da.Fill(dt);
+                        }
+                    }
+                    else
+                    {
+                        bool morePages = true;
+                        int pageNum = 1;
+                        bool schemaCreated = false;
+                        int totalRecords = 0;
+                        int maxRecords = 0;
+
+                        while (morePages)
+                        {
+                            pPageNum.Value = pageNum;
+
+                            using (SqlDataReader reader = oCmd.ExecuteReader())
+                            {
+                                if (!schemaCreated)
+                                {
+                                    for (int i = 0; i < reader.FieldCount; i++)
+                                    {
+                                        dt.Columns.Add(reader.GetName(i), reader.GetFieldType(i));
+                                    }
+                                    schemaCreated = true;
+                                }
+
+                                while (reader.Read())
+                                {
+                                    DataRow row = dt.NewRow();
+                                    for (int i = 0; i < reader.FieldCount; i++)
+                                    {
+                                        row[i] = reader.IsDBNull(i) ? DBNull.Value : reader.GetValue(i);
+                                    }
+                                    dt.Rows.Add(row);
+                                }
+                            }
+
+                            if (pageNum == 1 && dt.Rows.Count > 0)
+                            {
+                                totalRecords = Convert.ToInt32(dt.Rows[0]["TotalRecords"]);
+                                maxRecords = (pMaxRows.Value != DBNull.Value) ? Convert.ToInt32(pMaxRows.Value) : 1000;
+
+                                // Acá verificamos si el total supera el límite
+                                if (MaxRowsUI>0 && totalRecords > MaxRowsUI)
+                                {
+                                    throw new Exception($"LA CONSULTA TRAE DEMASIADOS REGISTROS ({totalRecords}). POR FAVOR REDEFINA SU BUSQUEDA PARA NO SUPERAR LOS {MaxRowsUI} REGISTROS MAXIMOS PERMITIDOS.");
+                                }
+                            }
+
+                            int totalPages = (int)Math.Ceiling((double)totalRecords / maxRecords);
+                            morePages = pageNum < totalPages;
+                            pageNum++;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region GetDataAsync SIN USO
+        public async Task<DataTable> GetDataAsync(string Condition, string UserLog, bool Pages, CancellationToken cancellationToken = default)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                using (SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(spGetData, oCon))
+                {
+                    oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Condition", SqlDbType.NVarChar, 500).Value = Condition;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar, 20).Value = UserLog;
+                    SqlParameter pPageNum = oCmd.Parameters.Add("@PageNum", SqlDbType.Int);
+                    SqlParameter pMaxRows = oCmd.Parameters.Add("@MaxRows", SqlDbType.Int);
+                    pMaxRows.Direction = ParameterDirection.Output;
+                    await oCon.OpenAsync(cancellationToken);
+                    if (!Pages)
+                    {
+                        pPageNum.Value = 1;
+                        using (SqlDataAdapter da = new SqlDataAdapter(oCmd))
+                        {
+                            await Task.Run(() => da.Fill(dt), cancellationToken);
+                        }
+                    }
+                    else
+                    {
+                        bool morePages = true;
+                        int pageNum = 1;
+                        bool schemaCreated = false;
+                        int totalRecords = 0;
+                        int maxRecords = 0;
+                        while (morePages)
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            pPageNum.Value = pageNum;
+                            using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(cancellationToken))
+                            {
+                                if (!schemaCreated)
+                                {
+                                    for (int i = 0; i < reader.FieldCount; i++)
+                                    {
+                                        dt.Columns.Add(reader.GetName(i), reader.GetFieldType(i));
+                                    }
+                                    schemaCreated = true;
+                                }
+                                while (await reader.ReadAsync(cancellationToken))
+                                {
+                                    cancellationToken.ThrowIfCancellationRequested();
+
+                                    DataRow row = dt.NewRow();
+                                    for (int i = 0; i < reader.FieldCount; i++)
+                                    {
+                                        row[i] = await reader.IsDBNullAsync(i, cancellationToken) ? DBNull.Value : reader.GetValue(i);
+                                    }
+                                    dt.Rows.Add(row);
+                                }
+                            }
+                            if (pageNum == 1 && dt.Rows.Count > 0)
+                            {
+                                totalRecords = Convert.ToInt32(dt.Rows[0]["TotalRecords"]);
+                                maxRecords = (pMaxRows.Value != DBNull.Value) ? Convert.ToInt32(pMaxRows.Value) : 1000;
+                            }
+                            int totalPages = (int)Math.Ceiling((double)totalRecords / maxRecords);
+                            morePages = pageNum < totalPages;
+                            pageNum++;
+                        }
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception)
+            {
+                throw;
             }
             return dt;
         }
@@ -909,4 +1081,6 @@ namespace Bdl256
         }
         #endregion
     }
+
+
 }

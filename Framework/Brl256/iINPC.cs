@@ -10,6 +10,8 @@ namespace Brl256
     {
         #region Methods
         int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog);
+        int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID);
+        Task<int> GetDataAsync(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog);
         string AddData(Edl256.cmBaseINPC oEntity, string UserLog);
         int UpdData(Edl256.cmBaseINPC oEntity, string UserLog);
         int ActData(Edl256.cmBaseINPC oEntity, bool? Active, bool? Enabled, string UserLog);
@@ -24,6 +26,14 @@ namespace Brl256
 
         #region GetData
         public virtual int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog) { return 0; }
+        public virtual int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID = 0) { return 0; }
+        #endregion
+
+        #region GetDataAsync SIN USO
+        public virtual async Task<int> GetDataAsync(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            return await Task.FromResult(0);
+        }
         #endregion
 
         #region AddData
@@ -118,7 +128,7 @@ namespace Brl256
     /// Se utilizan en AdjustmentsAcc donde con estos
     /// metodos basicos se puede grabar el comprobante
     /// </summary>
-    public class brDocs: brINPC
+    public class brDocs : brINPC
     {
         #region AddData
         public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)

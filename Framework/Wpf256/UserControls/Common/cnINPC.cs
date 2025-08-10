@@ -347,7 +347,7 @@ namespace Wpf256
                 string ConditionDates = "";
                 foreach (Wpf256.CustomControls.ccLblDatePicker ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblDatePicker>(this))
                 {
-                    if (ctrl.objDat.DateIni != null && ((DateTime)ctrl.objDat.DateIni).ToString("dd/MM/yy") != "01/01/01")
+                    if (ctrl.objDat != null && ctrl.objDat.DateIni != null && ((DateTime)ctrl.objDat.DateIni).ToString("dd/MM/yy") != "01/01/01")
                     {
                         if (ctrl.objDat.DateEnd == null || ((DateTime)ctrl.objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
                         {
@@ -366,7 +366,11 @@ namespace Wpf256
                     Wpf256.CustomControls.TaskDialog.Show("NO HA INGRESADO NINGUN PARAMETRO DE BUSQUEDA");
                 else
                 {
-                    ItemCount = _oBrl.GetData(_oEntCollection, Condition, bcApplication._UserLog);
+                    if (UserLevelID == 1)
+                        ItemCount = _oBrl.GetData(_oEntCollection, Condition, bcApplication._UserLog, UserLevelID);
+                    else
+                        ItemCount = _oBrl.GetData(_oEntCollection, Condition, bcApplication._UserLog);
+
                     if (ItemCount == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN REGISTRO QUE COINCIDA CON LOS PARAMETROS DE BUSQUEDA INGRESADOS");
                     else

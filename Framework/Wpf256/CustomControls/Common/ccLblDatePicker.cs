@@ -109,6 +109,8 @@ namespace Wpf256.CustomControls
                 txt.ValueChanged();
                 DateTime DateIni = (DateTime)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
                 objDat.DateIni = DateIni;
+                if(((DateTime)objDat.DateIni).ToString("dd/MM/yy") == "01/01/01")
+                    objDat.DateEnd = objDat.DateIni;
             }
             RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }
