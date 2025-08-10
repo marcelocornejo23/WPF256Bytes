@@ -111,11 +111,11 @@ namespace BrlDRO
         }
 
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
         {
             try
             {
-                int MaxRowsUI = UserLevelID == 1 ? 0 : 500;
+                int MaxRowsUI = UserLevelID == 1 ? 0 : MaxRecordsUI;
                 DataTable dt = _oDal.GetData(Condition, UserLog, true, MaxRowsUI);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -242,7 +242,7 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetDataAsync
+        #region GetDataAsync SIN USO
         public override async Task<int> GetDataAsync(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
         {
             try

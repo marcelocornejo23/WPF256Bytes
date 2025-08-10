@@ -158,7 +158,7 @@ namespace BrlERP.Acreedores
         }
 
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
         {
             try
             {
@@ -220,7 +220,7 @@ namespace BrlERP.Acreedores
     public class brCrudFacCommercials : Brl256.brINPC
     {
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
         {
             try
             {
@@ -257,7 +257,7 @@ namespace BrlERP.Acreedores
     public class brCrudFacAccounting : Brl256.brINPC
     {
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
         {
             try
             {

@@ -123,7 +123,7 @@ namespace Bdl256
         #region Methods
         DataTable GetList(string UserLog);
         DataTable GetData(string Condition, string UserLog);
-        DataTable GetData(string Condition, string UserLog, bool Pages, int MaxRowsUI);
+        DataTable GetData(string Condition, string UserLog, bool Pages, int MaxRecordsUI);
         Task<DataTable> GetDataAsync(string Condition, string UserLog, bool Pages, CancellationToken cancellationToken);
         int ActData(string XmlPath, string XmlEntity, bool? Active, bool? Enabled, string UserLog);
         int ActData(string XmlPath, string XmlEntity, string StdID, string UserLog);
@@ -283,7 +283,7 @@ namespace Bdl256
         #endregion
 
         #region GetDataPages
-        public DataTable GetData(string Condition, string UserLog, bool Pages, int MaxRowsUI)
+        public DataTable GetData(string Condition, string UserLog, bool Pages, int MaxRecordsUI)
         {
             DataTable dt = new DataTable();
             try
@@ -348,9 +348,9 @@ namespace Bdl256
                                 maxRecords = (pMaxRows.Value != DBNull.Value) ? Convert.ToInt32(pMaxRows.Value) : 1000;
 
                                 // Acá verificamos si el total supera el límite
-                                if (MaxRowsUI>0 && totalRecords > MaxRowsUI)
+                                if (MaxRecordsUI>0 && totalRecords > MaxRecordsUI)
                                 {
-                                    throw new Exception($"LA CONSULTA TRAE DEMASIADOS REGISTROS ({totalRecords}). POR FAVOR REDEFINA SU BUSQUEDA PARA NO SUPERAR LOS {MaxRowsUI} REGISTROS MAXIMOS PERMITIDOS.");
+                                    throw new Exception($"LA CONSULTA TRAE DEMASIADOS REGISTROS ({totalRecords}). POR FAVOR REDEFINA SU BUSQUEDA PARA NO SUPERAR LOS {MaxRecordsUI} REGISTROS MAXIMOS PERMITIDOS.");
                                 }
                             }
 

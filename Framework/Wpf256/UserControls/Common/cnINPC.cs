@@ -366,11 +366,7 @@ namespace Wpf256
                     Wpf256.CustomControls.TaskDialog.Show("NO HA INGRESADO NINGUN PARAMETRO DE BUSQUEDA");
                 else
                 {
-                    if (UserLevelID == 1)
-                        ItemCount = _oBrl.GetData(_oEntCollection, Condition, bcApplication._UserLog, UserLevelID);
-                    else
-                        ItemCount = _oBrl.GetData(_oEntCollection, Condition, bcApplication._UserLog);
-
+                    ItemCount = _oBrl.GetData(_oEntCollection, Condition, bcApplication._UserLog, UserLevelID, cntMaxRowsUI);
                     if (ItemCount == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVO NINGUN REGISTRO QUE COINCIDA CON LOS PARAMETROS DE BUSQUEDA INGRESADOS");
                     else

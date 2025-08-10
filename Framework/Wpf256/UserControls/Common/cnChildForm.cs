@@ -19,6 +19,14 @@ namespace Wpf256
 {
     public class cnChildForm : UserControl
     {
+        public static DependencyProperty cntMaxRecordsUIProperty =
+    DependencyProperty.Register("cntMaxRecordsUI", typeof(int), typeof(cnChildForm), new UIPropertyMetadata(0));
+        public int cntMaxRecordsUI
+        {
+            get { return (int)base.GetValue(cntMaxRecordsUIProperty); }
+            set { SetValue(cntMaxRecordsUIProperty, value); }
+        }
+
         #region Properties
         public List<Edl256.cmDocLink> ColDocLinks = new List<Edl256.cmDocLink>();
         private Edl256.cmDocLink WebDat = new Edl256.cmDocLink();

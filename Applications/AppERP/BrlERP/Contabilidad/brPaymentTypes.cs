@@ -96,7 +96,7 @@ namespace BrlERP
         }
 
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
         {
             try
             {

@@ -9,7 +9,7 @@
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="ProductID"
-             cntQueryOrder="Name"
+             cntQueryOrder="Name" cntMaxRecordsUI="500"
              cntAllowBtnState="True" cntAllowBtnAudit="True"   
              cntToolTipBtnSpecProc01="Fraccionamiento"
              d:DesignHeight="300" d:DesignWidth="300">
