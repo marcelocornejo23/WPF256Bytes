@@ -34,7 +34,7 @@ namespace Wpf256
         {
             DataContext = _oEntContext;
             dtgParent.ItemsSource = _oEntCollection;
-            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.FormAction = Wpf256.Forms.Action.Insert;
             Init();
             Search();
         }

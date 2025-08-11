@@ -116,7 +116,7 @@ namespace Wpf256
                 {
                     string grdName = grd.Name;
                     grd.IsReadOnly = !ctrlsEnabled;
-                    grd._Action = FormAction;
+                    grd.FormAction = FormAction;
                     grd.IsReadOnlyChanged();
                     grd.SetValidationRules();
                 }

@@ -765,7 +765,7 @@ namespace Wpf256
             string tooltip = null;
             string ctrlname = ctrl.Name.ToLower();
             bool ctrlEnabled = ctrlsEnabled;
-            ctrl._Action = FormAction;
+            ctrl.FormAction = FormAction;
             bool ChgEnabled = false;
             if (ctrlsEnabled)
             {

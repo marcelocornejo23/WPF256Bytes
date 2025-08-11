@@ -38,7 +38,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            dtgPackagesBoxCod._Action = Wpf256.Forms.Action.Insert;
+            dtgPackagesBoxCod.FormAction = Wpf256.Forms.Action.Insert;
             Init();
         }
         #endregion

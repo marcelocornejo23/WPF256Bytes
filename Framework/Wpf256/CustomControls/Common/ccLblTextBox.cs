@@ -210,13 +210,9 @@ namespace Wpf256.CustomControls
                 {
                     string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
                     string StringFormat = txtStringFormatEnabled;
-                    if (!IsEnabled) 
+                    if (!IsEnabled)
                     {
-                        //if (pathName == "DisNum")
-                        //{
-                        //    int a = 1;
-                        //}
-                        StringFormat = txtStringFormatDisabled; 
+                        StringFormat = txtStringFormatDisabled;
                     }
                     Binding myBinding = new Binding();
                     myBinding.Path = new PropertyPath(pathName);
@@ -250,7 +246,7 @@ namespace Wpf256.CustomControls
                         this.valValidationError = val.ToolTip.ToString();
                     else this.valValidationError = "";
                 }
-                if(!IsEnabled & cntIsPrimaryKey)
+                if (!IsEnabled & cntIsPrimaryKey)
                 {
                     IsPrimaryKeyChanged();
                 }
@@ -272,7 +268,7 @@ namespace Wpf256.CustomControls
                     Wpf256.cnChildForm cnForm = Wpf256.ControlsHelper.FindParentcnChildForm(this);
                     if (cnForm != null)
                     {
-                        cnForm.DataID = DataID; 
+                        cnForm.DataID = DataID;
                         Wpf256.cnChildToolBar cnChild = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
                         if (cnChild != null)
                         {
@@ -281,7 +277,7 @@ namespace Wpf256.CustomControls
                     }
                 }
             }
-            catch {}
+            catch { }
         }
         #endregion
 
@@ -289,9 +285,9 @@ namespace Wpf256.CustomControls
         public Edl256.cmDataRange objDat;
         private void OnMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (!String.IsNullOrEmpty(RangeSelector))
+            if (FormAction == Forms.Action.Search && !String.IsNullOrEmpty(RangeSelector))
             {
-                switch(RangeSelector)
+                switch (RangeSelector)
                 {
                     case "Integer":
                         Popup popi = this.Template.FindName("pop", this) as Popup;

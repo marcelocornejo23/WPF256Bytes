@@ -68,7 +68,7 @@ namespace Wpf256.CustomControls
         #region ctrlMouseRightButtonDown
         private void ctrlMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (RangeSelector)
+            if (FormAction == Forms.Action.Search && RangeSelector)
             {
                 DateTime DateValue = new DateTime(2001, 01, 01);
                 bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
@@ -109,10 +109,6 @@ namespace Wpf256.CustomControls
             if (txt != null)
             {
                 txt.ValueChanged();
-                DateTime DateIni = (DateTime)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
-                objDat.DateIni = DateIni;
-                if(((DateTime)objDat.DateIni).ToString("dd/MM/yy") == "01/01/01")
-                    objDat.DateEnd = objDat.DateIni;
             }
             RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }

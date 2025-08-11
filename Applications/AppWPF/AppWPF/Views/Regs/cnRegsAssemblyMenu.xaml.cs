@@ -41,7 +41,7 @@ namespace AppWPF
                 BrlWPF.brRegsAssemblyMenu oBiz = new BrlWPF.brRegsAssemblyMenu();
                 oBiz.GetData(_oEntCollection, Wpf256.bcApplication._UserLog);
                 dtgParent.ItemsSource = _oEntCollection;
-                dtgParent._Action = Wpf256.Forms.Action.Insert;
+                dtgParent.FormAction = Wpf256.Forms.Action.Insert;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {

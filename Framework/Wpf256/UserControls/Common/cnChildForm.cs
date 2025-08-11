@@ -41,7 +41,6 @@ namespace Wpf256
         public int _AlertUserLevelID = 2;
         public bool _AlertSaveMessage = true;
         public Forms.Action FormAction;
-        public Forms.Action _FormAction;
         public virtual void SetResolution() { }
 
         public bool WebFormVisible = false;

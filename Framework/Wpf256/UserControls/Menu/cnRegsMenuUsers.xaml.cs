@@ -98,7 +98,7 @@ namespace Wpf256
                     }
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
-                    dtgShortCut._Action = Wpf256.Forms.Action.Insert;
+                    dtgShortCut.FormAction = Wpf256.Forms.Action.Insert;
                     dtgShortCut.IsReadOnlyChanged();
                     dtgShortCut.IsEnabled = true;
                     dtgShortCut.SelectedIndex = 0;

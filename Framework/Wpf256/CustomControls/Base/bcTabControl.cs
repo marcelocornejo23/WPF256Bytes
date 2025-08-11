@@ -56,14 +56,14 @@ namespace Wpf256.CustomControls
                     }
                     else
                     {
-                        if ((cnCrud._FormAction == Wpf256.Forms.Action.Insert || cnCrud._FormAction == Wpf256.Forms.Action.Update))
+                        if ((cnCrud.FormAction == Wpf256.Forms.Action.Insert || cnCrud.FormAction == Wpf256.Forms.Action.Update))
                         {
                             ctrl.IsEnabled = true;
                         }
                         if (ctrl.IsEnabled)
                         {
                             tooltip = "";
-                            if ((cnCrud._FormAction == Wpf256.Forms.Action.Insert || cnCrud._FormAction == Wpf256.Forms.Action.Update))
+                            if ((cnCrud.FormAction == Wpf256.Forms.Action.Insert || cnCrud.FormAction == Wpf256.Forms.Action.Update))
                             {
                                 if (ctrl.cntIsRequired)
                                 {

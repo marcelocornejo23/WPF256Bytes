@@ -42,7 +42,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            dtgProducts._Action = Wpf256.Forms.Action.Insert;
+            dtgProducts.FormAction = Wpf256.Forms.Action.Insert;
             Init();
         }
         #endregion

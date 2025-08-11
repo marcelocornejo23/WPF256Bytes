@@ -45,7 +45,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.FormAction = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
             pgbWidth = pgbGetWidth();
             if(ScreenHeight<900)

@@ -44,7 +44,7 @@ namespace Wpf256
                 FileTypeID.IsEnabled = false;
             }
             dtgParent.ItemsSource = oAttachmentFile.Files;
-            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.FormAction = Wpf256.Forms.Action.Insert;
             btnSave.IsEnabled = ParentID == 0 ? false : true;
         }
         #endregion

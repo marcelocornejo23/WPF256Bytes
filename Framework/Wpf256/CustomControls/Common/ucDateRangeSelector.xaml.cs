@@ -45,11 +45,11 @@ namespace Wpf256.CustomControls
             if (EndCalendar.SelectedDate.HasValue)
             {
                 objDat.DateEnd = EndCalendar.SelectedDate.Value;
-                if (objDat.DateEnd < objDat.DateIni)
-                {
-                    CustomControls.TaskDialog.ShowWarning("EL VALOR FINAL, DEBE SER MAYOR AL VALOR INICIAL");
-                    objDat.DateEnd = objDat.DateIni;
-                }
+                //if (objDat.DateEnd < objDat.DateIni)
+                //{
+                //    CustomControls.TaskDialog.ShowWarning("EL VALOR FINAL, DEBE SER MAYOR AL VALOR INICIAL");
+                //    objDat.DateEnd = objDat.DateIni;
+                //}
                 objCal.DateEnd = objDat.DateEnd;
             }
         }
@@ -74,13 +74,13 @@ namespace Wpf256.CustomControls
         #region DateEnd_LostFocus
         private void DateEnd_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (objDat.DateEnd < objDat.DateIni)
-            {
-                CustomControls.TaskDialog.ShowWarning("EL VALOR FINAL, DEBE SER MAYOR AL VALOR INICIAL");
-                objDat.DateEnd = objDat.DateIni;
-            }
-            EndCalendar.SelectedDate = objDat.DateEnd;
-            EndCalendar.DisplayDate = objDat.DateEnd;
+            //if (objDat.DateEnd < objDat.DateIni)
+            //{
+            //    CustomControls.TaskDialog.ShowWarning("EL VALOR FINAL, DEBE SER MAYOR AL VALOR INICIAL");
+            //    objDat.DateEnd = objDat.DateIni;
+            //}
+            //EndCalendar.SelectedDate = objDat.DateEnd;
+            //EndCalendar.DisplayDate = objDat.DateEnd;
         }
         #endregion
     }

@@ -78,7 +78,7 @@ namespace AppDRO
             try
             {
                 bool ModoConsulta = true;
-                if (dgParent._Action == Wpf256.Forms.Action.Insert || dgParent._Action == Wpf256.Forms.Action.Update)
+                if (dgParent.FormAction == Wpf256.Forms.Action.Insert || dgParent.FormAction == Wpf256.Forms.Action.Update)
                 {
                     ModoConsulta = false;
                 }

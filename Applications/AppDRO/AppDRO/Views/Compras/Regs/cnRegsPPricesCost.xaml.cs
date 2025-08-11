@@ -46,7 +46,7 @@ namespace AppDRO
         {
             ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
             ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
-            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.FormAction = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
             pgbWidth = pgbGetWidth();
             Init();

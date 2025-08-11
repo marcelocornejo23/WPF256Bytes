@@ -27,7 +27,7 @@ namespace AppDRO
             InitializeComponent();
             EdlDRO.rgAccountsManager obj = (EdlDRO.rgAccountsManager)_oEntContext;
             dtgParent.ItemsSource = obj.Users;
-            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.FormAction = Wpf256.Forms.Action.Insert;
         }
 
         #region OnLoaded

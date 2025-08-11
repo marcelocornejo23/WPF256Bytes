@@ -33,7 +33,7 @@ namespace AppERP
                 {
                     EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)this.DataContext;
                     dtgEntities.ItemsSource = obj.Entities;
-                    dtgEntities._Action = _Action;
+                    dtgEntities.FormAction = FormAction;
                 }
                 catch { }
             }

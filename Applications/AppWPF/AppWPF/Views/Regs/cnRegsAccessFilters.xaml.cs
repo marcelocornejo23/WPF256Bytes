@@ -36,7 +36,7 @@ namespace AppWPF
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             dtgParent.ItemsSource = _oEntCollection;
-            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.FormAction = Wpf256.Forms.Action.Insert;
             Init();
         }
         #endregion

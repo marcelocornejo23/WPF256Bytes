@@ -468,8 +468,8 @@ namespace Wpf256.CustomControls
                         {
                             foreach (Edl256.edComboBox oEntity in _oItems)
                             {
-                                oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                                    cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                                oEntity.IsEnabled = (cnParent.FormAction == Wpf256.Forms.Action.Insert ||
+                                    cnParent.FormAction == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                                 if (Items.Count == 0) AddHeader();
                                 Items.Add(oEntity);
                             }
@@ -504,8 +504,8 @@ namespace Wpf256.CustomControls
                 int j = 0;
                 foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
                 {
-                    oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                        cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                    oEntity.IsEnabled = (cnParent.FormAction == Wpf256.Forms.Action.Insert ||
+                        cnParent.FormAction == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                     j++;
                     if (j > MaxItemsCollection)
                         break;
@@ -539,8 +539,8 @@ namespace Wpf256.CustomControls
                     int j = FirstItem;
                     foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
                     {
-                        oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                            cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                        oEntity.IsEnabled = (cnParent.FormAction == Wpf256.Forms.Action.Insert ||
+                            cnParent.FormAction == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                         if (Items.Count == 0) AddHeader();
                         Items.Add(oEntity);
                         if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id) IsFound = true;
@@ -672,8 +672,8 @@ namespace Wpf256.CustomControls
                                     {
                                         if (oEntity.Active == true || !ActiveOnly)
                                         {
-                                            oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                                                cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                                            oEntity.IsEnabled = (cnParent.FormAction == Wpf256.Forms.Action.Insert ||
+                                                cnParent.FormAction == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                                             i++;
                                             if (i > MaxItemsCollection)
                                                 break;
@@ -696,8 +696,8 @@ namespace Wpf256.CustomControls
                                     {
                                         if (oEntity.Active == true || !ActiveOnly)
                                         {
-                                            oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                                                cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                                            oEntity.IsEnabled = (cnParent.FormAction == Wpf256.Forms.Action.Insert ||
+                                                cnParent.FormAction == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                                             i++;
                                             if (i > MaxItemsCollection)
                                                 break;
@@ -936,8 +936,8 @@ namespace Wpf256.CustomControls
                                 int j = FirstItem;
                                 foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
                                 {
-                                    oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                                        cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                                    oEntity.IsEnabled = (cnParent.FormAction == Wpf256.Forms.Action.Insert ||
+                                        cnParent.FormAction == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                                     if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
                                     {
                                         IsFound = true;
@@ -1140,8 +1140,8 @@ namespace Wpf256.CustomControls
                 {
                     if (cnParent != null)
                     {
-                        oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
-                            cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                        oEntity.IsEnabled = (cnParent.FormAction == Wpf256.Forms.Action.Insert ||
+                            cnParent.FormAction == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
                     }
                     j++;
                     if (j > MaxItemsCollection) break;

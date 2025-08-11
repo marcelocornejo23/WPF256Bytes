@@ -79,7 +79,7 @@ namespace Wpf256
                         if (uc is ucDocExp)
                         {
                             ucDocExp var = (ucDocExp)uc;
-                            var._Action = FormAction;
+                            var.FormAction = FormAction;
                             var.Set(btn.Content.ToString() == "═══" ? true : false, Param1, Param2);
                         }
                         if (uc != null)

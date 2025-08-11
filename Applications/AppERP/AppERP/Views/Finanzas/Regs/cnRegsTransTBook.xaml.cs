@@ -31,7 +31,7 @@ namespace AppERP
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            dtgDetail._Action = Wpf256.Forms.Action.Insert;
+            dtgDetail.FormAction = Wpf256.Forms.Action.Insert;
             Init();
         }
         #endregion

@@ -27,7 +27,7 @@ namespace Wpf256
         {
             try
             {
-                _FormAction = FormAction;
+                FormAction = FormAction;
                 InitCtrls();
                 cntIsEditing = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update));
                 _oEntContext.IsFormEditing = cntIsEditing;
@@ -337,23 +337,26 @@ namespace Wpf256
             {
                 string ExcludeColums = "";
                 string ConditionRanges = "";
-                #region RangoDates
+                #region GetRangoDates
                 foreach (Wpf256.CustomControls.ccLblDatePicker ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblDatePicker>(this))
                 {
-                    if (ctrl.objDat != null && ctrl.objDat.DateIni != null && ((DateTime)ctrl.objDat.DateIni).ToString("dd/MM/yy") != "01/01/01")
+                    if (ctrl.RangeSelector)
                     {
-                        ExcludeColums += ctrl.Name + ",";
-                        if (ctrl.objDat.DateEnd == null || ((DateTime)ctrl.objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
+                        if (ctrl.objDat != null && ctrl.objDat.DateIni != null && ((DateTime)ctrl.objDat.DateIni).ToString("dd/MM/yy") != "01/01/01")
                         {
-                            ctrl.objDat.DateEnd = ctrl.objDat.DateIni;
+                            ExcludeColums += ctrl.Name + ",";
+                            if (ctrl.objDat.DateEnd == null || ((DateTime)ctrl.objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
+                            {
+                                ctrl.objDat.DateEnd = ctrl.objDat.DateIni;
+                            }
+                            string ConditionDate = ctrl.Name + ">='" + ctrl.objDat.DateIni.ToString("yyyyMMdd") + "' and " +
+                                        ctrl.Name + "<'" + ctrl.objDat.DateEnd.AddDays(1).ToString("yyyyMMdd") + "'";
+                            ConditionRanges += String.IsNullOrWhiteSpace(ConditionRanges) ? ConditionDate : " and " + ConditionDate;
                         }
-                        string ConditionDate = ctrl.Name + ">='" + ctrl.objDat.DateIni.ToString("yyyyMMdd") + "' and " +
-                                    ctrl.Name + "<'" + ctrl.objDat.DateEnd.AddDays(1).ToString("yyyyMMdd") + "'";
-                        ConditionRanges += String.IsNullOrWhiteSpace(ConditionRanges) ? ConditionDate : " and " + ConditionDate;
                     }
                 }
                 #endregion
-                #region RangoInteger/Decimal
+                #region GetRangoInteger/Decimal
                 foreach (Wpf256.CustomControls.ccLblTextBox ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblTextBox>(this))
                 {
                     if (!String.IsNullOrEmpty(ctrl.RangeSelector) && ctrl.objDat != null)
@@ -362,7 +365,7 @@ namespace Wpf256
                         {
                             case "Integer":
                                 Edl256.cmIntRange objInt = (Edl256.cmIntRange)ctrl.objDat;
-                                if (objInt.NumIni != objInt.NumEnd)
+                                if (objInt.NumIni != objInt.NumEnd & objInt.NumEnd > objInt.NumIni)
                                 {
                                     ExcludeColums += ctrl.Name + ",";
                                     string ConditionInt = ctrl.Name + ">=" + objInt.NumIni.ToString().Trim() +
@@ -372,7 +375,7 @@ namespace Wpf256
                                 break;
                             case "Decimal":
                                 Edl256.cmDecRange objDec = (Edl256.cmDecRange)ctrl.objDat; ;
-                                if (objDec.NumIni != objDec.NumEnd)
+                                if (objDec.NumIni != objDec.NumEnd & objDec.NumEnd > objDec.NumIni)
                                 {
                                     ExcludeColums += ctrl.Name + ",";
                                     string ConditionDec = ctrl.Name + ">=" + objDec.NumIni.ToString().Trim().Replace(",", ".") +
@@ -384,6 +387,7 @@ namespace Wpf256
                     }
                 }
                 #endregion
+                #region GetData
                 string Condition = Brl256.brHelper.GetCondition(_oEntContext, ExcludeColums);
                 if (String.IsNullOrWhiteSpace(Condition) & !String.IsNullOrEmpty(cntEmptyCondition))
                 {
@@ -413,6 +417,33 @@ namespace Wpf256
                         }
                     }
                 }
+                #endregion
+                #region ClearRangoDates
+                foreach (Wpf256.CustomControls.ccLblDatePicker ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblDatePicker>(this))
+                {
+                    if (ctrl.RangeSelector)
+                    {
+                        ctrl.objDat = new Edl256.cmDateRange();
+                    }
+                }
+                #endregion
+                #region ClearRangoInteger/Decimal
+                foreach (Wpf256.CustomControls.ccLblTextBox ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblTextBox>(this))
+                {
+                    if (!String.IsNullOrEmpty(ctrl.RangeSelector) && ctrl.objDat != null)
+                    {
+                        switch (ctrl.RangeSelector)
+                        {
+                            case "Integer":
+                                ctrl.objDat = new Edl256.cmIntRange();
+                                break;
+                            case "Decimal":
+                                ctrl.objDat = new Edl256.cmDecRange();
+                                break;
+                        }
+                    }
+                }
+                #endregion
             }
             catch (Exception exCmd)
             {

@@ -294,14 +294,14 @@ namespace AppDRO
                     }
                     else
                     {
-                        if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
+                        if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
                         {
                             ctrl.IsEnabled = true;
                         }
                         if (ctrl.IsEnabled)
                         {
                             tooltip = "";
-                            if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
+                            if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
                             {
                                 if (ctrl.cntIsRequired)
                                 {

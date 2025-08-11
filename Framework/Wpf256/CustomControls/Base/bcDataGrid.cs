@@ -78,7 +78,7 @@ namespace Wpf256.CustomControls
         /// </summary>
         public double _RowHeight = 20;
         public double _BarVerticalWidth = 15;
-        public Forms.Action _Action = Forms.Action.Init;
+        public Forms.Action FormAction = Forms.Action.Init;
         public virtual void IsReadOnlyChanged() { }
         public virtual void SetValidationRules() { }
         public bool IsEnabledKeyEnterMoveFocus = true;
@@ -331,7 +331,7 @@ namespace Wpf256.CustomControls
         public void SetCtrls(Wpf256.Forms.Action FormAction, bool ReadOnly)
         {
             IsReadOnly = ReadOnly;
-            _Action = FormAction;
+            FormAction = FormAction;
             IsReadOnlyChanged();
             SetValidationRules();
         }
@@ -806,7 +806,7 @@ namespace Wpf256.CustomControls
                     {
                         if (ctrl.Name == "dkpEditDetail")
                         {
-                            ctrl.Visibility = _Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Collapsed;
+                            ctrl.Visibility = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         }
                     }
@@ -814,7 +814,7 @@ namespace Wpf256.CustomControls
                     foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
                     {
                         ctrEn++;
-                        Wpf256.ControlsHelper.SetCtrEnabled(_Action, !IsReadOnly, ctrl, ctrEn);
+                        Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !IsReadOnly, ctrl, ctrEn);
                     }
                     //foreach (Wpf256.ccBtnToolBar ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.ccBtnToolBar>(e.DetailsElement))
                     //{
@@ -925,7 +925,7 @@ namespace Wpf256.CustomControls
         {
             AddValidationRules = false;
             RowValidationRules.Clear();
-            if (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update)
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 //Comprueba los errores de validación provocados por la implementación de IDataErrorInfo.
                 RowValidationRules.Add(new DataErrorValidationRule());
@@ -934,13 +934,13 @@ namespace Wpf256.CustomControls
             {
                 //es util en los casos que las grillas se expanden sino se cargan siempre en modo de edicion
                 //de este modo se fuerza que sean solo de lecturas cuando se esta en una consulta
-                if (_Action == Wpf256.Forms.Action.Query)
+                if (FormAction == Wpf256.Forms.Action.Query)
                     IsReadOnly = true;
             }
             if (IsCanUserAddRows)
             {
                 RowValidationRules.Add(new dgUniqueRowValidationRule(UniqueErrorMsg));
-                if (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update)
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
                     RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
                     AddValidationRules = true;
@@ -998,7 +998,7 @@ namespace Wpf256.CustomControls
                     case "LoadingRow":
                         if (dgRow.Item == CollectionView.NewItemPlaceholder)
                         {
-                            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update || _Action == Wpf256.Forms.Action.Query))
+                            if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update || FormAction == Wpf256.Forms.Action.Query))
                             {
                                 RowHeaderTemplate = "RowHeaderTemplateAdd";
                             }
@@ -1006,7 +1006,7 @@ namespace Wpf256.CustomControls
                         else
                         {
                             RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                                (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & (!OneRow || !IsReadOnly) ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") :
+                                (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & (!OneRow || !IsReadOnly) ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") :
                                 IsReadOnly ? "RowHeaderTemplateDefault" : "RowHeaderTemplateEditBegin";
                         }
                         break;
@@ -1016,11 +1016,11 @@ namespace Wpf256.CustomControls
                         break;
                     case "CellEditEnding":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") : "RowHeaderTemplateDefault";
+                            (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") : "RowHeaderTemplateDefault";
                         break;
                     case "IsReadOnlyChanged":
                         RowHeaderTemplate = IsLocked ? "RowHeaderTemplateLocked" :
-                            (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") : "RowHeaderTemplateDefault";
+                            (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows) & !OneRow ? (cntCanUserDuplicateRow ? "RowHeaderTemplateDuplicate" : "RowHeaderTemplateDelete") : "RowHeaderTemplateDefault";
                         break;
                 }
             }
@@ -1041,7 +1041,7 @@ namespace Wpf256.CustomControls
             Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
             if (obj != null)
             {
-                obj.IsFormEditing = ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & !IsReadOnly) ? true : false;
+                obj.IsFormEditing = ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update) & !IsReadOnly) ? true : false;
                 if (obj.IsLocked) e.Cancel = true;
                 obj.Index = SelectedIndex;
             }
@@ -1097,7 +1097,7 @@ namespace Wpf256.CustomControls
             try
             {
                 AllowDrop = !IsReadOnly & cntCanUserDropRow ? true : false;
-                if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
+                if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
                 {
                     foreach (DataGridRow row in DataGridHelper.GetDataGridRows(this))
                     {
@@ -1169,7 +1169,7 @@ namespace Wpf256.CustomControls
             if (dep == null)
                 return;
             //DataGridCell cell = DataGridHelper.GetSelectedCell(this);
-            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows)
+            if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows)
                 & dep is DataGridRowHeader)
             {
                 RowDelete();
@@ -1309,7 +1309,7 @@ namespace Wpf256.CustomControls
         {
             try
             {
-                if (_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update)
+                if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
                 {
                     if (CustomControls.TaskDialog.ShowNoYes("DESEA DUPLICAR ESTE RENGLON") == MessageBoxResult.Yes)
                     {

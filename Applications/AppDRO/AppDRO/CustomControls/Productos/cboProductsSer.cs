@@ -49,7 +49,7 @@ namespace AppDRO
                         oEntities.Update(x => x.WarehName = "DEV.VENTAS").ToList();
                     }
                 }
-                if ((dgParent._Action == Wpf256.Forms.Action.Insert || dgParent._Action == Wpf256.Forms.Action.Update) & !SearchByID)
+                if ((dgParent.FormAction == Wpf256.Forms.Action.Insert || dgParent.FormAction == Wpf256.Forms.Action.Update) & !SearchByID)
                 {
                     if (oEntities.Count == 1)
                     {

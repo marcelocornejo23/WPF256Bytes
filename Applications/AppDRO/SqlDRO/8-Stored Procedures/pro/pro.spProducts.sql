@@ -647,3 +647,23 @@ EXEC [pro].[uspGetCrudProducts]
     @PageNum = 2,
     @MaxRows = @MaxRows OUTPUT;
 GO
+
+Declare @ColumnsList nvarchar(max),@ValidationCode int
+Exec [dbo].[uspGetColumnsAndValidateFilter] 'pro','vProducts','Active=1','productid,name','troquel',@ColumnsList output,@ValidationCode output
+Select @ColumnsList,@ValidationCode
+GO
+
+Declare @ColumnsList nvarchar(max),@ValidationCode int
+Exec [dbo].[uspGetColumnsAndValidateFilter] 'pro','vProducts','Active=1','productid,name,troquel,vivaperon','troquel',@ColumnsList output,@ValidationCode output
+Select @ColumnsList,@ValidationCode
+GO
+
+Declare @ColumnsList nvarchar(max),@ValidationCode int
+Exec [dbo].[uspGetColumnsAndValidateFilter] 'pro','vProducts','Active=1','','troquel',@ColumnsList output,@ValidationCode output
+Select @ColumnsList,@ValidationCode
+GO
+
+Declare @ColumnsList nvarchar(max),@ValidationCode int
+Exec [dbo].[uspGetColumnsAndValidateFilter] 'pro','vProducts','PPriceDate>=''20250804'' and PPriceDate<''20250812'' and PPrice>=0 and PPrice<=30000.25 and Units>=20 and Units<=30','','',@ColumnsList output,@ValidationCode output
+Select @ColumnsList,@ValidationCode
+GO

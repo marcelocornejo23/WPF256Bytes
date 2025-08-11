@@ -20,7 +20,7 @@ namespace Wpf256.CustomControls
         public double OriginalHeight = 0;
         public double OriginalWidth = 0;
         public double OriginalLeft = 0;
-        public Forms.Action _Action = Forms.Action.Init;
+        public Forms.Action FormAction = Forms.Action.Init;
         public string DisplayValue = "";
         public cnChildForm ucParent;
         public bool ChgEnabled;

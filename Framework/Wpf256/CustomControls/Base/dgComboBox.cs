@@ -383,8 +383,8 @@ namespace Wpf256.CustomControls
                 if (oEntity.Active == true || !cboActiveOnly)
                 {
                     oEntity.IsEnabled = !cboAllowInactiveEditAction &
-                        ((dgParent._Action == Wpf256.Forms.Action.Insert ||
-                        dgParent._Action == Wpf256.Forms.Action.Update)) ? oEntity.Active : true;
+                        ((dgParent.FormAction == Wpf256.Forms.Action.Insert ||
+                        dgParent.FormAction == Wpf256.Forms.Action.Update)) ? oEntity.Active : true;
                     Index++;
                     if (ctrMaxItemsCollection & cboMaxItemsCollection != 0 & i > cboMaxItemsCollection)
                         break;

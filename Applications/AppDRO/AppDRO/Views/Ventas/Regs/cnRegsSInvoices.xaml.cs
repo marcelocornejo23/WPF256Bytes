@@ -50,7 +50,7 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             GetParameters();
-            dtgProducts._Action = Wpf256.Forms.Action.Insert;
+            dtgProducts.FormAction = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
         }

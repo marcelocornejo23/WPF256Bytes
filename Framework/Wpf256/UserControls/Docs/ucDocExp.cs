@@ -10,7 +10,7 @@ namespace Wpf256
 {
     public class ucDocExp : UserControl
     {
-        public Forms.Action _Action = Forms.Action.Init;
+        public Forms.Action FormAction = Forms.Action.Init;
         public virtual void Set(bool Expand, string Param1, string Param2)
         {
             foreach (Grid grd in ControlsHelper.FindLogicalChildren<Grid>(this))

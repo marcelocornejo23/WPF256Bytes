@@ -40,7 +40,7 @@ namespace AppERP
                 "Doble Click Sobre los Titulos de la Grilla, Se Aplica a Todos los Items." + Environment.NewLine +
                 "Doble Click Sobre la Columna Tipo, Se Aplica a Todo el Grupo" + Environment.NewLine +
                 "Doble Click Sobre la Columna Codigo, Se Aplica al Renglon." + Environment.NewLine;
-            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.FormAction = Wpf256.Forms.Action.Insert;
             Init();
         }
         #endregion
