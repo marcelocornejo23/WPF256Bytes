@@ -23,24 +23,24 @@
             <Grid Grid.Row="1">
                 <StackPanel Orientation="Horizontal" Margin="10">
                     <StackPanel>
-                        <cc:ccLblTextBox x:Name="IntIni" 
+                        <cc:ccLblTextBox x:Name="NumIni" 
                             Key="Desde:" lblWidth="35"
                             valWidth="68" valBinding="True" 
                             txtStringFormatDisabled="########"
                             txtStringFormatEnabled="000000000;;#########"
                             cntMargin="0,0,0,0" cntTabOrder="1"
-                            ValueChanged="IntIni_ValueChanged"
+                            ValueChanged="NumIni_ValueChanged"
                             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     </StackPanel>
                     <StackPanel Margin="10,0,0,0">
-                        <cc:ccLblTextBox x:Name="IntEnd" 
+                        <cc:ccLblTextBox x:Name="NumEnd" 
                             Key="Hasta:" lblWidth="35"
                             valWidth="68" valBinding="True" 
                             txtStringFormatDisabled="########"
                             txtStringFormatEnabled="000000000;;#########"
                             cntMargin="0,0,0,0" cntTabOrder="2"
-                            ValueChanged="IntEnd_ValueChanged"
-                            LostFocus="IntEnd_LostFocus"
+                            ValueChanged="NumEnd_ValueChanged"
+                            LostFocus="NumEnd_LostFocus"
                             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     </StackPanel>
                 </StackPanel>

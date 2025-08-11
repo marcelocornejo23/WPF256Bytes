@@ -304,10 +304,10 @@ namespace Wpf256.CustomControls
                                 bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
                                 if (lbl != null) objDat.FieldName = lbl.Text.ToUpper().Replace(":", "");
                                 Edl256.cmIntRange objNum = (Edl256.cmIntRange)objDat;
-                                objNum.IntIni = (int)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
-                                if (objNum.IntEnd == 0)
+                                objNum.NumIni = (int)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
+                                if (objNum.NumEnd == 0)
                                 {
-                                    objNum.IntEnd = objNum.IntIni;
+                                    objNum.NumEnd = objNum.NumIni;
                                 }
                                 uc.txt = this;
                                 uc.objCal = (Edl256.cmIntRange)objDat;
@@ -328,10 +328,10 @@ namespace Wpf256.CustomControls
                                 bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
                                 if (lbl != null) objDat.FieldName = lbl.Text.ToUpper().Replace(":", "");
                                 Edl256.cmDecRange objNum = (Edl256.cmDecRange)objDat;
-                                objNum.DecIni = (decimal)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
-                                if (objNum.DecEnd == 0)
+                                objNum.NumIni = (decimal)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
+                                if (objNum.NumEnd == 0)
                                 {
-                                    objNum.DecEnd = objNum.DecIni;
+                                    objNum.NumEnd = objNum.NumIni;
                                 }
                                 uc.txt = this;
                                 uc.objCal = (Edl256.cmDecRange)objDat;

@@ -1405,17 +1405,17 @@ namespace Edl256
     #region cmIntRange
     public class cmIntRange : cmDataRange
     {
-        private int _intini;
-        private int _intend;
-        public int IntIni
+        private int _numint;
+        private int _numend;
+        public int NumIni
         {
-            get { return _intini; }
-            set { _intini = value; RaisePropertyChanged("IntIni"); }
+            get { return _numint; }
+            set { _numint = value; RaisePropertyChanged("NumIni"); }
         }
-        public int IntEnd
+        public int NumEnd
         {
-            get { return _intend; }
-            set { _intend = value; RaisePropertyChanged("IntEnd"); }
+            get { return _numend; }
+            set { _numend = value; RaisePropertyChanged("NumEnd"); }
         }
     }
     #endregion
@@ -1423,17 +1423,17 @@ namespace Edl256
     #region cmDecRange
     public class cmDecRange : cmDataRange
     {
-        private decimal _decini;
-        private decimal _decend;
-        public decimal DecIni
+        private decimal _numini;
+        private decimal _numend;
+        public decimal NumIni
         {
-            get { return _decini; }
-            set { _decini = value; RaisePropertyChanged("DecIni"); }
+            get { return _numini; }
+            set { _numini = value; RaisePropertyChanged("NumIni"); }
         }
-        public decimal DecEnd
+        public decimal NumEnd
         {
-            get { return _decend; }
-            set { _decend = value; RaisePropertyChanged("DecEnd"); }
+            get { return _numend; }
+            set { _numend = value; RaisePropertyChanged("NumEnd"); }
         }
     }
     #endregion

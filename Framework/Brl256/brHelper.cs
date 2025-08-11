@@ -18,7 +18,7 @@ namespace Brl256
     public class brHelper
     {
         #region GetCondition
-        public static string GetCondition(Edl256.cmBaseINPC obj, bool ExcluseDates=false)
+        public static string GetCondition(Edl256.cmBaseINPC obj, string ExcludeColumns = "")
         {
             string Separator = "*!*";
             string Condition = "";
@@ -27,20 +27,38 @@ namespace Brl256
                 BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
             foreach (PropertyInfo item in properties)
             {
-                // se utiliza para salterar campos que no se usen 
-                // como parametro de las busquedas ej: cminvoices paytipoid
                 bool NotQuery = false;
-                object[] attrs = item.GetCustomAttributes(true);
-                foreach (object attr in attrs)
+                if (!string.IsNullOrEmpty(ExcludeColumns))
                 {
-                    Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
-                    if (helpAttr != null && (helpAttr.HelpText=="NotQuery" || helpAttr.HelpText == "NotReset"))
+                    var set = new HashSet<string>(
+                        ExcludeColumns
+                            .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                            .Select(s => s.Trim()),
+                        StringComparer.OrdinalIgnoreCase);
+
+                    NotQuery = set.Contains(item.Name);
+                }
+
+                if (!NotQuery)
+                {
+                    // se utiliza para salterar campos que no se usen 
+                    // como parametro de las busquedas ej: cminvoices paytipoid
+                    object[] attrs = item.GetCustomAttributes(true);
+                    foreach (object attr in attrs)
                     {
-                        NotQuery = true;
-                        break;
+                        Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
+                        if (helpAttr != null && (helpAttr.HelpText == "NotQuery" || helpAttr.HelpText == "NotReset"))
+                        {
+                            NotQuery = true;
+                            break;
+                        }
                     }
                 }
-                ///////////////////////////////////////////////////////
+
+                if(NotQuery)
+                {
+                    int a = 0;
+                }
 
                 if (item.GetValue(obj) != null && !NotQuery)
                 {
@@ -120,18 +138,15 @@ namespace Brl256
                             break;
                         case "System.Decimal":
                             if ((decimal)item.GetValue(obj) != 0)
-                                Value = item.Name + "=" + item.GetValue(obj).ToString().Replace(",",".").Trim();
+                                Value = item.Name + "=" + item.GetValue(obj).ToString().Replace(",", ".").Trim();
                             break;
                         case "System.DateTime":
-                            if (!ExcluseDates)
+                            if ((DateTime)item.GetValue(obj) > new DateTime(2001, 01, 01))
                             {
-                                if ((DateTime)item.GetValue(obj) > new DateTime(2001, 01, 01))
-                                {
-                                    DateTime dtini = (DateTime)item.GetValue(obj);
-                                    DateTime dtend = dtini.AddDays(1);
-                                    Value = item.Name + ">='" + dtini.ToString("yyyyMMdd") + "' and " +
-                                        item.Name + "<'" + dtend.ToString("yyyyMMdd") + "'";
-                                }
+                                DateTime dtini = (DateTime)item.GetValue(obj);
+                                DateTime dtend = dtini.AddDays(1);
+                                Value = item.Name + ">='" + dtini.ToString("yyyyMMdd") + "' and " +
+                                    item.Name + "<'" + dtend.ToString("yyyyMMdd") + "'";
                             }
                             break;
                     }
@@ -379,7 +394,7 @@ namespace Brl256
     #endregion
 
     #region ErrorEventArgs
-    public class ErrorEventArgs: EventArgs
+    public class ErrorEventArgs : EventArgs
     {
         public ErrorEventArgs(string message)
         {

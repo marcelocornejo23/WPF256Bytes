@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -28,29 +29,39 @@ namespace Wpf256.CustomControls
             objDat = (Edl256.cmIntRange)DataContext;
         }
 
-        #region IntIni_ValueChanged
-        private void IntIni_ValueChanged(object sender, RoutedEventArgs e)
+        #region NumIni_ValueChanged
+        private void NumIni_ValueChanged(object sender, RoutedEventArgs e)
         {
-            objCal.IntIni = objDat.IntIni;
-            
+            objCal.NumIni = objDat.NumIni;
+            var contexto = txt.DataContext;
+            string fieldname = txt.Name;
+            if (contexto != null)
+            {
+                var tipo = contexto.GetType(); 
+                var propiedad = tipo.GetProperty(fieldname, BindingFlags.Public | BindingFlags.Instance);
+                if (propiedad != null && propiedad.CanWrite)
+                {
+                    propiedad.SetValue(contexto, objCal.NumIni);
+                }
+            }
         }
         #endregion
 
-        #region IntEnd_ValueChanged
-        private void IntEnd_ValueChanged(object sender, RoutedEventArgs e)
+        #region NumEnd_ValueChanged
+        private void NumEnd_ValueChanged(object sender, RoutedEventArgs e)
         {
-            objCal.IntEnd = objDat.IntEnd;
+            objCal.NumEnd = objDat.NumEnd;
         }
         #endregion
 
-        #region IntEnd_LostFocus
-        private void IntEnd_LostFocus(object sender, RoutedEventArgs e)
+        #region NumEnd_LostFocus
+        private void NumEnd_LostFocus(object sender, RoutedEventArgs e)
         {
-            if (objDat.IntEnd < objDat.IntIni)
+            if (objDat.NumEnd < objDat.NumIni)
             {
                 CustomControls.TaskDialog.ShowWarning("EL VALOR FINAL, DEBE SER MAYOR AL VALOR INICIAL");
-                objDat.IntEnd = objDat.IntIni;
-                objCal.IntEnd = objDat.IntEnd;
+                objDat.NumEnd = objDat.NumIni;
+                objCal.NumEnd = objDat.NumEnd;
             }
         }
         #endregion

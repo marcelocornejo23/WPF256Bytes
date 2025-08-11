@@ -335,7 +335,56 @@ namespace Wpf256
             int ItemCount = 0;
             try
             {
-                string Condition = Brl256.brHelper.GetCondition(_oEntContext, true);
+                string ExcludeColums = "";
+                string ConditionRanges = "";
+                #region RangoDates
+                foreach (Wpf256.CustomControls.ccLblDatePicker ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblDatePicker>(this))
+                {
+                    if (ctrl.objDat != null && ctrl.objDat.DateIni != null && ((DateTime)ctrl.objDat.DateIni).ToString("dd/MM/yy") != "01/01/01")
+                    {
+                        ExcludeColums += ctrl.Name + ",";
+                        if (ctrl.objDat.DateEnd == null || ((DateTime)ctrl.objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
+                        {
+                            ctrl.objDat.DateEnd = ctrl.objDat.DateIni;
+                        }
+                        string ConditionDate = ctrl.Name + ">='" + ctrl.objDat.DateIni.ToString("yyyyMMdd") + "' and " +
+                                    ctrl.Name + "<'" + ctrl.objDat.DateEnd.AddDays(1).ToString("yyyyMMdd") + "'";
+                        ConditionRanges += String.IsNullOrWhiteSpace(ConditionRanges) ? ConditionDate : " and " + ConditionDate;
+                    }
+                }
+                #endregion
+                #region RangoInteger/Decimal
+                foreach (Wpf256.CustomControls.ccLblTextBox ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblTextBox>(this))
+                {
+                    if (!String.IsNullOrEmpty(ctrl.RangeSelector) && ctrl.objDat != null)
+                    {
+                        switch (ctrl.RangeSelector)
+                        {
+                            case "Integer":
+                                Edl256.cmIntRange objInt = (Edl256.cmIntRange)ctrl.objDat;
+                                if (objInt.NumIni != objInt.NumEnd)
+                                {
+                                    ExcludeColums += ctrl.Name + ",";
+                                    string ConditionInt = ctrl.Name + ">=" + objInt.NumIni.ToString().Trim() +
+                                        " and " + ctrl.Name + "<=" + objInt.NumEnd.ToString().Trim();
+                                    ConditionRanges += String.IsNullOrWhiteSpace(ConditionRanges) ? ConditionInt : " and " + ConditionInt;
+                                }
+                                break;
+                            case "Decimal":
+                                Edl256.cmDecRange objDec = (Edl256.cmDecRange)ctrl.objDat; ;
+                                if (objDec.NumIni != objDec.NumEnd)
+                                {
+                                    ExcludeColums += ctrl.Name + ",";
+                                    string ConditionDec = ctrl.Name + ">=" + objDec.NumIni.ToString().Trim().Replace(",", ".") +
+                                        " and " + ctrl.Name + "<=" + objDec.NumEnd.ToString().Trim().Replace(",", ".");
+                                    ConditionRanges += String.IsNullOrWhiteSpace(ConditionRanges) ? ConditionDec : " and " + ConditionDec;
+                                }
+                                break;
+                        }
+                    }
+                }
+                #endregion
+                string Condition = Brl256.brHelper.GetCondition(_oEntContext, ExcludeColums);
                 if (String.IsNullOrWhiteSpace(Condition) & !String.IsNullOrEmpty(cntEmptyCondition))
                 {
                     Condition = cntEmptyCondition;
@@ -344,23 +393,9 @@ namespace Wpf256
                 {
                     Condition += String.IsNullOrWhiteSpace(Condition) ? cntBaseCondition : " and " + cntBaseCondition;
                 }
-                string ConditionDates = "";
-                foreach (Wpf256.CustomControls.ccLblDatePicker ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblDatePicker>(this))
+                if (!String.IsNullOrEmpty(ConditionRanges))
                 {
-                    if (ctrl.objDat != null && ctrl.objDat.DateIni != null && ((DateTime)ctrl.objDat.DateIni).ToString("dd/MM/yy") != "01/01/01")
-                    {
-                        if (ctrl.objDat.DateEnd == null || ((DateTime)ctrl.objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
-                        {
-                            ctrl.objDat.DateEnd = ctrl.objDat.DateIni;
-                        }
-                        string ConditionDate = ctrl.Name + ">='" + ctrl.objDat.DateIni.ToString("yyyyMMdd") + "' and " +
-                                    ctrl.Name + "<'" + ctrl.objDat.DateEnd.AddDays(1).ToString("yyyyMMdd") + "'";
-                        ConditionDates += String.IsNullOrWhiteSpace(ConditionDates) ? ConditionDate : " and " + ConditionDate;
-                    }
-                }
-                if (!String.IsNullOrEmpty(ConditionDates))
-                {
-                    Condition += String.IsNullOrWhiteSpace(Condition) ? ConditionDates : " and " + ConditionDates;
+                    Condition += String.IsNullOrWhiteSpace(Condition) ? ConditionRanges : " and " + ConditionRanges;
                 }
                 if (String.IsNullOrWhiteSpace(Condition))
                     Wpf256.CustomControls.TaskDialog.Show("NO HA INGRESADO NINGUN PARAMETRO DE BUSQUEDA");
