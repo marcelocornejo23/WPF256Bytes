@@ -7,35 +7,52 @@
     mc:Ignorable="d" 
     d:DesignHeight="450" d:DesignWidth="800">
     <Border BorderBrush="Black" BorderThickness="1" Background="White">
-        <StackPanel Orientation="Horizontal" Margin="10">
-            <StackPanel>
-                <cc:ccLblDatePicker x:Name="DateIni" 
-                    Key="Desde:" lblWidth="35" 
-                    valWidth="50" valBinding="True" 
-                    txtStringFormatDisabled="dd/MM/yy"
-                    txtStringFormatEnabled="dd/MM/yy"
-                    cntMargin="0,0,0,0" cntTabOrder="1"
-                    ValueChanged="DateIni_ValueChanged"
-                    Style="{DynamicResource LbvDatePickerStyle}"/>
-                <Calendar x:Name="IniCalendar"  
-                    SelectedDatesChanged="IniCalendar_SelectedDateChanged"
-                    Style="{StaticResource ModernCalendarStyle}"
-                        CalendarDayButtonStyle="{StaticResource ModernCalendarDayButtonStyle}"/>
-            </StackPanel>
-            <StackPanel Margin="10,0,0,0">
-                <cc:ccLblDatePicker x:Name="DateEnd" 
-                    Key="Hasta:" lblWidth="35"
-                    valWidth="50" valBinding="True" 
-                    txtStringFormatDisabled="dd/MM/yy"
-                    txtStringFormatEnabled="dd/MM/yy"
-                    cntMargin="105,0,0,0" cntTabOrder="2"
-                    ValueChanged="DateEnd_ValueChanged"
-                    Style="{DynamicResource LbvDatePickerStyle}"/>
-                <Calendar x:Name="EndCalendar" 
-                    SelectedDatesChanged="EndCalendar_SelectedDateChanged"
-                    Style="{StaticResource ModernCalendarStyle}"
-                        CalendarDayButtonStyle="{StaticResource ModernCalendarDayButtonStyle}"/>
-            </StackPanel>
-        </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="15px"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Background="Black">
+                <cc:ccLblTextBlock Grid.Row="0" x:Name="FieldName"
+                    Key="" lblWidth="0" txtForeground="White"
+                    valBinding="True" valWidth="400"
+                    valFontSize="9" txtTextAlignment="Center"
+                    txtHeight="15" txtFontWeight="Bold"
+                    Style="{DynamicResource LbvTextBlockStyle}"/>
+            </Grid>
+            <Grid Grid.Row="1">
+                <StackPanel Orientation="Horizontal" Margin="10">
+                    <StackPanel>
+                        <cc:ccLblDatePicker x:Name="DateIni" 
+                            Key="Desde:" lblWidth="35" 
+                            valWidth="50" valBinding="True" 
+                            txtStringFormatDisabled="dd/MM/yy"
+                            txtStringFormatEnabled="dd/MM/yy"
+                            cntMargin="0,0,0,0" cntTabOrder="1"
+                            ValueChanged="DateIni_ValueChanged"
+                            Style="{DynamicResource LbvDatePickerStyle}"/>
+                        <Calendar x:Name="IniCalendar"  
+                            SelectedDatesChanged="IniCalendar_SelectedDateChanged"
+                            Style="{StaticResource ModernCalendarStyle}"
+                            CalendarDayButtonStyle="{StaticResource ModernCalendarDayButtonStyle}"/>
+                    </StackPanel>
+                    <StackPanel Margin="10,0,0,0">
+                        <cc:ccLblDatePicker x:Name="DateEnd" 
+                            Key="Hasta:" lblWidth="35"
+                            valWidth="50" valBinding="True" 
+                            txtStringFormatDisabled="dd/MM/yy"
+                            txtStringFormatEnabled="dd/MM/yy"
+                            cntMargin="105,0,0,0" cntTabOrder="2"
+                            ValueChanged="DateEnd_ValueChanged"
+                            LostFocus="DateEnd_LostFocus"
+                            Style="{DynamicResource LbvDatePickerStyle}"/>
+                        <Calendar x:Name="EndCalendar" 
+                            SelectedDatesChanged="EndCalendar_SelectedDateChanged"
+                            Style="{StaticResource ModernCalendarStyle}"
+                            CalendarDayButtonStyle="{StaticResource ModernCalendarDayButtonStyle}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
     </Border>
 </UserControl>

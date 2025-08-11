@@ -106,6 +106,7 @@
     <Style x:Key="LbvTextBoxIntegerStyle" TargetType="{x:Type cc:ccLblTextBox}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="RangeSelector" Value="Integer"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblTextBox}">
@@ -122,6 +123,9 @@
                             UpdateSourceTrigger=PropertyChanged}"
                             Style="{DynamicResource TextBoxBaseStyle}" 
                             VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                        <Popup x:Name="pop" PlacementTarget="{Binding ElementName=dtp}" StaysOpen="False">
+                            <cc:ucIntRangeSelector/>
+                        </Popup>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -159,6 +163,7 @@
     <Style x:Key="LbvTextBoxDecimalStyle" TargetType="{x:Type cc:ccLblTextBox}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="RangeSelector" Value="Decimal"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblTextBox}">
@@ -175,6 +180,9 @@
                             UpdateSourceTrigger=PropertyChanged}" 
                             Style="{DynamicResource TextBoxBaseStyle}" 
                             VerticalAlignment="Top" VerticalContentAlignment="Center"/>
+                        <Popup x:Name="pop" PlacementTarget="{Binding ElementName=dtp}" StaysOpen="False">
+                            <cc:ucDecRangeSelector/>
+                        </Popup>                        
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

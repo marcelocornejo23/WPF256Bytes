@@ -34,6 +34,7 @@ namespace AppDRO
             SubRepTypes.Add(new Edl256.edReportType { Name = "UNIDADES" });
             SubRepTypes.Add(new Edl256.edReportType { Name = "VENTAS", UserLevelID = 1 });
             SubRepTypes.Add(new Edl256.edReportType { Name = "RENTABILIDAD", UserLevelID = 1 });
+            SubRepTypes.Add(new Edl256.edReportType { Name = "UTILIDAD", UserLevelID = 1 });
             ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,TIPO DE COMERCIALIZACION,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
             ReportOrdSub = "VALOR,ALFABETICAMENTE";
             ReportGroups = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,TIPO DE COMERCIALIZACION,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
@@ -1012,7 +1013,7 @@ namespace AppDRO
                     oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                     FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttSum(), dt0, oCF);
                     break;
-                #endregion
+                    #endregion
                 case 1:
                     #region RepSttMen
                     if (obj.IsParamsChanged)
@@ -4586,7 +4587,7 @@ namespace AppDRO
                     oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                     FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttWek(), dt2, oCF);
                     break;
-                #endregion
+                   #endregion
                 case 3:
                     #region RepSttWed
                     if (obj.IsParamsChanged)

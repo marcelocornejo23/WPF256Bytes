@@ -159,6 +159,12 @@
     <Compile Include="CustomControls\Common\ucDateRangeSelector.xaml.cs">
       <DependentUpon>ucDateRangeSelector.xaml</DependentUpon>
     </Compile>
+    <Compile Include="CustomControls\Common\ucDecRangeSelector.xaml.cs">
+      <DependentUpon>ucDecRangeSelector.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControls\Common\ucIntRangeSelector.xaml.cs">
+      <DependentUpon>ucIntRangeSelector.xaml</DependentUpon>
+    </Compile>
     <Compile Include="CustomControls\Specialized\MenuSide\TouchMenu.xaml.cs">
       <DependentUpon>TouchMenu.xaml</DependentUpon>
     </Compile>
@@ -471,6 +477,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="CustomControls\Common\ucDateRangeSelector.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\Common\ucDecRangeSelector.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomControls\Common\ucIntRangeSelector.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

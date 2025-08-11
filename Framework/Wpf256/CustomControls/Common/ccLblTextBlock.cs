@@ -36,6 +36,25 @@ namespace Wpf256.CustomControls
     }
     public class ccLblTextBlock : ccLblBase
     {
+        #region Properties
+        public static DependencyProperty txtForegroundProperty =
+                DependencyProperty.Register("txtForeground", typeof(Brush), typeof(ccLblTextBlock),
+                new UIPropertyMetadata(Brushes.Black));
+        public Brush txtForeground
+        {
+            get { return (Brush)GetValue(txtForegroundProperty); }
+            set { SetValue(txtForegroundProperty, value); }
+        }
+        public static DependencyProperty txtBackgroundProperty =
+             DependencyProperty.Register("txtBackground", typeof(Brush), typeof(ccLblTextBlock),
+             new UIPropertyMetadata(Brushes.Transparent));
+        public Brush txtBackground
+        {
+            get { return (Brush)GetValue(txtBackgroundProperty); }
+            set { SetValue(txtBackgroundProperty, value); }
+        }
+        #endregion
+
         #region OnApplyTemplate
         public override void OnApplyTemplate()
         {
@@ -67,6 +86,8 @@ namespace Wpf256.CustomControls
                     //// del texto es mayor que width
                     val.TextAlignment = txtTextAlignment;
                     val.FontWeight = txtFontWeight;
+                    val.Background = txtBackground;
+                    val.Foreground = txtForeground;
                 }
             }
             catch (Exception ex)

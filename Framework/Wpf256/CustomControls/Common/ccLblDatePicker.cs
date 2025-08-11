@@ -84,6 +84,8 @@ namespace Wpf256.CustomControls
                     pop.IsOpen = true;
                     foreach (ucDateRangeSelector uc in ControlsHelper.FindLogicalChildren<ucDateRangeSelector>(pop))
                     {
+                        bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
+                        if (lbl != null) objDat.FieldName = lbl.Text.ToUpper().Replace(":", "");
                         objDat.DateIni = DateValue;
                         if (objDat.DateEnd == null || ((DateTime)objDat.DateEnd).ToString("dd/MM/yy") == "01/01/01")
                         {

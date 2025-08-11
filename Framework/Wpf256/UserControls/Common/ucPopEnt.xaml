@@ -32,10 +32,10 @@
     </UserControl.Resources>
     <Grid Name="grdPopupExpander">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="15px"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Grid Grid.Row="0">
             <DockPanel Name="stt" HorizontalAlignment="Left" VerticalAlignment="Top"/>

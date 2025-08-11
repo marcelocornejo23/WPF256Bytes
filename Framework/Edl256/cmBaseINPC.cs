@@ -1372,8 +1372,20 @@ namespace Edl256
     }
     #endregion
 
+    #region cmDataRange
+    public class cmDataRange : cmBaseINot
+    {
+        private string _fieldname = "";
+        public string FieldName
+        {
+            get { return _fieldname; }
+            set { _fieldname = value; RaisePropertyChanged("FieldName"); }
+        }
+    }
+    #endregion
+
     #region cmDateRange
-    public class cmDateRange : cmBaseINot
+    public class cmDateRange : cmDataRange
     {
         private DateTime _dateini;
         private DateTime _dateend;
@@ -1386,6 +1398,42 @@ namespace Edl256
         {
             get { return _dateend; }
             set { _dateend = value; RaisePropertyChanged("DateEnd"); }
+        }
+    }
+    #endregion
+
+    #region cmIntRange
+    public class cmIntRange : cmDataRange
+    {
+        private int _intini;
+        private int _intend;
+        public int IntIni
+        {
+            get { return _intini; }
+            set { _intini = value; RaisePropertyChanged("IntIni"); }
+        }
+        public int IntEnd
+        {
+            get { return _intend; }
+            set { _intend = value; RaisePropertyChanged("IntEnd"); }
+        }
+    }
+    #endregion
+
+    #region cmDecRange
+    public class cmDecRange : cmDataRange
+    {
+        private decimal _decini;
+        private decimal _decend;
+        public decimal DecIni
+        {
+            get { return _decini; }
+            set { _decini = value; RaisePropertyChanged("DecIni"); }
+        }
+        public decimal DecEnd
+        {
+            get { return _decend; }
+            set { _decend = value; RaisePropertyChanged("DecEnd"); }
         }
     }
     #endregion

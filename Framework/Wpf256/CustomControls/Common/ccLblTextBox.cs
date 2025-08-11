@@ -13,6 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Drawing;
+using System.Windows.Controls.Primitives;
 
 namespace Wpf256.CustomControls
 {
@@ -54,13 +55,32 @@ namespace Wpf256.CustomControls
             get { return (bool)base.GetValue(cntIsPrimaryKeyProperty); }
             set { SetValue(cntIsPrimaryKeyProperty, value); }
         }
+        public static DependencyProperty RangeSelectorProperty =
+            DependencyProperty.Register("RangeSelector", typeof(string), typeof(ccLblTextBox), new PropertyMetadata(""));
+        public string RangeSelector
+        {
+            get { return (string)GetValue(RangeSelectorProperty); }
+            set { SetValue(RangeSelectorProperty, value); }
+        }
         #endregion
 
         #region OnApplyTemplate
         public override void OnApplyTemplate()
         {
+            switch (RangeSelector)
+            {
+                case "Integer":
+                    objDat = new Edl256.cmIntRange();
+                    break;
+                case "Decimal":
+                    objDat = new Edl256.cmDecRange();
+                    break;
+            }
             GotFocus += OnGotFocus;
+            MouseRightButtonDown += OnMouseRightButtonDown;
             base.OnApplyTemplate();
+
+            #region val
             bcTextBox val = this.Template.FindName("txt", this) as bcTextBox;
             if (val != null)
             {
@@ -123,6 +143,41 @@ namespace Wpf256.CustomControls
                 val.TextAlignment = txtTextAlignment;
                 val.FontWeight = txtFontWeight;
             }
+            #endregion
+
+            #region Popup
+            Popup pop = this.Template.FindName("pop", this) as Popup;
+            if (pop != null)
+            {
+                pop.Closed += (s, e) =>
+                {
+                    Application.Current.MainWindow.PreviewMouseDown -= MainWindow_PreviewMouseDown;
+                    Application.Current.MainWindow.PreviewLostKeyboardFocus -= MainWindow_PreviewLostKeyboardFocus;
+                };
+                pop.Opened += (s, e) =>
+                {
+                    //Capturar clicks fuera
+                    Application.Current.MainWindow.PreviewMouseDown += MainWindow_PreviewMouseDown;
+                    //Capturar cambio de foco global
+                    Application.Current.MainWindow.PreviewLostKeyboardFocus += MainWindow_PreviewLostKeyboardFocus;
+                    if (pop.Child is FrameworkElement child)
+                    {
+                        child.IsKeyboardFocusWithinChanged += (sender2, e2) =>
+                        {
+                            bool focoDentro = (bool)e2.NewValue;
+
+                            // Si el foco se fue COMPLETAMENTE fuera del popup y fuera del control que lo abrió
+                            if (!focoDentro &&
+                                !IsDescendantOf(Keyboard.FocusedElement as DependencyObject, pop.PlacementTarget as DependencyObject))
+                            {
+                                pop.IsOpen = false;
+                            }
+                        };
+                    }
+                };
+            }
+            #endregion
+
             CtrEnabled = false;
             if (!string.IsNullOrEmpty(txtStringFormatEnabled) || !string.IsNullOrEmpty(txtStringFormatDisabled) || !string.IsNullOrEmpty(txtValidationRule))
             {
@@ -230,6 +285,133 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region OnMouseRightButtonDown
+        public Edl256.cmDataRange objDat;
+        private void OnMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (!String.IsNullOrEmpty(RangeSelector))
+            {
+                switch(RangeSelector)
+                {
+                    case "Integer":
+                        Popup popi = this.Template.FindName("pop", this) as Popup;
+                        if (popi != null)
+                        {
+                            popi.StaysOpen = true;
+                            popi.IsOpen = true;
+                            foreach (ucIntRangeSelector uc in ControlsHelper.FindLogicalChildren<ucIntRangeSelector>(popi))
+                            {
+                                bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
+                                if (lbl != null) objDat.FieldName = lbl.Text.ToUpper().Replace(":", "");
+                                Edl256.cmIntRange objNum = (Edl256.cmIntRange)objDat;
+                                objNum.IntIni = (int)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
+                                if (objNum.IntEnd == 0)
+                                {
+                                    objNum.IntEnd = objNum.IntIni;
+                                }
+                                uc.txt = this;
+                                uc.objCal = (Edl256.cmIntRange)objDat;
+                                Edl256.InpcHelper.CopyObjINot(objNum, uc.objDat);
+                                break;
+                            }
+                            popi.Focus();
+                        }
+                        break;
+                    case "Decimal":
+                        Popup popd = this.Template.FindName("pop", this) as Popup;
+                        if (popd != null)
+                        {
+                            popd.StaysOpen = true;
+                            popd.IsOpen = true;
+                            foreach (ucDecRangeSelector uc in ControlsHelper.FindLogicalChildren<ucDecRangeSelector>(popd))
+                            {
+                                bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
+                                if (lbl != null) objDat.FieldName = lbl.Text.ToUpper().Replace(":", "");
+                                Edl256.cmDecRange objNum = (Edl256.cmDecRange)objDat;
+                                objNum.DecIni = (decimal)Edl256.TypeHelper.GetPropertyValue(this.DataContext, this.Name);
+                                if (objNum.DecEnd == 0)
+                                {
+                                    objNum.DecEnd = objNum.DecIni;
+                                }
+                                uc.txt = this;
+                                uc.objCal = (Edl256.cmDecRange)objDat;
+                                Edl256.InpcHelper.CopyObjINot(objNum, uc.objDat);
+                                break;
+                            }
+                            popd.Focus();
+                        }
+                        break;
+                }
+            }
+        }
+        #endregion
+
+        #region MainWindow_PreviewMouseDown
+        private void MainWindow_PreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            Popup pop = this.Template.FindName("pop", this) as Popup;
+            if (pop != null && pop.IsOpen)
+            {
+                var clickedElement = e.OriginalSource as DependencyObject;
+
+                if (IsInPopup(clickedElement, pop) ||
+                    IsDescendantOf(clickedElement, pop.PlacementTarget as DependencyObject))
+                {
+                    return; // Click dentro → no cerrar
+                }
+
+                pop.IsOpen = false;
+            }
+        }
+        #endregion
+
+        #region MainWindow_PreviewLostKeyboardFocus
+        private void MainWindow_PreviewLostKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+        {
+            Popup pop = this.Template.FindName("pop", this) as Popup;
+            if (pop != null && pop.IsOpen)
+            {
+                if (IsInPopup(e.NewFocus as DependencyObject, pop) ||
+                    IsDescendantOf(e.NewFocus as DependencyObject, pop.PlacementTarget as DependencyObject))
+                {
+                    return; // Sigue dentro, no cerramos
+                }
+                pop.IsOpen = false; // Fuera → cerramos
+            }
+        }
+        #endregion
+
+        #region IsInPopup
+        private bool IsInPopup(DependencyObject element, Popup popup)
+        {
+            if (element == null || popup?.Child == null)
+                return false;
+            // Recorre la cadena de padres hasta llegar al hijo directo del popup
+            DependencyObject current = element;
+            while (current != null)
+            {
+                if (current == popup.Child)
+                    return true;
+                current = LogicalTreeHelper.GetParent(current) ?? VisualTreeHelper.GetParent(current);
+            }
+            return false;
+        }
+        #endregion
+
+        #region IsDescendantOf
+        private bool IsDescendantOf(DependencyObject element, DependencyObject ancestor)
+        {
+            if (element == null || ancestor == null) return false;
+            DependencyObject current = element;
+            while (current != null)
+            {
+                if (current == ancestor)
+                    return true;
+                current = LogicalTreeHelper.GetParent(current) ?? VisualTreeHelper.GetParent(current);
+            }
+            return false;
+        }
+        #endregion
     }
 
     public class ccLblTextSearch : ccLblTextBox
