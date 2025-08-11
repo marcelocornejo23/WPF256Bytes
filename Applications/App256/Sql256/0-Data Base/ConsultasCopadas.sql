@@ -1,4 +1,6 @@
-﻿-- crea otra tabla
+﻿Select Count(*) Over() As TotalRecords From pro.Products
+
+-- crea otra tabla
 select * into [tmp].[Products] from pro.Products
 
 

@@ -123,6 +123,7 @@
     <None Include="2-Tables\doc\doc.tbDocTypes.sql" />
     <None Include="2-Tables\doc\doc.tbDocLinks.sql" />
     <None Include="8-Stored Procedures\doc\doc.spDocLinks.sql" />
+    <None Include="8-Stored Procedures\dbo.spHelper.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />

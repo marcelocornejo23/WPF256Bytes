@@ -16,6 +16,7 @@ CREATE TABLE [dbo].[Menu](
 	[Parameter] [varchar](20) NOT NULL default(''),
 	[AccessFilterID] [TinyInt] NOT NULL default(0),
 	[Note] [varchar](250) NOT NULL default(''),
+---	[MaxRecordsUI] [int] NOT NULL default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
  CONSTRAINT [PK_dbo.Menu] PRIMARY KEY CLUSTERED 
