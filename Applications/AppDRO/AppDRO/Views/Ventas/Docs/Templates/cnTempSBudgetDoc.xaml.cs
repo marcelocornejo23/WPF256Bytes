@@ -165,7 +165,7 @@ namespace AppDRO
                         oBiz = new BrlDRO.Ventas.brDocsBudGets();
                         string Condition = "DocID=" + DocID.ToString();
                         List<Edl256.cmBaseINPC> oCollection = new List<Edl256.cmBaseINPC>();
-                        int ItemCount = oBiz.GetData(oCollection, Condition, bcApplication._UserLog);
+                        int ItemCount = oBiz.GetData(oCollection, Condition, bcApplication._UserLog, 0);
                         if (ItemCount > 0)
                             objDat = (EdlDRO.Ventas.cmBudGet)oCollection[0];
                         switch (objDoc.DocTyp)

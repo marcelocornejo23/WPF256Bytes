@@ -187,7 +187,7 @@ namespace BrlERP.Deudores
         }
 
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {
@@ -265,7 +265,7 @@ namespace BrlERP.Deudores
     public class brCrudFacCommercials : Brl256.brINPC
     {
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {
@@ -302,7 +302,7 @@ namespace BrlERP.Deudores
     public class brCrudFacAccounting : Brl256.brINPC
     {
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {
@@ -331,7 +331,7 @@ namespace BrlERP.Deudores
     public class brCrudFacDocuments : Brl256.brINPC
     {
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {
@@ -358,7 +358,7 @@ namespace BrlERP.Deudores
     public class brCrudFacCommissions : Brl256.brINPC
     {
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {

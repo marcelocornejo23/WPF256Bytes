@@ -299,7 +299,6 @@ namespace Bdl256
                     SqlParameter pMaxRows = oCmd.Parameters.Add("@MaxRows", SqlDbType.Int);
                     pMaxRows.Direction = ParameterDirection.Output;
                     oCon.Open();
-
                     if (!Pages)
                     {
                         pPageNum.Value = 1;

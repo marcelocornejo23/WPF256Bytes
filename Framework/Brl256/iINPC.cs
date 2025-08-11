@@ -9,7 +9,7 @@ namespace Brl256
     interface iINPC
     {
         #region Methods
-        int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI);
+        int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI);
         Task<int> GetDataAsync(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog);
         string AddData(Edl256.cmBaseINPC oEntity, string UserLog);
         int UpdData(Edl256.cmBaseINPC oEntity, string UserLog);
@@ -24,7 +24,7 @@ namespace Brl256
         public Bdl256.bdINPC _oDal;
 
         #region GetData
-        public virtual int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI) { return 0; }
+        public virtual int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI) { return 0; }
         #endregion
 
         #region GetDataAsync SIN USO

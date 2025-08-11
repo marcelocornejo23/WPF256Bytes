@@ -485,166 +485,68 @@ End
 GO
 
 
---SQL PAGINACION
-
-Create Or Alter Procedure [dbo].[uspGetColumnsAndValidateFilter]
+Create Or Alter Procedure [pro].[uspGetCrudProducts] 
 (
-    @SchemaName sysname,
-    @ObjectName sysname,
-    @Condition nvarchar(500),
-    @IncludeColumns nvarchar(max) = null, -- columnas explícitas para incluir separadas por coma
-    @ExcludeColumns nvarchar(max) = null, -- columnas a excluir separadas por coma
-    @ColumnsList nvarchar(max) Output,
-    @ValidationCode int Output -- 0=OK, 1=error validación
+	@Condition varchar(500),@UserLog varchar(20)
 )
 As
+--Exec [pro].[uspGetCrudProducts] 'Active=1','MC'
 Begin
-    Set NoCount On;
-    Set @ValidationCode = 0;
-    Set @ColumnsList = Null;
-
-    -- Tabla temporal para columnas reales de objeto con columna id
-    Declare @ColumnsTable Table (ColumnId int, ColumnName sysname Primary Key);
-
-    Insert Into @ColumnsTable(ColumnId, ColumnName)
-    Select c.column_id, c.name
-    From sys.columns c
-    Inner Join sys.objects o On o.object_id = c.object_id
-    Where o.name = @ObjectName
-      And Schema_name(o.schema_id) = @SchemaName
-      And o.type In ('V', 'U'); -- vistas y tablas
-
-    -- Si no hay columnas reales, error
-    If Not Exists (Select 1 From @ColumnsTable)
-    Begin
-        Raiserror('No se encontraron columnas para %s.%s.', 16, 1, @SchemaName, @ObjectName);
-        Set @ValidationCode = 1;
-        Return;
-    End
-
-    -- Procesar @ExcludeColumns en tabla (normalizo con trim y collation para comparación case-insensitive)
-    Declare @ExcludeTable Table (ColumnName sysname Primary Key);
-    If @ExcludeColumns Is Not Null And Ltrim(Rtrim(@ExcludeColumns)) <> ''
-    Begin
-        Insert Into @ExcludeTable(ColumnName)
-        Select Ltrim(Rtrim(value)) Collate Latin1_General_CI_AS
-        From String_Split(@ExcludeColumns, ',')
-        Where Ltrim(Rtrim(value)) <> '';
-    End
-
-    -- Procesar @IncludeColumns en tabla (normalizo igual que arriba)
-    Declare @IncludeTable Table (ColumnName sysname Primary Key);
-    If @IncludeColumns Is Not Null And Ltrim(Rtrim(@IncludeColumns)) <> ''
-    Begin
-        Insert Into @IncludeTable(ColumnName)
-        Select Ltrim(Rtrim(value)) Collate Latin1_General_CI_AS
-        From String_Split(@IncludeColumns, ',')
-        Where Ltrim(Rtrim(value)) <> '';
-    End
-
-    -- Detectar si hay columnas incluidas explícitas
-    Declare @HasIncludeColumns bit = 0;
-    If @IncludeColumns Is Not Null And Ltrim(Rtrim(@IncludeColumns)) <> ''
-        Set @HasIncludeColumns = 1;
-
-    -- Generar conjunto final de columnas a devolver
-    Declare @FinalColumns Table (ColumnId int, ColumnName sysname Primary Key);
-
-    If @HasIncludeColumns = 1
-    Begin
-        -- Solo columnas de @IncludeColumns que existen en la tabla y no están excluidas
-        Insert Into @FinalColumns(ColumnId, ColumnName)
-        Select c.ColumnId, c.ColumnName
-        From @ColumnsTable c
-        Inner Join @IncludeTable i On Ltrim(Rtrim(c.ColumnName)) Collate Latin1_General_CI_AS = i.ColumnName
-        Where Not Exists (
-            Select 1 
-            From @ExcludeTable ex 
-            Where Ltrim(Rtrim(ex.ColumnName)) Collate Latin1_General_CI_AS = Ltrim(Rtrim(c.ColumnName)) Collate Latin1_General_CI_AS
-        );
-    End
-    Else
-    Begin
-        -- Todas las columnas menos las excluidas
-        Insert Into @FinalColumns(ColumnId, ColumnName)
-        Select ColumnId, ColumnName
-        From @ColumnsTable c
-        Where Not Exists (
-            Select 1 
-            From @ExcludeTable ex 
-            Where Ltrim(Rtrim(ex.ColumnName)) Collate Latin1_General_CI_AS = Ltrim(Rtrim(c.ColumnName)) Collate Latin1_General_CI_AS
-        );
-    End
-
-    -- DEBUG: Opcional, ver columnas finales:
-    -- SELECT * FROM @FinalColumns;
-
-    -- Si no quedó ninguna columna, error
-    If Not Exists (Select 1 From @FinalColumns)
-    Begin
-        Raiserror('No hay columnas válidas para el objeto %s.%s con los filtros dados.', 16, 1, @SchemaName, @ObjectName);
-        Set @ValidationCode = 1;
-        Return;
-    End
-
-    -- Generar @ColumnsList con QUOTENAME y orden por column_id
-    Select @ColumnsList = String_Agg(Quotename(ColumnName), ', ') Within Group (Order By ColumnId)
-    From @FinalColumns;
-
-    -- Validar columnas en condición (igual que antes)
-    Declare @AllowedColumns Table (ColumnName sysname);
-    Insert Into @AllowedColumns(ColumnName)
-    Select c.name
-    From sys.columns c
-    Inner Join sys.objects o On o.object_id = c.object_id
-    Where o.name = @ObjectName
-      And Schema_name(o.schema_id) = @SchemaName
-      And o.type In ('V', 'U');
-
-    Declare @InvalidCols nvarchar(max);
-
-    Select @InvalidCols = String_Agg(c, ', ')
-    From (
-        Select Distinct value As c
-        From String_Split(
-            Replace(Replace(Replace(Replace(@Condition, '=', ' '), '>', ' '), '<', ' '), ';', ' '), ' ')
-        Where value Not In (
-            Select ColumnName From @AllowedColumns
-            Union Select 'AND' Union Select 'OR' Union Select 'LIKE'
-            Union Select '(' Union Select ')' Union Select 'NOT'
-            Union Select '>=' Union Select '<=' Union Select '!='
-            Union Select 'IS' Union Select 'NULL'
-        )
-        And Isnumeric(value) = 0
-    ) As badcols;
-
-    If @InvalidCols Is Not Null And Ltrim(Rtrim(@InvalidCols)) <> ''
-    Begin
-        Set @ValidationCode = 1;
-        Raiserror('Condición inválida. Tokens no permitidos o columnas desconocidas: %s', 16, 1, @InvalidCols);
-        Return;
-    End
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(1500),@Sql varchar(2000)
+		Set @Source='[pro].[vProducts]'
+		Set @Columns='productid,Name,Detail,UnitName,Active,Enabled,Troquel,BarCode,Gtin,
+			Certificate,AlfaBetaID,LaboratoryID,DrugID,DosageID,AMethID,
+			TClassID,MUnitID,CTypeID,STypeID,UTypeID,ZTypeID,Power,CTempID,
+			CTempNote,Units,UnitItem,UnitPack,DisposicionID,SNTInf,IvaTasaID,
+			PriceList,PPrice,PPriceDate,
+			UPrice,UPriceDate,UPriceUser,UPriceUpdID,
+			LPrice,LPriceDate,UpdLPrice,
+			LastCost,LastCostDate,AverageCost,
+			BaseCost,BaseCostDate,ReplCostDate,ReplCostUser,ReplCostUpdID,
+			PAdjCost,PAdjPrec,PUtiCost,
+			Discontinued,TempLack,Labelled,Serialized,PriceUnq,
+			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
+			laboratoryname,drugname,dosagename,dosagecomp,dosageunit,munitname,
+			utypename,tclassname,amethname,
+			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,
+			StockMin,AllowChg,AllowDev,QuoteReq,InPriceList,
+			PDisc1,PDisc2,PDisc3,PDiscDate,
+			CostCtrlDays,InfNote,InfUser,InfDate,
+			CostCtrlNote,CostCtrlUser,CostCtrlDate,
+			ProdFraID,ProdFraName,
+			ProdCliID,UCostCli,UnitsCli,UNameCli,ProdClnID,
+			UpdUPrice,UpdBaseCost,UpdReplCost,UpdReplCosN,
+			alfuser,alfdate,upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End
+Return @Flag
 GO
 
 Create Or Alter Procedure [pro].[uspGetCrudProducts]
 (
     @Condition nvarchar(500),
-    @UserLog varchar(20),
-    @PageNum int,
-    @MaxRows int Output
+    @UserLog varchar(20)
 )
 As
+--Exec [pro].[uspGetCrudProducts] 'Active=1','MC'
 Begin
     Set Xact_Abort, NoCount On;
-
+    Declare @Flag int
     Begin Try
-        If @MaxRows Is Null Or @MaxRows <= 0
-            Set @MaxRows = 10000;
-
         Declare @Columns nvarchar(max);
         Declare @ValidationCode int;
-
         Exec [dbo].[uspGetColumnsAndValidateFilter]
             @SchemaName = 'pro',
             @ObjectName = 'vProducts',
@@ -653,7 +555,52 @@ Begin
             @ExcludeColumns='',
             @ColumnsList = @Columns Output,
             @ValidationCode = @ValidationCode Output;
+        If @ValidationCode <> 0
+        Begin Return; End
 
+        Declare @Source sysname = '[pro].[vProducts]';
+        Declare @Sql nvarchar(max) = N'
+            Select ' + @Columns + '
+            From ' + @Source + '
+            Where ' + @Condition;
+        Exec sp_executesql @Sql
+        Set @Flag=@@Rowcount
+    End Try
+    Begin Catch
+        Set @Flag=-1
+        Declare @ErrorID int, @RaisError bit = 1;
+        Exec [dbo].[uspErrorLog] @ErrorID Output, @UserLog;
+        Exec [dbo].[uspErrorPrint] @ErrorID, @RaisError;
+        Throw;
+    End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [pro].[sppGetCrudProducts]
+(
+    @Condition nvarchar(500),
+    @UserLog varchar(20),
+    @PageNum int,
+    @MaxRows int Output
+)
+As
+--Exec [pro].[sppGetCrudProducts] 'Active=1','MC',1,0
+Begin
+    Set Xact_Abort, NoCount On;
+    Begin Try
+        If @MaxRows Is Null Or @MaxRows <= 0
+            Set @MaxRows = 15000;
+        Declare @Columns nvarchar(max);
+        Declare @ValidationCode int;
+        Exec [dbo].[uspGetColumnsAndValidateFilter]
+            @SchemaName = 'pro',
+            @ObjectName = 'vProducts',
+            @Condition = @Condition,
+            @IncludeColumns='',
+            @ExcludeColumns='',
+            @ColumnsList = @Columns Output,
+            @ValidationCode = @ValidationCode Output;
         If @ValidationCode <> 0
         Begin
             Return;
@@ -662,7 +609,6 @@ Begin
         Declare @Source sysname = '[pro].[vProducts]';
         Declare @TotalRecords nvarchar(50) = 'Count(*) Over() As TotalRecords,';
         Declare @OrderBy nvarchar(50) = 'Order By ProductID';
-
         Declare @Sql nvarchar(max) = N'
             Select ' + @TotalRecords + @Columns + '
             From ' + @Source + '
@@ -671,13 +617,11 @@ Begin
             Offset (@PageNum - 1) * @MaxRows Rows
             Fetch Next @MaxRows Rows Only;
         ';
-
         Exec sp_executesql
             @Sql,
             N'@PageNum int, @MaxRows int',
             @PageNum = @PageNum,
             @MaxRows = @MaxRows;
-
     End Try
     Begin Catch
         Declare @ErrorID int, @RaisError bit = 1;
@@ -687,6 +631,7 @@ Begin
     End Catch
 End
 GO
+
 
 DECLARE @MaxRows INT;
 EXEC [pro].[uspGetCrudProducts]

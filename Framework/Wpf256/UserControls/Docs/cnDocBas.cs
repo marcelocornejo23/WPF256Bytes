@@ -202,7 +202,7 @@ namespace Wpf256
             try
             {
                 _oEntCollection = new List<Edl256.cmBaseINPC>();
-                int ItemCount = oBiz.GetData(_oEntCollection, Condition, bcApplication._UserLog, 0, 0);
+                int ItemCount = oBiz.GetData(_oEntCollection, Condition, bcApplication._UserLog, 0);
                 if (ItemCount == 0)
                 {
                     CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN REGISTRO");

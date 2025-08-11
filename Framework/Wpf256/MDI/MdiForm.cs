@@ -119,7 +119,7 @@ namespace Wpf256
                                         if (mdiChild is MdiQuery)
                                         {
                                             double ScreenWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth;
-                                            if (LeftFactor + mdiChild.ActualWidth + LeftMargin > ScreenWidth)
+                                            if (LeftFactor + mdiChild.ActualWidth + LeftMargin > ScreenWidth - 20)
                                             {
                                                 LeftFactor = ScreenWidth - mdiChild.ActualWidth - AdjutLeftMargin - LeftMargin;
                                             }

@@ -82,3 +82,5 @@ DECLARE @MAX INT
 SELECT @MAX=ISNULL(MAX(PaperTypeID),0) From [dbo].[PaperTypes]
 DBCC CHECKIDENT ('[dbo].[PaperTypes]', RESEED,@MAX)
 GO
+
+Select Count(*) Over() As TotalRecords From pro.Products

@@ -217,7 +217,7 @@ namespace BrlDRO
         }
 
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {
@@ -270,7 +270,7 @@ namespace BrlDRO
         }
 
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {

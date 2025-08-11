@@ -144,6 +144,7 @@ namespace AppDRO
                     Invoice.DocPto = item.DocPto;
                     Invoice.DocDate = DateTime.Now;
                     Invoice.DueDate = DateTime.Now;
+                    Invoice.FinDate = DateTime.Now;
                     //Invoice.Concepto = item.Concepto;
                     //Invoice.PerSerIni = item.PerSerIni;
                     //Invoice.PerSerEnd = item.PerSerEnd;

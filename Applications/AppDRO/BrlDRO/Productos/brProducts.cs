@@ -111,12 +111,12 @@ namespace BrlDRO
         }
 
         #region GetData
-        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int UserLevelID, int MaxRecordsUI)
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog, int MaxRecordsUI)
         {
             try
             {
-                int MaxRowsUI = UserLevelID == 1 ? 0 : MaxRecordsUI;
-                DataTable dt = _oDal.GetData(Condition, UserLog, true, MaxRowsUI);
+                //DataTable dt = _oDal.GetData(Condition, UserLog, true, MaxRecordsUI);
+                DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.cmProduct oEntity = new EdlDRO.cmProduct();

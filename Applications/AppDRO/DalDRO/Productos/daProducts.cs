@@ -14,6 +14,7 @@ namespace DalDRO
         {
             spGetList = "[pro].[uspGetProducts]";
             spGetData = "[pro].[uspGetCrudProducts]";
+            //spGetData = "[pro].[sppGetCrudProducts]";
             spAddData = "[pro].[uspAddCrudProducts]";
             spUpdData = "[pro].[uspUpdCrudProducts]";
             spDelData = "[pro].[uspDelCrudProducts]";
