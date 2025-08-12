@@ -55,13 +55,6 @@ namespace Wpf256.CustomControls
             get { return (bool)base.GetValue(cntIsPrimaryKeyProperty); }
             set { SetValue(cntIsPrimaryKeyProperty, value); }
         }
-        public static DependencyProperty RangeSelectorProperty =
-            DependencyProperty.Register("RangeSelector", typeof(string), typeof(ccLblTextBox), new PropertyMetadata(""));
-        public string RangeSelector
-        {
-            get { return (string)GetValue(RangeSelectorProperty); }
-            set { SetValue(RangeSelectorProperty, value); }
-        }
         #endregion
 
         #region OnApplyTemplate

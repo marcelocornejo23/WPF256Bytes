@@ -210,6 +210,13 @@ namespace Wpf256.CustomControls
             get { return (int)base.GetValue(txtDecimalsProperty); }
             set { SetValue(txtDecimalsProperty, value); }
         }
+        public static DependencyProperty RangeSelectorProperty =
+            DependencyProperty.Register("RangeSelector", typeof(string), typeof(ccLblBase), new PropertyMetadata(""));
+        public string RangeSelector
+        {
+            get { return (string)GetValue(RangeSelectorProperty); }
+            set { SetValue(RangeSelectorProperty, value); }
+        }
         #endregion
 
         #region cntIsRequiredChanged

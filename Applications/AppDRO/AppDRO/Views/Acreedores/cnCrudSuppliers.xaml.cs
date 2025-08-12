@@ -287,13 +287,23 @@ namespace AppDRO
                         if (ctrl.IsEnabled)
                         {
                             tooltip = "";
-                            if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
+                            switch (FormAction)
                             {
-                                if (ctrl.cntIsRequired)
-                                {
-                                    ctrl.SetLblForeground(Brushes.Red);
-                                    tooltip = "Este Campo es Obligatorio";
-                                }
+                                case Wpf256.Forms.Action.Insert:
+                                case Wpf256.Forms.Action.Update:
+                                    if (ctrl.cntIsRequired)
+                                    {
+                                        ctrl.SetLblForeground(Brushes.Red);
+                                        tooltip = "Este Campo es Obligatorio";
+                                    }
+                                    break;
+                                case Wpf256.Forms.Action.Search:
+                                    if (!String.IsNullOrEmpty(ctrl.RangeSelector))
+                                    {
+                                        ctrl.SetLblForeground(Brushes.Blue);
+                                        tooltip = "En las Busquedas este Campo Permite Ingresar un Rango de Valores";
+                                    }
+                                    break;
                             }
                             if (!String.IsNullOrEmpty(ctrl.cntTipNote))
                             {

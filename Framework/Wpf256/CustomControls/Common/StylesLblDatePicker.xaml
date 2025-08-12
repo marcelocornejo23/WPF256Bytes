@@ -65,6 +65,7 @@
 
     <Style x:Key="LbvDatePickerStyle" TargetType="{x:Type cc:ccLblDatePicker}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="RangeSelector" Value="Date"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblDatePicker}">

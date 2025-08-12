@@ -35,7 +35,6 @@ namespace Brl256
                             .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
                             .Select(s => s.Trim()),
                         StringComparer.OrdinalIgnoreCase);
-
                     NotQuery = set.Contains(item.Name);
                 }
 

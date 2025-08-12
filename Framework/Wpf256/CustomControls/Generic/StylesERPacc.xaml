@@ -14,6 +14,7 @@
 
     <Style x:Key="accCuitStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Cuit:"/>
         <Setter Property="lblWidth" Value="30"/>
         <Setter Property="valWidth" Value="90"/>
@@ -29,6 +30,7 @@
 
     <Style x:Key="accGciaInscStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Ganancia.Insc:"/>
         <Setter Property="lblWidth" Value="80"/>
         <Setter Property="valWidth" Value="90"/>
@@ -44,6 +46,7 @@
 
     <Style x:Key="accIngBInscStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Ing.Brutos.Insc:"/>
         <Setter Property="lblWidth" Value="100"/>
         <Setter Property="valWidth" Value="90"/>
@@ -59,6 +62,7 @@
 
     <Style x:Key="accCaiStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Cae:"/>
         <Setter Property="cntIsReadOnly" Value="True"/>
         <Setter Property="lblWidth" Value="20"/>

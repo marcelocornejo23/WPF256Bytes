@@ -300,6 +300,7 @@
 
     <Style x:Key="sntTransNum" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Nº Transaccion:"/>
         <Setter Property="valWidth" Value="140"/>
         <Setter Property="txtMaxLength" Value="20"/>

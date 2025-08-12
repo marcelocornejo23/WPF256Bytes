@@ -32,6 +32,7 @@
 
     <Style x:Key="proTroquelStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Troquel:"/>
         <Setter Property="lblWidth" Value="60"/>
         <Setter Property="valWidth" Value="55"/>        
@@ -40,6 +41,7 @@
 
     <Style x:Key="proCertificateStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Certiticado:"/>
         <Setter Property="lblWidth" Value="80"/>
         <Setter Property="valWidth" Value="45"/>
@@ -49,6 +51,7 @@
 
     <Style x:Key="proBarCodeStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Codigo de Barras:"/>
         <Setter Property="lblWidth" Value="100"/>
         <Setter Property="valWidth" Value="95"/>
@@ -58,6 +61,7 @@
 
     <Style x:Key="proGtinStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Gtin:"/>
         <Setter Property="lblWidth" Value="40"/>
         <Setter Property="valWidth" Value="100"/>
@@ -67,6 +71,7 @@
 
     <Style x:Key="proGlnStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Gln:"/>
         <Setter Property="lblWidth" Value="40"/>
         <Setter Property="valWidth" Value="90"/>

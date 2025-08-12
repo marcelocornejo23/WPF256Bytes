@@ -770,14 +770,24 @@ namespace Wpf256
             if (ctrlsEnabled)
             {
                 tooltip = "";
-                if ((FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update))
+                switch(FormAction)
                 {
-                    ctrlEnabled = !ctrl.cntIsReadOnly;
-                    if (ctrl.cntIsRequired)
-                    {
-                        ctrl.SetLblForeground(Brushes.Red);
-                        tooltip = "Este Campo es Obligatorio";
-                    }
+                    case Forms.Action.Insert:
+                    case Forms.Action.Update:
+                        ctrlEnabled = !ctrl.cntIsReadOnly;
+                        if (ctrl.cntIsRequired)
+                        {
+                            ctrl.SetLblForeground(Brushes.Red);
+                            tooltip = "Este Campo es Obligatorio";
+                        }
+                        break;
+                    case Forms.Action.Search:
+                        if(!String.IsNullOrEmpty(ctrl.RangeSelector))
+                        {
+                            ctrl.SetLblForeground(Brushes.Blue);
+                            tooltip = "En las Busquedas este Campo Permite Ingresar un Rango de Valores";
+                        }
+                        break;
                 }
                 if (!String.IsNullOrEmpty(ctrl.cntTipNote))
                 {
@@ -833,8 +843,6 @@ namespace Wpf256
                 ctrl.Focus();
         }
         #endregion
-
-
 
         #region ImageSourceForImageControl
         public static System.Windows.Media.ImageSource ImageSourceForImageControl(System.Drawing.Bitmap bitmap)

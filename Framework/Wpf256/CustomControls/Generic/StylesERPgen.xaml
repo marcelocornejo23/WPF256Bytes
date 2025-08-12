@@ -125,6 +125,7 @@
 
     <Style x:Key="genWorkIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="valWidth" Value="70"/>
         <Setter Property="txtMaxLength" Value="10"/>
         <Setter Property="txtStringFormatEnabled" Value="##########"/>
@@ -191,6 +192,7 @@
     
     <Style x:Key="genDocPtoStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="RangeSelector" Value=""/>
         <Setter Property="Key" Value="Pto:"/>
         <Setter Property="cntKeyQuery" Value="Pto"/>
         <Setter Property="lblWidth" Value="0"/>

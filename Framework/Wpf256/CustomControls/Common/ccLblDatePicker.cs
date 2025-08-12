@@ -39,13 +39,6 @@ namespace Wpf256.CustomControls
             get { return (bool)GetValue(dtpDateNowProperty); }
             set { SetValue(dtpDateNowProperty, value); }
         }
-        public static DependencyProperty RangeSelectorProperty =
-            DependencyProperty.Register("RangeSelector", typeof(bool), typeof(ccLblDatePicker), new PropertyMetadata(true));
-        public bool RangeSelector
-        {
-            get { return (bool)GetValue(RangeSelectorProperty); }
-            set { SetValue(RangeSelectorProperty, value); }
-        }
         int _valHeight = 20;
         int _valWidth = 75;
         #endregion
@@ -68,7 +61,7 @@ namespace Wpf256.CustomControls
         #region ctrlMouseRightButtonDown
         private void ctrlMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (FormAction == Forms.Action.Search && RangeSelector)
+            if (FormAction == Forms.Action.Search && !String.IsNullOrEmpty(RangeSelector))
             {
                 DateTime DateValue = new DateTime(2001, 01, 01);
                 bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
@@ -123,7 +116,7 @@ namespace Wpf256.CustomControls
             base.OnApplyTemplate();
 
             if (this.Name.ToString().ToLower() == "dateini" || this.Name.ToString().ToLower() == "dateend")
-                RangeSelector = false;
+                RangeSelector = "";
 
             #region bcDatePicker
             bcDatePicker val = this.Template.FindName("dtp", this) as bcDatePicker;
