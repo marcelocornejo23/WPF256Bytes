@@ -785,7 +785,7 @@ namespace Wpf256
                         if(!String.IsNullOrEmpty(ctrl.RangeSelector))
                         {
                             ctrl.SetLblForeground(Brushes.Blue);
-                            tooltip = "En las Busquedas este Campo Permite Ingresar un Rango de Valores";
+                            tooltip = "En las Busquedas este Campo Permite Ingresar un Rango de Valores, acceda presionado el Boton Derecho del Mouse";
                         }
                         break;
                 }
