@@ -1,143 +1,150 @@
 ﻿Create Or Alter Procedure [dbo].[uspGetColumnsAndValidateFilter]
 (
-    @SchemaName sysname,
-    @ObjectName sysname,
-    @Condition nvarchar(500),
-    @IncludeColumns nvarchar(max) = null, -- columnas explícitas para incluir separadas por coma
-    @ExcludeColumns nvarchar(max) = null, -- columnas a excluir separadas por coma
-    @ColumnsList nvarchar(max) output,
-    @ValidationCode int output -- 0=ok, 1=error validación
+    @SchemaName Sysname,
+    @ObjectName Sysname,
+    @Condition Nvarchar(500),
+    @IncludeColumns Nvarchar(Max) = Null, -- columnas explícitas para incluir separadas por coma
+    @ExcludeColumns Nvarchar(Max) = Null, -- columnas a excluir separadas por coma
+    @ColumnsList Nvarchar(Max) Output,
+    @ValidationCode Int Output -- 0=ok, 1=error validación
 )
 As
 Begin
-    Set nocount on;
+    Set Nocount On;
     Set @ValidationCode = 0;
-    Set @ColumnsList = null;
+    Set @ColumnsList = Null;
 
-    -- 1. obtener columnas reales del objeto
-    Declare @ColumnsTable table (ColumnId int, ColumnName sysname primary key);
+    -- 1. Obtener columnas reales del objeto
+    Declare @ColumnsTable Table (ColumnId Int, ColumnName Sysname Primary Key);
 
-    Insert into @ColumnsTable(ColumnId, ColumnName)
-    Select c.column_id, c.name
-    From sys.columns c
-    Inner join sys.objects o On o.object_id = c.object_id
-    Where o.name = @ObjectName
-      And schema_name(o.schema_id) = @SchemaName
-      And o.type In ('V', 'U');
+    Insert Into @ColumnsTable(ColumnId, ColumnName)
+    Select C.column_id, C.name
+    From Sys.columns C
+    Inner Join Sys.objects O On O.object_id = C.object_id
+    Where O.name = @ObjectName
+      And Schema_name(O.schema_id) = @SchemaName
+      And O.type In ('V', 'U');
 
-    If not exists (Select 1 From @ColumnsTable)
+    If Not Exists (Select 1 From @ColumnsTable)
     Begin
         Raiserror('No se encontraron columnas para %s.%s.', 16, 1, @SchemaName, @ObjectName);
         Set @ValidationCode = 1;
         Return;
     End
 
-    -- 2. procesar exclusiones
-    Declare @ExcludeTable table (ColumnName sysname primary key);
-    If @ExcludeColumns Is not null And ltrim(rtrim(@ExcludeColumns)) <> ''
+    -- 2. Procesar exclusiones
+    Declare @ExcludeTable Table (ColumnName Sysname Primary Key);
+    If @ExcludeColumns Is Not Null And Ltrim(Rtrim(@ExcludeColumns)) <> ''
     Begin
-        Insert into @ExcludeTable(ColumnName)
-        Select ltrim(rtrim(value)) collate Latin1_General_CI_AS
-        From string_split(@ExcludeColumns, ',')
-        Where ltrim(rtrim(value)) <> '';
+        Insert Into @ExcludeTable(ColumnName)
+        Select Ltrim(Rtrim(Value)) Collate Latin1_General_CI_AS
+        From String_Split(@ExcludeColumns, ',')
+        Where Ltrim(Rtrim(Value)) <> '';
     End
 
-    -- 3. procesar inclusiones
-    Declare @IncludeTable table (ColumnName sysname primary key);
-    If @IncludeColumns Is not null And ltrim(rtrim(@IncludeColumns)) <> ''
+    -- 3. Procesar inclusiones
+    Declare @IncludeTable Table (ColumnName Sysname Primary Key);
+    If @IncludeColumns Is Not Null And Ltrim(Rtrim(@IncludeColumns)) <> ''
     Begin
-        Insert into @IncludeTable(ColumnName)
-        Select ltrim(rtrim(value)) collate Latin1_General_CI_AS
-        From string_split(@IncludeColumns, ',')
-        Where ltrim(rtrim(value)) <> '';
+        Insert Into @IncludeTable(ColumnName)
+        Select Ltrim(Rtrim(Value)) Collate Latin1_General_CI_AS
+        From String_Split(@IncludeColumns, ',')
+        Where Ltrim(Rtrim(Value)) <> '';
     End
 
-    Declare @HasIncludeColumns bit = 0;
-    If @IncludeColumns Is not null And ltrim(rtrim(@IncludeColumns)) <> ''
+    Declare @HasIncludeColumns Bit = 0;
+    If @IncludeColumns Is Not Null And Ltrim(Rtrim(@IncludeColumns)) <> ''
         Set @HasIncludeColumns = 1;
 
-    -- 4. generar columnas finales
-    Declare @FinalColumns table (ColumnId int, ColumnName sysname primary key);
+    -- 4. Generar columnas finales
+    Declare @FinalColumns Table (ColumnId Int, ColumnName Sysname Primary Key);
 
     If @HasIncludeColumns = 1
     Begin
-        Insert into @FinalColumns(ColumnId, ColumnName)
-        Select c.ColumnId, c.ColumnName
-        From @ColumnsTable c
-        Inner join @IncludeTable i 
-            On ltrim(rtrim(c.ColumnName)) collate Latin1_General_CI_AS = i.ColumnName
-        Where not exists (
-            Select 1 From @ExcludeTable ex
-            Where ltrim(rtrim(ex.ColumnName)) collate Latin1_General_CI_AS =
-                  ltrim(rtrim(c.ColumnName)) collate Latin1_General_CI_AS
+        Insert Into @FinalColumns(ColumnId, ColumnName)
+        Select C.ColumnId, C.ColumnName
+        From @ColumnsTable C
+        Inner Join @IncludeTable I 
+            On Ltrim(Rtrim(C.ColumnName)) Collate Latin1_General_CI_AS = I.ColumnName
+        Where Not Exists (
+            Select 1 From @ExcludeTable Ex
+            Where Ltrim(Rtrim(Ex.ColumnName)) Collate Latin1_General_CI_AS =
+                  Ltrim(Rtrim(C.ColumnName)) Collate Latin1_General_CI_AS
         );
     End
     Else
     Begin
-        Insert into @FinalColumns(ColumnId, ColumnName)
+        Insert Into @FinalColumns(ColumnId, ColumnName)
         Select ColumnId, ColumnName
-        From @ColumnsTable c
-        Where not exists (
-            Select 1 From @ExcludeTable ex
-            Where ltrim(rtrim(ex.ColumnName)) collate Latin1_General_CI_AS =
-                  ltrim(rtrim(c.ColumnName)) collate Latin1_General_CI_AS
+        From @ColumnsTable C
+        Where Not Exists (
+            Select 1 From @ExcludeTable Ex
+            Where Ltrim(Rtrim(Ex.ColumnName)) Collate Latin1_General_CI_AS =
+                  Ltrim(Rtrim(C.ColumnName)) Collate Latin1_General_CI_AS
         );
     End
 
-    If not exists (Select 1 From @FinalColumns)
+    If Not Exists (Select 1 From @FinalColumns)
     Begin
         Raiserror('No hay columnas válidas para el objeto %s.%s con los filtros dados.', 16, 1, @SchemaName, @ObjectName);
         Set @ValidationCode = 1;
         Return;
     End
 
-    -- 5. generar lista de columnas
-    Select @ColumnsList = string_agg(quotename(ColumnName), ', ') within group (order by ColumnId)
+    -- 5. Generar lista de columnas
+    Select @ColumnsList = String_Agg(Quotename(ColumnName), ', ') Within Group (Order By ColumnId)
     From @FinalColumns;
 
-    -- 6. validar columnas en la condición
-    Declare @AllowedColumns table (ColumnName sysname);
-    Insert into @AllowedColumns(ColumnName)
+    -- 6. Validar columnas en la condición
+    Declare @AllowedColumns Table (ColumnName Sysname);
+    Insert Into @AllowedColumns(ColumnName)
     Select ColumnName From @ColumnsTable;
 
-    -- eliminar literales entre comillas simples
-    Declare @CondNoLiterals nvarchar(max) = @Condition;
-    While charindex('''', @CondNoLiterals) > 0
+    -- Lista de funciones SQL permitidas
+    Declare @AllowedFunctions Table (FuncName Sysname);
+    Insert Into @AllowedFunctions(FuncName)
+    Values ('LOWER'), ('UPPER'), ('LTRIM'), ('RTRIM'), ('LEN'), ('TRIM'),
+           ('CONVERT'), ('CAST'), ('ISNULL'), ('COALESCE');
+
+    -- Eliminar literales entre comillas simples
+    Declare @CondNoLiterals Nvarchar(Max) = @Condition;
+    While Charindex('''', @CondNoLiterals) > 0
     Begin
-        Declare @start int = charindex('''', @CondNoLiterals);
-        Declare @end int = charindex('''', @CondNoLiterals, @start + 1);
-        If @end = 0 break;
-        Set @CondNoLiterals = stuff(@CondNoLiterals, @start, @end - @start + 1, ' ');
+        Declare @start Int = Charindex('''', @CondNoLiterals);
+        Declare @end Int = Charindex('''', @CondNoLiterals, @start + 1);
+        If @end = 0 Break;
+        Set @CondNoLiterals = Stuff(@CondNoLiterals, @start, @end - @start + 1, ' ');
     End
 
-    -- normalizar separadores
-    Set @CondNoLiterals = replace(replace(replace(replace(@CondNoLiterals, '=', ' '), '>', ' '), '<', ' '), ';', ' ');
+    -- Normalizar separadores
+    Set @CondNoLiterals = Replace(Replace(Replace(Replace(@CondNoLiterals, '=', ' '), '>', ' '), '<', ' '), ';', ' ');
+    Set @CondNoLiterals = Replace(Replace(@CondNoLiterals, '(', ' '), ')', ' ');
 
-    Declare @InvalidCols nvarchar(max);
+    Declare @InvalidCols Nvarchar(Max);
 
-    Select @InvalidCols = string_agg(c, ', ')
+    Select @InvalidCols = String_Agg(C, ', ')
     From (
-        Select distinct value As c
-        From string_split(@CondNoLiterals, ' ')
-        Where ltrim(rtrim(value)) <> ''
-          And value not in (
-                Select ColumnName From @AllowedColumns
+        Select Distinct Upper(Ltrim(Rtrim(Value))) As C
+        From String_Split(@CondNoLiterals, ' ')
+        Where Ltrim(Rtrim(Value)) <> ''
+          And Upper(Value) Not In (
+                Select Upper(ColumnName) From @AllowedColumns
                 Union Select 'AND' Union Select 'OR' Union Select 'LIKE'
-                Union Select '(' Union Select ')' Union Select 'NOT'
-                Union Select '>=' Union Select '<=' Union Select '!='
-                Union Select 'IS' Union Select 'NULL'
+                Union Select 'NOT' Union Select '>=' Union Select '<=' Union Select '!='
+                Union Select 'IS' Union Select 'NULL' Union Select 'IN' Union Select 'BETWEEN'
+                Union Select FuncName From @AllowedFunctions
             )
-          And try_cast(value As decimal(38,10)) Is null
-    ) As badcols;
+          And Try_Cast(Value As Decimal(38,10)) Is Null
+    ) As BadCols;
 
-    If @InvalidCols Is not null And ltrim(rtrim(@InvalidCols)) <> ''
+    If @InvalidCols Is Not Null And Ltrim(Rtrim(@InvalidCols)) <> ''
     Begin
         Set @ValidationCode = 1;
         Raiserror('Condición inválida. Tokens no permitidos o columnas desconocidas: %s', 16, 1, @InvalidCols);
         Return;
     End
 End
-Go
+GO
 
 Declare @ColumnsList nvarchar(max),@ValidationCode int
 Exec [dbo].[uspGetColumnsAndValidateFilter] 'pro','vProducts','Active=1','productid,name','troquel',@ColumnsList output,@ValidationCode output
@@ -156,5 +163,10 @@ GO
 
 Declare @ColumnsList nvarchar(max),@ValidationCode int
 Exec [dbo].[uspGetColumnsAndValidateFilter] 'pro','vProducts','PPriceDate>=''20250804'' and PPriceDate<''20250812'' and PPrice>=0 and PPrice<=30000.25 and Units>=20 and Units<=30','','',@ColumnsList output,@ValidationCode output
+Select @ColumnsList,@ValidationCode
+GO
+
+Declare @ColumnsList nvarchar(max),@ValidationCode int
+Exec [dbo].[uspGetColumnsAndValidateFilter] 'pro','vProducts','lower(name) like ''relida%''','','',@ColumnsList output,@ValidationCode output
 Select @ColumnsList,@ValidationCode
 GO
