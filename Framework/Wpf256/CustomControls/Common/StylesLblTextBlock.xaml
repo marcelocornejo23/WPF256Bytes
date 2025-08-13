@@ -704,6 +704,7 @@
     </Style>
 
     <Style x:Key="LbvDGFlagSntStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="txtSetColor" Value="False"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>
@@ -751,6 +752,7 @@
     </Style>
 
     <Style x:Key="LbvDGFlagTraStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="txtSetColor" Value="False"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>
@@ -806,6 +808,7 @@
     </Style>
 
     <Style x:Key="LbvDGFlagOrdStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="txtSetColor" Value="False"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>
@@ -892,6 +895,7 @@
     </Style>
 
     <Style x:Key="LbvDGFlagActStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="txtSetColor" Value="False"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>

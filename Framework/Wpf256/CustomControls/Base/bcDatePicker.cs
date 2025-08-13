@@ -14,6 +14,10 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Microsoft.Windows.Controls;
 using System.Speech.Synthesis;
+using System.Reflection;
+using System.Runtime.Remoting.Contexts;
+using static System.Net.Mime.MediaTypeNames;
+using System.Data.SqlTypes;
 
 namespace Wpf256.CustomControls
 {
@@ -157,6 +161,21 @@ namespace Wpf256.CustomControls
                 PressKey(Key.Insert);
                 _InsertIsON = true;
             }
+            ccLblDatePicker ctr = ControlsHelper.FindParentccLblDatePicker(this);
+            if (ctr != null)
+            {
+                var contexto = this.DataContext;
+                var tipo = contexto.GetType();
+                var propiedad = tipo.GetProperty(ctr.Name, BindingFlags.Public | BindingFlags.Instance);
+                if (propiedad != null && propiedad.CanWrite)
+                {
+                    DateTime Date = (DateTime)propiedad.GetValue(contexto);
+                    if (Date.ToString("dd/MM/yy") == "01/01/01")
+                    {
+                        propiedad.SetValue(contexto, DateTime.Now.Date);
+                    }
+                }
+            }
         }
         #endregion
 
@@ -246,12 +265,12 @@ namespace Wpf256.CustomControls
         {
             if (dtpDateNow & (SelectedDate == null ||
                 ((DateTime)SelectedDate).ToString("dd/MM/yy") == "01/01/01"))
-                SelectedDate = DateTime.Now;
+                SelectedDate = DateTime.Now.Date;
             else
             {
                 if (SelectedDate == null ||
                 ((DateTime)SelectedDate).ToString("dd/MM/yy") == "01/01/01")
-                    SelectedDate = DateTime.Now;
+                    SelectedDate = DateTime.Now.Date;
             }
         }
         #endregion

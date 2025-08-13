@@ -77,6 +77,9 @@ namespace BrlDRO.Estadisticas
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
                     oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.TOT = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.TCOST = Bdl256.fnHelper.ConvertToDecimal(dr["TCOST"]);
+                    oEntity.TVTAS = Bdl256.fnHelper.ConvertToDecimal(dr["TVTAS"]);
+                    oEntity.TRENT = Bdl256.fnHelper.ConvertToDecimal(dr["TRENT"]);
                     oCollection.Add(oEntity);
                 }
             }

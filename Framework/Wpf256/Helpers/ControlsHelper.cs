@@ -252,6 +252,19 @@ namespace Wpf256
         }
         #endregion
 
+        #region FindParentccLblDatePicker
+        public static CustomControls.ccLblDatePicker FindParentccLblDatePicker(DependencyObject child)
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            if (parent == null) return null;
+            CustomControls.ccLblDatePicker parentUserControl = parent as CustomControls.ccLblDatePicker;
+            if (parentUserControl != null)
+                return parentUserControl;
+            else
+                return FindParentccLblDatePicker(parent);
+        }
+        #endregion
+
         #region FindParentbcDataGrid
         public static CustomControls.bcDataGrid FindParentbcDataGrid(DependencyObject child)
         {

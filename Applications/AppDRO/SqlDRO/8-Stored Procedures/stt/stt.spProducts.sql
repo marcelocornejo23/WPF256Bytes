@@ -77,6 +77,7 @@ As
 			*z.Units
 			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
 		TAverageCost=z.AverageCost
+			*z.Units
 			*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end),
 		TRent=(((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
 			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost))

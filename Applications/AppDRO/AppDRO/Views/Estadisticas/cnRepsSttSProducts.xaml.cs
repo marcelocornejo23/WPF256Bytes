@@ -68,17 +68,42 @@ namespace AppDRO
                             switch (obj.Orders)
                             {
                                 case 0:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.ProductID, x.ProductName })
-                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
-                                        {
-                                            ParentName = "",
-                                            EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
-                                            EntityName = y.First().ProductName,
-                                            TOT = y.Sum(z => z.TOT)
-                                        }).ToList();
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TVTAS = y.Sum(z => z.TVTAS),
+                                                TCOST = y.Sum(z => z.TCOST),
+                                                TRENT = y.Sum(z => z.TRENT),
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
                                     break;
                                 case 1:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().LaboratoryName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().LaboratoryName,
@@ -88,7 +113,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 2:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().DrugName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().DrugName,
@@ -98,7 +134,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 3:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().PTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.PTypeName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().PTypeName,
@@ -108,7 +155,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 4:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().HTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.HTypeName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().HTypeName,
@@ -118,7 +176,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 5:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustomerName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustomerName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().CustomerName,
@@ -128,7 +197,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 6:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().InvTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.InvTypeName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().InvTypeName,
@@ -138,7 +218,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 7:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().SPersonName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.SPersonName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().SPersonName,
@@ -148,7 +239,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 8:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().CustTypeName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.CustTypeName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().CustTypeName,
@@ -158,7 +260,18 @@ namespace AppDRO
                                         }).ToList();
                                     break;
                                 case 9:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.ProductID, x.ProductName })
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.ProductID, x.ProductName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = y.First().ProvinceName,
+                                                EntityID = Edl256.Helper.StrZero(y.First().ProductID, 5),
+                                                EntityName = y.First().ProductName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.ProvinceName, x.ProductID, x.ProductName })
                                         .Select(y => new EdlERP.Estadisticas.rpSttSum
                                         {
                                             ParentName = y.First().ProvinceName,
@@ -176,13 +289,23 @@ namespace AppDRO
                             {
                                 case 0:
                                 case 1:
-                                    oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName })
-                                        .Select(y => new EdlERP.Estadisticas.rpSttSum
-                                        {
-                                            ParentName = "",
-                                            EntityName = y.First().LaboratoryName,
-                                            TOT = y.Sum(z => z.TOT)
-                                        }).ToList();
+                                    if (obj.STypes == 3)
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TCOST) == 0 ? 0 :
+                                                    Math.Round(100 * y.Sum(z => z.TRENT) / y.Sum(z => z.TCOST), 2)
+                                            }).ToList();
+                                    else
+                                        oCol0 = obj.SttSum.GroupBy(x => new { x.LaboratoryName })
+                                            .Select(y => new EdlERP.Estadisticas.rpSttSum
+                                            {
+                                                ParentName = "",
+                                                EntityName = y.First().LaboratoryName,
+                                                TOT = y.Sum(z => z.TOT)
+                                            }).ToList();
                                     break;
                                 case 2:
                                     oCol0 = obj.SttSum.GroupBy(x => new { x.DrugName, x.LaboratoryName })
@@ -1013,7 +1136,7 @@ namespace AppDRO
                     oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                     FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttSum(), dt0, oCF);
                     break;
-                    #endregion
+                #endregion
                 case 1:
                     #region RepSttMen
                     if (obj.IsParamsChanged)
@@ -4587,7 +4710,7 @@ namespace AppDRO
                     oCF.Add(new Edl256.dtColumnFormat { Caption = "Decimals", MaxLength = 0, Format = "X" });
                     FormRep.BuildReport(new AppERP.Reports.Estadisticas.rpSttWek(), dt2, oCF);
                     break;
-                   #endregion
+                #endregion
                 case 3:
                     #region RepSttWed
                     if (obj.IsParamsChanged)

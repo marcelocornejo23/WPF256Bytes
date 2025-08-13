@@ -37,6 +37,14 @@ namespace Wpf256.CustomControls
     public class ccLblTextBlock : ccLblBase
     {
         #region Properties
+        public static DependencyProperty txtSetColorProperty =
+                DependencyProperty.Register("txtSetColor", typeof(bool), typeof(ccLblTextBlock),
+                new UIPropertyMetadata(true));
+        public bool txtSetColor
+        {
+            get { return (bool)GetValue(txtSetColorProperty); }
+            set { SetValue(txtForegroundProperty, value); }
+        }
         public static DependencyProperty txtForegroundProperty =
                 DependencyProperty.Register("txtForeground", typeof(Brush), typeof(ccLblTextBlock),
                 new UIPropertyMetadata(Brushes.Black));
@@ -86,8 +94,11 @@ namespace Wpf256.CustomControls
                     //// del texto es mayor que width
                     val.TextAlignment = txtTextAlignment;
                     val.FontWeight = txtFontWeight;
-                    val.Background = txtBackground;
-                    val.Foreground = txtForeground;
+                    if (txtSetColor)
+                    {
+                        val.Background = txtBackground;
+                        val.Foreground = txtForeground;
+                    }
                 }
             }
             catch (Exception ex)

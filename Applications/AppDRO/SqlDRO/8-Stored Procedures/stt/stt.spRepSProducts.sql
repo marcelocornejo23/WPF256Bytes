@@ -15,9 +15,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [stt].[uspRepSInvProdsDay]
 GO
 
---Exec [stt].[uspRepSInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,0,0,'20191001','20191031','mc'
---GO
-
 Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
 (
 	@STypes int,@CustomerID int,
@@ -31,6 +28,7 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
 	@UserLog varchar(20)
 )
 As
+--EXEC [stt].[uspRepSInvProdsSum] 3,0,0,0,0,0,0,0,0,0,0,0,0,'20250501','20251231','MC'
 Begin
 	Begin Try
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
@@ -46,7 +44,10 @@ Begin
 				when @STypes=2 then sum(z.TRent) 
 				when @STypes=3 then case when sum(z.TAverageCost)=0 then 0 else	
 					round(100*sum(z.TRent)/sum(z.TAverageCost),2) end
-				end
+				end,
+			TCOST=sum(z.TAverageCost),
+			TVTAS=sum(z.TPrice),
+			TRENT=sum(z.TRent)
 			From [sal].[Invoices] a
 			Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
 			Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID

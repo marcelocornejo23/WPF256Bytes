@@ -21,6 +21,9 @@ namespace EdlERP.Estadisticas
     public class rpSttSum : rpSttBase
     {
         public decimal TOT { get; set; }
+        public decimal TCOST { get; set; }
+        public decimal TVTAS { get; set; }
+        public decimal TRENT { get; set; }
     }
     #endregion
 
