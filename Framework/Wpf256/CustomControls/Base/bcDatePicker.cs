@@ -18,6 +18,7 @@ using System.Reflection;
 using System.Runtime.Remoting.Contexts;
 using static System.Net.Mime.MediaTypeNames;
 using System.Data.SqlTypes;
+using System.IO;
 
 namespace Wpf256.CustomControls
 {
@@ -161,21 +162,39 @@ namespace Wpf256.CustomControls
                 PressKey(Key.Insert);
                 _InsertIsON = true;
             }
-            ccLblDatePicker ctr = ControlsHelper.FindParentccLblDatePicker(this);
-            if (ctr != null)
+
+            #region SetInitValue
+            var contexto = this.DataContext;
+            var tipo = contexto.GetType();
+            BindingExpression be = null;
+            PropertyInfo pi = null;
+            dgDatePicker dgp = ControlsHelper.FindParentdgDatePicker(this);
+            if (dgp != null)
             {
-                var contexto = this.DataContext;
-                var tipo = contexto.GetType();
-                var propiedad = tipo.GetProperty(ctr.Name, BindingFlags.Public | BindingFlags.Instance);
-                if (propiedad != null && propiedad.CanWrite)
+                be = dgp.GetBindingExpression(dgDatePicker.SelectedDateProperty);
+                if (be != null)
                 {
-                    DateTime Date = (DateTime)propiedad.GetValue(contexto);
-                    if (Date.ToString("dd/MM/yy") == "01/01/01")
-                    {
-                        propiedad.SetValue(contexto, DateTime.Now.Date);
-                    }
+                    var path = be.ParentBinding.Path.Path;
+                    pi = tipo.GetProperty(path, BindingFlags.Public | BindingFlags.Instance);
                 }
             }
+            else
+            {
+                ccLblDatePicker ctr = ControlsHelper.FindParentccLblDatePicker(this);
+                if (ctr!=null && !String.IsNullOrEmpty(ctr.Name))
+                {
+                    pi = tipo.GetProperty(ctr.Name, BindingFlags.Public | BindingFlags.Instance);
+                }
+            }
+            if (pi != null && pi.CanWrite)
+            {
+                DateTime date = (DateTime)pi.GetValue(contexto);
+                if (date.ToString("dd/MM/yy") == "01/01/01")
+                {
+                    pi.SetValue(contexto, DateTime.Now.Date);
+                }
+            }
+            #endregion
         }
         #endregion
 

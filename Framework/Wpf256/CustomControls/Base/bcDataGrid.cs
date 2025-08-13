@@ -331,7 +331,7 @@ namespace Wpf256.CustomControls
         public void SetCtrls(Wpf256.Forms.Action FormAction, bool ReadOnly)
         {
             IsReadOnly = ReadOnly;
-            FormAction = FormAction;
+            this.FormAction = FormAction;
             IsReadOnlyChanged();
             SetValidationRules();
         }

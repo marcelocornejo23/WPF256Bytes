@@ -265,6 +265,19 @@ namespace Wpf256
         }
         #endregion
 
+        #region FindParentdgDatePicker
+        public static CustomControls.dgDatePicker FindParentdgDatePicker(DependencyObject child)
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            if (parent == null) return null;
+            CustomControls.dgDatePicker parentUserControl = parent as CustomControls.dgDatePicker;
+            if (parentUserControl != null)
+                return parentUserControl;
+            else
+                return FindParentdgDatePicker(parent);
+        }
+        #endregion
+
         #region FindParentbcDataGrid
         public static CustomControls.bcDataGrid FindParentbcDataGrid(DependencyObject child)
         {
