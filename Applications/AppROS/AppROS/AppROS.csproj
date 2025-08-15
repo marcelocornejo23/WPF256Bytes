@@ -207,6 +207,9 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Service.cs" />
+    <Compile Include="Views\Camoyte\cnRegsCamoyteAutorizaciones.xaml.cs">
+      <DependentUpon>cnRegsCamoyteAutorizaciones.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\IGM\Crud\cnCrudClientes.xaml.cs">
       <DependentUpon>cnCrudClientes.xaml</DependentUpon>
     </Compile>
@@ -356,6 +359,10 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\Camoyte\cnRegsCamoyteAutorizaciones.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\IGM\Crud\cnCrudClientes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

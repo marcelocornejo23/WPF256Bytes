@@ -48,6 +48,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Camoyte\cmAutorizaciones.cs" />
     <Compile Include="IGM\cmClientes.cs" />
     <Compile Include="IGM\cmCodigosEstados.cs" />
     <Compile Include="IGM\cmConflictos.cs" />
