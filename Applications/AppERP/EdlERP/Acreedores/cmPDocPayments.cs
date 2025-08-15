@@ -39,11 +39,15 @@ namespace EdlERP.Acreedores
             get { return _suppliername; }
             set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int SuppPayID
         {
             get { return _supppayid; }
             set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public string SuppPayName
         {
             get { return _supppayname; }

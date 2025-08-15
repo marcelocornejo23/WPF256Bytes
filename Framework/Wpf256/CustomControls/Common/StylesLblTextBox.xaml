@@ -107,6 +107,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="RangeSelector" Value="Integer"/>
+        <Setter Property="txtRegex" Value="^\d{0,9}$"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblTextBox}">
@@ -137,6 +138,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>        
         <Setter Property="cntVerticalOrientation" Value="False"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtRegex" Value="^\d{0,9}$"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblTextBox}">
@@ -164,6 +166,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="RangeSelector" Value="Decimal"/>
+        <Setter Property="txtRegex" Value="^\d{0,9}([.,]\d+)?$"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblTextBox}">
@@ -189,12 +192,12 @@
         </Setter>
         <Setter Property="txtDataType" Value="Numeric"/>
     </Style>
-
      
     <Style x:Key="LbhTextBoxDecimalStyle" TargetType="{x:Type cc:ccLblTextBox}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="cntVerticalOrientation" Value="False"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
+        <Setter Property="txtRegex" Value="^\d{0,9}([.,]\d+)?$"/>        
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblTextBox}">

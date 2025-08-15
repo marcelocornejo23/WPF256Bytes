@@ -204,25 +204,25 @@ namespace AppDRO
                     {
                         switch(IndexCol)
                         {
-                            case 24:
+                            case 25:
                                 item.Active = Enabled;
                                 break;
-                            case 25:
+                            case 26:
                                 item.Enabled = Enabled;
                                 break;
-                            case 26:
+                            case 27:
                                 item.UpdUPrice = Enabled;
                                 break;
-                            case 27:
+                            case 28:
                                 item.UpdLPrice = Enabled;
                                 break;
-                            case 28:
+                            case 29:
                                 item.UpdBaseCost = Enabled;
                                 break;
-                            case 34:
+                            case 35:
                                 item.Controlled = Enabled;
                                 break;
-                            case 35:
+                            case 36:
                                 item.UpdReplCosN = Enabled;
                                 break;
                         }

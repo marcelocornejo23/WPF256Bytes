@@ -27,7 +27,7 @@ Begin
 				then a.PPrice else a.LPrice end,
 			LPriceDate=case when a.UpdLPrice=1 and a.LPriceDate<>a.PPriceDate 
 				then a.PPriceDate else a.LPriceDate end,
-			a.UpdUPrice,a.UpdReplCost,a.UpdReplCosN,a.UpdBaseCost,
+			a.UpdUPrice,a.UpdReplCost,a.UpdReplCosN,a.UpdBaseCost,a.AverageCost,
 			a.CostCtrlNote,a.CostCtrlUser,a.CostCtrlDate,a.UCostCli,
 			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
 			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq

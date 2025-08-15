@@ -49,11 +49,19 @@ namespace Wpf256.CustomControls
         #region Properties
         int _valHeight = 20;
         public static DependencyProperty cntIsPrimaryKeyProperty =
-            DependencyProperty.Register("cntIsPrimaryKey", typeof(bool), typeof(ccLblBase), new UIPropertyMetadata(false));
+            DependencyProperty.Register("cntIsPrimaryKey", typeof(bool), typeof(ccLblTextBox), new UIPropertyMetadata(false));
         public bool cntIsPrimaryKey
         {
             get { return (bool)base.GetValue(cntIsPrimaryKeyProperty); }
             set { SetValue(cntIsPrimaryKeyProperty, value); }
+        }
+
+        public static readonly DependencyProperty txtRegexProperty =
+                DependencyProperty.Register(nameof(txtRegex), typeof(string), typeof(ccLblTextBox), new PropertyMetadata(string.Empty));
+        public string txtRegex
+        {
+            get => (string)GetValue(txtRegexProperty);
+            set => SetValue(txtRegexProperty, value);
         }
         #endregion
 
@@ -135,6 +143,7 @@ namespace Wpf256.CustomControls
                 val.OriginalFont = val.FontSize;
                 val.TextAlignment = txtTextAlignment;
                 val.FontWeight = txtFontWeight;
+                val.txtRegex = txtRegex;
             }
             #endregion
 

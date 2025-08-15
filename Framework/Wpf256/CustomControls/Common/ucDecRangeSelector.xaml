@@ -26,8 +26,9 @@
                         <cc:ccLblTextBox x:Name="NumIni" 
                             Key="Desde:" lblWidth="35" txtDecimals="2"
                             valWidth="90" valBinding="True" 
-                            txtStringFormatDisabled="###,###,###.00;;#"
-                            txtStringFormatEnabled="0.00;0.00;#"
+                            txtRegex=""
+                            txtStringFormatDisabled="###,###,###.00;-##,###,###.00;#"
+                            txtStringFormatEnabled="0.00;-0.00;#"                                    
                             cntMargin="0,0,0,0" cntTabOrder="1"
                             ValueChanged="NumIni_ValueChanged"
                             Style="{DynamicResource LbvTextBoxDecimalStyle}"/>
@@ -36,8 +37,9 @@
                         <cc:ccLblTextBox x:Name="NumEnd" 
                             Key="Hasta:" lblWidth="35" txtDecimals="2"
                             valWidth="90" valBinding="True" 
-                            txtStringFormatDisabled="###,###,###.00;;#"
-                            txtStringFormatEnabled="0.00;0.00;#"
+                            txtRegex=""
+                            txtStringFormatDisabled="###,###,###.00;-##,###,###.00;#"
+                            txtStringFormatEnabled="0.00;-0.00;#"
                             cntMargin="0,0,0,0" cntTabOrder="2"
                             ValueChanged="NumEnd_ValueChanged"
                             LostFocus="NumEnd_LostFocus"
@@ -48,3 +50,6 @@
         </Grid>
     </Border>
 </UserControl>
+
+    
+    

@@ -102,11 +102,15 @@ namespace EdlERP.Deudores
             get { return _customername; }
             set { _customername = value; RaisePropertyChanged("CustomerName"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int CustPayID
         {
             get { return _custpayid; }
             set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public string CustPayName
         {
             get { return _custpayname; }

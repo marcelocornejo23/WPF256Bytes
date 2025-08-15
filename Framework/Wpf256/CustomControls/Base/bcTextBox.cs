@@ -15,6 +15,7 @@ using System.Windows.Shapes;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Runtime.ConstrainedExecution;
+using System.Configuration;
 
 namespace Wpf256.CustomControls
 {
@@ -22,17 +23,24 @@ namespace Wpf256.CustomControls
     {
         public double OriginalWidth = 0;
         public double OriginalFont = 0;
+        public string txtRegex = "";
+        public Regex _regex;
         public bcTextBox()
         {
             SizeChanged += OnSizeChanged;
             TextChanged += OnTextChanged;
             Loaded += OnLoaded;
+            PreviewTextInput += OnPreviewTextInput;
         }
 
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             KeyBindingsHelper.AddKeyBinding(this, new WriteTextBoxCommand());
+            if (!String.IsNullOrEmpty(txtRegex))
+            {
+                _regex = new Regex(txtRegex);
+            }
         }
         #endregion
 
@@ -127,30 +135,26 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
-        public virtual void ValueChanged() { }
-
-    }
-
-    #region bcTextValid
-    public class bcTextValid : bcTextBox
-    {
-        public bcTextValid()
-        {
-            PreviewTextInput += OnPreviewTextInput;
-        }
-
         #region PreviewTextInput
-        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        private void OnPreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
         {
-            Validation(e);
+            PrevTextValid(sender, e);
+            if (!String.IsNullOrEmpty(txtRegex))
+            {
+                var tb = (TextBox)sender;
+                string proposed = tb.Text.Remove(tb.SelectionStart, tb.SelectionLength)
+                                          .Insert(tb.SelectionStart, e.Text);
+                e.Handled = !_regex.IsMatch(proposed);
+            }
         }
-        public virtual void Validation(TextCompositionEventArgs e) { }
         #endregion
+
+        public virtual void PrevTextValid(object sender, System.Windows.Input.TextCompositionEventArgs e) { }
+        public virtual void ValueChanged() { }
     }
-    #endregion
 
     #region bcTextBoxInteger
-    public class bcTextBoxInteger : bcTextValid
+    public class bcTextBoxInteger : bcTextBox
     {
         /// <summary>
         /// utilizo tag="0" para blanquear el control en bcApplication MouseDoubleClick
@@ -159,19 +163,6 @@ namespace Wpf256.CustomControls
         {
             Tag = "0";
         }
-
-        #region Validation
-        public override void Validation(TextCompositionEventArgs e)
-        {
-            //se convierte a Ascci del la tecla presionada
-            int ascci = Convert.ToInt32(Convert.ToChar(e.Text));
-            //verificamos que se encuentre en ese rango que son entre el 0 y el 9
-            if (ascci >= 48 && ascci <= 57)
-                e.Handled = false;
-            else
-                e.Handled = true;
-        }
-        #endregion
     }
     #endregion
 
@@ -183,7 +174,6 @@ namespace Wpf256.CustomControls
         {
             Tag = "0";
             KeyDown += OnKeyDown;
-            PreviewTextInput += OnPreviewTextInput;
             Loaded += OnLoaded;
         }
 
@@ -210,23 +200,10 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
-        #region OnKeyDown
-        private void OnKeyUp(object sender, KeyEventArgs e)
+        #region PrevTextValid
+        public override void PrevTextValid(object sender, System.Windows.Input.TextCompositionEventArgs e)
         {
-            //Tipeando 12* => 0.12, Tipeando 5* => 0.05
-            if (e.Key == Key.Multiply)
-            {
-                var txt = sender as TextBox;
-                string s = txt.Text;
-                txt.Text.Replace("*", "");
-            }
-        }
-        #endregion
-
-        #region PreviewTextInput
-        private void OnPreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
-        {
-            if(e.Text == "*")
+            if (e.Text == "*")
             {
                 var txt = sender as TextBox;
                 if (!String.IsNullOrEmpty(txt.Text))
@@ -235,22 +212,20 @@ namespace Wpf256.CustomControls
                     txt.Text = value.ToString();
                 }
             }
-            bool approvedDecimalPoint = false;
-            if (e.Text == ".")
+            else
             {
-                if (!((TextBox)sender).Text.Contains("."))
-                    approvedDecimalPoint = true;
-                ControlsHelper.SendKey(Key.Right);
+                if (e.Text == ".")
+                {
+                    ControlsHelper.SendKey(Key.Right);
+                }
             }
-            if (!(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
-                e.Handled = true;
         }
         #endregion
 
         #region ValueChanged
         public override void ValueChanged()
         {
-            if (!String.IsNullOrEmpty(Text))
+            if (!String.IsNullOrEmpty(Text) && Text.ToString() != "-")
             {
                 decimal value = Math.Round(Edl256.Helper.ConvertToDecimal(Text), Decimals);
                 Text = value.ToString();

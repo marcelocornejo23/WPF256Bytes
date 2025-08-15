@@ -973,6 +973,7 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region Properties
+        [Edl256.Help(HelpText = "NotQuery")]
         public string DocLet
         {
             get { return _doclet; }

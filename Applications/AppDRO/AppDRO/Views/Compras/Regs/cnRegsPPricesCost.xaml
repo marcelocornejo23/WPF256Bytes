@@ -352,6 +352,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="C.PROMEDIO" Width="80" IsReadOnly="True" SortMemberPath="AverageCost">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding AverageCost, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>                    
                     <DataGridTextColumn Binding="{Binding FlagColor3, UpdateSourceTrigger=PropertyChanged}" 
                         Header="C" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagColor3Style}"/>

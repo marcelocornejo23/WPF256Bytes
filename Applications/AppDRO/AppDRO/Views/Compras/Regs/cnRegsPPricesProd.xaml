@@ -312,8 +312,9 @@
                                 <TextBlock Text="{Binding BaseCostUnit, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
-                    </cc:dgTemplateColumn>     
-                    
+                    </cc:dgTemplateColumn>
+
+
                     <cc:dgTemplateColumn Header="STOMIN" Width="50">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
