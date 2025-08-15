@@ -83,9 +83,6 @@
     <Reference Include="Microsoft.Web.WebView2.Wpf, Version=1.0.3351.48, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
       <HintPath>..\..\Applications\AppDRO\packages\Microsoft.Web.WebView2.1.0.3351.48\lib\net462\Microsoft.Web.WebView2.Wpf.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\..\Applications\App256\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
     <Reference Include="PresentationFramework.Aero2" />
     <Reference Include="QRCoder, Version=1.4.1.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\Applications\App256\packages\QRCoder.1.4.1\lib\net40\QRCoder.dll</HintPath>
@@ -181,7 +178,6 @@
     <Compile Include="CustomControls\UserControls\ucFolderDialog.xaml.cs">
       <DependentUpon>ucFolderDialog.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Helpers\ApiService.cs" />
     <Compile Include="Helpers\AppTimer.cs" />
     <Compile Include="Helpers\ConverterHelper.cs" />
     <Compile Include="Helpers\EmailHelper.cs" />
