@@ -44,7 +44,7 @@
         
         <cc:ccLblTextBox Grid.Row="0" x:Name="LabelCode" 
             cntTabOrder="4"
-            valBinding="true"
+            valBinding="true" 
             cntIsRequired="true"                         
             Style="{DynamicResource proLabelCodeStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="PackID" 
@@ -65,7 +65,7 @@
             cntIsGridQuery="true"                             
             Style="{DynamicResource wpfActiveStyle}"/>
         <local:ccCboProducts Grid.Row="2" x:Name="ProductID" 
-            cntTabOrder="5" valWidth="213" val1Width="118"
+            cntTabOrder="5"
             valBinding="true" 
             cntIsRequired="true" 
             Style="{DynamicResource proProductMV2Style}"/>
@@ -94,10 +94,10 @@
             cntTabOrder="4" valBinding="True"
             Style="{DynamicResource proLabelGS1Style}"/>
         <cc:bcDataGrid x:Name="dtgProdPackSeries" Grid.Row="8" 
-            Margin="10,5,10,0" Width="421" Height="200" 
+            Margin="10,5,10,0" Width="446" Height="200" 
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="SERIE" Width="400">
+                <cc:dgTemplateColumn Header="SERIE" Width="425">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding LabelGS1}" 
@@ -122,7 +122,7 @@
             valWidth="230" cntMargin="10,5,10,0"
             Style="{DynamicResource wpfPrinterTrayStyle}"/>
         <cc:ccLblTextBlock Grid.Row="9" x:Name="SumQty" 
-            valWidth="50" cntMargin="372,5,0,0" valBinding="True"
+            valWidth="50" cntMargin="397,5,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>

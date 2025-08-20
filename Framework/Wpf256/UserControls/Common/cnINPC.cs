@@ -56,6 +56,13 @@ namespace Wpf256
                 {
                     ctrl.IsEnabled = ctrlsEnabled;
                 }
+                #region DatesIsTabStop
+                foreach (Wpf256.CustomControls.ccLblDatePicker ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblDatePicker>(this))
+                {
+                    ctrl.IsTabStop = FormAction == Wpf256.Forms.Action.Search ? false : true;
+                    //en las busquedas debe estar en falso para que no reciba el foco y no setee la fecha del dia
+                }
+                #endregion
             }
             catch (Exception ex)
             {

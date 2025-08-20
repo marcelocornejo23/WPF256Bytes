@@ -48,8 +48,9 @@
             Key="Etiquetado:" lblWidth="80"
             valBinding="True" cntMargin="300,0,10,0"    
             Style="{DynamicResource wpfActiveStyle}"/>
+        <!--valWidth="213" val1Width="118"-->
         <dro:ccCboProducts Grid.Row="3" x:Name="ProductID" 
-            cntTabOrder="5" valWidth="213" val1Width="118"
+            cntTabOrder="5"
             valBinding="true" 
             cntIsRequired="true"
             cntIsGridQuery="true"                 

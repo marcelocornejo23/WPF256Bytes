@@ -67,7 +67,6 @@
         <Setter Property="valWidth" Value="80"/>
         <Setter Property="txtStringFormatDisabled" Value="dd/MM/yy"/>
         <Setter Property="txtStringFormatEnabled" Value="dd/MM/yy"/>
-        <Setter Property="IsTabStop" Value="False"/>
     </Style>
 
     <Style x:Key="wpfDateHourMinStyle" TargetType="{x:Type cc:ccLblDatePicker}" 

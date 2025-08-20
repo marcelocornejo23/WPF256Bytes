@@ -28,7 +28,7 @@ Begin
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
-			Left Outer Join [sal].[vInvDesProdsSum] z On a.DocID=z.DocID
+			Left Outer Join [stt].[vInvDesProdsSum] z On a.DocID=z.DocID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
@@ -94,7 +94,7 @@ Begin
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
-				Left Outer Join [sal].[vInvDesProdsSum] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vInvDesProdsSum] z On a.DocID=z.DocID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
@@ -155,7 +155,7 @@ Begin
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
-				Left Outer Join [sal].[vInvDesProdsSum] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vInvDesProdsSum] z On a.DocID=z.DocID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
@@ -217,7 +217,7 @@ Begin
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
-				Left Outer Join [sal].[vInvDesProdsSum] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vInvDesProdsSum] z On a.DocID=z.DocID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
@@ -303,7 +303,7 @@ Begin
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
 				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
-				Left Outer Join [sal].[vInvDesProdsSum] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vInvDesProdsSum] z On a.DocID=z.DocID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
@@ -326,5 +326,4 @@ Begin
 	End Catch
 End	
 GO
-
 

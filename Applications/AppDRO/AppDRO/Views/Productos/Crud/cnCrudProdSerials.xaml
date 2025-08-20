@@ -70,9 +70,10 @@
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Labelled" 
             Key="Etiquetado:" lblWidth="80"
             valBinding="True" cntMargin="280,0,10,0"    
-            Style="{DynamicResource wpfActiveStyle}"/>        
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <!--valWidth="213" val1Width="118"-->
         <local:ccCboProducts Grid.Row="2" x:Name="ProductID" 
-            cntTabOrder="5" valWidth="213" val1Width="118"
+            cntTabOrder="5" 
             valBinding="true" 
             cntIsRequired="true"
             Style="{DynamicResource proProductMV2Style}"/>        

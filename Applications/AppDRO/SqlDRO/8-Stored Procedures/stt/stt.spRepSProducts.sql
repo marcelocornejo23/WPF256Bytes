@@ -49,8 +49,8 @@ Begin
 			TVTAS=sum(z.TPrice),
 			TRENT=sum(z.TRent)
 			From [sal].[Invoices] a
-			Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
-			Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
+			Left Outer Join [stt].[vInvDesProdsDet] z On a.DocID=z.DocID
+			Left Outer Join [stt].[vProdClips] y On z.ProductID=y.ProductID
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
@@ -134,8 +134,8 @@ Begin
 						round(100*sum(z.TRent)/sum(z.TAverageCost),2) end
 					end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
-				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
+				Left Outer Join [stt].[vInvDesProdsDet] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
@@ -214,8 +214,8 @@ Begin
 						round(100*sum(z.TRent)/sum(z.TAverageCost),2) end
 					end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
-				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
+				Left Outer Join [stt].[vInvDesProdsDet] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
@@ -295,8 +295,8 @@ Begin
 						round(100*sum(z.TRent)/sum(z.TAverageCost),2) end
 					end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
-				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
+				Left Outer Join [stt].[vInvDesProdsDet] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
@@ -400,8 +400,8 @@ Begin
 						round(100*sum(z.TRent)/sum(z.TAverageCost),2) end
 					end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
-				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
+				Left Outer Join [stt].[vInvDesProdsDet] z On a.DocID=z.DocID
+				Left Outer Join [stt].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
