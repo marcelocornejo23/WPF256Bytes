@@ -87,7 +87,9 @@
     <Compile Include="Compras\brPReceivingsRev.cs" />
     <Compile Include="Deudores\brAccountsManagers.cs" />
     <Compile Include="Deudores\brCustomers.cs" />
+    <Compile Include="Estadisticas\brRepSttPProdsInv.cs" />
     <Compile Include="Estadisticas\brRepSttPProducts.cs" />
+    <Compile Include="Estadisticas\brRepSttSProdsInv.cs" />
     <Compile Include="ObrasSociales\brAdmAgreements.cs" />
     <Compile Include="ObrasSociales\brDiagnoses.cs" />
     <Compile Include="ObrasSociales\brInsurances.cs" />

@@ -18,6 +18,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Management;
 using System.IO;
+using System.Windows.Threading;
 
 namespace Wpf256
 {
@@ -91,6 +92,7 @@ namespace Wpf256
                 {
                     try
                     {
+                        pgbProcess.Update(3);
                         rep.MsgRep = "";
                         rep.SetReport(this);
                         MsgRep = rep.MsgRep;

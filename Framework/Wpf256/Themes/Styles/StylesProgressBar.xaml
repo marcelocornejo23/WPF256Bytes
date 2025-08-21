@@ -85,6 +85,11 @@
                          Margin="-100,0,0,0" />
                             </Grid>
                         </Border>
+                        <TextBlock Text="P R O C E S A N D O..."
+                               FontWeight="Bold"
+                               Foreground="Black"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

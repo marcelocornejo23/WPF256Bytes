@@ -133,6 +133,7 @@ As
 			a.ProductID>70000 and x.ProductID is null then 0 
 			else isnull(x.ProductID,a.ProductID) end
 		Left Outer Join [pro].[SaleTypes] z On z.HTypeID=isnull(y.HTypeID,99)) z
+	Where case when substring(z.Name,1,1)='-' then 0 else 1 end=1
 	Group By ProductID,Name,LaboratoryID,DrugID,PTypeID,HTypeID,
 		LaboratoryName,DrugName,PTypeName,HTypeName
 GO

@@ -348,6 +348,8 @@
     <None Include="8-Stored Procedures\pur\pur.spIncomes.sql" />
     <None Include="4-Triggers\pur\pur.trIncomes.sql" />
     <None Include="0-Data Base\CaracteresRaros.sql" />
+    <None Include="8-Stored Procedures\stt\stt.spRepSProdsInv.sql" />
+    <None Include="8-Stored Procedures\stt\stt.spRepPProdsInv.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

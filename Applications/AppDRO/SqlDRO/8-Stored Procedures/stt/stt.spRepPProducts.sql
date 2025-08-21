@@ -15,9 +15,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [stt].[uspRepPInvProdsDay]
 GO
 
---Exec [stt].[uspRepPInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,'20240101','20241231','MC'
---GO
-
 Create Or Alter Procedure [stt].[uspRepPInvProdsSum]
 (
 	@STypes int,@SupplierID int,
@@ -30,6 +27,7 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsSum]
 	@UserLog varchar(20)
 )
 As
+--Exec [stt].[uspRepPInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,'20240101','20241231','MC'
 Begin
 	Begin Try
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
@@ -310,7 +308,7 @@ Begin
 			D07=case when [07] is null then 0 else [07] end,
 			D08=case when [08] is null then 0 else [08] end,	
 			D09=case when [09] is null then 0 else [09] end,
-			D10=case when [10] is null then 0 else [10] end,			
+			D10=case when [10] is null then 0 else [10] end,
 			D11=case when [11] is null then 0 else [11] end,
 			D12=case when [12] is null then 0 else [12] end,
 			D13=case when [13] is null then 0 else [13] end,
@@ -377,3 +375,6 @@ Begin
 	End Catch
 End	
 GO
+
+
+

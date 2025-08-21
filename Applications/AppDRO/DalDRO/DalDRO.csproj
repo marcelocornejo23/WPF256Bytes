@@ -81,7 +81,9 @@
     <Compile Include="Deudores\daSRepInvDocs.cs" />
     <Compile Include="Deudores\daSRepInvDocp.cs" />
     <Compile Include="Deudores\daSLogAgents.cs" />
+    <Compile Include="Estadisticas\daRepSttPProdsInv.cs" />
     <Compile Include="Estadisticas\daRepSttPProducts.cs" />
+    <Compile Include="Estadisticas\daRepSttSProdsInv.cs" />
     <Compile Include="Estadisticas\daRepSttSProducts.cs" />
     <Compile Include="General\daParameters.cs" />
     <Compile Include="Logistica\daBoxes.cs" />

@@ -1,0 +1,61 @@
+﻿<ui:cnReps x:Class="AppDRO.cnRepsSttPProdsInv"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
+            Key="Desde:" valBinding="True"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateEnd" 
+            Key="Hasta:" valBinding="True"
+            cntMargin="235,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+        <dro:ccCboProducts Grid.Row="1" x:Name="ProductID" 
+            Key="Producto:" valBinding="true" valWidth="250"
+            Style="{DynamicResource proProductRepStyle}"/>
+        <dro:ccCboLaboratories Grid.Row="2" x:Name="LaboratoryID" 
+            Key="Laboratorio:" valBinding="true" valWidth="250"
+            cboUnClassifiedID="10000"
+            Style="{DynamicResource alfLaboratoryStyle}"/>
+        <dro:ccCboDrugs Grid.Row="3" x:Name="DrugID" 
+            Key="Droga:" valBinding="true" valWidth="250"
+            cboUnClassifiedID="10000" 
+            Style="{DynamicResource alfDrugStyle}"/>
+        <dro:ccCboProductTypes Grid.Row="4" x:Name="PTypeID" 
+            Key="Tipo de Producto:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <dro:ccCboProdSaleTypes Grid.Row="5" x:Name="HTypeID" 
+            Key="Comercializacion:" valBinding="true" valWidth="250"
+            cboMaxItemsCollection="99"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <dro:ccCboProductGroups Grid.Row="6" x:Name="GroupProdID" 
+            Key="Grupo de Producto:" valBinding="true" valWidth="250"
+            Style="{DynamicResource genEntityGroupsStyle}"/>
+    </Grid>
+</ui:cnReps>
+
+

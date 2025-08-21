@@ -15,3 +15,9 @@ Insert Into dbo.Menu (PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,Use
 	Values (9,6,'','Estadistica Pagos','AppERP','ucReps','cnRepsSttPPayments','SttReport','','',0)
 GO
 
+Insert Into dbo.Menu (PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter,Note,AccessFilterID)
+	Values (9,2,'','Estadistica Vtas Unidades','AppDRO','ucReps','cnRepsSttSProdsInv','SttReport','','',0)
+Insert Into dbo.Menu (PadID,OrdNum,SubMenu,Header,AssemblyName,ParentControl,UserControl,Icon,Parameter,Note,AccessFilterID)
+	Values (9,5,'','Estadistica Comp Unidades','AppDRO','ucReps','cnRepsSttPProdsInv','SttReport','','',0)
+GO
+

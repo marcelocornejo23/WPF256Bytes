@@ -29,6 +29,7 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
 )
 As
 --EXEC [stt].[uspRepSInvProdsSum] 3,0,0,0,0,0,0,0,0,0,0,0,0,'20250501','20251231','MC'
+--EXEC [stt].[uspRepSInvProdsSum] 3,0,0,0,0,0,0,83542,0,0,0,0,0,'20250501','20251231','MC'
 Begin
 	Begin Try
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
@@ -59,6 +60,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and a.StdID Not In ('A','C')
 				and z.DocID is not null
+				and y.ProductID is not null
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
@@ -143,6 +145,7 @@ Begin
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 					and z.DocID is not null
+					and y.ProductID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -223,6 +226,7 @@ Begin
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 					and z.DocID is not null
+					and y.ProductID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -304,6 +308,7 @@ Begin
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 					and z.DocID is not null
+					and y.ProductID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -409,6 +414,7 @@ Begin
 				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 					and z.DocID is not null
+					and y.ProductID is not null
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
@@ -437,3 +443,5 @@ Begin
 	End Catch
 End	
 GO
+
+
