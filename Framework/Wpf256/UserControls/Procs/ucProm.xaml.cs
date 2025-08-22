@@ -66,9 +66,9 @@ namespace Wpf256
                     try
                     {
                         dkpBtnProc.Visibility = Visibility.Collapsed;
-                        dkpProcRun.Visibility = Visibility.Visible;
-                        LblProcRun.Key = "P R O C E S A N D O";
-                        LblProcRun.Value = "";
+                        //dkpProcRun.Visibility = Visibility.Visible;
+                        //LblProcRun.Key = "P R O C E S A N D O";
+                        //LblProcRun.Value = "";
                         foreach (cnProm cnp in ControlsHelper.FindVisualChildren<cnProm>(this))
                         {
                             cnp.Execute(obj.ProcID);
@@ -97,7 +97,7 @@ namespace Wpf256
             SetContainerEnabled(true);
             btnEnabled(btnInitEnabled);
             dkpBtnProc.Visibility = Visibility.Visible;
-            dkpProcRun.Visibility = Visibility.Collapsed;
+            //dkpProcRun.Visibility = Visibility.Collapsed;
             dkpResult.Visibility = Visibility.Collapsed;
         }
         #endregion

@@ -396,7 +396,7 @@
                                 Style="{DynamicResource genNoteStyle}"/>
                         </Grid>
                         <cc:ccProgressBar Grid.Row="4" x:Name="pgbProcess" 
-                            Width="325" Margin="10,5,10,0"
+                            Width="345" Margin="5,5,5,0"
                             Style="{DynamicResource ProgressBarCollapsedStyle}"/>
                     </Grid>
                 </DockPanel>

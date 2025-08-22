@@ -53,12 +53,12 @@
                             Click="btnProcess_Click"            
                             Style="{DynamicResource ButtonStyle}"/>
                     </DockPanel>
-                    <DockPanel Grid.Row="3" Name="dkpProcRun" 
+                    <!--<DockPanel Grid.Row="3" Name="dkpProcRun" 
                         HorizontalAlignment="Center" Visibility="Collapsed">
                         <cc:ccLblTextBlox  x:Name="LblProcRun" 
                             valWidth="360" txtHeight="40" cntMargin="0,0,0,5"
                             Style="{DynamicResource LblProcRunStyle}"/>
-                    </DockPanel>
+                    </DockPanel>-->
                     <cc:ccProgressBar Grid.Row="4" Margin="0,0,0,5" x:Name="pgbProcPar" EndType="False"
                         Width="360" Style="{DynamicResource ProgressParCollapsedStyle}"/>
                     <cc:ccProgressBar Grid.Row="5" Margin="0,0,0,0" x:Name="pgbProcess" 

@@ -61,8 +61,8 @@ namespace Wpf256
                     try
                     {
                         dkpProgress.Visibility = Visibility.Visible;
-                        LblProcRun.Key = "P R O C E S A N D O";
-                        LblProcRun.Value = "";
+                        //LblProcRun.Key = "P R O C E S A N D O";
+                        //LblProcRun.Value = "";
                         foreach (cnProf cnp in ControlsHelper.FindVisualChildren<cnProf>(this))
                         {
                             cnp.Execute(obj.ProcID);

@@ -85,11 +85,23 @@
                          Margin="-100,0,0,0" />
                             </Grid>
                         </Border>
-                        <TextBlock Text="P R O C E S A N D O..."
-                               FontWeight="Bold"
-                               Foreground="Black"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"/>
+                        <TextBlock Text="P R O C E S A N D O ..."
+                            FontWeight="Bold"
+                            Foreground="Black"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+                            <TextBlock.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="1.0" To="0.2"
+                                     Duration="0:0:0.5"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </TextBlock.Triggers>
+                        </TextBlock>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

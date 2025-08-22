@@ -24,6 +24,11 @@ namespace Wpf256
 {
     public partial class ucReps : bcChildWindow
     {
+        Edl256.cmReps objRep;
+        private string RepParams = "";
+        private string MsgRep = "";
+        private bool ErrRep= false;
+        private Exception exRep;
         private CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         private DataTable oDT;
         private List<Edl256.dtColumnFormat> oCF;
@@ -38,6 +43,8 @@ namespace Wpf256
             Loaded += OnLoaded;
             Unloaded += base.ucUnLoaded;
             InitializeComponent();
+            DataContext = new Edl256.cmReps();
+            objRep = (Edl256.cmReps)DataContext;
         }
 
         #region Loaded
@@ -58,27 +65,28 @@ namespace Wpf256
         }
         #endregion
 
+
         #region btnProcess
-        private void btnProcess_Click(object sender, RoutedEventArgs e)
+        private async void btnProcess_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                RepParams = GetRepParams();
                 ReportName = Report.DisplayValue;
                 if (STypes.Visibility == Visibility.Visible)
                 {
                     ReportName += " " + STypes.DisplayValue;
                 }
-                Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-                obj.VerticalOrientation = ReportTypes[Report.SelectedIndex].VerticalOrientation;
-                if (RepTarget.SelectedIndex == 2 & !obj.FileTXT & !obj.FileXLS & !obj.FilePDF)
+                objRep.VerticalOrientation = ReportTypes[Report.SelectedIndex].VerticalOrientation;
+                if (RepTarget.SelectedIndex == 2 & !objRep.FileTXT & !objRep.FileXLS & !objRep.FilePDF)
                 {
                     CustomControls.TaskDialog.Show("GENERACION DE ARCHIVOS", "NO HA SELECIONADO NINGUN TIPO DE ARCHIVO");
                     return;
                 }
-                if (obj.Email & (obj.EmailToAddress == "" || obj.EmailSubject == ""))
+                if (objRep.Email & (objRep.EmailToAddress == "" || objRep.EmailSubject == ""))
                 {
-                    string msg = obj.EmailToAddress == "" ? "NO HA INGRESADO LAS DIRECCIONES DE CORREO DE DESTINO" : "";
-                    msg = obj.EmailSubject != "" ? msg : (msg.Length == 0 ? "" : msg + Environment.NewLine) +
+                    string msg = objRep.EmailToAddress == "" ? "NO HA INGRESADO LAS DIRECCIONES DE CORREO DE DESTINO" : "";
+                    msg = objRep.EmailSubject != "" ? msg : (msg.Length == 0 ? "" : msg + Environment.NewLine) +
                         "NO HA INGRESADO EL ASUNTO DEL EMAIL";
                     CustomControls.TaskDialog.Show("ENVIO DE EMAIL", msg);
                     return;
@@ -86,16 +94,57 @@ namespace Wpf256
                 pgbProcess.Begin(5);
                 pgbProcess.Update(2);
                 TabIndex++;
-                bool ErrRep = false;
-                string MsgRep = "";
+                ErrRep = false;
+                MsgRep = "";
+
+                //foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
+                //{
+                //    try
+                //    {
+                //        rep.MsgRep = "";
+                //        rep.SetReport(this);
+                //        MsgRep = rep.MsgRep;
+                //    }
+                //    catch (Exception ex)
+                //    {
+                //        ErrRep = true;
+                //        CustomControls.TaskDialog.ShowWarning(ex);
+                //    }
+                //}
+
                 foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
                 {
                     try
                     {
-                        pgbProcess.Update(3);
-                        rep.MsgRep = "";
-                        rep.SetReport(this);
-                        MsgRep = rep.MsgRep;
+                        exRep = null;
+                        await Task.Run(() =>
+                        {
+                            try
+                            {
+                                rep.MsgRep = "";
+                                rep.SetReport(this);
+                                MsgRep = rep.MsgRep;
+                            }
+                            catch (Exception ex)
+                            {
+                                exRep = ex;
+                            }
+                        });
+                        if (exRep != null)
+                        {
+                            ErrRep = true;
+                            CustomControls.TaskDialog.ShowWarning(exRep);
+                        }
+                        else
+                        {
+                            if (oDT != null)
+                            {
+                                if (oDT.Rows.Count != 0)
+                                {
+                                    Wpf256.ReportHelper.Build(oCR, objRep.VerticalOrientation, oDT, ReportName, RepParams);
+                                }
+                            }
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -226,44 +275,44 @@ namespace Wpf256
                                         oCR.PrintOptions.PaperOrientation = PaperOrientation.Landscape;
                                     oCR.PrintOptions.NoPrinter = false;
                                     oCR.PrintOptions.PrinterName = val.SelectedValue.ToString();
-                                    oCR.PrintToPrinter(obj.PrnCopies, false, obj.PrnParcial ? obj.PrnPageIni : 0, obj.PrnParcial ? obj.PrnPageEnd : 0);
+                                    oCR.PrintToPrinter(objRep.PrnCopies, false, objRep.PrnParcial ? objRep.PrnPageIni : 0, objRep.PrnParcial ? objRep.PrnPageEnd : 0);
                                     break;
                                 case 2:
                                     #region Files
-                                    obj.Folder = Folder.Text + (obj.FileZIP ? "\\ZIP" : "");
+                                    objRep.Folder = Folder.Text + (objRep.FileZIP ? "\\ZIP" : "");
                                     string DateFolderType = "";
                                     string DateFileType = "T";
                                     List<string> Attachments = new List<string>();
-                                    if (obj.FileTXT)
+                                    if (objRep.FileTXT)
                                     {
-                                        string[] TxtFile = TxtFileHelper.WriteDataTableToTXT(oDT, oCF, obj.Folder, obj.FileName, "TXT",
-                                            DateFolderType, DateFileType, obj.TxtHeader, obj.TxtSchema, obj.TxtFixed, obj.TxtSeparator);
+                                        string[] TxtFile = TxtFileHelper.WriteDataTableToTXT(oDT, oCF, objRep.Folder, objRep.FileName, "TXT",
+                                            DateFolderType, DateFileType, objRep.TxtHeader, objRep.TxtSchema, objRep.TxtFixed, objRep.TxtSeparator);
                                         Attachments.Add(TxtFile[0]);
                                         if (TxtFile.Length == 2)
                                             Attachments.Add(TxtFile[1]);
                                     }
-                                    if (obj.FileXLS)
+                                    if (objRep.FileXLS)
                                     {
-                                        string XlsFile = XlsFileHelper.WriteDataTableToXLS(oDT, obj.Folder, obj.FileName, "XLS",
+                                        string XlsFile = XlsFileHelper.WriteDataTableToXLS(oDT, objRep.Folder, objRep.FileName, "XLS",
                                             DateFolderType, DateFileType);
                                         Attachments.Add(XlsFile);
                                     }
-                                    if (obj.FilePDF)
+                                    if (objRep.FilePDF)
                                     {
-                                        string PdfFile = PdfFileHelper.WriteReportToPDF(oCR, obj.Folder, obj.FileName, "PDF",
+                                        string PdfFile = PdfFileHelper.WriteReportToPDF(oCR, objRep.Folder, objRep.FileName, "PDF",
                                             DateFolderType, DateFileType);
                                         Attachments.Add(PdfFile);
                                     }
-                                    if (obj.FileZIP)
+                                    if (objRep.FileZIP)
                                     {
-                                        string ZipFile = FilesHelper.ZipFolder(obj.Folder, Folder.Text, obj.FileName, "ZIP",
+                                        string ZipFile = FilesHelper.ZipFolder(objRep.Folder, Folder.Text, objRep.FileName, "ZIP",
                                             DateFolderType, DateFileType, true);
                                         Attachments.Clear();
                                         Attachments.Add(ZipFile);
                                     }
-                                    if (obj.Email)
+                                    if (objRep.Email)
                                     {
-                                        EmailHelper.Send(obj.EmailToAddress, obj.EmailSubject, obj.EmailBody, Attachments);
+                                        EmailHelper.Send(objRep.EmailToAddress, objRep.EmailSubject, objRep.EmailBody, Attachments);
                                     }
                                     break;
                                     #endregion
@@ -272,7 +321,7 @@ namespace Wpf256
                     }
                 }
                 pgbProcess.End();
-                obj.IsParamsChanged = false;
+                objRep.IsParamsChanged = false;
             }
             catch (Exception exCmd)
             {
@@ -283,7 +332,9 @@ namespace Wpf256
                 pgbProcess.End();
             }
         }
+        #endregion
 
+        #region PreviewReport
         public void PreviewReport(ucReportForm rep)
         {
             try
@@ -383,10 +434,9 @@ namespace Wpf256
             {
                 ReportName += " " + STypes.DisplayValue;
             }
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            obj.Report = Report.SelectedIndex;
-            obj.FileName = ReportName.Replace(" ", "_");
-            obj.EmailSubject = ReportName;
+            objRep.Report = Report.SelectedIndex;
+            objRep.FileName = ReportName.Replace(" ", "_");
+            objRep.EmailSubject = ReportName;
             string PrnForm = ReportTypes[Report.SelectedIndex].PrintForm;
             PrnTrays.UpdList(MenuID, PrnForm);
             foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
@@ -436,7 +486,7 @@ namespace Wpf256
                     grdPrinterEnabled(false);
                     grdFilesEnabled(true);
                     grdTxtEnabled(true);
-                    grdEmailEnabled(obj.Email);
+                    grdEmailEnabled(objRep.Email);
                     break;
             }
         }
@@ -446,8 +496,8 @@ namespace Wpf256
             PrnTrays.IsEnabled = Enabled;
             PrnCopies.IsEnabled = Enabled;
             PrnParcial.IsEnabled = Enabled;
-            PrnPageIni.IsEnabled = PrnParcial.IsEnabled & obj.PrnParcial ? Enabled : false;
-            PrnPageEnd.IsEnabled = PrnParcial.IsEnabled & obj.PrnParcial ? Enabled : false;
+            PrnPageIni.IsEnabled = PrnParcial.IsEnabled & objRep.PrnParcial ? Enabled : false;
+            PrnPageEnd.IsEnabled = PrnParcial.IsEnabled & objRep.PrnParcial ? Enabled : false;
         }
 
         private void PrnParcial_ValueChanged(object sender, RoutedEventArgs e)
@@ -457,15 +507,14 @@ namespace Wpf256
         }
         private void grdFilesEnabled(bool Enabled)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            FileName.IsEnabled = obj.Files;
-            FileName.cntIsRequiredChanged(obj.Files);
-            Folder.IsEnabled = obj.Files;
+            FileName.IsEnabled = objRep.Files;
+            FileName.cntIsRequiredChanged(objRep.Files);
+            Folder.IsEnabled = objRep.Files;
             btnFileTXT.IsEnabled = Enabled;
             btnFileXLS.IsEnabled = Enabled;
             btnFilePDF.IsEnabled = Enabled;
-            btnFileZIP.IsEnabled = obj.Files ? Enabled : false;
-            btnEmail.IsEnabled = obj.Files ? Enabled : false;
+            btnFileZIP.IsEnabled = objRep.Files ? Enabled : false;
+            btnEmail.IsEnabled = objRep.Files ? Enabled : false;
         }
         private void grdTxtEnabled(bool Enabled)
         {
@@ -476,53 +525,47 @@ namespace Wpf256
         }
         private void grdEmailEnabled(bool Enabled)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            grdEmail.Visibility = obj.Files & Enabled ? Visibility.Visible : Visibility.Collapsed;
-            EmailToAddress.IsEnabled = obj.Files ? Enabled : false;
-            EmailSubject.IsEnabled = obj.Files ? Enabled : false;
-            EmailBody.IsEnabled = obj.Files ? Enabled : false;
+            grdEmail.Visibility = objRep.Files & Enabled ? Visibility.Visible : Visibility.Collapsed;
+            EmailToAddress.IsEnabled = objRep.Files ? Enabled : false;
+            EmailSubject.IsEnabled = objRep.Files ? Enabled : false;
+            EmailBody.IsEnabled = objRep.Files ? Enabled : false;
         }
         private void btnFileTXT_Click(object sender, RoutedEventArgs e)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            obj.FileTXT = !obj.FileTXT;
-            btnFileTXT.Tag = obj.FileTXT.ToString();
-            grdTxt.Visibility = obj.FileTXT ? Visibility.Visible : Visibility.Collapsed;
+            objRep.FileTXT = !objRep.FileTXT;
+            btnFileTXT.Tag = objRep.FileTXT.ToString();
+            grdTxt.Visibility = objRep.FileTXT ? Visibility.Visible : Visibility.Collapsed;
             grdFilesEnabled(true);
-            grdEmailEnabled(obj.Email);
+            grdEmailEnabled(objRep.Email);
         }
 
         private void btnFileXLS_Click(object sender, RoutedEventArgs e)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            obj.FileXLS = !obj.FileXLS;
-            btnFileXLS.Tag = obj.FileXLS ? "True" : "False";
+            objRep.FileXLS = !objRep.FileXLS;
+            btnFileXLS.Tag = objRep.FileXLS ? "True" : "False";
             grdFilesEnabled(true);
-            grdEmailEnabled(obj.Email);
+            grdEmailEnabled(objRep.Email);
         }
 
         private void btnFilePDF_Click(object sender, RoutedEventArgs e)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            obj.FilePDF = !obj.FilePDF;
-            btnFilePDF.Tag = obj.FilePDF ? "True" : "False";
+            objRep.FilePDF = !objRep.FilePDF;
+            btnFilePDF.Tag = objRep.FilePDF ? "True" : "False";
             grdFilesEnabled(true);
-            grdEmailEnabled(obj.Email);
+            grdEmailEnabled(objRep.Email);
         }
 
         private void btnFileZIP_Click(object sender, RoutedEventArgs e)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            obj.FileZIP = !obj.FileZIP;
-            btnFileZIP.Tag = obj.FileZIP ? "True" : "False";
+            objRep.FileZIP = !objRep.FileZIP;
+            btnFileZIP.Tag = objRep.FileZIP ? "True" : "False";
         }
 
         private void btnEmail_Click(object sender, RoutedEventArgs e)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-            obj.Email = !obj.Email;
-            grdEmailEnabled(obj.Email);
-            btnEmail.Tag = obj.Email ? "True" : "False";
+            objRep.Email = !objRep.Email;
+            grdEmailEnabled(objRep.Email);
+            btnEmail.Tag = objRep.Email ? "True" : "False";
         }
         #endregion
 
@@ -553,16 +596,15 @@ namespace Wpf256
                 oDT = dt;
                 if (oDT.Rows.Count != 0)
                 {
-                    Edl256.cmReps obj = (Edl256.cmReps)DataContext;
-                    string RepParams = GetRepParams();
                     oCF = cf;
                     oCR = rc;
-                    Wpf256.ReportHelper.Build(oCR, obj.VerticalOrientation, dt, ReportName, RepParams);
+                    //Wpf256.ReportHelper.Build(oCR, objRep.VerticalOrientation, dt, ReportName, RepParams);
                 }
             }
             catch (Exception exCmd)
             {
-                CustomControls.TaskDialog.ShowException(ReportName, exCmd);
+                //CustomControls.TaskDialog.ShowException(ReportName, exCmd);
+                throw (exCmd);
             }
         }
         #endregion
@@ -614,7 +656,6 @@ namespace Wpf256
         private string GetRepParams()
         {
             string RetVal = "";
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
             if (Orders.Visibility == Visibility.Visible)
             {
                 RetVal = Orders.Key.ToString() + " " + Orders.DisplayValue;

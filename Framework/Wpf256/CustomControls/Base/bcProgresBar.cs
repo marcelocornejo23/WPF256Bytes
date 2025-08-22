@@ -41,11 +41,13 @@ namespace Wpf256.CustomControls
             this.Minimum = 0;
             this.Maximum = Value; //short.MaxValue; 32767
             this.Value = 0;
+            this.IsHitTestVisible = true; // Bloquea la interacción
         }
 
         public void End()
         {
             Visibility = hiddentype == Visibility.Collapsed ? Visibility.Collapsed : Visibility.Hidden;
+            this.IsHitTestVisible = false; // Permite interacción norma
         }
 
         public void Update(double StepValue)
