@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -186,6 +187,7 @@ namespace Wpf256
         public virtual void IniReport() { }
         public virtual void SelReport(ucReps FormRep) { }
         public virtual void SetReport(ucReps FormRep) { }
+        public virtual void SetReport(ucReps FormRep, CancellationToken token) { }
         public virtual void SetFilter() { }
     }
 }

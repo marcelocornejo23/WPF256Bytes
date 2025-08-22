@@ -39,8 +39,10 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        //public override void SetReport(Wpf256.ucReps FormRep, CancellationToken token)
+        public override  void SetReport(Wpf256.ucReps FormRep)
         {
+            //token.ThrowIfCancellationRequested();
             EdlDRO.Estadisticas.rfSProducts obj = (EdlDRO.Estadisticas.rfSProducts)_oEntContext;
             BrlDRO.Estadisticas.brRepSProdsInv oBiz = new BrlDRO.Estadisticas.brRepSProdsInv();
             int decimals = obj.STypes == 0 ? 0 : 2;

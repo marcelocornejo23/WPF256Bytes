@@ -265,7 +265,14 @@
                                         Width="70" Margin="5,0,105,0" 
                                         Click="btnClose_Click"            
                                         Style="{DynamicResource ButtonStyle}"/>
-                                    <cc:ccButton x:Name="btnProcess"  
+
+                                  <cc:ccButton x:Name="btnCancel"
+                                      Content="CANCELAR" ToolTip="Cancelar"
+                                      Width="70" Margin="0,0,0,0"
+                                      Click="btnCancel_Click"
+                                      Style="{DynamicResource ButtonStyle}"/>
+
+                                  <cc:ccButton x:Name="btnProcess"  
                                         Content="PROCESAR" 
                                         ToolTip="Ejecuta el Reporte Seleccionado"         
                                         Width="70"  Margin="0,0,0,0" 

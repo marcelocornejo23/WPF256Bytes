@@ -19,11 +19,13 @@ using System.Windows.Shapes;
 using System.Management;
 using System.IO;
 using System.Windows.Threading;
+using System.Threading;
 
 namespace Wpf256
 {
     public partial class ucReps : bcChildWindow
     {
+        private CancellationTokenSource _cts;
         Edl256.cmReps objRep;
         private string RepParams = "";
         private string MsgRep = "";
@@ -71,6 +73,7 @@ namespace Wpf256
         {
             try
             {
+                //this.IsEnabled = false;
                 RepParams = GetRepParams();
                 ReportName = Report.DisplayValue;
                 if (STypes.Visibility == Visibility.Visible)
@@ -116,20 +119,24 @@ namespace Wpf256
                 {
                     try
                     {
+                        _cts = new CancellationTokenSource();
+                        var token = _cts.Token;
                         exRep = null;
                         await Task.Run(() =>
                         {
                             try
                             {
+                                token.ThrowIfCancellationRequested();
                                 rep.MsgRep = "";
                                 rep.SetReport(this);
+                                //rep.SetReport(this, token);
                                 MsgRep = rep.MsgRep;
                             }
                             catch (Exception ex)
                             {
                                 exRep = ex;
                             }
-                        });
+                        }, token);
                         if (exRep != null)
                         {
                             ErrRep = true;
@@ -145,6 +152,10 @@ namespace Wpf256
                                 }
                             }
                         }
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        CustomControls.TaskDialog.Show(ReportName, "PROCESO CANCELADO");
                     }
                     catch (Exception ex)
                     {
@@ -330,9 +341,17 @@ namespace Wpf256
             finally
             {
                 pgbProcess.End();
+                this.IsEnabled = true;
             }
         }
         #endregion
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            if (_cts != null && !_cts.IsCancellationRequested)
+                _cts.Cancel();
+        }
+
 
         #region PreviewReport
         public void PreviewReport(ucReportForm rep)
