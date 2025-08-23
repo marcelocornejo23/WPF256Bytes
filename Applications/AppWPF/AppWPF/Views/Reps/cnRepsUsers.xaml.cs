@@ -32,12 +32,13 @@ namespace AppWPF
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlWPF.rfUser obj = (EdlWPF.rfUser)_oEntContext;
             BrlWPF.brUsers oBiz = new BrlWPF.brUsers();
-            List<EdlWPF.cmUser> oCol = oBiz.RepData(obj.Filter, obj.UserGroupID, obj.UserProfileID,
-                Wpf256.bcApplication._UserLog);
+            List<EdlWPF.cmUser> oCol = await oBiz.RepData(obj.Filter, obj.UserGroupID, obj.UserProfileID,
+                Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.UserGroupName).ThenBy(x => x.UserProfileID).ThenBy(x => x.UserName);
             Reports.dsRepUtilidades.dtUsersDataTable dt = new Reports.dsRepUtilidades.dtUsersDataTable();
             foreach (EdlWPF.cmUser oEnt in SortedList)

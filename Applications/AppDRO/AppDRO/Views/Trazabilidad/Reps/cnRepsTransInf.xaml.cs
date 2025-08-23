@@ -93,42 +93,43 @@ namespace AppDRO
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;
             obj.Doc = String.IsNullOrEmpty(obj.Doc) ? "" : obj.Doc;
             BrlDRO.Trazabilidad.brRepTransacInf oBiz = new BrlDRO.Trazabilidad.brRepTransacInf();
             switch (obj.Report)
             {
                 case 0:
-                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = oBiz.RepTransacInfDet(obj.Doc, obj.DateIni, obj.DateEnd,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = await oBiz.RepTransacInfDet(obj.Doc, obj.DateIni, obj.DateEnd,
+                        Wpf256.bcApplication._UserLog, token);
                     RepInfDet(FormRep, oCol0);
                     break;
                 case 1:
-                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol1 = oBiz.RepTransacInfDoc(obj.Doc, obj.DocPto, obj.DocNum,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol1 = await oBiz.RepTransacInfDoc(obj.Doc, obj.DocPto, obj.DocNum,
+                        Wpf256.bcApplication._UserLog, token);
                     RepInfDet(FormRep, oCol1);
                     break;
                 case 2:
-                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol2 = oBiz.RepTransacInfSer(obj.SerialID,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol2 = await oBiz.RepTransacInfSer(obj.SerialID,
+                        Wpf256.bcApplication._UserLog, token);
                     RepInfDet(FormRep, oCol2);
                     break;
                 case 3:
-                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol3 = oBiz.RepTransacInfFul(obj.SerialID,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol3 = await oBiz.RepTransacInfFul(obj.SerialID,
+                        Wpf256.bcApplication._UserLog, token);
                     RepInfDet(FormRep, oCol3);
                     break;
                 case 4:
-                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol4 = oBiz.RepTransacInfTra(obj.TransNum,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol4 = await oBiz.RepTransacInfTra(obj.TransNum,
+                        Wpf256.bcApplication._UserLog, token);
                     RepInfDet(FormRep, oCol4);
                     break;
                 case 5:
                     #region Estadistica Mensual
-                    List<EdlERP.General.rpMonthly> oCol5 = oBiz.RepTransacInfStt(obj.Doc,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.General.rpMonthly> oCol5 = await oBiz.RepTransacInfStt(obj.Doc,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList5 = oCol5.OrderBy(x => x.Periodo).ThenBy(x => x.OrdNum);
                     AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt5 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
                     string Period = "";
@@ -153,8 +154,8 @@ namespace AppDRO
                 #endregion
                 case 6:
                     #region Pendientes
-                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol6 = oBiz.RepTransacPenDet(obj.Doc, obj.DateIni, obj.DateEnd,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol6 = await oBiz.RepTransacPenDet(obj.Doc, obj.DateIni, obj.DateEnd,
+                        Wpf256.bcApplication._UserLog, token);
                     var SortedList = oCol6.OrderBy(x => x.DocDate).ThenBy(x => x.TransNum).ThenBy(x => x.DocPto).
                         ThenBy(x => x.DocPto).ThenBy(x => x.ProductName).ThenBy(x => x.GTIN).ThenBy(x => x.numero_serial);
                     Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable dt = new Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable();

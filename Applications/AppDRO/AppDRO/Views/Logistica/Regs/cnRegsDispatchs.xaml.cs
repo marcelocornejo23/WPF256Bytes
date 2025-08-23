@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Globalization;
 using System.Linq;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -416,6 +417,7 @@ namespace AppDRO
                     BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
                     List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0, 0,
                         DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
+
                     var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
                         ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                         ThenBy(x => x.CityName).ThenBy(x => x.AgentName);

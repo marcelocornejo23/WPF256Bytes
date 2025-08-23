@@ -30,11 +30,12 @@ namespace AppWPF
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlWPF.rfMenu obj = (EdlWPF.rfMenu)_oEntContext;
             BrlWPF.brRegsMenu oBiz = new BrlWPF.brRegsMenu();
-            List<EdlWPF.cmMenu> oCol = oBiz.RepData(obj.PadID, Wpf256.bcApplication._UserLog);
+            List<EdlWPF.cmMenu> oCol = await oBiz.RepData(obj.PadID, Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.PadOrdNum).ThenBy(x => x.OrdNum);
             Reports.dsRepUtilidades.dtMenuDataTable dt = new Reports.dsRepUtilidades.dtMenuDataTable();
             foreach (EdlWPF.cmMenu oEnt in SortedList)

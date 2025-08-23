@@ -62,13 +62,14 @@ namespace AppDRO
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             BrlDRO.brAgents oBiz = new BrlDRO.brAgents();
-            List<EdlDRO.rpAgent> oCol1 = oBiz.RepData(objRep.Filter,
+            List<EdlDRO.rpAgent> oCol1 = await oBiz.RepData(objRep.Filter,
                 objRep.ATypeID, objRep.ProvinceID, objRep.CityID,
                 objRep.DateIni, objRep.DateEnd,
-                Wpf256.bcApplication._UserLog);
+                Wpf256.bcApplication._UserLog, token);
 
             #region Orders
             var SortedList1 = oCol1.OrderBy(x => x.Name);

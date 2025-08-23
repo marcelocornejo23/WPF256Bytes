@@ -12,7 +12,7 @@ namespace BrlDRO
 {
     public class brShipments
     {
-        #region GetPenDispatchs
+        #region GetPenDispatchsSync
         public void GetPenDispatchs(Edl256.FullObservableCollection<EdlDRO.dgPackage> oCollection,
             int CarrierID, int CarrierZoneID, string UserLog)
         {
@@ -21,6 +21,45 @@ namespace BrlDRO
             {
                 Edl256.FullObservableCollection<EdlDRO.dgPackage> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPackage>();
                 DataTable dt = oDal.GetPenDispatchs(CarrierID, CarrierZoneID, false, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgPackage oEntity = new EdlDRO.dgPackage();
+                    oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
+                    oEntity.BoxDes = Bdl256.fnHelper.ConvertToInt32(dr["BoxDes"]);
+                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
+                    oEntity.RouteOrd = Bdl256.fnHelper.ConvertToInt32(dr["RouteOrd"]);
+                    oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
+                    oEntities.Add(oEntity);
+                }
+                //oCollection.AddRange(oEntities.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).ThenBy(x => x.CityName).ThenBy(x => x.AgentName));
+                //usar el orden anterior para imprimir la planilla
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.ReEntry).ThenBy(x => x.AgentName));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetPenDispatchsAsync
+        public async Task GetPenDispatchs(Edl256.FullObservableCollection<EdlDRO.dgPackage> oCollection,
+            int CarrierID, int CarrierZoneID, string UserLog, CancellationToken token)
+        {
+            DalDRO.daShipments oDal = new DalDRO.daShipments();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgPackage> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPackage>();
+                DataTable dt = await oDal.GetPenDispatchs(CarrierID, CarrierZoneID, false, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgPackage oEntity = new EdlDRO.dgPackage();
@@ -145,13 +184,14 @@ namespace BrlDRO
     public class brRepShipments
     {
         #region RepPenDispatchs
-        public List<EdlDRO.rpPackage> RepPenDispatchs(int CarrierID, int CarrierZoneID, bool ReEntries, string UserLog)
+        public async Task<List<EdlDRO.rpPackage>> RepPenDispatchs(int CarrierID, int CarrierZoneID, bool ReEntries, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpPackage> oEntities = new List<EdlDRO.rpPackage>();
             try
             {
                 DalDRO.daShipments oDal = new DalDRO.daShipments();
-                DataTable dt = oDal.GetPenDispatchs(CarrierID, CarrierZoneID, ReEntries, UserLog);
+                DataTable dt = await oDal.GetPenDispatchs(CarrierID, CarrierZoneID, ReEntries, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpPackage oEntity = new EdlDRO.rpPackage();
@@ -184,7 +224,65 @@ namespace BrlDRO
         }
         #endregion
 
-        #region RepShipments
+        #region RepShipmentsSync
+        public List<EdlDRO.rpPackage> RepShipments(int ShipID, int CarrierID, int CarrierZoneID, DateTime DateIni, DateTime DateEnd,
+            string UserLog)
+        {
+            List<EdlDRO.rpPackage> oEntities = new List<EdlDRO.rpPackage>();
+            try
+            {
+                DalDRO.daShipments oDal = new DalDRO.daShipments();
+                DataTable dt = oDal.RepShipments(ShipID, CarrierID, CarrierZoneID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd),
+                    UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.rpPackage oEntity = new EdlDRO.rpPackage();
+                    oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
+                    oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
+                    oEntity.DPersonID = Bdl256.fnHelper.ConvertToInt32(dr["DPersonID"]);
+                    oEntity.DPersonName = dr["DPersonName"].ToString().Trim();
+                    oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
+                    oEntity.CarrierZoneName = dr["CarrierZoneName"].ToString().Trim();
+                    oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
+                    oEntity.EntityName = dr["EntityName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oEntity.Address = dr["Address"].ToString().Trim();
+                    oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
+                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
+                    oEntity.RouteOrd = Bdl256.fnHelper.ConvertToInt32(dr["RouteOrd"]);
+                    oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
+                    oEntity.Urgent = Bdl256.fnHelper.ConvertToBool(dr["Urgent"]);
+                    oEntity.ServiceTypeName = dr["ServiceTypeName"].ToString().Trim();
+                    oEntity.ServiceCode = dr["ServiceCode"].ToString().Trim();
+                    oEntity.Docs = dr["Docs"].ToString().Trim();
+                    oEntity.DocsCount = Bdl256.fnHelper.CharCount(dr["Docs"].ToString().Trim(), "-") / 2;
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
+        #region RepShipmentsAsync
         public async Task<List<EdlDRO.rpPackage>> RepShipments(int ShipID, int CarrierID, int CarrierZoneID, DateTime DateIni, DateTime DateEnd,
             string UserLog, CancellationToken token)
         {

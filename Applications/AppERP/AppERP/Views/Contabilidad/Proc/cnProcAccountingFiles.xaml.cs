@@ -59,70 +59,89 @@ namespace AppERP
         #endregion
 
         #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        private async void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            try
+            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
             {
-                EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
-                BrlERP.Contabilidad.brAppFiles oBrl = new BrlERP.Contabilidad.brAppFiles();
-                List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
-                List<EdlERP.Contabilidad.cmIvaDigital> oColIvaDigital = new List<EdlERP.Contabilidad.cmIvaDigital>();
-                List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oColIvaAlicuotas = new List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas>();
-                foreach (EdlERP.Contabilidad.dgFileTypes item in obj.FileTypes)
+                try
                 {
-                    oCollection.Clear();
-                    if (item.Process)
+                    chw._cts = new CancellationTokenSource();
+                    var token = chw._cts.Token;
+
+                    EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
+                    BrlERP.Contabilidad.brAppFiles oBrl = new BrlERP.Contabilidad.brAppFiles();
+                    List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
+                    List<EdlERP.Contabilidad.cmIvaDigital> oColIvaDigital = new List<EdlERP.Contabilidad.cmIvaDigital>();
+                    List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oColIvaAlicuotas = new List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas>();
+                    foreach (EdlERP.Contabilidad.dgFileTypes item in obj.FileTypes)
                     {
-                        switch (item.FileTypeID)
+                        oCollection.Clear();
+                        if (item.Process)
                         {
-                            case 0:
-                                oCollection = oBrl.RepPercepcionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
-                                break;
-                            case 1:
-                                oCollection = oBrl.RepPercepcionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
-                                break;
-                            case 2:
-                                oCollection = oBrl.RepRetencionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
-                                break;
-                            case 3:
-                                oCollection = oBrl.RepRetencionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
-                                break;
-                            case 4:
-                                oCollection = oBrl.RepRetencionesGcias(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
-                                break;
-                            case 5:
-                            case 6:
-                                oColIvaDigital = oBrl.RepIvaDigital(item.FileTypeID, item.FileTypeName, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.IvaDigital.AddRange(oColIvaDigital.OrderBy(x => x.RegDate).ThenBy(x => x.CbteTipo).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum));
-                                break;
-                            case 7:
-                            case 8:
-                                oColIvaAlicuotas = oBrl.RepIvaDigitalAlicuotas(item.FileTypeID, item.FileTypeName, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                                obj.IvaDigitalAlicuotas.AddRange(oColIvaAlicuotas.OrderBy(x => x.RegDate).ThenBy(x => x.CbteTipo).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum));
-                                break;
+                            switch (item.FileTypeID)
+                            {
+                                case 0:
+                                    oCollection = await oBrl.RepPercepcionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd,
+                                        Wpf256.bcApplication._UserLog, token);
+                                    obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                    break;
+                                case 1:
+                                    oCollection = await oBrl.RepPercepcionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd,
+                                        Wpf256.bcApplication._UserLog, token);
+                                    obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                    break;
+                                case 2:
+                                    oCollection = await oBrl.RepRetencionesActivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd,
+                                        Wpf256.bcApplication._UserLog, token);
+                                    obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                    break;
+                                case 3:
+                                    oCollection = await oBrl.RepRetencionesPasivo(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd,
+                                        Wpf256.bcApplication._UserLog, token);
+                                    obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                    break;
+                                case 4:
+                                    oCollection = await oBrl.RepRetencionesGcias(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd,
+                                        Wpf256.bcApplication._UserLog, token);
+                                    obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
+                                    break;
+                                case 5:
+                                case 6:
+                                    oColIvaDigital = await oBrl.RepIvaDigital(item.FileTypeID, item.FileTypeName, obj.DateIni, obj.DateEnd,
+                                        Wpf256.bcApplication._UserLog, token);
+                                    obj.IvaDigital.AddRange(oColIvaDigital.OrderBy(x => x.RegDate).ThenBy(x => x.CbteTipo).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum));
+                                    break;
+                                case 7:
+                                case 8:
+                                    oColIvaAlicuotas = await oBrl.RepIvaDigitalAlicuotas(item.FileTypeID, item.FileTypeName, obj.DateIni, obj.DateEnd,
+                                        Wpf256.bcApplication._UserLog, token);
+                                    obj.IvaDigitalAlicuotas.AddRange(oColIvaAlicuotas.OrderBy(x => x.RegDate).ThenBy(x => x.CbteTipo).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum));
+                                    break;
+                            }
                         }
                     }
+                    if (obj.PerRetenciones.Count == 0 & obj.IvaDigital.Count == 0 & obj.IvaDigitalAlicuotas.Count == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN DATOS EN ESTE PERIODO");
+                    }
+                    else
+                    {
+                        btnSearch.IsEnabled = false;
+                        dtgFileTypes.IsEnabled = false;
+                        obj.SetCollection();
+                        ucParent.btnEnabled(true);
+                    }
                 }
-                if (obj.PerRetenciones.Count == 0 & obj.IvaDigital.Count == 0 & obj.IvaDigitalAlicuotas.Count == 0)
+                catch (Exception exCmd)
                 {
-                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN DATOS EN ESTE PERIODO");
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
-                else
+                finally
                 {
-                    btnSearch.IsEnabled = false;
-                    dtgFileTypes.IsEnabled = false;
-                    obj.SetCollection();
-                    ucParent.btnEnabled(true);
+                    if (chw._cts != null)
+                        chw._cts.Dispose();
                 }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion

@@ -33,12 +33,13 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlDRO.rfProduct obj = (EdlDRO.rfProduct)_oEntContext;
             BrlDRO.brProducts oBiz = new BrlDRO.brProducts();
-            List<EdlDRO.rpProduct> oCol = oBiz.RepData(obj.Filter, obj.LaboratoryID, obj.DrugID,
-                obj.PTypeID, obj.CTempID, obj.GroupID, Wpf256.bcApplication._UserLog);
+            List<EdlDRO.rpProduct> oCol = await oBiz.RepData(obj.Filter, obj.LaboratoryID, obj.DrugID,
+                obj.PTypeID, obj.CTempID, obj.GroupID, Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.Name).ThenBy(x => x.Detail);
             switch (obj.Orders)
             {

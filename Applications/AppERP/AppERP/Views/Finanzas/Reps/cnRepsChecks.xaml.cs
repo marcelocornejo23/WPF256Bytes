@@ -61,8 +61,9 @@ namespace AppERP
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.rfCheck obj = (EdlERP.rfCheck)_oEntContext;
             BrlERP.brRepChecks oBiz = new BrlERP.brRepChecks();
             Reports.Finanzas.dsRepFinanzas.dtChecksDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtChecksDataTable();
@@ -71,8 +72,8 @@ namespace AppERP
             {
                 case 0:
                     #region CheckTPend
-                    List<EdlERP.rpCheckBook> oCol0 = oBiz.RepCheckTPend(obj.CustomerID, obj.CityID, obj.BantID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol0 = await oBiz.RepCheckTPend(obj.CustomerID, obj.CityID, obj.BantID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList0)
                     {
@@ -92,8 +93,8 @@ namespace AppERP
                 #endregion
                 case 1:
                     #region CheckTPend
-                    List<EdlERP.rpCheckBook> oCol9 = oBiz.RepCheckTPend(obj.CustomerID, obj.CityID, obj.BantID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol9 = await oBiz.RepCheckTPend(obj.CustomerID, obj.CityID, obj.BantID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList9 = oCol9.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList9)
                     {
@@ -113,8 +114,8 @@ namespace AppERP
                 #endregion
                 case 2:
                     #region CheckTDepo
-                    List<EdlERP.rpCheckBook> oCol1 = oBiz.RepCheckTDepo(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol1 = await oBiz.RepCheckTDepo(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList1)
                     {
@@ -133,8 +134,8 @@ namespace AppERP
                 #endregion
                 case 3:
                     #region CheckPBook
-                    List<EdlERP.rpCheckBook> oCol2 = oBiz.RepCheckPBook(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol2 = await oBiz.RepCheckPBook(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList2 = oCol2.OrderBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList2)
                     {
@@ -154,8 +155,8 @@ namespace AppERP
                 #endregion
                 case 4:
                     #region CheckPFReg
-                    List<EdlERP.rpCheckBook> oColA = oBiz.RepCheckPFReg(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oColA = await oBiz.RepCheckPFReg(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedListA = oColA.OrderBy(x => x.CreDate);
                     foreach (EdlERP.rpCheckBook item in SortedListA)
                     {
@@ -175,8 +176,8 @@ namespace AppERP
                 #endregion
                 case 5:
                     #region CheckTCust
-                    List<EdlERP.rpCheckBook> oCol3 = oBiz.RepChecKTCust(obj.CustomerID, obj.CityID, obj.BantID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol3 = await oBiz.RepChecKTCust(obj.CustomerID, obj.CityID, obj.BantID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList3 = oCol3.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList3)
                     {
@@ -195,8 +196,8 @@ namespace AppERP
                 #endregion
                 case 6:
                     #region CheckPVarI
-                    List<EdlERP.rpCheckBook> oCol4 = oBiz.RepCheckTVarI(
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol4 = await oBiz.RepCheckTVarI(
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList4 = oCol4.OrderBy(x => x.DocI).ThenBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList4)
                     {
@@ -215,8 +216,8 @@ namespace AppERP
                 #endregion
                 case 7:
                     #region CheckPSupp
-                    List<EdlERP.rpCheckBook> oCol5 = oBiz.RepCheckPSupp(obj.SupplierID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol5 = await oBiz.RepCheckPSupp(obj.SupplierID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList5 = oCol5.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList5)
                     {
@@ -236,8 +237,8 @@ namespace AppERP
                 #endregion
                 case 8:
                     #region CheckPSReg
-                    List<EdlERP.rpCheckBook> oColB = oBiz.RepCheckPSReg(obj.SupplierID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oColB = await oBiz.RepCheckPSReg(obj.SupplierID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedListB = oColB.OrderBy(x => x.EntityName).ThenBy(x => x.CreDate);
                     foreach (EdlERP.rpCheckBook item in SortedListB)
                     {
@@ -257,8 +258,8 @@ namespace AppERP
                 #endregion
                 case 9:
                     #region CheckPVarE
-                    List<EdlERP.rpCheckBook> oCol6 = oBiz.RepCheckPVarE(
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol6 = await oBiz.RepCheckPVarE(
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList6 = oCol6.OrderBy(x => x.DocI).ThenBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList6)
                     {
@@ -277,8 +278,8 @@ namespace AppERP
                 #endregion
                 case 10:
                     #region CheckTRech
-                    List<EdlERP.rpCheckBook> oCol7 = oBiz.RepCheckTRech(obj.CustomerID, obj.CityID, obj.BantID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol7 = await oBiz.RepCheckTRech(obj.CustomerID, obj.CityID, obj.BantID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList7 = oCol7.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList7)
                     {
@@ -297,8 +298,8 @@ namespace AppERP
                 #endregion
                 case 11:
                     #region CheckTRPen
-                    List<EdlERP.rpCheckBook> oCol8 = oBiz.RepCheckTRPen(obj.CustomerID, obj.CityID, obj.BantID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCheckBook> oCol8 = await oBiz.RepCheckTRPen(obj.CustomerID, obj.CityID, obj.BantID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList8 = oCol8.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                     foreach (EdlERP.rpCheckBook item in SortedList8)
                     {

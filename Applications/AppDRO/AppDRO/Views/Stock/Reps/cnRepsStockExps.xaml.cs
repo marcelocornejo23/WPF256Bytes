@@ -38,16 +38,17 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             BrlDRO.brStockExps oBiz = new BrlDRO.brStockExps();
             switch (objRep.Report)
             {
                 case 0:
                     #region StockExpPro
-                    List<EdlDRO.rpStockExpPro> oCol0 = oBiz.RepStockÈxpsPro(objRep.DateIni, objRep.DateEnd,
+                    List<EdlDRO.rpStockExpPro> oCol0 = await oBiz.RepStockÈxpsPro(objRep.DateIni, objRep.DateEnd,
                         objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID, objRep.PTypeID,
-                        objRep.CTempID, objRep.GroupID, objRep.ProductID, Wpf256.bcApplication._UserLog);
+                        objRep.CTempID, objRep.GroupID, objRep.ProductID, Wpf256.bcApplication._UserLog, token);
                     switch (objRep.Detail)
                     {
                         case 0:
@@ -135,9 +136,9 @@ namespace AppDRO
                 #endregion
                 case 1:
                     #region StockExpSer
-                    List<EdlDRO.rpStockExper> oCol1 = oBiz.RepStockExpsSer(objRep.DateIni, objRep.DateEnd,
+                    List<EdlDRO.rpStockExper> oCol1 = await oBiz.RepStockExpsSer(objRep.DateIni, objRep.DateEnd,
                         objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID, objRep.PTypeID,
-                        objRep.CTempID, objRep.GroupID, objRep.ProductID, Wpf256.bcApplication._UserLog);
+                        objRep.CTempID, objRep.GroupID, objRep.ProductID, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
                         ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
                         ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);

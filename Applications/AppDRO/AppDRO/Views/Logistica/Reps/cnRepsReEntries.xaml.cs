@@ -32,16 +32,17 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlDRO.rfDispatch obj = (EdlDRO.rfDispatch)_oEntContext;
             BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
             switch (obj.Report)
             {
                 case 0:
                     #region ReEntries
-                    List<EdlDRO.rpPackage> oCol0 = oBiz.RepReEntries(obj.ShipID, obj.CarrierID, obj.CarrierZoneID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.rpPackage> oCol0 = await oBiz.RepReEntries(obj.ShipID, obj.CarrierID, obj.CarrierZoneID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
                         ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                         ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
@@ -82,8 +83,8 @@ namespace AppDRO
                 #endregion
                 case 1:
                     #region PenDispactchs
-                    List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID, true,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.rpPackage> oCol1 = await oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID, true,
+                        Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
                         ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
                     Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable dt1 = new Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable();

@@ -37,16 +37,17 @@ namespace AppERP
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.Contabilidad.rpAppFiles obj = (EdlERP.Contabilidad.rpAppFiles)_oEntContext;
             BrlERP.Contabilidad.brAppFiles oBiz = new BrlERP.Contabilidad.brAppFiles();
             switch (obj.Report)
             {
                 case 5:
                 case 6:
-                    List<EdlERP.Contabilidad.cmIvaDigital> oCol0 = oBiz.RepIvaDigital(obj.Report, "",
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.Contabilidad.cmIvaDigital> oCol0 = await oBiz.RepIvaDigital(obj.Report, "",
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                     Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable dt0 = new Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable();
                     foreach (EdlERP.Contabilidad.cmIvaDigital item in SortedList0)
@@ -68,8 +69,8 @@ namespace AppERP
                     FormRep.BuildReport(new Reports.Contabilidad.rpIvaLib(), dt0, oCF);
                     break;
                 default:
-                    List<EdlERP.Contabilidad.cmPerRetenciones> oCol = oBiz.RepDataPerRet(obj.Report,
-                        obj.ProvinceID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.Contabilidad.cmPerRetenciones> oCol = await oBiz.RepDataPerRet(obj.Report,
+                        obj.ProvinceID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList = oCol.OrderBy(x => x.Aplicativo).ThenBy(x => x.Periodo).ThenBy(x => x.DocDate);
                     Reports.Contabilidad.dsArcContabilidad.dtReporteDataTable dt = new Reports.Contabilidad.dsArcContabilidad.dtReporteDataTable();
                     string Periodo = "";

@@ -39,12 +39,13 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             BrlDRO.Compras.brRepIncomes oBiz = new BrlDRO.Compras.brRepIncomes();
-            List<EdlDRO.Compras.rpIncomes> oCol = oBiz.RepData(objRep.Report,
+            List<EdlDRO.Compras.rpIncomes> oCol = await oBiz.RepData(objRep.Report,
                 objRep.SupplierID, objRep.CarrierID,
-                objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
+                objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.DocDate).ThenBy(x => x.DocID).ThenBy(x => x.IngID);
             Reports.Compras.dsRepCompras.dtIncomesDataTable dt = new Reports.Compras.dsRepCompras.dtIncomesDataTable();
             foreach (EdlDRO.Compras.rpIncomes oEnt in SortedList)

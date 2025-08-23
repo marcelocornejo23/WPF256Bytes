@@ -69,8 +69,9 @@ namespace AppERP
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.Acreedores.rfAccount obj = (EdlERP.Acreedores.rfAccount)_oEntContext;
             BrlERP.Acreedores.brRepAccounts oBiz = new BrlERP.Acreedores.brRepAccounts();
             int EntityID = 0;
@@ -80,9 +81,9 @@ namespace AppERP
                 case 0:
                 case 4:
                     #region AccountPen
-                    List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(obj.Report, obj.SupplierID, obj.InvTypeID,
+                    List<EdlERP.Acreedores.rpAccountPen> oCol1 = await oBiz.RepAccountsPen(obj.Report, obj.SupplierID, obj.InvTypeID,
                         obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                     switch (obj.Orders)
                     {
@@ -144,9 +145,9 @@ namespace AppERP
                 #endregion
                 case 1:
                     #region AccountDue
-                    List<EdlERP.Acreedores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.Report, obj.SupplierID, obj.InvTypeID,
+                    List<EdlERP.Acreedores.rpAccountPen> oCol0 = await oBiz.RepAccountsPen(obj.Report, obj.SupplierID, obj.InvTypeID,
                         obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                     switch (obj.Orders)
                     {
@@ -208,9 +209,9 @@ namespace AppERP
                 #endregion
                 case 2:
                     #region AccountBal
-                    List<EdlERP.Acreedores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.Report, obj.SupplierID, obj.InvTypeID,
+                    List<EdlERP.Acreedores.rpAccountBal> oCol3 = await oBiz.RepAccountsBal(obj.Report, obj.SupplierID, obj.InvTypeID,
                         obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList3 = oCol3.OrderBy(x => x.SupplierName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
                     switch (obj.Orders)
                     {
@@ -269,9 +270,9 @@ namespace AppERP
                 case 5:
                     #region AccountSum
                     int decimals = 2;
-                    List<EdlERP.Acreedores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.Report, obj.SupplierID, obj.InvTypeID,
+                    List<EdlERP.Acreedores.rpAccountSum> oCol4 = await oBiz.RepAccountsSum(obj.Report, obj.SupplierID, obj.InvTypeID,
                         obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList4 = oCol4.Select(x => new EdlERP.General.rpSummary
                     {
                         ParentID = "",

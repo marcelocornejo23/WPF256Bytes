@@ -32,17 +32,18 @@ namespace AppERP
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.Acreedores.rfInvoice obj = (EdlERP.Acreedores.rfInvoice)_oEntContext;
             BrlERP.Acreedores.brRepInvoices oBiz = new BrlERP.Acreedores.brRepInvoices();
             switch (obj.Report)
             {
                 case 0:
                     #region InvoiceDet
-                    List<EdlERP.Acreedores.rpInvoiceDet> oCol0 = oBiz.RepInvoicesDet(obj.SupplierID,
+                    List<EdlERP.Acreedores.rpInvoiceDet> oCol0 = await oBiz.RepInvoicesDet(obj.SupplierID,
                         obj.InvTypeID, obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
-                        obj.Doc, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        obj.Doc, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.DocDate);
                     switch (obj.Orders)
                     {

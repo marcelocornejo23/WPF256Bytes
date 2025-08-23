@@ -12,6 +12,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="10px"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <ui:cnDockForm Grid.Row="1" HorizontalAlignment="Center">
             <Grid x:Name="grdChildForm" Style="{DynamicResource GridChildFormStyle}">
@@ -23,22 +24,22 @@
                 </Grid.RowDefinitions>
                 <DockPanel Grid.Row="0" Name="dkpContainer" VerticalAlignment="Top"/>
                 <DockPanel Grid.Row="2" Background="Black"/>
-                <DockPanel Grid.Row="3" Background="White">
-                    <cc:ccProgressBar x:Name="pgbProcess" Height="25"
-                        Margin="12,0,3,0" Width="10" 
-                        Style="{DynamicResource ProgressBarHiddenStyle}"/>
-                    <cc:ccButton x:Name="btnCancel" 
-                        Content="CANCELAR" ToolTip="Cancelar"
-                        Width="70" Margin="10,5,0,5"
-                        Click="btnCancel_Click"    
-                        Style="{DynamicResource ButtonStyle}"/>
-                    <cc:ccButton x:Name="btnProcess"  
-                        Content="PROCESAR" ToolTip="Procesar"
-                        Width="70" Margin="10,5,10,5"
-                        Click="btnProcess_Click"     
-                        Style="{DynamicResource ButtonStyle}"/>
-                </DockPanel>
             </Grid>
         </ui:cnDockForm>
+        <DockPanel Grid.Row="2" Background="White">
+          <cc:ccProgressBar x:Name="pgbProcess" Height="25"
+              Margin="12,0,3,0" Width="10" ShowCancelButton="False"
+              Style="{DynamicResource ProgressBarHiddenStyle}"/>
+          <cc:ccButton x:Name="btnCancel"
+              Content="CANCELAR" ToolTip="Cancelar"
+              Width="70" Margin="10,5,0,5"
+              Click="btnCancel_Click"
+              Style="{DynamicResource ButtonStyle}"/>
+          <cc:ccButton x:Name="btnProcess"
+              Content="PROCESAR" ToolTip="Procesar"
+              Width="70" Margin="10,5,10,5"
+              Click="btnProcess_Click"
+              Style="{DynamicResource ButtonStyle}"/>
+        </DockPanel>      
     </Grid>
 </ui:bcChildWindow>

@@ -47,12 +47,13 @@ namespace AppERP
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.rfFinDocs obj = (EdlERP.rfFinDocs)_oEntContext;
             BrlERP.Finanzas.brRepFinDocs oBiz = new BrlERP.Finanzas.brRepFinDocs();
-            List<EdlERP.rpFinDocs> oCol = oBiz.RepData(obj.Report, obj.BankID, obj.CashID, obj.DateIni, obj.DateEnd,
-                Wpf256.bcApplication._UserLog);
+            List<EdlERP.rpFinDocs> oCol = await oBiz.RepData(obj.Report, obj.BankID, obj.CashID, obj.DateIni, obj.DateEnd,
+                Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
             Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable dt = new Reports.Finanzas.dsRepFinanzas.dtDocumentsDataTable();
             foreach (EdlERP.rpFinDocs item in SortedList)

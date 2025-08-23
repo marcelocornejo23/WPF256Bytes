@@ -31,11 +31,12 @@ namespace AppERP
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
             BrlERP.brRetGanancias oBiz = new BrlERP.brRetGanancias();
-            List<EdlERP.enRetencionesPas> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+            List<EdlERP.enRetencionesPas> oCol = await oBiz.RepData(obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.DocDate).ThenBy(x => x.CerPto).ThenBy(x => x.CerNum);
             Reports.Contabilidad.dsRepContabilidad.dtRetencionesDataTable dt = new Reports.Contabilidad.dsRepContabilidad.dtRetencionesDataTable();
             foreach (EdlERP.enRetencionesPas item in SortedList)

@@ -42,8 +42,9 @@ namespace AppERP
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
             BrlERP.brRepIva oBiz = new BrlERP.brRepIva();
             switch (obj.Report)
@@ -53,8 +54,8 @@ namespace AppERP
                 case 4:
                 case 5:
                     #region IvaDet
-                    List<EdlERP.rpIvaDet> oCol0 = oBiz.RepIvaDet(obj.Report,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpIvaDet> oCol0 = await oBiz.RepIvaDet(obj.Report,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                     Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable dt0 = new Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable();
                     foreach (EdlERP.rpIvaDet item in SortedList0)
@@ -84,8 +85,8 @@ namespace AppERP
                 case 2:
                 case 3:
                     #region IvaMen
-                    List<EdlERP.General.rpMonthly> oCol2 = oBiz.RepIvaMen(obj.Report,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.General.rpMonthly> oCol2 = await oBiz.RepIvaMen(obj.Report,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList2 = oCol2.OrderBy(x => x.Periodo).ThenBy(x => x.OrdNum);
                     Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt2 = new Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
                     string Period = "";
@@ -111,8 +112,8 @@ namespace AppERP
                 #endregion
                 case 6:
                     #region IvaSia
-                    List<EdlERP.rpIvaSia> oCol6 = oBiz.RepIvaSia(obj.Report,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpIvaSia> oCol6 = await oBiz.RepIvaSia(obj.Report,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList6 = oCol6.OrderBy(x => x.Periodo);
                     Reports.Contabilidad.dsRepContabilidad.dtIvaSiaDataTable dt6 = new Reports.Contabilidad.dsRepContabilidad.dtIvaSiaDataTable();
                     foreach (EdlERP.rpIvaSia item in SortedList6)
@@ -126,8 +127,8 @@ namespace AppERP
                 case 7:
                 case 8:
                     #region IvaIns
-                    List<EdlERP.rpIvaDet> oCol7 = oBiz.RepIvaIns(obj.Report,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpIvaDet> oCol7 = await oBiz.RepIvaIns(obj.Report,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList7 = oCol7.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
                     Reports.Contabilidad.dsRepContabilidad.dtIvaInsDataTable dt7 = new Reports.Contabilidad.dsRepContabilidad.dtIvaInsDataTable();
                     foreach (EdlERP.rpIvaDet item in SortedList7)

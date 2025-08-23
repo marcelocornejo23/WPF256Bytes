@@ -35,14 +35,15 @@ namespace AppERP
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.Deudores.rpCtrlNumsInv obj = (EdlERP.Deudores.rpCtrlNumsInv)_oEntContext;
             BrlERP.Deudores.brRepCtrlNumsInv oBiz = new BrlERP.Deudores.brRepCtrlNumsInv();
-            List<EdlERP.Deudores.enCtrlNumsInv> oCol011 = oBiz.RepData(obj.DateIni, obj.DateEnd, 011, obj.DocPto, Wpf256.bcApplication._UserLog);
-            List<EdlERP.Deudores.enCtrlNumsInv> oCol012 = oBiz.RepData(obj.DateIni, obj.DateEnd, 012, obj.DocPto, Wpf256.bcApplication._UserLog);
-            List<EdlERP.Deudores.enCtrlNumsInv> oCol013 = oBiz.RepData(obj.DateIni, obj.DateEnd, 013, obj.DocPto, Wpf256.bcApplication._UserLog);
-            List<EdlERP.Deudores.enCtrlNumsInv> oCol211 = oBiz.RepData(obj.DateIni, obj.DateEnd, 211, obj.DocPto, Wpf256.bcApplication._UserLog);
+            List<EdlERP.Deudores.enCtrlNumsInv> oCol011 = await oBiz.RepData(obj.DateIni, obj.DateEnd, 011, obj.DocPto, Wpf256.bcApplication._UserLog, token);
+            List<EdlERP.Deudores.enCtrlNumsInv> oCol012 = await oBiz.RepData(obj.DateIni, obj.DateEnd, 012, obj.DocPto, Wpf256.bcApplication._UserLog, token);
+            List<EdlERP.Deudores.enCtrlNumsInv> oCol013 = await oBiz.RepData(obj.DateIni, obj.DateEnd, 013, obj.DocPto, Wpf256.bcApplication._UserLog, token);
+            List<EdlERP.Deudores.enCtrlNumsInv> oCol211 = await oBiz.RepData(obj.DateIni, obj.DateEnd, 211, obj.DocPto, Wpf256.bcApplication._UserLog, token);
             //List<EdlERP.Deudores.enCtrlNumsInv> oCol212 = oBiz.RepData(obj.DateIni, obj.DateEnd, 212, obj.DocPto, Wpf256.bcApplication._UserLog);
             //List<EdlERP.Deudores.enCtrlNumsInv> oCol213 = oBiz.RepData(obj.DateIni, obj.DateEnd, 213, obj.DocPto, Wpf256.bcApplication._UserLog);
             List<EdlERP.Deudores.enCtrlNumsInv> oCol = new List<EdlERP.Deudores.enCtrlNumsInv>();

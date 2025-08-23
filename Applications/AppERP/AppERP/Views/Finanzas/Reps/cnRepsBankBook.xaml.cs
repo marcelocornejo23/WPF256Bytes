@@ -40,16 +40,17 @@ namespace AppERP
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.rfBankBook obj = (EdlERP.rfBankBook)_oEntContext;
             BrlERP.brBankBook oBiz = new BrlERP.brBankBook();
             switch (obj.Report)
             {
                 case 0:
                     #region Resumen
-                    List<EdlERP.rpBankBookBal> oCol0 = oBiz.RepDataBal(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpBankBookBal> oCol0 = await oBiz.RepDataBal(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.BankID).ThenBy(x => x.BankDate);
                     Reports.Finanzas.dsRepFinanzas.dtAccountsBalDataTable dt0 = new Reports.Finanzas.dsRepFinanzas.dtAccountsBalDataTable();
                     int EntityID = 0;
@@ -77,8 +78,8 @@ namespace AppERP
                 case 1:
                     #region Saldos
                     int decimals = 2;
-                    List<EdlERP.rpBankBookSum> oCol1 = oBiz.RepDataSum(obj.BankID,
-                        obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpBankBookSum> oCol1 = await oBiz.RepDataSum(obj.BankID,
+                        obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.Select(x => new EdlERP.General.rpSummary
                     {
                         ParentID = "",

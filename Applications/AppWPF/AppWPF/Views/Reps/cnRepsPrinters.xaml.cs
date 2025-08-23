@@ -31,11 +31,12 @@ namespace AppWPF
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             Edl256.cmReps obj = (Edl256.cmReps)_oEntContext;
             BrlWPF.brPrinters oBiz = new BrlWPF.brPrinters();
-            List<EdlWPF.enPrinter> oCol = oBiz.RepData(obj.Filter, Wpf256.bcApplication._UserLog);
+            List<EdlWPF.enPrinter> oCol = await oBiz.RepData(obj.Filter, Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.LocationName).ThenBy(x => x.Name).ToList();
             Reports.dsRepUtilidades.dtPrintersDataTable dt = new Reports.dsRepUtilidades.dtPrintersDataTable();
             foreach (EdlWPF.enPrinter oEnt in SortedList)

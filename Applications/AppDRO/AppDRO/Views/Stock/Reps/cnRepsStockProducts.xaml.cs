@@ -135,8 +135,9 @@ namespace AppDRO
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             BrlDRO.brStockProducts oBiz = new BrlDRO.brStockProducts();
             switch (objRep.Report)
             {
@@ -146,9 +147,9 @@ namespace AppDRO
                         MsgRep = "NO HA SELECCIONADO EL PRODUCTO";
                     else
                     {
-                        List<EdlDRO.rpStockMovPro> oCol10 = oBiz.RepStockMovProdB(objRep.ProductID,
+                        List<EdlDRO.rpStockMovPro> oCol10 = await oBiz.RepStockMovProdB(objRep.ProductID,
                         objRep.BatchID, objRep.StockID, objRep.DateIni, objRep.DateEnd,
-                        Wpf256.bcApplication._UserLog);
+                        Wpf256.bcApplication._UserLog, token);
                         var SortedList10 = oCol10.OrderBy(x => x.StockID).ThenBy(x => x.UpdDate);
 
                         Reports.Stock.dsRepStocks.dtStockProductsMovDataTable dt10 = new Reports.Stock.dsRepStocks.dtStockProductsMovDataTable();
@@ -173,10 +174,10 @@ namespace AppDRO
                     {
                         case 0:
                             #region StockUniPro
-                            List<EdlDRO.rpStockUniPro> oCol0 = oBiz.RepStocksUniWPro(objRep.Report, objRep.Detail, objRep.Filter,
+                            List<EdlDRO.rpStockUniPro> oCol0 = await oBiz.RepStocksUniWPro(objRep.Report, objRep.Detail, objRep.Filter,
                                 objRep.ProductID, objRep.BatchID, objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID,
                                 objRep.PTypeID, objRep.CTempID, objRep.GroupID, objRep.DateIni, objRep.DateEnd,
-                                Wpf256.bcApplication._UserLog);
+                                Wpf256.bcApplication._UserLog, token);
                             var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
                                 ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                             switch (objRep.Orders)
@@ -230,10 +231,10 @@ namespace AppDRO
                         #endregion
                         case 1:
                             #region StockUniExp
-                            List<EdlDRO.rpStockUniExp> oCol1 = oBiz.RepStocksUniWExp(objRep.Report, objRep.Detail, objRep.Filter,
+                            List<EdlDRO.rpStockUniExp> oCol1 = await oBiz.RepStocksUniWExp(objRep.Report, objRep.Detail, objRep.Filter,
                                 objRep.ProductID, objRep.BatchID, objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID,
                                 objRep.PTypeID, objRep.CTempID, objRep.GroupID, objRep.DateIni, objRep.DateEnd,
-                                Wpf256.bcApplication._UserLog);
+                                Wpf256.bcApplication._UserLog, token);
                             var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
                                 ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                             switch (objRep.Orders)
@@ -287,10 +288,10 @@ namespace AppDRO
                         #endregion
                         case 2:
                             #region StockUniBat
-                            List<EdlDRO.rpStockUniBat> oCol2 = oBiz.RepStocksUniWBat(objRep.Report, objRep.Detail, objRep.Filter,
+                            List<EdlDRO.rpStockUniBat> oCol2 = await oBiz.RepStocksUniWBat(objRep.Report, objRep.Detail, objRep.Filter,
                                 objRep.ProductID, objRep.BatchID, objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID,
                                 objRep.PTypeID, objRep.CTempID, objRep.GroupID, objRep.DateIni, objRep.DateEnd,
-                                Wpf256.bcApplication._UserLog);
+                                Wpf256.bcApplication._UserLog, token);
                             var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
                                 ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                             switch (objRep.Orders)
@@ -350,10 +351,10 @@ namespace AppDRO
                     {
                         case 0:
                             #region StockValPro
-                            List<EdlDRO.rpStockValPro> oCol0 = oBiz.RepStocksValWPro(objRep.Report, objRep.Detail, objRep.Filter,
+                            List<EdlDRO.rpStockValPro> oCol0 = await oBiz.RepStocksValWPro(objRep.Report, objRep.Detail, objRep.Filter,
                                 objRep.ProductID, objRep.BatchID, objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID,
                                 objRep.PTypeID, objRep.CTempID, objRep.GroupID, objRep.DateIni, objRep.DateEnd,
-                                Wpf256.bcApplication._UserLog);
+                                Wpf256.bcApplication._UserLog, token);
                             var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
                                 ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                             switch (objRep.Orders)
@@ -406,10 +407,10 @@ namespace AppDRO
                         #endregion
                         case 1:
                             #region StockValExp
-                            List<EdlDRO.rpStockValExp> oCol1 = oBiz.RepStocksValWExp(objRep.Report, objRep.Detail, objRep.Filter,
+                            List<EdlDRO.rpStockValExp> oCol1 = await oBiz.RepStocksValWExp(objRep.Report, objRep.Detail, objRep.Filter,
                                 objRep.ProductID, objRep.BatchID, objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID,
                                 objRep.PTypeID, objRep.CTempID, objRep.GroupID, objRep.DateIni, objRep.DateEnd,
-                                Wpf256.bcApplication._UserLog);
+                                Wpf256.bcApplication._UserLog, token);
                             var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
                                 ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                             switch (objRep.Orders)
@@ -463,10 +464,10 @@ namespace AppDRO
                         #endregion
                         case 2:
                             #region StockValBat
-                            List<EdlDRO.rpStockValBat> oCol2 = oBiz.RepStocksValWBat(objRep.Report, objRep.Detail, objRep.Filter,
+                            List<EdlDRO.rpStockValBat> oCol2 = await oBiz.RepStocksValWBat(objRep.Report, objRep.Detail, objRep.Filter,
                                 objRep.ProductID, objRep.BatchID, objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID,
                                 objRep.PTypeID, objRep.CTempID, objRep.GroupID, objRep.DateIni, objRep.DateEnd,
-                                Wpf256.bcApplication._UserLog);
+                                Wpf256.bcApplication._UserLog, token);
                             var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
                                 ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                             switch (objRep.Orders)

@@ -52,8 +52,9 @@ namespace AppERP
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.rfTransfer obj = (EdlERP.rfTransfer)_oEntContext;
             BrlERP.brRepTransfers oBiz = new BrlERP.brRepTransfers();
             bool OrdFecReg = false;
@@ -62,8 +63,8 @@ namespace AppERP
             {
                 case 0:
                     #region Recibidas Pendientes
-                    List<EdlERP.rpTransTPend> oCol0 = oBiz.RepTransTPend(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransTPend> oCol0 = await oBiz.RepTransTPend(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.Amount);
                     Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt0 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
                     foreach (EdlERP.rpTransTPend item in SortedList0)
@@ -80,8 +81,8 @@ namespace AppERP
                 #endregion
                 case 1:
                     #region Recibidas Por Clientes
-                    List<EdlERP.rpTransTBook> oCol1 = oBiz.RepTransTBook(obj.BankID, obj.CustomerID, obj.SPersonID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransTBook> oCol1 = await oBiz.RepTransTBook(obj.BankID, obj.CustomerID, obj.SPersonID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x => x.CustomerID).ThenBy(x => x.BankDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt1 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
                     foreach (EdlERP.rpTransTBook item in SortedList1)
@@ -100,8 +101,8 @@ namespace AppERP
                 #endregion
                 case 2:
                     #region Recibidas Por Bancos
-                    List<EdlERP.rpTransTBook> oCol2 = oBiz.RepTransTBook(obj.BankID, obj.CustomerID, obj.SPersonID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransTBook> oCol2 = await oBiz.RepTransTBook(obj.BankID, obj.CustomerID, obj.SPersonID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList2 = oCol2.OrderBy(x => x.BankID).ThenBy(x => x.BankDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt2 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
                     foreach (EdlERP.rpTransTBook item in SortedList2)
@@ -120,8 +121,8 @@ namespace AppERP
                 #endregion
                 case 3:
                     #region Recibidas Por Vendedores
-                    List<EdlERP.rpTransTBook> oCol3 = oBiz.RepTransTBook(obj.BankID, obj.CustomerID, obj.SPersonID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransTBook> oCol3 = await oBiz.RepTransTBook(obj.BankID, obj.CustomerID, obj.SPersonID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList3 = oCol3.OrderBy(x => x.SPersonName).ThenBy(x => x.CustomerName).ThenBy(x => x.CustomerID).ThenBy(x => x.BankDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable dt3 = new Reports.Finanzas.dsRepFinanzas.dtTransTBookDataTable();
                     foreach (EdlERP.rpTransTBook item in SortedList3)
@@ -140,8 +141,8 @@ namespace AppERP
                 #endregion
                 case 4:
                     #region Emitidas por Vencimiento
-                    List<EdlERP.rpTransPBook> oCol4 = oBiz.RepTransPBook(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransPBook> oCol4 = await oBiz.RepTransPBook(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList4 = oCol4.OrderBy(x => x.DocDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt4 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
                     foreach (EdlERP.rpTransPBook item in SortedList4)
@@ -156,8 +157,8 @@ namespace AppERP
                 case 5:
                     #region Emitidas por Registro
                     OrdFecReg = true;
-                    List<EdlERP.rpTransPBook> oCol5 = oBiz.RepTransPFReg(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransPBook> oCol5 = await oBiz.RepTransPFReg(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList5 = oCol5.OrderBy(x => x.RegDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt5 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
                     foreach (EdlERP.rpTransPBook item in SortedList5)
@@ -171,8 +172,8 @@ namespace AppERP
                 #endregion
                 case 6:
                     #region Emitidas por Banco
-                    List<EdlERP.rpTransPBook> oCol6 = oBiz.RepTransPBook(obj.BankID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransPBook> oCol6 = await oBiz.RepTransPBook(obj.BankID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList6 = oCol6.OrderBy(x => x.BankID).ThenBy(x => x.DocDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt6 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
                     foreach (EdlERP.rpTransPBook item in SortedList6)
@@ -187,8 +188,8 @@ namespace AppERP
                 #endregion
                 case 7:
                     #region Proveedor Vencimiento
-                    List<EdlERP.rpTransPSupp> oCol7 = oBiz.RepTransPSupp(obj.BankID, obj.SupplierID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransPSupp> oCol7 = await oBiz.RepTransPSupp(obj.BankID, obj.SupplierID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList7 = oCol7.OrderBy(x => x.SupplierName).ThenBy(x => x.SupplierID).ThenBy(x => x.DocDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt7 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
                     foreach (EdlERP.rpTransPSupp item in SortedList7)
@@ -203,8 +204,8 @@ namespace AppERP
                 #endregion
                 case 8:
                     #region Proveedor Registro
-                    List<EdlERP.rpTransPSupp> oCol8 = oBiz.RepTransPSReg(obj.BankID, obj.SupplierID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpTransPSupp> oCol8 = await oBiz.RepTransPSReg(obj.BankID, obj.SupplierID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList8 = oCol8.OrderBy(x => x.SupplierName).ThenBy(x => x.SupplierID).ThenBy(x => x.RegDate);
                     Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable dt8 = new Reports.Finanzas.dsRepFinanzas.dtTransPBookDataTable();
                     foreach (EdlERP.rpTransPSupp item in SortedList8)

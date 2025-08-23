@@ -34,8 +34,9 @@ namespace AppERP
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.Deudores.rpLimCreDocs obj = (EdlERP.Deudores.rpLimCreDocs)_oEntContext;
             if (obj.DateIni < DateTime.ParseExact("20200101", "yyyyMMdd", null))
             {
@@ -53,7 +54,7 @@ namespace AppERP
             catch { }
 
 
-            List<EdlERP.Deudores.enCtrlLimCred> oCol = oBiz.RepData(obj.DateIni, obj.DateEnd, obj.CustomerID, Wpf256.bcApplication._UserLog);
+            List<EdlERP.Deudores.enCtrlLimCred> oCol = await oBiz.RepData(obj.DateIni, obj.DateEnd, obj.CustomerID, Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.CustomerName).ThenBy(x => x.CustomerID).ThenBy(x => x.DocDate).ThenBy(x => x.DocNum);
             Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable dt = new Reports.Deudores.dsRepDeudores.dtCtrlLimCredDataTable();
             foreach (EdlERP.Deudores.enCtrlLimCred item in SortedList)

@@ -82,18 +82,19 @@ namespace AppERP
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.rfCustomer obj = (EdlERP.rfCustomer)_oEntContext;
             BrlERP.brCustomers oBiz = new BrlERP.brCustomers();
             switch (obj.Report)
             {
                 case 0:
-                    List<EdlERP.rpCustomer> oCol0 = oBiz.RepDataCom(obj.Filter,
+                    List<EdlERP.rpCustomer> oCol0 = await oBiz.RepDataCom(obj.Filter,
                         obj.GroupID, obj.SPersonID, obj.CustTypeID,
                         obj.FilComID, obj.FilPayID, obj.PayTypeID, obj.PayMethID,
                         obj.DaysDue,
-                        Wpf256.bcApplication._UserLog);
+                        Wpf256.bcApplication._UserLog, token);
 
                     #region Orders
                     var SortedList0 = oCol0.OrderBy(x => x.FilComName).ThenBy(x => x.Name);
@@ -162,10 +163,10 @@ namespace AppERP
                     FormRep.BuildReport(new AppERP.Reports.Deudores.rpCustomersCom(), dt0, oCF);
                     break;
                 default:
-                    List<EdlERP.rpCustomer> oCol1 = oBiz.RepDataGen(obj.Filter,
+                    List<EdlERP.rpCustomer> oCol1 = await oBiz.RepDataGen(obj.Filter,
                         obj.GroupID, obj.SPersonID, obj.CustTypeID,
                         obj.ProvinceID, obj.CityID,
-                        Wpf256.bcApplication._UserLog);
+                        Wpf256.bcApplication._UserLog, token);
 
                     #region Orders
                     var SortedList1 = oCol1.OrderBy(x => x.Name);

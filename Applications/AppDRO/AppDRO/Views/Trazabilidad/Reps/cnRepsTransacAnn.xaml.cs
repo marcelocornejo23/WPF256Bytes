@@ -31,16 +31,17 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;
             obj.Doc = String.IsNullOrEmpty(obj.Doc) ? "" : obj.Doc;
             BrlDRO.Trazabilidad.brRepTransacInf oBiz = new BrlDRO.Trazabilidad.brRepTransacInf();
             switch (obj.Report)
             {
                 case 0:
-                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = oBiz.RepTransacAnnDet(obj.Doc, obj.DateIni, obj.DateEnd,
-                        Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.Trazabilidad.rpTransacInfDet> oCol0 = await oBiz.RepTransacAnnDet(obj.Doc, obj.DateIni, obj.DateEnd,
+                        Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.TransNum).ThenBy(x => x.DocPto).
                         ThenBy(x => x.DocPto).ThenBy(x => x.ProductName).ThenBy(x => x.GTIN).ThenBy(x => x.numero_serial);
                     Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable dt0 = new Reports.Trazabilidad.dsRepTrazabilidad.dtTransacInfDetDataTable();

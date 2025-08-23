@@ -45,6 +45,7 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            cntIsAsync = true;
             DockPanel dpParent = ControlsHelper.FindParent<DockPanel>(this);
             if (dpParent != null)
             {

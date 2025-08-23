@@ -40,16 +40,17 @@ namespace AppERP
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.rfCashBook obj = (EdlERP.rfCashBook)_oEntContext;
             BrlERP.brCashBook oBiz = new BrlERP.brCashBook();
             switch (obj.Report)
             {
                 case 0:
                     #region Resumen
-                    List<EdlERP.rpCashBookBal> oCol0 = oBiz.RepDataBal(obj.CashID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCashBookBal> oCol0 = await oBiz.RepDataBal(obj.CashID,
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.CashID).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate));
                     Reports.Finanzas.dsRepFinanzas.dtAccountsBalDataTable dt0 = new Reports.Finanzas.dsRepFinanzas.dtAccountsBalDataTable();
                     int EntityID = 0;
@@ -77,8 +78,8 @@ namespace AppERP
                 case 1:
                     #region Saldos
                     int decimals = 2;
-                    List<EdlERP.rpCashBookSum> oCol1 = oBiz.RepDataSum(obj.CashID,
-                        obj.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlERP.rpCashBookSum> oCol1 = await oBiz.RepDataSum(obj.CashID,
+                        obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.Select(x => new EdlERP.General.rpSummary
                     {
                         ParentID = "",

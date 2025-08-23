@@ -36,12 +36,13 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             BrlDRO.brDocsStockControl oBiz = new BrlDRO.brDocsStockControl();
-            List<EdlDRO.enStockControl> oCol = oBiz.Report(objRep.Report, objRep.StockID, objRep.WarehID, 
+            List<EdlDRO.enStockControl> oCol = await oBiz.Report(objRep.Report, objRep.StockID, objRep.WarehID, 
                     objRep.CTempID, objRep.ProductID, objRep.LaboratoryID, objRep.DateIni, objRep.DateEnd,
-            Wpf256.bcApplication._UserLog);
+            Wpf256.bcApplication._UserLog, token);
             var SortedList = oCol.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).ThenBy(x => x.LaboratoryName).
                     ThenBy(x => x.LaboratoryID).ThenBy(x => x.DocDate).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
             Reports.Stock.dsRepStocks.dtStockControlDataTable dt = new Reports.Stock.dsRepStocks.dtStockControlDataTable();

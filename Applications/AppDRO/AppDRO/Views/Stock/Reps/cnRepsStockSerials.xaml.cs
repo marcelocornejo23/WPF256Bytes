@@ -111,16 +111,17 @@ namespace AppDRO
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             BrlDRO.brStockSerials oBiz = new BrlDRO.brStockSerials();
             switch (objRep.Report)
             {
                 #region Series Activas
                 case 0:
-                    List<EdlDRO.rpStockSerialAct> oCol0 = oBiz.RepStockSerialsAct(objRep.ProductID, objRep.BatchID,
+                    List<EdlDRO.rpStockSerialAct> oCol0 = await oBiz.RepStockSerialsAct(objRep.ProductID, objRep.BatchID,
                     objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID, objRep.PTypeID,
-                    objRep.CTempID, objRep.GroupID, Wpf256.bcApplication._UserLog);
+                    objRep.CTempID, objRep.GroupID, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ProductID).
                         ThenBy(x => x.VtoDateOrd).ThenBy(x => x.BatchName).ThenBy(x => x.TraceCode);
                     switch (objRep.Orders)
@@ -179,8 +180,8 @@ namespace AppDRO
                         MsgRep = "NO HA SELECCIONADO LA SERIE";
                     else
                     {
-                        List<EdlDRO.rpStockSerialMov> oCol1 = oBiz.RepStockSerialsTra(objRep.SerialID,
-                        Wpf256.bcApplication._UserLog);
+                        List<EdlDRO.rpStockSerialMov> oCol1 = await oBiz.RepStockSerialsTra(objRep.SerialID,
+                        Wpf256.bcApplication._UserLog, token);
                         var SortedList1 = oCol1.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).
                             ThenBy(x => x.ProductID).ThenBy(x => x.TraceCode).ThenBy(x => x.UpdDate);
                         Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable dt1 = new Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable();
@@ -207,9 +208,9 @@ namespace AppDRO
                         MsgRep = "NO HA SELECCIONADO EL PRODUCTO";
                     else
                     {
-                        List<EdlDRO.rpStockSerialMov> oCol2 = oBiz.RepStockSerialsPro(objRep.ProductID, objRep.BatchID,
+                        List<EdlDRO.rpStockSerialMov> oCol2 = await oBiz.RepStockSerialsPro(objRep.ProductID, objRep.BatchID,
                             objRep.StockID, objRep.DateIni, objRep.DateEnd,
-                            Wpf256.bcApplication._UserLog);
+                            Wpf256.bcApplication._UserLog, token);
                         var SortedList2 = oCol2.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).
                             ThenBy(x => x.ProductID).ThenBy(x => x.UpdDate).ThenBy(x => x.TraceCode);
                         Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable dt2 = new Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable();

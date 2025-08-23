@@ -84,7 +84,8 @@
         <cc:ccProgressBar Grid.Row="2" Margin="30,5,30,5" x:Name="pgbProcPar" EndType="False"
             Width="360" Style="{DynamicResource ProgressParCollapsedStyle}"/>
         <cc:ccProgressBar Grid.Row="3" Margin="30,0,30,0" x:Name="pgbProcess" 
-            Width="360" Style="{DynamicResource ProgressBarCollapsedStyle}"/>
+            Width="360" ShowCancelButton="False"
+            Style="{DynamicResource ProgressBarCollapsedStyle}"/>
         <cc:bcDockPanel Grid.Row="4" Margin="30,5,30,0" x:Name="dkpResult" Visibility="Collapsed"
             VerticalAlignment="Top" HorizontalAlignment="Stretch">
             <cc:ccButton x:Name="btnContinue" Grid.Row="3"

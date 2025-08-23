@@ -33,18 +33,19 @@ namespace AppERP
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlERP.Deudores.rfPayment obj = (EdlERP.Deudores.rfPayment)_oEntContext;
             switch (obj.Report)
             {
                 case 0:
                     #region PaymentDet
                     BrlERP.Deudores.brRepPayments oBiz0 = new BrlERP.Deudores.brRepPayments();
-                    List<EdlERP.Deudores.rpPaymentDet> oCol0 = oBiz0.RepPaymentsDet(obj.CustomerID,
+                    List<EdlERP.Deudores.rpPaymentDet> oCol0 = await oBiz0.RepPaymentsDet(obj.CustomerID,
                         obj.InvTypeID, obj.SPersonID,
                         obj.GroupID, obj.CustTypeID, obj.ProvinceID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.DocNum);
                     switch (obj.Orders)
                     {
@@ -101,9 +102,9 @@ namespace AppERP
                 case 1:
                     #region AccountDue
                     BrlERP.Deudores.brRepAccounts oBiz1 = new BrlERP.Deudores.brRepAccounts();
-                    List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz1.RepAccountsPen(0, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
+                    List<EdlERP.Deudores.rpAccountPen> oCol1 = await oBiz1.RepAccountsPen(0, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                         obj.GroupID, obj.CustTypeID, obj.ProvinceID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.DueDate).ThenBy(x => x.Doc);
                     switch (obj.Orders)
                     {
