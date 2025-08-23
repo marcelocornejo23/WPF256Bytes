@@ -39,8 +39,9 @@ namespace AppDRO
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             EdlDRO.Estadisticas.rfPProducts obj = (EdlDRO.Estadisticas.rfPProducts)_oEntContext;
             BrlDRO.Estadisticas.brRepPProdsInv oBiz = new BrlDRO.Estadisticas.brRepPProdsInv();
             int decimals = obj.STypes == 0 ? 0 : 2;
@@ -50,10 +51,10 @@ namespace AppDRO
                     #region RepSttSum
                     if (obj.IsParamsChanged)
                     {
-                        obj.SttSum = oBiz.RepSttSum(obj.Report,
+                        obj.SttSum = await oBiz.RepSttSum(obj.Report,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
                             obj.PTypeID, obj.HTypeID, obj.GroupProdID,
-                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     }
                     List<EdlERP.Estadisticas.rpSttSum> oCol0 = new List<EdlERP.Estadisticas.rpSttSum>();
                     switch (obj.Groups)
@@ -312,10 +313,10 @@ namespace AppDRO
                     #region RepSttMen
                     if (obj.IsParamsChanged)
                     {
-                        obj.SttMen = oBiz.RepSttMen(obj.Report,
+                        obj.SttMen = await oBiz.RepSttMen(obj.Report,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
                             obj.PTypeID, obj.HTypeID, obj.GroupProdID,
-                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     }
                     List<EdlERP.Estadisticas.rpSttMen> oCol1 = new List<EdlERP.Estadisticas.rpSttMen>();
                     switch (obj.Groups)
@@ -829,10 +830,10 @@ namespace AppDRO
                     #region RepSttWek
                     if (obj.IsParamsChanged)
                     {
-                        obj.SttWek = oBiz.RepSttWek(obj.Report,
+                        obj.SttWek = await oBiz.RepSttWek(obj.Report,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
                             obj.PTypeID, obj.HTypeID, obj.GroupProdID,
-                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     }
                     List<EdlERP.Estadisticas.rpSttWek> oCol2 = new List<EdlERP.Estadisticas.rpSttWek>();
                     switch (obj.Groups)
@@ -1218,10 +1219,10 @@ namespace AppDRO
                     #region RepSttWed
                     if (obj.IsParamsChanged)
                     {
-                        obj.SttWed = oBiz.RepSttWed(obj.Report,
+                        obj.SttWed = await oBiz.RepSttWed(obj.Report,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
                             obj.PTypeID, obj.HTypeID, obj.GroupProdID,
-                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     }
                     List<EdlERP.Estadisticas.rpSttWed> oCol3 = new List<EdlERP.Estadisticas.rpSttWed>();
                     switch (obj.Groups)
@@ -1649,10 +1650,10 @@ namespace AppDRO
                     #region RepSttDay
                     if (obj.IsParamsChanged)
                     {
-                        obj.SttDay = oBiz.RepSttDay(obj.Report,
+                        obj.SttDay = await oBiz.RepSttDay(obj.Report,
                             obj.ProductID, obj.LaboratoryID, obj.DrugID,
                             obj.PTypeID, obj.HTypeID, obj.GroupProdID,
-                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog, token);
                     }
                     List<EdlERP.Estadisticas.rpSttDay> oCol4 = new List<EdlERP.Estadisticas.rpSttDay>();
                     switch (obj.Groups)

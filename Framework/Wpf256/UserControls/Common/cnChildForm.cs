@@ -21,7 +21,7 @@ namespace Wpf256
     public class cnChildForm : UserControl
     {
         public static DependencyProperty cntMaxRecordsUIProperty =
-    DependencyProperty.Register("cntMaxRecordsUI", typeof(int), typeof(cnChildForm), new UIPropertyMetadata(0));
+            DependencyProperty.Register("cntMaxRecordsUI", typeof(int), typeof(cnChildForm), new UIPropertyMetadata(0));
         public int cntMaxRecordsUI
         {
             get { return (int)base.GetValue(cntMaxRecordsUIProperty); }

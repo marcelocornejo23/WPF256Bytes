@@ -12,10 +12,10 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="10px"/>                
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
                 <RowDefinition Height="10px"/>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+            </Grid.RowDefinitions>
         <ui:cnDockForm Grid.Row="1">
             <Grid x:Name="grdChildForm"
                 Style="{DynamicResource GridChildFormStyle}">
@@ -47,32 +47,32 @@
                         Click="btnProcess_Click"            
                         Style="{DynamicResource ButtonStyle}"/>                    
                 </DockPanel>
-                <cc:ccProgressBar Grid.Row="3" x:Name="pgbProcess" 
-                    Width="335" Margin="20,10,10,0"
-                    Style="{DynamicResource ProgressBarCollapsedStyle}"/>
-                <cc:bcDockPanel Grid.Row="4" x:Name="dkpResult" 
-                    Visibility="Collapsed"
-                    VerticalAlignment="Top" HorizontalAlignment="Stretch" >
-                    <Grid x:Name="grdProcResult">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="10"/>                            
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="5"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <cc:ccLblTextBlox x:Name="LblProcess" Grid.Row="1" 
-                            valWidth="250" txtHeight="60"
-                            Style="{DynamicResource LblProcResultStyle}"/>
-                        <cc:ccButton x:Name="btnContinue" Grid.Row="3"
-                            Content="PRESIONE AQUI PARA CONTINUAR"  
-                            Width="250" Margin="105,0,10,0" 
-                            Height="20" HorizontalContentAlignment="Center"          
-                            Click="btnContinue_Click"            
-                            Style="{DynamicResource ButtonStyle}"/>                        
-                    </Grid>
-                </cc:bcDockPanel>
             </Grid>
         </ui:cnDockForm>
+        <cc:ccProgressBar Grid.Row="2" x:Name="pgbProcess"
+            Width="335" Margin="20,10,10,0"
+            Style="{DynamicResource ProgressBarCollapsedStyle}"/>
+        <cc:bcDockPanel Grid.Row="3" x:Name="dkpResult"
+            Visibility="Collapsed"
+            VerticalAlignment="Top" HorizontalAlignment="Stretch" >
+          <Grid x:Name="grdProcResult">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="10"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="5"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <cc:ccLblTextBlox x:Name="LblProcess" Grid.Row="1"
+                valWidth="250" txtHeight="60"
+                Style="{DynamicResource LblProcResultStyle}"/>
+            <cc:ccButton x:Name="btnContinue" Grid.Row="3"
+                Content="PRESIONE AQUI PARA CONTINUAR"
+                Width="250" Margin="105,0,10,0"
+                Height="20" HorizontalContentAlignment="Center"
+                Click="btnContinue_Click"
+                Style="{DynamicResource ButtonStyle}"/>
+          </Grid>
+        </cc:bcDockPanel>      
     </Grid>
 </ui:bcChildWindow>
 

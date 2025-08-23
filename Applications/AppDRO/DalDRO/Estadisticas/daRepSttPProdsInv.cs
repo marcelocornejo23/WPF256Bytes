@@ -12,10 +12,11 @@ namespace DalDRO.Estadisticas
     public class daPProdsInv
     {
         #region RepPProducts
-        public DataTable RepData(int Report, 
+        public async Task<DataTable> RepData(int Report, 
             int ProductID, int LaboratoryID, int DrugID,
             int PTypeID, int HTypeID, int GroupProdID,
-            string DateIni, string DateEnd, string UserLog)
+            string DateIni, string DateEnd, string UserLog,
+            CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
@@ -39,40 +40,38 @@ namespace DalDRO.Estadisticas
                         SpName = "[stt].[uspRepPProdsInvDay]";
                         break;
                 }
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand(SpName, oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
-                oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
-                oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
-                oCmd.Parameters.Add("@PTypeID", SqlDbType.Int).Value = PTypeID;
-                oCmd.Parameters.Add("@HTypeID", SqlDbType.Int).Value = HTypeID;
-                oCmd.Parameters.Add("@GroupProdID", SqlDbType.Int).Value = GroupProdID;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
+                    oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
+                    oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
+                    oCmd.Parameters.Add("@PTypeID", SqlDbType.Int).Value = PTypeID;
+                    oCmd.Parameters.Add("@HTypeID", SqlDbType.Int).Value = HTypeID;
+                    oCmd.Parameters.Add("@GroupProdID", SqlDbType.Int).Value = GroupProdID;
+                    oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
+                    oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw; 
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw; 
             }
             return dt;
         }

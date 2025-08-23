@@ -5,6 +5,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO.Estadisticas
 {
@@ -41,24 +43,24 @@ namespace BrlDRO.Estadisticas
         #endregion
 
         #region RepSttSum
-        public List<EdlDRO.Estadisticas.rpSProductsSum> RepSttSum(int Report, int STypes,
+        public async Task<List<EdlDRO.Estadisticas.rpSProductsSum>> RepSttSum(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
             int PTypeID, int HTypeID, int GroupProdID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlDRO.Estadisticas.rpSProductsSum> oCollection = new List<EdlDRO.Estadisticas.rpSProductsSum>();
             try
             {
                 DalDRO.Estadisticas.daSProducts oDal = new DalDRO.Estadisticas.daSProducts();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID, 
                     ProductID, LaboratoryID, DrugID,
                     PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Estadisticas.rpSProductsSum oEntity = new EdlDRO.Estadisticas.rpSProductsSum();
@@ -92,24 +94,24 @@ namespace BrlDRO.Estadisticas
         #endregion
 
         #region RepSttMen
-        public List<EdlDRO.Estadisticas.rpSProductsMen> RepSttMen(int Report, int STypes,
+        public async Task<List<EdlDRO.Estadisticas.rpSProductsMen>> RepSttMen(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
             int PTypeID, int HTypeID, int GroupProdID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlDRO.Estadisticas.rpSProductsMen> oCollection = new List<EdlDRO.Estadisticas.rpSProductsMen>();
             try
             {
                 DalDRO.Estadisticas.daSProducts oDal = new DalDRO.Estadisticas.daSProducts();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
                     PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Estadisticas.rpSProductsMen oEntity = new EdlDRO.Estadisticas.rpSProductsMen();
@@ -152,24 +154,24 @@ namespace BrlDRO.Estadisticas
         #endregion
 
         #region RepSttWek
-        public List<EdlDRO.Estadisticas.rpSProductsWek> RepSttWek(int Report, int STypes,
+        public async Task<List<EdlDRO.Estadisticas.rpSProductsWek>> RepSttWek(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
             int PTypeID, int HTypeID, int GroupProdID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlDRO.Estadisticas.rpSProductsWek> oCollection = new List<EdlDRO.Estadisticas.rpSProductsWek>();
             try
             {
                 DalDRO.Estadisticas.daSProducts oDal = new DalDRO.Estadisticas.daSProducts();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
                     PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Estadisticas.rpSProductsWek oEntity = new EdlDRO.Estadisticas.rpSProductsWek();
@@ -206,24 +208,24 @@ namespace BrlDRO.Estadisticas
         #endregion
 
         #region RepSttWed
-        public List<EdlDRO.Estadisticas.rpSProductsWed> RepSttWed(int Report, int STypes,
+        public async Task<List<EdlDRO.Estadisticas.rpSProductsWed>> RepSttWed(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
             int PTypeID, int HTypeID, int GroupProdID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlDRO.Estadisticas.rpSProductsWed> oCollection = new List<EdlDRO.Estadisticas.rpSProductsWed>();
             try
             {
                 DalDRO.Estadisticas.daSProducts oDal = new DalDRO.Estadisticas.daSProducts();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
                     PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Estadisticas.rpSProductsWed oEntity = new EdlDRO.Estadisticas.rpSProductsWed();
@@ -262,24 +264,24 @@ namespace BrlDRO.Estadisticas
         #endregion
 
         #region RepSttDay
-        public List<EdlDRO.Estadisticas.rpSProductsDay> RepSttDay(int Report, int STypes,
+        public async Task<List<EdlDRO.Estadisticas.rpSProductsDay>> RepSttDay(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupCustID, int CustTypeID, int ProvinceID,
             int ProductID, int LaboratoryID, int DrugID,
             int PTypeID, int HTypeID, int GroupProdID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlDRO.Estadisticas.rpSProductsDay> oCollection = new List<EdlDRO.Estadisticas.rpSProductsDay>();
             try
             {
                 DalDRO.Estadisticas.daSProducts oDal = new DalDRO.Estadisticas.daSProducts();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupCustID, CustTypeID, ProvinceID,
                     ProductID, LaboratoryID, DrugID,
                     PTypeID, HTypeID, GroupProdID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Estadisticas.rpSProductsDay oEntity = new EdlDRO.Estadisticas.rpSProductsDay();
