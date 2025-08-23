@@ -45,6 +45,8 @@ namespace DalDRO.Estadisticas
                 using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
                 using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
                     oCmd.Parameters.Add("@STypes", SqlDbType.Int).Value = STypes;
                     oCmd.Parameters.Add("@SupplierID", SqlDbType.Int).Value = SupplierID;
                     oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;

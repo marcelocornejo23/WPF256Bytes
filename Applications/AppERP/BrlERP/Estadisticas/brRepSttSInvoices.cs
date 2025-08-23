@@ -5,26 +5,28 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlERP.Estadisticas
 {
     public class brRepSInvoices
     {
         #region RepSttSum
-        public List<EdlERP.Estadisticas.rpDeudoresSum> RepSttSum(int Report, int STypes,
+        public async Task<List<EdlERP.Estadisticas.rpDeudoresSum>> RepSttSum(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Estadisticas.rpDeudoresSum> oCollection = new List<EdlERP.Estadisticas.rpDeudoresSum>();
             try
             {
                 DalERP.Estadisticas.daSInvoices oDal = new DalERP.Estadisticas.daSInvoices();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Estadisticas.rpDeudoresSum oEntity = new EdlERP.Estadisticas.rpDeudoresSum();
@@ -49,20 +51,20 @@ namespace BrlERP.Estadisticas
         #endregion
 
         #region RepSttMen
-        public List<EdlERP.Estadisticas.rpDeudoresMen> RepSttMen(int Report, int STypes,
+        public async Task<List<EdlERP.Estadisticas.rpDeudoresMen>> RepSttMen(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Estadisticas.rpDeudoresMen> oCollection = new List<EdlERP.Estadisticas.rpDeudoresMen>();
             try
             {
                 DalERP.Estadisticas.daSInvoices oDal = new DalERP.Estadisticas.daSInvoices();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Estadisticas.rpDeudoresMen oEntity = new EdlERP.Estadisticas.rpDeudoresMen();
@@ -99,20 +101,20 @@ namespace BrlERP.Estadisticas
         #endregion
 
         #region RepSttWek
-        public List<EdlERP.Estadisticas.rpDeudoresWek> RepSttWek(int Report, int STypes,
+        public async Task<List<EdlERP.Estadisticas.rpDeudoresWek>> RepSttWek(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Estadisticas.rpDeudoresWek> oCollection = new List<EdlERP.Estadisticas.rpDeudoresWek>();
             try
             {
                 DalERP.Estadisticas.daSInvoices oDal = new DalERP.Estadisticas.daSInvoices();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Estadisticas.rpDeudoresWek oEntity = new EdlERP.Estadisticas.rpDeudoresWek();
@@ -143,20 +145,20 @@ namespace BrlERP.Estadisticas
         #endregion
 
         #region RepSttWed
-        public List<EdlERP.Estadisticas.rpDeudoresWed> RepSttWed(int Report, int STypes,
+        public async Task<List<EdlERP.Estadisticas.rpDeudoresWed>> RepSttWed(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Estadisticas.rpDeudoresWed> oCollection = new List<EdlERP.Estadisticas.rpDeudoresWed>();
             try
             {
                 DalERP.Estadisticas.daSInvoices oDal = new DalERP.Estadisticas.daSInvoices();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Estadisticas.rpDeudoresWed oEntity = new EdlERP.Estadisticas.rpDeudoresWed();
@@ -189,20 +191,20 @@ namespace BrlERP.Estadisticas
         #endregion
 
         #region RepSttDay
-        public List<EdlERP.Estadisticas.rpDeudoresDay> RepSttDay(int Report, int STypes,
+        public async Task<List<EdlERP.Estadisticas.rpDeudoresDay>> RepSttDay(int Report, int STypes,
             int CustomerID, int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Estadisticas.rpDeudoresDay> oCollection = new List<EdlERP.Estadisticas.rpDeudoresDay>();
             try
             {
                 DalERP.Estadisticas.daSInvoices oDal = new DalERP.Estadisticas.daSInvoices();
-                DataTable dt = oDal.RepData(Report, STypes,
+                DataTable dt = await oDal.RepData(Report, STypes,
                     CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Estadisticas.rpDeudoresDay oEntity = new EdlERP.Estadisticas.rpDeudoresDay();
