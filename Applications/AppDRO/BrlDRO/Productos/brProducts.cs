@@ -58,15 +58,15 @@ namespace BrlDRO
         #endregion
 
         #region RepData
-        public List<EdlDRO.rpProduct> RepData(int Filter, int LaboratoryID, int DrugID,
-            int PTypeID, int CTempID, int GroupID, string UserLog)
+        public async Task<List<EdlDRO.rpProduct>> RepData(int Filter, int LaboratoryID, int DrugID,
+            int PTypeID, int CTempID, int GroupID, string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpProduct> oEntities = new List<EdlDRO.rpProduct>();
             try
             {
                 DalDRO.daProducts oDal = new DalDRO.daProducts();
-                DataTable dt = oDal.RepData(Filter, LaboratoryID, DrugID,
-                    PTypeID, CTempID, GroupID, UserLog);
+                DataTable dt = await oDal.RepData(Filter, LaboratoryID, DrugID,
+                    PTypeID, CTempID, GroupID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpProduct oEntity = new EdlDRO.rpProduct();

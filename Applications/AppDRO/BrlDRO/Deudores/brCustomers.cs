@@ -5,26 +5,28 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
     public class brCustomers
     {
         #region RepDataCom
-        public List<EdlDRO.rpCustomer> RepDataCom(int Filter,
+        public async Task<List<EdlDRO.rpCustomer>> RepDataCom(int Filter,
              int InvTypeID, int GroupID, int SPersonID, int CustTypeID,
              string FilComID, string FilPayID, int PayTypeID,
              int PayMethID, string DaysDue, string FDiscount,
-             int PListID, string UserLog)
+             int PListID, string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpCustomer> oEntities = new List<EdlDRO.rpCustomer>();
             try
             {
                 DalDRO.daCustomers oDal = new DalDRO.daCustomers();
-                DataTable dt = oDal.RepDataCom(Filter, InvTypeID, GroupID,
+                DataTable dt = await oDal.RepDataCom(Filter, InvTypeID, GroupID,
                     SPersonID, CustTypeID, FilComID, FilPayID, 
                     PayTypeID, PayMethID, DaysDue, 
-                    FDiscount, PListID,UserLog);
+                    FDiscount, PListID,UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpCustomer oEntity = new EdlDRO.rpCustomer();
@@ -70,18 +72,18 @@ namespace BrlDRO
         #endregion
 
         #region RepDataGen
-        public List<EdlDRO.rpCustomer> RepDataGen(int Filter, 
+        public async Task<List<EdlDRO.rpCustomer>> RepDataGen(int Filter, 
              int InvTypeID, int GroupID, int SPersonID, int CustTypeID,
              int ProvinceID, int CityID,
-             int SManagerID, int AManagerID, string UserLog)
+             int SManagerID, int AManagerID, string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpCustomer> oEntities = new List<EdlDRO.rpCustomer>();
             try
             {
                 DalDRO.daCustomers oDal = new DalDRO.daCustomers();
-                DataTable dt = oDal.RepDataGen(Filter, InvTypeID, GroupID,
+                DataTable dt = await oDal.RepDataGen(Filter, InvTypeID, GroupID,
                     SPersonID, CustTypeID, ProvinceID, CityID, 
-                    SManagerID, AManagerID, UserLog);
+                    SManagerID, AManagerID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpCustomer oEntity = new EdlDRO.rpCustomer();

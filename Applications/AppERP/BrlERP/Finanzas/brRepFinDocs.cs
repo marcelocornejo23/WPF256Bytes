@@ -5,14 +5,16 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlERP.Finanzas
 {
     public class brRepFinDocs
     {
         #region RepData
-        public List<EdlERP.rpFinDocs> RepData(int Report, int BankID, int CashID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpFinDocs>> RepData(int Report, int BankID, int CashID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpFinDocs> oCollection = new List<EdlERP.rpFinDocs>();
             try
@@ -20,19 +22,19 @@ namespace BrlERP.Finanzas
                 switch (Report)
                 {
                     case 0:
-                        oCollection = RepDeposits(BankID, DateIni, DateEnd, UserLog);
+                        oCollection = await RepDeposits(BankID, DateIni, DateEnd, UserLog, token);
                         break;
                     case 1:
-                        oCollection = RepBankTransfers(BankID, DateIni, DateEnd, UserLog);
+                        oCollection = await RepBankTransfers(BankID, DateIni, DateEnd, UserLog, token);
                         break;
                     case 2:
-                        oCollection = RepCashTransfers(CashID, DateIni, DateEnd, UserLog);
+                        oCollection = await RepCashTransfers(CashID, DateIni, DateEnd, UserLog, token);
                         break;
                     case 3:
-                        oCollection = RepPaymentsVarE(DateIni, DateEnd, UserLog);
+                        oCollection = await RepPaymentsVarE(DateIni, DateEnd, UserLog, token);
                         break;
                     case 4:
-                        oCollection = RepPaymentsVarI(DateIni, DateEnd, UserLog);
+                        oCollection = await RepPaymentsVarI(DateIni, DateEnd, UserLog, token);
                         break;
                 }
             }
@@ -45,16 +47,16 @@ namespace BrlERP.Finanzas
         #endregion
 
         #region RepDeposits
-        public List<EdlERP.rpFinDocs> RepDeposits(int BankID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpFinDocs>> RepDeposits(int BankID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpFinDocs> oCollection = new List<EdlERP.rpFinDocs>();
             try
             {
                 DalERP.Finanzas.daRepFinDocs oDal = new DalERP.Finanzas.daRepFinDocs();
-                DataTable dt = oDal.RepDeposits(BankID,
+                DataTable dt = await oDal.RepDeposits(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpFinDocs oEntity = new EdlERP.rpFinDocs();
@@ -79,16 +81,16 @@ namespace BrlERP.Finanzas
         #endregion
 
         #region RepBankTransfers
-        public List<EdlERP.rpFinDocs> RepBankTransfers(int BankID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpFinDocs>> RepBankTransfers(int BankID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpFinDocs> oCollection = new List<EdlERP.rpFinDocs>();
             try
             {
                 DalERP.Finanzas.daRepFinDocs oDal = new DalERP.Finanzas.daRepFinDocs();
-                DataTable dt = oDal.RepBankTransfers(BankID,
+                DataTable dt = await oDal.RepBankTransfers(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpFinDocs oEntity = new EdlERP.rpFinDocs();
@@ -114,16 +116,16 @@ namespace BrlERP.Finanzas
         #endregion
 
         #region RepCashTransfers
-        public List<EdlERP.rpFinDocs> RepCashTransfers(int CashID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpFinDocs>> RepCashTransfers(int CashID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpFinDocs> oCollection = new List<EdlERP.rpFinDocs>();
             try
             {
                 DalERP.Finanzas.daRepFinDocs oDal = new DalERP.Finanzas.daRepFinDocs();
-                DataTable dt = oDal.RepCashTransfers(CashID,
+                DataTable dt = await oDal.RepCashTransfers(CashID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpFinDocs oEntity = new EdlERP.rpFinDocs();
@@ -149,16 +151,16 @@ namespace BrlERP.Finanzas
         #endregion
 
         #region RepPaymentsVarE
-        public List<EdlERP.rpFinDocs> RepPaymentsVarE(
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpFinDocs>> RepPaymentsVarE(
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpFinDocs> oCollection = new List<EdlERP.rpFinDocs>();
             try
             {
                 DalERP.Finanzas.daRepFinDocs oDal = new DalERP.Finanzas.daRepFinDocs();
-                DataTable dt = oDal.RepPaymentsVarE(
+                DataTable dt = await oDal.RepPaymentsVarE(
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpFinDocs oEntity = new EdlERP.rpFinDocs();
@@ -182,16 +184,16 @@ namespace BrlERP.Finanzas
         #endregion
 
         #region RepPaymentsVarI
-        public List<EdlERP.rpFinDocs> RepPaymentsVarI(
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpFinDocs>> RepPaymentsVarI(
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpFinDocs> oCollection = new List<EdlERP.rpFinDocs>();
             try
             {
                 DalERP.Finanzas.daRepFinDocs oDal = new DalERP.Finanzas.daRepFinDocs();
-                DataTable dt = oDal.RepPaymentsVarI(
+                DataTable dt = await oDal.RepPaymentsVarI(
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpFinDocs oEntity = new EdlERP.rpFinDocs();

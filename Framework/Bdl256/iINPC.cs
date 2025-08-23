@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -128,7 +129,7 @@ namespace Bdl256
         int ActData(string XmlPath, string XmlEntity, bool? Active, bool? Enabled, string UserLog);
         int ActData(string XmlPath, string XmlEntity, string StdID, string UserLog);
         int DelData(string XmlPath, string XmlEntity, string UserLog);
-        DataTable RepData(int Report, string UserLog);
+        Task<DataTable> RepData(int Report, string UserLog, CancellationToken cancellationToken);
         DataTable ParData();
         #endregion
     }
@@ -578,38 +579,36 @@ namespace Bdl256
         #endregion
 
         #region RepData
-        public DataTable RepData(int Filter, string UserLog)
+        public async Task<DataTable> RepData(int Filter, string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand(spRepData, oCon);
-                oCmd.CommandTimeout = bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(spRepData, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }

@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlWPF
@@ -36,13 +37,14 @@ namespace BrlWPF
         #endregion
 
         #region RepData
-        public List<EdlWPF.cmUser> RepData(int Filter, int UserGroupID, int UserProfileID, string UserLog)
+        public async Task<List<EdlWPF.cmUser>> RepData(int Filter, int UserGroupID, int UserProfileID, 
+            string UserLog, CancellationToken token)
         {
             List<EdlWPF.cmUser> oEntities = new List<EdlWPF.cmUser>();
             try
             {
                 DalWPF.daUsers oDal = new DalWPF.daUsers();
-                DataTable dt = oDal.RepData(Filter, UserGroupID, UserProfileID, UserLog);
+                DataTable dt = await oDal.RepData(Filter, UserGroupID, UserProfileID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.cmUser oEntity = new EdlWPF.cmUser();

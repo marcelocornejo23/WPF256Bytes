@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlWPF
@@ -111,13 +112,13 @@ namespace BrlWPF
         #endregion
 
         #region RepData
-        public List<EdlWPF.cmMenu> RepData(int PadID, string UserLog)
+        public async Task<List<EdlWPF.cmMenu>> RepData(int PadID, string UserLog, CancellationToken token)
         {
             List<EdlWPF.cmMenu> oEntities = new List<EdlWPF.cmMenu>();
             try
             {
                 DalWPF.daRegsMenu oDal = new DalWPF.daRegsMenu();
-                DataTable dt = oDal.RepData(PadID, UserLog);
+                DataTable dt = await oDal.RepData(PadID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.cmMenu oEntity = new EdlWPF.cmMenu();

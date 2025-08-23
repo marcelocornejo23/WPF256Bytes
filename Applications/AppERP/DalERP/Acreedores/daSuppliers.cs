@@ -4,7 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using System.Data.SqlClient;
-
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace DalERP
 {
@@ -397,92 +398,89 @@ namespace DalERP
         #endregion
 
         #region RepDataGen
-        public DataTable RepDataGen(int Filter, int GroupID,
+        public async Task<DataTable> RepDataGen(int Filter, int GroupID,
             int SuppTypeID, int ProvinceID, int CityID,
-            string UserLog)
+            string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspRepSuppliersGen]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
-                oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                string SpName = "[pur].[uspRepSuppliersGen]";
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
+                    oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
+                    oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
+                    oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
+                    oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog; await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }
         #endregion
 
         #region RepDataCom
-        public DataTable RepDataCom(int Filter, int GroupID,
+        public async Task<DataTable> RepDataCom(int Filter, int GroupID,
             int SuppTypeID, string FilComID, string FilPayID,
             int PayTypeID, int PayMethID, string DaysDue,
-            string UserLog)
+            string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspRepSuppliersCom]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
-                oCmd.Parameters.Add("@FilComID", SqlDbType.Char).Value = FilComID;
-                oCmd.Parameters.Add("@FilPayID", SqlDbType.Char).Value = FilPayID;
-                oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
-                oCmd.Parameters.Add("@PayMethID", SqlDbType.TinyInt).Value = PayMethID;
-                oCmd.Parameters.Add("@DaysDue", SqlDbType.Char).Value = DaysDue;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                string SpName = "[pur].[uspRepSuppliersCom]";
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
+                    oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
+                    oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
+                    oCmd.Parameters.Add("@FilComID", SqlDbType.Char).Value = FilComID;
+                    oCmd.Parameters.Add("@FilPayID", SqlDbType.Char).Value = FilPayID;
+                    oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
+                    oCmd.Parameters.Add("@PayMethID", SqlDbType.TinyInt).Value = PayMethID;
+                    oCmd.Parameters.Add("@DaysDue", SqlDbType.Char).Value = DaysDue;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }

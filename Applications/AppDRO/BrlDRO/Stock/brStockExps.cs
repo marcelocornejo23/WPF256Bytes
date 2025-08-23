@@ -4,24 +4,26 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
     public class brStockExps
     {
         #region RepStockExpsPro
-        public List<EdlDRO.rpStockExpPro> RepStockÈxpsPro(DateTime DateIni, DateTime DateEnd,
+        public async Task<List<EdlDRO.rpStockExpPro>> RepStockÈxpsPro(DateTime DateIni, DateTime DateEnd,
                 int StockID, int WarehID, int LaboratoryID, int DrugID,
                 int PTypeID, int CTempID, int GroupID, int ProductID,
-                string UserLog)
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockExpPro> oEntities = new List<EdlDRO.rpStockExpPro>();
             try
             {
                 DalDRO.daStockExps oDal = new DalDRO.daStockExps();
-                DataTable dt = oDal.RepStockExpsPro(Bdl256.fnHelper.DateToYYMM(DateIni),
+                DataTable dt = await oDal.RepStockExpsPro(Bdl256.fnHelper.DateToYYMM(DateIni),
                     Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WarehID,
-                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog);
+                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockExpPro oEntity = new EdlDRO.rpStockExpPro();
@@ -53,18 +55,18 @@ namespace BrlDRO
         #endregion
 
         #region RepStockExpsSer
-        public List<EdlDRO.rpStockExper> RepStockExpsSer(DateTime DateIni, DateTime DateEnd,
+        public async Task<List<EdlDRO.rpStockExper>> RepStockExpsSer(DateTime DateIni, DateTime DateEnd,
                 int StockID, int WarehID, int LaboratoryID, int DrugID,
                 int PTypeID, int CTempID, int GroupID, int ProductID,
-                string UserLog)
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockExper> oEntities = new List<EdlDRO.rpStockExper>();
             try
             {
                 DalDRO.daStockExps oDal = new DalDRO.daStockExps();
-                DataTable dt = oDal.RepStockExpsSer(Bdl256.fnHelper.DateToYYMM(DateIni),
+                DataTable dt = await oDal.RepStockExpsSer(Bdl256.fnHelper.DateToYYMM(DateIni),
                     Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WarehID,
-                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog);
+                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockExper oEntity = new EdlDRO.rpStockExper();

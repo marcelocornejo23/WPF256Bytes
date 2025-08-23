@@ -5,24 +5,28 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
+
 
 namespace BrlERP.Acreedores
 {
     public class brRepAccounts
     {
         #region RepAccountsPen
-        public List<EdlERP.Acreedores.rpAccountPen> RepAccountsPen(int RepType,
+        public async Task<List<EdlERP.Acreedores.rpAccountPen>> RepAccountsPen(int RepType,
             int SupplierID, int InvTypeID, int GroupID, int SuppTypeID,
-            int ProvinceID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int ProvinceID, DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlERP.Acreedores.rpAccountPen> oCollection = new List<EdlERP.Acreedores.rpAccountPen>();
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(RepType, SupplierID, InvTypeID,
+                DataTable dt = await oDal.RepData(RepType, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Acreedores.rpAccountPen oEntity = new EdlERP.Acreedores.rpAccountPen();
@@ -56,18 +60,19 @@ namespace BrlERP.Acreedores
         #endregion
 
         #region RepAccountsBal
-        public List<EdlERP.Acreedores.rpAccountBal> RepAccountsBal(int RepType,
+        public async Task<List<EdlERP.Acreedores.rpAccountBal>> RepAccountsBal(int RepType,
             int SupplierID, int InvTypeID, int GroupID, int SuppTypeID,
-            int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
+            int ProvinceID,DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlERP.Acreedores.rpAccountBal> oCollection = new List<EdlERP.Acreedores.rpAccountBal>();
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(RepType, SupplierID, InvTypeID,
+                DataTable dt = await oDal.RepData(RepType, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Acreedores.rpAccountBal oEntity = new EdlERP.Acreedores.rpAccountBal();
@@ -97,18 +102,18 @@ namespace BrlERP.Acreedores
         #endregion
 
         #region RepAccountsSum
-        public List<EdlERP.Acreedores.rpAccountSum> RepAccountsSum(int RepType,
+        public async Task<List<EdlERP.Acreedores.rpAccountSum>> RepAccountsSum(int RepType,
             int SupplierID, int InvTypeID, int GroupID, int SuppTypeID, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Acreedores.rpAccountSum> oCollection = new List<EdlERP.Acreedores.rpAccountSum>();
             try
             {
                 DalERP.Acreedores.daRepAccounts oDal = new DalERP.Acreedores.daRepAccounts();
-                DataTable dt = oDal.RepData(RepType, SupplierID, InvTypeID,
+                DataTable dt = await oDal.RepData(RepType, SupplierID, InvTypeID,
                     GroupID, SuppTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Acreedores.rpAccountSum oEntity = new EdlERP.Acreedores.rpAccountSum();

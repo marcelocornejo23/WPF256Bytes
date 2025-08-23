@@ -5,20 +5,23 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlERP.Deudores
 {
     public class brRepCtrlLimCred
     {
         #region RepData
-        public List<EdlERP.Deudores.enCtrlLimCred> RepData(DateTime DateIni, DateTime DateEnd, int CustomerID, string UserLog)
+        public async Task<List<EdlERP.Deudores.enCtrlLimCred>> RepData(DateTime DateIni, DateTime DateEnd, int CustomerID, 
+            string UserLog, CancellationToken token)
         {
             List<EdlERP.Deudores.enCtrlLimCred> Comprobantes = new List<EdlERP.Deudores.enCtrlLimCred>();
             try
             {
                 DalERP.Deudores.daRepCtrlLimCred oDal = new DalERP.Deudores.daRepCtrlLimCred();
-                DataTable dt = oDal.RepData(Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), CustomerID, UserLog);
+                DataTable dt = await oDal.RepData(Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), CustomerID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Deudores.enCtrlLimCred Entity = new EdlERP.Deudores.enCtrlLimCred();

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlERP
@@ -10,16 +11,16 @@ namespace BrlERP
     public class brRepIva
     {
         #region RepIvaDet
-        public List<EdlERP.rpIvaDet> RepIvaDet(int Report,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpIvaDet>> RepIvaDet(int Report,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpIvaDet> oCollection = new List<EdlERP.rpIvaDet>();
             try
             {
                 DalERP.daRepIva oDal = new DalERP.daRepIva();
-                DataTable dt = oDal.RepData(Report,
+                DataTable dt = await oDal.RepData(Report,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpIvaDet oEntity = new EdlERP.rpIvaDet();
@@ -54,16 +55,16 @@ namespace BrlERP
         #endregion
 
         #region RepIvaIns
-        public List<EdlERP.rpIvaDet> RepIvaIns(int Report,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpIvaDet>> RepIvaIns(int Report,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpIvaDet> oCollection = new List<EdlERP.rpIvaDet>();
             try
             {
                 DalERP.daRepIva oDal = new DalERP.daRepIva();
-                DataTable dt = oDal.RepData(Report,
+                DataTable dt = await oDal.RepData(Report,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpIvaDet oEntity = new EdlERP.rpIvaDet();
@@ -101,16 +102,16 @@ namespace BrlERP
         #endregion
 
         #region RepIvaMen
-        public List<EdlERP.General.rpMonthly> RepIvaMen(int Report,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.General.rpMonthly>> RepIvaMen(int Report,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.General.rpMonthly> oCollection = new List<EdlERP.General.rpMonthly>();
             try
             {
                 DalERP.daRepIva oDal = new DalERP.daRepIva();
-                DataTable dt = oDal.RepData(Report,
+                DataTable dt = await oDal.RepData(Report,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.General.rpMonthly oEntity = new EdlERP.General.rpMonthly();
@@ -141,16 +142,16 @@ namespace BrlERP
         #endregion
 
         #region RepIvaSia
-        public List<EdlERP.rpIvaSia> RepIvaSia(int Report,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpIvaSia>> RepIvaSia(int Report,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpIvaSia> oCollection = new List<EdlERP.rpIvaSia>();
             try
             {
                 DalERP.daRepIva oDal = new DalERP.daRepIva();
-                DataTable dt = oDal.RepData(Report,
+                DataTable dt = await oDal.RepData(Report,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpIvaSia oEntity = new EdlERP.rpIvaSia();

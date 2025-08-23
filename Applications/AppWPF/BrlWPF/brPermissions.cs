@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlWPF
@@ -118,13 +119,14 @@ namespace BrlWPF
         #endregion
 
         #region RepData
-        public List<EdlWPF.cmPermission> RepData(int UserGroupID, int UserLevelID, int PadID, string UserLog)
+        public async Task<List<EdlWPF.cmPermission>> RepData(int UserGroupID, int UserLevelID, int PadID, 
+            string UserLog, CancellationToken token)
         {
             List<EdlWPF.cmPermission> oEntities = new List<EdlWPF.cmPermission>();
             try
             {
                 DalWPF.daPermissionGroups oDal = new DalWPF.daPermissionGroups();
-                DataTable dt = oDal.RepData(UserGroupID, UserLevelID, PadID, UserLog);
+                DataTable dt = await oDal.RepData(UserGroupID, UserLevelID, PadID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.cmPermission oEntity = new EdlWPF.cmPermission();
@@ -283,15 +285,15 @@ namespace BrlWPF
         #endregion
 
         #region RepData
-        public List<EdlWPF.cmPermission> RepData(int UserID, 
+        public async Task<List<EdlWPF.cmPermission>> RepData(int UserID, 
             int UserGroupID, int UserLevelID, int PadID, 
-            bool IsCustom, string UserLog)
+            bool IsCustom, string UserLog, CancellationToken token)
         {
             List<EdlWPF.cmPermission> oEntities = new List<EdlWPF.cmPermission>();
             try
             {
                 DalWPF.daPermissions oDal = new DalWPF.daPermissions();
-                DataTable dt = oDal.RepData(UserID, UserGroupID, UserLevelID, PadID, IsCustom, UserLog);
+                DataTable dt = await oDal.RepData(UserID, UserGroupID, UserLevelID, PadID, IsCustom, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.cmPermission oEntity = new EdlWPF.cmPermission();

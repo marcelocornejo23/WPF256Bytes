@@ -5,6 +5,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
@@ -12,20 +14,20 @@ namespace BrlDRO
     public class brSuppliers
     {
         #region RepDataCom
-        public List<EdlDRO.rpSupplier> RepDataCom(int Filter,
+        public async Task<List<EdlDRO.rpSupplier>> RepDataCom(int Filter,
              int InvTypeID, int GroupID, int SuppTypeID,
              string FilComID, string FilPayID, int PayTypeID,
              int PayMethID, string DaysDue, 
-             string UserLog)
+             string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpSupplier> oEntities = new List<EdlDRO.rpSupplier>();
             try
             {
                 DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
-                DataTable dt = oDal.RepDataCom(Filter, InvTypeID, GroupID,
+                DataTable dt = await oDal.RepDataCom(Filter, InvTypeID, GroupID,
                     SuppTypeID, FilComID, FilPayID,
                     PayTypeID, PayMethID, DaysDue,
-                    UserLog);
+                    UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpSupplier oEntity = new EdlDRO.rpSupplier();
@@ -61,16 +63,16 @@ namespace BrlDRO
         #endregion
 
         #region RepDataGen
-        public List<EdlDRO.rpSupplier> RepDataGen(int Filter,
+        public async Task<List<EdlDRO.rpSupplier>> RepDataGen(int Filter,
              int InvTypeID, int GroupID, int SuppTypeID,
-             int ProvinceID, int CityID, string UserLog)
+             int ProvinceID, int CityID, string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpSupplier> oEntities = new List<EdlDRO.rpSupplier>();
             try
             {
                 DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
-                DataTable dt = oDal.RepDataGen(Filter, InvTypeID, GroupID,
-                    SuppTypeID, ProvinceID, CityID, UserLog);
+                DataTable dt = await oDal.RepDataGen(Filter, InvTypeID, GroupID,
+                    SuppTypeID, ProvinceID, CityID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpSupplier oEntity = new EdlDRO.rpSupplier();

@@ -4,6 +4,8 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlERP
 {
@@ -75,13 +77,13 @@ namespace BrlERP
     public class brRepAccounts
     {
         #region RepData
-        public List<EdlERP.enAccount> RepData(string UserLog)
+        public async Task<List<EdlERP.enAccount>> RepData(string UserLog, CancellationToken token)
         {
             List<EdlERP.enAccount> oCollection = new List<EdlERP.enAccount>();
             try
             {
                 DalERP.daRepAccounts oDal = new DalERP.daRepAccounts();
-                DataTable dt = oDal.RepData(UserLog);
+                DataTable dt = await oDal.RepData(UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enAccount oEntity = new EdlERP.enAccount();

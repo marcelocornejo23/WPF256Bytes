@@ -4,16 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using System.Data.SqlClient;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace DalERP.Deudores
 {
     public class daRepAccounts
     {
         #region RepAccounts
-        public DataTable RepData(int Report, int CustomerID, 
+        public async Task<DataTable> RepData(int Report, int CustomerID, 
             int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            string DateIni, string DateEnd, string UserLog)
+            string DateIni, string DateEnd, string UserLog,  CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
@@ -43,41 +45,39 @@ namespace DalERP.Deudores
                         SpName = "[sal].[uspRepAccountsSuh]";
                         break;
                 }
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand(SpName, oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("@InvTypeID", SqlDbType.TinyInt).Value = InvTypeID;
-                oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
-                oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
-                if(Report==0 || Report==1 || Report==2 || Report == 3 || Report==5)
-                    oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                    oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
+                    oCmd.Parameters.Add("@InvTypeID", SqlDbType.TinyInt).Value = InvTypeID;
+                    oCmd.Parameters.Add("@SPersonID", SqlDbType.TinyInt).Value = SPersonID;
+                    oCmd.Parameters.Add("@CustTypeID", SqlDbType.TinyInt).Value = CustTypeID;
+                    oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
+                    if (Report == 0 || Report == 1 || Report == 2 || Report == 3 || Report == 5)
+                        oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
+                    oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlERP.Contabilidad
@@ -10,8 +11,8 @@ namespace BrlERP.Contabilidad
     public class brAppFiles
     {
         #region RepDataPerRet
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepDataPerRet(int Report, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmPerRetenciones>> RepDataPerRet(int Report, int ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
@@ -19,11 +20,11 @@ namespace BrlERP.Contabilidad
                 string FileName = "";
                 switch (Report)
                 {
-                    case 0: oCollection = RepPercepcionesActivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
-                    case 1: oCollection = RepPercepcionesPasivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
-                    case 2: oCollection = RepRetencionesActivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
-                    case 3: oCollection = RepRetencionesPasivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
-                    case 4: oCollection = RepRetencionesGcias(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog); break;
+                    case 0: oCollection = await RepPercepcionesActivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog, token); break;
+                    case 1: oCollection = await RepPercepcionesPasivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog, token); break;
+                    case 2: oCollection = await RepRetencionesActivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog, token); break;
+                    case 3: oCollection = await RepRetencionesPasivo(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog, token); break;
+                    case 4: oCollection = await RepRetencionesGcias(Report, FileName, ProvinceID, DateIni, DateEnd, UserLog, token); break;
                 }
             }
             catch (Exception ex)
@@ -35,16 +36,16 @@ namespace BrlERP.Contabilidad
         #endregion
 
         #region RepPercepcionesActivo
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepPercepcionesActivo(int Report, string FileTypeName, int ProvinceID,
-        DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmPerRetenciones>> RepPercepcionesActivo(int Report, string FileTypeName, int ProvinceID,
+        DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
-                DataTable dt = oDal.RepData(Report, ProvinceID,
+                DataTable dt = await oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
@@ -77,16 +78,16 @@ namespace BrlERP.Contabilidad
         #endregion
 
         #region RepPercepcionesPasivo
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepPercepcionesPasivo(int Report, string FileTypeName, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmPerRetenciones>> RepPercepcionesPasivo(int Report, string FileTypeName, int ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
-                DataTable dt = oDal.RepData(Report, ProvinceID,
+                DataTable dt = await oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
@@ -127,16 +128,16 @@ namespace BrlERP.Contabilidad
         #endregion
 
         #region RepRetencionesActivo
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepRetencionesActivo(int Report, string FileTypeName, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmPerRetenciones>> RepRetencionesActivo(int Report, string FileTypeName, int ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
-                DataTable dt = oDal.RepData(Report, ProvinceID,
+                DataTable dt = await oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
@@ -171,16 +172,16 @@ namespace BrlERP.Contabilidad
         #endregion
 
         #region RepRetencionesPasivo
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepRetencionesPasivo(int Report, string FileTypeName, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmPerRetenciones>> RepRetencionesPasivo(int Report, string FileTypeName, int ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
-                DataTable dt = oDal.RepData(Report, ProvinceID,
+                DataTable dt = await oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
@@ -216,16 +217,16 @@ namespace BrlERP.Contabilidad
         #endregion
 
         #region RepRetencionesGcias
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepRetencionesGcias(int Report, string FileTypeName, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmPerRetenciones>> RepRetencionesGcias(int Report, string FileTypeName, int ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
             try
             {
                 DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
-                DataTable dt = oDal.RepData(Report, ProvinceID,
+                DataTable dt = await oDal.RepData(Report, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Contabilidad.cmPerRetenciones oEntity = new EdlERP.Contabilidad.cmPerRetenciones();
@@ -260,16 +261,16 @@ namespace BrlERP.Contabilidad
         #endregion
 
         #region RepIvaDigital
-        public List<EdlERP.Contabilidad.cmIvaDigital> RepIvaDigital(int Report, string FileTypeName, 
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmIvaDigital>> RepIvaDigital(int Report, string FileTypeName, 
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmIvaDigital> oCollection = new List<EdlERP.Contabilidad.cmIvaDigital>();
             try
             {
                 DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
-                DataTable dt = oDal.RepData(Report, 0,
+                DataTable dt = await oDal.RepData(Report, 0,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Contabilidad.cmIvaDigital oEntity = new EdlERP.Contabilidad.cmIvaDigital();
@@ -311,16 +312,16 @@ namespace BrlERP.Contabilidad
         #endregion
 
         #region RepIvaDigitalAlicuotas
-        public List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> RepIvaDigitalAlicuotas(int Report, string FileTypeName, 
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas>> RepIvaDigitalAlicuotas(int Report, string FileTypeName, 
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection = new List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas>();
             try
             {
                 DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
-                DataTable dt = oDal.RepData(Report, 0,
+                DataTable dt = await oDal.RepData(Report, 0,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Contabilidad.cmIvaDigitalAlicuotas oEntity = new EdlERP.Contabilidad.cmIvaDigitalAlicuotas();

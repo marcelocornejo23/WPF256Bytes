@@ -52,7 +52,7 @@ namespace DalERP.Estadisticas
                     oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
                     oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                     oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
-                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                     await oCon.OpenAsync(token);
                     using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
                     {

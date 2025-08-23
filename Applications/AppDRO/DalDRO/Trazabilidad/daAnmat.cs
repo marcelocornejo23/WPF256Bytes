@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DalDRO
@@ -299,42 +300,41 @@ namespace DalDRO
         }
 
         #region RepData
-        public DataTable RepData(int Filter, int ATypeID,
-            int ProvinceID, int LocalidadID, string UserLog)
+        public async Task<DataTable> RepData(int Filter, int ATypeID,
+            int ProvinceID, int LocalidadID, string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[snt].[uspRepAnmatAgentes]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
-                oCmd.Parameters.Add("@ATypeID", SqlDbType.Int).Value = ATypeID;
-                oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
-                oCmd.Parameters.Add("@LocalidadID", SqlDbType.Int).Value = LocalidadID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                string SpName = "[snt].[uspRepAnmatAgentes]";
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
+                    oCmd.Parameters.Add("@ATypeID", SqlDbType.Int).Value = ATypeID;
+                    oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
+                    oCmd.Parameters.Add("@LocalidadID", SqlDbType.Int).Value = LocalidadID;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }
@@ -389,43 +389,42 @@ namespace DalDRO
         #endregion
 
         #region RepData
-        public DataTable RepData(int Filter, string GLN, int MonodrogaID,
-            int DisposicionID, int FormaID, string UserLog)
+        public async Task<DataTable> RepData(int Filter, string GLN, int MonodrogaID,
+            int DisposicionID, int FormaID, string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[snt].[uspRepAnmatMedicamentos]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
-                oCmd.Parameters.Add("@GLN", SqlDbType.Char, 13).Value = GLN;
-                oCmd.Parameters.Add("@MonodrogaID", SqlDbType.Int).Value = MonodrogaID;
-                oCmd.Parameters.Add("@DisposicionID", SqlDbType.TinyInt).Value = DisposicionID;
-                oCmd.Parameters.Add("@FormaID", SqlDbType.Int).Value = FormaID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                string SpName = "[snt].[uspRepAnmatMedicamentos]";
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
+                    oCmd.Parameters.Add("@GLN", SqlDbType.Char, 13).Value = GLN;
+                    oCmd.Parameters.Add("@MonodrogaID", SqlDbType.Int).Value = MonodrogaID;
+                    oCmd.Parameters.Add("@DisposicionID", SqlDbType.TinyInt).Value = DisposicionID;
+                    oCmd.Parameters.Add("@FormaID", SqlDbType.Int).Value = FormaID;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }

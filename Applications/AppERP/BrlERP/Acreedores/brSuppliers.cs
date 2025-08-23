@@ -5,6 +5,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace BrlERP
 {
@@ -39,20 +41,20 @@ namespace BrlERP
         #endregion
 
         #region RepDataCom
-        public List<EdlERP.rpSupplier> RepDataCom(int Filter,
+        public async Task<List<EdlERP.rpSupplier>> RepDataCom(int Filter,
              int GroupID, int SuppTypeID,
              string FilComID, string FilPayID, int PayTypeID,
              int PayMethID, string DaysDue,
-             string UserLog)
+             string UserLog, CancellationToken token)
         {
             List<EdlERP.rpSupplier> oEntities = new List<EdlERP.rpSupplier>();
             try
             {
                 DalERP.daSuppliers oDal = new DalERP.daSuppliers();
-                DataTable dt = oDal.RepDataCom(Filter, GroupID,
+                DataTable dt = await oDal.RepDataCom(Filter, GroupID,
                     SuppTypeID, FilComID, FilPayID,
                     PayTypeID, PayMethID, DaysDue,
-                    UserLog);
+                    UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpSupplier oEntity = new EdlERP.rpSupplier();
@@ -86,18 +88,18 @@ namespace BrlERP
         #endregion
 
         #region RepDataGen
-        public List<EdlERP.rpSupplier> RepDataGen(int Filter,
+        public async Task<List<EdlERP.rpSupplier>> RepDataGen(int Filter,
              int GroupID, int SuppTypeID,
              int ProvinceID, int CityID,
-             string UserLog)
+             string UserLog, CancellationToken token)
         {
             List<EdlERP.rpSupplier> oEntities = new List<EdlERP.rpSupplier>();
             try
             {
                 DalERP.daSuppliers oDal = new DalERP.daSuppliers();
-                DataTable dt = oDal.RepDataGen(Filter, GroupID,
+                DataTable dt = await oDal.RepDataGen(Filter, GroupID,
                     SuppTypeID, ProvinceID, CityID,
-                    UserLog);
+                    UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpSupplier oEntity = new EdlERP.rpSupplier();

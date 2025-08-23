@@ -5,22 +5,24 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlERP
 {
     public class brBankBook
     {
         #region RepDataBal
-        public List<EdlERP.rpBankBookBal> RepDataBal(int BankID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpBankBookBal>> RepDataBal(int BankID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpBankBookBal> oCollection = new List<EdlERP.rpBankBookBal>();
             try
             {
                 DalERP.daBankBook oDal = new DalERP.daBankBook();
-                DataTable dt = oDal.RepDataBal(BankID,
+                DataTable dt = await oDal.RepDataBal(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpBankBookBal oEntity = new EdlERP.rpBankBookBal();
@@ -44,15 +46,15 @@ namespace BrlERP
         #endregion
 
         #region RepDataSum
-        public List<EdlERP.rpBankBookSum> RepDataSum(int BankID,
-            DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpBankBookSum>> RepDataSum(int BankID,
+            DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpBankBookSum> oCollection = new List<EdlERP.rpBankBookSum>();
             try
             {
                 DalERP.daBankBook oDal = new DalERP.daBankBook();
-                DataTable dt = oDal.RepDataSum(BankID,
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                DataTable dt = await oDal.RepDataSum(BankID,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpBankBookSum oEntity = new EdlERP.rpBankBookSum();

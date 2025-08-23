@@ -5,6 +5,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
@@ -49,19 +51,20 @@ namespace BrlDRO
         #endregion
 
         #region RepData
-        public List<EdlDRO.rpAgent> RepData(int Filter,
+        public async Task<List<EdlDRO.rpAgent>> RepData(int Filter,
              int ATypeID, int ProvinceID, int CityID,
-             DateTime DateIni, DateTime DateEnd, string UserLog)
+             DateTime DateIni, DateTime DateEnd, 
+             string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpAgent> oEntities = new List<EdlDRO.rpAgent>();
             try
             {
                 DalDRO.daAgents oDal = new DalDRO.daAgents();
-                DataTable dt = oDal.RepData(Filter, 
+                DataTable dt = await oDal.RepData(Filter, 
                     ATypeID, ProvinceID, CityID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd),
-                    UserLog);
+                    UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpAgent oEntity = new EdlDRO.rpAgent();

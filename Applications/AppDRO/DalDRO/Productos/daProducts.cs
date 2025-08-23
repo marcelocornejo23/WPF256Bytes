@@ -4,7 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using System.Data.SqlClient;
-
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace DalDRO
 {
@@ -14,7 +15,6 @@ namespace DalDRO
         {
             spGetList = "[pro].[uspGetProducts]";
             spGetData = "[pro].[uspGetCrudProducts]";
-            //spGetData = "[pro].[sppGetCrudProducts]";
             spAddData = "[pro].[uspAddCrudProducts]";
             spUpdData = "[pro].[uspUpdCrudProducts]";
             spDelData = "[pro].[uspDelCrudProducts]";
@@ -62,44 +62,42 @@ namespace DalDRO
         #endregion
 
         #region RepData
-        public DataTable RepData(int Filter, int LaboratoryID, int DrugID, 
-            int PTypeID, int CTempID, int GroupID, string UserLog)
+        public async Task<DataTable> RepData(int Filter, int LaboratoryID, int DrugID, 
+            int PTypeID, int CTempID, int GroupID, string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand(spRepData, oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
-                oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
-                oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
-                oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
-                oCmd.Parameters.Add("@CTempID", SqlDbType.TinyInt).Value = CTempID;
-                oCmd.Parameters.Add("@GroupID", SqlDbType.TinyInt).Value = GroupID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(spRepData, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("@Filter", SqlDbType.TinyInt).Value = Filter;
+                    oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
+                    oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
+                    oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
+                    oCmd.Parameters.Add("@CTempID", SqlDbType.TinyInt).Value = CTempID;
+                    oCmd.Parameters.Add("@GroupID", SqlDbType.TinyInt).Value = GroupID;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }

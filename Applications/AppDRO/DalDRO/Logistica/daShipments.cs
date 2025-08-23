@@ -4,6 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Data;
 using System.Data.SqlClient;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace DalDRO
 {
@@ -191,90 +193,85 @@ namespace DalDRO
         #endregion
 
         #region RepShipments
-        public DataTable RepShipments(int ShipID, int CarrierID, int CarrierZoneID,
-            string DateIni, string DateEnd, string UserLog)
+        public async Task<DataTable> RepShipments(int ShipID, int CarrierID, int CarrierZoneID,
+            string DateIni, string DateEnd, string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[log].[uspRepShipments]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("ShipID", SqlDbType.Int).Value = ShipID;
-                oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
-                oCmd.Parameters.Add("CarrierZoneID", SqlDbType.Int).Value = CarrierZoneID;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
 
-                    //SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    //da.Fill(dt);
-
-                    var dataReader = oCmd.ExecuteReader();
-                    dt.Load(dataReader);
-                }
-                catch (Exception exCmd)
+                string SpName = "[log].[uspRepShipments]";
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("ShipID", SqlDbType.Int).Value = ShipID;
+                    oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
+                    oCmd.Parameters.Add("CarrierZoneID", SqlDbType.Int).Value = CarrierZoneID;
+                    oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
+                    oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }
         #endregion
 
         #region RepReEntries
-        public DataTable RepReEntries(int PackID, int CarrierID, int CarrierZoneID,
-            string DateIni, string DateEnd, string UserLog)
+        public async Task<DataTable> RepReEntries(int PackID, int CarrierID, int CarrierZoneID,
+            string DateIni, string DateEnd, string UserLog, CancellationToken token)
         {
             DataTable dt = new DataTable();
             try
             {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[log].[uspRepReEntries]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("PackID", SqlDbType.Int).Value = PackID;
-                oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
-                oCmd.Parameters.Add("CarrierZoneID", SqlDbType.Int).Value = CarrierZoneID;
-                oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
-                oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
+                string SpName = "[log].[uspRepReEntries]";
+                using (SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString()))
+                using (SqlCommand oCmd = new SqlCommand(SpName, oCon))
                 {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
+                    oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                    oCmd.CommandType = CommandType.StoredProcedure;
+                    oCmd.Parameters.Add("PackID", SqlDbType.Int).Value = PackID;
+                    oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
+                    oCmd.Parameters.Add("CarrierZoneID", SqlDbType.Int).Value = CarrierZoneID;
+                    oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
+                    oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
+                    oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                    await oCon.OpenAsync(token);
+                    using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
+                    {
+                        dt.Load(reader);
+                    }
                 }
             }
-            catch (Exception ex)
+            catch (OperationCanceledException)
             {
-                throw ex;
+                throw;
+            }
+            catch (SqlException) when (token.IsCancellationRequested)
+            {
+                throw new OperationCanceledException(token);
+            }
+            catch
+            {
+                throw;
             }
             return dt;
         }

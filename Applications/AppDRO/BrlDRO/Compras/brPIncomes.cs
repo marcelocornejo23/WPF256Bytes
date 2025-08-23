@@ -5,6 +5,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO.Compras
 {
@@ -234,19 +236,19 @@ namespace BrlDRO.Compras
 
     public class brRepIncomes
     {
-
         #region RepData
-        public List<EdlDRO.Compras.rpIncomes> RepData(int Report,
+        public async Task<List<EdlDRO.Compras.rpIncomes>> RepData(int Report,
             int SupplierID, int CarrierID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.Compras.rpIncomes> oCollection = new List<EdlDRO.Compras.rpIncomes>();
             try
             {
                 DalDRO.Compras.daRepIncomes oDal = new DalDRO.Compras.daRepIncomes();
-                DataTable dt = oDal.RepData(Report, SupplierID, CarrierID,
+                DataTable dt = await oDal.RepData(Report, SupplierID, CarrierID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.rpIncomes oEntity = new EdlDRO.Compras.rpIncomes();

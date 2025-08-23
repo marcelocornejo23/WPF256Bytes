@@ -5,6 +5,9 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
+
 
 namespace BrlWPF
 {
@@ -35,13 +38,13 @@ namespace BrlWPF
         #endregion
 
         #region RepData
-        public List<EdlWPF.enPrinter> RepData(int Filter, string UserLog)
+        public async Task<List<EdlWPF.enPrinter>> RepData(int Filter, string UserLog, CancellationToken token)
         {
             List<EdlWPF.enPrinter> oEntities = new List<EdlWPF.enPrinter>();
             try
             {
                 DalWPF.daPrinters oDal = new DalWPF.daPrinters();
-                DataTable dt = oDal.RepData(Filter, UserLog);
+                DataTable dt = await oDal.RepData(Filter, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlWPF.enPrinter oEntity = new EdlWPF.enPrinter();

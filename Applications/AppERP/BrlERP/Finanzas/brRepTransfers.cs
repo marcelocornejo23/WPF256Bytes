@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlERP
@@ -10,16 +11,16 @@ namespace BrlERP
     public class brRepTransfers
     {
         #region RepTransTPend
-        public List<EdlERP.rpTransTPend> RepTransTPend(int BankID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpTransTPend>> RepTransTPend(int BankID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpTransTPend> oCollection = new List<EdlERP.rpTransTPend>();
             try
             {
                 DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
-                DataTable dt = oDal.RepTransTPend(BankID,
+                DataTable dt = await oDal.RepTransTPend(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpTransTPend oEntity = new EdlERP.rpTransTPend();
@@ -45,16 +46,16 @@ namespace BrlERP
         #endregion
 
         #region RepTransTBook
-        public List<EdlERP.rpTransTBook> RepTransTBook(int BankID, int CustomerID, int SPersonID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpTransTBook>> RepTransTBook(int BankID, int CustomerID, int SPersonID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpTransTBook> oCollection = new List<EdlERP.rpTransTBook>();
             try
             {
                 DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
-                DataTable dt = oDal.RepTransTBook(BankID, CustomerID, SPersonID,
+                DataTable dt = await oDal.RepTransTBook(BankID, CustomerID, SPersonID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpTransTBook oEntity = new EdlERP.rpTransTBook();
@@ -85,16 +86,16 @@ namespace BrlERP
         #endregion
 
         #region RepTransPBook
-        public List<EdlERP.rpTransPBook> RepTransPBook(int BankID, 
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpTransPBook>> RepTransPBook(int BankID, 
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpTransPBook> oCollection = new List<EdlERP.rpTransPBook>();
             try
             {
                 DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
-                DataTable dt = oDal.RepTransPBook(BankID, 
+                DataTable dt = await oDal.RepTransPBook(BankID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpTransPBook oEntity = new EdlERP.rpTransPBook();
@@ -120,16 +121,16 @@ namespace BrlERP
         #endregion
 
         #region RepTransPFReg
-        public List<EdlERP.rpTransPBook> RepTransPFReg(int BankID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpTransPBook>> RepTransPFReg(int BankID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpTransPBook> oCollection = new List<EdlERP.rpTransPBook>();
             try
             {
                 DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
-                DataTable dt = oDal.RepTransPFReg(BankID,
+                DataTable dt = await oDal.RepTransPFReg(BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpTransPBook oEntity = new EdlERP.rpTransPBook();
@@ -155,16 +156,16 @@ namespace BrlERP
         #endregion
 
         #region RepTransPSupp
-        public List<EdlERP.rpTransPSupp> RepTransPSupp(int BankID, int SupplierID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpTransPSupp>> RepTransPSupp(int BankID, int SupplierID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpTransPSupp> oCollection = new List<EdlERP.rpTransPSupp>();
             try
             {
                 DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
-                DataTable dt = oDal.RepTransPSupp(BankID, SupplierID,
+                DataTable dt = await oDal.RepTransPSupp(BankID, SupplierID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpTransPSupp oEntity = new EdlERP.rpTransPSupp();
@@ -193,16 +194,16 @@ namespace BrlERP
         #endregion
 
         #region RepTransPSReg
-        public List<EdlERP.rpTransPSupp> RepTransPSReg(int BankID, int SupplierID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpTransPSupp>> RepTransPSReg(int BankID, int SupplierID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpTransPSupp> oCollection = new List<EdlERP.rpTransPSupp>();
             try
             {
                 DalERP.daRepTransfers oDal = new DalERP.daRepTransfers();
-                DataTable dt = oDal.RepTransPSReg(BankID, SupplierID,
+                DataTable dt = await oDal.RepTransPSReg(BankID, SupplierID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpTransPSupp oEntity = new EdlERP.rpTransPSupp();

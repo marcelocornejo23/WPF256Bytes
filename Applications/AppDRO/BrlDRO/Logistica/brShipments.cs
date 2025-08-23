@@ -5,6 +5,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
@@ -183,17 +185,17 @@ namespace BrlDRO
         #endregion
 
         #region RepShipments
-        public List<EdlDRO.rpPackage> RepShipments(int ShipID, int CarrierID, int CarrierZoneID, DateTime DateIni, DateTime DateEnd,
-            string UserLog)
+        public async Task<List<EdlDRO.rpPackage>> RepShipments(int ShipID, int CarrierID, int CarrierZoneID, DateTime DateIni, DateTime DateEnd,
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpPackage> oEntities = new List<EdlDRO.rpPackage>();
             try
             {
                 DalDRO.daShipments oDal = new DalDRO.daShipments();
-                DataTable dt = oDal.RepShipments(ShipID, CarrierID, CarrierZoneID,
+                DataTable dt = await oDal.RepShipments(ShipID, CarrierID, CarrierZoneID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd),
-                    UserLog);
+                    UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpPackage oEntity = new EdlDRO.rpPackage();
@@ -241,17 +243,17 @@ namespace BrlDRO
         #endregion
 
         #region RepReEntries
-        public List<EdlDRO.rpPackage> RepReEntries(int PackID, int CarrierID, int CarrierZoneID, DateTime DateIni, DateTime DateEnd,
-            string UserLog)
+        public async Task<List<EdlDRO.rpPackage>> RepReEntries(int PackID, int CarrierID, int CarrierZoneID, DateTime DateIni, DateTime DateEnd,
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpPackage> oEntities = new List<EdlDRO.rpPackage>();
             try
             {
                 DalDRO.daShipments oDal = new DalDRO.daShipments();
-                DataTable dt = oDal.RepReEntries(PackID, CarrierID, CarrierZoneID,
+                DataTable dt = await oDal.RepReEntries(PackID, CarrierID, CarrierZoneID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd),
-                    UserLog);
+                    UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpPackage oEntity = new EdlDRO.rpPackage();

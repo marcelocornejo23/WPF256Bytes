@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlERP
@@ -10,16 +11,16 @@ namespace BrlERP
     public class brRepEntries
     {
         #region RepSubDiariosR
-        public List<EdlERP.rpSubDiariosR> RepSubDiariosR(int Report, int SubDiaID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpSubDiariosR>> RepSubDiariosR(int Report, int SubDiaID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpSubDiariosR> oCollection = new List<EdlERP.rpSubDiariosR>();
             try
             {
                 DalERP.daRepEntries oDal = new DalERP.daRepEntries();
-                DataTable dt = oDal.RepSubDiariosR(Report, SubDiaID,
+                DataTable dt = await oDal.RepSubDiariosR(Report, SubDiaID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpSubDiariosR oEntity = new EdlERP.rpSubDiariosR();
@@ -41,20 +42,20 @@ namespace BrlERP
         #endregion
 
         #region RepSubDiariosL
-        public List<EdlERP.rpSubDiariosL> RepSubDiariosL(int Report, int SubDiaID,
+        public async Task<List<EdlERP.rpSubDiariosL>> RepSubDiariosL(int Report, int SubDiaID,
             int EntryIni, int EntryEnd, string EntDesc, string AccountID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpSubDiariosL> oCollection = new List<EdlERP.rpSubDiariosL>();
             try
             {
                 DalERP.daRepEntries oDal = new DalERP.daRepEntries();
-                DataTable dt = oDal.RepSubDiariosL(Report, SubDiaID,
+                DataTable dt = await oDal.RepSubDiariosL(Report, SubDiaID,
                     EntryIni, EntryEnd,
                     String.IsNullOrEmpty(EntDesc) ? "" : EntDesc,
                     String.IsNullOrEmpty(AccountID) ? "" : AccountID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpSubDiariosL oEntity = new EdlERP.rpSubDiariosL();
@@ -80,16 +81,16 @@ namespace BrlERP
         #endregion
 
         #region RepCtasMayor
-        public List<EdlERP.rpCtasMayor> RepCtasMayor(string AccountIni, string AccountEnd,
-            DateTime DateIni, DateTime DateEnd, bool SaldoAnt, string UserLog)
+        public async Task<List<EdlERP.rpCtasMayor>> RepCtasMayor(string AccountIni, string AccountEnd,
+            DateTime DateIni, DateTime DateEnd, bool SaldoAnt, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpCtasMayor> oCollection = new List<EdlERP.rpCtasMayor>();
             try
             {
                 DalERP.daRepEntries oDal = new DalERP.daRepEntries();
-                DataTable dt = oDal.RepCtasMayor(AccountIni, AccountEnd,
+                DataTable dt = await oDal.RepCtasMayor(AccountIni, AccountEnd,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), SaldoAnt, UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), SaldoAnt, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCtasMayor oEntity = new EdlERP.rpCtasMayor();
@@ -115,16 +116,16 @@ namespace BrlERP
         #endregion
 
         #region RepCtasSaldos
-        public List<EdlERP.rpCtasSaldos> RepCtasSaldos(string AccountIni, string AccountEnd,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpCtasSaldos>> RepCtasSaldos(string AccountIni, string AccountEnd,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.rpCtasSaldos> oCollection = new List<EdlERP.rpCtasSaldos>();
             try
             {
                 DalERP.daRepEntries oDal = new DalERP.daRepEntries();
-                DataTable dt = oDal.RepCtasSaldos(AccountIni, AccountEnd,
+                DataTable dt = await oDal.RepCtasSaldos(AccountIni, AccountEnd,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCtasSaldos oEntity = new EdlERP.rpCtasSaldos();
@@ -147,15 +148,16 @@ namespace BrlERP
         #endregion
 
         #region RepCtasBalance
-        public List<EdlERP.rpCtasBalance> RepCtasBalance(DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.rpCtasBalance>> RepCtasBalance(DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlERP.rpCtasBalance> oCollection = new List<EdlERP.rpCtasBalance>();
             try
             {
                 DalERP.daRepEntries oDal = new DalERP.daRepEntries();
-                DataTable dt = oDal.RepCtasBalance(
+                DataTable dt = await oDal.RepCtasBalance(
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.rpCtasBalance oEntity = new EdlERP.rpCtasBalance();

@@ -5,25 +5,27 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlERP.Deudores
 {
     public class brRepPayments
     {
         #region RepPaymentsDet
-        public List<EdlERP.Deudores.rpPaymentDet> RepPaymentsDet(int CustomerID,
+        public async Task<List<EdlERP.Deudores.rpPaymentDet>> RepPaymentsDet(int CustomerID,
             int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.Deudores.rpPaymentDet> oCollection = new List<EdlERP.Deudores.rpPaymentDet>();
             try
             {
                 DalERP.Deudores.daRepPayments oDal = new DalERP.Deudores.daRepPayments();
-                DataTable dt = oDal.RepData(1, CustomerID, InvTypeID, SPersonID,
+                DataTable dt = await oDal.RepData(1, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.Deudores.rpPaymentDet oEntity = new EdlERP.Deudores.rpPaymentDet();

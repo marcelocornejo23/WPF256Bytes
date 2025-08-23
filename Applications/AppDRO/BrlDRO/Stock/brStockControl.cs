@@ -5,6 +5,8 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
@@ -226,16 +228,17 @@ namespace BrlDRO
         #endregion
 
         #region Report
-        public List<EdlDRO.enStockControl> Report(int Report, int StockID, int WarehID, int CTempID,
-                int ProductID, int LaboratoryID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlDRO.enStockControl>> Report(int Report, int StockID, int WarehID, int CTempID,
+                int ProductID, int LaboratoryID, DateTime DateIni, DateTime DateEnd, 
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.enStockControl> oEntities = new List<EdlDRO.enStockControl>();
             try
             {
                 DalDRO.daStockControl oDal = new DalDRO.daStockControl();
-                DataTable dt = oDal.Report(Report, StockID, WarehID, CTempID, ProductID, LaboratoryID,
+                DataTable dt = await oDal.Report(Report, StockID, WarehID, CTempID, ProductID, LaboratoryID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enStockControl oEntity = new EdlDRO.enStockControl();

@@ -5,22 +5,24 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO.Trazabilidad
 {
     public class brRepTransacInf
     {
         #region RepTransacInfDet
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacInfDet(string Doc, DateTime DateIni, DateTime DateEnd,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacInfDet(string Doc, DateTime DateIni, DateTime DateEnd,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacInfDet(Doc, 
+                DataTable dt = await oDal.RepTransacInfDet(Doc, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 GetCollection(dt, oCollection);
             }
             catch (Exception ex)
@@ -32,16 +34,16 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacInfStt
-        public List<EdlERP.General.rpMonthly> RepTransacInfStt(string Doc, DateTime DateIni, DateTime DateEnd,
-                string UserLog)
+        public async Task<List<EdlERP.General.rpMonthly>> RepTransacInfStt(string Doc, DateTime DateIni, DateTime DateEnd,
+                string UserLog, CancellationToken token)
         {
             List<EdlERP.General.rpMonthly> oCollection = new List<EdlERP.General.rpMonthly>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacInfStt(Doc,
+                DataTable dt = await oDal.RepTransacInfStt(Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.General.rpMonthly oEntity = new EdlERP.General.rpMonthly();
@@ -72,14 +74,14 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacInfDoc
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacInfDoc(string Doc, int DocPto, int DocNum,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacInfDoc(string Doc, int DocPto, int DocNum,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacInfDoc(Doc, DocPto, DocNum, UserLog);
+                DataTable dt = await oDal.RepTransacInfDoc(Doc, DocPto, DocNum, UserLog, token);
                 GetCollection(dt, oCollection);
             }
             catch (Exception ex)
@@ -91,14 +93,14 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacInfTra
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacInfTra(Int64 TransNum,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacInfTra(Int64 TransNum,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacInfTra(TransNum, UserLog);
+                DataTable dt = await oDal.RepTransacInfTra(TransNum, UserLog, token);
                 GetCollection(dt, oCollection);
             }
             catch (Exception ex)
@@ -110,14 +112,14 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacInfSer
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacInfSer(int SerialID,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacInfSer(int SerialID,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacInfSer(SerialID, UserLog);
+                DataTable dt = await oDal.RepTransacInfSer(SerialID, UserLog, token);
                 GetCollection(dt, oCollection);
             }
             catch (Exception ex)
@@ -129,14 +131,14 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacInfFul
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacInfFul(int SerialID,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacInfFul(int SerialID,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacInfFul(SerialID, UserLog);
+                DataTable dt = await oDal.RepTransacInfFul(SerialID, UserLog, token);
                 GetCollection(dt, oCollection);
             }
             catch (Exception ex)
@@ -148,16 +150,16 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacErrDet
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacErrDet(string ErrState, string Doc, int ErrorID, DateTime DateIni, DateTime DateEnd,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacErrDet(string ErrState, string Doc, int ErrorID, DateTime DateIni, DateTime DateEnd,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacErrDet(ErrState, Doc, ErrorID, 
+                DataTable dt = await oDal.RepTransacErrDet(ErrState, Doc, ErrorID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Trazabilidad.rpTransacInfDet oEntity = new EdlDRO.Trazabilidad.rpTransacInfDet();
@@ -204,16 +206,16 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacErrSum
-        public List<EdlDRO.Trazabilidad.rpTransacErrSum> RepTransacErrSum(string ErrState, string Doc, int ErrorID, DateTime DateIni, DateTime DateEnd,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacErrSum>> RepTransacErrSum(string ErrState, string Doc, int ErrorID, DateTime DateIni, DateTime DateEnd,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacErrSum> oCollection = new List<EdlDRO.Trazabilidad.rpTransacErrSum>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacErrSum(ErrState, Doc, ErrorID,
+                DataTable dt = await oDal.RepTransacErrSum(ErrState, Doc, ErrorID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Trazabilidad.rpTransacErrSum oEntity = new EdlDRO.Trazabilidad.rpTransacErrSum();
@@ -234,16 +236,16 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacAnnDet
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacAnnDet(string Doc, DateTime DateIni, DateTime DateEnd,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacAnnDet(string Doc, DateTime DateIni, DateTime DateEnd,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacAnnDet(Doc,
+                DataTable dt = await oDal.RepTransacAnnDet(Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 GetCollection(dt, oCollection);
             }
             catch (Exception ex)
@@ -296,16 +298,16 @@ namespace BrlDRO.Trazabilidad
         #endregion
 
         #region RepTransacPenDet
-        public List<EdlDRO.Trazabilidad.rpTransacInfDet> RepTransacPenDet(string Doc, DateTime DateIni, DateTime DateEnd,
-                string UserLog)
+        public async Task<List<EdlDRO.Trazabilidad.rpTransacInfDet>> RepTransacPenDet(string Doc, DateTime DateIni, DateTime DateEnd,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.Trazabilidad.rpTransacInfDet> oCollection = new List<EdlDRO.Trazabilidad.rpTransacInfDet>();
             try
             {
                 DalDRO.Trazabilidad.daRepTransacInf oDal = new DalDRO.Trazabilidad.daRepTransacInf();
-                DataTable dt = oDal.RepTransacPenDet(Doc,
+                DataTable dt = await oDal.RepTransacPenDet(Doc,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Trazabilidad.rpTransacInfDet oEntity = new EdlDRO.Trazabilidad.rpTransacInfDet();

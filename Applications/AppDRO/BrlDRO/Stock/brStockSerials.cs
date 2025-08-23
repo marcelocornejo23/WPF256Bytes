@@ -4,23 +4,25 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
     public class brStockSerials
     {
         #region RepStockSerialsAct
-        public List<EdlDRO.rpStockSerialAct> RepStockSerialsAct(int ProductID, int BatchID,
+        public async Task<List<EdlDRO.rpStockSerialAct>> RepStockSerialsAct(int ProductID, int BatchID,
                 int StockID, int WarehID, int LaboratoryID, int DrugID,
                 int PTypeID, int CTempID, int GroupID,
-                string UserLog)
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockSerialAct> oEntities = new List<EdlDRO.rpStockSerialAct>();
             try
             {
                 DalDRO.daStockSerials oDal = new DalDRO.daStockSerials();
-                DataTable dt = oDal.RepStockSerialsAct(ProductID, BatchID, StockID, WarehID,
-                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, UserLog);
+                DataTable dt = await oDal.RepStockSerialsAct(ProductID, BatchID, StockID, WarehID,
+                    LaboratoryID, DrugID, PTypeID, CTempID, GroupID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockSerialAct oEntity = new EdlDRO.rpStockSerialAct();
@@ -57,14 +59,14 @@ namespace BrlDRO
         #endregion
 
         #region RepStockSerialsTra
-        public List<EdlDRO.rpStockSerialMov> RepStockSerialsTra(int SerialID,
-                string UserLog)
+        public async Task<List<EdlDRO.rpStockSerialMov>> RepStockSerialsTra(int SerialID,
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockSerialMov> oEntities = new List<EdlDRO.rpStockSerialMov>();
             try
             {
                 DalDRO.daStockSerials oDal = new DalDRO.daStockSerials();
-                DataTable dt = oDal.RepStockSerialsTra(SerialID, UserLog);
+                DataTable dt = await oDal.RepStockSerialsTra(SerialID, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockSerialMov oEntity = new EdlDRO.rpStockSerialMov();
@@ -108,16 +110,17 @@ namespace BrlDRO
         #endregion
 
         #region RepStockSerialsPro
-        public List<EdlDRO.rpStockSerialMov> RepStockSerialsPro(int ProductID, int BatchID,
-                int StockID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlDRO.rpStockSerialMov>> RepStockSerialsPro(int ProductID, int BatchID,
+                int StockID, DateTime DateIni, DateTime DateEnd, 
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockSerialMov> oEntities = new List<EdlDRO.rpStockSerialMov>();
             try
             {
                 DalDRO.daStockSerials oDal = new DalDRO.daStockSerials();
-                DataTable dt = oDal.RepStockSerialsPro(ProductID, BatchID, StockID,
+                DataTable dt = await oDal.RepStockSerialsPro(ProductID, BatchID, StockID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockSerialMov oEntity = new EdlDRO.rpStockSerialMov();

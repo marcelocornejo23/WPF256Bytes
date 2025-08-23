@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace BrlERP
@@ -91,16 +92,16 @@ namespace BrlERP
     public class brRetIngBrutos
     {
         #region RepData
-        public List<EdlERP.enRetencionesPas> RepData(int ProvinceID,
-            DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlERP.enRetencionesPas>> RepData(int ProvinceID,
+            DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
         {
             List<EdlERP.enRetencionesPas> oCollection = new List<EdlERP.enRetencionesPas>();
             try
             {
                 DalERP.daRetIngBrutos oDal = new DalERP.daRetIngBrutos();
-                DataTable dt = oDal.RepData(ProvinceID,
+                DataTable dt = await oDal.RepData(ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enRetencionesPas oEntity = new EdlERP.enRetencionesPas();

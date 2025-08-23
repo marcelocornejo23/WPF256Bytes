@@ -4,16 +4,19 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlDRO
 {
     public class brStockProducts
     {
         #region RepStocksUniWPro
-        public List<EdlDRO.rpStockUniPro> RepStocksUniWPro(int Report, int Detail, 
+        public async Task<List<EdlDRO.rpStockUniPro>> RepStocksUniWPro(int Report, int Detail, 
             int Filter, int ProductID, int BatchID, int StockID, int WarehID, 
             int LaboratoryID, int DrugID, int PTypeID, int CTempID, 
-            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockUniPro> oEntities = new List<EdlDRO.rpStockUniPro>();
             try
@@ -21,17 +24,17 @@ namespace BrlDRO
                 DalDRO.daStockProducts oDal = new DalDRO.daStockProducts();
                 DataTable dt=new DataTable();
                 if(Detail==0)
-                    dt= oDal.RepStockUniWgPro(Report, Filter, ProductID, 
+                    dt= await oDal.RepStockUniWgPro(Report, Filter, ProductID, 
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 else
-                    dt = oDal.RepStockUniWhPro(Report, Filter, ProductID,
+                    dt = await oDal.RepStockUniWhPro(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockUniPro oEntity = new EdlDRO.rpStockUniPro();
@@ -62,10 +65,11 @@ namespace BrlDRO
         #endregion
 
         #region RepStocksUniWExp
-        public List<EdlDRO.rpStockUniExp> RepStocksUniWExp(int Report, int Detail,
+        public async Task<List<EdlDRO.rpStockUniExp>> RepStocksUniWExp(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockUniExp> oEntities = new List<EdlDRO.rpStockUniExp>();
             try
@@ -73,17 +77,17 @@ namespace BrlDRO
                 DalDRO.daStockProducts oDal = new DalDRO.daStockProducts();
                 DataTable dt = new DataTable();
                 if (Detail == 0)
-                    dt = oDal.RepStockUniWgExp(Report, Filter, ProductID,
+                    dt = await oDal.RepStockUniWgExp(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 else
-                    dt = oDal.RepStockUniWhExp(Report, Filter, ProductID,
+                    dt = await oDal.RepStockUniWhExp(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockUniExp oEntity = new EdlDRO.rpStockUniExp();
@@ -115,10 +119,11 @@ namespace BrlDRO
         #endregion
 
         #region RepStocksUniWBat
-        public List<EdlDRO.rpStockUniBat> RepStocksUniWBat(int Report, int Detail,
+        public async Task<List<EdlDRO.rpStockUniBat>> RepStocksUniWBat(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockUniBat> oEntities = new List<EdlDRO.rpStockUniBat>();
             try
@@ -126,17 +131,17 @@ namespace BrlDRO
                 DalDRO.daStockProducts oDal = new DalDRO.daStockProducts();
                 DataTable dt = new DataTable();
                 if (Detail == 0)
-                    dt = oDal.RepStockUniWgBat(Report, Filter, ProductID,
+                    dt = await oDal.RepStockUniWgBat(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 else
-                    dt = oDal.RepStockUniWhBat(Report, Filter, ProductID,
+                    dt = await oDal.RepStockUniWhBat(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockUniBat oEntity = new EdlDRO.rpStockUniBat();
@@ -169,10 +174,11 @@ namespace BrlDRO
         #endregion
 
         #region RepStocksValWPro
-        public List<EdlDRO.rpStockValPro> RepStocksValWPro(int Report, int Detail,
+        public async Task<List<EdlDRO.rpStockValPro>> RepStocksValWPro(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockValPro> oEntities = new List<EdlDRO.rpStockValPro>();
             try
@@ -180,17 +186,17 @@ namespace BrlDRO
                 DalDRO.daStockProducts oDal = new DalDRO.daStockProducts();
                 DataTable dt = new DataTable();
                 if (Detail == 0)
-                    dt = oDal.RepStockValWgPro(Report, Filter, ProductID,
+                    dt = await oDal.RepStockValWgPro(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 else
-                    dt = oDal.RepStockValWhPro(Report, Filter, ProductID,
+                    dt = await oDal.RepStockValWhPro(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockValPro oEntity = new EdlDRO.rpStockValPro();
@@ -227,10 +233,11 @@ namespace BrlDRO
         #endregion
 
         #region RepStocksValWExp
-        public List<EdlDRO.rpStockValExp> RepStocksValWExp(int Report, int Detail,
+        public async Task<List<EdlDRO.rpStockValExp>> RepStocksValWExp(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockValExp> oEntities = new List<EdlDRO.rpStockValExp>();
             try
@@ -238,17 +245,17 @@ namespace BrlDRO
                 DalDRO.daStockProducts oDal = new DalDRO.daStockProducts();
                 DataTable dt = new DataTable();
                 if (Detail == 0)
-                    dt = oDal.RepStockValWgExp(Report, Filter, ProductID,
+                    dt = await oDal.RepStockValWgExp(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 else
-                    dt = oDal.RepStockValWhExp(Report, Filter, ProductID,
+                    dt = await oDal.RepStockValWhExp(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockValExp oEntity = new EdlDRO.rpStockValExp();
@@ -286,10 +293,11 @@ namespace BrlDRO
         #endregion
 
         #region RepStocksValWBat
-        public List<EdlDRO.rpStockValBat> RepStocksValWBat(int Report, int Detail,
+        public async Task<List<EdlDRO.rpStockValBat>> RepStocksValWBat(int Report, int Detail,
             int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
-            int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
+            int GroupID, DateTime DateIni, DateTime DateEnd, 
+            string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockValBat> oEntities = new List<EdlDRO.rpStockValBat>();
             try
@@ -297,17 +305,17 @@ namespace BrlDRO
                 DalDRO.daStockProducts oDal = new DalDRO.daStockProducts();
                 DataTable dt = new DataTable();
                 if (Detail == 0)
-                    dt = oDal.RepStockValWgBat(Report, Filter, ProductID,
+                    dt = await oDal.RepStockValWgBat(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 else
-                    dt = oDal.RepStockValWhBat(Report, Filter, ProductID,
+                    dt = await oDal.RepStockValWhBat(Report, Filter, ProductID,
                         BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                        Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockValBat oEntity = new EdlDRO.rpStockValBat();
@@ -346,16 +354,17 @@ namespace BrlDRO
         #endregion
 
         #region RepStockMovProdB
-        public List<EdlDRO.rpStockMovPro> RepStockMovProdB(int ProductID, int BatchID,
-                int StockID, DateTime DateIni, DateTime DateEnd, string UserLog)
+        public async Task<List<EdlDRO.rpStockMovPro>> RepStockMovProdB(int ProductID, int BatchID,
+                int StockID, DateTime DateIni, DateTime DateEnd, 
+                string UserLog, CancellationToken token)
         {
             List<EdlDRO.rpStockMovPro> oEntities = new List<EdlDRO.rpStockMovPro>();
             try
             {
                 DalDRO.daStockProducts oDal = new DalDRO.daStockProducts();
-                DataTable dt = oDal.RepStockMovProdB(ProductID, BatchID, StockID,
+                DataTable dt = await oDal.RepStockMovProdB(ProductID, BatchID, StockID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpStockMovPro oEntity = new EdlDRO.rpStockMovPro();
