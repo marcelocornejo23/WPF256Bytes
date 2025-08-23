@@ -168,7 +168,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="10px"/>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="10px"/>            
+            <RowDefinition Height="*"/>
+          <RowDefinition Height="10px"/>            
         </Grid.RowDefinitions>
         <ui:cnDockForm Grid.Row="1" HorizontalAlignment="Stretch">
             <Grid x:Name="grdChildForm"
@@ -265,13 +266,6 @@
                                         Width="70" Margin="5,0,105,0" 
                                         Click="btnClose_Click"            
                                         Style="{DynamicResource ButtonStyle}"/>
-
-                                  <cc:ccButton x:Name="btnCancel"
-                                      Content="CANCELAR" ToolTip="Cancelar"
-                                      Width="70" Margin="0,0,0,0"
-                                      Click="btnCancel_Click"
-                                      Style="{DynamicResource ButtonStyle}"/>
-
                                   <cc:ccButton x:Name="btnProcess"  
                                         Content="PROCESAR" 
                                         ToolTip="Ejecuta el Reporte Seleccionado"         
@@ -402,12 +396,12 @@
                                 valWidth="292" txtHeight="40"
                                 Style="{DynamicResource genNoteStyle}"/>
                         </Grid>
-                        <cc:ccProgressBar Grid.Row="4" x:Name="pgbProcess" 
-                            Width="345" Margin="5,5,5,0"
-                            Style="{DynamicResource ProgressBarCollapsedStyle}"/>
                     </Grid>
                 </DockPanel>
             </Grid>
         </ui:cnDockForm>
+        <cc:ccProgressBar Grid.Row="2" x:Name="pgbProcess"
+            Width="350" Margin="0,5,5,0" ShowCancelButton="True"
+            Style="{DynamicResource ProgressBarCollapsedStyle}"/>      
     </Grid>
 </ui:bcChildWindow>

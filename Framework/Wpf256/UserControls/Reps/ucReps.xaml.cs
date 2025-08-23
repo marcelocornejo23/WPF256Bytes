@@ -25,11 +25,10 @@ namespace Wpf256
 {
     public partial class ucReps : bcChildWindow
     {
-        private CancellationTokenSource _cts;
         Edl256.cmReps objRep;
         private string RepParams = "";
         private string MsgRep = "";
-        private bool ErrRep= false;
+        private bool ErrRep = false;
         private Exception exRep;
         private CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         private DataTable oDT;
@@ -67,13 +66,11 @@ namespace Wpf256
         }
         #endregion
 
-
         #region btnProcess
         private async void btnProcess_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                //this.IsEnabled = false;
                 RepParams = GetRepParams();
                 ReportName = Report.DisplayValue;
                 if (STypes.Visibility == Visibility.Visible)
@@ -94,49 +91,29 @@ namespace Wpf256
                     CustomControls.TaskDialog.Show("ENVIO DE EMAIL", msg);
                     return;
                 }
-                pgbProcess.Begin(5);
-                pgbProcess.Update(2);
+                _cts = new CancellationTokenSource();
                 TabIndex++;
                 ErrRep = false;
                 MsgRep = "";
-
-                //foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
-                //{
-                //    try
-                //    {
-                //        rep.MsgRep = "";
-                //        rep.SetReport(this);
-                //        MsgRep = rep.MsgRep;
-                //    }
-                //    catch (Exception ex)
-                //    {
-                //        ErrRep = true;
-                //        CustomControls.TaskDialog.ShowWarning(ex);
-                //    }
-                //}
-
                 foreach (cnReps rep in ControlsHelper.FindVisualChildren<cnReps>(this))
                 {
                     try
                     {
-                        _cts = new CancellationTokenSource();
-                        var token = _cts.Token;
+                        pgbProcess.ShowCancelButton = rep.cntIsAsync;
+                        pgbProcess.Begin(5);
+                        pgbProcess.Update(2);
                         exRep = null;
-                        await Task.Run(() =>
+                        rep.MsgRep = "";
+                        if (rep.cntIsAsync)
                         {
-                            try
-                            {
-                                token.ThrowIfCancellationRequested();
-                                rep.MsgRep = "";
-                                rep.SetReport(this);
-                                //rep.SetReport(this, token);
-                                MsgRep = rep.MsgRep;
-                            }
-                            catch (Exception ex)
-                            {
-                                exRep = ex;
-                            }
-                        }, token);
+                            var token = _cts.Token;
+                            await rep.SetReport(this, token); // 👈 await directo
+                        }
+                        else
+                        {
+                            rep.SetReport(this);
+                        }
+                        MsgRep = rep.MsgRep;
                         if (exRep != null)
                         {
                             ErrRep = true;
@@ -155,10 +132,13 @@ namespace Wpf256
                     }
                     catch (OperationCanceledException)
                     {
-                        CustomControls.TaskDialog.Show(ReportName, "PROCESO CANCELADO");
+                        pgbProcess.End();
+                        ErrRep = true;
+                        CustomControls.TaskDialog.ShowWarning("PROCESO CANCELADO POR EL USUARIO");
                     }
                     catch (Exception ex)
                     {
+                        pgbProcess.End();
                         ErrRep = true;
                         CustomControls.TaskDialog.ShowWarning(ex);
                     }
@@ -167,18 +147,21 @@ namespace Wpf256
                 {
                     if (!String.IsNullOrEmpty(MsgRep))
                     {
+                        pgbProcess.End();
                         CustomControls.TaskDialog.Show(ReportName, MsgRep);
                     }
                     else
                     {
                         if (oDT != null && oDT.Rows.Count == 0)
                         {
+                            pgbProcess.End();
                             CustomControls.TaskDialog.Show(ReportName, "NO EXISTEN DATOS PARA ESTE REPORTE");
                         }
                         else
                         {
                             if (oCR == null)
                             {
+                                pgbProcess.End();
                                 throw new Exception("NO SE PUDO GENERAR EL REPORTE");
                             }
                             pgbProcess.Update(4);
@@ -331,27 +314,19 @@ namespace Wpf256
                         }
                     }
                 }
-                pgbProcess.End();
                 objRep.IsParamsChanged = false;
             }
             catch (Exception exCmd)
             {
+                pgbProcess.End();
                 CustomControls.TaskDialog.ShowException("REPORTE " + ReportName, exCmd);
             }
             finally
             {
                 pgbProcess.End();
-                this.IsEnabled = true;
             }
         }
         #endregion
-
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
-        {
-            if (_cts != null && !_cts.IsCancellationRequested)
-                _cts.Cancel();
-        }
-
 
         #region PreviewReport
         public void PreviewReport(ucReportForm rep)
@@ -695,7 +670,7 @@ namespace Wpf256
             {
                 foreach (CustomControls.ccLblBase ctr in ControlsHelper.FindVisualChildren<CustomControls.ccLblBase>(rep))
                 {
-                    if (ctr.DisplayValue != "" & ctr.IsEnabled & ctr.Visibility==Visibility.Visible)
+                    if (ctr.DisplayValue != "" & ctr.IsEnabled & ctr.Visibility == Visibility.Visible)
                         RetVal = (RetVal == "" ? "" : RetVal + ", ") + ctr.Key.ToString() + " " + ctr.DisplayValue;
                 }
             }
@@ -748,3 +723,4 @@ namespace Wpf256
     }
 }
 
+    

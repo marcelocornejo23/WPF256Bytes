@@ -49,42 +49,6 @@ namespace BrlDRO.Estadisticas
         #endregion
 
         #region RepSttSum
-        //public List<EdlDRO.Estadisticas.rpSProductsSum> RepSttSum(int Report,
-        //    int ProductID, int LaboratoryID, int DrugID,
-        //    int PTypeID, int HTypeID, int GroupProdID,
-        //    DateTime DateIni, DateTime DateEnd, string UserLog, CancellationToken token)
-        //{
-        //    List<EdlDRO.Estadisticas.rpSProductsSum> oCollection = new List<EdlDRO.Estadisticas.rpSProductsSum>();
-        //    try
-        //    {
-        //        DalDRO.Estadisticas.daSProdsInv oDal = new DalDRO.Estadisticas.daSProdsInv();
-        //        DataTable dt = oDal.RepData(Report,
-        //            ProductID, LaboratoryID, DrugID,
-        //            PTypeID, HTypeID, GroupProdID,
-        //            Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
-        //            Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog, token);
-        //        foreach (DataRow dr in dt.Rows)
-        //        {
-        //            EdlDRO.Estadisticas.rpSProductsSum oEntity = new EdlDRO.Estadisticas.rpSProductsSum();
-        //            oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
-        //            oEntity.ProductName = dr["ProductName"].ToString().Trim();
-        //            oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
-        //            oEntity.DrugName = dr["DrugName"].ToString().Trim();
-        //            oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
-        //            oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
-        //            oEntity.TOT = Bdl256.fnHelper.ConvertToDecimal(dr["TUnits"]);
-        //            oCollection.Add(oEntity);
-        //        }
-        //    }
-        //    catch (Exception)
-        //    {
-        //        throw;
-        //    }
-        //    return oCollection;
-        //}
-        #endregion
-
-        #region RepSttSum
         public async Task<List<EdlDRO.Estadisticas.rpSProductsSum>> RepSttSum(int Report,
             int ProductID, int LaboratoryID, int DrugID,
             int PTypeID, int HTypeID, int GroupProdID,

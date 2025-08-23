@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -15,6 +16,7 @@ namespace Wpf256
     /// </summary>
     public class bcChildWindow : UserControl
     {
+        public CancellationTokenSource _cts;
         public int MenuID = 0;
         public string FormID = "";
         public double SChange = 1;

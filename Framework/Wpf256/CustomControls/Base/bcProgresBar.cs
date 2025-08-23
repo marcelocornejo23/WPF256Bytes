@@ -12,12 +12,14 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Threading;
 
 namespace Wpf256.CustomControls
 {
     #region bcProgressBar
     public class bcProgressBar : ProgressBar
     {
+        public bcChildWindow chw;
         public double OriginalWidth = 0;
         public double OriginalFont = 0;
         public double OriginalLeft = 0;
@@ -36,6 +38,18 @@ namespace Wpf256.CustomControls
 
         public void Begin(double Value)
         {
+            chw = ControlsHelper.FindParentChildWindow(this);
+            if (chw != null) 
+            {
+                foreach (Grid grd in ControlsHelper.FindLogicalChildren<Grid>(chw))
+                {
+                    if(grd.Name== "grdChildForm")
+                    {
+                        grd.IsEnabled = false;
+                        break;
+                    }
+                }
+            }
             //Configure the ProgressBar
             this.Visibility = Visibility.Visible;
             this.Minimum = 0;
@@ -48,13 +62,26 @@ namespace Wpf256.CustomControls
         {
             Visibility = hiddentype == Visibility.Collapsed ? Visibility.Collapsed : Visibility.Hidden;
             this.IsHitTestVisible = false; // Permite interacción norma
+            if (chw != null)
+            {
+                if (chw._cts != null)
+                    chw._cts.Dispose();
+                foreach (Grid grd in ControlsHelper.FindLogicalChildren<Grid>(chw))
+                {
+                    if (grd.Name == "grdChildForm")
+                    {
+                        grd.IsEnabled = true;
+                        break;
+                    }
+                }
+            }
         }
 
         public void Update(double StepValue)
         {
             if (StepValue > Maximum)
             {
-                if(EndType)
+                if (EndType)
                     End();
             }
             else
@@ -117,6 +144,20 @@ namespace Wpf256.CustomControls
     #region ccProgressBar
     public class ccProgressBar : bcProgressBar
     {
+        #region Properties
+        public static readonly DependencyProperty ShowCancelButtonProperty =
+                DependencyProperty.Register(
+                    nameof(ShowCancelButton),
+                    typeof(bool),
+                    typeof(ccProgressBar),
+                    new PropertyMetadata(false));
+
+        public bool ShowCancelButton
+        {
+            get => (bool)GetValue(ShowCancelButtonProperty);
+            set => SetValue(ShowCancelButtonProperty, value);
+        }
+
         public static DependencyProperty HiddenTypeProperty =
             DependencyProperty.Register("HiddenType", typeof(Visibility), typeof(ccProgressBar));
         public Visibility HiddenType
@@ -124,6 +165,7 @@ namespace Wpf256.CustomControls
             get { return (Visibility)GetValue(HiddenTypeProperty); }
             set { SetValue(HiddenTypeProperty, value); }
         }
+        #endregion
         public ccProgressBar()
         {
             Loaded += OnLoaded;
@@ -135,6 +177,16 @@ namespace Wpf256.CustomControls
         {
             Visibility = HiddenType;
             hiddentype = HiddenType;
+            if (sender is ProgressBar pb &&
+                    pb.Template.FindName("PART_CancelButton", pb) is Button cancelBtn)
+            {
+                cancelBtn.Click += (s, args) =>
+                {
+                    if (chw != null)
+                        if (chw._cts != null && !chw._cts.IsCancellationRequested)
+                            chw._cts.Cancel();
+                };
+            }
         }
         #endregion
 

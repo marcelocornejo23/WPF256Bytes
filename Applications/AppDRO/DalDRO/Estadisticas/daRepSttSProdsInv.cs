@@ -86,7 +86,6 @@ namespace DalDRO.Estadisticas
             CancellationToken token)
         {
             DataTable dt = new DataTable();
-
             try
             {
                 string SpName = "";
@@ -122,9 +121,7 @@ namespace DalDRO.Estadisticas
                     oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                     oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                     oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-
                     await oCon.OpenAsync(token);
-
                     using (SqlDataReader reader = await oCmd.ExecuteReaderAsync(token))
                     {
                         dt.Load(reader);
@@ -133,21 +130,18 @@ namespace DalDRO.Estadisticas
             }
             catch (OperationCanceledException)
             {
-                // 🚫 NO lo atrapes acá si no vas a manejarlo — mejor relanzarlo
-                throw;
+                throw; // deja que suba
             }
-            catch (Exception)
+            catch (SqlException) when (token.IsCancellationRequested)
             {
-                // Podés loguear acá si querés
-                // Logger.LogError(ex, "Error ejecutando RepData");
-
-                // Re-lanzar manteniendo el stack trace
-                throw;
+                throw new OperationCanceledException(token); // normalizás la excepción
             }
-
+            catch
+            {
+                throw; // resto de excepciones reales
+            }
             return dt;
         }
-
         #endregion
     }
 }

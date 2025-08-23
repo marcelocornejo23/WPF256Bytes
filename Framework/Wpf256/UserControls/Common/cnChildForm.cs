@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -25,6 +26,13 @@ namespace Wpf256
         {
             get { return (int)base.GetValue(cntMaxRecordsUIProperty); }
             set { SetValue(cntMaxRecordsUIProperty, value); }
+        }
+        public static DependencyProperty cntIsAsyncProperty =
+            DependencyProperty.Register("cntIsAsync", typeof(bool), typeof(cnChildForm), new UIPropertyMetadata(false));
+        public bool cntIsAsync
+        {
+            get { return (bool)base.GetValue(cntIsAsyncProperty); }
+            set { SetValue(cntIsAsyncProperty, value); }
         }
 
         #region Properties

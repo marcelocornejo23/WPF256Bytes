@@ -23,112 +23,137 @@
         </LinearGradientBrush.GradientStops>
     </LinearGradientBrush>
 
+    <cc:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
 
-    <Style x:Key="ProgressBarBaseStyle"
-       TargetType="{x:Type ProgressBar}">
+    <Style TargetType="{x:Type cc:ccProgressBar}" x:Key="ProgressBarBaseStyle">
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="{x:Type ProgressBar}">
-                    <Grid MinHeight="14" MinWidth="200"
-                        Background="{TemplateBinding Background}">
+                <ControlTemplate TargetType="{x:Type cc:ccProgressBar}">
+                    <Grid MinHeight="20" MinWidth="250"
+                      Background="{TemplateBinding Background}">
+
+                        <!-- Estados -->
                         <VisualStateManager.VisualStateGroups>
                             <VisualStateGroup x:Name="CommonStates">
                                 <VisualState x:Name="Determinate" />
                                 <VisualState x:Name="Indeterminate">
                                     <Storyboard>
                                         <ObjectAnimationUsingKeyFrames Duration="00:00:00"
-                                                 Storyboard.TargetName="PART_Indicator"
-                                                 Storyboard.TargetProperty="Background">
+                                         Storyboard.TargetName="PART_Indicator"
+                                         Storyboard.TargetProperty="Background">
                                             <DiscreteObjectKeyFrame KeyTime="00:00:00">
                                                 <DiscreteObjectKeyFrame.Value>
                                                     <SolidColorBrush>Transparent</SolidColorBrush>
                                                 </DiscreteObjectKeyFrame.Value>
                                             </DiscreteObjectKeyFrame>
                                         </ObjectAnimationUsingKeyFrames>
-
                                     </Storyboard>
                                 </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
+
+                        <!-- Fondo -->
                         <Border x:Name="PART_Track"
-                  CornerRadius="2"
-                  BorderThickness="1">
+                            CornerRadius="2"
+                            BorderThickness="1">
                             <Border.BorderBrush>
                                 <SolidColorBrush Color="{DynamicResource BorderMediumColor}" />
                             </Border.BorderBrush>
                         </Border>
-                        <Border x:Name="PART_Indicator"
-                  CornerRadius="2"
-                  BorderThickness="1"
-                  HorizontalAlignment="Left"
-                  Background="{TemplateBinding Foreground}"
-                  Margin="0,-1,0,1">
-                            <Border.BorderBrush>
-                                <LinearGradientBrush StartPoint="0,0"
-                                   EndPoint="0,1">
-                                    <GradientBrush.GradientStops>
-                                        <GradientStopCollection>
-                                            <GradientStop Color="{DynamicResource BorderLightColor}"
-                                  Offset="0.0" />
-                                            <GradientStop Color="{DynamicResource BorderMediumColor}"
-                                  Offset="1.0" />
-                                        </GradientStopCollection>
-                                    </GradientBrush.GradientStops>
-                                </LinearGradientBrush>
 
+                        <!-- Indicador -->
+                        <Border x:Name="PART_Indicator"
+                            CornerRadius="2"
+                            BorderThickness="1"
+                            HorizontalAlignment="Left"
+                            Background="{TemplateBinding Foreground}"
+                            Margin="0,-1,30,1">
+                            <Border.BorderBrush>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="{DynamicResource BorderLightColor}" Offset="0.0" />
+                                    <GradientStop Color="{DynamicResource BorderMediumColor}" Offset="1.0" />
+                                </LinearGradientBrush>
                             </Border.BorderBrush>
                             <Grid ClipToBounds="True" x:Name="Animation">
                                 <Rectangle x:Name="PART_GlowRect"
-                         Width="100"
-                         HorizontalAlignment="Left"
-                         Fill="{StaticResource ProgressBarIndicatorAnimatedFill}"
-                         Margin="-100,0,0,0" />
+                                       Width="100"
+                                       HorizontalAlignment="Left"
+                                       Fill="{StaticResource ProgressBarIndicatorAnimatedFill}"
+                                       Margin="-100,0,0,0" />
                             </Grid>
                         </Border>
+
+                        <!-- Texto -->
                         <TextBlock Text="P R O C E S A N D O ..."
-                            FontWeight="Bold"
-                            Foreground="Black"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center">
+                               FontWeight="Bold"
+                               Foreground="Black"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center">
                             <TextBlock.Triggers>
                                 <EventTrigger RoutedEvent="Loaded">
                                     <BeginStoryboard>
                                         <Storyboard RepeatBehavior="Forever" AutoReverse="True">
                                             <DoubleAnimation Storyboard.TargetProperty="Opacity"
-                                     From="1.0" To="0.2"
-                                     Duration="0:0:0.5"/>
+                                                From="1.0" To="0.2"
+                                                Duration="0:0:0.5"/>
                                         </Storyboard>
                                     </BeginStoryboard>
                                 </EventTrigger>
                             </TextBlock.Triggers>
                         </TextBlock>
+
+                        <!-- Botón cancelar -->
+                        <Button x:Name="PART_CancelButton"
+                            Content="✖"
+                            Width="20"
+                            Height="14"
+                            FontSize="10"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Margin="5,0,5,0"
+                            ToolTip="Cancelar"
+                            Visibility="{TemplateBinding ShowCancelButton, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border"
+                                        Background="Transparent"
+                                        CornerRadius="2">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="{DynamicResource MouseOverBackgroundBrush}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource MouseOverForegroundBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
         <Setter Property="Background">
             <Setter.Value>
-                <LinearGradientBrush EndPoint="0,1"
-                           StartPoint="0,0">
-                    <GradientStop Color="{DynamicResource GradientLightColor}"
-                      Offset="0" />
-                    <GradientStop Color="{DynamicResource GradientMediumColor}"
-                      Offset="1" />
+                <LinearGradientBrush EndPoint="0,1" StartPoint="0,0">
+                    <GradientStop Color="{DynamicResource GradientLightColor}" Offset="0" />
+                    <GradientStop Color="{DynamicResource GradientMediumColor}" Offset="1" />
                 </LinearGradientBrush>
             </Setter.Value>
         </Setter>
+
         <Setter Property="Foreground">
             <Setter.Value>
-                <LinearGradientBrush EndPoint="0.5,1"
-                           StartPoint="0.5,0">
-                    <GradientStop Color="{DynamicResource GradientMediumColor}"
-                      Offset="0" />
-                    <GradientStop Color="{DynamicResource GradientDarkColor}"
-                      Offset="1" />
+                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                    <GradientStop Color="{DynamicResource GradientMediumColor}" Offset="0" />
+                    <GradientStop Color="{DynamicResource GradientDarkColor}" Offset="1" />
                 </LinearGradientBrush>
             </Setter.Value>
         </Setter>
     </Style>
+
 
     <Style x:Key="ProgressBarCollapsedStyle" TargetType="{x:Type cc:ccProgressBar}"
         BasedOn="{StaticResource ProgressBarBaseStyle}">
@@ -141,7 +166,6 @@
         <Setter Property="Height" Value="20"/>        
         <Setter Property="HiddenType" Value="Hidden"/>
     </Style>
-
 
     <Style x:Key="ProgressParBaseStyle"
        TargetType="{x:Type ProgressBar}">

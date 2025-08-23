@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Threading.Tasks;
 
 namespace Wpf256
 {
@@ -187,7 +188,7 @@ namespace Wpf256
         public virtual void IniReport() { }
         public virtual void SelReport(ucReps FormRep) { }
         public virtual void SetReport(ucReps FormRep) { }
-        public virtual void SetReport(ucReps FormRep, CancellationToken token) { }
+        public virtual async Task SetReport(ucReps FormRep, CancellationToken token) { }
         public virtual void SetFilter() { }
     }
 }
