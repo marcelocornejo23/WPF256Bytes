@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -33,15 +34,16 @@ namespace AppROS
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             switch (objRep.Report)
             {
                 case 0:
                     #region Clientes
                     BrlROS.IGM.brClientes oBiz0 = new BrlROS.IGM.brClientes();
-                    List<EdlROS.IGM.enClientes> oCol0 = oBiz0.RepData(objRep.CodigoLocalidad,
-                        objRep.CodigoProvincia, Wpf256.bcApplication._UserLog);
+                    List<EdlROS.IGM.enClientes> oCol0 = await oBiz0.RepData(objRep.CodigoLocalidad,
+                        objRep.CodigoProvincia, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.Descripcion);
                     switch (objRep.Orders)
                     {
@@ -69,8 +71,8 @@ namespace AppROS
                 case 2:
                     #region Farmacias
                     BrlROS.IGM.brFarmacias oBiz1 = new BrlROS.IGM.brFarmacias();
-                    List<EdlROS.IGM.enFarmacias> oCol1 = oBiz1.RepData(objRep.CodigoLocalidad,
-                        objRep.CodigoProvincia, objRep.Report == 2 ? false : true, Wpf256.bcApplication._UserLog);
+                    List<EdlROS.IGM.enFarmacias> oCol1 = await oBiz1.RepData(objRep.CodigoLocalidad,
+                        objRep.CodigoProvincia, objRep.Report == 2 ? false : true, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.Descripcion);
                     switch (objRep.Orders)
                     {

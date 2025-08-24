@@ -4,20 +4,21 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Threading;
 
 namespace BrlROS.IGM
 {
     public class brFarmacias
     {
         #region RepData
-        public List<EdlROS.IGM.enFarmacias> RepData(int CodigoLocalidad, int CodigoProvincia, 
-            bool ErpVinculado, string UserLog)
+        public async Task<List<EdlROS.IGM.enFarmacias>> RepData(int CodigoLocalidad, int CodigoProvincia, 
+            bool ErpVinculado, string UserLog, CancellationToken token)
         {
             List<EdlROS.IGM.enFarmacias> oEntities = new List<EdlROS.IGM.enFarmacias>();
             try
             {
                 DalROS.IGM.daFarmacias oDal = new DalROS.IGM.daFarmacias();
-                DataTable dt = oDal.RepData(CodigoLocalidad, CodigoProvincia, ErpVinculado, UserLog);
+                DataTable dt = await oDal.RepData(CodigoLocalidad, CodigoProvincia, ErpVinculado, UserLog, token);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlROS.IGM.enFarmacias oEntity = new EdlROS.IGM.enFarmacias();

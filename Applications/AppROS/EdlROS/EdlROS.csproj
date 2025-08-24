@@ -48,7 +48,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Camoyte\cmAutorizaciones.cs" />
     <Compile Include="IGM\cmClientes.cs" />
     <Compile Include="IGM\cmCodigosEstados.cs" />
     <Compile Include="IGM\cmConflictos.cs" />
@@ -66,6 +65,7 @@
     <Compile Include="IGM\web\xmlConsultaDisponibilidad.cs" />
     <Compile Include="IGM\web\xmlDatosFacturacion.cs" />
     <Compile Include="IGM\web\xmlPedidos.cs" />
+    <Compile Include="Osde\cmPedidosElectronicas.cs" />
     <Compile Include="Osde\cmRecetasElectronicas.cs" />
     <Compile Include="Osde\cmRemitosElectronicas.cs" />
     <Compile Include="Osde\enRecetas.cs" />

@@ -32,7 +32,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <InstallUrl>\\rosfar\NETLOGON\Aplicaciones\AppROS\</InstallUrl>
-    <ApplicationRevision>32</ApplicationRevision>
+    <ApplicationRevision>33</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -207,9 +207,6 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Service.cs" />
-    <Compile Include="Views\Camoyte\cnRegsCamoyteAutorizaciones.xaml.cs">
-      <DependentUpon>cnRegsCamoyteAutorizaciones.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\IGM\Crud\cnCrudClientes.xaml.cs">
       <DependentUpon>cnCrudClientes.xaml</DependentUpon>
     </Compile>
@@ -306,8 +303,14 @@
     <Compile Include="Views\IGM\Web\cnDocsWsProductDis.xaml.cs">
       <DependentUpon>cnDocsWsProductDis.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Osde\cmRegsOrdernesErrores.xaml.cs">
-      <DependentUpon>cmRegsOrdernesErrores.xaml</DependentUpon>
+    <Compile Include="Views\Osde\cmRegsPedidosErrores.xaml.cs">
+      <DependentUpon>cmRegsPedidosErrores.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Osde\cmRegsRemitosErrores.xaml.cs">
+      <DependentUpon>cmRegsRemitosErrores.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Osde\cmRegsPedidosElectronicas.xaml.cs">
+      <DependentUpon>cmRegsPedidosElectronicas.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Osde\cmRegsRecetasElectronicas.xaml.cs">
       <DependentUpon>cmRegsRecetasElectronicas.xaml</DependentUpon>
@@ -359,10 +362,6 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Views\Camoyte\cnRegsCamoyteAutorizaciones.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Views\IGM\Crud\cnCrudClientes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -491,7 +490,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Osde\cmRegsOrdernesErrores.xaml">
+    <Page Include="Views\Osde\cmRegsPedidosErrores.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Osde\cmRegsRemitosErrores.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Osde\cmRegsPedidosElectronicas.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -633,7 +640,7 @@
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
       <Visible>False</Visible>
-      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 y x64%29</ProductName>
       <Install>true</Install>
     </BootstrapperPackage>
     <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">

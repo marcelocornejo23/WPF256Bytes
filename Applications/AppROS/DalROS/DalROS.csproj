@@ -67,6 +67,7 @@
     <Compile Include="IGM\web\daEstadoPedidos.cs" />
     <Compile Include="IGM\web\daSolicitudPedidos.cs" />
     <Compile Include="Osde\daActivia.cs" />
+    <Compile Include="Osde\daPedidosElectronicas.cs" />
     <Compile Include="Osde\daRecetasElectronicas.cs" />
     <Compile Include="Osde\daRemitosElectronicas.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

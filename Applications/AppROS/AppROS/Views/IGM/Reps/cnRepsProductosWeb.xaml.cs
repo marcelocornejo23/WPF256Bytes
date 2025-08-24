@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -33,8 +34,9 @@ namespace AppROS
         }
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             switch (objRep.Report)
             {
                 case 0:
@@ -42,9 +44,9 @@ namespace AppROS
                 case 2:
                     #region Productos
                     BrlROS.IGM.brProductos oBiz0 = new BrlROS.IGM.brProductos();
-                    List<EdlROS.IGM.enProductos> oCol0 = oBiz0.RepData(objRep.Report,
+                    List<EdlROS.IGM.enProductos> oCol0 = await oBiz0.RepData(objRep.Report,
                         objRep.CodigoLaboratorio,
-                        Wpf256.bcApplication._UserLog);
+                        Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.Descripcion);
                     switch (objRep.Orders)
                     {

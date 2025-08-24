@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -48,17 +49,18 @@ namespace AppROS
         #endregion
 
         #region SetReport
-        public override void SetReport(Wpf256.ucReps FormRep)
+        public override async Task SetReport(Wpf256.ucReps FormRep, CancellationToken token)
         {
+            token.ThrowIfCancellationRequested();
             switch (objRep.Report)
             {
                 case 0:
                     #region PedidosSum
                     BrlROS.IGM.brRepPedidos oBiz0 = new BrlROS.IGM.brRepPedidos();
-                    List<EdlROS.IGM.rpPedidosSum> oCol0 = oBiz0.RepDataSum(objRep.Filter,
+                    List<EdlROS.IGM.rpPedidosSum> oCol0 = await oBiz0.RepDataSum(objRep.Filter,
                         objRep.CodigoConvenio, objRep.CodigoCliente,
                         objRep.IdEstadoPedido, objRep.IdMotivoRechazo,
-                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
+                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList0 = oCol0.OrderBy(x => x.CreDate);
                     if (objRep.Orders == 1) SortedList0 = oCol0.OrderByDescending(x => x.CreDate);
                     Reports.IGM.dsRepsIGM.dtPedidosDataTable dt0 = new Reports.IGM.dsRepsIGM.dtPedidosDataTable();
@@ -95,11 +97,11 @@ namespace AppROS
                 case 1:
                     #region PedidosDet
                     BrlROS.IGM.brRepPedidos oBiz1 = new BrlROS.IGM.brRepPedidos();
-                    List<EdlROS.IGM.rpPedidosDet> oCol1 = oBiz1.RepDataDet(objRep.Filter,
+                    List<EdlROS.IGM.rpPedidosDet> oCol1 = await oBiz1.RepDataDet(objRep.Filter,
                         objRep.CodigoConvenio, objRep.CodigoCliente,
                         objRep.IdEstadoPedido, objRep.IdMotivoRechazo,
                         objRep.CodigoAlfaBeta, objRep.CodigoLaboratorio,
-                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
+                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList1 = oCol1.OrderBy(x => x.CreDate);
                     if (objRep.Orders == 1) SortedList1 = oCol1.OrderByDescending(x => x.CreDate);
                     Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable dt1 = new Reports.IGM.dsRepsIGM.dtPedidosRenglonesDataTable();
@@ -138,8 +140,8 @@ namespace AppROS
                 case 2:
                     #region PedidosFal
                     BrlROS.IGM.brRepPedidos oBiz2 = new BrlROS.IGM.brRepPedidos();
-                    List<EdlROS.IGM.rpPedidosFal> oCol2 = oBiz2.RepDataFal(objRep.CodigoLaboratorio,
-                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog);
+                    List<EdlROS.IGM.rpPedidosFal> oCol2 = await oBiz2.RepDataFal(objRep.CodigoLaboratorio,
+                        objRep.DateIni, objRep.DateEnd, Wpf256.bcApplication._UserLog, token);
                     var SortedList2 = oCol2.OrderBy(x => x.Producto);
                     Reports.IGM.dsRepsIGM.dtPedidosFaltantesDataTable dt2 = new Reports.IGM.dsRepsIGM.dtPedidosFaltantesDataTable();
                     foreach (EdlROS.IGM.rpPedidosFal item in SortedList2)

@@ -46,9 +46,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\AppROS\bin\DLL\Edl256.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
@@ -64,8 +61,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Camoyte\brCamoyte.cs" />
-    <Compile Include="Camoyte\CamoyteLoginResponse.cs" />
     <Compile Include="Connected Services\srvPedidos\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -90,6 +85,7 @@
     <Compile Include="IGM\brProvincias.cs" />
     <Compile Include="IGM\web\brSolicitudPedidos.cs" />
     <Compile Include="Osde\brActivia.cs" />
+    <Compile Include="Osde\brPedidosElectronicas.cs" />
     <Compile Include="Osde\brRecetasElectronicas.cs" />
     <Compile Include="Osde\brRemitosElectronicas.cs" />
     <Compile Include="Connected Services\srvActivia\Reference.cs">
@@ -134,7 +130,6 @@
     <None Include="Connected Services\srvPedidos\WSPedidos2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="packages.config" />
     <None Include="Web References\ar.com.activiaweb.wsconectadotest\WSActiviaC.disco" />
   </ItemGroup>
   <ItemGroup>
