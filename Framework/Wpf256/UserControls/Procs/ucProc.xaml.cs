@@ -59,8 +59,10 @@ namespace Wpf256
                     btnClose.IsEnabled = false;
                     btnProcess.IsEnabled = false;
                     string RetVal = "";
+                    pgbProcess.Begin(5);
                     try
                     {
+                        pgbProcess.Update(2);
                         foreach (cnProc cnp in ControlsHelper.FindVisualChildren<cnProc>(this))
                         {
                             int proc = 0;
@@ -70,10 +72,15 @@ namespace Wpf256
                             break;
                         }
                         UpdFilesAttachments(0);
+                        pgbProcess.Update(4);
                     }
                     catch (Exception exCmd)
                     {
                         RetVal = exCmd.Message;
+                    }
+                    finally
+                    {
+                        pgbProcess.End();
                     }
                 }
             }

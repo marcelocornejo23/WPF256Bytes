@@ -39,6 +39,8 @@ namespace Wpf256
             _oFiles.Clear();
             if (CustomControls.TaskDialog.ShowNoYes("DESEA EJECUTAR ESE PROCESO") == MessageBoxResult.Yes)
             {
+                pgbProcess.Begin(3);
+                pgbProcess.Update(2);
                 Edl256.cmProc obj = (Edl256.cmProc)DataContext;
                 string ValidBegin = "";
                 foreach (cnProf cnp in ControlsHelper.FindVisualChildren<cnProf>(this))
@@ -46,6 +48,7 @@ namespace Wpf256
                     ValidBegin=cnp.ValidBeginProcess(obj.ProcID);
                     break;
                 }
+                pgbProcess.End();
                 if (ValidBegin.Length != 0)
                 {
                     CustomControls.TaskDialog.ShowWarning("NO PUEDE INICIARSE ESTE PROCESO", ValidBegin);

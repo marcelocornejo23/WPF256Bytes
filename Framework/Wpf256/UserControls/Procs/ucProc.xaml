@@ -64,10 +64,11 @@
             </Grid.RowDefinitions>
             <cc:ccLblTextBlox x:Name="LblProcess" Grid.Row="1"
                 valWidth="250" txtHeight="60"
+                cntMargin="110,0,10,0"
                 Style="{DynamicResource LblProcResultStyle}"/>
             <cc:ccButton x:Name="btnContinue" Grid.Row="3"
                 Content="PRESIONE AQUI PARA CONTINUAR"
-                Width="250" Margin="105,0,10,0"
+                Width="252" Margin="102,0,10,0"
                 Height="20" HorizontalContentAlignment="Center"
                 Click="btnContinue_Click"
                 Style="{DynamicResource ButtonStyle}"/>

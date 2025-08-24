@@ -98,7 +98,10 @@ namespace Wpf256
         {
             try
             {
-                pgb.End();
+                if (pgb != null)
+                {
+                    pgb.End();
+                }
             }
             catch { }
         }

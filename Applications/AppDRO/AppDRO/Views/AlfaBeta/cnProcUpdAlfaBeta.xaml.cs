@@ -176,9 +176,9 @@ namespace AppDRO
         public override string Process(int ProcID)
         {
             string RetVal = "";
+            pgbBegin(oProcRun.Count);
             try
             {
-                pgbBegin(oProcRun.Count);
                 for (int i = 0; i < oProcRun.Count; i++)
                 {
                     string SourFile = oProcRun[i].SourceFile;
@@ -207,6 +207,10 @@ namespace AppDRO
             catch (Exception exCmd)
             {
                 throw (exCmd);
+            }
+            finally
+            {
+                pgbEnd();
             }
             return RetVal;
         }
