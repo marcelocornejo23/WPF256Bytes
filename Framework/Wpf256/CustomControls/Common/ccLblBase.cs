@@ -217,6 +217,13 @@ namespace Wpf256.CustomControls
             get { return (string)GetValue(RangeSelectorProperty); }
             set { SetValue(RangeSelectorProperty, value); }
         }
+        public static DependencyProperty cntParamProperty =
+            DependencyProperty.Register("cntParam", typeof(string), typeof(ccLblBase), new UIPropertyMetadata(""));
+        public string cntParam
+        {
+            get { return (string)base.GetValue(cntParamProperty); }
+            set { SetValue(cntParamProperty, value); }
+        }
         #endregion
 
         #region cntIsRequiredChanged

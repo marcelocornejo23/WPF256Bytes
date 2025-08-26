@@ -16,7 +16,7 @@ As
 		AgentGln=isnull(e.Gln,''),
 		AgentTypeName=isnull(e.ATypeName,''),
 		CarrierID=isnull(f.CarrierID,0),Boxes=isnull(f.Boxes,0),
-		CarrierName=isnull(g.name,'')
+		CarrierName=isnull(g.name,''),Note=isnull(b.Note,'')
 		From [pur].[DispatchNotes] a
 		Left Outer Join (Select docid,supplierid,remlet,rempto,remnum,row_number()
 		over (partition by supplierid,remlet,rempto,remnum Order by supplierid,remlet,rempto,remnum,credate,docid) as rn

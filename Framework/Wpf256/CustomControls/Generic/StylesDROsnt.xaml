@@ -130,6 +130,7 @@
 
     <Style x:Key="worAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC6Style}">
+        <Setter Property="cntParam" Value="40"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
@@ -150,7 +151,7 @@
         <Setter Property="Key3" Value="Domicilio:"/>
         <Setter Property="val3Path" Value="ValStr4"/>
         <Setter Property="lbl3Width" Value="70"/>
-        <Setter Property="val3Width" Value="500"/>
+        <Setter Property="val3Width" Value="280"/>
         <Setter Property="Key4" Value=""/>
         <Setter Property="val4Path" Value="ValStr5"/>
         <Setter Property="lbl4Width" Value="1"/>
@@ -182,6 +183,7 @@
 
     <Style x:Key="snvAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC8Style}">
+        <Setter Property="cntParam" Value="45"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Agente:"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
@@ -204,10 +206,10 @@
         <Setter Property="lbl4Width" Value="30"/>
         <Setter Property="val4Width" Value="25"/>
         <Setter Property="val4HorizontalAlignment" Value="Center"/>
-        <Setter Property="Key5" Value="Direccion:"/>
+        <Setter Property="Key5" Value="Direc:"/>
         <Setter Property="val5Path" Value="ValStr4"/>
         <Setter Property="lbl5Width" Value="55"/>
-        <Setter Property="val5Width" Value="500"/>
+        <Setter Property="val5Width" Value="295"/>
         <Setter Property="col0Header" Value="agente"/>
         <Setter Property="col1Header" Value="gln"/>
         <Setter Property="col2Header" Value="localidad"/>

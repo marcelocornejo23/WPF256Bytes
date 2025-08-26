@@ -162,6 +162,29 @@ namespace Edl256
         }
         #endregion
 
+        #region FormatString
+        public static string FormatString(string str, int length, bool fillRight=true)
+        {
+            if (length == 0)
+                return str;
+            else
+            {
+                if (str == null)
+                    str = string.Empty;
+
+                // Recorta si es más largo
+                if (str.Length > length)
+                    return str.Substring(0, length);
+
+                // Rellena si es más corto
+                if (fillRight)
+                    return str.PadRight(length, ' ');
+                else
+                    return str.PadLeft(length, ' ');
+            }
+        }
+        #endregion
+
         #region OnlyLettersAndNumbers
         public static string OnlyLettersAndNumbers(string Char)
         {

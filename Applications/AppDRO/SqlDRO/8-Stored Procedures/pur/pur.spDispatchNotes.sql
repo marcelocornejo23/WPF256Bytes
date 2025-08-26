@@ -33,7 +33,6 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [pur].[uspGetDocsDispatchNotes] 
 (
 	@Condition varchar(200),@UserLog varchar(20)
