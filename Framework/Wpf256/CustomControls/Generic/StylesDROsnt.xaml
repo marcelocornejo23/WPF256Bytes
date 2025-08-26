@@ -71,22 +71,22 @@
     <Style x:Key="sntAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
-        <Setter Property="Key" Value="Agente Sanitario:"/>
+        <Setter Property="Key" Value="Agente:"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
-        <Setter Property="lblWidth" Value="90"/>
-        <Setter Property="valWidth" Value="270"/>
+        <Setter Property="lblWidth" Value="80"/>
+        <Setter Property="valWidth" Value="280"/>
         <Setter Property="Key1" Value="Gln:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
-        <Setter Property="lbl1Width" Value="55"/>
-        <Setter Property="val1Width" Value="150"/>
+        <Setter Property="lbl1Width" Value="80"/>
+        <Setter Property="val1Width" Value="90"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr6"/>
         <Setter Property="lbl2Width" Value="1"/>
-        <Setter Property="val2Width" Value="165"/>
+        <Setter Property="val2Width" Value="182"/>
         <Setter Property="Key3" Value="Localidad:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
         <Setter Property="lbl3Width" Value="80"/>
-        <Setter Property="val3Width" Value="205"/>
+        <Setter Property="val3Width" Value="220"/>
         <Setter Property="Key4" Value="Pcia:"/>
         <Setter Property="val4Path" Value="ValStr3"/>
         <Setter Property="lbl4Width" Value="30"/>

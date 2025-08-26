@@ -95,20 +95,20 @@
                     </Grid.RowDefinitions>
                     <dro:ccCboPAgentSupp Grid.Row="1" x:Name="AgentID" 
                         valBinding="true" Key="Agente:" 
-                        cntIsRequired="true" cntMargin="-10,-5,0,0"
+                        cntIsRequired="true" cntMargin="-20,-5,0,0"
                         RaiseValueChanged="AgentID_RaiseValueChanged"
                         Style="{DynamicResource sntAgentStyle}"/>
                     <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
                         Key="Transporte:" lblWidth="70"
-                        valBinding="true" valWidth="270" 
-                        cntIsRequired="true" cntMargin="0,0,0,0"
+                        valBinding="true" valWidth="280" 
+                        cntIsRequired="true" cntMargin="-10,0,0,0"
                         cboMaxItemsCollection="200"
                         RaiseValueChanged="CarrierID_RaiseValueChanged"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <dro:ccCboStocks Grid.Row="3" x:Name="StockID" 
                         Key="Stock:" lblWidth="70"
-                        valBinding="true" valWidth="270" 
-                        cntIsRequired="true" cntMargin="0,0,0,0" 
+                        valBinding="true" valWidth="280" 
+                        cntIsRequired="true" cntMargin="-10,0,0,0" 
                         Style="{DynamicResource LbvComboBoxStyle}"/>                    
                 </Grid>
                 <Grid Grid.Column="1" HorizontalAlignment="Left" Width="14"/>

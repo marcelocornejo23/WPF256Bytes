@@ -181,14 +181,14 @@
                             cntIsRequired="true" cntMargin="10,0,0,0" 
                             Style="{DynamicResource sntAgentStyle}"/>
                         <erp:ccCboSuppPay Grid.Row="1" x:Name="SuppPayID" 
-                            Key="Cuenta Corriente:" lblWidth="90" 
+                            Key="Cta. Corriente:" lblWidth="80" 
                             valBinding="true" cntIsRequired="True" 
                             cntIsReadOnly="True"
-                            valWidth="270" cntMargin="0,0,0,0" 
+                            valWidth="280" cntMargin="10,0,0,0" 
                             Style="{DynamicResource LbvComboBoxStyle}"/>
                         <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
                             cntTabOrder="7" valBinding="True" lblWidth="80"
-                            valWidth="270" txtHeight="50" 
+                            valWidth="280" txtHeight="50" 
                             cntMargin="10,0,0,0"           
                             Style="{DynamicResource genNoteStyle}"/>
                     </Grid>
