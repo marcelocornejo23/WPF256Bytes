@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Runtime.Remoting;
 using System.Text;
@@ -532,7 +533,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return ProductID.ToString();
+                return ProductID.ToString() + "_" + ProdClipID.ToString();
             }
         }
         #endregion
@@ -663,7 +664,10 @@ namespace EdlDRO.Compras
         {
             if (item.UpdateCost & item.Active)
             {
-                item.BaseCost = item.ReplCost;
+                if (item.UpdBaseCost)
+                {
+                    item.BaseCost = item.ReplCost;
+                }
                 item.UCostCli = true;
                 item.Controlled = true;
                 item.CostCtrlUser = UserLog;
@@ -693,6 +697,31 @@ namespace EdlDRO.Compras
                 item.PUtiCost = item.PUtiCostPrev;
             }
             item.UpdReplCost = item.UCostCli;
+            item.ReplCostEdit = item.ReplCost;
+            foreach (dgPricesCostProduct itep in Products.Where(x=>x.ProductID==item.ProductID))
+            {
+                if (item.ProductID == itep.ProductID & item.ProdClipID != itep.ProdClipID)
+                {
+                    itep.Active = item.Active;
+                    itep.Enabled = item.Enabled;
+                    itep.UpdateCost = item.UpdateCost;
+                    itep.UpdLPrice = item.UpdLPrice;
+                    itep.UpdUPrice = item.UpdUPrice;
+                    itep.InPriceList = item.InPriceList;
+                    itep.PDisc1 = item.PDisc1;
+                    itep.PDisc2 = item.PDisc2;
+                    itep.PDisc3 = item.PDisc3;
+                    itep.BaseCost = item.BaseCost;
+                    itep.UCostCli = item.UCostCli;
+                    itep.CostCtrlUser = item.CostCtrlUser;
+                    itep.CostCtrlDate = item.CostCtrlDate;
+                    itep.LPriceDate = item.LPriceDate;
+                    itep.LPrice = item.LPrice;
+                    itep.ReplCostEdit = item.ReplCostEdit;
+                    itep.ReplCostDate = item.ReplCostDate;
+                    itep.PAdjPrec = item.PAdjPrec;
+                }
+            }
         }
         #endregion
     }

@@ -57,11 +57,11 @@ As
 		Left Outer Join [sal].[Customers] c On a.CustPayID=c.CustomerID 
 		Left Outer Join [acc].[Iva] d On a.IvaID=d.IvaID
 		Left Outer Join [dbo].[Parameters] e On e.ParameterID=1
-		Left Outer Join [sal].[PricesList] f On a.PListID=f.PListID
 		Left Outer Join [acc].[ParIngBrutos] w On b.ProvinceID=w.ProvinceID
 		Left Outer Join [acc].[Accounts] x On w.AccVtaID=x.AccountID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
 		Left Outer Join [sal].[vFacTypesEnt] z On y.EntityID=z.EntityID 
 			and y.FacTypeID=z.FacTypeID and y.FacItemID=z.FacItemID
+		Left Outer Join [sal].[PricesList] f On isnull(z.PListID,0)=f.PListID
 GO
 

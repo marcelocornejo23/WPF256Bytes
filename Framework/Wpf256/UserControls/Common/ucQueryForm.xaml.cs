@@ -68,13 +68,19 @@ namespace Wpf256
                 dtg.Width = dtg.Width + 7 + 5; // columna index
                 this.Width = dtg.Width;
             }
-            var txt = (TextBlock)this.FindName("txtQuery");
+            var txt = (TextBlock)this.FindName("txtQueryQty");
+            double QtyWidth = 120;
             if (txt != null)
             {
-                txt.Width = this.Width;
+                txt.Width = QtyWidth;
+                txt.Text = "REGISTROS: " + oColData.Count.ToString().Trim();
+            }
+            txt = (TextBlock)this.FindName("txtQueryTex");
+            if (txt != null)
+            {
+                txt.Width = this.Width-QtyWidth;
                 txt.Text = "" +"Ingrese el Número de Renglón o DOBLE CLICK en la Fila que Desea Seleccionar" + Environment.NewLine + "ESC para Cancelar";
             }
-
         }
         #endregion
 
@@ -232,9 +238,12 @@ namespace Wpf256
                 var strKey = new KeyConverter().ConvertToString(e.Key).Replace("NumPad","");
                 Index = Index + strKey;
             }
-            if (e.Key == Key.Enter & Index.Length>0)
+            if (e.Key == Key.Enter)
             {
-                dtgQuery.SelectedIndex = Convert.ToInt32(Index) - 1;
+                if (Index.Length > 0)
+                {
+                    dtgQuery.SelectedIndex = Convert.ToInt32(Index) - 1;
+                }
             }
             if (e.Key == Key.Enter || e.Key == Key.Escape)
             {

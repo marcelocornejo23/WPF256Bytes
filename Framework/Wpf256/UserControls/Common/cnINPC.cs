@@ -626,7 +626,8 @@ namespace Wpf256
                             {
                                 MsgEGrid = MsgEGrid + ctrl.cntDescription + Environment.NewLine;
                             }
-                            MsgEGrid = MsgEGrid + BaseHelper.ToTitleCase(ValidError) + Environment.NewLine;
+                            //MsgEGrid = MsgEGrid + BaseHelper.ToTitleCase(ValidError) + Environment.NewLine;
+                            MsgEGrid = MsgEGrid + ValidError + Environment.NewLine;
                         }
                     }
                 }

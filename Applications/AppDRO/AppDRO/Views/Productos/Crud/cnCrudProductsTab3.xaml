@@ -13,6 +13,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <Grid Grid.Row="0">
@@ -549,11 +551,16 @@
 
             </Grid>
         </Grid>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="InfNote" 
+        <cc:ccLblTextBox Grid.Row="1" x:Name="CostCtrlNote" 
+            Key="Obs. Control Costo:"
+            cntTabOrder="18" valWidth="720"
+            valBinding="true" txtHeight="20"
+            Style="{DynamicResource genNoteStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="2" x:Name="InfNote" 
             cntTabOrder="18" valWidth="720"
             valBinding="true" txtHeight="20"
             Style="{DynamicResource genNoteStyle}"/>
-        <cc:ccDataGrid x:Name="dtgProductPClip" Grid.Row="2" Width="815" Height="60" 
+        <cc:ccDataGrid x:Name="dtgProductPClip" Grid.Row="3" Width="815" Height="60" 
             IsReadOnly="True" CanUserAddRows="False"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>

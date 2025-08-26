@@ -23,7 +23,7 @@
     <DataTemplate x:Key="RowHeaderTemplateEditBegin">
         <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
             <TextBlock Width="13"
-                ToolTip="Editando Registro">
+                ToolTip="Editando Registro, Utilice el Boton Derecho del Mouse para observar errores de validacion cuando el renglón este remarcado en rojo">
                 <Path Margin="2,2,0,2"
 				    HorizontalAlignment="Center"
 				    VerticalAlignment="Center"

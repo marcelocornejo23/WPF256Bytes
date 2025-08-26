@@ -299,7 +299,7 @@ namespace AppDRO
                     else
                         SortedList0 = oCol0.OrderBy(x => x.ParentName).ThenBy(x => x.EntityName).ToList();
                     AppERP.Reports.Estadisticas.dsRepPeriod.SummaryDataTable dt0 = new AppERP.Reports.Estadisticas.dsRepPeriod.SummaryDataTable();
-                    foreach (EdlERP.Estadisticas.rpSttSum item in SortedList0.Where(x => x.TOT != 0))
+                    foreach (EdlERP.Estadisticas.rpSttSum item in SortedList0)
                     {
                         dt0.AddSummaryRow(item.ParentID, item.ParentName, item.EntityID,
                             item.EntityID != "" ? item.EntityID + " " + item.EntityName : item.EntityName,
@@ -813,7 +813,7 @@ namespace AppDRO
                     else
                         SortedList1 = oCol1.OrderBy(x => x.PeriodOrd).ThenBy(x => x.ParentName).ThenBy(x => x.EntityName).ToList();
                     AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt1 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
-                    foreach (EdlERP.Estadisticas.rpSttMen item in SortedList1.Where(x => x.TOT != 0))
+                    foreach (EdlERP.Estadisticas.rpSttMen item in SortedList1)
                     {
                         dt1.AdddtMonthlyRow(item.PeriodOrd + item.ParentName, item.ParentName,
                             item.EntityID != "" ? item.EntityID + " " + item.EntityName : item.EntityName,
@@ -1204,7 +1204,7 @@ namespace AppDRO
                     else
                         SortedList2 = oCol2.OrderBy(x => x.PeriodOrd).ThenBy(x => x.ParentName).ThenBy(x => x.EntityName).ToList();
                     AppERP.Reports.Estadisticas.dsRepPeriod.dtWeekDataTable dt2 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtWeekDataTable();
-                    foreach (EdlERP.Estadisticas.rpSttWek item in SortedList2.Where(x => x.TOT != 0))
+                    foreach (EdlERP.Estadisticas.rpSttWek item in SortedList2)
                     {
                         dt2.AdddtWeekRow(item.PeriodOrd + item.ParentName, item.ParentName,
                             item.EntityID != "" ? item.EntityID + " " + item.EntityName : item.EntityName,
@@ -1635,7 +1635,7 @@ namespace AppDRO
                     else
                         SortedList3 = oCol3.OrderBy(x => x.PeriodOrd).ThenBy(x => x.ParentName).ThenBy(x => x.EntityName).ToList();
                     AppERP.Reports.Estadisticas.dsRepPeriod.dtWeedDataTable dt3 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtWeedDataTable();
-                    foreach (EdlERP.Estadisticas.rpSttWed item in SortedList3.Where(x => x.TOT != 0))
+                    foreach (EdlERP.Estadisticas.rpSttWed item in SortedList3)
                     {
                         dt3.AdddtWeedRow(item.PeriodOrd + item.ParentName, item.ParentName,
                             item.EntityID != "" ? item.EntityID + " " + item.EntityName : item.EntityName,
@@ -2570,7 +2570,7 @@ namespace AppDRO
                     else
                         SortedList4 = oCol4.OrderBy(x => x.PeriodOrd).ThenBy(x => x.ParentName).ThenBy(x => x.EntityName).ToList();
                     AppERP.Reports.Estadisticas.dsRepPeriod.dtDaysDataTable dt4 = new AppERP.Reports.Estadisticas.dsRepPeriod.dtDaysDataTable();
-                    foreach (EdlERP.Estadisticas.rpSttDay item in SortedList4.Where(x => x.TOT != 0))
+                    foreach (EdlERP.Estadisticas.rpSttDay item in SortedList4)
                     {
                         dt4.AdddtDaysRow(item.PeriodOrd + item.ParentName, item.ParentName,
                             item.EntityID != "" ? item.EntityID + " " + item.EntityName : item.EntityName,

@@ -16,7 +16,7 @@
         <Setter Property="FontSize" Value="11"/>
         <Style.Triggers>
             <Trigger Property="Validation.HasError" Value="true">
-                <Setter Property="BorderThickness" Value="0,1,0,1"/>
+                <Setter Property="BorderThickness" Value="0,2,0,2"/>
                 <Setter Property="BorderBrush" Value="Red"/>
                 <Setter Property="ToolTip"
                   Value="{Binding RelativeSource={RelativeSource Self},

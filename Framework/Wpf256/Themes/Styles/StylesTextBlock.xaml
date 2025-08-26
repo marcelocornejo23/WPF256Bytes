@@ -44,13 +44,24 @@
         <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
     </Style>
 
-    <Style x:Key="TextBlockQueryStyle" TargetType="{x:Type TextBlock}">
+    <Style x:Key="TextBlockQueryTexStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="TextAlignment" Value="Center"/>
         <Setter Property="Height" Value="20"/>
         <Setter Property="FontWeight" Value="Normal"/>
         <Setter Property="FontSize" Value="7"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource DefaultForegroundBrush}"/>
+    </Style>
+    <Style x:Key="TextBlockQueryQtyStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="10"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
         <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
         <Setter Property="Foreground" Value="{DynamicResource DefaultForegroundBrush}"/>

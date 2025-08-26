@@ -152,7 +152,8 @@
                 CanUserResizeColumns="True" CanUserSortColumns="True"
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="5"
                 MouseDoubleClick="dtgParent_MouseDoubleClick"
-                MouseRightButtonUp="dtgParent_MouseRightButtonUp"                            
+                MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
+                DataGridCellValid="dtgParent_DataGridCellValue"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"

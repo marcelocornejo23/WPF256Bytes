@@ -245,11 +245,13 @@ namespace Wpf256
         public string ValidRequired()
         {
             string MsgEmpty = "";
+            string MsgEGrid = "";
             DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
             if (dpParent != null)
             {
                 foreach (Wpf256.CustomControls.ceDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(dpParent))
                 {
+                    string ValidError = "";
                     string ctrlname = ctrl.Name;
                     if (!ctrl.IsReadOnly & ctrl.cntIsRequired & ctrl.cntMsgRequired != "")
                     {
@@ -267,7 +269,50 @@ namespace Wpf256
                         {
                             MsgEmpty = MsgEmpty + ctrl.cntMsgRequired + ", ";
                         }
+                        else
+                        {
+                            for (int i = 0; i < obj.Count; i++)
+                            {
+                                if (!String.IsNullOrEmpty(obj[i].Error))
+                                {
+                                    ValidError = obj[i].Error;
+                                    break;
+                                }
+                            }
+                            if (String.IsNullOrEmpty(ValidError))
+                            {
+                                for (int i = 0; i < ctrl.Items.Count; i++)
+                                {
+                                    DataGridRow row = DataGridHelper.GetRow(ctrl, i);
+                                    if (row == null)
+                                    {
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        if (row != null && Validation.GetHasError(row))
+                                        {
+                                            ValidError = ctrl.UniqueErrorMsg;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (!String.IsNullOrEmpty(ValidError))
+                            {
+                                if (MsgEGrid != "") MsgEGrid = MsgEGrid + Environment.NewLine;
+                                if (!String.IsNullOrEmpty(ctrl.cntDescription))
+                                {
+                                    MsgEGrid = MsgEGrid + ctrl.cntDescription + Environment.NewLine;
+                                }
+                                MsgEGrid = MsgEGrid + ValidError + Environment.NewLine;
+                            }
+                        }
                     }
+                }
+                if (MsgEGrid != "")
+                {
+                    MsgEmpty = MsgEGrid + Environment.NewLine;
                 }
                 foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(dpParent))
                 {

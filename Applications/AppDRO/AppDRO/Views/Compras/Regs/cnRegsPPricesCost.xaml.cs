@@ -165,6 +165,21 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgParent_DataGridCellValue
+        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            if (dtgParent.SelectedItem != null)
+            {
+                EdlDRO.Compras.dgPricesCostProduct item = (EdlDRO.Compras.dgPricesCostProduct)dtgParent.SelectedItem;
+                if (!item.Active)
+                {
+                    item.UpdateCost = false;
+                }
+                objReg.UpdateCost(item, App._UserLog);
+            }
+        }
+        #endregion
+
         #region dtgParent_MouseClick
         private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {

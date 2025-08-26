@@ -163,8 +163,9 @@ namespace Wpf256.CustomControls
         public dgUniqueRowValidationRule(string ErrorMsg = null)
         {
             ValidationStep = ValidationStep.CommittedValue;
-            ErrMsg = "ESTA FILA CONTIENE VALORES DUPLICADOS" +
-                (string.IsNullOrEmpty(ErrorMsg) ? "" : Environment.NewLine + ErrorMsg);
+            ErrMsg = "ESTA FILA CONTIENE VALORES DUPLICADOS";
+            if (!string.IsNullOrEmpty(ErrorMsg) && ErrorMsg != "EXISTEN RENGLONES QUE CONTIENE VALORES DUPLICADOS")
+                ErrMsg += Environment.NewLine + ErrorMsg;
         }
 
         public List<Edl256.dgRow> Collection;

@@ -908,6 +908,8 @@ namespace Wpf256.CustomControls
             RowDetailsVisibilityMode = DataGridRowDetailsVisibilityMode.Collapsed;
             IsCanUserDeleteRows = CanUserDeleteRows;
             RowValue = new string[Columns.Count];
+            if (String.IsNullOrEmpty(UniqueErrorMsg))
+                UniqueErrorMsg = "EXISTEN RENGLONES QUE CONTIENE VALORES DUPLICADOS";
             SetValidationRules();
         }
         #endregion
