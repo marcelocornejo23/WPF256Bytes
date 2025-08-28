@@ -100,7 +100,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                     </Grid>
@@ -153,7 +154,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0"
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -163,7 +165,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                     </Grid>
@@ -218,7 +220,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0"
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -228,7 +231,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl3" Margin="2,0,0,0"
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -238,7 +242,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                     </Grid>
@@ -296,7 +301,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0" 
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -306,7 +312,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                         <StackPanel Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -318,7 +324,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl4" Margin="2,0,0,0" 
                                 Text="{Binding Key4, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -328,7 +335,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val4" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val4, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>                        
                     </Grid>
@@ -388,7 +395,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0"
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -398,7 +406,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl3" Margin="2,0,0,0"
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -408,7 +417,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                         <StackPanel Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -420,7 +430,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val4" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val4, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>                        
                     </Grid>
@@ -481,7 +492,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0"
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -491,7 +503,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>
                         </StackPanel>
                         <StackPanel Grid.Row="2" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -503,7 +515,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl4" Margin="2,0,0,0"
                                 Text="{Binding Key4, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -513,7 +526,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val4" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val4, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>
                         </StackPanel>
                         <StackPanel Grid.Row="3" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -525,7 +538,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val5" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val5, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl6" Margin="2,0,0,0"
                                 Text="{Binding Key6, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -535,7 +549,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val6" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val6, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>
                         </StackPanel>
                     </Grid>
@@ -598,7 +612,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0" 
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -608,7 +623,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl3" Margin="2,0,0,0" 
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -618,7 +634,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>                        
                     </Grid>
@@ -677,7 +694,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0"
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -687,7 +705,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                         <StackPanel Grid.Row="2" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -699,7 +717,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl4" Margin="2,0,0,0"
                                 Text="{Binding Key4, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -709,7 +728,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val4" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val4, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                         <StackPanel Grid.Row="3" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -721,7 +740,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val5" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val5, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>                        
                     </Grid>
@@ -812,7 +832,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0"
                                 Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -822,7 +843,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl3" Margin="2,0,0,0"
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -832,7 +854,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>                        
                     </Grid>
@@ -883,7 +906,8 @@
                             HorizontalAlignment="Left" VerticalAlignment="Top">
                             <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                 Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                TextTrimming="CharacterEllipsis"/>
                         </Border>                        
                     </StackPanel>
                     <ControlTemplate.Triggers>
@@ -929,7 +953,8 @@
                             HorizontalAlignment="Left" VerticalAlignment="Top">
                             <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}" 
                                 Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                TextTrimming="CharacterEllipsis"/>
                         </Border>
                         <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0" 
                             Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -939,7 +964,8 @@
                             HorizontalAlignment="Left" VerticalAlignment="Top">
                             <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}" 
                                 Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                TextTrimming="CharacterEllipsis"/>
                         </Border>                        
                     </StackPanel>
                     <ControlTemplate.Triggers>
@@ -987,7 +1013,8 @@
                             HorizontalAlignment="Left" VerticalAlignment="Top">
                             <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                 Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                TextTrimming="CharacterEllipsis"/>
                         </Border>
                         <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0" 
                             Text="{Binding Key2, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -997,7 +1024,8 @@
                             HorizontalAlignment="Left" VerticalAlignment="Top">
                             <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"
                                 Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                TextTrimming="CharacterEllipsis"/>
                         </Border>
                         <cc:bcTextBlock x:Name="lbl3" Margin="2,0,0,0" 
                             Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -1007,7 +1035,8 @@
                             HorizontalAlignment="Left" VerticalAlignment="Top">
                             <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}" 
                                 Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                HorizontalAlignment="Left" VerticalAlignment="Top"
+                                TextTrimming="CharacterEllipsis"/>
                         </Border>                        
                     </StackPanel>
                     <ControlTemplate.Triggers>
@@ -1064,7 +1093,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                         <StackPanel Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -1076,7 +1106,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl3" Margin="2,0,0,0"
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
@@ -1086,7 +1117,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    VerticalAlignment="Top"/>
+                                    VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>                        
                     </Grid>
@@ -1144,7 +1175,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
                         <StackPanel Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
@@ -1156,7 +1188,8 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>                        
                     </Grid>

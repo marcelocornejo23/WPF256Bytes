@@ -130,7 +130,6 @@
 
     <Style x:Key="worAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC6Style}">
-        <Setter Property="cntParam" Value="40"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
@@ -183,7 +182,6 @@
 
     <Style x:Key="snvAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC8Style}">
-        <Setter Property="cntParam" Value="45"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Agente:"/>
         <Setter Property="cboIsPreLoaded" Value="True"/>
@@ -227,7 +225,7 @@
         <Setter Property="value4Path" Value="agenttypename"/>
         <Setter Property="value5Path" Value="agentaddress"/>        
     </Style>
-    
+
     <Style x:Key="genAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
@@ -245,10 +243,10 @@
         <Setter Property="Key2" Value="Localidad:"/>
         <Setter Property="val2Path" Value="ValStr3"/>
         <Setter Property="lbl2Width" Value="60"/>
-        <Setter Property="val2Width" Value="230"/>
-        <Setter Property="Key3" Value="P:"/>
+        <Setter Property="val2Width" Value="180"/>
+        <Setter Property="Key3" Value="Pcia:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
-        <Setter Property="lbl3Width" Value="15"/>
+        <Setter Property="lbl3Width" Value="25"/>
         <Setter Property="val3Width" Value="25"/>
         <Setter Property="val3HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="codigo"/>

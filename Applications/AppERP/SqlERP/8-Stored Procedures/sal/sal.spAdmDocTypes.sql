@@ -17,7 +17,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[sal].[vAdmDocTypes]'
-		Set @Columns='admdocid,admdocname,custtypeid,custypename,isrequired'
+		Set @Columns='admdocid,admdocname,custtypeid,custtypename,isrequired'
 		Set @Sql='Select '+@Columns+' From '+@Source
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

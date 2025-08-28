@@ -55,7 +55,8 @@
                 <my:ccCboSuppliers Grid.Row="0" x:Name="SupplierID" 
                     Key="Proveedor:" cntTabOrder="1" 
                     valBinding="true" cntIsRequired="true"
-                    valWidth="330" lbl1Width="73" cntMargin="-30,0,0,0"
+                    valWidth="330" cntMargin="-30,0,0,0"
+                    val2Width="175"
                     Style="{DynamicResource genSupplierStyle}"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -75,22 +76,22 @@
                 <my:ccCboStates Grid.Row="0" x:Name="StateSearch" 
                     cntTabOrder="4" valBinding="true" 
                     Key="Estado:" lblWidth="50" valWidth="90"        
-                    cntMargin="355,0,0,0"  
+                    cntMargin="315,0,0,0"  
                     cntDocTyp="AC" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
                     Content="BUSCAR" ToolTip="Buscar"         
-                    Width="90" Margin="520,0,0,0" 
+                    Width="90" Margin="490,0,0,0" 
                     Click="btnBegin_Click" VerticalAlignment="Top"           
                     Style="{DynamicResource ButtonStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
                     cntTabOrder="7" valBinding="True" lblWidth="75"
-                    valWidth="405" txtHeight="40" cntMargin="15,0,0,0"           
+                    valWidth="365" txtHeight="40" cntMargin="15,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
                 <my:ccCboStates Grid.Row="1" x:Name="State" 
                     cntTabOrder="6" valBinding="true" 
                     Key="Aplicar Estado:" lblTextAlignment="Right"  
-                    cntMargin="520,0,0,0" valWidth="90"       
+                    cntMargin="490,0,0,0" valWidth="90"       
                     cntDocTyp="AC"
                     Style="{DynamicResource LbhComboBoxStyle}"/>
             </Grid>

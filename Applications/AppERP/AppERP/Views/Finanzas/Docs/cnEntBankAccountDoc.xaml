@@ -20,6 +20,7 @@
             valBinding="true" cntIsRequired="true"
             valWidth="380" cntMargin="0,0,10,0" 
             Style="{DynamicResource finCboBankAccountStyle}"/>
+        <Label/>
     </Grid>
 </UserControl>
 

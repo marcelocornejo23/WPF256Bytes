@@ -143,7 +143,7 @@
         <Setter Property="Key2" Value="Localidad:"/>
         <Setter Property="val2Path" Value="ValStr3"/>
         <Setter Property="lbl2Width" Value="55"/>
-        <Setter Property="val2Width" Value="220"/>
+        <Setter Property="val2Width" Value="225"/>
         <Setter Property="Key3" Value="Pcia:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
         <Setter Property="lbl3Width" Value="25"/>

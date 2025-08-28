@@ -34,7 +34,8 @@
                 <my:ccCboRegSuppliers Grid.Row="0" x:Name="SupplierID" 
                     Key="Proveedor:" cntTabOrder="1" 
                     valBinding="true" cntIsRequired="true"
-                    valWidth="330" lbl1Width="73" cntMargin="-30,0,0,0"
+                    valWidth="330" cntMargin="-30,0,0,0"
+                    val2Width="175"
                     Style="{DynamicResource genCustomerStyle}"/>
             </Grid>
             <Grid Grid.Column="1">
@@ -43,10 +44,10 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DaysDue" 
-                        cntTabOrder="4" Key="Factura Vto. (Dias):" cntMargin="0,0,0,0"   
-                        valBinding="True" valWidth="30" txtMaxLength="3"
-                        txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    cntTabOrder="4" Key="Factura Vto. (Dias):" cntMargin="0,0,0,0"   
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
@@ -56,7 +57,7 @@
                 <cc:ccLblTextBox Grid.Row="0" x:Name="Note" 
                     valBinding="True" 
                     lblWidth="25" Key="Obs:"
-                    valWidth="365" txtHeight="40" 
+                    valWidth="335" txtHeight="40" 
                     cntMargin="0,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
