@@ -59,7 +59,7 @@
         <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="Key" Value="Localidad:"/>
         <Setter Property="lblWidth" Value="100"/>
-        <Setter Property="valWidth" Value="245"/>
+        <Setter Property="valWidth" Value="175"/>
         <Setter Property="Key1" Value="Pcia:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
         <Setter Property="lbl1Width" Value="25"/>
@@ -135,7 +135,7 @@
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="valWidth" Value="50"/>
+        <Setter Property="valWidth" Value="318"/>
         <Setter Property="Key1" Value="Código:"/>
         <Setter Property="val1Path" Value="ValStr0"/>
         <Setter Property="lbl1Width" Value="70"/>
