@@ -99,7 +99,7 @@
                         </Grid.RowDefinitions>
                         <dro:ccCboPAgentSupp Grid.Row="0" x:Name="AgentID" 
                             cntTabOrder="4"  valBinding="true" 
-                            cntIsRequired="true" cntMargin="10,0,0,0" 
+                            cntIsRequired="true" cntMargin="20,0,0,0" 
                             Style="{DynamicResource sntAgentStyle}"/>
                         <erp:ccCboSuppPay Grid.Row="1" x:Name="SuppPayID" 
                             Key="Cta. Corriente:" lblWidth="80" 

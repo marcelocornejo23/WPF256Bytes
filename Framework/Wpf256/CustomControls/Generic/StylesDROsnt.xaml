@@ -81,15 +81,15 @@
         <Setter Property="val1Width" Value="90"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr6"/>
-        <Setter Property="lbl2Width" Value="1"/>
-        <Setter Property="val2Width" Value="182"/>
+        <Setter Property="lbl2Width" Value="0"/>
+        <Setter Property="val2Width" Value="185"/>
         <Setter Property="Key3" Value="Localidad:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
         <Setter Property="lbl3Width" Value="80"/>
-        <Setter Property="val3Width" Value="220"/>
+        <Setter Property="val3Width" Value="225"/>
         <Setter Property="Key4" Value="Pcia:"/>
         <Setter Property="val4Path" Value="ValStr3"/>
-        <Setter Property="lbl4Width" Value="30"/>
+        <Setter Property="lbl4Width" Value="25"/>
         <Setter Property="val4Width" Value="25"/>
         <Setter Property="val4HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="agente"/>
@@ -142,27 +142,27 @@
         <Setter Property="valWidth" Value="270"/>
         <Setter Property="Key1" Value="Gln:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
-        <Setter Property="lbl1Width" Value="55"/>
-        <Setter Property="val1Width" Value="120"/>
+        <Setter Property="lbl1Width" Value="70"/>
+        <Setter Property="val1Width" Value="90"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr6"/>
-        <Setter Property="lbl2Width" Value="1"/>
-        <Setter Property="val2Width" Value="167"/>
+        <Setter Property="lbl2Width" Value="0"/>
+        <Setter Property="val2Width" Value="175"/>
         <Setter Property="Key3" Value="Domicilio:"/>
         <Setter Property="val3Path" Value="ValStr4"/>
         <Setter Property="lbl3Width" Value="70"/>
-        <Setter Property="val3Width" Value="280"/>
+        <Setter Property="val3Width" Value="215"/>
         <Setter Property="Key4" Value=""/>
         <Setter Property="val4Path" Value="ValStr5"/>
-        <Setter Property="lbl4Width" Value="1"/>
-        <Setter Property="val4Width" Value="55"/>
+        <Setter Property="lbl4Width" Value="0"/>
+        <Setter Property="val4Width" Value="50"/>
         <Setter Property="Key5" Value="Localidad:"/>
         <Setter Property="val5Path" Value="ValStr2"/>
         <Setter Property="lbl5Width" Value="70"/>
-        <Setter Property="val5Width" Value="205"/>
+        <Setter Property="val5Width" Value="215"/>
         <Setter Property="Key6" Value="Pcia:"/>
         <Setter Property="val6Path" Value="ValStr3"/>
-        <Setter Property="lbl6Width" Value="30"/>
+        <Setter Property="lbl6Width" Value="25"/>
         <Setter Property="val6Width" Value="25"/>
         <Setter Property="val6HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="agente"/>
@@ -195,21 +195,21 @@
         <Setter Property="val1Width" Value="120"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr6"/>
-        <Setter Property="lbl2Width" Value="1"/>
-        <Setter Property="val2Width" Value="170"/>
+        <Setter Property="lbl2Width" Value="0"/>
+        <Setter Property="val2Width" Value="169"/>
         <Setter Property="Key3" Value="Localidad:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
         <Setter Property="lbl3Width" Value="55"/>
-        <Setter Property="val3Width" Value="230"/>
+        <Setter Property="val3Width" Value="240"/>
         <Setter Property="Key4" Value="Pcia:"/>
         <Setter Property="val4Path" Value="ValStr3"/>
-        <Setter Property="lbl4Width" Value="30"/>
+        <Setter Property="lbl4Width" Value="25"/>
         <Setter Property="val4Width" Value="25"/>
         <Setter Property="val4HorizontalAlignment" Value="Center"/>
         <Setter Property="Key5" Value="Direc:"/>
         <Setter Property="val5Path" Value="ValStr4"/>
         <Setter Property="lbl5Width" Value="55"/>
-        <Setter Property="val5Width" Value="295"/>
+        <Setter Property="val5Width" Value="293"/>
         <Setter Property="col0Header" Value="agente"/>
         <Setter Property="col1Header" Value="gln"/>
         <Setter Property="col2Header" Value="localidad"/>
@@ -234,28 +234,23 @@
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
-
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
         <Setter Property="valWidth" Value="318"/>
-
         <Setter Property="Key1" Value="Código:"/>
         <Setter Property="val1Path" Value="ValStr0"/>
-        <Setter Property="lbl1Width" Value="73"/>
+        <Setter Property="lbl1Width" Value="70"/>
         <Setter Property="val1Width" Value="40"/>
-
         <Setter Property="Key2" Value="Localidad:"/>
         <Setter Property="val2Path" Value="ValStr3"/>
         <Setter Property="lbl2Width" Value="60"/>
         <Setter Property="val2Width" Value="230"/>
-
         <Setter Property="Key3" Value="P:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
         <Setter Property="lbl3Width" Value="15"/>
         <Setter Property="val3Width" Value="25"/>
         <Setter Property="val3HorizontalAlignment" Value="Center"/>
-
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="nombre"/>
         <Setter Property="col2Header" Value="pcia"/>
@@ -298,7 +293,6 @@
         <Setter Property="value3Path" Value="Provincia"/>
         <Setter Property="ValQuery" Value="01XX"/>
     </Style>
-
 
     <Style x:Key="sntTransNum" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
