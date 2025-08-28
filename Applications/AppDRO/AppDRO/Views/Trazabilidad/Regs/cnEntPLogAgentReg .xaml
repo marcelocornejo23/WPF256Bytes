@@ -18,7 +18,8 @@
         <local:ccCboRegPAgents Grid.Row="1" x:Name="AgentID" 
             cntTabOrder="1"
             valBinding="true" 
-            valWidth="330" cntMargin="0,0,10,0" 
+            valWidth="330" Margin="0,0,10,0" 
             Style="{DynamicResource genAgentStyle}"/>
+        <Label/>
     </Grid>
 </UserControl>

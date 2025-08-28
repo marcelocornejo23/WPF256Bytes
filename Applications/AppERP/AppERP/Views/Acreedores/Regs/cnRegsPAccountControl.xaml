@@ -34,7 +34,7 @@
                 <my:ccCboRegSuppliers Grid.Row="0" x:Name="SupplierID" 
                     Key="Proveedor:" cntTabOrder="1" 
                     valBinding="true" cntIsRequired="true"
-                    valWidth="330" cntMargin="-30,0,0,0"
+                    valWidth="330" Margin="-30,0,0,0"
                     val2Width="175"
                     Style="{DynamicResource genCustomerStyle}"/>
             </Grid>

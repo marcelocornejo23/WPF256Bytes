@@ -55,7 +55,7 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty txtBackgroundProperty =
              DependencyProperty.Register("txtBackground", typeof(Brush), typeof(ccLblTextBlock),
-             new UIPropertyMetadata(Brushes.Transparent));
+             new UIPropertyMetadata(new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FFF5F5F5"))));
         public Brush txtBackground
         {
             get { return (Brush)GetValue(txtBackgroundProperty); }
@@ -91,6 +91,7 @@ namespace Wpf256.CustomControls
                     val.OriginalFont = val.FontSize;
                     //// soluciona el error que sucede cuando la longitud
                     val.TextWrapping = TextWrapping.Wrap;
+                    val.TextTrimming = TextTrimming.CharacterEllipsis;
                     //// del texto es mayor que width
                     val.TextAlignment = txtTextAlignment;
                     val.FontWeight = txtFontWeight;

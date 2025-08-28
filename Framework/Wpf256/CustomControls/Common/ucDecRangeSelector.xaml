@@ -14,7 +14,8 @@
             </Grid.RowDefinitions>
             <Grid Grid.Row="0" Background="Black">
                 <cc:ccLblTextBlock Grid.Row="0" x:Name="FieldName"
-                    lblWidth="0" txtForeground="White"
+                    lblWidth="0" 
+                    txtForeground="White"
                     valBinding="True" valWidth="270"
                     valFontSize="9" txtTextAlignment="Center"
                     txtHeight="15" txtFontWeight="Bold"

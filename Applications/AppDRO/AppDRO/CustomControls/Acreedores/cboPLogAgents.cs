@@ -35,7 +35,7 @@ namespace AppDRO
                         ValStr1 = y.AgentGln.ToString(),
                         ValStr2 = y.AgentCityName.ToString(),
                         ValStr3 = y.AgentProvCode.ToString(),
-                        ValStr4 = Edl256.Helper.FormatString(y.AgentAddress, Edl256.Helper.ConvertToInt32(cntParam)),
+                        ValStr4 = y.AgentAddress.ToString(),
                         ValStr5 = y.AgentPostalCode.ToString(),
                         ValStr6 = y.AgentTypeName.ToString(),
                     }).ToList());
@@ -79,7 +79,7 @@ namespace AppDRO
                                 ValStr1 = oEntity.AgentGln.ToString(),
                                 ValStr2 = oEntity.AgentCityName.ToString(),
                                 ValStr3 = oEntity.AgentProvCode.ToString(),
-                                ValStr4 = Edl256.Helper.FormatString(oEntity.AgentAddress, Edl256.Helper.ConvertToInt32(cntParam)),
+                                ValStr4 = oEntity.AgentAddress.ToString(),
                                 ValStr5 = oEntity.AgentPostalCode.ToString(),
                                 ValStr6 = oEntity.AgentTypeName.ToString(),
                             });
@@ -198,7 +198,7 @@ namespace AppDRO
                             ValStr1 = oEntity.AgentGln.ToString(),
                             ValStr2 = oEntity.AgentCityName.ToString(),
                             ValStr3 = oEntity.AgentProvCode.ToString(),
-                            ValStr4 = Edl256.Helper.FormatString(oEntity.AgentAddress, Edl256.Helper.ConvertToInt32(cntParam)),
+                            ValStr4 = oEntity.AgentAddress.ToString(),
                             ValStr5 = oEntity.AgentPostalCode.ToString(),
                             ValStr6 = oEntity.AgentTypeName.ToString()
                         });
@@ -321,7 +321,7 @@ namespace AppDRO
                                 ValStr2 = oEntity.AgentProvCode.ToString(),
                                 ValStr3 = oEntity.AgentCityName.ToString(),
                                 ValStr4 = oEntity.AgentGln.ToString(),
-                                ValStr5 = Edl256.Helper.FormatString(oEntity.AgentAddress, Edl256.Helper.ConvertToInt32(cntParam)),
+                                ValStr5 = oEntity.AgentAddress.ToString(),
                                 ValStr6 = oEntity.AgentPostalCode.ToString(),
                                 ValStr7 = oEntity.AgentTypeName.ToString(),
                             });

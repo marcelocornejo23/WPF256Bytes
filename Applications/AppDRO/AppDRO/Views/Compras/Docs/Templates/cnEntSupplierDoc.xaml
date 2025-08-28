@@ -17,9 +17,10 @@
         </Grid.RowDefinitions>
         <dro:ccCboDocSuppliers Grid.Row="1" x:Name="SupplierID" 
             cntTabOrder="1" 
-            valBinding="true" cntIsRequired="true"
-            valWidth="380" cntMargin="0,0,10,0" 
+            valBinding="true" cntIsRequired="true" cntIsGridQuery="true" 
+            valWidth="380" Margin="0,0,10,0"
             Style="{DynamicResource genSupplierStyle}"/>
+        <Label/>        
     </Grid>
 </UserControl>
 

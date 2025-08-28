@@ -34,7 +34,7 @@
                 <erp:ccCboRegCustomers Grid.Row="0" x:Name="CustomerID" 
                     Key="Cliente:" cntTabOrder="1" 
                     valBinding="true" cntIsRequired="true"
-                    valWidth="330" cntMargin="-30,0,0,0"
+                    valWidth="330" Margin="-30,0,0,0"
                     val2Width="175"
                     Style="{DynamicResource genCustomerStyle}"/>
             </Grid>
@@ -59,7 +59,7 @@
                     valBinding="True" cntMargin="60,0,20,0"  
                     txtTextAlignment="Right" valWidth="90"
                     txtStringFormatDisabled="###,###,##0.00;;#" 
-                    Style="{DynamicResource LbvTextBlockStyle}"/>               
+                    Style="{DynamicResource LbvTextBlockStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="LimCredDis" 
                     Key="Crédito Disponible:" lblWidth="200"
                     valBinding="True" cntMargin="60,0,20,0"  

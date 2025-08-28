@@ -20,5 +20,6 @@
             valBinding="true" cntIsRequired="true" cntIsGridQuery="true" 
             valWidth="380" cntMargin="0,0,10,0" 
             Style="{DynamicResource genCustomerStyle}"/>
+        <Label/>
     </Grid>
 </UserControl>
