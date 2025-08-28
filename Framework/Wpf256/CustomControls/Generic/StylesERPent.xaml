@@ -58,12 +58,12 @@
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
         <Setter Property="Key" Value="Localidad:"/>
-        <Setter Property="lblWidth" Value="70"/>
-        <Setter Property="valWidth" Value="175"/>
+        <Setter Property="lblWidth" Value="100"/>
+        <Setter Property="valWidth" Value="245"/>
         <Setter Property="Key1" Value="Pcia:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
-        <Setter Property="lbl1Width" Value="30"/>
-        <Setter Property="val1Width" Value="30"/>
+        <Setter Property="lbl1Width" Value="25"/>
+        <Setter Property="val1Width" Value="25"/>
         <Setter Property="val1HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="localidad"/>
         <Setter Property="col1Header" Value="pcia"/>
@@ -135,7 +135,7 @@
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
-        <Setter Property="valWidth" Value="240"/>
+        <Setter Property="valWidth" Value="50"/>
         <Setter Property="Key1" Value="Código:"/>
         <Setter Property="val1Path" Value="ValStr0"/>
         <Setter Property="lbl1Width" Value="70"/>
@@ -172,15 +172,15 @@
         <Setter Property="valWidth" Value="318"/>
         <Setter Property="Key1" Value="Código:"/>
         <Setter Property="val1Path" Value="ValStr0"/>
-        <Setter Property="lbl1Width" Value="73"/>
+        <Setter Property="lbl1Width" Value="70"/>
         <Setter Property="val1Width" Value="40"/>
         <Setter Property="Key2" Value="Localidad:"/>
         <Setter Property="val2Path" Value="ValStr3"/>
-        <Setter Property="lbl2Width" Value="60"/>
-        <Setter Property="val2Width" Value="188"/>
-        <Setter Property="Key3" Value="P:"/>
+        <Setter Property="lbl2Width" Value="55"/>
+        <Setter Property="val2Width" Value="220"/>
+        <Setter Property="Key3" Value="Pcia:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
-        <Setter Property="lbl3Width" Value="15"/>
+        <Setter Property="lbl3Width" Value="25"/>
         <Setter Property="val3Width" Value="25"/>
         <Setter Property="Key4" Value="Telefono:"/>
         <Setter Property="val4Path" Value="ValStr4"/>

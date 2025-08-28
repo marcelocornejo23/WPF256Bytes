@@ -30,13 +30,14 @@
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
         <Setter Property="value0Path" Value="supplierid"/>
         <Setter Property="Key" Value="Proveedor:"/>
+        <Setter Property="lblWidth" Value="100"/>        
         <Setter Property="valWidth" Value="250"/>
         <Setter Property="Key1" Value=""/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="Key3" Value=""/>
-        <Setter Property="lbl1Width" Value="70"/>
+        <Setter Property="lbl1Width" Value="100"/>
         <Setter Property="lbl2Width" Value="5"/>
-        <Setter Property="val2Width" Value="175"/>
+        <Setter Property="val2Width" Value="167"/>
         <Setter Property="lbl3Width" Value="5"/>
     </Style>
 
