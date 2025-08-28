@@ -3,15 +3,19 @@
     xmlns:cc="clr-namespace:Wpf256.CustomControls">
 
     <Style x:Key="LbvComboMC0Style" TargetType="{x:Type cc:ccLblComboMul}">
-        <Setter Property="HorizontalAlignment" Value="Left"/>        
+        <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblComboMul}">
-                    <StackPanel Margin="0,0,5,0" Orientation="Horizontal" HorizontalAlignment="Left">
-                        <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
-                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
-                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcComboMul x:Name="cbo" Margin="5,0,0,0"  HorizontalAlignment="Left"
+                    <Grid Name="grd0" Grid.Row="0" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col00"/>
+                            <ColumnDefinition Name="col01"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" Grid.Column="0" Margin="0,0,5,0" 
+                                Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcComboMul x:Name="cbo" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left"
                                 Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
                                 UpdateSourceTrigger=PropertyChanged}" 
                                 Style="{DynamicResource ComboBoxBaseStyle}"            
@@ -24,8 +28,8 @@
                                     </StackPanel>
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
-                        </cc:bcComboMul>                        
-                    </StackPanel>
+                        </cc:bcComboMul>
+                    </Grid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
