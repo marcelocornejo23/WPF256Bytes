@@ -112,7 +112,7 @@
                     </Grid.RowDefinitions>
                     <dro:ccCboSAgentCust Grid.Row="1" x:Name="AgentID" 
                         valBinding="true" Key="Agente:" 
-                        cntIsRequired="true" cntMargin="-20,-5,0,0"
+                        cntIsRequired="true" Margin="-20,-5,0,0"
                         RaiseValueChanged="AgentID_RaiseValueChanged"
                         Style="{DynamicResource sntAgentStyle}"/>
                     <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 

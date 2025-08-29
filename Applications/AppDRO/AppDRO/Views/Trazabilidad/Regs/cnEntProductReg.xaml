@@ -18,7 +18,7 @@
         <local:ccCboRegProducts Grid.Row="1" x:Name="ProductID" 
             cntTabOrder="1"
             valBinding="true" cntIsGridQuery="true" 
-            valWidth="330" cntMargin="0,0,10,0" 
+            valWidth="330" Margin="0,0,10,0" 
             Style="{DynamicResource proProductMV2Style}"/>
         <Label/>
     </Grid>

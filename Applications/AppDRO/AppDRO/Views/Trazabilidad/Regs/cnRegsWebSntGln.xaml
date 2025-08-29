@@ -40,7 +40,7 @@
             valBinding="true" cntMargin="0,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboAnmatLocalidades Grid.Row="1" x:Name="LocalidadID" 
-            valBinding="true" cntMargin="300,0,0,0"   
+            valBinding="true" Margin="300,0,0,0"   
             Style="{DynamicResource sntLocalidadesStyle}"/>
         <cc:ccLblTotBlock Grid.Row="1" x:Name="SumQtyReg" 
             Key="REGISTROS" valWidth="70"

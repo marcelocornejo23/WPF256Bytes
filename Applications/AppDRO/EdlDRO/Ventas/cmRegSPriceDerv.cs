@@ -702,6 +702,25 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgProductPricesDerv> Producto = new Edl256.FullObservableCollection<dgProductPricesDerv>();
         public Edl256.FullObservableCollection<dgProductPricesDerv> Productx = new Edl256.FullObservableCollection<dgProductPricesDerv>();
 
+        public cmRegPricesDerv()
+        {
+            Products.CollectionChanged += Products_CollectionChanged;
+        }
+
+        #region Products_CollectionChanged
+        private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyReg");
+        }
+        public int SumQtyReg
+        {
+            get
+            {
+                return Products.Count();
+            }
+        }
+        #endregion
+
         #region SetProducts
         public void SetProducts()
         {

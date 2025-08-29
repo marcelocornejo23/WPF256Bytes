@@ -585,13 +585,13 @@
             cntMargin="1140,0,0,0" 
             Style="{DynamicResource genEntityGroupsStyle}"/>
 
-        <Grid Grid.Row="5" Margin="5,5,5,5">
+        <Grid Grid.Row="3" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1400" Height="600" 
+                Width="1400" Height="560" 
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="10"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"
@@ -779,5 +779,17 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <cc:ccLblTextBlock x:Name="SumQtyReg" Grid.Column="2"
+                lblWidth="90" Key="Productos: " lblBackground="White"
+                valWidth="80" cntMargin="1225,0,0,0" valBinding="True"
+                txtStringFormatDisabled="0;;#"               
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
+        </Grid>        
     </Grid>
 </ui:cnRegs>

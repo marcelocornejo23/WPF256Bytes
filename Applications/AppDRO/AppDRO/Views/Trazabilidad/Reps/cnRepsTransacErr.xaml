@@ -17,20 +17,16 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
         <my:ccCboSNTError Grid.Row="0" x:Name="ErrState" 
             Key="Estado:" valWidth="250" valBinding="True"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        
         <my:ccCboSNTDocs Grid.Row="1" x:Name="Doc" 
             Key="Comprobante:" valWidth="250" valBinding="True"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-
         <my:ccCboErrorTypes Grid.Row="2" x:Name="ErrorID" 
             Key="Error:" valWidth="250" valBinding="True"
             cboMaxItemsCollection="500"
             Style="{DynamicResource LbvComboBoxStyle}"/>        
-        
         <cc:ccLblDatePicker Grid.Row="3" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             Style="{DynamicResource wpfDateNowStyle}"/>

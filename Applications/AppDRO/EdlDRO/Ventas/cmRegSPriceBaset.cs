@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlDRO.Compras;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
 using System.Linq;
@@ -776,6 +777,25 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgProductPricesBase> Products = new Edl256.FullObservableCollection<dgProductPricesBase>();
         public Edl256.FullObservableCollection<dgProductPricesBase> Producto = new Edl256.FullObservableCollection<dgProductPricesBase>();
         public Edl256.FullObservableCollection<dgProductPricesBase> Productx = new Edl256.FullObservableCollection<dgProductPricesBase>();
+
+        public cmRegPricesBase()
+        {
+            Products.CollectionChanged += Products_CollectionChanged;
+        }
+
+        #region Products_CollectionChanged
+        private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyReg");
+        }
+        public int SumQtyReg
+        {
+            get
+            {
+                return Products.Count();
+            }
+        }
+        #endregion
 
         #region SetProducts
         public void SetProducts()

@@ -33,7 +33,8 @@
             valWidth="250" valBinding="true" 
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
-           valBinding="true" valWidth="185" cboUnClassifiedID="100000"
+           valBinding="true" valWidth="196" 
+           cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
         <cc:ccLblDatePicker Grid.Row="7" x:Name="DateIni" 
             Key="Desde:" valBinding="True"

@@ -100,7 +100,7 @@
                     cntMargin="-20,0,0,0" valWidth="300"
                     Style="{DynamicResource proProductRepStyle}"/>
                 <dro:ccCboProdSerials Grid.Row="1" x:Name="SerialID" 
-                    cntMargin="-50,0,0,0" valWidth="300"
+                    Margin="-50,0,0,0" valWidth="300"
                     val1Width="270" val2Width="190"
                     Style="{DynamicResource proProdSerialRepStyle}"/>
             </Grid>

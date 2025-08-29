@@ -30,7 +30,7 @@
             <my:ccCboProducts Grid.Row="0" x:Name="ProductID" 
                 HandlerValueChanged="ProductID_HandlerValueChanged"
                 Style="{DynamicResource proProductRepStyle}"/>
-            <my:ccCboBatchs Grid.Row="1" x:Name="BatchID" 
+            <my:ccCboBatchs Grid.Row="1" x:Name="BatchID"
                 Style="{DynamicResource proBatchRepStyle}"/>
             <my:ccCboStocks Grid.Row="2" x:Name="StockID" 
             Key="Stock:" valBinding="true" valWidth="250"

@@ -18,7 +18,7 @@
         <local:ccCboRegProdSerials Grid.Row="1" x:Name="SerialID" 
             cntTabOrder="1" lblWidth="70"
             valBinding="true" cntIsGridQuery="true" 
-            valWidth="330" cntMargin="0,0,10,0" 
+            valWidth="330" Margin="0,0,10,0" 
             Style="{DynamicResource proProdSerialRepStyle}"/>
         <Label/>
     </Grid>

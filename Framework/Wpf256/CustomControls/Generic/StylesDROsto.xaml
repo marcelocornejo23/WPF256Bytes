@@ -46,6 +46,7 @@
 
     <Style x:Key="proBatchRepStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource proBatchMH1Style}">
+        <Setter Property="lblWidth" Value="100"/>
         <Setter Property="valWidth" Value="165"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
         <!--<Setter Property="cboUnClassifiedID" Value="10000"/>-->
@@ -158,7 +159,7 @@
         <Setter Property="Key1" Value="Prod:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
         <Setter Property="lbl1Width" Value="130"/>
-        <Setter Property="val1Width" Value="320"/>
+        <Setter Property="val1Width" Value="220"/>
         
         <Setter Property="Key2" Value="Lote:"/>
         <Setter Property="val2Path" Value="ValStr2"/>

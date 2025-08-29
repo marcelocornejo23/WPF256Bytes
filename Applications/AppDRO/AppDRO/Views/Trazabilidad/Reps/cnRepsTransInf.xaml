@@ -17,15 +17,12 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-
         <my:ccCboSNTDocs Grid.Row="0" x:Name="Doc" 
             Key="Comprobante:" valWidth="250" valBinding="True"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        
         <my:ccCboProdSerials Grid.Row="1" x:Name="SerialID" 
             valBinding="True"
             Style="{DynamicResource proProdSerialRepStyle}"/>
-
         <cc:ccLblTextBox Grid.Row="1" x:Name="DocPto" 
             valBinding="True" Key="Número:" 
             lblWidth="60" valWidth="35"
@@ -36,13 +33,11 @@
             cntMargin="140,0,0,0" valWidth="60" txtMaxLength="8"
             txtStringFormatDisabled="#########"
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-      
         <cc:ccLblTextBox Grid.Row="1" x:Name="TransNum" 
             valBinding="True" valWidth="80"
             Key="Nº Transaccion:" lblWidth="80" 
             txtStringFormatDisabled="#############" txtMaxLength="12"
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
-
         <cc:ccLblDatePicker Grid.Row="1" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             Style="{DynamicResource wpfDateNowStyle}"/>
