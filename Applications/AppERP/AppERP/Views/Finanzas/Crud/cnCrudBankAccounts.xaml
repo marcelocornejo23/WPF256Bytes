@@ -79,7 +79,7 @@
                     <erp:ccCboCities Grid.Row="8" x:Name="CityID" 
                                 cntTabOrder="7"
                                 valBinding="true" 
-                                cntIsRequired="true" cntMargin="80,0,0,0"
+                                cntIsRequired="true" Margin="50,0,0,0"
                                 Style="{DynamicResource genCities2Style}"/>        
                     <cc:ccLblTextBox Grid.Row="9" x:Name="Hsa" 
                                 Key="Hs. Acreeditacion:" cntTabOrder="13"

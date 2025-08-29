@@ -15,15 +15,17 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <my:ccCboBankCtaRep Grid.Row="1" x:Name="BankID" 
-            Style="{DynamicResource repCboBankAccountStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="2" x:Name="DateIni" 
-            Key="Desde:" valBinding="True"
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
+            Key="Desde:" valBinding="True" 
+            cntMargin="56,0,0,0"
             Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="2" x:Name="DateEnd" 
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateEnd" 
             Key="Hasta:" valBinding="True"
-            cntMargin="235,0,0,0"
+            cntMargin="230,0,0,0"
             Style="{DynamicResource wpfDateNowStyle}"/>
+        <my:ccCboBankCtaRep Grid.Row="1" x:Name="BankID" 
+            Margin="-5,0,0,0"
+            Style="{DynamicResource repCboBankAccountStyle}"/>        
     </Grid>
 </ui:cnReps>
 

@@ -28,7 +28,7 @@
             valBinding="true" 
             Style="{DynamicResource gerSupplierStyle}"/>
         <my:ccCboCities Grid.Row="4" x:Name="CityID" 
-            valBinding="true" 
+            valBinding="true" valWidth="197"
             Style="{DynamicResource genCities1Style}"/>
         <my:ccCboBanks Grid.Row="5" x:Name="BantID" 
             valBinding="true" valWidth="250"

@@ -91,7 +91,6 @@ namespace Wpf256.CustomControls
                     val.OriginalFont = val.FontSize;
                     //// soluciona el error que sucede cuando la longitud
                     val.TextWrapping = TextWrapping.Wrap;
-                    val.TextTrimming = TextTrimming.CharacterEllipsis;
                     //// del texto es mayor que width
                     val.TextAlignment = txtTextAlignment;
                     val.FontWeight = txtFontWeight;

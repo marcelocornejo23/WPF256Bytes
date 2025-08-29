@@ -31,12 +31,12 @@
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="Key1" Value="Código:"/>
         <Setter Property="val1Path" Value="ValStr0"/>
-        <Setter Property="lbl1Width" Value="73"/>
+        <Setter Property="lbl1Width" Value="70"/>
         <Setter Property="val1Width" Value="40"/>
         <Setter Property="Key2" Value="Tipo:"/>
         <Setter Property="val2Path" Value="ValStr2"/>
         <Setter Property="lbl2Width" Value="30"/>
-        <Setter Property="val2Width" Value="180"/>
+        <Setter Property="val2Width" Value="170"/>
         <Setter Property="Key3" Value="Moneda:"/>
         <Setter Property="val3Path" Value="ValStr3"/>
         <Setter Property="lbl3Width" Value="50"/>
@@ -67,16 +67,16 @@
         <Setter Property="valWidth" Value="250"/>
         <Setter Property="Key1" Value=""/>
         <Setter Property="val1Path" Value="ValStr0"/>
-        <Setter Property="lbl1Width" Value="103"/>
+        <Setter Property="lbl1Width" Value="99"/>
         <Setter Property="val1Width" Value="30"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr3"/>
-        <Setter Property="lbl2Width" Value="5"/>
-        <Setter Property="val2Width" Value="178"/>
+        <Setter Property="lbl2Width" Value="0"/>
+        <Setter Property="val2Width" Value="183"/>
         <Setter Property="Key3" Value=""/>
         <Setter Property="val3Path" Value="ValStr2"/>
-        <Setter Property="lbl3Width" Value="5"/>
-        <Setter Property="val3Width" Value="32"/>
+        <Setter Property="lbl3Width" Value="0"/>
+        <Setter Property="val3Width" Value="30"/>
         <Setter Property="val3HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="nombre"/>
@@ -100,7 +100,7 @@
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="Key1" Value="Código:"/>
         <Setter Property="val1Path" Value="ValStr0"/>
-        <Setter Property="lbl1Width" Value="73"/>
+        <Setter Property="lbl1Width" Value="70"/>
         <Setter Property="val1Width" Value="40"/>
         <Setter Property="Key2" Value="Moneda:"/>
         <Setter Property="val2Path" Value="ValStr2"/>
@@ -128,16 +128,16 @@
         <Setter Property="valWidth" Value="250"/>
         <Setter Property="Key1" Value=""/>
         <Setter Property="val1Path" Value="ValStr0"/>
-        <Setter Property="lbl1Width" Value="103"/>
+        <Setter Property="lbl1Width" Value="99"/>
         <Setter Property="val1Width" Value="30"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr3"/>
-        <Setter Property="lbl2Width" Value="5"/>
-        <Setter Property="val2Width" Value="178"/>
+        <Setter Property="lbl2Width" Value="0"/>
+        <Setter Property="val2Width" Value="183"/>
         <Setter Property="Key3" Value=""/>
         <Setter Property="val3Path" Value="ValStr2"/>
-        <Setter Property="lbl3Width" Value="5"/>
-        <Setter Property="val3Width" Value="32"/>
+        <Setter Property="lbl3Width" Value="0"/>
+        <Setter Property="val3Width" Value="30"/>
         <Setter Property="val3HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="codigo"/>
         <Setter Property="col1Header" Value="banco"/>

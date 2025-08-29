@@ -25,7 +25,7 @@
                             Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
                             UpdateSourceTrigger=PropertyChanged}" Background="White"
                             Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"                                         
-                            Style="{DynamicResource TextBlockFormStyle}" Margin="1,1,1,1"
+                            Style="{DynamicResource TextBlockFormStyle}" 
                             VerticalAlignment="Top"/>
                     </Grid>
                 </ControlTemplate>
@@ -91,11 +91,14 @@
                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                            TextWrapping="Wrap"        
                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}" Padding="3,2,0,0"
-                            Style="{DynamicResource TextBlockFormStyle}" 
-                            VerticalAlignment="Top"/>
+                        <Border Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            BorderThickness="1,1,1,1" BorderBrush="Gray" Height="20">
+                            <cc:bcTextBlock x:Name="txt" HorizontalAlignment="Left"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}" Padding="3,2,0,0"
+                                Style="{DynamicResource TextBlockTextStyle}" 
+                                VerticalAlignment="Top"/>
+                        </Border>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -117,12 +120,15 @@
                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}" 
                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="txt" Grid.Row="1" HorizontalAlignment="Left"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}"
-                            Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"                                         
-                            Style="{DynamicResource TextBlockFormStyle}" 
-                            VerticalAlignment="Top"/>
+                        <Border Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            BorderThickness="1,1,1,1" BorderBrush="Gray" Height="20">
+                            <cc:bcTextBlock x:Name="txt" HorizontalAlignment="Left"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}"
+                                Width="{Binding valWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                Style="{DynamicResource TextBlockTextStyle}" 
+                                VerticalAlignment="Top"/>
+                        </Border>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -444,7 +450,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="Key" Value=""/>
-        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="lblWidth" Value="0"/>
         <Setter Property="lblBackground" Value="#FF688CAF"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -458,12 +464,15 @@
                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                            TextWrapping="Wrap"        
                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}" Padding="0,0,5,0"
-                            FontWeight="Bold" TextAlignment="Right"
-                            Style="{DynamicResource TextBlockBaseStyle}" 
-                            VerticalAlignment="Top"/>
+                        <Border Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            BorderThickness="1,1,1,1" BorderBrush="Gray" Height="20">
+                            <cc:bcTextBlock x:Name="txt" HorizontalAlignment="Left"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}" Padding="0,0,5,0"
+                                FontWeight="Bold" TextAlignment="Right"
+                                Style="{DynamicResource TextBlockTextStyle}" 
+                                VerticalAlignment="Top"/>
+                        </Border>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -474,7 +483,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="txtTextAlignment" Value="Center"/>
         <Setter Property="Key" Value=""/>
-        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="lblWidth" Value="0"/>
         <Setter Property="lblBackground" Value="#FF688CAF"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -488,12 +497,15 @@
                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                            TextWrapping="Wrap"        
                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}" Padding="0,0,5,0"
-                            FontWeight="Bold" TextAlignment="Right"
-                            Style="{DynamicResource TextBlockBaseStyle}" 
-                            VerticalAlignment="Top"/>
+                        <Border Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            BorderThickness="1,1,1,1" BorderBrush="Gray" Height="20">
+                            <cc:bcTextBlock x:Name="txt" HorizontalAlignment="Left"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}" Padding="0,0,5,0"
+                                FontWeight="Bold" TextAlignment="Right"
+                                Style="{DynamicResource TextBlockTextStyle}" 
+                                VerticalAlignment="Top"/>
+                        </Border>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -504,7 +516,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="Key" Value=""/>
-        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="lblWidth" Value="0"/>
         <Setter Property="lblBackground" Value="#FF688CAF"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -519,13 +531,17 @@
                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                            TextWrapping="Wrap"        
                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}"
-                            FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
-                            Style="{DynamicResource TextBlockBaseStyle}" 
-                            VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
+                        <Border Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            BorderThickness="1,1,1,1" BorderBrush="Gray" Height="20">
+                            <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}"
+                                FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
+                                Style="{DynamicResource TextBlockTextStyle}" 
+                                VerticalAlignment="Top"/>
+                        </Border>
+                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" 
+                           Margin="0,0,0,0" VerticalAlignment="Top"
                            Width="1" Background="#FF688CAF" Height="20" />                        
                     </Grid>
                 </ControlTemplate>
@@ -610,14 +626,17 @@
                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}"
                            HorizontalAlignment="Stretch" VerticalAlignment="Top" 
                            Padding="0,2,5,0" FontWeight="Bold"/>
-                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Right"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}" 
-                            TextAlignment="Right"  Padding="0,0,5,0" FontWeight="Bold"
-                            Background="{DynamicResource GridHeaderBackground}" 
-                            Foreground="{DynamicResource GridHeaderForeground}"
-                            Style="{DynamicResource TextBlockFormStyle}" 
-                            VerticalAlignment="Top"/>
+                        <Border Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Top"
+                            BorderThickness="1,1,1,1" BorderBrush="Gray" Height="20">
+                            <cc:bcTextBlock x:Name="txt"  HorizontalAlignment="Right"
+                                Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                                UpdateSourceTrigger=PropertyChanged}" 
+                                TextAlignment="Right"  Padding="0,0,5,0" FontWeight="Bold"
+                                Background="{DynamicResource GridHeaderBackground}" 
+                                Foreground="{DynamicResource GridHeaderForeground}"
+                                Style="{DynamicResource TextBlockTextStyle}" 
+                                VerticalAlignment="Top"/>
+                        </Border>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

@@ -87,11 +87,11 @@
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
         <Setter Property="Key" Value="Localidad:"/>
-        <Setter Property="lblWidth" Value="70"/>
+        <Setter Property="lblWidth" Value="100"/>
         <Setter Property="Key1" Value="Pcia:"/>
         <Setter Property="val1Path" Value="ValStr3"/>
         <Setter Property="lbl1Width" Value="100"/>
-        <Setter Property="val1Width" Value="115"/>
+        <Setter Property="val1Width" Value="140"/>
         <Setter Property="Key2" Value="CP:"/>
         <Setter Property="val2Path" Value="ValStr2"/>
         <Setter Property="lbl2Width" Value="20"/>
