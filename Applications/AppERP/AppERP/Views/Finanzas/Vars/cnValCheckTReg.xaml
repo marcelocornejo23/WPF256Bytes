@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="465" Height="100"
+            Width="465" Height="100" CanUserSortColumns="True"
             cntIsRequired="False" cntValidate="True"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             cntDescription="CHEQUES RECIBIDOS" CanUserAddRows="False"
@@ -24,7 +24,7 @@
             DataGridCellValid="DtgDetail_DataGridCellValid"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="140" SortMemberPath="BankName" IsReadOnly="False">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -43,8 +43,8 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding Own, UpdateSourceTrigger=PropertyChanged}" 
                     Header="P" Width="20"  
-                    CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"/>                
-                <cc:dgTemplateColumn Header="NUMERO" Width="60">
+                    CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"/>         
+                <cc:dgTemplateColumn Header="NUMERO" Width="60" SortMemberPath="CheckNum">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0;;#}}" 
@@ -61,7 +61,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                <cc:dgDatePickerColumn Header="FECHA" Width="55" SortMemberPath="CheckDate">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{DynamicResource TextBlockCheckDateStyle}"/>
@@ -75,7 +75,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgDatePickerColumn>
-                <cc:dgTemplateColumn Header="IMPORTE" Width="100">
+                <cc:dgTemplateColumn Header="IMPORTE" Width="100" SortMemberPath="Amount">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount,

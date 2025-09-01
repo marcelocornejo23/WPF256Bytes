@@ -15,7 +15,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0" CanUserSortColumns="True"
             cntDescription="TRANSFERENCIAS EMITIDAS DEBITADAS"
             Width="465" Height="100" cntIsRequired="False"
             CanUserAddRows="False" CanUserDeleteRows="False" 
@@ -24,7 +24,7 @@
                 <DataGridTextColumn Binding="{Binding TTypeName}" 
                     Header="TIPO" Width="99" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgTemplateColumn Header="NUMERO" Width="60">
+                <cc:dgTemplateColumn Header="NUMERO" Width="60" SortMemberPath="DocNum">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DocNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -62,7 +62,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateCheckBox>
-                <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
+                <cc:dgDatePickerColumn Header="FEC.RES" Width="55" SortMemberPath="BankDate">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
@@ -76,7 +76,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgDatePickerColumn>               
-                <cc:dgTemplateColumn Header="IMPORTE" Width="100">
+                <cc:dgTemplateColumn Header="IMPORTE" Width="100" SortMemberPath="Amount">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>

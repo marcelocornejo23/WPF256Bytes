@@ -32,10 +32,10 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
+    <InstallUrl>\\drogueriabosch\Applications\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>914</ApplicationRevision>
+    <ApplicationRevision>913</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>

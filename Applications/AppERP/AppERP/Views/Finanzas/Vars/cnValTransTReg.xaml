@@ -16,13 +16,13 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="465" Height="80" 
+            Width="465" Height="80" CanUserSortColumns="True"
             cntDescription="TRANSFERENCIAS RECIBIDAS"
             cntIsRequired="False" cntValidate="True" 
             UniqueErrorMsg="LOS TRANSFERENCIAS NO PUEDEN REPETIRSE"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="BANCO" Width="140" IsReadOnly="False" SortMemberPath="BankName">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding BankName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -38,14 +38,14 @@
                 <DataGridTextColumn Binding="{Binding TTypeName}" 
                     Header="TIPO" Width="134" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgDatePickerColumn Header="FECHA" Width="55" IsReadOnly="True">
+                <cc:dgDatePickerColumn Header="FECHA" Width="55" IsReadOnly="True" SortMemberPath="BankDate">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgDatePickerColumn>
-                <cc:dgTemplateColumn Header="IMPORTE" Width="100" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="IMPORTE" Width="100" IsReadOnly="True" SortMemberPath="Amount">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>

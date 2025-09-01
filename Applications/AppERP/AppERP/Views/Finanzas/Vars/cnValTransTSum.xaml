@@ -15,17 +15,17 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0" 
             cntDescription="TRANSFERENCIAS RECIBIDAS DE TERCEROS"
             Width="465" Height="100" cntIsRequired="False"
             DataGridCellValue="DtgDetail_DataGridCellValue"
             DataGridBeginEdit="DtgDetail_DataGridBeginEdit"
-            cntCustomRowDelete="True"
+            cntCustomRowDelete="True" CanUserSortColumns="True"
             DataGridRowDelete="dtgDetail_DataGridRowDelete"
             CanUserAddRows="True" CanUserDeleteRows="True"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="TIPO" Width="130" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="TIPO" Width="130" IsReadOnly="False" SortMemberPath="TTypeName">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding TTypeName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -38,7 +38,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="OBSERVACIONES" Width="144">
+                <cc:dgTemplateColumn Header="OBSERVACIONES" Width="144" SortMemberPath="Note">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Note}" 
@@ -55,7 +55,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
+                <cc:dgDatePickerColumn Header="FEC.RES" Width="55" SortMemberPath="BankDate">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
@@ -69,7 +69,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgDatePickerColumn>
-                <cc:dgTemplateColumn Header="IMPORTE" Width="100">
+                <cc:dgTemplateColumn Header="IMPORTE" Width="100" SortMemberPath="Amount">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount ,StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>

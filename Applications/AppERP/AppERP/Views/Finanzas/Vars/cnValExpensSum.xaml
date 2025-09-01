@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            cntDescription="GASTOS BANCARIOS"
+            cntDescription="GASTOS BANCARIOS" CanUserSortColumns="True"
             Width="465" Height="100" cntIsRequired="False"
             UniqueErrorMsg="LOS CHEQUES NO PUEDEN REPETIRSE"
             DataGridCellValue="dtgDetail_DataGridCellValue"    
@@ -25,7 +25,7 @@
                 <DataGridTextColumn Binding="{Binding BExpName}" 
                     Header="DESCRIPCION" Width="139" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgTemplateColumn Header="GRAVADO" Width="75">
+                <cc:dgTemplateColumn Header="GRAVADO" Width="75" SortMemberPath="AmountGrav">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding AmountGrav, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
@@ -42,14 +42,14 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="IVA" Width="60">
+                <cc:dgTemplateColumn Header="IVA" Width="60" SortMemberPath="AmountIva">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding AmountIva, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgDatePickerColumn Header="FEC.RES" Width="55">
+                <cc:dgDatePickerColumn Header="FEC.RES" Width="55" SortMemberPath="BankDate">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Style="{DynamicResource TextBlockBankDateStyle}"/>
@@ -63,7 +63,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgDatePickerColumn>                
-                <cc:dgTemplateColumn Header="IMPORTE" Width="100">
+                <cc:dgTemplateColumn Header="IMPORTE" Width="100" SortMemberPath="Amount">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>

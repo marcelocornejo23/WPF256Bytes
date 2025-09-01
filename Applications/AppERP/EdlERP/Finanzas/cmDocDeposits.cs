@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlERP.General;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -50,8 +51,17 @@ namespace EdlERP.Finanzas
         #region SetTotal
         public override void SetTotal()
         {
-            Amount = SumChecTTot + SumChecPTot + SumCashsTot;
+            RaisePropertyChanged("SumChecTDep");
+            RaisePropertyChanged("QtyChecTDep");
+            Amount = SumChecTDep + SumChecPTot + SumCashsTot;
             UpdEntry();
+        }
+        public void RemoveUnSelected()
+        {
+            foreach (var item in ChecTBook.Where(c => !c.Selected).ToList())
+            {
+                ChecTBook.Remove(item);
+            }
         }
         #endregion
 

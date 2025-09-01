@@ -890,6 +890,9 @@
     <Compile Include="Views\Finanzas\Vars\cnValCashsReg.xaml.cs">
       <DependentUpon>cnValCashsReg.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Finanzas\Vars\cnValCheckTDep.xaml.cs">
+      <DependentUpon>cnValCheckTDep.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Finanzas\Vars\cnValExpensSum.xaml.cs">
       <DependentUpon>cnValExpensSum.xaml</DependentUpon>
     </Compile>
@@ -1499,6 +1502,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Finanzas\Vars\cnValCashsReg.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Finanzas\Vars\cnValCheckTDep.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

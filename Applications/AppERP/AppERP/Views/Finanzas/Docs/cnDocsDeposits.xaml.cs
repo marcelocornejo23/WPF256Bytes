@@ -255,6 +255,10 @@ namespace AppERP
                 objDoc.SetTotal();
                 if (objDoc.Amount == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
+                else
+                {
+                    objDoc.RemoveUnSelected();  
+                }
             }
             catch (Exception ex)
             {
@@ -290,7 +294,8 @@ namespace AppERP
                 btnSearch.IsEnabled = false;
                 foreach (Wpf256.CustomControls.ceDataGrid dtg in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.bcDataGrid>(CheckT))
                 {
-                    dtg.IsReadOnly = true;
+                    if(dtg.cntDescription != "CHEQUES RECIBIDOS")
+                        dtg.IsReadOnly = true;
                     dtg.IsCanUserDeleteRows = true;
                     dtg.SelectedIndex = 0;
                 }

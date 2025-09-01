@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlERP.Deudores;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
@@ -27,6 +28,7 @@ namespace EdlERP.Finanzas
         private string _accountid;
         private string _accountname;
         private bool _own;
+        private bool _selected;
         private int _custchecid;
 
         #region Properties
@@ -63,7 +65,21 @@ namespace EdlERP.Finanzas
         public bool Own
         {
             get { return _own; }
-            set { _own = value; RaisePropertyChanged("Own"); }
+            set { _own = value; RaisePropertyChanged("Own");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                return Own ? "green" : "";
+            }
+        }
+        public bool Selected
+        {
+            get { return _selected; }
+            set { _selected = value; RaisePropertyChanged("Selected"); }
         }
         public string CityName
         {
@@ -1055,6 +1071,8 @@ namespace EdlERP.Finanzas
         {
             RaisePropertyChanged("SumChecTTot");
             RaisePropertyChanged("QtyChecTTot");
+            RaisePropertyChanged("SumChecTDep");
+            RaisePropertyChanged("QtyChecTDep");
             SetTotal();
         }
         private void ChecPBook_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -1104,6 +1122,14 @@ namespace EdlERP.Finanzas
         public int QtyChecTTot
         {
             get { return ChecTBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Count(); }
+        }
+        public decimal SumChecTDep
+        {
+            get { return ChecTBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum) & x.Selected).Select(x => x.Amount).Sum(); }
+        }
+        public int QtyChecTDep
+        {
+            get { return ChecTBook.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum) & x.Selected).Count(); }
         }
         public decimal SumChecPTot
         {

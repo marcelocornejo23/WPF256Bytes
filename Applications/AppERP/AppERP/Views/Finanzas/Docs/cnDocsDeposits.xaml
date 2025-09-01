@@ -94,8 +94,8 @@
                     IsEntity="False" Height="250" 
                     Param1="200" Param2="340"
                     BarTitle="    C H E Q U E S  D E  T E R C E R O S"   
-                    CntMain="AppERP.cnValCheckTReg,AppERP"     
-                    CntChild="AppERP.cnValCheckTReg,AppERP"           
+                    CntMain="AppERP.cnValCheckTDep,AppERP"     
+                    CntChild="AppERP.cnValCheckTDep,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="1"
                     IsEntity="False" Height="110"

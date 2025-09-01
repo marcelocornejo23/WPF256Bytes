@@ -72,7 +72,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -91,7 +91,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0" 
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -126,7 +126,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -145,7 +145,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0"
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -192,7 +192,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -211,7 +211,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0"
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -220,7 +220,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val1" Background="{DynamicResource ControlDisabledBackground}"
                                     Text="{Binding Val1, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center" 
                                     TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl2" Margin="2,0,0,0"
@@ -231,7 +231,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val2" Background="{DynamicResource ControlDisabledBackground}" 
                                     Text="{Binding Val2, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center"
                                     TextTrimming="CharacterEllipsis"/>
                             </Border>
                             <cc:bcTextBlock x:Name="lbl3" Margin="2,0,0,0"
@@ -242,7 +242,7 @@
                                 HorizontalAlignment="Left" VerticalAlignment="Top">
                                 <cc:bcTextBlock x:Name="val3" Background="{DynamicResource ControlDisabledBackground}"  
                                     Text="{Binding Val3, RelativeSource={RelativeSource TemplatedParent}}"
-                                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center"
                                     TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
@@ -273,7 +273,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -292,7 +292,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0" 
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -315,7 +315,7 @@
                                     VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd2" Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl3" Margin="0,0,0,0" 
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -367,7 +367,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -386,7 +386,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0" 
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -421,7 +421,7 @@
                                     TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd2" Grid.Row="2" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl4" Margin="0,0,0,0"
                                 Text="{Binding Key4, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -464,7 +464,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -483,7 +483,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0" 
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -506,7 +506,7 @@
                                     VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>
                         </StackPanel>
-                        <StackPanel Grid.Row="2" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd2" Grid.Row="2" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl3" Margin="0,0,0,0"
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -529,7 +529,7 @@
                                     VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>
                         </StackPanel>
-                        <StackPanel Grid.Row="3" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd3" Grid.Row="3" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl5" Margin="0,0,0,0"
                                 Text="{Binding Key5, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -584,7 +584,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -603,7 +603,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0" 
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -666,7 +666,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>                            
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -685,7 +685,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0"
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -708,7 +708,7 @@
                                     VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="2" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd2" Grid.Row="2" Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl3" Margin="0,0,0,0"  
                                 Text="{Binding Key3, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -731,7 +731,7 @@
                                     VerticalAlignment="Top" TextTrimming="CharacterEllipsis"/>
                             </Border>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="3" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd3" Grid.Row="3" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl5" Margin="0,0,0,0" 
                                 Text="{Binding Key5, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -770,7 +770,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type cc:ccLblComboMul}">
-                    <StackPanel Margin="0,0,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                    <StackPanel Name="grd0" Margin="0,0,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                         <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                             Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                             HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -804,7 +804,7 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <StackPanel Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd0" Grid.Row="0" Margin="0,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl" Margin="0,0,0,0" 
                                 Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -823,7 +823,7 @@
                                 </ComboBox.ItemTemplate>
                             </cc:bcComboMul>                            
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
+                        <StackPanel Name="grd1" Grid.Row="1" Margin="0,5,0,5" Orientation="Horizontal" HorizontalAlignment="Left">
                             <cc:bcTextBlock x:Name="lbl1" Margin="0,0,0,0"
                                 Text="{Binding Key1, RelativeSource={RelativeSource TemplatedParent}}" 
                                 HorizontalAlignment="Left" VerticalAlignment="Top"/>

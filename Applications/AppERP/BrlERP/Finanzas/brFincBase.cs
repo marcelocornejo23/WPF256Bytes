@@ -73,6 +73,7 @@ namespace BrlERP.Finanzas
                     oEntity.IsLocked = Bdl256.fnHelper.ConvertToBool(dr["IsLocked"]);
                     oEntity.MsgLocked = dr["MsgLocked"].ToString().Trim();
                     oEntity.Own = Bdl256.fnHelper.ConvertToBool(dr["Own"]);
+                    oEntity.Selected = true;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.BankName).ThenBy(x => x.CheckNum));

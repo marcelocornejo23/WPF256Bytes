@@ -15,7 +15,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0" CanUserSortColumns="True"
             Width="225" Height="60" 
             cntIsRequired="False" cntValidate="True"
             CanUserAddRows="False" CanUserDeleteRows="False"
@@ -26,7 +26,7 @@
                 <DataGridTextColumn Binding="{Binding ShortName}" 
                     Header="DESCRIPCION" Width="89" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgTemplateColumn Header="IMPORTE" Width="100">
+                <cc:dgTemplateColumn Header="IMPORTE" Width="100" SortMemberPath="Amount">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>

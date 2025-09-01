@@ -1,10 +1,8 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.31402.337
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35431.28
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDRO", "AppDRO\AppDRO.csproj", "{957620AE-D72E-4065-AFF0-CBE34BBB187F}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlDRO", "BrlDRO\BrlDRO.csproj", "{0C952302-95AE-4E31-BB33-D25C1B4E496C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalDRO", "DalDRO\DalDRO.csproj", "{598C4E5B-EE69-44F8-AF03-C2D17539320F}"
@@ -45,16 +43,14 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslSNT", "..\..\WebServices
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipFElect", "..\..\WebServices\WslAfipFElect\WslAfipFElect.csproj", "{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDRO", "AppDRO\AppDRO.csproj", "{957620AE-D72E-4065-AFF0-CBE34BBB187F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{0C952302-95AE-4E31-BB33-D25C1B4E496C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0C952302-95AE-4E31-BB33-D25C1B4E496C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0C952302-95AE-4E31-BB33-D25C1B4E496C}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -137,6 +133,10 @@ Global
 		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6769EC7F-E5FA-4EA8-B3CA-FDAA38B9CBC3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -197,20 +197,20 @@ Global
 		SccProjectUniqueName16 = SqlDRO\\SqlDRO.sqlproj
 		SccProjectName16 = SqlDRO
 		SccLocalPath16 = SqlDRO
-		SccProjectUniqueName17 = AppDRO\\AppDRO.csproj
-		SccProjectName17 = AppDRO
-		SccLocalPath17 = AppDRO
-		SccProjectUniqueName18 = BrlDRO\\BrlDRO.csproj
-		SccProjectName18 = BrlDRO
-		SccLocalPath18 = BrlDRO
-		SccProjectUniqueName19 = DalDRO\\DalDRO.csproj
-		SccProjectName19 = DalDRO
-		SccLocalPath19 = DalDRO
-		SccProjectUniqueName20 = EdlDRO\\EdlDRO.csproj
-		SccProjectName20 = EdlDRO
-		SccLocalPath20 = EdlDRO
-		SccProjectUniqueName21 = SntDRO\\SntDRO.csproj
-		SccProjectName21 = SntDRO
-		SccLocalPath21 = SntDRO
+		SccProjectUniqueName17 = BrlDRO\\BrlDRO.csproj
+		SccProjectName17 = BrlDRO
+		SccLocalPath17 = BrlDRO
+		SccProjectUniqueName18 = DalDRO\\DalDRO.csproj
+		SccProjectName18 = DalDRO
+		SccLocalPath18 = DalDRO
+		SccProjectUniqueName19 = EdlDRO\\EdlDRO.csproj
+		SccProjectName19 = EdlDRO
+		SccLocalPath19 = EdlDRO
+		SccProjectUniqueName20 = SntDRO\\SntDRO.csproj
+		SccProjectName20 = SntDRO
+		SccLocalPath20 = SntDRO
+		SccProjectUniqueName21 = AppDRO\\AppDRO.csproj
+		SccProjectName21 = AppDRO
+		SccLocalPath21 = AppDRO
 	EndGlobalSection
 EndGlobal
