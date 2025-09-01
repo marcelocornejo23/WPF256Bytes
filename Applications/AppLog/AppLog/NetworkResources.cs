@@ -33,6 +33,7 @@ namespace AppLog
                 pgb.Begin(100);
                 #region Servers
                 string FilesServers = System.Configuration.ConfigurationManager.AppSettings["FilesServers"];
+                string HiddenMapLogicalDisk = System.Configuration.ConfigurationManager.AppSettings["HiddenMapLogicalDisk"];
                 string PrintServers = System.Configuration.ConfigurationManager.AppSettings["PrintServers"];
                 string PrintServersLocations = System.Configuration.ConfigurationManager.AppSettings["PrintServersLocations"];
                 #endregion
@@ -92,7 +93,7 @@ namespace AppLog
                             string FileServer = @"\\" + FilesServer[i] + @"\";
                             if (item.Name.ToUpper() == "DOCPERSONAL")
                             {
-                                DisksHelper.MapLogicalDisk(item.Description, FileServer + oDat.UserName + "$");
+                                DisksHelper.MapLogicalDisk(item.Description, FileServer + oDat.UserName + HiddenMapLogicalDisk);
                                 oDat.LogicalDisks += "Disk " + item.Description + ": = " + FileServer + @"\" + oDat.UserName + Environment.NewLine;
                             }
                             else
@@ -105,7 +106,7 @@ namespace AppLog
                                 {
                                     item.Name = item.Name.Substring(3, item.Name.Length - 3);
                                 }
-                                DisksHelper.MapLogicalDisk(item.Description, FileServer + item.Name + "$");
+                                DisksHelper.MapLogicalDisk(item.Description, FileServer + item.Name + HiddenMapLogicalDisk);
                                 oDat.LogicalDisks += "Disk " + item.Description + ": = " + FileServer + @"\" + item.Name + Environment.NewLine;
                             }
                         }
