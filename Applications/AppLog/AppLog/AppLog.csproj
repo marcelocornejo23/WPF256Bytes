@@ -30,8 +30,8 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <InstallUrl>\\drogueriabosch\Applications\AppLog\</InstallUrl>
-    <ApplicationRevision>48</ApplicationRevision>
+    <InstallUrl>\\drogueriabosch\dfs\Applications\AppLog\</InstallUrl>
+    <ApplicationRevision>55</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
