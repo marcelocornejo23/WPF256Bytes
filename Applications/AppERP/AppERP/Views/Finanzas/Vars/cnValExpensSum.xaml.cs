@@ -45,24 +45,7 @@ namespace AppERP
         #region dtgDetail_DataGridCellValue
         private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            //EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            //EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-            //if (par.IvaTasas.Count > 0)
-            //{
-            //    obj.IvaTaxID = par.IvaTaxIDSal;
-            //    obj.Taxes = par.Taxes;
-            //    for (int i = 0; i < obj.Detail.Count; i++)
-            //    {
-            //        if (par.IvaTasaID != 0)
-            //        {
-            //            if (obj.Detail[i].IvaTasaID == 0)
-            //                obj.Detail[i].IvaTasaID = par.IvaTasaID;
-            //            obj.Detail[i].IvaTasa = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).First();  //.Single();
-            //            obj.Detail[i].IvaTypeID = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).First();  //.Single();
-            //            obj.Detail[i].IvaTasaName = par.IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).First();  //.Single();
-            //        }
-            //    }
-            //}
+
         }
         #endregion
     }

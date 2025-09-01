@@ -48,6 +48,16 @@
                             <TextBlock Text="{Binding AmountIva, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
+                                <TextBox.Text>
+                                    <Binding Path="AmountIva" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
+                                    </Binding>
+                                </TextBox.Text>
+                            </cc:dgTextBoxDecimal>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate                    
                 </cc:dgTemplateColumn>
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55" SortMemberPath="BankDate">
                     <DataGridTemplateColumn.CellTemplate>
