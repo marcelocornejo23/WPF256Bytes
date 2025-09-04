@@ -107,6 +107,15 @@ namespace AppDRO
             if (obj.Devolutions.Count == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("NO HA SELECCIONADO NINGUNA ORDEN");
+                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+                if (ucp != null)
+                {
+                    cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                    if (cnReg != null)
+                    {
+                        cnReg.WorkOrdersExpand();
+                    }
+                }
             }
             else
             {

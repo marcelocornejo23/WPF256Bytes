@@ -176,6 +176,10 @@ namespace AppDRO
                 }
             }
         }
+        public void WorkOrdersExpand()
+        {
+            popWorkOrders.Expand();
+        }
         #endregion
 
         #region BeginWorkOrder

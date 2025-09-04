@@ -135,8 +135,11 @@ namespace Wpf256
             {
                 // May be virtualized, bring into view and try again.                  
                 grid.UpdateLayout();
-                grid.ScrollIntoView(grid.Items[index]);
-                row = (DataGridRow)grid.ItemContainerGenerator.ContainerFromIndex(index);
+                if (grid.Items.Count > 0)
+                {
+                    grid.ScrollIntoView(grid.Items[index]);
+                    row = (DataGridRow)grid.ItemContainerGenerator.ContainerFromIndex(index);
+                }
             }
             return row;
         }

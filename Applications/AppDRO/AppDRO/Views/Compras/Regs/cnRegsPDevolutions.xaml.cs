@@ -80,6 +80,7 @@ namespace AppDRO
         {
             try
             {
+                objReg.StockID = 1;
                 objReg.RemPto = _RemPto;
                 objReg.RemCopies = _RemCopies;
                 objReg.RemCopDif = _RemCopDif;
@@ -221,6 +222,11 @@ namespace AppDRO
             {
                 pgbEnd();
             }
+        }
+
+        public void WorkOrdersExpand()
+        {
+            popWorkOrders.Expand();
         }
         #endregion
 
