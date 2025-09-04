@@ -57,7 +57,7 @@
                                 </TextBox.Text>
                             </cc:dgTextBoxDecimal>
                         </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate                    
+                    </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <cc:dgDatePickerColumn Header="FEC.RES" Width="55" SortMemberPath="BankDate">
                     <DataGridTemplateColumn.CellTemplate>

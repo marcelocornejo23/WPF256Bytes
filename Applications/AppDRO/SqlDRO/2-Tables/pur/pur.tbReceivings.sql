@@ -87,6 +87,7 @@ CREATE TABLE [pur].[ReceivingsDetail](
 	[ConUser] [dbo].[UserName] NOT NULL,
 	[ConDate] [datetime] NULL,
 	[Incidence] [bit] NOT NULL default(0),
+	[Canceled] [bit] NOT NULL default(0),
  CONSTRAINT [PK_pur.ReceivingsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [ProductID] ASC, [BatchID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

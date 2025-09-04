@@ -518,7 +518,8 @@ namespace EdlDRO.Compras
     #endregion
 
     #region cmInvoice
-    public class cmInvoice : EdlERP.Acreedores.cmInvoice
+    //public class cmInvoice : EdlERP.Acreedores.cmInvoice
+    public class cmInvoice : EdlERP.Acreedores.cmDocInvDocs
     {
         #region Fields
         private int _stockid;

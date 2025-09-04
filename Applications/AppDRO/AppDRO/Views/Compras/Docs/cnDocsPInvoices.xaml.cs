@@ -23,13 +23,20 @@ namespace AppDRO
         private int _IvaTasaID = 0;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
+        private List<EdlERP.enTaxes> _TaxSupp = new List<EdlERP.enTaxes>();
         private List<EdlDRO.enTemplate> _Templates = new List<EdlDRO.enTemplate>();
         private bool SelItem;
         public cnDocsPInvoices()
         {
             _IsCnDocs = true;
+            EdlDRO.Compras.cmDocInvoice ndf = new EdlDRO.Compras.cmDocInvoice();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.StockID = 1;
+            ndf.Doc = "FC";
+            _oNewContext = ndf;
             EdlDRO.Compras.cmDocInvoice def = new EdlDRO.Compras.cmDocInvoice();
             Edl256.InpcHelper.ResetProperties(def);
+            def.Doc = "FC";
             _oDefContext = def;
             _oEntContext = new EdlDRO.Compras.cmDocInvoice();
             _oBrl = new BrlDRO.Compras.brDocsInvoices();
@@ -64,31 +71,65 @@ namespace AppDRO
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
-            FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
-            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
-            SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
-        }
-        #endregion
-
-        #region GetPenOrd
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
-        {
-            //GetPenOrd();
-        }
-        public void GetPenOrd()
-        {
-            if (objDoc.DocID != 0)
+            SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
+            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
+            SuppPayID.IsEnabled = false;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
-                try
+                btnOrdSearch.IsEnabled = true;
+                btnIngSearch.IsEnabled = true;
+                if (oSupplier.Name != null)
                 {
-                    //oBrl.GetPenOrd(objDoc.Orders, objDoc.SupplierID, objDoc.FacTypeID, objDoc.StockID);
+                    objDoc.SupplierID = oSupplier.SupplierID;
+                    objDoc.SuppPayID = oSupplier.SuppPayID == 0 ? oSupplier.SupplierID : oSupplier.SuppPayID;
+                    objDoc.Note = oSupplier.NoteInv;
+                    objDoc.Cai = "";
+                    objDoc.GciaIvaM = oSupplier.GciaIvaM;
+                    objDoc.CaiExp = new DateTime(2001, 01, 01);
+                    objDoc.DocLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
                 }
-                catch (Exception exCmd)
+                else
                 {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                    objDoc.SuppPayID = 0;
                 }
+                if (FormAction == Wpf256.Forms.Action.Insert)
+                {
+                    objDoc.InvTypeID = 0;
+                    objDoc.FacTypeID = 0;
+                    objDoc.FacItemID = 0;
+                    objDoc.PayTypeID = 0;
+                    objDoc.PayMethID = 0;
+                    objDoc.GciaTypeID = 0;
+                    objDoc.Detail.Clear();
+                }
+                SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
+                bool SelFirstItem = true;   //fuerza que se elija el primer item
+                                            //los q cargan ingresos seleccionana cualquier tipo de compra
+                                            //lo deberia determinar la orden de compra
+                FacTipoID.UpdList(objDoc.SupplierID, true, SelItem, SelFirstItem);
+                AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+                #region Impuestos
+                if (objDoc.SupplierID != 0)
+                {
+                    SetTaxes(objDoc);
+                }
+                #endregion
             }
+            else
+            {
+                if (oSupplier.Name != null)
+                {
+                    objDoc.AccDeuID = oSupplier.AccDeuID;
+                    objDoc.AccDeuName = oSupplier.AccDeuName;
+                    objDoc.AccAcrID = oSupplier.AccAcrID;
+                    objDoc.AccAcrName = oSupplier.AccAcrName;
+                    objDoc.GciaIvaM = oSupplier.GciaIvaM;
+                }
+                btnOrdSearch.IsEnabled = false;
+                btnIngSearch.IsEnabled = false;
+                FacTipoID.UpdList(objDoc.SupplierID, true, false);
+            }
+            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
         }
         #endregion
 
@@ -99,14 +140,27 @@ namespace AppDRO
             {
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    objDoc.FacTypeID = FacTipoID.oEntity.FacTypeID;
-                    objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
+                    objDoc.AccAcrID = FacTipoID.oEntity.AccAcrID;
+                    objDoc.AccAcrName = FacTipoID.oEntity.AccAcrName;
+                    objDoc.AccDeuID = FacTipoID.oEntity.AccDeuID;
+                    objDoc.AccDeuName = FacTipoID.oEntity.AccDeuName;
+                    objDoc.GciaTypeID = FacTipoID.oEntity.GciaTypeID;
+
+                    objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
                     objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
                     objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
                     objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
                     objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
-                    objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
+                    objDoc.DiscDue = FacTipoID.oEntity.DiscDue;
+                    objDoc.DaysFin = FacTipoID.oEntity.DaysFin;
+                    objDoc.DiscFin = FacTipoID.oEntity.DiscFin;
+                    objDoc.DueDate = objDoc.RecDate.AddDays(FacTipoID.oEntity.DaysDue);
+                    objDoc.FinDate = objDoc.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysDue : FacTipoID.oEntity.DaysFin);
+
                     InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.SupplierID, FacTipoID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                    PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                    objDoc.UpdEntry();
                 }
             }
             else
@@ -127,6 +181,50 @@ namespace AppDRO
             if (BarTitle != Template.BarTitle)
             {
                 Template.Setup();
+            }
+        }
+        #endregion
+
+        #region GetPenIng
+        private void btnIngSearch_Click(object sender, RoutedEventArgs e)
+        {
+            //GetPenIng();
+        }
+        public void GetPenIng()
+        {
+            if (objDoc.DocID != 0)
+            {
+                BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
+                try
+                {
+                    //oBrl.GetPenOrd(objDoc.Orders, objDoc.SupplierID, objDoc.FacTypeID, objDoc.StockID);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        #endregion
+
+        #region GetPenOrd
+        private void btnOrdSearch_Click(object sender, RoutedEventArgs e)
+        {
+            //GetPenOrd();
+        }
+        public void GetPenOrd()
+        {
+            if (objDoc.DocID != 0)
+            {
+                BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
+                try
+                {
+                    //oBrl.GetPenOrd(objDoc.Orders, objDoc.SupplierID, objDoc.FacTypeID, objDoc.StockID);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion
@@ -170,6 +268,107 @@ namespace AppDRO
                 }
                 finally { oBrE = null; }
             }
+        }
+        #endregion
+
+        #region SetTaxes
+        private void SetTaxes(EdlERP.Acreedores.cmDocInvDocs objDoc)
+        {
+            /// Solo permitira los impuestos generales (ej iva) y agregando 
+            /// solo los que estan asignados en la ficha del proveedor
+            _Taxes.Clear();
+            BrlERP.brTaxesSupp oBiz = new BrlERP.brTaxesSupp();
+            _TaxSupp = oBiz.GetList(objDoc.SupplierID, Wpf256.bcApplication._UserLog);
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            for (int i = 0; i < par.Taxes.Count; i++)
+            {
+                bool flag = par.Taxes[i].General ? true : false;
+                // si gciaivam>0 es un proveedor de medicamentos entonces
+                if (par.Taxes[i].TaxTypeID == 8 & objDoc.GciaIvaM > 0) flag = false;
+                // no carga el impuesto iva facturado
+                if (!flag)
+                {
+                    for (int j = 0; j < _TaxSupp.Count; j++)
+                    {
+                        if (par.Taxes[i].TaxID == _TaxSupp[j].TaxID)
+                        {
+                            flag = true;
+                            break;
+                        }
+                    }
+                }
+                if (flag)
+                {
+                    _Taxes.Add(par.Taxes[i]);
+                }
+            }
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                if (objDoc.TaxBook != null)
+                    objDoc.TaxBook.Clear();
+                objDoc.Taxes = _Taxes;
+            }
+            else
+            {
+                if (FormAction == Wpf256.Forms.Action.Update)
+                {
+                    if (objDoc.Taxes.Count == 0)
+                    {
+                        objDoc.Taxes = _Taxes;
+                    }
+                }
+                List<EdlERP.enTaxBook> _TaxBook = new List<EdlERP.enTaxBook>();
+                _TaxBook.AddRange(objDoc.TaxBook);
+                objDoc.TaxBook.Clear();
+                objDoc.TaxBook = _Taxes.Select(y => new EdlERP.enTaxBook
+                {
+                    TaxTypeID = y.TaxTypeID,
+                    TaxID = y.TaxID,
+                    Tasa = y.Tasa,
+                    AccountID = y.AccountID,
+                    AccountName = y.AccountName,
+                    ShortName = y.ShortName
+                }).ToList();
+                foreach (EdlERP.enTaxBook item in objDoc.TaxBook)
+                {
+                    foreach (EdlERP.enTaxBook itez in _TaxBook)
+                    {
+                        if (item.TaxID == itez.TaxID & item.Tasa == itez.Tasa)
+                        {
+                            item.AmountGrav = itez.AmountGrav;
+                            item.AmountTax = itez.AmountTax;
+                        }
+                    }
+                }
+                // agrega impuestos que fueron registrados pero que actualmente en la ficha del proveedor se encuentran inactivos
+                foreach (EdlERP.enTaxBook item in _TaxBook)
+                {
+                    bool flag = false;
+                    foreach (EdlERP.enTaxBook itez in objDoc.TaxBook)
+                    {
+                        if (item.TaxID == itez.TaxID)
+                        {
+                            flag = true;
+                            break;
+                        }
+                    }
+                    if (!flag)
+                    {
+                        objDoc.TaxBook.Add(new EdlERP.enTaxBook()
+                        {
+                            TaxTypeID = item.TaxTypeID,
+                            TaxID = item.TaxID,
+                            Tasa = item.Tasa,
+                            AccountID = item.AccountID,
+                            AccountName = item.AccountName,
+                            ShortName = item.ShortName,
+                            AmountGrav = item.AmountGrav,
+                            AmountTax = item.AmountTax
+                        });
+                    }
+                }
+            }
+            objDoc.SetTaxes(false);
         }
         #endregion
 
