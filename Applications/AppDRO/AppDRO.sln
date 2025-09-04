@@ -45,6 +45,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipFElect", "..\..\WebS
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDRO", "AppDRO\AppDRO.csproj", "{957620AE-D72E-4065-AFF0-CBE34BBB187F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipLogin", "..\..\WebServices\WslAfipLogin\WslAfipLogin.csproj", "{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -137,6 +139,10 @@ Global
 		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -145,7 +151,7 @@ Global
 		SolutionGuid = {4A4471C8-2070-4752-8B4D-E32D29E41C8F}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 22
+		SccNumberOfProjects = 23
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -212,5 +218,8 @@ Global
 		SccProjectUniqueName21 = AppDRO\\AppDRO.csproj
 		SccProjectName21 = AppDRO
 		SccLocalPath21 = AppDRO
+		SccProjectUniqueName22 = ..\\..\\WebServices\\WslAfipLogin\\WslAfipLogin.csproj
+		SccProjectName22 = ../../WebServices/WslAfipLogin
+		SccLocalPath22 = ..\\..\\WebServices\\WslAfipLogin
 	EndGlobalSection
 EndGlobal

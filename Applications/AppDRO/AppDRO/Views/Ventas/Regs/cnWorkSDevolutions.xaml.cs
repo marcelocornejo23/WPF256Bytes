@@ -110,7 +110,7 @@ namespace AppDRO
                 Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
                 if (ucp != null)
                 {
-                    cnRegsSDevolutions cnReg = (cnRegsSDevolutions)ucp.ucParent
+                    cnRegsSDevolutions cnReg = (cnRegsSDevolutions)ucp.ucParent;
                     if (cnReg != null)
                     {
                         cnReg.WorkOrdersExpand();
