@@ -188,16 +188,31 @@ namespace AppDRO
         #region GetPenIng
         private void btnIngSearch_Click(object sender, RoutedEventArgs e)
         {
-            //GetPenIng();
+            GetPenIng();
         }
         public void GetPenIng()
         {
-            if (objDoc.DocID != 0)
+            if (objDoc.SupplierID != 0)
             {
-                BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
+                BrlDRO.Compras.brDocsInvoices oBrl = new BrlDRO.Compras.brDocsInvoices();
                 try
                 {
-                    //oBrl.GetPenOrd(objDoc.Orders, objDoc.SupplierID, objDoc.FacTypeID, objDoc.StockID);
+                    int ItemCount = oBrl.GetReceivings(objDoc.Receivings, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
+                    if (ItemCount == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN INGRESO PENDIENTE");
+                    }
+                    else
+                    {
+                        if (ItemCount > 1)
+                        {
+                            QueryShow(ItemCount);
+                        }
+                        else
+                        {
+                            ItemShow(0);
+                        }
+                    }
                 }
                 catch (Exception exCmd)
                 {
@@ -210,16 +225,31 @@ namespace AppDRO
         #region GetPenOrd
         private void btnOrdSearch_Click(object sender, RoutedEventArgs e)
         {
-            //GetPenOrd();
+            GetPenOrd();
         }
         public void GetPenOrd()
         {
-            if (objDoc.DocID != 0)
+            if (objDoc.SupplierID != 0)
             {
-                BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
+                BrlDRO.Compras.brDocsInvoices oBrl = new BrlDRO.Compras.brDocsInvoices();
                 try
                 {
-                    //oBrl.GetPenOrd(objDoc.Orders, objDoc.SupplierID, objDoc.FacTypeID, objDoc.StockID);
+                    int ItemCount = oBrl.GetOrders(objDoc.Orders, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
+                    if (ItemCount == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUNA ORDEN DE COMPRA PENDIENTE");
+                    }
+                    else
+                    {
+                        if (ItemCount > 1)
+                        {
+                            QueryShow(ItemCount);
+                        }
+                        else
+                        {
+                            ItemShow(0);
+                        }
+                    }
                 }
                 catch (Exception exCmd)
                 {

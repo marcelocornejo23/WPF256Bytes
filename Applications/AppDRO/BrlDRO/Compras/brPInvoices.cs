@@ -162,5 +162,79 @@ namespace BrlDRO.Compras
             }
         }
         #endregion
+
+        #region GetReceivings
+        public int GetReceivings(List<EdlDRO.Compras.cmReceiving> oEntities, int SupplierID, string UserLog)
+        {
+            List<EdlDRO.Compras.cmReceiving> oCollection = new List<EdlDRO.Compras.cmReceiving>();
+            DalDRO.Compras.daInvoices oDal = new DalDRO.Compras.daInvoices();
+            try
+            {
+                DataTable dt = oDal.GetReceivings(SupplierID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Compras.cmReceiving oEntity = new EdlDRO.Compras.cmReceiving();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.RemLet = dr["RemLet"].ToString().Trim();
+                    oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);
+                    oEntity.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["RemNum"]);
+                    oEntity.InvLet = dr["InvLet"].ToString().Trim();
+                    oEntity.InvPto = Bdl256.fnHelper.ConvertToInt32(dr["InvPto"]);
+                    oEntity.InvNum = Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["SuppPayID"]);
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+                oEntities.Clear();
+                oEntities.AddRange(oCollection.OrderBy(x => x.DocDate));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+
+        #region GetOrders
+        public int GetOrders(List<EdlDRO.Compras.cmOrder> oEntities, int SupplierID, string UserLog)
+        {
+            List<EdlDRO.Compras.cmOrder> oCollection = new List<EdlDRO.Compras.cmOrder>();
+            DalDRO.Compras.daInvoices oDal = new DalDRO.Compras.daInvoices();
+            try
+            {
+                DataTable dt = oDal.GetReceivings(SupplierID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Compras.cmOrder oEntity = new EdlDRO.Compras.cmOrder();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
+                    oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["SuppPayID"]);
+                    oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
+                    oEntity.DesTyp = dr["DesTyp"].ToString().Trim();
+                    oEntity.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
+                    oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
+                    oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
+                    oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+                    oCollection.Add(oEntity);
+                }
+                oEntities.Clear();
+                oEntities.AddRange(oCollection.OrderBy(x => x.DocDate));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
     }
 }

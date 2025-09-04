@@ -780,6 +780,9 @@ namespace EdlDRO.Compras
             DocTyp = "FC";
         }
 
+        public List<cmReceiving> Receivings = new List<cmReceiving>();
+        public List<cmOrder> Orders = new List<cmOrder>();
+
         #region Detail
         public cmDocInvoice()
         {
