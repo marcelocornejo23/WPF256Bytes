@@ -973,6 +973,84 @@ namespace Wpf256
         public double width;
         public string stylename;
     }
+    public class ecDataGridColumnDocID: ecDataGridColumn
+    {
+        public ecDataGridColumnDocID()
+        {
+            name = "DocID";
+            classname = "Wpf256.CustomControls.ccLblTextBox";
+            stringformat = "00000000;;########";
+            alignment = TextAlignment.Right;   
+            width = 60;
+        }
+    }
+    public class ecDataGridColumnDocLet : ecDataGridColumn
+    {
+        public ecDataGridColumnDocLet()
+        {
+            classname = "Wpf256.CustomControls.ccLblTextBox";
+            stringformat = "";
+            alignment = TextAlignment.Center;
+            width = 20;
+        }
+    }
+    public class ecDataGridColumnDocPto : ecDataGridColumn
+    {
+        public ecDataGridColumnDocPto()
+        {
+            name = "DocPto";
+            header = "PTO";
+            classname = "Wpf256.CustomControls.ccLblTextBox";
+            stringformat = "0000;;####";
+            alignment = TextAlignment.Right;
+            width = 40;
+        }
+    }
+    public class ecDataGridColumnDocDate : ecDataGridColumn
+    {
+        public ecDataGridColumnDocDate()
+        {
+            ordnum = 1;
+            name = "DocDate";
+            header = "FECHA";
+            classname = "Wpf256.CustomControls.ccLblDatePicker";
+            stringformat = "dd/MM/yy";
+            alignment = TextAlignment.Left;
+            width = 80;
+        }
+    }
+    public class ecDataGridColumnEntityID : ecDataGridColumn
+    {
+        public ecDataGridColumnEntityID()
+        {
+            classname = "Wpf256.CustomControls.ccLblTextBox";
+            stringformat = "00000;;#####";
+            alignment = TextAlignment.Center;
+            width = 45;
+        }
+    }
+    public class ecDataGridColumnEntityName : ecDataGridColumn
+    {
+        public ecDataGridColumnEntityName()
+        {
+            classname = "Wpf256.CustomControls.ccLblTextBox";
+            stringformat = "";
+            alignment = TextAlignment.Left;
+            width = 200;
+        }
+    }
+    public class ecDataGridColumnAmount : ecDataGridColumn
+    {
+        public ecDataGridColumnAmount()
+        {
+            name = "Amount";
+            header = "IMPORTE";
+            classname = "Wpf256.CustomControls.ccLblTextBox";
+            stringformat = "###,###,###.00;;#";
+            alignment = TextAlignment.Right;
+            width = 90;
+        }
+    }
     #endregion
 
     #region WindowBehavior

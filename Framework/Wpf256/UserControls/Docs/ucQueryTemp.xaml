@@ -24,7 +24,15 @@
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
             </DataGrid.Columns>
         </cc:bcDataGrid>
-        <TextBlock x:Name="txtQuery" Grid.Row="1" 
-            Style="{DynamicResource TextBlockQueryStyle}"/>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="txtQueryTex" Grid.Column="0"
+                Style="{DynamicResource TextBlockQueryTexStyle}"/>
+            <TextBlock x:Name="txtQueryQty" Grid.Column="1" 
+                Style="{DynamicResource TextBlockQueryQtyStyle}"/>
+        </Grid>
     </Grid>
 </UserControl>

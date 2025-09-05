@@ -65,13 +65,19 @@ namespace Wpf256
                 dtg.Width = dtg.Width + 7 + 5; // columna index
                 this.Width = dtg.Width;
             }
-            var txt = (TextBlock)this.FindName("txtQuery");
+            var txt = (TextBlock)this.FindName("txtQueryQty");
+            double QtyWidth = 120;
             if (txt != null)
             {
-                txt.Width = this.Width;
-                txt.Text = "" +"Ingrese el Número de Renglón o DOBLE CLICK en la Fila que Desea Seleccionar" + Environment.NewLine + "ESC para Cancelar";
+                txt.Width = QtyWidth;
+                txt.Text = "REGISTROS: " + oColData.Count.ToString().Trim();
             }
-
+            txt = (TextBlock)this.FindName("txtQueryTex");
+            if (txt != null)
+            {
+                txt.Width = this.Width - QtyWidth;
+                txt.Text = "" + "Ingrese el Número de Renglón o DOBLE CLICK en la Fila que Desea Seleccionar" + Environment.NewLine + "ESC para Cancelar";
+            }
         }
         #endregion
 

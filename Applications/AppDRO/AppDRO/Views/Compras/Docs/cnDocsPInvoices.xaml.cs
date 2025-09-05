@@ -188,30 +188,20 @@ namespace AppDRO
         #region GetPenIng
         private void btnIngSearch_Click(object sender, RoutedEventArgs e)
         {
-            GetPenIng();
-        }
-        public void GetPenIng()
-        {
             if (objDoc.SupplierID != 0)
             {
                 BrlDRO.Compras.brDocsInvoices oBrl = new BrlDRO.Compras.brDocsInvoices();
                 try
                 {
-                    int ItemCount = oBrl.GetReceivings(objDoc.Receivings, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
+                    int ItemCount = oBrl.GetReceivings(_aEntCollection, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
                     if (ItemCount == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN INGRESO PENDIENTE");
                     }
                     else
                     {
-                        if (ItemCount > 1)
-                        {
-                            QueryShow(ItemCount);
-                        }
-                        else
-                        {
-                            ItemShow(0);
-                        }
+                        IngSetDataGrid();
+                        AuxQueryShow();
                     }
                 }
                 catch (Exception exCmd)
@@ -219,36 +209,38 @@ namespace AppDRO
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }
+        }
+        private void IngSetDataGrid()
+        {
+            _aGrdCollection.Clear();
+            _aGrdCollection.Add(new ecDataGridColumnDocDate());
+            _aGrdCollection.Add(new ecDataGridColumnDocID() { header = "INGRESO", ordnum = 2 });
+            _aGrdCollection.Add(new ecDataGridColumnEntityName() { name = "AgentName", header = "AGENTE", ordnum = 3 });
+            _aGrdCollection.Add(new ecDataGridColumnDocPto() { name="RemPto", header = "PTO", ordnum = 4 });
+            _aGrdCollection.Add(new ecDataGridColumnDocID() { name = "RemNum", header = "REMITO", ordnum = 5 });
+            _aGrdCollection.Add(new ecDataGridColumnDocLet() { name = "InvLet", header = "L", ordnum = 6 });
+            _aGrdCollection.Add(new ecDataGridColumnDocPto() { name = "InvPto", header = "PTO", ordnum = 7 });
+            _aGrdCollection.Add(new ecDataGridColumnDocID() { name = "RemPto", header = "FACTURA", ordnum = 8 });
         }
         #endregion
 
         #region GetPenOrd
         private void btnOrdSearch_Click(object sender, RoutedEventArgs e)
         {
-            GetPenOrd();
-        }
-        public void GetPenOrd()
-        {
             if (objDoc.SupplierID != 0)
             {
                 BrlDRO.Compras.brDocsInvoices oBrl = new BrlDRO.Compras.brDocsInvoices();
                 try
                 {
-                    int ItemCount = oBrl.GetOrders(objDoc.Orders, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
+                    int ItemCount = oBrl.GetOrders(_aEntCollection, objDoc.SupplierID, Wpf256.bcApplication._UserLog);
                     if (ItemCount == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUNA ORDEN DE COMPRA PENDIENTE");
                     }
                     else
                     {
-                        if (ItemCount > 1)
-                        {
-                            QueryShow(ItemCount);
-                        }
-                        else
-                        {
-                            ItemShow(0);
-                        }
+                        OrdSetDataGrid();
+                        AuxQueryShow();
                     }
                 }
                 catch (Exception exCmd)
@@ -256,6 +248,13 @@ namespace AppDRO
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }
+        }
+        private void OrdSetDataGrid()
+        {
+            _aGrdCollection.Clear();
+            _aGrdCollection.Add(new ecDataGridColumnDocDate());
+            _aGrdCollection.Add(new ecDataGridColumnEntityName() { name = "SupplierName", header = "PROVEEDOR", ordnum = 2 });
+            _aGrdCollection.Add(new ecDataGridColumnDocID() { header = "INGRESO", ordnum = 3 });
         }
         #endregion
 

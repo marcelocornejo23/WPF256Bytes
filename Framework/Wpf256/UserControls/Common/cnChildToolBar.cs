@@ -24,6 +24,8 @@ namespace Wpf256
         public List<Edl256.cmBaseINPC> _oEntCollection = new List<Edl256.cmBaseINPC>();
         public List<Edl256.edTemplate> _oCtrCollection = new List<Edl256.edTemplate>();
         public List<ecDataGridColumn> _oGrdCollection = new List<ecDataGridColumn>();
+        public List<ecDataGridColumn> _aGrdCollection = new List<ecDataGridColumn>();
+        public List<Edl256.cmBaseINPC> _aEntCollection = new List<Edl256.cmBaseINPC>();
         public Edl256.cmBaseINPC _oDefContext;
         public Edl256.cmBaseINPC _oNewContext;
         public Brl256.brINPC _oBrl;

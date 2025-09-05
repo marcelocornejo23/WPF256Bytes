@@ -164,7 +164,7 @@ namespace BrlDRO.Compras
         #endregion
 
         #region GetReceivings
-        public int GetReceivings(List<EdlDRO.Compras.cmReceiving> oEntities, int SupplierID, string UserLog)
+        public int GetReceivings(List<Edl256.cmBaseINPC> oEntities, int SupplierID, string UserLog)
         {
             List<EdlDRO.Compras.cmReceiving> oCollection = new List<EdlDRO.Compras.cmReceiving>();
             DalDRO.Compras.daInvoices oDal = new DalDRO.Compras.daInvoices();
@@ -201,7 +201,7 @@ namespace BrlDRO.Compras
         #endregion
 
         #region GetOrders
-        public int GetOrders(List<EdlDRO.Compras.cmOrder> oEntities, int SupplierID, string UserLog)
+        public int GetOrders(List<Edl256.cmBaseINPC> oEntities, int SupplierID, string UserLog)
         {
             List<EdlDRO.Compras.cmOrder> oCollection = new List<EdlDRO.Compras.cmOrder>();
             DalDRO.Compras.daInvoices oDal = new DalDRO.Compras.daInvoices();
