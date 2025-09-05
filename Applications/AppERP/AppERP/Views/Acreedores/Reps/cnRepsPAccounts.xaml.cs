@@ -294,5 +294,10 @@ namespace AppERP
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlERP.Acreedores.rfAccount obj = (EdlERP.Acreedores.rfAccount)_oEntContext;
+        }
     }
 }

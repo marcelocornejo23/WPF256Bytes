@@ -43,7 +43,7 @@ namespace Wpf256
         #endregion
 
         #region Build
-        public void Build(List<ecDataGridColumn> oCollection, List<Edl256.cmBaseINPC> oColData, double ContainerHeight)
+        public void Build(List<ecDataGridColumn> oCollection, List<Edl256.cmBaseINPC> oColData, double ContainerHeight, bool MultipleSelection=false)
         {
             int QueryRowIndex = 0;
             foreach (Edl256.cmBaseINPC obj in oColData)
@@ -54,6 +54,7 @@ namespace Wpf256
             var dtg = (CustomControls.bcDataGrid)this.FindName("dtgQuery");
             if (dtg != null)
             {
+                if (MultipleSelection) { dtg.SelectionMode = (DataGridSelectionMode)SelectionMode.Extended; }
                 dtg.ItemsSource = oColData;
                 dtg.Build(oCollection);
                 double ParentHeight = _FormHeight + ContainerHeight;

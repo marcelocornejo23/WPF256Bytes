@@ -25,7 +25,6 @@ namespace Wpf256
 {
     public partial class ucReps : bcChildWindow
     {
-        Edl256.cmReps objRep;
         private string RepParams = "";
         private string MsgRep = "";
         private bool ErrRep = false;
@@ -44,8 +43,6 @@ namespace Wpf256
             Loaded += OnLoaded;
             Unloaded += base.ucUnLoaded;
             InitializeComponent();
-            DataContext = new Edl256.cmReps();
-            objRep = (Edl256.cmReps)DataContext;
         }
 
         #region Loaded
@@ -71,6 +68,7 @@ namespace Wpf256
         {
             try
             {
+                Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
                 RepParams = GetRepParams();
                 ReportName = Report.DisplayValue;
                 if (STypes.Visibility == Visibility.Visible)
@@ -423,6 +421,7 @@ namespace Wpf256
         #region ReportValueChanged
         private void Report_ValueChanged(object sender, RoutedEventArgs e)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             ReportName = Report.DisplayValue;
             if (STypes.Visibility == Visibility.Visible)
             {
@@ -451,7 +450,7 @@ namespace Wpf256
         #region ReportTarget
         private void RepTarget_ValueChanged(object sender, RoutedEventArgs e)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             switch (RepTarget.SelectedIndex)
             {
                 case 0:
@@ -486,7 +485,7 @@ namespace Wpf256
         }
         private void grdPrinterEnabled(bool Enabled)
         {
-            Edl256.cmReps obj = (Edl256.cmReps)DataContext;
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             PrnTrays.IsEnabled = Enabled;
             PrnCopies.IsEnabled = Enabled;
             PrnParcial.IsEnabled = Enabled;
@@ -501,6 +500,7 @@ namespace Wpf256
         }
         private void grdFilesEnabled(bool Enabled)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             FileName.IsEnabled = objRep.Files;
             FileName.cntIsRequiredChanged(objRep.Files);
             Folder.IsEnabled = objRep.Files;
@@ -519,6 +519,7 @@ namespace Wpf256
         }
         private void grdEmailEnabled(bool Enabled)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             grdEmail.Visibility = objRep.Files & Enabled ? Visibility.Visible : Visibility.Collapsed;
             EmailToAddress.IsEnabled = objRep.Files ? Enabled : false;
             EmailSubject.IsEnabled = objRep.Files ? Enabled : false;
@@ -526,6 +527,7 @@ namespace Wpf256
         }
         private void btnFileTXT_Click(object sender, RoutedEventArgs e)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             objRep.FileTXT = !objRep.FileTXT;
             btnFileTXT.Tag = objRep.FileTXT.ToString();
             grdTxt.Visibility = objRep.FileTXT ? Visibility.Visible : Visibility.Collapsed;
@@ -535,6 +537,7 @@ namespace Wpf256
 
         private void btnFileXLS_Click(object sender, RoutedEventArgs e)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             objRep.FileXLS = !objRep.FileXLS;
             btnFileXLS.Tag = objRep.FileXLS ? "True" : "False";
             grdFilesEnabled(true);
@@ -543,6 +546,7 @@ namespace Wpf256
 
         private void btnFilePDF_Click(object sender, RoutedEventArgs e)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             objRep.FilePDF = !objRep.FilePDF;
             btnFilePDF.Tag = objRep.FilePDF ? "True" : "False";
             grdFilesEnabled(true);
@@ -551,12 +555,14 @@ namespace Wpf256
 
         private void btnFileZIP_Click(object sender, RoutedEventArgs e)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             objRep.FileZIP = !objRep.FileZIP;
             btnFileZIP.Tag = objRep.FileZIP ? "True" : "False";
         }
 
         private void btnEmail_Click(object sender, RoutedEventArgs e)
         {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
             objRep.Email = !objRep.Email;
             grdEmailEnabled(objRep.Email);
             btnEmail.Tag = objRep.Email ? "True" : "False";
@@ -592,12 +598,10 @@ namespace Wpf256
                 {
                     oCF = cf;
                     oCR = rc;
-                    //Wpf256.ReportHelper.Build(oCR, objRep.VerticalOrientation, dt, ReportName, RepParams);
                 }
             }
             catch (Exception exCmd)
             {
-                //CustomControls.TaskDialog.ShowException(ReportName, exCmd);
                 throw (exCmd);
             }
         }

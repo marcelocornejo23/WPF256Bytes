@@ -11144,5 +11144,10 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.Estadisticas.rfSProducts obj = (EdlDRO.Estadisticas.rfSProducts)_oEntContext;
+        }
     }
 }
