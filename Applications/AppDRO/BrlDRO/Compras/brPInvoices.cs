@@ -207,7 +207,7 @@ namespace BrlDRO.Compras
             DalDRO.Compras.daInvoices oDal = new DalDRO.Compras.daInvoices();
             try
             {
-                DataTable dt = oDal.GetReceivings(SupplierID, UserLog);
+                DataTable dt = oDal.GetOrders(SupplierID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.cmOrder oEntity = new EdlDRO.Compras.cmOrder();
