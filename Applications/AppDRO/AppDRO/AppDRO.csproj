@@ -2558,6 +2558,11 @@
     </EmbeddedResource>
     <None Include="AppDRO_TemporaryKey.pfx" />
     <None Include="Docs\256DROErrores.docx" />
+    <None Include="Docs\256DROInstructivo.docx" />
+    <None Include="Docs\ALFABETA-ESTRUCTURA ARCHIVO-MANUAL-DAT.xlsx" />
+    <None Include="Docs\ALFABETA-ESTRUCTURA ARCHIVO-MANUAL-NUEVAVERSION-DAT.xlsx" />
+    <None Include="Docs\ALFABETA-ESTRUCTURA ARCHIVO-MANUALDAT.xlsx" />
+    <None Include="Docs\Compras.docx" />
     <None Include="packages.config" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
