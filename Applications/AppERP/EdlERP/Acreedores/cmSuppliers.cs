@@ -67,6 +67,7 @@ namespace EdlERP
         private string _noteinv;
         private int _supppayid;
         private string _supppayname;
+        private int _codcliente;
         #endregion
 
         #region Properties
@@ -372,6 +373,11 @@ namespace EdlERP
         {
             get { return _supppayname; }
             set { _supppayname = value; RaisePropertyChanged("SuppPayName"); }
+        }
+        public int CodCliente
+        {
+            get { return _codcliente; }
+            set { _codcliente = value; RaisePropertyChanged("CodCliente"); }
         }
         #endregion
 

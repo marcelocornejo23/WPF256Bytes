@@ -106,11 +106,16 @@
         <cc:ccLblTextBox Grid.Row="11" x:Name="IngBExcPer" 
             Key="Porcentaje:" cntMargin="260,0,0,0"   
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-
         <cc:ccLblTextBox Grid.Row="12" x:Name="GciaInsc" 
             cntTabOrder="13"
             valBinding="True"     
             Style="{DynamicResource accGciaInscStyle}"/>
+        <cc:ccLblTextBox Grid.Row="12" x:Name="CodCliente" 
+            Key="Codigo Cliente:" cntMargin="260,0,0,0"
+            valWidth="40" txtMaxLength="5" RangeSelector=""
+            txtStringFormatEnabled="#####" valBinding="True"
+            txtStringFormatDisabled="00000;;#####"     
+            Style="{DynamicResource genEntIDStyle}"/>
         <cc:ccLblTextBox Grid.Row="13" x:Name="GciaComm" 
             Key="Gcia. Comision:" valBinding="true"   
             Style="{DynamicResource wpfDisc2DecStyle}"/>
@@ -132,7 +137,6 @@
             Key="Porcentaje:" valBinding="true"
             cntMargin="260,0,0,0"   
             Style="{DynamicResource wpfDisc2DecStyle}"/>
-
         <cc:ccLblTextBox Grid.Row="15" x:Name="GciaIvaE" 
             Key="Gcia. Tasa Iva:" valBinding="true"
             Style="{DynamicResource wpfDisc2DecStyle}"/>
