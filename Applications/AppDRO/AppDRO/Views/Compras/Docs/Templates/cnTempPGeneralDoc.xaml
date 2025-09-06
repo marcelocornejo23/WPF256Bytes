@@ -19,12 +19,13 @@
         <cc:ccLblCheckBox Grid.Row="1" x:Name="UpdReplCost" 
             Key="Actualizar Costo Reposicion" lblWidth="140"
             valBinding="True" cntMargin="0,0,10,0"  
-            Style="{DynamicResource LblCheckBoxStyle}"/>        
-        <cc:ccLblTextBox Grid.Row="1" x:Name="PurchaseOrder" 
-            Key="Orden de Compra:" lblWidth="90" 
-            valBinding="True" valWidth="90"
-            cntMargin="160,0,10,0" cntIsGridQuery="True"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="DaysDel" 
+            Key="Plazo de Entrega (Dias):" lblWidth="120"
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" cntMargin="190,0,10,0"
+            txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
             Key="Obs:" lblWidth="30" cntMargin="0,0,0,0"
             cntTabOrder="7" valBinding="True" 

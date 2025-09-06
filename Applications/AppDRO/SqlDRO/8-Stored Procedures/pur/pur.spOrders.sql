@@ -128,6 +128,7 @@ End
 Return @Flag
 GO
 
+
 Create Or Alter Procedure [pur].[uspAddDocsOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -147,17 +148,17 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[Orders]
 				(StockID,InvTypeID,FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,
-					TemplateID,DesTyp,DesID,
+					TemplateID,DesTyp,DesID,DaysDel,
 					PayTypeID,PayMethID,DaysVal,DaysDue,DiscountG,DecPrice,
 					LaboratoryID,Priority,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,
-					TemplateID,DesTyp,DesID,
+					TemplateID,DesTyp,DesID,DaysDel,
 					PayTypeID,PayMethID,DaysVal,DaysDue,DiscountG,DecPrice,
 					LaboratoryID,Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
 						DocDate smalldatetime,SupplierID int,SuppPayID int,
-						TemplateID int,DesTyp char(2),DesID int,
+						TemplateID int,DesTyp char(2),DesID int,DaysDel int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						DiscountG smallmoney,DecPrice tinyint,
 						LaboratoryID int,Priority tinyint,Note varchar(250))		
@@ -203,7 +204,7 @@ Begin
 			Update [pur].[Orders]
 				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
 					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
-					DocDate=x.DocDate,
+					DocDate=x.DocDate,DaysDel=x.DaysDel,
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					TemplateID=x.TemplateID,DesTyp=x.DesTyp,DesID=x.DesID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,
@@ -216,7 +217,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,StockID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
 						DocDate smalldatetime,SupplierID int,SuppPayID int,
-						TemplateID int,DesTyp char(2),DesID int,
+						TemplateID int,DesTyp char(2),DesID int,DaysDel int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						DiscountG smallmoney,DecPrice tinyint,
 						LaboratoryID int,Priority tinyint,Note varchar(250),StdID char(1))  x
@@ -235,38 +236,6 @@ Begin
 		Declare @ErrorID int,@RaisError bit=1
 		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [pur].[uspDelDocsOrders] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [pur].[Orders]
-			Where DocID In (Select DocID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int))
-		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -296,6 +265,40 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+
+Create Or Alter Procedure [pur].[uspDelDocsOrders] 
+	(
+		@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@UserLog varchar(20)
+	)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [pur].[Orders]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

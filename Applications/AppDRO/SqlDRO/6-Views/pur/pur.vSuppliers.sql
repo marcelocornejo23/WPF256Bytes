@@ -15,7 +15,7 @@ As
 			and y.FacTypeID=z.FacTypeID and y.FacItemID=z.FacItemID
 GO
 
-Create Or Alter View [pur].[vSuppliers]
+Create or Alter  View [pur].[vSuppliers]
 As
 	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,
 		a.admdoc,a.taxname,a.cuit,a.ivaid,IvaName=isnull(d.Name,''),
@@ -30,7 +30,7 @@ As
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
 		a.email,a.phone,a.fax,a.contact,a.note,a.GciaAutoRetencion,
-		a.upduser,a.upddate,a.creuser,a.credate,
+		a.upduser,a.upddate,a.creuser,a.credate,a.codcliente,
 		a.NoteInv,a.SuppPayID,SuppPayName=isnull(c.Name,''),a.InvProd,
 		InvTypeID=isnull(z.InvTypeID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
@@ -53,3 +53,5 @@ As
 		Left Outer Join [pur].[vFacTypesEnt] z On y.EntityID=z.EntityID 
 			and y.FacTypeID=z.FacTypeID and y.FacItemID=z.FacItemID
 GO
+
+

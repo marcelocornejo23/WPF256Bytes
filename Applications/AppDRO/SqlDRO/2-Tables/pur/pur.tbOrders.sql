@@ -59,6 +59,7 @@ CREATE TABLE [pur].[Orders](
 	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(0),
+	[DaysDel] [int] NOT NULL DEFAULT(0),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],

@@ -368,6 +368,12 @@
                     </cc:ceDataGrid>
                     <erp:ccCboSuppliers Grid.Row="3" x:Name="SuppPayID" 
                         Style="{DynamicResource gecSupplierStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="CodCliente" 
+                        Key="Codigo Cliente:" cntMargin="300,0,0,0"
+                        valWidth="45" txtMaxLength="5" RangeSelector=""
+                        txtStringFormatEnabled="#####" valBinding="True"
+                        txtStringFormatDisabled="00000;;#####"     
+                        Style="{DynamicResource genEntIDStyle}"/>                    
                     <cc:ceDataGrid x:Name="dtgSubAccounts" Grid.Row="4" 
                         Margin="10,10,10,10" cntIsRequired="False"
                         Width="460" Height="80" 

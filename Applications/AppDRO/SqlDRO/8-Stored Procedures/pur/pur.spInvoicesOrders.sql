@@ -8,12 +8,12 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.DocDate,
+		Select a.DocID,a.DocDate,a.DaysDel,
 			a.SupplierID,a.SupplierName,a.SuppPayID,
 			a.TemplateID,a.DesTyp,a.DesID,a.DiscountG,
 			a.PayTypeID,a.DaysDue,a.PayMethID,a.DaysVal
 		From [pur].[vOrders] a
-		Where a.SupplierID=@SupplierID and a.StdID='X'
+		Where a.SupplierID=@SupplierID and a.StdID=''
 	End Try
 	Begin Catch
 		Set @Flag=-1

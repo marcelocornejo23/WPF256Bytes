@@ -7,10 +7,10 @@ AS
 Begin
 	Declare @RetVal Money
 	Select Top 1 @RetVal=case 
-		when b.PPrice is not null then b.PPrice else a.UPrice end
+		when b.PPrice is not null then b.PPrice else a.LPrice end
 	From [pro].[Products] a
 	Left Outer Join [alf].[UpdPrices] b On a.AlfaBetaID=b.AlfaBetaID
-		and a.AlfaBetaID>0 and a.UpdUPrice=1
+		and a.AlfaBetaID>0 and a.UpdLPrice=1
 		and b.PPriceDate<@DocDate
 	Where a.ProductID=@ProductID
 	Order By b.PPriceDate Desc

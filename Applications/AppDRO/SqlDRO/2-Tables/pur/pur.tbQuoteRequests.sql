@@ -46,6 +46,7 @@ CREATE TABLE [pur].[QuoteRequests](
 	[DaysVal] [int] NOT NULL Default(0),
 	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[DecPrice] [tinyint] NOT NULL Default(2),
+	[DaysDel] [int] NOT NULL DEFAULT(0),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],

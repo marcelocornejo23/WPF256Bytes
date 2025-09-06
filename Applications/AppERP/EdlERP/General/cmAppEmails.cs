@@ -58,8 +58,8 @@ namespace EdlERP
             switch (ColumnName)
             {
                 case "Email":
-                    if (String.IsNullOrEmpty(Email))
-                        ErrorMsg = "DEBE INGRESAR LA DIRECCION DE EMAIL";
+                    if (String.IsNullOrEmpty(_email))
+                       ErrorMsg = "DEBE INGRESAR LA DIRECCION DE EMAIL";
                     else
                     {
                         if(!Edl256.Helper.IsValidEmail(Email))

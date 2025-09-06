@@ -206,6 +206,7 @@ namespace BrlDRO
                     oEntity.NoteInv = dr["NoteInv"].ToString().Trim();
                     oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["SuppPayID"]);
                     oEntity.SuppPayName = dr["SuppPayName"].ToString().Trim();
+                    oEntity.CodCliente = Bdl256.fnHelper.ConvertToInt32(dr["CodCliente"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

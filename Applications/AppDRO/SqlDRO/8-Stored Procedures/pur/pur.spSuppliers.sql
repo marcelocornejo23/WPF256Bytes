@@ -138,7 +138,7 @@ Begin
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
-			invprod,invtypeid,
+			invprod,invtypeid,codcliente,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			gciatypeid,accdeuid,accdeuname,accacrid,accacrname'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
@@ -177,7 +177,7 @@ Begin
 			Insert Into [pur].[Suppliers]
 				(Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,
-					GciaIvaE,GciaIvaM,
+					GciaIvaE,GciaIvaM,CodCliente,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,GciaAutoRetencion,
 					BankID,BankAccount,CBU,AddressStreet,
@@ -186,7 +186,7 @@ Begin
 					Note,NoteInv,SuppPayID,InvProd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,
-					GciaIvaE,GciaIvaM,
+					GciaIvaE,GciaIvaM,CodCliente,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,GciaAutoRetencion,
 					BankID,BankAccount,CBU,AddressStreet,
@@ -201,7 +201,7 @@ Begin
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
 						IngBTypeID tinyint,IngBInsc char(10),GciaAutoRetencion bit,
 						BankID int,BankAccount char(16),CBU char(22),SuppPayID int,
-						AddressStreet varchar(80),
+						AddressStreet varchar(80),CodCliente int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
@@ -262,7 +262,7 @@ Begin
 					SuppTypeID=x.SuppTypeID,TaxName=x.TaxName,
 					Cuit=x.Cuit,IvaID=x.IvaID,
 					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
-					GciaComm=x.GciaComm,
+					GciaComm=x.GciaComm,CodCliente=x.CodCliente,
 					GciaIvaE=x.GciaIvaE,GciaIvaM=x.GciaIvaM,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
 					GciaExcPer=x.GciaExcPer,GciaAutoRetencion=x.GciaAutoRetencion,
@@ -278,7 +278,7 @@ Begin
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,AdmDoc bit,
-						GroupID tinyint,SuppTypeID tinyint,
+						GroupID tinyint,SuppTypeID tinyint,CodCliente int,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
@@ -340,7 +340,7 @@ Begin
 			Update [pur].[Suppliers]
 				Set Name=x.Name,Active=x.Active,
 					SuppTypeID=x.SuppTypeID,SuppPayID=x.SuppPayID,
-					Cuit=x.Cuit,IvaID=x.IvaID,
+					Cuit=x.Cuit,IvaID=x.IvaID,CodCliente=x.CodCliente,
 					GciaInsc=x.GciaInsc,GciaInscID=x.GciaInscID,
 					GciaComm=x.GciaComm,GciaIvaE=x.GciaIvaE,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
@@ -351,14 +351,13 @@ Begin
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
 					AddressFloor=x.AddressFloor,
 					CityID=x.CityID,PostalCode=x.PostalCode,
-					UpdUser=@UserLog,UpdDate=GETDATE(),
-					InvProd=x.InvProd
+					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,
 						GroupID tinyint,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),SuppPayID int,
-						IvaID tinyint,
+						IvaID tinyint,CodCliente int,
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
@@ -368,8 +367,7 @@ Begin
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
-						PostalCode char(8),Phone varchar(200),
-						InvProd bit) x
+						PostalCode char(8),Phone varchar(200)) x
 				Where a.SupplierID=x.SupplierID	
 			Set @Flag=@@Rowcount
 		Commit Transaction

@@ -31,6 +31,7 @@ namespace EdlDRO.Compras
         private int _paymethid;
         private int _daysval;
         private int _daysdue;
+        private int _daysdel;
         private decimal _discountg;
         private int _decprice;
         private int _priority;
@@ -69,6 +70,11 @@ namespace EdlDRO.Compras
         {
             get { return _daysval; }
             set { _daysval = value; RaisePropertyChanged("DaysVal"); }
+        }
+        public int DaysDel
+        {
+            get { return _daysdel; }
+            set { _daysdel = value; RaisePropertyChanged("DaysDel"); }
         }
         public int Priority
         {
