@@ -104,6 +104,8 @@ namespace EdlDRO.Ventas
             get { return _desid; }
             set { _desid = value; RaisePropertyChanged("DesID"); }
         }
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int CustomerID
         {
             get { return _customerid; }

@@ -33,6 +33,7 @@ namespace EdlDRO.Compras
         private string _provcode;
         private string _cityname;
 
+        [Edl256.Help(HelpText = "EntityKey")]
         public int SupplierID
         {
             get { return _supplierid; }

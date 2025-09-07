@@ -104,7 +104,7 @@ namespace EdlDRO
             Emails.Clear();
             foreach (EdlERP.dgEntityContact item in Notifications)
             {
-                foreach (EdlERP.dgEmailContact email in item.Emails)
+                foreach (Edl256.dgEmailContact email in item.Emails)
                 {
                     if (!String.IsNullOrEmpty(email.Email))
                     {

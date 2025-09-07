@@ -79,6 +79,8 @@ namespace EdlDRO.Compras
             get { return _desid; }
             set { _desid = value; RaisePropertyChanged("DesID"); }
         }
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int SupplierID
         {
             get { return _supplierid; }

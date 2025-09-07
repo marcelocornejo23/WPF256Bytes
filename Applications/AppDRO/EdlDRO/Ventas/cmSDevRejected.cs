@@ -69,6 +69,8 @@ namespace EdlDRO.Ventas
         private string _customername;
         private string _provcode;
         private string _cityname;
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int CustomerID
         {
             get { return _customerid; }
