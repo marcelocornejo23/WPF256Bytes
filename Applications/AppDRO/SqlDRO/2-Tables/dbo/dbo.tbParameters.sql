@@ -103,3 +103,10 @@ GO
 Alter Table dbo.Parameters
 	Add [DayVarPrice] [int] NOT NULL DEFAULT (0)
 GO
+
+Alter Table dbo.Parameters
+	Add [DaysDel] [int] NOT NULL DEFAULT (0)
+GO
+Alter Table dbo.Parameters
+	Add [ExpMonth] [int] NOT NULL DEFAULT (0)
+GO

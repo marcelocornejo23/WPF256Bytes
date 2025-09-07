@@ -19,6 +19,8 @@ namespace EdlDRO
         public int PerAvgCtrlProd { get; set; }
         public bool CtrlGlnPedidos { get; set; }
         public bool CtrlGlnEnvios { get; set; }
+        public int DaysDel { get; set; }
+        public int ExpMonth { get; set; }
     }
     #endregion
 
@@ -294,6 +296,18 @@ namespace EdlDRO
         {
             get { return _ctrlglnenvios; }
             set { _ctrlglnenvios = value; RaisePropertyChanged("CtrlGlnEnvios"); }
+        }
+        private int _daysdel;
+        public int DaysDel
+        {
+            get { return _daysdel; }
+            set { _daysdel = value; RaisePropertyChanged("DaysDel"); }
+        }
+        private int _expmonth;
+        public int ExpMonth
+        {
+            get { return _expmonth; }
+            set { _expmonth = value; RaisePropertyChanged("ExpMonth"); }
         }
         #endregion
     }

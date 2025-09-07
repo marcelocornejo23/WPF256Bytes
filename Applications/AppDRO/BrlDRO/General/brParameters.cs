@@ -203,6 +203,8 @@ namespace BrlDRO
                     oEntity.PerAvgCtrlProd = Bdl256.fnHelper.ConvertToInt32(dp["PerAvgCtrlProd"]);
                     oEntity.CtrlGlnPedidos = Bdl256.fnHelper.ConvertToBool(dp["CtrlGlnPedidos"]);
                     oEntity.CtrlGlnEnvios = Bdl256.fnHelper.ConvertToBool(dp["CtrlGlnEnvios"]);
+                    oEntity.DaysDel= Bdl256.fnHelper.ConvertToInt32(dp["DaysDel"]);
+                    oEntity.ExpMonth = Bdl256.fnHelper.ConvertToInt32(dp["ExpMonth"]);
                 }
             }
             catch (Exception ex)
@@ -273,6 +275,8 @@ namespace BrlDRO
                         oEntity.DayVarPrice = Bdl256.fnHelper.ConvertToInt32(dr["DayVarPrice"]);
                         oEntity.CtrlGlnPedidos = Bdl256.fnHelper.ConvertToBool(dr["CtrlGlnPedidos"]);
                         oEntity.CtrlGlnEnvios = Bdl256.fnHelper.ConvertToBool(dr["CtrlGlnEnvios"]);
+                        oEntity.DaysDel = Bdl256.fnHelper.ConvertToInt32(dr["DaysDel"]);
+                        oEntity.ExpMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMonth"]);
                     }
                 }
             }

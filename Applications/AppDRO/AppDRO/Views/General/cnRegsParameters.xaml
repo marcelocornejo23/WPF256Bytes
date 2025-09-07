@@ -42,7 +42,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -163,10 +164,20 @@
             Key="GLN Ctl Pedidos:" HorizontalAlignment="Left"
             valBinding="True" lblWidth="100"
             Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="28" x:Name="CtrlGlnEnvios" 
+        <cc:ccLblCheckBox Grid.Row="27" x:Name="CtrlGlnEnvios" 
             Key="GLN Ctl Envios:" HorizontalAlignment="Left"
-            valBinding="True" lblWidth="100"
-            Style="{DynamicResource wpfActiveStyle}"/>        
+            valBinding="True" lblWidth="100"  cntMargin="165,0,0,0"
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <cc:ccLblTextBox Grid.Row="28" x:Name="DaysDel" 
+            Key="Plazo Entrega (Dias):" 
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="28" x:Name="ExpMonth" 
+            Key="Vencimiento (Meses):" cntMargin="165,0,0,0"
+            valBinding="True" valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
     </Grid>
 </ui:cnRegs>
   
