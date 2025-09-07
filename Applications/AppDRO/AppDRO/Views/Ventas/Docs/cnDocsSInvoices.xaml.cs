@@ -72,6 +72,7 @@ namespace AppDRO
         {
             FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
             AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
+            GetEmail();
         }
         #endregion
 

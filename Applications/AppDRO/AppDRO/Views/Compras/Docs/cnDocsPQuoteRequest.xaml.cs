@@ -82,6 +82,7 @@ namespace AppDRO
             }
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
+            GetEmail();
         }
         #endregion
 

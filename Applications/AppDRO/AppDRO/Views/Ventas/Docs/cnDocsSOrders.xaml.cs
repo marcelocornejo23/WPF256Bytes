@@ -127,6 +127,7 @@ namespace AppDRO
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
             UpdStages();
+            GetEmail();
         }
         #endregion
 

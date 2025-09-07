@@ -137,6 +137,7 @@ namespace AppDRO
             {
                 AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
             }
+            GetEmail();
         }
         #endregion
 
