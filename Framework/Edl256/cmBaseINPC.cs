@@ -748,7 +748,6 @@ namespace Edl256
         private bool _filepdf;
         private bool _filezip;
         private bool _email;
-        private string _emailtoaddress = "";
         private string _emailsubject = "";
         private string _emailbody = "";
         private DateTime _dateini = DateTime.ParseExact("20010101", "yyyyMMdd", null);

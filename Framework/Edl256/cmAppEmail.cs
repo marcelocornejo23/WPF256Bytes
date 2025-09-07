@@ -68,9 +68,22 @@ namespace Edl256
     public class cmEntityContact : Edl256.cmBaseINPC
     {
         #region Properties
+        private string _emailsubject;
+        private string _emailbody;
         private string _inftyp = "D";
         private string _doctyp;
         private int _entityid;
+
+        public string EmailSubject
+        {
+            get { return _emailsubject; }
+            set { _emailsubject = value; RaisePropertyChanged("EmailSubject"); }
+        }
+        public string EmailBody
+        {
+            get { return _emailbody; }
+            set { _emailbody = value; RaisePropertyChanged("EmailBody"); }
+        }
         public string InfTyp
         {
             get { return _inftyp; }
@@ -87,6 +100,8 @@ namespace Edl256
             set { _entityid = value; RaisePropertyChanged("EntityID"); }
         }
         #endregion
+
+        public List<string> EmailAttachments = new List<string>();
 
         public Edl256.FullObservableCollection<dgEmailContact> Emails = new Edl256.FullObservableCollection<dgEmailContact>();
 
@@ -125,6 +140,7 @@ namespace Edl256
         #region ResetList
         public override void ResetList()
         {
+            if (EmailAttachments != null) EmailAttachments.Clear();
             if (Emails != null) Emails.Clear();
         }
         #endregion

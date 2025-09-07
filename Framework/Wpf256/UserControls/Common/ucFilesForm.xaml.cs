@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -13,12 +14,14 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static QRCoder.PayloadGenerator.SwissQrCode;
 using Path = System.IO.Path;
 
 namespace Wpf256
 {
     public partial class ucFilesForm : UserControl
     {
+        bool SendEmail = false;
         public Edl256.edPermission _oPermission;
         public string ParentFormID;
         public double _FormHeight = 53;
@@ -335,6 +338,64 @@ namespace Wpf256
             else
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning("USTED NO TIENE AUTORIZACION PARA ELIMINAR ARCHIVOS");
+            }
+        }
+        #endregion
+
+        #region dtgParent_MouseClick
+        private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, false);
+        }
+
+        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgParent_MouseClick(e, true);
+        }
+
+        private void dtgParent_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if (IndexCol == 7)
+                {
+                    SendEmail = !SendEmail;
+                    foreach (Edl256.dgFile item in oAttachmentFile.Files)
+                    {
+                        item.SendEmail = SendEmail;
+                    }
+                }
+                else
+                {
+                    foreach (Edl256.dgFile item in oAttachmentFile.Files)
+                    {
+                        switch (IndexCol)
+                        {
+                            case 1:
+                                item.SendEmail = Enabled;
+                                break;
+                        }
+                    }
+                }
+
+            }
+        }
+        #endregion
+
+        #region CheckBox_Events
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            if (this.DataContext != null)
+            {
             }
         }
         #endregion

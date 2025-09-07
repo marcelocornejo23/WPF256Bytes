@@ -80,6 +80,7 @@ namespace Edl256
         private DateTime _credate;
         private bool _deleteaftersave = true;
         private bool _flagdelete;
+        private bool _sendemail;
 
         #region Properties
         public string Name
@@ -146,6 +147,11 @@ namespace Edl256
         {
             get { return _deleteaftersave; }
             set { _deleteaftersave = value; RaisePropertyChanged("DeleteAfterSave"); }
+        }
+        public bool SendEmail
+        {
+            get { return _sendemail; }
+            set { _sendemail = value; RaisePropertyChanged("SendEmail"); }
         }
         public bool FlagDelete
         {

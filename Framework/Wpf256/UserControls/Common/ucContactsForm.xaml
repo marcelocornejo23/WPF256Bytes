@@ -11,13 +11,24 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <cc:ccLblTextBlock Grid.Row="0" x:Name="EmailAddresses" 
-            Key="Direcciones:" valWidth="360"
-            valBinding="True" txtHeight="40"
-            cntMargin="10,10,10,10"
-            Style="{DynamicResource LbhTextBlockStyle}"/>
-        <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="1" HorizontalAlignment="Left"
+        <cc:ccLblTextBox Grid.Row="0" x:Name="EmailSubject" 
+            Key="Asunto:" lblWidth="45" cntMargin="5,5,0,0"
+            valWidth="315" valBinding="True" lblForeground="Red"
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="EmailBody" 
+            Key="Mensaje:" cntMargin="5,0,0,0"
+            valBinding="true" lblWidth="45" 
+            valWidth="315" txtHeight="40"
+            Style="{DynamicResource genNoteStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="EmailAddresses" 
+            Key="Enviar a:" lblWidth="45" 
+            cntMargin="5,0,0,0" txtHeight="40"
+            valWidth="315" valBinding="True" lblForeground="Red"
+            Style="{DynamicResource LbvTextBlockStyle}"/>
+        <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="3" HorizontalAlignment="Left"
             Width="360" Height="120" Margin="10,0,10,0" 
             cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
             CanUserAddRows="True" CanUserDeleteRows="True"
@@ -25,7 +36,7 @@
             MouseRightButtonUp="dtgEmails_MouseRightButtonUp"                       
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="EMAIL" Width="294">
+                <cc:dgTemplateColumn Header="EMAIL" Width="295">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Email}" 
@@ -54,7 +65,7 @@
                 </DataGridCheckBoxColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-        <Grid Grid.Row="2" Margin="5,5,0,5">
+        <Grid Grid.Row="4" Margin="5,5,0,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -67,7 +78,7 @@
                 valWidth="40" cntMargin="5,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"            
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
-            <cc:ccLblTextBlock Grid.Column="3" cntMargin="90,0,0,0"
+            <cc:ccLblTextBlock Grid.Column="3" cntMargin="92,0,0,0"
                 Key="Guardar en la Base de Datos:" lblWidth="140" 
                 Style="{DynamicResource LbvTextBlockTitStyle}"/>
             <ui:ccBtnToolBar Grid.Column="4" x:Name="btnSave"

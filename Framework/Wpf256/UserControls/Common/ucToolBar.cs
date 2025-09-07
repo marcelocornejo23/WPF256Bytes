@@ -919,6 +919,9 @@ namespace Wpf256
                     case "tbContact":
                         cnChild.ContactShow(_ItemIndex);
                         break;
+                    case "tbEmail":
+                        cnChild.SendEmail(_ItemIndex);
+                        break;
                     case "tbUndo":
                         cnChild.FormAction = Wpf256.Forms.Action.Init;
                         cnChild.ItemUndo(_ItemIndex);

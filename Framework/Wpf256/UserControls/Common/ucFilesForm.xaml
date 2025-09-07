@@ -35,12 +35,14 @@
             cntCustomRowDelete="True"
             DataGridRowDelete="dtgParent_DataGridRowDelete"
             SelectionChanged="dtgParent_SelectionChanged"
+            MouseDoubleClick="dtgParent_MouseDoubleClick"
+            MouseRightButtonUp="dtgParent_MouseRightButtonUp"                          
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="FECHA" Width="55" IsReadOnly="True"
                     Binding="{Binding CreDate, StringFormat=\{0:dd/MM/yy\}}" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="ARCHIVO" Width="220">
+                <cc:dgTemplateColumn Header="ARCHIVO" Width="200">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Name, ValidatesOnDataErrors=True, ValidatesOnExceptions=True}" 
@@ -85,7 +87,17 @@
                             <Button Click="OpenFile" Style="{DynamicResource btnOpenStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                </cc:dgTemplateColumn>                
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Header="ENV" Width="20" IsReadOnly="False"
+                     Binding="{Binding SendEmail, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBox_Events"/>
+                            <EventSetter Event="CheckBox.Unchecked" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
                 <DataGridTextColumn Binding="{Binding Flag}" 
                     Header=" " Width="7" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
