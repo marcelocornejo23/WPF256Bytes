@@ -381,16 +381,42 @@
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
                                 <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>                                
                             </Grid.RowDefinitions>
-                            <cc:ccLblTextBox Grid.Row="0" x:Name="EmailToAddress" 
+                            <cc:ccLblTextBlock Grid.Row="0" x:Name="EmailToAddress" 
                                 Key="Enviar a:" lblWidth="42" cntMargin="5,0,0,0"
                                 valWidth="292" valBinding="True" lblForeground="Red"
-                                Style="{DynamicResource LbvTextBoxStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="1" x:Name="EmailSubject" 
+                                Style="{DynamicResource LbvTextBlockStyle}"/>
+                            <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="1" HorizontalAlignment="Left"
+                                Width="292" Height="80" Margin="52,0,0,5" 
+                                cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
+                                CanUserAddRows="True" CanUserDeleteRows="True"
+                                Style="{DynamicResource DataGridEditErrorStyle}">
+                                    <DataGrid.Columns>
+                                    <cc:dgTemplateColumn Header="EMAIL" Width="257">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Email}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                        <DataGridTemplateColumn.CellEditingTemplate>
+                                            <DataTemplate>
+                                                <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" >
+                                                    <TextBox.Text>
+                                                        <Binding Path="Email" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                                    </TextBox.Text>
+                                                </cc:dgTextBox>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellEditingTemplate>
+                                    </cc:dgTemplateColumn>
+                                </DataGrid.Columns>
+                            </cc:ceDataGrid>
+                            <cc:ccLblTextBox Grid.Row="2" x:Name="EmailSubject" 
                                 Key="Asunto:" lblWidth="42" cntMargin="5,0,0,0"
                                 valWidth="292" valBinding="True" lblForeground="Red"
                                 Style="{DynamicResource LbvTextBoxStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="2" x:Name="EmailBody" 
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="EmailBody" 
                                 Key="Mensaje:" cntMargin="5,0,0,0"
                                 valBinding="true" lblWidth="42" 
                                 valWidth="292" txtHeight="40"

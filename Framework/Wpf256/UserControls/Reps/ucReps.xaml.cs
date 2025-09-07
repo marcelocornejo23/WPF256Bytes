@@ -520,8 +520,10 @@ namespace Wpf256
         private void grdEmailEnabled(bool Enabled)
         {
             Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
+            dtgEmails.ItemsSource = objRep.Emails;
+            dtgEmails.FormAction = Wpf256.Forms.Action.Insert;
             grdEmail.Visibility = objRep.Files & Enabled ? Visibility.Visible : Visibility.Collapsed;
-            EmailToAddress.IsEnabled = objRep.Files ? Enabled : false;
+            dtgEmails.IsEnabled = objRep.Files ? Enabled : false;
             EmailSubject.IsEnabled = objRep.Files ? Enabled : false;
             EmailBody.IsEnabled = objRep.Files ? Enabled : false;
         }

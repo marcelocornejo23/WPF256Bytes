@@ -728,6 +728,7 @@ namespace Edl256
     {
         public bool IsParamsChanged = true;
 
+        #region Fields
         private int _report;
         private int _stypes;
         private int _orders;
@@ -758,6 +759,9 @@ namespace Edl256
         private bool _txtfixed = true;
         private string _txtseparator = "";
         private bool _verticalorientation = true;
+        #endregion
+
+        #region Properties
         public int Report
         {
             get { return _report; }
@@ -920,11 +924,6 @@ namespace Edl256
             get { return _email; }
             set { _email = value; RaisePropertyChanged("Email"); }
         }
-        public string EmailToAddress
-        {
-            get { return _emailtoaddress; }
-            set { _emailtoaddress = value; RaisePropertyChanged("EmailToAddress"); }
-        }
         public string EmailSubject
         {
             get { return _emailsubject; }
@@ -970,6 +969,52 @@ namespace Edl256
             get { return _verticalorientation; }
             set { _verticalorientation = value; RaisePropertyChanged("VerticalOrientation"); }
         }
+        #endregion
+
+        #region Emails
+        public Edl256.FullObservableCollection<dgEmailContact> Emails = new Edl256.FullObservableCollection<dgEmailContact>();
+
+        public cmReps()
+        {
+            Emails.CollectionChanged += Emails_CollectionChanged;
+        }
+
+        private void Emails_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("EmailToAddress");
+            RaisePropertyChanged("Total");
+        }
+
+        public string EmailToAddress
+        {
+            get
+            {
+                string RetVal = "";
+                foreach (dgEmailContact item in Emails)
+                {
+                    if (item.Active)
+                        RetVal += item.Email + ";";
+                }
+                if (RetVal.Length > 0)
+                    RetVal = RetVal.Substring(0, RetVal.Length - 1);
+                return RetVal;
+            }
+        }
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Emails != null) Emails.Clear();
+        }
+        #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Emails.RemoveAt(currIndex);
+        }
+        #endregion
+        #endregion
     }
     #endregion
 
