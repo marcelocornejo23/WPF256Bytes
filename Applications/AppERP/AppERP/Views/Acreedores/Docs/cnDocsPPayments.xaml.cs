@@ -130,6 +130,7 @@ namespace AppERP
 
             }
             SuppPayID.UpdList(objDoc.SupplierID, true, true);
+            GetEmail();
         }
         #endregion
 

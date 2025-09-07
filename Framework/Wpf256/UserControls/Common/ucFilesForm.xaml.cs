@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Path = System.IO.Path;
 
 namespace Wpf256
 {
@@ -28,7 +29,7 @@ namespace Wpf256
         {
             InitializeComponent();
             Loaded += OnLoaded;
-            ParentIDChanged += OnParentIDChanged; 
+            ParentIDChanged += OnParentIDChanged;
         }
 
         #region OnLoaded
@@ -46,6 +47,25 @@ namespace Wpf256
             dtgParent.ItemsSource = oAttachmentFile.Files;
             dtgParent.FormAction = Wpf256.Forms.Action.Insert;
             btnSave.IsEnabled = ParentID == 0 ? false : true;
+            ResizeGridHeight();
+        }
+        #endregion
+
+        #region ResizeGridHeight
+        double MinHeight = 80;
+        double MaxHeight = 400;
+        double RowHeight = 20;
+        private void ResizeGridHeight()
+        {
+            double GridHeight = (oAttachmentFile.Files.Count + 1) * RowHeight;
+            if (GridHeight < MinHeight)
+                GridHeight = MinHeight;
+            else
+            { 
+                if(GridHeight > MaxHeight)  
+                    GridHeight= MaxHeight;
+            }
+            dtgParent.Height = GridHeight;  
         }
         #endregion
 
@@ -73,7 +93,7 @@ namespace Wpf256
             try
             {
                 Brl256.brFiles oBrl = new Brl256.brFiles();
-                oBrl.GetFiles(oAttachmentFile.Files, oAttachmentFile.MenuID, ParentID,bcApplication._UserLog);
+                oBrl.GetFiles(oAttachmentFile.Files, oAttachmentFile.MenuID, ParentID, bcApplication._UserLog);
                 int dtgHeight = (oAttachmentFile.Files.Count + 3) * 20;
                 dtgParent.Height = dtgHeight < 80 ? 80 : dtgHeight;
             }
@@ -106,6 +126,14 @@ namespace Wpf256
                     }
                     else
                     {
+                        if (ucFile.FileAttachments.Count == 0)
+                        {
+                            ucFile.FileAttachments.Add(new Edl256.enFileAttachment()
+                            {
+                                File = Path.GetFileName(filePath),
+                                dataBinary = File.ReadAllBytes(filePath)
+                            });
+                        }
                         string MsgErr = "";
                         for (int i = 0; i < ucFile.FileAttachments.Count; i++)
                         {
@@ -136,18 +164,19 @@ namespace Wpf256
                                     DeleteAfterSave = oAttachmentFile.DeleteAfterSave
                                 });
                             }
-                            catch 
+                            catch
                             {
                                 MsgErr += MsgErr.Length > 0 ? Environment.NewLine : "" + filePath;
                             }
                         }
-                        if(!String.IsNullOrEmpty(MsgErr))
+                        if (!String.IsNullOrEmpty(MsgErr))
                         {
                             Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE PUDIERON ADJUNTAR LOS SIGUIENTES ARCHIVOS", MsgErr);
                         }
                         ucFile.FileAttachments.Clear();
                         ucFile.Text = "Archivo";
                     }
+                    ResizeGridHeight();
                 }
             }
             catch (Exception ex)
@@ -169,9 +198,9 @@ namespace Wpf256
                     if (obj.FlagDelete)
                         deletefiles++;
                 }
-                if(deletefiles>0)
+                if (deletefiles > 0)
                 {
-                    if(Wpf256.CustomControls.TaskDialog.ShowNoYes("CONFIRMA LA ELIMINACION " + (deletefiles == 1 ? "DEL ARCHIVO MARCADO EN ROJO" : "DE LOS ARCHIVOS MARCADOS EN ROJO")) == MessageBoxResult.No)
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONFIRMA LA ELIMINACION " + (deletefiles == 1 ? "DEL ARCHIVO MARCADO EN ROJO" : "DE LOS ARCHIVOS MARCADOS EN ROJO")) == MessageBoxResult.No)
                     {
                         process = false;
                     }

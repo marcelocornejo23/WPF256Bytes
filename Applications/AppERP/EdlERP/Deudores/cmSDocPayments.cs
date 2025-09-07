@@ -92,6 +92,7 @@ namespace EdlERP.Deudores
         #endregion
 
         #region Properties
+        [Edl256.Help(HelpText = "EntityKey")]
         public int CustomerID
         {
             get { return _customerid; }

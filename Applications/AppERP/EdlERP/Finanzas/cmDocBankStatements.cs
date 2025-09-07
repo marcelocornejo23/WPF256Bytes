@@ -1061,6 +1061,7 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region Properties
+        [Edl256.Help(HelpText = "EntityKey")]
         public int BankID
         {
             get { return _bankid; }

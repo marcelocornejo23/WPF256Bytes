@@ -124,6 +124,7 @@ namespace AppERP
                 objDoc.SetRetencionesOtrosConceptos();
             }
             CustPayID.UpdList(objDoc.CustomerID, true, true);
+            GetEmail();
         }
         #endregion
 

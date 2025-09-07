@@ -53,6 +53,8 @@ namespace EdlERP.Deudores
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int CustomerID
         {
             get { return _customerid; }

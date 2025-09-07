@@ -275,6 +275,8 @@ namespace EdlERP.Deudores
             set
             { _discfin = value; RaisePropertyChanged("DiscFin"); }
         }
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int CustomerID
         {
             get { return _customerid; }

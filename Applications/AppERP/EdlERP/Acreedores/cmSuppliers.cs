@@ -435,7 +435,7 @@ namespace EdlERP
             Emails.Clear();
             foreach (dgEntityContact item in Notifications)
             {
-                foreach (dgEmailContact email in item.Emails)
+                foreach (Edl256.dgEmailContact email in item.Emails)
                 {
                     if (!String.IsNullOrEmpty(email.Email))
                     {

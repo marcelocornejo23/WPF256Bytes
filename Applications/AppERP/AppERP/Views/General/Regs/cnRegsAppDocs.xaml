@@ -17,7 +17,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
-            Width="900" Height="460" CanUserAddRows="False" 
+            Width="1330" Height="460" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24"          
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
@@ -134,7 +134,15 @@
                 <DataGridCheckBoxColumn Binding="{Binding PrintAfterEdit, UpdateSourceTrigger=PropertyChanged}" 
                     Header="IDE" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding SendEMail, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="NOT" Width="30" IsReadOnly="False"/>                
+                    Header="NOT" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding EMailAttachments, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="ADJ" Width="30" IsReadOnly="False"/>                
+                <DataGridTextColumn Binding="{Binding EmailSubject}" 
+                    Header="TITULO DEL MAIL" Width="150" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding EmailBody}" 
+                    Header="CUERPO DEL MAIL" Width="250" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
             </DataGrid.Columns>
         </cc:ccDataGrid>
     </Grid>

@@ -11,6 +11,8 @@ namespace EdlERP.Finanzas
         #region Properties
         private int _cashid;
         private string _cashname;
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int CashID
         {
             get { return _cashid; }

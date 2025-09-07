@@ -17,64 +17,6 @@ namespace EdlERP
     }
     #endregion
 
-    #region dgEmailContact
-    public class dgEmailContact : Edl256.dgRow
-    {
-        private string _email;
-        private bool _active=true;
-
-        #region Properties
-        public bool Active
-        {
-            get { return _active; }
-            set { _active = value; RaisePropertyChanged("Active"); }
-        }
-        #endregion
-
-        #region Validation Unique
-        public string Email
-        {
-            get { return _email; }
-            set
-            {
-                _email = value;
-                RaisePropertyChanged("Email");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public override string UniqueID
-        {
-            get
-            {
-                return String.IsNullOrEmpty(Email) ? "" : Email.ToString();
-            }
-        }
-        #endregion
-
-        #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "Email":
-                    if (String.IsNullOrEmpty(_email))
-                       ErrorMsg = "DEBE INGRESAR LA DIRECCION DE EMAIL";
-                    else
-                    {
-                        if(!Edl256.Helper.IsValidEmail(Email))
-                        {
-                            ErrorMsg = "LA DIRECCION DE EMAIL NO ES VALIDA";
-                        }
-                    }
-                    break;
-            }
-            return ErrorMsg;
-        }
-        #endregion
-    }
-    #endregion
-
     #region dgEntityContact
     public class dgEntityContact : Edl256.dgRow
     {
@@ -133,7 +75,7 @@ namespace EdlERP
         }
         #endregion
 
-        public Edl256.FullObservableCollection<dgEmailContact> Emails = new Edl256.FullObservableCollection<dgEmailContact>();
+        public Edl256.FullObservableCollection<Edl256.dgEmailContact> Emails = new Edl256.FullObservableCollection<Edl256.dgEmailContact>();
 
         public dgEntityContact()
         {
@@ -150,7 +92,7 @@ namespace EdlERP
             get
             {
                 string RetVal = "";
-                foreach (dgEmailContact item in Emails)
+                foreach (Edl256.dgEmailContact item in Emails)
                 {
                     if (item.Active)
                         RetVal += item.Email + ";";

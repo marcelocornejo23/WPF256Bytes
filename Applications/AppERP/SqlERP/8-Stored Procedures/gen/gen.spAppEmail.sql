@@ -6,9 +6,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [gen].[uspUpdDocsAppEmails]
 GO
 
-Create Procedure [gen].[uspGetDocsAppEmails] 
+Create or Alter Procedure [gen].[uspGetDocsAppEmails] 
 (
-	@InfTyp char(1),@DocTyp char(2),
+	@DocTyp char(2),
 	@EntityID int,@UserLog varchar(20)
 )
 As
@@ -19,8 +19,7 @@ Begin
 		Select a.InfTyp,a.DocTyp,a.EntityID,
 			a.Email,a.Active
 			From [gen].[AppEmails] a
-			Where a.InfTyp=@InfTyp
-				and a.DocTyp=@DocTyp
+			Where a.DocTyp=@DocTyp
 				and a.EntityID=@EntityID
 		Set @Flag=@@Rowcount
 	End Try
@@ -34,10 +33,10 @@ End
 Return @Flag
 GO
 
-Create Procedure [gen].[uspUpdDocsAppEmails]
+Create or Alter Procedure [gen].[uspUpdDocsAppEmails]
 (
-	@XmlPath varchar(50),@XmlCollection nvarchar(max),
-		@UserLog varchar(20)
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathEmails varchar(100),@UserLog varchar(20)
 )
 As
 Begin
@@ -47,33 +46,34 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Declare @InfTyp char(1),@DocTyp char(2),@EntityID int
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Select Top 1 @InfTyp=InfTyp,@DocTyp=DocTyp,@EntityID=EntityID
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (InfTyp char(1),DocTyp char(2),EntityID int)
 			Delete a From [gen].[AppEmails] a
-			Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
-				With (InfTyp char(1),DocTyp char(2),
-					EntityID int,Email varchar(200)) b On a.InfTyp=b.InfTyp
-					and a.DocTyp=b.DocTyp and a.EntityID=b.EntityID
+			Left Outer Join OpenXml (@iDoc,@XmlPathEmails,2) 
+				With (Email varchar(200)) b On a.InfTyp=@InfTyp
+					and a.DocTyp=@DocTyp and a.EntityID=@EntityID
 					and a.Email=b.Email
 				Where b.Email is null
 			Update [gen].[AppEmails]
 				Set Email=x.Email,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=getdate()
 				From [gen].[AppEmails] a,
-				(Select InfTyp,DocTyp,EntityID,Email,Active
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (InfTyp char(1),DocTyp char(2),
-						EntityID int,Email varchar(200),Active bit)) x
-				Where a.InfTyp=x.InfTyp and a.DocTyp=x.DocTyp
-					and a.EntityID=x.EntityID and a.Email=x.Email
+				(Select Email=Email,Active=Active
+					From OpenXml (@iDoc,@XmlPathEmails,2) 
+					With (Email varchar(200),Active bit)) x
+				Where a.InfTyp=@InfTyp and a.DocTyp=@DocTyp
+					and a.EntityID=@EntityID and a.Email=x.Email
 			Insert Into [gen].[AppEmails]
 				(InfTyp,DocTyp,EntityID,Email,Active,UpdUser)
-				Select x.InfTyp,x.DocTyp,x.EntityID,x.Email,x.Active,@UserLog
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (InfTyp char(1),DocTyp char(2),
-						EntityID int,Email varchar(200),Active bit) x
-					Left Outer Join [gen].[AppEmails] y On x.InfTyp=y.InfTyp
-						and x.DocTyp=y.DocTyp and x.EntityID=y.EntityID
+				Select @InfTyp,@DocTyp,@EntityID,x.Email,x.Active,@UserLog
+					From OpenXml (@iDoc,@XmlPathEmails,2) 
+					With (Email varchar(200),Active bit) x
+					Left Outer Join [gen].[AppEmails] y On @InfTyp=y.InfTyp
+						and @DocTyp=y.DocTyp and @EntityID=y.EntityID
 						and x.Email=y.Email
 					Where x.Email<>'' and y.Email Is Null
 			Set @Flag=@@Rowcount

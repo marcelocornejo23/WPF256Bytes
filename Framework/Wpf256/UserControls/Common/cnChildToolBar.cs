@@ -19,6 +19,7 @@ namespace Wpf256
     public class cnChildToolBar : cnChildForm
     {
         #region Fields
+        public Edl256.cmEntityContact oContacts = new Edl256.cmEntityContact();
         private List<Edl256.cmDocLink> ColDatLinks = new List<Edl256.cmDocLink>();
         public System.ComponentModel.BackgroundWorker BGW = new System.ComponentModel.BackgroundWorker();
         public List<Edl256.cmBaseINPC> _oEntCollection = new List<Edl256.cmBaseINPC>();
@@ -41,6 +42,7 @@ namespace Wpf256
         public bool _IsCnDocs = false;
         public bool _UpdateTabDetail = false;
         public bool IsFileLoaded = false;
+        public bool IsContactLoaded = false;
         public Edl256.enParameters _oParameters;
         public bool _IsSetPrinter = false;
         public bool _IsPrintOtherDocs = false;
@@ -325,6 +327,7 @@ namespace Wpf256
         public virtual void QueryClose() { }
         public virtual void ItemReport() { }
         public virtual void SetPrinter() { }
+        public virtual void GetEmail() { }
         public virtual void SetEmail() { }
         public virtual void ItemPrint(bool Preview, string OtherDocs = null) { }
         public virtual Boolean ItemShow(int Index, bool Copy = true) { return false; }
@@ -615,6 +618,94 @@ namespace Wpf256
                                 Content = oFilesWin,
                                 Width = oFilesWin.Width,
                                 Height = oFilesWin.Height,
+                                Resizable = false,
+                                MaximizeBox = false,
+                            });
+                        }
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region ContactShow
+        public void ContactShow(int ItemIndex)
+        {
+            string DocTypKey = "";
+            int EntityKey = 0;
+            if (ItemIndex >= 0)
+            {
+                Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)_oEntContext;
+                PropertyInfo EntityKeyProperty = Edl256.InpcHelper.GetCustomAttributePropertyInfo(obj, "EntityKey");
+                if (EntityKeyProperty != null)
+                {
+                    if (EntityKeyProperty.PropertyType.Name.ToString() == "Int32")
+                    {
+                        EntityKey = Edl256.InpcHelper.GetValuePropertyInt(obj, EntityKeyProperty.Name.ToString());
+                    }
+                }
+                DocTypKey = Edl256.InpcHelper.GetValueProperty(obj, "DocTyp");
+            }
+            bcMainWindow Win = Window.GetWindow(this) as bcMainWindow;
+            if (Win != null)
+            {
+                var Men = (ucMenuTop)Win.FindName("ucMainMenu");
+                if (Men != null)
+                {
+                    var Con = (Wpf256.MdiContainer)Men.FindName("cntMain");
+                    if (Con != null)
+                    {
+                        IsContactLoaded = false;
+                        for (int i = 0; i < Con.Children.Count; i++)
+                        {
+                            Wpf256.MdiChild mdiChild = Con.Children[i];
+                            if (mdiChild is MdiFiles & mdiChild.FormID == "Contacts" + this.FormID)
+                            {
+                                mdiChild.Focus();
+                                IsContactLoaded = true;
+                                foreach (UserControl usr in ControlsHelper.FindVisualChildren<UserControl>(mdiChild))
+                                {
+                                    if (usr is ucContactsForm)
+                                    {
+                                        ucContactsForm uff = (ucContactsForm)usr;
+                                        uff.oContacts = oContacts;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        if (!IsContactLoaded)
+                        {
+                            IsContactLoaded = true;
+                            double LeftMargin = 0;
+                            double TopMargin = 0;
+                            for (int i = 0; i < Con.Children.Count; i++)
+                            {
+                                Wpf256.MdiChild mdiChild = Con.Children[i];
+                                if (mdiChild is MdiForm)
+                                {
+                                    if (mdiChild.FormID == this.FormID)
+                                    {
+                                        LeftMargin = mdiChild.Position.X + mdiChild.ActualWidth;
+                                        TopMargin = mdiChild.Position.Y;
+                                        mdiChild.MdiFormVisible = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            _MdiFormVisible = true;
+                            Wpf256.bcChildWindow ucChildWindow = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                            ucContactsForm oContactsWin = new ucContactsForm();
+                            oContactsWin.oContacts = oContacts;
+                            Con.Children.Add(new Wpf256.MdiFiles
+                            {
+                                ParentFormID = this.FormID,
+                                FormID = "Contacts" + this.FormID,
+                                Margin = new Thickness(LeftMargin, TopMargin, 0, 0),
+                                Title = "Contactos",
+                                Content = oContactsWin,
+                                Width = oContactsWin.Width,
+                                Height = oContactsWin.Height,
                                 Resizable = false,
                                 MaximizeBox = false,
                             });

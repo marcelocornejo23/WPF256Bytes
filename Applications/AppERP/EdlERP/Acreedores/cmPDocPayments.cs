@@ -29,6 +29,7 @@ namespace EdlERP.Acreedores
         #endregion
 
         #region Properties
+        [Edl256.Help(HelpText = "EntityKey")]
         public int SupplierID
         {
             get { return _supplierid; }

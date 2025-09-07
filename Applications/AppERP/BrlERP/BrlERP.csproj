@@ -154,7 +154,6 @@
     <Compile Include="Finanzas\brRegTransT.cs" />
     <Compile Include="General\brAdmDocs.cs" />
     <Compile Include="General\brAppDocs.cs" />
-    <Compile Include="General\brAppEmails.cs" />
     <Compile Include="General\brCities.cs" />
     <Compile Include="General\brStates.cs" />
     <Compile Include="General\brStdCauses.cs" />

@@ -252,6 +252,8 @@ namespace EdlERP.Acreedores
             get { return _gciatypeid; }
             set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
         }
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int SupplierID
         {
             get { return _supplierid; }

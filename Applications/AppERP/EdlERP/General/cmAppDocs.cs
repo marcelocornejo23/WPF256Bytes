@@ -21,6 +21,9 @@ namespace EdlERP
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
         public bool SendEMail { get; set; }
+        public bool EmailAttachments { get; set; }
+        public string EmailSubject { get; set; }
+        public string EmailBody { get; set; }
     }
     #endregion
 
@@ -40,6 +43,9 @@ namespace EdlERP
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
         public bool SendEMail { get; set; }
+        public bool EmailAttachments { get; set; }
+        public string EmailSubject { get; set; }
+        public string EmailBody { get; set; }
         public string Doc { get; set; }
         public string DocLet { get; set; }
         public int DocPto { get; set; }
@@ -65,6 +71,9 @@ namespace EdlERP
         private bool? _printafterupdate;
         private bool? _printpreview;
         private bool? _sendemail;
+        private bool? _emailattachments;
+        private string _emailsubject;
+        private string _emailbody;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public string DocTyp
@@ -131,6 +140,21 @@ namespace EdlERP
         {
             get { return _sendemail; }
             set { _sendemail = value; RaisePropertyChanged("SendEMail"); }
+        }
+        public bool? EmailAttachments
+        {
+            get { return _emailattachments; }
+            set { _emailattachments = value; RaisePropertyChanged("EmailAttachments"); }
+        }
+        public string EmailSubject
+        {
+            get { return _emailsubject; }
+            set { _emailsubject = value; RaisePropertyChanged("EmailSubject"); }
+        }
+        public string EmailBody
+        {
+            get { return _emailbody; }
+            set { _emailbody = value; RaisePropertyChanged("EmailBody"); }
         }
     }
     #endregion
@@ -229,6 +253,9 @@ namespace EdlERP
         private bool _printafterinsert;
         private bool _printafterupdate;
         private bool _sendemail;
+        private bool _emailattachments;
+        private string _emailsubject;
+        private string _emailbody;
 
         #region Properties
         public string Name
@@ -290,6 +317,21 @@ namespace EdlERP
         {
             get { return _sendemail; }
             set { _sendemail = value; RaisePropertyChanged("SendEMail"); }
+        }
+        public bool EmailAttachments
+        {
+            get { return _emailattachments; }
+            set { _emailattachments = value; RaisePropertyChanged("EmailAttachments"); }
+        }
+        public string EmailSubject
+        {
+            get { return _emailsubject; }
+            set { _emailsubject = value; RaisePropertyChanged("EmailSubject"); }
+        }
+        public string EmailBody
+        {
+            get { return _emailbody; }
+            set { _emailbody = value; RaisePropertyChanged("EmailBody"); }
         }
         #endregion
 

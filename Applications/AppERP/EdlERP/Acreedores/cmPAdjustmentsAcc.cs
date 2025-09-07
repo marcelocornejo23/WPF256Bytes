@@ -53,6 +53,8 @@ namespace EdlERP.Acreedores
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
+
+        [Edl256.Help(HelpText = "EntityKey")]
         public int SupplierID
         {
             get { return _supplierid; }

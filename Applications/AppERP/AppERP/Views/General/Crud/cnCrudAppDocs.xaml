@@ -9,11 +9,15 @@
              xmlns:local="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              cntPrimaryKey="DocTyp" cntEvalEnable="False"
-             cntQueryOrder="Doc"  cntEmptyCondition="DocTyp NOT IN ('ZZ')"        
+             cntQueryOrder="DocTyp"  cntEmptyCondition="DocTyp NOT IN ('ZZ')"        
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -81,7 +85,7 @@
         <cc:ccLblCheckBox Grid.Row="7" x:Name="PrintAfterInsert" 
             Key="Imprimir Despues de Crear un Nuevo Registro:" 
             valBinding="True" lblWidth="250"
-            cntMargin="85,0,10,0"
+            cntMargin="85,10,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="8" x:Name="PrintAfterUpdate" 
             Key="Imprimir Despues de Editar un Registro:" 
@@ -92,16 +96,30 @@
             Key="Enviar Notificaciones por EMail:" 
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"
-            Style="{DynamicResource LblCheckBoxStyle}"/>        
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="10" x:Name="EmailAttachments" 
+            Key="Enviar Adjuntos por EMail:" 
+            valBinding="True" lblWidth="250"
+            cntMargin="85,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="11" x:Name="EmailSubject" 
+            Key="Titulo del Email:" txtMaxLength="100"    
+            valWidth="250" valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="12" x:Name="EmailBody" 
+            valBinding="True" cntMargin="0,0,0,0" 
+            Key="Cuerpo del Email:" txtMaxLength="250" 
+            valWidth="250" txtHeight="80"          
+            Style="{DynamicResource genNoteStyle}"/>        
 
-        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="10" 
+        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="13" 
             Margin="10,10,10,10" cntIsRequired="False"
-            Width="367" Height="140" 
+            Width="347" Height="80" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS ETAPA DE PROCESO"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Name}" 
-                    Header="DESCRIPCION DEL PROCESO" Width="300" IsReadOnly="False"
+                    Header="DESCRIPCION DEL PROCESO" Width="280" IsReadOnly="False"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"              
                     Header="ACT" Width="30"/>

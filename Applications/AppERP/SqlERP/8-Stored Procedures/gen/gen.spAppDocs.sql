@@ -11,7 +11,8 @@ Begin
 		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
 			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
 			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
-			a.SendEMail,b.Doc,b.DocLet,b.DocPto,b.DocNum,b.Cai,b.CaiExp
+			a.SendEMail,a.EmailAttachments,a.EmailSubject,a.EmailBody,
+			b.Doc,b.DocLet,b.DocPto,b.DocNum,b.Cai,b.CaiExp
 			From [gen].[AppDocs] a
 			Left Outer Join [gen].[DocNums] b On a.DocTyp=b.DocTyp
 				and b.Active=1
@@ -54,7 +55,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [gen].[uspGetCrudAppDocWFlow] 
+Create or Alter Procedure [gen].[uspGetCrudAppDocWFlow] 
 	(
 		@DocTyp char(2),@UserLog varchar(20)
 	)
@@ -78,7 +79,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [gen].[uspUpdCrudAppDocWFlow]
+Create or Alter Procedure [gen].[uspUpdCrudAppDocWFlow]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocTyp char(2),@UserLog varchar(20)
@@ -129,7 +130,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [gen].[uspGetAppDocs]
+Create or Alter Procedure [gen].[uspGetAppDocs]
 (
 	@UserLog varchar(20)
 )
@@ -141,7 +142,7 @@ Begin
 		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
 			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
 			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
-			a.SendEMail
+			a.SendEMail,a.EmailAttachments,a.EmailSubject,a.EmailBody
 			From [gen].[AppDocs] a
 	End Try
 	Begin Catch
@@ -153,7 +154,31 @@ Begin
 End	
 GO
 
-Create Procedure [gen].[uspAddCrudAppDocs]
+Create or Alter Procedure [gen].[uspGetAppDocs]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
+			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
+			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
+			a.SendEMail,a.EmailAttachments,a.EmailSubject,a.EmailBody
+			From [gen].[AppDocs] a
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create or Alter Procedure [gen].[uspAddCrudAppDocs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathStdWFlows varchar(100),
@@ -173,15 +198,18 @@ Begin
 			Insert Into [gen].[AppDocs]
 				(DocTyp,Name,DocType,PrintFormName,PDFPrinter,
 					MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail,
-					PrintAfterInsert,PrintAfterUpdate,PrintPreview,CreUser)
+					PrintAfterInsert,PrintAfterUpdate,PrintPreview,
+					EmailAttachments,EmailSubject,EmailBody,CreUser)
 				Select DocTyp,Name,DocType,PrintFormName,PDFPrinter,
 					MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail,
-					PrintAfterInsert,PrintAfterUpdate,PrintPreview,@UserLog
+					PrintAfterInsert,PrintAfterUpdate,PrintPreview,
+					EmailAttachments,EmailSubject,EmailBody,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
 						PrintFormName varchar(20),PDFPrinter bit,SendEMail bit,
-						PrintAfterInsert bit,PrintAfterUpdate bit,PrintPreview bit)
+						PrintAfterInsert bit,PrintAfterUpdate bit,PrintPreview bit,
+						EmailAttachments bit,EmailSubject varchar(100),EmailBody varchar(250))
 			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
 				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
 			Exec sp_xml_removedocument @iDoc
@@ -200,7 +228,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [gen].[uspUpdCrudAppDocs]
+Create or Alter Procedure [gen].[uspUpdCrudAppDocs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathStdWFlows varchar(100),
@@ -226,6 +254,9 @@ Begin
 					PrintAfterUpdate=x.PrintAfterUpdate,
 					PrintPreview=x.PrintPreview,
 					SendEMail=x.SendEMail,
+					EmailAttachments=x.EmailAttachments,
+					EmailSubject=x.EmailSubject,
+					EmailBody=x.EmailBody,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[AppDocs] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -233,7 +264,8 @@ Begin
 						PrintFormName varchar(20),PDFPrinter bit,
 						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
 						PrintAfterInsert bit,PrintAfterUpdate bit,
-						PrintPreview bit,SendEMail bit) x
+						PrintPreview bit,SendEMail bit,EmailAttachments bit,
+						EmailSubject varchar(100),EmailBody varchar(250)) x
 				Where a.DocTyp=x.DocTyp	
 			Set @Flag=@@Rowcount
 			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
@@ -254,7 +286,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [gen].[uspGetCrudAppDocs] 
+Create or Alter Procedure [gen].[uspGetCrudAppDocs] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -268,6 +300,7 @@ Begin
 		Set @Columns='DocTyp,name,doctype,printformname,pdfprinter,
 			maxcopies,defcopies,difcopies,poscopies,sendemail,
 			printafterinsert,PrintAfterUpdate,printpreview,
+			emailattachments,emailsubject,emailbody,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -283,7 +316,8 @@ End
 Return @Flag
 GO
 
-Create Procedure [gen].[uspDelCrudAppDocs] 
+
+Create or Alter Procedure [gen].[uspDelCrudAppDocs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -324,7 +358,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [gen].[uspGetRegsAppDocs]
 GO
 
-Create Procedure [gen].[uspGetRegsAppDocs] 
+Create or Alter Procedure [gen].[uspGetRegsAppDocs] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -336,7 +370,8 @@ Begin
 		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,
 			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
 			a.PDFPrinter,a.PrintPreView,a.SendEMail,
-			a.PrintAfterInsert,a.PrintAfterUpdate
+			a.PrintAfterInsert,a.PrintAfterUpdate,
+			a.EmailAttachments,a.EmailSubject,a.EmailBody
 			From [gen].[AppDocs] a
 		Set @Flag=@@Rowcount
 	End Try
@@ -350,7 +385,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [gen].[uspUpdRegsAppDocs]
+Create or Alter Procedure [gen].[uspUpdRegsAppDocs]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -376,26 +411,34 @@ Begin
 					PrintAfterInsert=x.PrintAfterInsert,
 					PrintAfterUpdate=x.PrintAfterUpdate,
 					SendEMail=x.SendEMail,
+					EmailAttachments=x.EmailAttachments,
+					EmailSubject=x.EmailSubject,
+					EmailBody=x.EmailBody,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [gen].[AppDocs] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						PrintFormName varchar(20),MaxCopies int,DefCopies int,
 						DifCopies int,PosCopies int,PDFPrinter bit,SendEMail bit,
-						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit) x
+						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit,
+						EmailAttachments bit,EmailSubject varchar(100),
+						EmailBody varchar(250)) x
 				Where a.DocTyp=x.DocTyp	
 			Insert Into [gen].[AppDocs]
 				(DocTyp,Name,DocType,PrintFormName,MaxCopies,DefCopies,DifCopies,
 					PosCopies,PDFPrinter,PrintPreview,PrintAfterInsert,
-					PrintAfterUpdate,SendEMail,CreUser)
+					PrintAfterUpdate,SendEMail,
+					EmailAttachments,EmailSubject,EmailBody,CreUser)
 				Select x.DocTyp,x.Name,x.DocType,x.PrintFormName,x.MaxCopies,x.DefCopies,
 					x.DifCopies,x.PosCopies,x.PDFPrinter,x.PrintPreview,
-					x.PrintAfterInsert,x.PrintAfterUpdate,x.SendEMail,@UserLog
+					x.PrintAfterInsert,x.PrintAfterUpdate,x.SendEMail,
+					x.EmailAttachments,x.EmailSubject,x.EmailBody,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						PrintFormName varchar(20),MaxCopies int,DefCopies int,
 						DifCopies int,PosCopies int,PDFPrinter bit,SendEMail bit,
-						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit) x
+						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit,
+						EmailAttachments bit,EmailSubject varchar(100),EmailBody varchar(250)) x
 					Left Outer Join [gen].[AppDocs] y On x.DocTyp=y.DocTyp
 					Where y.DocTyp Is Null
 			Set @Flag=@@Rowcount
@@ -413,8 +456,6 @@ Begin
 End
 Return @Flag
 GO
-
-
 
 Create or Alter  Procedure [gen].[uspGetStdAppDocs] 
 (

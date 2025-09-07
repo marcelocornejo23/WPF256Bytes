@@ -45,6 +45,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="daAfipFCE.cs" />
+    <Compile Include="daAppEmail.cs" />
     <Compile Include="daDocLinks.cs" />
     <Compile Include="daFiles.cs" />
     <Compile Include="daKeyBindings.cs" />

@@ -112,6 +112,7 @@ namespace AppERP
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
+            GetEmail();
         }
         #endregion
 

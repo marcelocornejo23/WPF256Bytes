@@ -91,13 +91,13 @@
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbRepDocOther" 
                     ToolTip="Vista Previa Comprobante [Ctrl+R]" IconName="iconReport"
-                    Style="{DynamicResource btnToolBarStyle}"/>                
-                <!--<my:ccBtnToolBar x:Name="tbContact" 
+                    Style="{DynamicResource btnToolBarStyle}"/>
+                <my:ccBtnToolBar x:Name="tbContact" 
                     ToolTip="Contactos" IconName="iconContact"
                     Style="{DynamicResource btnToolBarStyle}"/>                
                 <my:ccBtnToolBar x:Name="tbEmail" 
-                    ToolTip="Enviar Comprobante por EMail [Ctrl+E]" IconName="iconEmail"
-                    Style="{DynamicResource btnToolBarStyle}"/>-->
+                    ToolTip="Enviar Comprobante por Email [Ctrl+E]" IconName="iconEmail"
+                    Style="{DynamicResource btnToolBarStyle}"/>
 
                 <!--<my:ccBtnToolBar x:Name="tbPhoto" 
                     ToolTip="Fotografiar [Ctrl+K]" IconName="iconPhoto"                

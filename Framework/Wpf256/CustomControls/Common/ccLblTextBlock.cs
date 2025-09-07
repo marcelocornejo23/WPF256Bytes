@@ -69,6 +69,11 @@ namespace Wpf256.CustomControls
             base.OnApplyTemplate();
             try
             {
+                Border bor = this.Template.FindName("bor", this) as Border;
+                if (bor != null)
+                {
+                    bor.Height = txtHeight;
+                }
                 bcTextBlock val = this.Template.FindName("txt", this) as bcTextBlock;
                 if (val != null)
                 {

@@ -448,7 +448,7 @@ namespace BrlERP
                         {
                             string inftyp = dx["InfTyp"].ToString().Trim();
                             string doctyp = dx["DocTyp"].ToString().Trim();
-                            EdlERP.dgEmailContact oEmail = new EdlERP.dgEmailContact();
+                            Edl256.dgEmailContact oEmail = new Edl256.dgEmailContact();
                             oEmail.Email = dx["Email"].ToString().Trim();
                             oEmail.Active = Bdl256.fnHelper.ConvertToBool(dx["Active"]);
                             if (!String.IsNullOrEmpty(oEmail.Email) & InfTyp == inftyp & DocTyp == doctyp)

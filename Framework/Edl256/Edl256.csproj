@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="Class1.cs" />
     <Compile Include="Class2.cs" />
+    <Compile Include="cmAppEmail.cs" />
     <Compile Include="cmBaseINPC.cs" />
     <Compile Include="cmKeyBindings.cs" />
     <Compile Include="cmMenuUser.cs" />

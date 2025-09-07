@@ -88,6 +88,7 @@ namespace Wpf256
             Visibility btnVisibilityEdit = Visibility.Visible;
             Visibility btnVisibilityDuplicate = Visibility.Visible;
             Visibility btnVisibilityReport = Visibility.Visible;
+            Visibility btnVisibilityEmail = Visibility.Visible;
             Visibility btnVisibilityAudit = Visibility.Visible;
             Visibility btnVisibilityAttachment = Visibility.Visible;
             Visibility btnVisibilitySave = Visibility.Visible;
@@ -146,7 +147,10 @@ namespace Wpf256
                         if (cnChild.cntAllowBtnDuplicate == false || ucParentChildWindow._oPermission.IsEnabledI == false)
                             btnVisibilityDuplicate = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnReport == false || ucParentChildWindow._oPermission.IsEnabledR == false)
+                        {
                             btnVisibilityReport = Visibility.Collapsed;
+                            btnVisibilityEmail = Visibility.Collapsed;
+                        }
                         if (cnChild.cntAllowBtnAudit == false)
                             btnVisibilityAudit = Visibility.Collapsed;
                         if (ucParentChildWindow._oPermission.Attachments == false)
@@ -283,7 +287,7 @@ namespace Wpf256
                         break;
                     case "tbContact":
                     case "tbEmail":
-                        tbBtn.Visibility = Visibility.Collapsed;
+                        tbBtn.Visibility = btnVisibilityEmail;
                         break;
                     case "tbAudit":
                         tbBtn.Visibility = btnVisibilityAudit;
@@ -911,6 +915,9 @@ namespace Wpf256
                         break;
                     case "tbAttachment":
                         cnChild.FilesShow(_ItemIndex);
+                        break;
+                    case "tbContact":
+                        cnChild.ContactShow(_ItemIndex);
                         break;
                     case "tbUndo":
                         cnChild.FormAction = Wpf256.Forms.Action.Init;
