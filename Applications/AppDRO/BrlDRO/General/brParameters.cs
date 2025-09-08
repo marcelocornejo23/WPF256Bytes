@@ -60,6 +60,9 @@ namespace BrlDRO
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dp["PrintPreview"]);
                     oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dp["SendEMail"]);
+                    oEntity.EmailSubject = dp["EmailSubject"].ToString().Trim();
+                    oEntity.EmailBody = dp["EmailBody"].ToString().Trim();
+                    oEntity.EmailSendAttachments = Bdl256.fnHelper.ConvertToBool(dp["EmailSendAttachments"]);
                     oEntity.IvaTasaID = Bdl256.fnHelper.ConvertToInt32(dp["IvaTasaID"]);
                     oEntity.IvaTasa = Bdl256.fnHelper.ConvertToDecimal(dp["IvaTasa"]);
                     oEntity.IvaTaxIDPur = Bdl256.fnHelper.ConvertToInt32(dp["IvaTaxIDPur"]);
@@ -195,6 +198,9 @@ namespace BrlDRO
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dp["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dp["PrintPreview"]);
                     oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dp["SendEMail"]);
+                    oEntity.EmailSubject = dp["EmailSubject"].ToString().Trim();
+                    oEntity.EmailBody = dp["EmailBody"].ToString().Trim();
+                    oEntity.EmailSendAttachments = Bdl256.fnHelper.ConvertToBool(dp["EmailSendAttachments"]);
                     oEntity.RevLet = dp["RevLet"].ToString().Trim();
                     oEntity.RevPto = Bdl256.fnHelper.ConvertToInt32(dp["RevPto"]);
                     oEntity.FavLet = dp["FavLet"].ToString().Trim();

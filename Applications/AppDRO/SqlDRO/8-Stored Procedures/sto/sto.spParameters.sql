@@ -21,10 +21,14 @@ Begin
 		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),
 		PrintPreview=isnull(z.PrintPreview,0),
 		SendEMail=isnull(z.SendEMail,0),
+		EmailSubject=isnull(z.EmailSubject,''),
+		EmailBody=isnull(z.EmailBody,''),
+		EmailSendAttachments=isnull(z.EmailAttachments,0),
 		RevLet=x.DocLet,RevPto=x.DocPto,
 		FavLet=y.DocLet,FavPto=y.DocPto,
 		a.PerAvgCtrlProd,
-		a.CtrlGlnPedidos,a.CtrlGlnEnvios
+		a.CtrlGlnPedidos,a.CtrlGlnEnvios,
+		a.DaysDel,a.ExpMonth
 		From [dbo].[Parameters] a
 		Left Outer Join [gen].[DocNums] x On x.DocTyp='RV'
 			and x.DocPto=2
