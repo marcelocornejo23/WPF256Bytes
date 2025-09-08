@@ -388,8 +388,9 @@
                                 valWidth="292" valBinding="True" lblForeground="Red"
                                 Style="{DynamicResource LbvTextBlockStyle}"/>
                             <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="1" HorizontalAlignment="Left"
-                                Width="292" Height="80" Margin="52,0,0,5" 
+                                Width="292" Height="40" Margin="52,0,0,5" 
                                 cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
+                                DataGridCellValid="dtgEmail_DataGridCellValid"  
                                 CanUserAddRows="True" CanUserDeleteRows="True"
                                 Style="{DynamicResource DataGridEditErrorStyle}">
                                     <DataGrid.Columns>

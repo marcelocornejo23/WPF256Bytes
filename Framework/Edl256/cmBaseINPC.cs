@@ -215,6 +215,9 @@ namespace Edl256
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
         public bool SendEMail { get; set; }
+        public bool EmailSendAttachments { get; set; }
+        public string EmailSubject { get; set; }
+        public string EmailBody { get; set; }
     }
     #endregion
 

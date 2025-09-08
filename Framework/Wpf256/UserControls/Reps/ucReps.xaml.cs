@@ -20,6 +20,8 @@ using System.Management;
 using System.IO;
 using System.Windows.Threading;
 using System.Threading;
+using System.Runtime.Remoting;
+using Edl256;
 
 namespace Wpf256
 {
@@ -724,6 +726,25 @@ namespace Wpf256
             {
                 rep.SetFilter();
             }
+        }
+        #endregion
+
+        #region dtgEmail_DataGridCellValid
+        double MinHeight = 40;
+        double MaxHeight = 80;
+        double RowHeight = 20;
+        private void dtgEmail_DataGridCellValid(object sender, RoutedEventArgs e)
+        {
+            Edl256.cmReps objRep = (Edl256.cmReps)DataContext;
+            double GridHeight = (objRep.Emails.Count + 2) * RowHeight;
+            if (GridHeight < MinHeight)
+                GridHeight = MinHeight;
+            else
+            {
+                if (GridHeight > MaxHeight)
+                    GridHeight = MaxHeight;
+            }
+            dtgEmails.Height = GridHeight;
         }
         #endregion
     }

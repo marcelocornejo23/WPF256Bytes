@@ -21,7 +21,7 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="EmailBody" 
             Key="Mensaje:" cntMargin="5,0,0,0"
             valBinding="true" lblWidth="45" 
-            valWidth="315" txtHeight="40"
+            valWidth="315" txtHeight="80"
             Style="{DynamicResource genNoteStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="EmailAddresses" 
             Key="Enviar a:" lblWidth="45" 

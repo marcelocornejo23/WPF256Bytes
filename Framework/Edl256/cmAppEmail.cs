@@ -70,6 +70,7 @@ namespace Edl256
         #region Properties
         private string _emailsubject;
         private string _emailbody;
+        private bool _emailsendattachments;
         private string _inftyp = "D";
         private string _doctyp;
         private int _entityid;
@@ -83,6 +84,11 @@ namespace Edl256
         {
             get { return _emailbody; }
             set { _emailbody = value; RaisePropertyChanged("EmailBody"); }
+        }
+        public bool EmailSendAttachments
+        {
+            get { return _emailsendattachments; }
+            set { _emailsendattachments = value; RaisePropertyChanged("EmailSendAttachments"); }
         }
         public string InfTyp
         {

@@ -2,7 +2,7 @@
 	OBJECT_ID(N'[gen].[uspGetParameters]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [gen].[uspGetParameters]
 GO
-Create Procedure [gen].[uspGetParameters]
+Create or Alter Procedure [gen].[uspGetParameters]
 (
 	@Condition varchar(200)
 )
@@ -19,6 +19,9 @@ Begin
 		PrintAfterUpdate=isnull(z.PrintAfterUpdate,0),
 		PrintPreview=isnull(z.PrintPreview,0),
 		SendEMail=isnull(z.SendEMail,0),
+		EmailSubject=isnull(z.EmailSubject,''),
+		EmailBody=isnull(z.EmailBody,''),
+		EmailSendAttachments=isnull(z.EMailAttachments,0),
 		a.IvaTasaID,a.IvaTasa,a.AccDeuID,a.AccAcrID,a.wsAfipFElect,
 		IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,a.SirTasa,
 		a.AccCheID,AccCheName=isnull(d.Name,''),
