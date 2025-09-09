@@ -282,7 +282,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.PrinterID,a.Name,a.Description,a.IPAddress,a.Active,
-			a.Trays,a.TraysPrn,a.Maintenance,
+			a.Trays,a.TraysPrn,a.Maintenance,a.MacAddress,
 			a.LocationID,LocationName=isnull(b.Name,'')
 			From [dbo].[Printers] a
 			Left Outer Join [dbo].[Locations] b On a.LocationID=b.LocationID
