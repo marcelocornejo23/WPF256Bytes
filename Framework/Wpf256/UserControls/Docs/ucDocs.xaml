@@ -34,18 +34,17 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <cc:ccLblRegBlock Grid.Column="0" x:Name="CreData" Key="R" HorizontalAlignment="Left" 
                     Margin="0,0,0,0" ToolTip="Registro Inicial"
                     Style="{DynamicResource LblRegBlockStyle}"/>
-                <!--<cc:ccProgressBar Grid.Column="1" x:Name="pgbProcess" 
-                    Width="350" Margin="10,0,10,0" ShowCancelButton="True"
-                    Style="{DynamicResource ProgressBarBaseStyle}"/>-->
-                <cc:ccLblRegBlock Grid.Column="2" x:Name="UpdData" Key="A" HorizontalAlignment="Right"
-                    Margin="0,0,0,0" ToolTip="Ultima Actualizacion"
-                    Style="{DynamicResource LbrRegBlockStyle}"/>
+                <cc:ccProgressBar Grid.Column="1" x:Name="pgbProcess" Height="20"
+                  Margin="10,0,10,0" Width="0" ShowCancelButton="False"
+                  Style="{DynamicResource ProgressBarHiddenStyle}"/>
             </Grid>
+            <cc:ccLblRegBlock x:Name="UpdData" Key="A" HorizontalAlignment="Right"
+                Margin="0,0,0,0" ToolTip="Ultima Actualizacion"
+                Style="{DynamicResource LbrRegBlockStyle}"/>
         </DockPanel>
         <DockPanel Grid.Row="7" Background="Black"/>
     </Grid>

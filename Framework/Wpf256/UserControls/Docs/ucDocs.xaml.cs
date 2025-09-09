@@ -23,5 +23,14 @@ namespace Wpf256
             Unloaded += base.ucUnLoaded;
             InitializeComponent();
         }
+
+        #region pgbSetWidth
+        public void pgbSetWidth()
+        {
+            double width = this.ActualWidth - this.CreData.ActualWidth - this.UpdData.ActualWidth - 20;
+            pgbProcess.Width = width < 0 ? 0 : width;
+            pgbProcess.OriginalWidth = pgbProcess.Width;
+        }
+        #endregion
     }
 }
