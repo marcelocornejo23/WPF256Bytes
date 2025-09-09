@@ -51,7 +51,7 @@ namespace Edl256
                         ErrorMsg = "DEBE INGRESAR LA DIRECCION DE EMAIL";
                     else
                     {
-                        if (!Edl256.Helper.IsValidEmail(Email))
+                        if (!Edl256.Helper.IsValidEmail(_email))
                         {
                             ErrorMsg = "LA DIRECCION DE EMAIL NO ES VALIDA";
                         }
