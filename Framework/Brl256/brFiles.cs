@@ -31,6 +31,7 @@ namespace Brl256
                     oEntity.DataBinary = (byte[])dr["DataBinary"];
                     oEntity.FileTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FileTypeID"]);
                     oEntity.FileTypeName = dr["FileTypeName"].ToString().Trim();
+                    oEntity.SendEmail = Bdl256.fnHelper.ConvertToBool(dr["SendEmail"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.FileName = !String.IsNullOrEmpty(oEntity.Name.ToString()) & !String.IsNullOrEmpty(oEntity.Extension.ToString()) ?
@@ -62,7 +63,7 @@ namespace Brl256
                         obj.DataBinary = System.IO.File.ReadAllBytes(obj.FilePath);
                     }
                     oDal.UpdData(obj.FileID, obj.Name, obj.Extension, obj.DataBinary, obj.MenuID, 
-                        obj.FileTypeID, obj.ParentID, obj.FlagDelete, UserLog);
+                        obj.FileTypeID, obj.ParentID, obj.FlagDelete, obj.SendEmail, UserLog);
                 }
                 foreach (Edl256.dgFile obj in oFiles)
                 {
@@ -70,6 +71,24 @@ namespace Brl256
                     {
                         Edl256.Helper.DeleteFile(obj.FilePath);
                     }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region ActFiles
+        public void ActFiles(Edl256.FullObservableCollection<Edl256.dgFile> oFiles, string UserLog)
+        {
+            try
+            {
+                Dal256.daFiles oDal = new Dal256.daFiles();
+                foreach (Edl256.dgFile obj in oFiles)
+                {
+                    oDal.ActData(obj.FileID, obj.SendEmail, UserLog);
                 }
             }
             catch (Exception ex)

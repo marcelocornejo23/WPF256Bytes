@@ -32,8 +32,24 @@ namespace Wpf256
         {
             InitializeComponent();
             Loaded += OnLoaded;
+            Unloaded += OnUnloaded;
             ParentIDChanged += OnParentIDChanged;
         }
+
+        #region OnUnloaded
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Brl256.brFiles oBrl = new Brl256.brFiles();
+                oBrl.ActFiles(oAttachmentFile.Files, bcApplication._UserLog);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+            }
+        }
+        #endregion
 
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)

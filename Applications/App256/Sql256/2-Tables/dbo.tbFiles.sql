@@ -13,6 +13,7 @@ CREATE TABLE [dbo].[Files](
 	[ParentID] [int] NOT NULL Default(0),
 	[ParentSchema] [char](3) NOT NULL,
 	[ParentTable] [varchar] (20) NOT NULL,
+	[SendEmail] [bit] NOT NULL Default(0),
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
  CONSTRAINT [PK_dbo.Files] PRIMARY KEY CLUSTERED 

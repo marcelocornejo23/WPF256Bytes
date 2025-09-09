@@ -720,11 +720,15 @@ namespace Wpf256
                         Edl256.InpcHelper.CopyObject(_oEntContext, obj);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         _oEntCollection.Add(obj);
-                        if (oPar != null && _IsCnDocs && (oPar.PrintAfterInsert || oPar.EmailAfterInsert))
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
                                 ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                        if (oPar != null && _IsCnDocs && oPar.EmailAfterInsert)
+                        {
+                            SendEmail(Index);
                         }
                     }
                     else
@@ -733,11 +737,15 @@ namespace Wpf256
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                         AfterUpdItem();
-                        if (oPar != null && _IsCnDocs && (oPar.PrintAfterUpdate || oPar.EmailAfterUpdate))
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterUpdate)
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
                                 ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                        if (oPar != null && _IsCnDocs && oPar.EmailAfterUpdate)
+                        {
+                            SendEmail(Index);
                         }
                     }
                     Flag = true;
@@ -1185,6 +1193,16 @@ namespace Wpf256
             {
                 ucChildWindow.UpdFilesAttachments(ParentID);
             }
+        }
+        public Edl256.FullObservableCollection<Edl256.dgFile> GetFilesAttachments(int ParentID)
+        {
+            Edl256.FullObservableCollection<Edl256.dgFile> oFiles = new Edl256.FullObservableCollection<Edl256.dgFile>();
+            bcChildWindow ucChildWindow = ControlsHelper.FindParentChildWindow(this);
+            if (ucChildWindow != null)
+            {
+                oFiles = ucChildWindow.GetFilesAttachments(ParentID);
+            }
+            return oFiles;
         }
         #endregion
 

@@ -573,6 +573,16 @@ namespace Edl256
         }
         #endregion
         public virtual string ValidLocked() { return ""; }
+
+        #region SetFileName
+        public virtual string ReportFileName() { return ""; }
+        private string _reportotherfilename;
+        public string ReportOtherFileName
+        {
+            get { return _reportotherfilename; }
+            set { _reportotherfilename = value; RaisePropertyChanged("ReportOtherFileName"); }
+        }
+        #endregion
     }
     #endregion
 

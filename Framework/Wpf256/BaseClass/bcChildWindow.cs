@@ -135,7 +135,7 @@ namespace Wpf256
         }
         #endregion
 
-        #region FilesAttachments
+        #region UpdFilesAttachments
         public void UpdFilesAttachments(int ParentID)
         {
             try
@@ -153,6 +153,13 @@ namespace Wpf256
             {
                 Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE GRABACION DE LOS ARCHIVOS ADJUNTOS EN LA BASE DE DATOS", exCmd);
             }
+        }
+        #endregion
+
+        #region GetFilesAttachments
+        public Edl256.FullObservableCollection<Edl256.dgFile> GetFilesAttachments(int ParentID)
+        {
+            return _oFiles;
         }
         #endregion
     }

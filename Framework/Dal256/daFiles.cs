@@ -50,7 +50,7 @@ namespace Dal256
 
         #region UpdData
         public int UpdData(int FileID, string Name, string Extension, byte[] DataBinary, 
-            int MenuID, int FileTypeID, int ParentID, bool FlagDelete, string UserLog)
+            int MenuID, int FileTypeID, int ParentID, bool FlagDelete, bool SendEmail, string UserLog)
         {
             int Flag = -1;
             try
@@ -67,6 +67,49 @@ namespace Dal256
                 oCmd.Parameters.Add("@FileTypeID", SqlDbType.Int).Value = FileTypeID;
                 oCmd.Parameters.Add("@ParentID", SqlDbType.Int).Value = ParentID;
                 oCmd.Parameters.Add("@FlagDelete", SqlDbType.Bit).Value = FlagDelete;
+                oCmd.Parameters.Add("@SendEmail", SqlDbType.Bit).Value = SendEmail;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region ActData
+        public int ActData(int FileID, bool SendEmail, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[dbo].[uspUpdFiles]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@FileID", SqlDbType.Int).Value = FileID;
+                oCmd.Parameters.Add("@SendEmail", SqlDbType.Bit).Value = SendEmail;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

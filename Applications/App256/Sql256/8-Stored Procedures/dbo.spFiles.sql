@@ -12,14 +12,15 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdFiles]
 GO	
 
-Create Procedure [dbo].[uspGetFiles]
+Create or Alter Procedure [dbo].[uspGetFiles]
 	(@MenuID int, @ParentID int, @UserLog varchar(20))
 As
 Begin
 	Begin Try
 		Select a.FileID,a.Name,a.Extension,
 			a.FileTypeID,FileTypeName=isnull(b.Name,''),
-			a.DataBinary,a.MenuID,a.ParentID,a.CreUser,a.CreDate
+			a.DataBinary,a.SendEmail,
+			a.MenuID,a.ParentID,a.CreUser,a.CreDate
 			From [dbo].[Files] a
 			Left Outer Join [dbo].[FileTypes] b On a.FileTypeID=b.FileTypeID
 			Where a.MenuID=@MenuID and a.ParentID=@ParentID
@@ -32,11 +33,12 @@ Begin
 End	
 GO
 
-CREATE Procedure [dbo].[uspUpdFiles]
+Create or Alter Procedure [dbo].[uspUpdFiles]
 (
 	@FileID int,@Name varchar(100),@Extension varchar(10),
 	@DataBinary varbinary(max),@MenuID int,@FileTypeID int,
-	@ParentID int,@FlagDelete bit,@UserLog varchar(20)
+	@ParentID int,@FlagDelete bit,@SendEmail bit,
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -51,15 +53,45 @@ Begin
 				From [dbo].[FileTablesMenu] Where MenuID=@MenuID
 			Delete From [dbo].[Files]
 				Where FileID=@FileID and @FlagDelete=1
+			Update [dbo].[Files] Set SendEmail=@SendEmail
+				Where FileID=@FileID
 			If @FileID=0 and @FlagDelete=0
 				Insert Into [dbo].[Files]
 					(Name,Extension,ParentID,ParentSchema,ParentTable,
-						FileTypeID,DataBinary,MenuID,CreUser)
+						FileTypeID,DataBinary,SendEmail,MenuID,CreUser)
 						Values (@Name,@Extension,@ParentID,
 							isnull(@ParentSchema,''),
 							isnull(@ParentTable,''),
-							@FileTypeID,@DataBinary,@MenuID,@UserLog)
+							@FileTypeID,@DataBinary,@SendEmail,@MenuID,@UserLog)
 			Set @Flag=@@Rowcount
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create or Alter Procedure [dbo].[uspActFiles]
+(
+	@FileID int,@SendEmail bit,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Update [dbo].[Files] Set SendEmail=@SendEmail
+				Where FileID=@FileID
 		Commit Transaction
 	End Try
 	Begin Catch
