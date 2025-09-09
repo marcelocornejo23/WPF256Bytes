@@ -105,7 +105,7 @@ namespace Dal256
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[dbo].[uspUpdFiles]", oCon);
+                SqlCommand oCmd = new SqlCommand("[dbo].[uspActFiles]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@FileID", SqlDbType.Int).Value = FileID;
