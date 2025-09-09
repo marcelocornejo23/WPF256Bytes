@@ -806,7 +806,7 @@ CREATE TABLE [dbo].[Users](
 	[UserGroupID] [tinyint] NOT NULL default (0),
 	[UserLevelID] [tinyint] NOT NULL default (0),
 	[ThemeID] [int] NOT NULL default (0),
-	[EMail] [varchar](50) NOT NULL default (''),
+	[Email] [varchar](50) NOT NULL default (''),
 	[Resolution] [varchar](15) NOT NULL default(''),
 	[FormZoom] [int] NOT NULL default(100),
 	[UpdUser] [dbo].[UpdUser],

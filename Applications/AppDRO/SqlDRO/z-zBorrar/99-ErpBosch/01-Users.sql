@@ -122,8 +122,8 @@ Insert Into dbo.Users
 --	Values ('',1,11,5)			
 	
 Update dbo.Users 
-	Set EMail=rtrim(LOWER(UserName))+'@drogueriabosch.com.ar'
-	From dbo.Users Where EMail=''
+	Set Email=rtrim(LOWER(UserName))+'@drogueriabosch.com.ar'
+	From dbo.Users Where Email=''
 GO	
 
 Delete From dbo.Permissions

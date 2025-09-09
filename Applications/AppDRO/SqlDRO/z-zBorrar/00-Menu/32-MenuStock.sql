@@ -88,7 +88,7 @@ GO
 
 Select * From gen.AppDocs order by DocTyp
 
-Insert Into gen.AppDocs (DocTyp,name,DocType,PrintFormName,PDFPrinter,PrintAfterInsert,PrintAfterUpdate,PrintPreview,MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail)
+Insert Into gen.AppDocs (DocTyp,name,DocType,PrintFormName,PDFPrinter,PrintAfterInsert,PrintAfterUpdate,PrintPreview,MaxCopies,DefCopies,DifCopies,PosCopies,SendEmail)
 values ('TP','FRACCIONAMIENTO','STOCK','GENERAL',0,0,0,0,0,0,0,0,0)
 GO
 
