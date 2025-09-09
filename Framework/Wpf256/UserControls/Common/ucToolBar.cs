@@ -920,7 +920,7 @@ namespace Wpf256
                         cnChild.ContactShow(_ItemIndex);
                         break;
                     case "tbEmail":
-                        cnChild.SendEmail(_ItemIndex);
+                        cnChild.SendEmail(true);
                         break;
                     case "tbUndo":
                         cnChild.FormAction = Wpf256.Forms.Action.Init;

@@ -329,7 +329,7 @@ namespace Wpf256
         public virtual void SetPrinter() { }
         public virtual void GetEmail() { }
         public virtual void SetEmail() { }
-        public virtual void SendEmail(int Index) { }
+        public virtual void SendEmail(bool Interactive) { }
         public virtual void ItemPrint(bool Preview, string OtherDocs = null) { }
         public virtual Boolean ItemShow(int Index, bool Copy = true) { return false; }
         public virtual void ItemDetailClear() { }

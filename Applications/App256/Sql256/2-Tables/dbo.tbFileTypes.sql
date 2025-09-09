@@ -6,6 +6,8 @@ GO
 CREATE TABLE [dbo].[FileTypes](
 	[FileTypeID] [dbo].[FileTypeID] IDENTITY(1,1) NOT NULL,
 	[Name] [char](50) NOT NULL,
+	[Active] [bit] NOT NULL default (1),
+	[Enabled] [bit] NOT NULL default (1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

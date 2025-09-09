@@ -728,7 +728,7 @@ namespace Wpf256
                         }
                         if (oPar != null && _IsCnDocs && oPar.EmailAfterInsert)
                         {
-                            SendEmail(Index);
+                            SendEmail(false);
                         }
                     }
                     else
@@ -745,7 +745,7 @@ namespace Wpf256
                         }
                         if (oPar != null && _IsCnDocs && oPar.EmailAfterUpdate)
                         {
-                            SendEmail(Index);
+                            SendEmail(false);
                         }
                     }
                     Flag = true;
