@@ -58,5 +58,12 @@ namespace EdlDRO
             get { return _pricecost; }
             set { _pricecost = value; RaisePropertyChanged("PriceCost"); }
         }
+
+        #region ReportFileName
+        public override string ReportFileName()
+        {
+            return DocTyp + "_" + Edl256.Helper.StrZero(DocID, 8);
+        }
+        #endregion
     }
 }
