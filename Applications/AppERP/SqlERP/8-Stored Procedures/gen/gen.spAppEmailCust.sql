@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [gen].[uspGetCrudEmailsCust]
 GO
 
-Create Procedure [gen].[uspGetCrudEmailsCust] 
+Create Or Alter Procedure [gen].[uspGetCrudEmailsCust] 
 (
 	@EntityID int,@UserLog varchar(20)
 )
@@ -21,7 +21,7 @@ Begin
 			From [gen].[AppDocs] a
 			Left Outer Join [gen].[AppEmails] b On InfTyp='D'
 				and a.DocTyp=b.DocTyp and b.EntityID=@EntityID
-			Where a.SendEmail=1 and case 
+			Where a.EmailAfterInsert=1 and case 
 				when a.DocType='DEUDORES' then 1
 				when a.DocType='VENTAS' then 1
 				else 0 end=1
@@ -47,6 +47,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Procedure [gen].[uspUpdCrudEmailsCust]
 (
