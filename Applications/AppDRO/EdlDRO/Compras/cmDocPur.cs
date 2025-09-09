@@ -111,5 +111,12 @@ namespace EdlDRO.Compras
             get { return _laboratoryname; }
             set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
         }
+
+        #region ReportFileName
+        public override string ReportFileName()
+        {
+            return DocTyp + "_" + Edl256.Helper.StrZero(DocID, 8);
+        }
+        #endregion
     }
 }
