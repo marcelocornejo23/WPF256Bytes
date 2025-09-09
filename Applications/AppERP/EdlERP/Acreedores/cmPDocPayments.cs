@@ -328,5 +328,12 @@ namespace EdlERP.Acreedores
             if (RetDocNums != null) RetDocNums.Clear();
         }
         #endregion
+
+        #region ReportFileName
+        public override string ReportFileName()
+        {
+            return DocTyp + "_" + Edl256.Helper.StrZero(DocPto, 5) + "_" + Edl256.Helper.StrZero(DocNum, 8);
+        }
+        #endregion
     }
 }

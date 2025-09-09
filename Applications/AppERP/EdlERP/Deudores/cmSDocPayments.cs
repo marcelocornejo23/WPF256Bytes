@@ -1,4 +1,5 @@
-﻿using System;
+﻿using EdlERP.Finanzas;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -441,10 +442,10 @@ namespace EdlERP.Deudores
                 }
                 NCFinc.CbtesAsoc.Add(new enCbteAsoc()
                 {
-                    CbteTipo=item.AsocCbteTipo,
-                    DocPto=item.AsocDocPto,
-                    DocNum=item.AsocDocNum,
-                    CbteFch=item.AsocCbteFch
+                    CbteTipo = item.AsocCbteTipo,
+                    DocPto = item.AsocDocPto,
+                    DocNum = item.AsocDocNum,
+                    CbteFch = item.AsocCbteFch
                 });
                 index++;
                 NCFinc.Detail.Add(new dgInvDesDetail()
@@ -495,6 +496,13 @@ namespace EdlERP.Deudores
                     });
                 }
             }
+        }
+        #endregion
+
+        #region ReportFileName
+        public override string ReportFileName()
+        {
+            return DocTyp + "_" + Edl256.Helper.StrZero(DocPto, 5) + "_" + Edl256.Helper.StrZero(DocNum, 8);
         }
         #endregion
     }

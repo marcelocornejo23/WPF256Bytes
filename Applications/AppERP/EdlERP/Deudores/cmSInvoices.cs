@@ -582,6 +582,8 @@ namespace EdlERP.Deudores
         }
         #endregion
 
+        #region Varios
+
         public string DocSource;
 
         private int _tmpnum;
@@ -664,6 +666,14 @@ namespace EdlERP.Deudores
             get { return _asocfce; }
             set { _asocfce = value; RaisePropertyChanged("AsocFCE"); }
         }
+        #endregion
+
+        #region ReportFileName
+        public override string ReportFileName()
+        {
+            return Doc + "_" + DocLet + "_" + Edl256.Helper.StrZero(DocPto, 5) + "_" + Edl256.Helper.StrZero(DocNum, 8);
+        }
+        #endregion
     }
     #endregion
 

@@ -675,6 +675,7 @@ namespace AppERP
                 string PrnDocCopie = objDoc.PrnDocCopie;
                 FormRep.BuildReport(Report, objDoc.RetDocNums[0].DocNum, dsSource,
                     dsSort, String.IsNullOrEmpty(PrnDocCopie) ? "" : PrnDocCopie, true);
+                objDoc.ReportOtherFileName = "RETENCIONES_" + Edl256.Helper.StrZero(objDoc.RetDocNums[0].DocNum, 8);
             }
             catch (Exception exCmd)
             {
