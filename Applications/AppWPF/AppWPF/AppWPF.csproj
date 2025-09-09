@@ -165,6 +165,9 @@
       <DesignTime>True</DesignTime>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Views\Crud\cmCrudFileTypes.xaml.cs">
+      <DependentUpon>cmCrudFileTypes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Regs\cnRegsUsersAdmin.xaml.cs">
       <DependentUpon>cnRegsUsersAdmin.xaml</DependentUpon>
     </Compile>
@@ -268,6 +271,10 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\Crud\cmCrudFileTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\Regs\cnRegsUsersAdmin.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

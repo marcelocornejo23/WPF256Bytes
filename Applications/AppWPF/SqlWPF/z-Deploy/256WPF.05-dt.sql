@@ -224,3 +224,8 @@ DECLARE @MAX INT
 SELECT @MAX=ISNULL(MAX(PrintFormID),0) From [dbo].[PrintForms]
 DBCC CHECKIDENT ('[dbo].[PrintForms]', RESEED,@MAX)
 GO
+
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (1,99,'Tipos de Archivos','AppWPF','ucCrud','cnCrudFileTypes','Crud','')
+GO

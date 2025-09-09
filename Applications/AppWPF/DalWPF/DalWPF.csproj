@@ -46,6 +46,7 @@
   <ItemGroup>
     <Compile Include="daAssemblyMenu.cs" />
     <Compile Include="daComputers.cs" />
+    <Compile Include="daFileTypes.cs" />
     <Compile Include="daLocations.cs" />
     <Compile Include="daMenu.cs" />
     <Compile Include="daAccessFilters.cs" />

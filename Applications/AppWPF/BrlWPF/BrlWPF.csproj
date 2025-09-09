@@ -46,6 +46,7 @@
   <ItemGroup>
     <Compile Include="brAssemblyMenu.cs" />
     <Compile Include="brComputers.cs" />
+    <Compile Include="brFileTypes.cs" />
     <Compile Include="brLocations.cs" />
     <Compile Include="brMenu.cs" />
     <Compile Include="brAccessFilters.cs" />
