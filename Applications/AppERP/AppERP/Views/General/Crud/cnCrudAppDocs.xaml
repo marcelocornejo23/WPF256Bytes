@@ -29,6 +29,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="DocTyp" 
             Key="Comprobante:" cntTabOrder="2"
@@ -92,27 +93,34 @@
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="9" x:Name="SendEMail" 
-            Key="Enviar Notificaciones por EMail:" 
+
+        <cc:ccLblCheckBox Grid.Row="9" x:Name="EmailAfterInsert" 
+            Key="Email Despues de Crear un Nuevo Registro:" 
+            valBinding="True" lblWidth="250"
+            cntMargin="85,10,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="10" x:Name="EmailAfterUpdate" 
+            Key="Email Despues de Editar un Registro:" 
+            valBinding="True" lblWidth="250"
+            cntMargin="85,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>        
+        
+        <cc:ccLblCheckBox Grid.Row="11" x:Name="EmailAttachments" 
+            Key="Enviar Adjuntos por Email:" 
             valBinding="True" lblWidth="250"
             cntMargin="85,0,10,0"
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="10" x:Name="EmailAttachments" 
-            Key="Enviar Adjuntos por EMail:" 
-            valBinding="True" lblWidth="250"
-            cntMargin="85,0,10,0"
-            Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="11" x:Name="EmailSubject" 
+        <cc:ccLblTextBox Grid.Row="12" x:Name="EmailSubject" 
             Key="Titulo del Email:" txtMaxLength="100"    
             valWidth="250" valBinding="True"      
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="12" x:Name="EmailBody" 
+        <cc:ccLblTextBox Grid.Row="13" x:Name="EmailBody" 
             valBinding="True" cntMargin="0,0,0,0" 
             Key="Cuerpo del Email:" txtMaxLength="250" 
             valWidth="250" txtHeight="80"          
             Style="{DynamicResource genNoteStyle}"/>        
 
-        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="13" 
+        <cc:ceDataGrid x:Name="dtgStdWFlows" Grid.Row="14" 
             Margin="10,10,10,10" cntIsRequired="False"
             Width="347" Height="80" 
             UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS ETAPA DE PROCESO"  

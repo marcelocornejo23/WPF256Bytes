@@ -11,7 +11,8 @@ Begin
 		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
 			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
 			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
-			a.SendEMail,a.EmailAttachments,a.EmailSubject,a.EmailBody,
+			a.EmailAfterInsert,a.EmailAfterUpdate,
+			a.EmailAttachments,a.EmailSubject,a.EmailBody,
 			b.Doc,b.DocLet,b.DocPto,b.DocNum,b.Cai,b.CaiExp
 			From [gen].[AppDocs] a
 			Left Outer Join [gen].[DocNums] b On a.DocTyp=b.DocTyp
@@ -142,31 +143,8 @@ Begin
 		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
 			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
 			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
-			a.SendEMail,a.EmailAttachments,a.EmailSubject,a.EmailBody
-			From [gen].[AppDocs] a
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create or Alter Procedure [gen].[uspGetAppDocs]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
-			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
-			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
-			a.SendEMail,a.EmailAttachments,a.EmailSubject,a.EmailBody
+			a.EmailAfterInsert,a.EmailAfterUpdate,
+			a.EmailAttachments,a.EmailSubject,a.EmailBody
 			From [gen].[AppDocs] a
 	End Try
 	Begin Catch
@@ -197,18 +175,21 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [gen].[AppDocs]
 				(DocTyp,Name,DocType,PrintFormName,PDFPrinter,
-					MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail,
+					MaxCopies,DefCopies,DifCopies,PosCopies,
 					PrintAfterInsert,PrintAfterUpdate,PrintPreview,
+					EmailAfterInsert,EmailAfterUpdate,
 					EmailAttachments,EmailSubject,EmailBody,CreUser)
 				Select DocTyp,Name,DocType,PrintFormName,PDFPrinter,
-					MaxCopies,DefCopies,DifCopies,PosCopies,SendEMail,
+					MaxCopies,DefCopies,DifCopies,PosCopies,
 					PrintAfterInsert,PrintAfterUpdate,PrintPreview,
+					EmailAfterInsert,EmailAfterUpdate,
 					EmailAttachments,EmailSubject,EmailBody,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
-						PrintFormName varchar(20),PDFPrinter bit,SendEMail bit,
+						PrintFormName varchar(20),PDFPrinter bit,
 						PrintAfterInsert bit,PrintAfterUpdate bit,PrintPreview bit,
+						EmailAfterInsert bit,EmailAfterUpdate bit,
 						EmailAttachments bit,EmailSubject varchar(100),EmailBody varchar(250))
 			Declare @DocTyp char(2)=(Select Top 1 DocTyp 
 				From OpenXml (@iDoc,@XmlPath,2) With (DocTyp char(2)))
@@ -253,7 +234,8 @@ Begin
 					PrintAfterInsert=x.PrintAfterInsert,
 					PrintAfterUpdate=x.PrintAfterUpdate,
 					PrintPreview=x.PrintPreview,
-					SendEMail=x.SendEMail,
+					EmailAfterInsert=x.EmailAfterInsert,
+					EmailAfterUpdate=x.EmailAfterUpdate,
 					EmailAttachments=x.EmailAttachments,
 					EmailSubject=x.EmailSubject,
 					EmailBody=x.EmailBody,
@@ -264,7 +246,8 @@ Begin
 						PrintFormName varchar(20),PDFPrinter bit,
 						MaxCopies int,DefCopies int,DifCopies int,PosCopies int,
 						PrintAfterInsert bit,PrintAfterUpdate bit,
-						PrintPreview bit,SendEMail bit,EmailAttachments bit,
+						PrintPreview bit,EmailAttachments bit,
+						EmailAfterInsert bit,EmailAfterUpdate bit,
 						EmailSubject varchar(100),EmailBody varchar(250)) x
 				Where a.DocTyp=x.DocTyp	
 			Set @Flag=@@Rowcount
@@ -298,8 +281,9 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[gen].[AppDocs]'
 		Set @Columns='DocTyp,name,doctype,printformname,pdfprinter,
-			maxcopies,defcopies,difcopies,poscopies,sendemail,
+			maxcopies,defcopies,difcopies,poscopies,
 			printafterinsert,PrintAfterUpdate,printpreview,
+			EmailAfterInsert,EmailAfterUpdate,
 			emailattachments,emailsubject,emailbody,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -369,8 +353,9 @@ Begin
 	Begin Try
 		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,
 			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
-			a.PDFPrinter,a.PrintPreView,a.SendEMail,
+			a.PDFPrinter,a.PrintPreView,
 			a.PrintAfterInsert,a.PrintAfterUpdate,
+			a.EmailAfterInsert,a.EmailAfterUpdate,
 			a.EmailAttachments,a.EmailSubject,a.EmailBody
 			From [gen].[AppDocs] a
 		Set @Flag=@@Rowcount
@@ -410,7 +395,8 @@ Begin
 					PDFPrinter=x.PDFPrinter,PrintPreview=x.PrintPreview,
 					PrintAfterInsert=x.PrintAfterInsert,
 					PrintAfterUpdate=x.PrintAfterUpdate,
-					SendEMail=x.SendEMail,
+					EmailAfterInsert=x.EmailAfterInsert,
+					EmailAfterUpdate=x.EmailAfterUpdate,
 					EmailAttachments=x.EmailAttachments,
 					EmailSubject=x.EmailSubject,
 					EmailBody=x.EmailBody,
@@ -419,25 +405,28 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						PrintFormName varchar(20),MaxCopies int,DefCopies int,
-						DifCopies int,PosCopies int,PDFPrinter bit,SendEMail bit,
+						DifCopies int,PosCopies int,PDFPrinter bit,
 						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit,
+						EmailAfterInsert bit,EmailAfterUpdate bit,
 						EmailAttachments bit,EmailSubject varchar(100),
 						EmailBody varchar(250)) x
 				Where a.DocTyp=x.DocTyp	
 			Insert Into [gen].[AppDocs]
 				(DocTyp,Name,DocType,PrintFormName,MaxCopies,DefCopies,DifCopies,
 					PosCopies,PDFPrinter,PrintPreview,PrintAfterInsert,
-					PrintAfterUpdate,SendEMail,
+					PrintAfterUpdate,EmailAfterInsert,EmailAfterUpdate,
 					EmailAttachments,EmailSubject,EmailBody,CreUser)
 				Select x.DocTyp,x.Name,x.DocType,x.PrintFormName,x.MaxCopies,x.DefCopies,
 					x.DifCopies,x.PosCopies,x.PDFPrinter,x.PrintPreview,
-					x.PrintAfterInsert,x.PrintAfterUpdate,x.SendEMail,
+					x.PrintAfterInsert,x.PrintAfterUpdate,
+					x.EmailAfterInsert,x.EmailAfterUpdate,
 					x.EmailAttachments,x.EmailSubject,x.EmailBody,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocTyp char(2),Name varchar(120),DocType varchar(20),
 						PrintFormName varchar(20),MaxCopies int,DefCopies int,
-						DifCopies int,PosCopies int,PDFPrinter bit,SendEMail bit,
+						DifCopies int,PosCopies int,PDFPrinter bit,
 						PrintPreview bit,PrintAfterInsert bit,PrintAfterUpdate bit,
+						EmailAfterInsert bit,EmailAfterUpdate bit,
 						EmailAttachments bit,EmailSubject varchar(100),EmailBody varchar(250)) x
 					Left Outer Join [gen].[AppDocs] y On x.DocTyp=y.DocTyp
 					Where y.DocTyp Is Null

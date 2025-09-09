@@ -17,7 +17,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
-            Width="1330" Height="460" CanUserAddRows="False" 
+            Width="1360" Height="460" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24"          
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridEditStyle}">
@@ -131,11 +131,13 @@
                     Header="VIS" Width="30" IsReadOnly="False"/>
                 <DataGridCheckBoxColumn Binding="{Binding PrintAfterInsert, UpdateSourceTrigger=PropertyChanged}" 
                     Header="IDN" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintAfterEdit, UpdateSourceTrigger=PropertyChanged}" 
+                <DataGridCheckBoxColumn Binding="{Binding PrintAfterUpdate, UpdateSourceTrigger=PropertyChanged}" 
                     Header="IDE" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding SendEMail, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="NOT" Width="30" IsReadOnly="False"/>
-                <DataGridCheckBoxColumn Binding="{Binding EMailAttachments, UpdateSourceTrigger=PropertyChanged}" 
+                <DataGridCheckBoxColumn Binding="{Binding EmailAfterInsert, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="EDN" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding EmailAfterUpdate, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="EDE" Width="30" IsReadOnly="False"/>
+                <DataGridCheckBoxColumn Binding="{Binding EmailAttachments, UpdateSourceTrigger=PropertyChanged}" 
                     Header="ADJ" Width="30" IsReadOnly="False"/>                
                 <DataGridTextColumn Binding="{Binding EmailSubject}" 
                     Header="TITULO DEL MAIL" Width="150" IsReadOnly="True"

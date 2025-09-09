@@ -33,7 +33,8 @@ namespace BrlERP
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
-                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
+                    oEntity.EmailAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterInsert"]);
+                    oEntity.EmailAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterUpdate"]);
                     oEntity.EmailAttachments = Bdl256.fnHelper.ConvertToBool(dr["EmailAttachments"]);
                     oEntity.EmailSubject = dr["EmailSubject"].ToString().Trim();
                     oEntity.EmailBody = dr["EmailBody"].ToString().Trim();
@@ -79,7 +80,8 @@ namespace BrlERP
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
-                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
+                    oEntity.EmailAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterInsert"]);
+                    oEntity.EmailAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterUpdate"]);
                     oEntity.EmailAttachments = Bdl256.fnHelper.ConvertToBool(dr["EmailAttachments"]);
                     oEntity.EmailSubject = dr["EmailSubject"].ToString().Trim();
                     oEntity.EmailBody = dr["EmailBody"].ToString().Trim();
@@ -122,7 +124,8 @@ namespace BrlERP
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
-                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
+                    oEntity.EmailAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterInsert"]);
+                    oEntity.EmailAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterUpdate"]);
                     oEntity.EmailAttachments = Bdl256.fnHelper.ConvertToBool(dr["EmailAttachments"]);
                     oEntity.EmailSubject = dr["EmailSubject"].ToString().Trim();
                     oEntity.EmailBody = dr["EmailBody"].ToString().Trim();
@@ -238,7 +241,8 @@ namespace BrlERP
                     oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
                     oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
                     oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
-                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
+                    oEntity.EmailAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterInsert"]);
+                    oEntity.EmailAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["EmailAfterUpdate"]);
                     oEntity.EmailAttachments = Bdl256.fnHelper.ConvertToBool(dr["EmailAttachments"]);
                     oEntity.EmailSubject = dr["EmailSubject"].ToString().Trim();
                     oEntity.EmailBody = dr["EmailBody"].ToString().Trim();

@@ -20,7 +20,8 @@ namespace EdlERP
         public bool PrintAfterInsert { get; set; }
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
-        public bool SendEMail { get; set; }
+        public bool EmailAfterInsert { get; set; }
+        public bool EmailAfterUpdate { get; set; }
         public bool EmailAttachments { get; set; }
         public string EmailSubject { get; set; }
         public string EmailBody { get; set; }
@@ -42,7 +43,8 @@ namespace EdlERP
         public bool PrintAfterInsert { get; set; }
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
-        public bool SendEMail { get; set; }
+        public bool EmailAfterInsert { get; set; }
+        public bool EmailAfterUpdate { get; set; }
         public bool EmailAttachments { get; set; }
         public string EmailSubject { get; set; }
         public string EmailBody { get; set; }
@@ -70,7 +72,8 @@ namespace EdlERP
         private bool? _printafterinsert;
         private bool? _printafterupdate;
         private bool? _printpreview;
-        private bool? _sendemail;
+        private bool? _emailafterinsert;
+        private bool? _emailafterupdate;
         private bool? _emailattachments;
         private string _emailsubject;
         private string _emailbody;
@@ -136,10 +139,15 @@ namespace EdlERP
             get { return _printpreview; }
             set { _printpreview = value; RaisePropertyChanged("PrintPreview"); }
         }
-        public bool? SendEMail
+        public bool? EmailAfterInsert
         {
-            get { return _sendemail; }
-            set { _sendemail = value; RaisePropertyChanged("SendEMail"); }
+            get { return _emailafterinsert; }
+            set { _emailafterinsert = value; RaisePropertyChanged("EmailAfterInsert"); }
+        }
+        public bool? EmailAfterUpdate
+        {
+            get { return _emailafterupdate; }
+            set { _emailafterupdate = value; RaisePropertyChanged("EmailAfterUpdate"); }
         }
         public bool? EmailAttachments
         {
@@ -240,6 +248,7 @@ namespace EdlERP
     #region dgAppDoc
     public class dgAppDoc : Edl256.dgRow
     {
+        #region Fields
         private string _doctyp;
         private string _name;
         private string _doctype;
@@ -252,10 +261,12 @@ namespace EdlERP
         private bool _printpreview;
         private bool _printafterinsert;
         private bool _printafterupdate;
-        private bool _sendemail;
+        private bool _emailafterinsert;
+        private bool _emailafterupdate;
         private bool _emailattachments;
         private string _emailsubject;
         private string _emailbody;
+        #endregion
 
         #region Properties
         public string Name
@@ -313,10 +324,15 @@ namespace EdlERP
             get { return _printafterupdate; }
             set { _printafterupdate = value; RaisePropertyChanged("PrintAfterUpdate"); }
         }
-        public bool SendEMail
+        public bool EmailAfterInsert
         {
-            get { return _sendemail; }
-            set { _sendemail = value; RaisePropertyChanged("SendEMail"); }
+            get { return _emailafterinsert; }
+            set { _emailafterinsert = value; RaisePropertyChanged("EmailAfterInsert"); }
+        }
+        public bool EmailAfterUpdate
+        {
+            get { return _emailafterupdate; }
+            set { _emailafterupdate = value; RaisePropertyChanged("EmailAfterUpdate"); }
         }
         public bool EmailAttachments
         {

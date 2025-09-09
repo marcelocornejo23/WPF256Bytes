@@ -123,7 +123,7 @@
         </Style>
         <Style x:Key="btnEmailStyle" TargetType="Button" BasedOn="{StaticResource tbBase}">
             <Setter Property="Tag" Value="False"/>            
-            <Setter Property="ToolTip" Value="Enviar EMail"/>
+            <Setter Property="ToolTip" Value="Enviar Email"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">

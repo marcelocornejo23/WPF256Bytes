@@ -9,7 +9,7 @@ CREATE TABLE [gen].[AppInfs](
 	[DocType] [varchar](20) NOT NULL,
 	[PrintFormName] [varchar](20) NOT NULL DEFAULT('GENERAL'),
 	[PDFPrinter] [bit] NOT NULL Default(0),
-	[SendEMail] [bit] NOT NULL Default(0),
+	[SendEmail] [bit] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

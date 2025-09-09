@@ -214,7 +214,8 @@ namespace Edl256
         public bool PrintAfterInsert { get; set; }
         public bool PrintAfterUpdate { get; set; }
         public bool PrintPreview { get; set; }
-        public bool SendEMail { get; set; }
+        public bool EmailAfterInsert { get; set; }
+        public bool EmailAfterUpdate { get; set; }
         public bool EmailSendAttachments { get; set; }
         public string EmailSubject { get; set; }
         public string EmailBody { get; set; }
