@@ -132,12 +132,17 @@ namespace BrlERP.Deudores
                     decimal ivaimporte1 = 0;
                     decimal ivatasa2 = 0;
                     decimal ivaimporte2 = 0;
+                    bool taxiva=false;
                     foreach (EdlERP.enTaxBook tax in item.TaxBook)
                     {
+                        if (tax.AccountName == "IVA DEBITO FISCAL")
+                        {
+                            taxiva = true;
+                        }
                         EdlERP.Deudores.enFacturaTributo det = new EdlERP.Deudores.enFacturaTributo()
                         {
                             DocID = item.DocID,
-                            Descripcion = tax.AccountName == "IVA DEBITO FISCAL" ? "IVA FACTURADO" : tax.AccountName,
+                            Descripcion = tax.AccountName == "IVA DEBITO FISCAL" ? "Régimen de Transparencia Fiscal al Consumidor (Ley 27.743): I.V.A. Contenido $:" : tax.AccountName,
                             Observaciones = "",
                             BaseImponible = tax.AmountGrav,
                             Alicuota = tax.Tasa,
@@ -158,6 +163,23 @@ namespace BrlERP.Deudores
                         }
                         Comprobante.Tributos.Add(det);
                     }
+                    if(!taxiva)
+                    {
+                        EdlERP.Deudores.enFacturaTributo det = new EdlERP.Deudores.enFacturaTributo()
+                        {
+                            DocID = item.DocID,
+                            Descripcion = "Régimen de Transparencia Fiscal al Consumidor (Ley 27.743): I.V.A. Contenido $:",
+                            Observaciones = "",
+                        };
+                        Comprobante.Tributos.Add(det);
+                    }
+                    EdlERP.Deudores.enFacturaTributo dex = new EdlERP.Deudores.enFacturaTributo()
+                    {
+                        DocID = item.DocID,
+                        Descripcion = "Otros Impuestos Nacionales Indirectos $:",
+                        Observaciones = ""
+                    };
+                    Comprobante.Tributos.Add(dex);
                     Comprobante.IvaTasa1 = ivatasa1;
                     Comprobante.IvaImporte1 = ivaimporte1;
                     Comprobante.IvaTasa2 = ivatasa2;
