@@ -240,6 +240,26 @@ namespace BrlDRO.Deudores
                         Comprobantes.Tributos.Add(Tributo);
                     }
                     #endregion
+
+                    #region IVA
+                    foreach (EdlERP.Deudores.enDocFactura item in Comprobantes.Cabecera)
+                    {
+                        EdlERP.Deudores.enFacturaTributo det = new EdlERP.Deudores.enFacturaTributo()
+                        {
+                            DocID = item.DocID,
+                            Descripcion = "Régimen de Transparencia Fiscal al Consumidor (Ley 27.743): I.V.A. Contenido $:",
+                            Observaciones = "",
+                        };
+                        Comprobantes.Tributos.Add(det);
+                        EdlERP.Deudores.enFacturaTributo dex = new EdlERP.Deudores.enFacturaTributo()
+                        {
+                            DocID = item.DocID,
+                            Descripcion = "Otros Impuestos Nacionales Indirectos $:",
+                            Observaciones = ""
+                        };
+                        Comprobantes.Tributos.Add(dex);
+                    }
+                    #endregion
                 }
             }
             catch (Exception ex)

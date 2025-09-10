@@ -157,6 +157,7 @@ namespace BrlERP.Deudores
                         Descripcion = "Otros Impuestos Nacionales Indirectos $:",
                         Observaciones = ""
                     };
+                    Comprobante.Tributos.Add(dex);
                     Comprobante.IvaTasa1 = ivatasa1;
                     Comprobante.IvaImporte1 = ivaimporte1;
                     Comprobante.IvaTasa2 = ivatasa2;
