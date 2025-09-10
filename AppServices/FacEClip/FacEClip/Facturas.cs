@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FacEClip.EDL;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -129,6 +130,10 @@ namespace FacEClip
 
                             string cuit = dr["CUI"].ToString().Trim().Replace("-", "");
                             Invoice.Cuit = Bdl256.fnHelper.ConvertToInt64(cuit);
+
+                            int iva = Bdl256.fnHelper.ConvertToInt32(dr["IVA"]);
+                            Invoice.IvaID = GetIvaID(iva);
+
                             DateTime dtfecha = Bdl256.fnHelper.ConvertToDateTime(dr["FOP"]);
                             int ope = Bdl256.fnHelper.ConvertToInt32(dr["OPE"]);
                             string hour = dr["HOR"].ToString().Trim();
@@ -167,8 +172,8 @@ namespace FacEClip
                                 Customer.AddressStreet = dr["DOM"].ToString().Trim();
                                 Customer.CityName = dr["LOC"].ToString().Trim();
                                 Customer.Cuit = dr["CUI"].ToString().Trim().Replace("-", "");
-                                int iva = Bdl256.fnHelper.ConvertToInt32(dr["IVA"]);
-                                Customer.IvaID = GetIvaID(iva);
+                                int cativa = Bdl256.fnHelper.ConvertToInt32(dr["IVA"]);
+                                Customer.IvaID = GetIvaID(cativa);
 
                                 Facturas.Customers.Add(Customer);
 

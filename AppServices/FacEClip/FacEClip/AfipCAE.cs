@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace FacEClip
 {
@@ -23,7 +25,7 @@ namespace FacEClip
                         SrvLog.ServiceID = Program.Service.ServiceID;
                         SrvLog.Params = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) + Environment.NewLine +
                             "CLIENTE: " + Bdl256.fnHelper.StrZero(item.CustomerID, 5) + Environment.NewLine +
-                            "CUIT: " + item.Cuit + Environment.NewLine +
+                            "CUIT: " + item.Cuit + " IVA: " + Bdl256.fnHelper.StrZero(item.IvaID, 2) + Environment.NewLine +
                             "FECHA: " + item.DocDate.ToShortDateString() + Environment.NewLine +
                             "IMPORTE PERIB: " + item.AmountPIBr.ToString() + Environment.NewLine +
                             "IMPORTE TOTAL: " + item.Amount.ToString();
@@ -72,7 +74,6 @@ namespace FacEClip
                                 }
                             }
                         }
-
                         Brl256.Srv.brServices oBiz = new Brl256.Srv.brServices();
                         oBiz.UpdServiceLog(Program.Service, SrvLog, Program._UserLog);
                         Program._SendMail = true;
@@ -109,6 +110,8 @@ namespace FacEClip
                 }
                 #region TipoComprobante
                 Facturas.Cab.CbteTipo = GetCbteTipo(Facturas.Cab.FCE, Invoice.DocLet, Invoice.Doc);
+                Facturas.Cab.ComprobanteLetra = Invoice.DocLet;
+                Facturas.Cab.Comprobante = Invoice.Doc;
                 #endregion
 
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
@@ -120,6 +123,7 @@ namespace FacEClip
                 Det.Concepto = 3;   // productos y servicios
                 Det.DocTipo = 80;
                 Det.DocNro = Invoice.Cuit;
+                Det.CondicionIvaReceptorId = Invoice.IvaID;
                 Det.CbteDesde = 1;
                 Det.CbteHasta = 1;
                 Det.ImpTotal = Invoice.Amount;
@@ -130,6 +134,7 @@ namespace FacEClip
                 Det.ImpOpEx = 0;
                 Det.MonId = "PES";
                 Det.MonCotiz = (decimal)1;
+                Det.CanMisMonExt = "N";
 
                 #region Revisar PERCEPCION INGRESOS BRUTOS ENTRE RIOS
                 if (Invoice.AmountPIBr > 0)

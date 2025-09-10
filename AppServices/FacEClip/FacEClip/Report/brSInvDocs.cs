@@ -7,6 +7,8 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Globalization;
 using System.Data.Odbc;
+using FacEClip.Report.ERP;
+using System.Runtime.Remoting.Messaging;
 
 namespace FacEClip.Report
 {
@@ -221,6 +223,7 @@ namespace FacEClip.Report
 
                     #region TaxBook
                     DataTable dtTaxBook = oDal.GetPPrnTaxBook(UserLog);
+                    bool taxiva = false;
                     foreach (DataRow dr in dtTaxBook.Rows)
                     {
                         Report.ERP.enFacturaTributo Tributo = new Report.ERP.enFacturaTributo();
@@ -231,6 +234,26 @@ namespace FacEClip.Report
                         Tributo.Alicuota = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
                         Tributo.Importe = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                         Comprobantes.Tributos.Add(Tributo);
+                    }
+                    #endregion
+
+                    #region IVA
+                    foreach (Report.enDocFactura item in Comprobantes.Cabecera)
+                    {
+                        Report.ERP.enFacturaTributo det = new Report.ERP.enFacturaTributo()
+                        {
+                            DocID = item.DocID,
+                            Descripcion = "Régimen de Transparencia Fiscal al Consumidor (Ley 27.743): I.V.A. Contenido $:",
+                            Observaciones = "",
+                        };
+                        Comprobantes.Tributos.Add(det);
+                        Report.ERP.enFacturaTributo dex = new Report.ERP.enFacturaTributo()
+                        {
+                            DocID = item.DocID,
+                            Descripcion = "Otros Impuestos Nacionales Indirectos $:",
+                            Observaciones = ""
+                        };
+                        Comprobantes.Tributos.Add(dex);
                     }
                     #endregion
                 }
