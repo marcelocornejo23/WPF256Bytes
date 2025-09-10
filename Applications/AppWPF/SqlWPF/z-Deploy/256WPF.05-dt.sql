@@ -228,4 +228,7 @@ GO
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (1,99,'Tipos de Archivos','AppWPF','ucCrud','cnCrudFileTypes','Crud','')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (1,99,'Asignacion Tipos de Archivos','AppWPF','ucReg','cnRegsFileTypesMenu','Gear','')
 GO
