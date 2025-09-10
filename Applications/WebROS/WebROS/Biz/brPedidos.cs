@@ -242,7 +242,8 @@ namespace WebROS.Biz
                         oRenglon.Producto = oProducto;
                         Models.RespuestaDatosFacturacionFacturacion oFacturacion = new Models.RespuestaDatosFacturacionFacturacion();
                         oFacturacion.NumeroComprobante = dr["NumeroComprobanteFactura"].ToString().Trim();
-                        oFacturacion.FechaComprobante = ((DateTime)Helpers.GetValueSafely<DateTime>(dr, "FechaFactura")).ToString("yyyyMMdd");
+                        //oFacturacion.FechaComprobante = ((DateTime)Helpers.GetValueSafely<DateTime>(dr, "FechaFactura")).ToString("yyyyMMdd");
+                        oFacturacion.FechaComprobante = ((DateTime)Helpers.GetValueSafely<DateTime>(dr, "FechaFactura")).ToString("yyyy-MM-ddTHH:mm:ss.fffffff");
                         oFacturacion.CantidadFacturada = (int)Helpers.GetValueSafely<int>(dr, "CantidadFacturada");
                         oFacturacion.PrecioFacturado = (decimal)Helpers.GetValueSafely<decimal>(dr, "PrecioFacturado");
                         oFacturacion.CantidadEnFalta = (int)Helpers.GetValueSafely<int>(dr, "CantidadEnFalta");
