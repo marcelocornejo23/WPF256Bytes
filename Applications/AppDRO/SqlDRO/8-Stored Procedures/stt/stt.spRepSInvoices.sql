@@ -4,43 +4,52 @@
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 --EXEC [stt].[uspRepSInvoicesSum] 0,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
-	Select CustomerID,CustomerName,CityName,ProvCode,
-		ProvinceName,CustTypeName,SPersonName,InvTypeName,
-		Amount=SUM(Amount)
-		From (
-		Select a.CustomerID,CustomerName=isnull(b.Name,''),
-			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
-			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(d.Name,''),
-			SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
-			Amount=case when @STypes=0 then 
-				sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
-				when @STypes=1 then sum(z.TRent) end
-			From [sal].[Invoices] a
-			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
-			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
-			Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
-			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
-			Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
-			Left Outer Join [stt].[vInvDesProdsSum] z On a.DocID=z.DocID
-			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-				and (@CustomerID=0 or @CustomerID=a.CustomerID)
-				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-				and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
-				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
-				and (@SPersonID=0 or @SPersonID=b.SPersonID)
-				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
-				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
-			Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
-				c.Name,d.Name,f.Name,g.Name,z.DocID) z
-		Group By CustomerID,CustomerName,CityName,ProvCode,
-			ProvinceName,CustTypeName,SPersonName,InvTypeName
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
+		Select CustomerID,CustomerName,CityName,ProvCode,
+			ProvinceName,CustTypeName,SPersonName,InvTypeName,
+			Amount=SUM(Amount)
+			From (
+			Select a.CustomerID,CustomerName=isnull(b.Name,''),
+				CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
+				ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(d.Name,''),
+				SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
+				Amount=case when @STypes=0 then 
+					sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
+					when @STypes=1 then sum(z.TRent) end
+				From [sal].[Invoices] a
+				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
+				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+				Left Outer Join [sal].[CustomerTypes] d On b.CustTypeID=d.CustTypeID
+				Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
+				Left Outer Join [sal].[InvTypes] g On b.InvTypeID=g.InvTypeID
+				Left Outer Join [stt].[vInvDesProdsSum] z On a.DocID=z.DocID
+				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+					and (@CustomerID=0 or @CustomerID=a.CustomerID)
+					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
+					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
+					and (@SPersonID=0 or @SPersonID=b.SPersonID)
+					and (@GroupID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
+				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
+					c.Name,d.Name,f.Name,g.Name,z.DocID) z
+			Group By CustomerID,CustomerName,CityName,ProvCode,
+				ProvinceName,CustTypeName,SPersonName,InvTypeName
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -56,13 +65,22 @@ Create or Alter Procedure [stt].[uspRepSInvoicesMen]
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 --EXEC [stt].[uspRepSInvoicesMen] 1,1316,0,0,0,0,0,'20250101','20250531','MC'
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			YeaNum,
@@ -101,8 +119,8 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+					and (@GroupID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
@@ -123,13 +141,22 @@ Create or Alter Procedure [stt].[uspRepSInvoicesWek]
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 --EXEC [stt].[uspRepSInvoicesWek] 1,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			YeaNum,MesNum,
@@ -162,8 +189,8 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+					and (@GroupID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate
 					) v PIVOT (Sum(Amount) For SemNum
@@ -183,13 +210,22 @@ Create or Alter Procedure [stt].[uspRepSInvoicesWed]
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 --EXEC [stt].[uspRepSInvoicesWed] 1,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			YeaNum,MesNum,SemNum,
@@ -224,8 +260,8 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+					and (@GroupID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate
 					) v PIVOT (Sum(Amount) For DayNom
@@ -245,13 +281,22 @@ Create or Alter Procedure [stt].[uspRepSInvoicesDay]
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 --EXEC [stt].[uspRepSInvoicesSum] 1,1316,0,0,0,0,0,'20250526','20250526','MC'
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			YeaNum,MesNum,
@@ -310,8 +355,8 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
+					and (@GroupID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate
 					) v PIVOT (Sum(Amount) For DayNum

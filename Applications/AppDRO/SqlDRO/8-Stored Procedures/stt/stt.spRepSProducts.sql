@@ -15,7 +15,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [stt].[uspRepSInvProdsDay]
 GO
 
-Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
+Create or Alter Procedure [stt].[uspRepSInvProdsSum]
 (
 	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -24,14 +24,42 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
---EXEC [stt].[uspRepSInvProdsSum] 3,0,0,0,0,0,0,0,0,0,0,0,0,'20250501','20251231','MC'
---EXEC [stt].[uspRepSInvProdsSum] 3,0,0,0,0,0,0,83542,0,0,0,0,0,'20250501','20251231','MC'
+--EXEC [stt].[uspRepSInvProdsSum] 3,0,0,0,0,0,0,0,312,4438,0,0,0,'20250501','20251231','MC'
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupCustID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
+		Select z.CustomerID,z.CustomerName,z.CityName,z.ProvCode,
+			z.ProvinceName,z.CustTypeName,z.SPersonName,z.InvTypeName,
+			z.ProductID,z.ProductName,z.PTypeName,z.LaboratoryName,
+			z.DrugName,z.HTypeName,
+			z.TUNIT,z.TCOST,z.TVTAS,z.TRENT,
+			Amount=case 
+				when @STypes=0 then z.TUNIT
+				when @STypes=1 then z.TVTAS
+				when @STypes=2 then z.TRENT
+				when @STypes=3 then
+					case when z.TCOST=0 then 0 
+						else round(100*z.TRENT/z.TCOST,2) 
+						end
+				end
+		From (
 		Select a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),CustTypeName=isnull(d.Name,''),
@@ -39,13 +67,7 @@ Begin
 			z.ProductID,ProductName=isnull(y.Name,''),PTypeName=isnull(y.PTypeName,''),
 			LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
 			HTypeName=isnull(y.HTypeName,''),
-			Amount=case 
-				when @STypes=0 then sum(z.TUnits) 
-				when @STypes=1 then sum(z.TPrice)
-				when @STypes=2 then sum(z.TRent) 
-				when @STypes=3 then case when sum(z.TAverageCost)=0 then 0 else	
-					round(100*sum(z.TRent)/sum(z.TAverageCost),2) end
-				end,
+			TUNIT=sum(z.TUnits),
 			TCOST=sum(z.TAverageCost),
 			TVTAS=sum(z.TPrice),
 			TRENT=sum(z.TRent)
@@ -65,17 +87,18 @@ Begin
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
-				and (@GroupCustID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID)))
-				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 				and (@ProductID=0 or @ProductID=z.ProductID)
 				and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 				and (@DrugID=0 or @DrugID=y.DrugID)
 				and (@PTypeID=0 or @PTypeID=y.PTypeID)
 				and (@HTypeID=0 or @HTypeID=y.HTypeID)
-				and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+				and (@GroupCustID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+				and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
+				and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 			Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 				c.Name,d.Name,f.Name,g.Name,
 				z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
+			) z
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -94,12 +117,26 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsMen]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupCustID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -151,14 +188,14 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupCustID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupCustID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
 					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
@@ -183,12 +220,26 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsWek]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupCustID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -232,14 +283,14 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupCustID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupCustID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
 					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
@@ -263,12 +314,26 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsWed]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupCustID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -314,14 +379,14 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupCustID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupCustID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
 					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
@@ -345,12 +410,26 @@ Create Or Alter Procedure [stt].[uspRepSInvProdsDay]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @CustGroups Table(CustomerID int);
+		If @GroupCustID<>0
+			Insert Into @CustGroups
+			Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID);
+
+		Declare @CustRestr Table(CustomerID int);
+		Insert Into @CustRestr
+		Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select CustomerID,CustomerName,CityName,ProvCode,
 			ProvinceName,CustTypeName,SPersonName,InvTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -420,14 +499,14 @@ Begin
 					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
-					and (@GroupCustID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupCustID)))
-					and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupCustID=0 or EXISTS (Select 1 From @CustGroups cg Where cg.CustomerID=a.CustomerID))
+					and Not Exists (Select 1 From @CustRestr cr Where cr.CustomerID=a.CustomerID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.CustomerID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,f.Name,g.Name,a.DocDate,
 					z.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName

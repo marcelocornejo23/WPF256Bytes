@@ -23,13 +23,27 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsSum]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 --Exec [stt].[uspRepPInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,'20240101','20241231','MC'
 Begin
 	Begin Try
+		Declare @SuppGroups Table(SupplierID int);
+		If @GroupSuppID<>0
+			Insert Into @SuppGroups
+			Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID);
+
+		Declare @SuppRestr Table(SupplierID int);
+		Insert Into @SuppRestr
+		Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select a.SupplierID,SupplierName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
 			ProvinceName=isnull(c.ProvinceName,''),SuppTypeName=isnull(d.Name,''),
@@ -56,7 +70,9 @@ Begin
 				and (@DrugID=0 or @DrugID=y.DrugID)
 				and (@PTypeID=0 or @PTypeID=y.PTypeID)
 				and (@HTypeID=0 or @HTypeID=y.HTypeID)
-				and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+				and (@GroupSuppID=0 or EXISTS (Select 1 From @SuppGroups cg Where cg.SupplierID=a.SupplierID))
+				and Not Exists (Select 1 From @SuppRestr cr Where cr.SupplierID=a.SupplierID)
+				and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 			Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 				c.Name,d.Name,g.Name,
 				z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
@@ -77,12 +93,26 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsMen]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @SuppGroups Table(SupplierID int);
+		If @GroupSuppID<>0
+			Insert Into @SuppGroups
+			Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID);
+
+		Declare @SuppRestr Table(SupplierID int);
+		Insert Into @SuppRestr
+		Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select SupplierID,SupplierName,CityName,ProvCode,
 			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -122,14 +152,14 @@ Begin
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
-					and (@GroupSuppID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID)))
-					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupSuppID=0 or EXISTS (Select 1 From @SuppGroups cg Where cg.SupplierID=a.SupplierID))
+					and Not Exists (Select 1 From @SuppRestr cr Where cr.SupplierID=a.SupplierID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
 					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
@@ -153,12 +183,26 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsWek]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @SuppGroups Table(SupplierID int);
+		If @GroupSuppID<>0
+			Insert Into @SuppGroups
+			Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID);
+
+		Declare @SuppRestr Table(SupplierID int);
+		Insert Into @SuppRestr
+		Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select SupplierID,SupplierName,CityName,ProvCode,
 			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -190,14 +234,14 @@ Begin
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
-					and (@GroupSuppID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID)))
-					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupSuppID=0 or EXISTS (Select 1 From @SuppGroups cg Where cg.SupplierID=a.SupplierID))
+					and Not Exists (Select 1 From @SuppRestr cr Where cr.SupplierID=a.SupplierID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
 					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
@@ -220,12 +264,26 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsWed]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @SuppGroups Table(SupplierID int);
+		If @GroupSuppID<>0
+			Insert Into @SuppGroups
+			Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID);
+
+		Declare @SuppRestr Table(SupplierID int);
+		Insert Into @SuppRestr
+		Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select SupplierID,SupplierName,CityName,ProvCode,
 			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -259,14 +317,14 @@ Begin
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
-					and (@GroupSuppID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID)))
-					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupSuppID=0 or EXISTS (Select 1 From @SuppGroups cg Where cg.SupplierID=a.SupplierID))
+					and Not Exists (Select 1 From @SuppRestr cr Where cr.SupplierID=a.SupplierID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
 					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
@@ -289,12 +347,26 @@ Create Or Alter Procedure [stt].[uspRepPInvProdsDay]
 	@ProductID int,@LaboratoryID int,
 	@DrugID int,@PTypeID int,
 	@HTypeID int,@GroupProdID int,
-	@DateIni char(8),@DateEnd char(8),
+	@DateIni date,@DateEnd date,
 	@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
+		Declare @SuppGroups Table(SupplierID int);
+		If @GroupSuppID<>0
+			Insert Into @SuppGroups
+			Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID);
+
+		Declare @SuppRestr Table(SupplierID int);
+		Insert Into @SuppRestr
+		Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog);
+
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select SupplierID,SupplierName,CityName,ProvCode,
 			ProvinceName,SuppTypeName,InvTypeName,HTypeName,
 			ProductID,ProductName,PTypeName,LaboratoryName,DrugName,
@@ -352,14 +424,14 @@ Begin
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
-					and (@GroupSuppID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupSuppID)))
-					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
 					and (@ProductID=0 or @ProductID=z.ProductID)
 					and (@LaboratoryID=0 or @LaboratoryID=y.LaboratoryID)
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupSuppID=0 or EXISTS (Select 1 From @SuppGroups cg Where cg.SupplierID=a.SupplierID))
+					and Not Exists (Select 1 From @SuppRestr cr Where cr.SupplierID=a.SupplierID)
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.SupplierID,b.Name,c.ProvCode,c.ProvinceName,
 					c.Name,d.Name,g.Name,a.DocDate,
 					z.ProductID,y.ProdDesc,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName

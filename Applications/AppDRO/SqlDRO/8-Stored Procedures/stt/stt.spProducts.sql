@@ -13,11 +13,17 @@ CREATE TABLE [stt].[LabClips](
 ) ON [PRIMARY]
 GO
 
+
 Insert Into [stt].[LabClips]
 	(LaboratoryID,Name)
-	Select LaboratoryID,LaboratoryName
-		From [sal].[InvDesProds]
-		Group By LaboratoryID,LaboratoryName
+	Select a.LaboratoryID,a.LaboratoryName
+		From [sal].[InvDesProds] a
+		Left Outer Join[stt].[LabClips] b On a.LaboratoryID=b.LaboratoryID
+			and a.LaboratoryName=b.Name 
+		Where a.LaboratoryID>0 
+			and a.LaboratoryID not in (901,780)
+			and b.LaboratoryID is null 
+		Group By a.LaboratoryID,a.LaboratoryName
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -35,13 +41,18 @@ CREATE TABLE [stt].[DrugClips](
 ) ON [PRIMARY]
 GO
 
+
 Insert Into [stt].[DrugClips]
 	(DrugID,Name)
-	Select DrugID,DrugName
-		From [sal].[InvDesProds]
-		Where DrugName<>''
-		Group By DrugID,DrugName
+	Select a.DrugID,a.DrugName
+		From [sal].[InvDesProds] a
+		Left Outer Join [stt].[DrugClips] b On a.DrugID=b.DrugID
+			and a.DrugName=b.Name
+		Where a.DrugName<>''
+			and b.DrugID is null
+		Group By a.DrugID,a.DrugName
 GO
+
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'ProdClips' AND TABLE_SCHEMA = 'stt')

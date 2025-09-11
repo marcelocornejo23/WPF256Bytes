@@ -40,6 +40,11 @@ As
 --4172 productos
 Begin
 	Begin Try
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select y.ProductID,ProductName=isnull(y.Name,''),
 			LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
 			PTypeName=isnull(y.PTypeName,''),HTypeName=isnull(y.HTypeName,''),
@@ -54,7 +59,7 @@ Begin
 				and (@DrugID=0 or @DrugID=y.DrugID)
 				and (@PTypeID=0 or @PTypeID=y.PTypeID)
 				and (@HTypeID=0 or @HTypeID=y.HTypeID)
-				and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+				and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 			Group By y.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 	End Try
 	Begin Catch
@@ -78,6 +83,11 @@ As
 --4172 productos
 Begin
 	Begin Try
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select ProductID,ProductName,PTypeName,HTypeName,LaboratoryName,DrugName,
 			YeaNum,
 			ENE=case when [01] is null then 0 else [01] end,
@@ -109,7 +119,7 @@ Begin
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.DocDate,
 					y.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(TUnits) For MesNum
@@ -137,6 +147,11 @@ As
 --4172 productos
 Begin
 	Begin Try
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select ProductID,ProductName,PTypeName,HTypeName,LaboratoryName,DrugName,
 			YeaNum,MesNum,
 			S01=case when [01] is null then 0 else [01] end,
@@ -163,7 +178,7 @@ Begin
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.DocDate,
 					y.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(TUnits) For SemNum
@@ -190,6 +205,11 @@ As
 --4172 productos
 Begin
 	Begin Try
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select ProductID,ProductName,PTypeName,HTypeName,LaboratoryName,DrugName,
 			YeaNum,MesNum,SemNum,
 			LUN=case when [LUN] is null then 0 else [LUN] end,
@@ -218,7 +238,7 @@ Begin
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.DocDate,
 					y.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(TUnits) For DayNom
@@ -245,6 +265,11 @@ As
 --4172 productos
 Begin
 	Begin Try
+		Declare @ProdGroups Table(ProductID int);
+		If @GroupProdID<>0
+			Insert Into @ProdGroups
+			Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID);
+
 		Select ProductID,ProductName,PTypeName,HTypeName,LaboratoryName,DrugName,
 			YeaNum,MesNum,
 			D01=case when [01] is null then 0 else [01] end,
@@ -299,7 +324,7 @@ Begin
 					and (@DrugID=0 or @DrugID=y.DrugID)
 					and (@PTypeID=0 or @PTypeID=y.PTypeID)
 					and (@HTypeID=0 or @HTypeID=y.HTypeID)
-					and (@GroupProdID=0 or z.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupProdID)))
+					and (@GroupProdID=0 or EXISTS (Select 1 From @ProdGroups pg Where pg.ProductID=z.ProductID))
 				Group By a.DocDate,
 					y.ProductID,y.Name,y.LaboratoryName,y.DrugName,y.PTypeName,y.HTypeName
 					) v PIVOT (Sum(TUnits) For DayNum
