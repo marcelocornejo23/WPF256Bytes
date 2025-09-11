@@ -22,6 +22,13 @@ namespace Wpf256.CustomControls
     public class bcDataGrid : DataGrid
     {
         #region Properties
+        public static DependencyProperty cntColSetColumnEditProperty =
+            DependencyProperty.Register("cntColSetColumnEdit", typeof(int), typeof(bcDataGrid), new UIPropertyMetadata(-1));
+        public int cntColSetColumnEdit
+        {
+            get { return (int)base.GetValue(cntColSetColumnEditProperty); }
+            set { SetValue(cntColSetColumnEditProperty, value); }
+        }
         public static DependencyProperty cntDescriptionProperty =
             DependencyProperty.Register("cntDescription", typeof(string), typeof(bcDataGrid), new UIPropertyMetadata(""));
         public string cntDescription
@@ -323,7 +330,10 @@ namespace Wpf256.CustomControls
             SettingColumnEdit = true;
             cboEntity = oEntity;
             RaiseEvent(new RoutedEventArgs(DataGridColumnEditEvent));
-            GetFirstColumnEditable();
+            if (cntColSetColumnEdit != -1)
+                FirstColumnEditable = cntColSetColumnEdit;
+            else
+                GetFirstColumnEditable();
         }
         #endregion
 
@@ -593,13 +603,6 @@ namespace Wpf256.CustomControls
             set { SetValue(cntAllowOrderDropRowProperty, value); }
         }
 
-        public static DependencyProperty cntColSetColumnEditProperty =
-            DependencyProperty.Register("cntColSetColumnEdit", typeof(int), typeof(bcDataGrid), new UIPropertyMetadata(-1));
-        public int cntColSetColumnEdit
-        {
-            get { return (int)base.GetValue(cntColSetColumnEditProperty); }
-            set { SetValue(cntColSetColumnEditProperty, value); }
-        }
         public static DependencyProperty cntColAddEnterEventProperty =
             DependencyProperty.Register("cntColAddEnterEvent", typeof(int), typeof(bcDataGrid), new UIPropertyMetadata(-1));
         public int cntColAddEnterEvent
@@ -896,7 +899,10 @@ namespace Wpf256.CustomControls
                 {
                     cboEntity = null;
                     RaiseEvent(new RoutedEventArgs(DataGridColumnEditEvent));
-                    GetFirstColumnEditable();
+                    if (cntColSetColumnEdit != -1)
+                        FirstColumnEditable = cntColSetColumnEdit;
+                    else
+                        GetFirstColumnEditable();
                 }
             }
         }
@@ -965,7 +971,9 @@ namespace Wpf256.CustomControls
                 catch { }
             }
             if (FirstColumnEditable == -1)
+            {
                 GetFirstColumnEditable();
+            }
             UpdateRowHeaderTemplate("LoadingRow", e.Row);
         }
         #endregion

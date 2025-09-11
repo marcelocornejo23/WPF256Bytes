@@ -18,7 +18,7 @@
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
             Width="225" Height="80" CanUserSortColumns="True"
             cntIsRequired="False" cntValidate="True"
-            cntDescription="EFECTIVO" 
+            cntDescription="EFECTIVO" cntColSetColumnEdit="1"
             MouseRightButtonDown="DtgDetail_MouseRightButtonDown"
             CanUserAddRows="False" CanUserDeleteRows="False"
             DataGridCellValue="dtgDetail_DataGridCellValue"
@@ -32,7 +32,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <erp:dgCboCash x:Name="cbo" 
+                            <erp:dgCboCash x:Name="cbo"
                                 Style="{DynamicResource findgCashStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
