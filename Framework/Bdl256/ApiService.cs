@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
@@ -12,30 +13,44 @@ namespace Bdl256
         private readonly HttpClient _httpClient;
         private string _token;
 
-        // Credenciales guardadas para relogin automático
         private string _username;
         private string _password;
 
-        // Última respuesta de login (base)
         private LoginResponse _loginResponse;
         public LoginResponse LoginResponse => _loginResponse;
 
-
+        #region Constructores
         public ApiService(string apiUrl)
         {
             _httpClient = new HttpClient
             {
-                BaseAddress = new Uri(apiUrl)
+                BaseAddress = new Uri(apiUrl),
+                Timeout = TimeSpan.FromSeconds(30)
             };
+            ConfigureDefaultHeaders();
+        }
+
+        // Alternativo para DI o pruebas
+        public ApiService(HttpClient httpClient)
+        {
+            _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
+            if (_httpClient.BaseAddress == null)
+                throw new InvalidOperationException("HttpClient must have BaseAddress set.");
+
+            ConfigureDefaultHeaders();
+        }
+
+        private void ConfigureDefaultHeaders()
+        {
             _httpClient.DefaultRequestHeaders.Accept.Clear();
             _httpClient.DefaultRequestHeaders.Accept.Add(
                 new MediaTypeWithQualityHeaderValue("application/json"));
         }
+        #endregion
 
-        #region LoginAsync Genérico
+        #region Login
         public async Task<TLoginResponse> LoginAsync<TLoginResponse>(string username, string password)
             where TLoginResponse : LoginResponse, new()
-
         {
             var loginData = new LoginRequest
             {
@@ -48,10 +63,11 @@ namespace Bdl256
 
             var response = await _httpClient.PostAsync("auth/login", content);
 
+            var responseContent = await response.Content.ReadAsStringAsync(); // 👈 capturamos el cuerpo
+
             if (response.IsSuccessStatusCode)
             {
-                var jsonResult = await response.Content.ReadAsStringAsync();
-                var loginResponse = JsonConvert.DeserializeObject<TLoginResponse>(jsonResult);
+                var loginResponse = JsonConvert.DeserializeObject<TLoginResponse>(responseContent);
 
                 if (loginResponse != null)
                 {
@@ -59,15 +75,18 @@ namespace Bdl256
                     _username = username;
                     _password = password;
                     _loginResponse = loginResponse;
+
+                    AddAuthorizationHeaderIfNeeded();
                 }
 
                 return loginResponse;
             }
 
-            return null;
+            // 👇 Esto te va a decir exactamente qué pasó
+            throw new ApiException(response.StatusCode, responseContent);
         }
 
-        // Sobrecarga para TryReloginAsync
+
         private async Task<bool> LoginAsync(string username, string password)
         {
             var loginResponse = await LoginAsync<LoginResponse>(username, password);
@@ -75,7 +94,7 @@ namespace Bdl256
         }
         #endregion
 
-        #region TryReloginAsync
+        #region ReLogin automático
         private async Task<bool> TryReloginAsync()
         {
             if (!string.IsNullOrEmpty(_username) && !string.IsNullOrEmpty(_password))
@@ -93,12 +112,12 @@ namespace Bdl256
             _token = null;
             _username = null;
             _password = null;
-            _httpClient.DefaultRequestHeaders.Authorization = null;
             _loginResponse = null;
+            _httpClient.DefaultRequestHeaders.Authorization = null;
         }
         #endregion
 
-        #region AddAuthorizationHeaderIfNeeded
+        #region Headers
         private void AddAuthorizationHeaderIfNeeded()
         {
             if (!string.IsNullOrEmpty(_token))
@@ -112,13 +131,13 @@ namespace Bdl256
         }
         #endregion
 
-        #region GetAsync
+        #region Métodos HTTP
         public async Task<T> GetAsync<T>(string endpoint)
         {
             AddAuthorizationHeaderIfNeeded();
             var response = await _httpClient.GetAsync(endpoint);
 
-            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized && await TryReloginAsync())
+            if (response.StatusCode == HttpStatusCode.Unauthorized && await TryReloginAsync())
             {
                 AddAuthorizationHeaderIfNeeded();
                 response = await _httpClient.GetAsync(endpoint);
@@ -130,11 +149,10 @@ namespace Bdl256
                 return JsonConvert.DeserializeObject<T>(jsonResult);
             }
 
-            throw new Exception($"GET Error: {response.StatusCode}");
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new ApiException(response.StatusCode, errorContent);
         }
-        #endregion
 
-        #region PostAsync
         public async Task<TResponse> PostAsync<TRequest, TResponse>(string endpoint, TRequest data)
         {
             AddAuthorizationHeaderIfNeeded();
@@ -144,7 +162,7 @@ namespace Bdl256
 
             var response = await _httpClient.PostAsync(endpoint, content);
 
-            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized && await TryReloginAsync())
+            if (response.StatusCode == HttpStatusCode.Unauthorized && await TryReloginAsync())
             {
                 AddAuthorizationHeaderIfNeeded();
                 content = new StringContent(json, Encoding.UTF8, "application/json");
@@ -157,11 +175,12 @@ namespace Bdl256
                 return JsonConvert.DeserializeObject<TResponse>(jsonResult);
             }
 
-            throw new Exception($"POST Error: {response.StatusCode}");
+            var errorBody = await response.Content.ReadAsStringAsync();
+            throw new ApiException(response.StatusCode, errorBody);
         }
         #endregion
 
-        #region GetLoginResponse<T>
+        #region Utils
         public TLoginResponse GetLoginResponse<TLoginResponse>()
             where TLoginResponse : LoginResponse
         {
@@ -170,20 +189,28 @@ namespace Bdl256
         #endregion
     }
 
-    #region LoginRequest
+    #region Modelos
     public class LoginRequest
     {
         public string username { get; set; }
         public string password { get; set; }
     }
-    #endregion
 
-    #region LoginResponse (base)
     public class LoginResponse
     {
         public string token { get; set; }
         public string username { get; set; }
     }
-    #endregion
 
+    public class ApiException : Exception
+    {
+        public HttpStatusCode StatusCode { get; }
+
+        public ApiException(HttpStatusCode statusCode, string content)
+            : base($"API Error ({(int)statusCode} - {statusCode}): {content}")
+        {
+            StatusCode = statusCode;
+        }
+    }
+    #endregion
 }

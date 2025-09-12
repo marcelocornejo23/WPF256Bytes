@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Bdl256;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -39,32 +40,60 @@ namespace App256
             myBrowser.Source = uri;
         }
 
-        private async void ApiButton_Click(object sender, RoutedEventArgs e)
+        #region APICamoyte
+        private void ApiTestButton_Click(object sender, RoutedEventArgs e)
+        {
+            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
+            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
+            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+            LoginApiCamoyte(ApiUrl,ApiUserName, ApiPassword);
+        }
+
+        private void ApiProdButton_Click(object sender, RoutedEventArgs e)
+        {
+            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteProd"];
+            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteProdUserName"];
+            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteProdPassword"];
+            LoginApiCamoyte(ApiUrl, ApiUserName, ApiPassword);
+        }
+
+        private async void LoginApiCamoyte(string ApiUrl, string ApiUserName, string ApiPassword)
         {
             try
             {
-                string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-                string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-                string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
                 var apiService = new Bdl256.ApiService(ApiUrl);
-
                 var loginResponse = await apiService.LoginAsync<LoginResponseCamoyte>(ApiUserName, ApiPassword);
 
                 if (loginResponse != null)
                 {
                     string codDrog = loginResponse.CodDrog;
-                    MessageBox.Show($"Login OK. CodDrog: {codDrog}");
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("FALLO EL LOGIN EN LA API");
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN SUCCESS" +
+                        Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
+                        Environment.NewLine + "UserName: " + ApiUserName +
+                        Environment.NewLine + "Password: " + ApiPassword); ;
                 }
                 else
                 {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("FALLO EL LOGIN EN LA API");
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN FAILED" +
+                        Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
+                        Environment.NewLine + "UserName: " + ApiUserName +
+                        Environment.NewLine + "Password: " + ApiPassword);
                 }
             }
             catch (Exception ex)
             {
-                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
+                    Environment.NewLine + "UserName: " + ApiUserName +
+                    Environment.NewLine + "Password: " + ApiPassword, ex);
             }
+        }
+        #endregion
+
+        private void ApiPublButton_Click(object sender, RoutedEventArgs e)
+        {
+           
+
         }
     }
 
