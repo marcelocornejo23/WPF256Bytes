@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.421
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35431.28
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "App256", "App256\App256.csproj", "{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}"
 EndProject
@@ -34,6 +34,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "wsAlfaBeta", "..\..\WebServices\wsAlfaBeta\wsAlfaBeta.csproj", "{8F48B104-B78B-4F42-9E7A-9CC8FF415146}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslSNTProdMed", "..\..\WebServices\WslSNTProdMed\WslSNTProdMed.csproj", "{9ED634C6-EE09-465D-8678-0E6EB48A1758}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppConsole", "AppConsole\AppConsole.csproj", "{A5079A31-8FE5-4693-A9F6-1EA27558D167}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -107,6 +109,10 @@ Global
 		{9ED634C6-EE09-465D-8678-0E6EB48A1758}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9ED634C6-EE09-465D-8678-0E6EB48A1758}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9ED634C6-EE09-465D-8678-0E6EB48A1758}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A5079A31-8FE5-4693-A9F6-1EA27558D167}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A5079A31-8FE5-4693-A9F6-1EA27558D167}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A5079A31-8FE5-4693-A9F6-1EA27558D167}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A5079A31-8FE5-4693-A9F6-1EA27558D167}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -115,7 +121,7 @@ Global
 		SolutionGuid = {5ECE689F-BD2C-4DBA-9E90-B01CAEACAAB5}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 17
+		SccNumberOfProjects = 18
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -167,5 +173,8 @@ Global
 		SccProjectUniqueName16 = ..\\..\\WebServices\\WslSNTProdMed\\WslSNTProdMed.csproj
 		SccProjectName16 = ../../WebServices/WslSNTProdMed
 		SccLocalPath16 = ..\\..\\WebServices\\WslSNTProdMed
+		SccProjectUniqueName17 = AppConsole\\AppConsole.csproj
+		SccProjectName17 = AppConsole
+		SccLocalPath17 = AppConsole
 	EndGlobalSection
 EndGlobal

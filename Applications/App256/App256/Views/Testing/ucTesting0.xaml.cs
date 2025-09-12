@@ -67,10 +67,10 @@ namespace App256
                 if (loginResponse != null)
                 {
                     string codDrog = loginResponse.CodDrog;
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN SUCCESS" +
-                        Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
+                    Wpf256.CustomControls.TaskDialog.Show("LOGIN SUCCESS", "API: " + ApiUrl +
                         Environment.NewLine + "UserName: " + ApiUserName +
-                        Environment.NewLine + "Password: " + ApiPassword); ;
+                        Environment.NewLine + "Password: " + ApiPassword +
+                        Environment.NewLine + "Token:" + loginResponse.token);
                 }
                 else
                 {
