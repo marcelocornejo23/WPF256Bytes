@@ -9,16 +9,16 @@ namespace BrlDRO.Compras
 {
     public class brDocOC
     {
-        public List<EdlDRO.Deudores.enDocFactura> GetComprobantes(List<EdlDRO.Compras.cmDocOrder> Invoices)
+        public List<EdlDRO.Acreedores.enDocFactura> GetComprobantes(List<EdlDRO.Compras.cmDocOrder> Invoices)
         {
-            List<EdlDRO.Deudores.enDocFactura> Comprobantes = new List<EdlDRO.Deudores.enDocFactura>();
+            List<EdlDRO.Acreedores.enDocFactura> Comprobantes = new List<EdlDRO.Acreedores.enDocFactura>();
             try
             {
                 foreach (EdlDRO.Compras.cmDocOrder item in Invoices)
                 {
 
                     #region Header
-                    EdlDRO.Deudores.enDocFactura Comprobante = new EdlDRO.Deudores.enDocFactura()
+                    EdlDRO.Acreedores.enDocFactura Comprobante = new EdlDRO.Acreedores.enDocFactura()
                     {
                         DocID = item.DocID,
                         ComprobanteCodigo = 2,
@@ -30,22 +30,22 @@ namespace BrlDRO.Compras
                         FechaEmision = item.DocDate,
                         ClienteCodigo = item.SupplierID,
                         ClienteRazonSocial = item.SupplierName,
-                        //ClienteCondicionIva = item.IvaName,
-                        //ClienteCuit = item.Cuit,
-                        //ClienteDomicilio = item.Address,
+                        ClienteCondicionIva = item.IvaName,
+                        ClienteCuit = item.Cuit,
+                        ClienteDomicilio = item.Address,
                         ClienteLocalidad = item.CityName,
-                        //ClienteProvincia = item.ProvinceName,
-                        //ClienteCodigoPostal = item.PostalCode,
-                        //CondicionVenta = item.PayTypeName,
-                        //FormaPago = item.PayMethName,
+                        ClienteProvincia = item.ProvinceName,
+                        ClienteCodigoPostal = item.PostalCode,
+                        CondicionVenta = item.PayTypeName,
+                        DiasVencimiento = item.DaysDue,
+                        FormaPago = item.PayMethName,
                         DiasValores = item.DaysVal,
-                        //ObservacionesCabecera = item.NoteHeader,
-                        //ObservacionesPie = item.NoteFooter,
-                        //DescuentoImporte1 = item.AmountDisc1,
-                        //DescuentoImporte2 = item.AmountDisc2,
+                        DiasEntrega=item.DaysDel,
+                        ObservacionesCabecera = item.NoteHeader,
+                        ObservacionesPie = item.NoteFooter,
                         DescuentoGeneral = item.DiscountG,
                         DescuentoGeneralImporte = item.AmountDiscG,
-                        //SubTotalDetalle = item.SubTotal + item.AmountDisc1 + item.AmountDisc2 + item.AmountDiscG,
+                        SubTotalDetalle = item.SumTotOrd,
                         Total = item.Amount,
                         Anulado = item.StdID == "A" ? true : false
                     };
@@ -55,7 +55,7 @@ namespace BrlDRO.Compras
                     #region Detail
                     foreach (EdlDRO.Compras.dgOrderDetail detail in item.Detail)
                     {
-                        EdlDRO.Deudores.enFacturaDesProd det = new EdlDRO.Deudores.enFacturaDesProd()
+                        EdlDRO.Acreedores.enFacturaDesProd det = new EdlDRO.Acreedores.enFacturaDesProd()
                         {
                             DocID = item.DocID,
                             Item = detail.Item,

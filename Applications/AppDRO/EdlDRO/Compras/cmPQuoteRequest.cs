@@ -21,14 +21,25 @@ namespace EdlDRO.Compras
     #region cmQuoteRequest
     public class cmQuoteRequest : EdlDRO.Compras.cmDocPur
     {
+        public int EventTypeID = 0;
         public override void Init()
         {
             DocTyp = "PC";
         }
-        public int EventTypeID = 0;
+
+        #region Fields
+        private int _supppayid;
         private int _templateid;
         private int _paytypeid;
+        private string _paytypename;
         private int _paymethid;
+        private string _paymethname;
+        private string _cuit;
+        private int _ivaid;
+        private string _ivaname;
+        private string _address;
+        private string _postalcode;
+        private string _provincename;
         private int _daysval;
         private int _daysdue;
         private int _daysdel;
@@ -36,6 +47,11 @@ namespace EdlDRO.Compras
         private int _decprice;
         private int _priority;
         private decimal _amount;
+        private string _noteheader;
+        private string _notefooter;
+        #endregion
+
+        #region Properties
         public int DaysDue
         {
             get { return _daysdue; }
@@ -49,6 +65,11 @@ namespace EdlDRO.Compras
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
+        public int SuppPayID
+        {
+            get { return _supppayid; }
+            set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
+        }
 
         [Edl256.Help(HelpText = "NotQuery")]
         public int TemplateID
@@ -61,10 +82,50 @@ namespace EdlDRO.Compras
             get { return _paytypeid; }
             set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
         }
+        public string PayTypeName
+        {
+            get { return _paytypename; }
+            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
         public int PayMethID
         {
             get { return _paymethid; }
             set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+        }
+        public string PayMethName
+        {
+            get { return _paymethname; }
+            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public int IvaID
+        {
+            get { return _ivaid; }
+            set { _ivaid = value; RaisePropertyChanged("IvaID"); }
+        }
+        public string IvaName
+        {
+            get { return _ivaname; }
+            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
+        }
+        public string Address
+        {
+            get { return _address; }
+            set { _address = value; RaisePropertyChanged("Address"); }
+        }
+        public string PostalCode
+        {
+            get { return _postalcode; }
+            set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
+        }
+        public string ProvinceName
+        {
+            get { return _provincename; }
+            set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
         }
         public int DaysVal
         {
@@ -81,6 +142,8 @@ namespace EdlDRO.Compras
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public decimal Amount
         {
             get { return _amount; }
@@ -115,6 +178,17 @@ namespace EdlDRO.Compras
                 return _amount - Math.Round(_amount * _discountg / 100, 2);
             }
         }
+        public string NoteHeader
+        {
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
+        }
+        public string NoteFooter
+        {
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
+        }
+        #endregion
     }
     #endregion
 

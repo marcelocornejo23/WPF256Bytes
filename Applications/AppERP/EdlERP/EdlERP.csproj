@@ -48,6 +48,7 @@
     <Compile Include="Acreedores\cmPAccountManagement.cs" />
     <Compile Include="Acreedores\cmPAccounts.cs" />
     <Compile Include="Acreedores\cmPDocInvDocs.cs" />
+    <Compile Include="Acreedores\enDocFactura.cs" />
     <Compile Include="Deudores\cmAfipFElect.cs" />
     <Compile Include="Deudores\cmSCtrlLimCred.cs" />
     <Compile Include="Deudores\cmSCtrlNumsInv.cs" />

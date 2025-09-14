@@ -47,6 +47,7 @@
     <Compile Include="Acreedores\cdPFacTypes.cs" />
     <Compile Include="Acreedores\cmPAgent.cs" />
     <Compile Include="Acreedores\cdSuppliers.cs" />
+    <Compile Include="Acreedores\enDocFactura.cs" />
     <Compile Include="AlfaBeta\cmDrugDosagePower.cs" />
     <Compile Include="AlfaBeta\cmProductDrug.cs" />
     <Compile Include="AlfaBeta\cmUpdAlaBeta.cs" />

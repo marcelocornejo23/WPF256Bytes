@@ -92,6 +92,7 @@ namespace AppDRO
                     objDoc.PayMethID = 0;
                     objDoc.Detail.Clear();
                 }
+                ParEntity(oSupplier);
                 FacTipoID.UpdList(objDoc.SupplierID, true, true);
             }
             else
@@ -107,6 +108,34 @@ namespace AppDRO
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
             GetEmail();
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmSupplier oEntity)
+        {
+            if (oEntity.Name != null)
+            {
+                objDoc.SupplierID = oEntity.SupplierID;
+                objDoc.SupplierName = oEntity.Name;
+                objDoc.SuppPayID = oEntity.SuppPayID == 0 ? oEntity.SupplierID : oEntity.SuppPayID;
+                objDoc.Note = oEntity.NoteInv;
+                objDoc.Cuit = oEntity.Cuit;
+                objDoc.IvaID = oEntity.IvaID;
+                objDoc.Address = oEntity.Address;
+                objDoc.CityName = oEntity.CityName;
+                objDoc.PostalCode = oEntity.PostalCode;
+                objDoc.ProvinceName = oEntity.ProvinceName;
+                objDoc.IvaName = oEntity.IvaName;
+            }
+            else
+            {
+                objDoc.InvTypeID = 0;
+                objDoc.FacTypeID = 0;
+                objDoc.FacItemID = 0;
+                objDoc.PayTypeID = 0;
+                objDoc.PayMethID = 0;
+            }
         }
         #endregion
 
@@ -243,10 +272,10 @@ namespace AppDRO
             List<EdlDRO.Compras.cmDocOrder> objDocs = new List<EdlDRO.Compras.cmDocOrder>();
             objDocs.Add(objDoc);
             BrlDRO.Compras.brDocOC oBiz = new BrlDRO.Compras.brDocOC();
-            List<EdlDRO.Deudores.enDocFactura> Comprobantes = oBiz.GetComprobantes(objDocs);
+            List<EdlDRO.Acreedores.enDocFactura> Comprobantes = oBiz.GetComprobantes(objDocs);
 
             #region DataTables
-            foreach (EdlDRO.Deudores.enDocFactura item in Comprobantes)
+            foreach (EdlDRO.Acreedores.enDocFactura item in Comprobantes)
             {
                 Byte[] QRCodigo =null;
                 dtParent.AdddtComprobanteRow(
@@ -279,7 +308,7 @@ namespace AppDRO
                     item.CondicionVenta,
                     item.PlazoVencimiento,
                     item.FormaPago,
-                    item.PlazoValores,
+                    item.PlazoEntrega,
                     item.FechaPeriodoDesde,
                     item.FechaPeriodoHasta,
                     item.ClienteCodigo,
@@ -325,7 +354,7 @@ namespace AppDRO
                     item.ObsAdicionales6,
                     item.Anulado,
                     item.Remito);
-                foreach (EdlDRO.Deudores.enFacturaDesProd det in item.Productos)
+                foreach (EdlDRO.Acreedores.enFacturaDesProd det in item.Productos)
                 {
                     dtProducts.AdddtProductoRow(
                         det.DocID,
@@ -357,7 +386,7 @@ namespace AppDRO
             string Reporte = "AppDRO.Reports.Compras.rpDocVarios,AppDRO";
             Type type = Type.GetType(Reporte);
             ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-            FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+            FormRep.BuildReport(Report, objDoc.DocID, dsSource,
                 dsSort, objDoc.PrnDocCopie, true);
         }
         #endregion

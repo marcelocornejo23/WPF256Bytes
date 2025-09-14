@@ -9,6 +9,7 @@ namespace EdlDRO.Compras
 {
     public class cmDocPur : EdlDRO.cmDroDocs
     {
+        #region Fields
         private DateTime _docdate;
         private int _invtypeid;
         private int _factypeid;
@@ -18,10 +19,13 @@ namespace EdlDRO.Compras
         private int _desid;
         private int _supplierid;
         private string _suppliername;
-        private string _provcode;
-        private string _cityname;
         private int _suppsttid;
         private string _laboratoryname;
+        private string _cityname;
+        private string _provcode;
+        #endregion
+
+        #region Properties
         public DateTime DocDate
         {
             get { return _docdate; }
@@ -96,21 +100,22 @@ namespace EdlDRO.Compras
             get { return _suppliername; }
             set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
         }
-        public string ProvCode
+        public string LaboratoryName
         {
-            get { return _provcode; }
-            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
         }
         public string CityName
         {
             get { return _cityname; }
             set { _cityname = value; RaisePropertyChanged("CityName"); }
         }
-        public string LaboratoryName
+        public string ProvCode
         {
-            get { return _laboratoryname; }
-            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
+        #endregion
 
         #region ReportFileName
         public override string ReportFileName()

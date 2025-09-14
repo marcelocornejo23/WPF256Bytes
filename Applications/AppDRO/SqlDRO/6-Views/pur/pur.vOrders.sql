@@ -3,17 +3,20 @@ As
 	Select a.docid,a.doctyp,a.stockid,a.invtypeid,a.factypeid,a.facitemid,a.docdate,
 		a.Supplierid,a.SuppPayid,a.LaboratoryID,a.Priority,
 		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,a.DecPrice,daysdel,
-		a.templateid,a.destyp,a.desid,
-		SupplierName=isnull(b.Name,''),
-		ProvCode=isnull(c.ProvCode,''),
-		CityName=isnull(c.name,''),
-		LaboratoryName=isnull(d.name,''),
+		a.templateid,a.destyp,a.desid,SupplierName=isnull(b.Name,''),
+		ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.name,''),
+		Address=isnull(b.AddressStreet,''),b.Cuit,IvaName=isnull(g.Name,''),
+		PayTypeName=isnull(e.Name,''),PayMethName=isnull(f.Name,''),
+		LaboratoryName=isnull(d.name,''),c.PostalCode,c.ProvinceName,
 		a.discountg,a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [pur].[Orders] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [alf].[Laboratories] d On a.LaboratoryID=d.LaboratoryID
+		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
+		Left Outer Join [acc].[Iva] g On b.IvaID=g.IvaID
 GO
 
 Create Or Alter View [pur].[vDocOrders]
