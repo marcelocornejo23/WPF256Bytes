@@ -246,7 +246,7 @@ namespace AppDRO
 
             List<EdlDRO.Compras.cmDocQuoteRequest> objDocs = new List<EdlDRO.Compras.cmDocQuoteRequest>();
             objDocs.Add(objDoc);
-            BrlDRO.Compras.brDocOC oBiz = new BrlDRO.Compras.brDocOC();
+            BrlDRO.Compras.brDocPC oBiz = new BrlDRO.Compras.brDocPC();
             List<EdlDRO.Acreedores.enDocFactura> Comprobantes = oBiz.GetComprobantes(objDocs);
 
             #region DataTables
