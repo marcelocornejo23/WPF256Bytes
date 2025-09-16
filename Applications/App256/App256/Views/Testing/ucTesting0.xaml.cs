@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -18,7 +19,6 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using Wpf256;
-
 
 namespace App256
 {
@@ -33,7 +33,7 @@ namespace App256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-
+            addressTextBox.Text = "https://www.google.com/search?sca_esv=cdd4458fa27f824d&rlz=1C1CHBF_esAR1027AR1027&sxsrf=AE3TifOVNunzV1162pc2oA729I0cWosOgQ:1757988095047&udm=2&fbs=AIIjpHx4nJjfGojPVHhEACUHPiMQht6_BFq6vBIoFFRK7qchKEWEvuc0Hbw31oEI7c8o3y4MyqtV5m4rLCGDMco7dQbsONdCIMLjZ0gi6g9hpm4RRs3ExczHjQA8WiV4X1AFUY2a6CEe0GIKjGGw3t6GUt5Lj8WKggGxViK8qUvuVHuRcvfyphFivrexzCvKQZQG7vAmSnwxkxOHud4d11COeGZPJlJYZQ&q=piranesi+grabados&sa=X&ved=2ahUKEwimxLL_l9yPAxXhrJUCHZgKCIAQtKgLegQIIxAB&biw=1920&bih=919&dpr=1";
         }
         #endregion
 
@@ -109,7 +109,7 @@ namespace App256
         }
         #endregion
 
-        #region  ApiCamoyte - 2-ObtenerAutorizaciones
+        #region  ApiCamoyte - 2-ObtenerAutorizaciones 3-ConfirmarAutorizaciones
         private void ApiCamoyte_ObtenerAutorizaciones_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
@@ -139,23 +139,249 @@ namespace App256
                 {
                     string codDrog = loginResponse.CodDrog;
                     string Token = loginResponse.token;
-                    string fcomu = "20250912";
-                        //DateTime.Now.ToString("yyyyMMdd");
+                    string fcomu = "20250912"; //DateTime.Now.ToString("yyyyMMdd");
+
+                    #region obtener autorizaciones
                     string endpoint = $"Autorizaciones/autorizaciones?fcomu={fcomu}&oper={Filtro}";
-                    List<Bdl256.ApiCamoyte.Autorizacion> coleccion = await apiService.PostAsync<object, List<Autorizacion>>(endpoint, new { });
+                    List<Bdl256.ApiCamoyte.AutorizacionResponse> coleccion = await apiService.PostAsync<object, List<AutorizacionResponse>>(endpoint, new { });
                     string strcoleccion = "";
                     int items = 0;
+                    List<Bdl256.ApiCamoyte.AutorizacionResponse> confirmar = new List<AutorizacionResponse>();
                     foreach (var data in coleccion)
                     {
-                        strcoleccion += data.Convenio.ToString() + "-" +
+                        strcoleccion += data.Convenio.ToString() + "-" + data.ID.ToString() + "-" +
                             data.NroAfiliado.ToString() + " - " + data.Farmacia.ToString() +
                             " - " + data.Archivo.ToString() + " - " 
                             + data.Troquel1.ToString() + data.Troquel2.ToString()
                             + Environment.NewLine;
                         items++;
+                        confirmar.Add(data);
                         if (items > 20) break;
                     }
-                    Wpf256.CustomControls.TaskDialog.Show("AUTORIZACIONES", strcoleccion);
+                    Wpf256.CustomControls.TaskDialog.Show("AUTORIZACIONES RECIBIDAS", strcoleccion);
+                    #endregion
+
+                    #region confirmar autorizaciones obtenidas
+                    int[] ids = confirmar.Select(x => x.ID).ToArray();
+                    var requestObj = new Bdl256.ApiCamoyte.AutorizacionConfirmarRequest() { ids = ids };
+                    var requestList = new List<Bdl256.ApiCamoyte.AutorizacionConfirmarRequest> { requestObj };
+                    string json = Bdl256.ApiService.ConvertToJson(requestList);
+                    endpoint = "Autorizaciones/confirmar";
+                    List<Bdl256.ApiCamoyte.AutorizacionConfirmadaResponse> colconf =
+                        await apiService.PostAsync<List<Bdl256.ApiCamoyte.AutorizacionConfirmarRequest>, List<Bdl256.ApiCamoyte.AutorizacionConfirmadaResponse>>(endpoint, requestList);
+                    strcoleccion = "";
+                    foreach (var data in colconf)
+                    {
+                        strcoleccion += data.ID.ToString() + "-" +
+                            data.Receta.ToString() + " - " + data.Estado.ToString()
+                            + Environment.NewLine;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("AUTORIZACIONES CONFIRMADAS", strcoleccion);
+                    #endregion
+                }
+                else
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN FAILED" +
+                        Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
+                        Environment.NewLine + "UserName: " + ApiUserName +
+                        Environment.NewLine + "Password: " + ApiPassword);
+                }
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+        #endregion
+
+        #region  ApiCamoyte - 4-Entregas Remitos
+        private void ApiCamoyte_EntregasRemitos_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = (Button)sender;
+            string Filtro = btn.Tag.ToString();
+            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
+            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
+            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+            string ApiCodDrog = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteCodDrog"];
+            try
+            {
+                ApiCamoyte_EntregasRemitos(ApiUrl, ApiUserName, ApiPassword, ApiCodDrog, Filtro);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+
+        private async void ApiCamoyte_EntregasRemitos(string ApiUrl, string ApiUserName, string ApiPassword,
+            string CodDrog, string Oper)
+        {
+            try
+            {
+                var apiService = new Bdl256.ApiService(ApiUrl);
+                var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
+                if (loginResponse != null)
+                {
+                    string EndPoint = "Entregas/EntregasRemitos";
+                    Bdl256.ApiCamoyte.Data oDal = new Data();
+                    var requestList=oDal.GetRemitosEntregas(CodDrog, Oper);
+                    string json = Bdl256.ApiService.ConvertToJson(requestList);
+                    List<Bdl256.ApiCamoyte.RemitoEntregaResponse> coleccion =
+                        await apiService.PostAsync<List<Bdl256.ApiCamoyte.RemitoEntregaRequest>, List<Bdl256.ApiCamoyte.RemitoEntregaResponse>>(EndPoint, requestList);
+                    string strcoleccion = "";
+                    int items = 0;
+                    foreach (var data in coleccion)
+                    {
+                        strcoleccion += data.Estado.ToString() + "-" +
+                            data.Receta.ToString() + " - " + data.Remito.ToString()
+                            + Environment.NewLine;
+                        items++;
+                        if (items > 20) break;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("ENTREGA DE REMITOS", strcoleccion);
+                }
+                else
+                {
+                    ShowError(ApiUrl);
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ApiUrl, ex);
+            }
+        }
+        #endregion
+
+        #region  ApiCamoyte - 5-Anulaciones
+        private void ApiCamoyte_Anulaciones_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = (Button)sender;
+            string Filtro = btn.Tag.ToString();
+            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
+            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
+            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+            string ApiCodDrog = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteCodDrog"];
+            try
+            {
+                ApiCamoyte_Anulaciones(ApiUrl, ApiUserName, ApiPassword, ApiCodDrog, Filtro);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+
+        private async void ApiCamoyte_Anulaciones(string ApiUrl, string ApiUserName, string ApiPassword,
+            string CodDrog, string Oper)
+        {
+            try
+            {
+                var apiService = new Bdl256.ApiService(ApiUrl);
+                var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
+                if (loginResponse != null)
+                {
+                    string EndPoint = "Entregas/Anulaciones";
+                    Bdl256.ApiCamoyte.Data oDal = new Data();
+                    var requestList = oDal.GetAnulaciones(CodDrog, Oper);
+                    string json = Bdl256.ApiService.ConvertToJson(requestList);
+                    List<Bdl256.ApiCamoyte.AnulacionResponse> coleccion =
+                        await apiService.PostAsync<List<Bdl256.ApiCamoyte.AnulacionRequest>, List<Bdl256.ApiCamoyte.AnulacionResponse>>(EndPoint, requestList);
+                    string strcoleccion = "";
+                    int items = 0;
+                    foreach (var data in coleccion)
+                    {
+                        strcoleccion += data.Estado.ToString() + "-" +
+                            data.Receta.ToString() + " - " + data.RemitoAnulado.ToString()
+                            + Environment.NewLine;
+                        items++;
+                        if (items > 20) break;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("ANULACION DE REMITOS", strcoleccion);
+                }
+                else
+                {
+                    ShowError(ApiUrl);
+                }
+            }
+            catch (Exception ex)
+            {
+                ShowError(ApiUrl, ex);
+            }
+        }
+        #endregion
+
+        #region  ApiCamoyte - 6-Remitos Pendientes
+        private void ApiCamoyte_RemitosPendientes_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = (Button)sender;
+            string Filtro = btn.Tag.ToString();
+            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
+            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
+            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+            try
+            {
+                ApiCamoyte_RemitosPendientes(ApiUrl, ApiUserName, ApiPassword, Filtro);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+
+        private async void ApiCamoyte_RemitosPendientes(string ApiUrl, string ApiUserName, string ApiPassword, string Filtro)
+        {
+            try
+            {
+                var apiService = new Bdl256.ApiService(ApiUrl);
+                var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
+
+                if (loginResponse != null)
+                {
+                    string codDrog = loginResponse.CodDrog;
+                    string Token = loginResponse.token;
+                    string fcomu = "20250912"; //DateTime.Now.ToString("yyyyMMdd");
+
+                    #region obtener autorizaciones
+                    string endpoint = $"Autorizaciones/autorizaciones?fcomu={fcomu}&oper={Filtro}";
+                    List<Bdl256.ApiCamoyte.AutorizacionResponse> coleccion = await apiService.PostAsync<object, List<AutorizacionResponse>>(endpoint, new { });
+                    string strcoleccion = "";
+                    int items = 0;
+                    List<Bdl256.ApiCamoyte.AutorizacionResponse> confirmar = new List<AutorizacionResponse>();
+                    foreach (var data in coleccion)
+                    {
+                        strcoleccion += data.Convenio.ToString() + "-" + data.ID.ToString() + "-" +
+                            data.NroAfiliado.ToString() + " - " + data.Farmacia.ToString() +
+                            " - " + data.Archivo.ToString() + " - "
+                            + data.Troquel1.ToString() + data.Troquel2.ToString()
+                            + Environment.NewLine;
+                        items++;
+                        confirmar.Add(data);
+                        if (items > 20) break;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("AUTORIZACIONES RECIBIDAS", strcoleccion);
+                    #endregion
+
+                    #region confirmar autorizaciones obtenidas
+                    int[] ids = confirmar.Select(x => x.ID).ToArray();
+                    var requestObj = new Bdl256.ApiCamoyte.AutorizacionConfirmarRequest() { ids = ids };
+                    var requestList = new List<Bdl256.ApiCamoyte.AutorizacionConfirmarRequest> { requestObj };
+                    string json = Bdl256.ApiService.ConvertToJson(requestList);
+                    endpoint = "Autorizaciones/confirmar";
+                    List<Bdl256.ApiCamoyte.AutorizacionConfirmadaResponse> colconf =
+                        await apiService.PostAsync<List<Bdl256.ApiCamoyte.AutorizacionConfirmarRequest>, List<Bdl256.ApiCamoyte.AutorizacionConfirmadaResponse>>(endpoint, requestList);
+                    strcoleccion = "";
+                    foreach (var data in colconf)
+                    {
+                        strcoleccion += data.ID.ToString() + "-" +
+                            data.Receta.ToString() + " - " + data.Estado.ToString()
+                            + Environment.NewLine;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("AUTORIZACIONES CONFIRMADAS", strcoleccion);
+                    #endregion
                 }
                 else
                 {
@@ -200,13 +426,13 @@ namespace App256
                 var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
                 if (loginResponse != null)
                 {
-                    List<Bdl256.ApiCamoyte.Medicament> coleccion = new List<Bdl256.ApiCamoyte.Medicament>();
+                    List<Bdl256.ApiCamoyte.MedicamentoResponse> coleccion = new List<Bdl256.ApiCamoyte.MedicamentoResponse>();
                     string EndPoint = "";
                     if (String.IsNullOrEmpty(Filtro))
                         EndPoint = "Padrones/Medicamentos";
                     else
                         EndPoint = $"Padrones/Medicamentos/filtros?gtin={Filtro}";
-                    coleccion = await apiService.GetAsync<List<Bdl256.ApiCamoyte.Medicament>>(EndPoint);
+                    coleccion = await apiService.GetAsync<List<Bdl256.ApiCamoyte.MedicamentoResponse>>(EndPoint);
                     string strcoleccion = "";
                     int items = 0;
                     foreach (var data in coleccion)
@@ -229,39 +455,6 @@ namespace App256
             {
                 ShowError(ApiUrl, ex);
             }
-            //try
-            //{
-            //    var apiService = new Bdl256.ApiService(ApiUrl);
-            //    var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
-
-            //    if (loginResponse != null)
-            //    {
-            //        List<Bdl256.ApiCamoyte.Medicament> coleccion = await apiService.GetAsync<List<Bdl256.ApiCamoyte.Medicament>>("Padrones/Medicamentos");
-            //        int items = 0;
-            //        string strcoleccion = "";
-            //        foreach (var medicamento in coleccion)
-            //        {
-            //            strcoleccion += medicamento.Medicamento.ToString() + " - " + medicamento.Presentacion.ToString() +
-            //                " - " + medicamento.GTIN.ToString() + " - " + medicamento.Troquel.ToString()
-            //                + Environment.NewLine;
-            //            items++;
-            //            if (items > 10) break;
-            //        }
-            //        Wpf256.CustomControls.TaskDialog.Show("MEDICAMENTOS", strcoleccion);
-            //    }
-            //    else
-            //    {
-            //        Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN FAILED" +
-            //            Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
-            //            Environment.NewLine + "UserName: " + ApiUserName +
-            //            Environment.NewLine + "Password: " + ApiPassword);
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
-            //        Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
-            //}
         }
         #endregion
 
@@ -291,13 +484,13 @@ namespace App256
                 var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
                 if (loginResponse != null)
                 {
-                    List<Bdl256.ApiCamoyte.Farmacia> coleccion = new List<Bdl256.ApiCamoyte.Farmacia>();
+                    List<Bdl256.ApiCamoyte.FarmaciaResponse> coleccion = new List<Bdl256.ApiCamoyte.FarmaciaResponse>();
                     string EndPoint = "";
                     if (String.IsNullOrEmpty(Filtro))
                         EndPoint = "Padrones/Farmacias";
                     else
                         EndPoint = $"Padrones/Farmacias/filtros?gln={Filtro}";
-                    coleccion = await apiService.GetAsync<List<Bdl256.ApiCamoyte.Farmacia>>(EndPoint);
+                    coleccion = await apiService.GetAsync<List<Bdl256.ApiCamoyte.FarmaciaResponse>>(EndPoint);
                     string strcoleccion = "";
                     int items = 0;
                     foreach (var data in coleccion)
@@ -348,13 +541,13 @@ namespace App256
                 var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
                 if (loginResponse != null)
                 {
-                    List<Bdl256.ApiCamoyte.Convenio> coleccion = new List<Bdl256.ApiCamoyte.Convenio>();
+                    List<Bdl256.ApiCamoyte.ConvenioResponse> coleccion = new List<Bdl256.ApiCamoyte.ConvenioResponse>();
                     string EndPoint = "";
                     if (String.IsNullOrEmpty(Filtro))
                         EndPoint = "Padrones/Convenios";
                     else
                         EndPoint = $"Padrones/Convenios/filtros?codOper={Filtro}";
-                    coleccion = await apiService.GetAsync<List<Bdl256.ApiCamoyte.Convenio>>(EndPoint);
+                    coleccion = await apiService.GetAsync<List<Bdl256.ApiCamoyte.ConvenioResponse>>(EndPoint);
                     string strcoleccion = "";
                     int items = 0;
                     foreach (var data in coleccion)

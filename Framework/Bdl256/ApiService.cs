@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -185,6 +186,14 @@ namespace Bdl256
             where TLoginResponse : LoginResponse
         {
             return _loginResponse as TLoginResponse;
+        }
+        #endregion
+
+        #region ConvertToJson
+        public static string ConvertToJson(object data)
+        {
+            string json = JsonConvert.SerializeObject(data);
+            return json;
         }
         #endregion
     }

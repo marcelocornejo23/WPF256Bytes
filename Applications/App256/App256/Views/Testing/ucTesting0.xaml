@@ -47,28 +47,30 @@
         <Button Grid.Row="2" Margin="10,5,10,0" Content="API PROD"  Click="ApiCamoyte_ProdButton_Click"/>
         <Button Grid.Row="3" Margin="10,5,10,0" Content="API PUBLICA"  Click="ApiPublButton_Click"/>
         <Button Grid.Row="4" Margin="10,10,10,0" Content="OBTENER AUTORIZACIONES PAMI AMBULATORIO"
-            Click="ApiCamoyte_ObtenerAutorizaciones_Click" Tag="2"/>
-        <Button Grid.Row="5" Margin="10,5,10,0" Content="OBTENER AUTORIZACIONES PAMI RES.337"
             Click="ApiCamoyte_ObtenerAutorizaciones_Click" Tag="5"/>
-        <Button Grid.Row="6" Margin="10,5,10,0" Content="OBTENER AUTORIZACIONES PAMI LICITACION"
-            Click="ApiCamoyte_ObtenerAutorizaciones_Click" Tag="26"/>
-        <Button Grid.Row="7" Margin="10,10,10,0" Content="OBTENER PADRON MEDICAMENTOS-TOTAL"
+        <Button Grid.Row="5" Margin="10,10,10,0" Content="ENTREGA DE REMITOS"
+            Click="ApiCamoyte_EntregasRemitos_Click" Tag="5"/>
+        <Button Grid.Row="6" Margin="10,10,10,0" Content="ANULACIONES"
+            Click="ApiCamoyte_Anulaciones_Click" Tag="5"/>
+        
+        
+        <Button Grid.Row="15" Margin="10,10,10,0" Content="OBTENER PADRON MEDICAMENTOS-TOTAL"
             Click="ApiCamoyte_PadronMedicamentos_Click" Tag=""/>
-        <Button Grid.Row="8" Margin="10,5,10,0" Content="OBTENER PADRON MEDICAMENTOS-FILTRO"
+        <Button Grid.Row="16" Margin="10,5,10,0" Content="OBTENER PADRON MEDICAMENTOS-FILTRO"
             Click="ApiCamoyte_PadronMedicamentos_Click" Tag="7897426400902"/>        
-        <Button Grid.Row="9" Margin="10,5,10,0" Content="OBTENER PADRON FARMACIAS-TOTAL"
+        <Button Grid.Row="17" Margin="10,5,10,0" Content="OBTENER PADRON FARMACIAS-TOTAL"
             Click="ApiCamoyte_PadronFarmacias_Click" Tag=""/>
-        <Button Grid.Row="10" Margin="10,5,10,0" Content="OBTENER PADRON FARMACIAS-FILTRO"
+        <Button Grid.Row="18" Margin="10,5,10,0" Content="OBTENER PADRON FARMACIAS-FILTRO"
             Click="ApiCamoyte_PadronFarmacias_Click" Tag="9990527970003"/>        
-        <Button Grid.Row="11" Margin="10,5,10,0" Content="OBTENER PADRON CONVENIOS-TOTAL"
+        <Button Grid.Row="19" Margin="10,5,10,0" Content="OBTENER PADRON CONVENIOS-TOTAL"
             Click="ApiCamoyte_PadronConvenios_Click" Tag=""/>
-        <Button Grid.Row="12" Margin="10,5,10,0" Content="OBTENER PADRON CONVENIOS-FILTRO"
+        <Button Grid.Row="20" Margin="10,5,10,0" Content="OBTENER PADRON CONVENIOS-FILTRO"
             Click="ApiCamoyte_PadronConvenios_Click" Tag="21"/>
 
         <StackPanel Grid.Row="21" Margin="10,5,10,0">
             <TextBox x:Name="addressTextBox" Width="600" />
             <Button Content="Go" Click="GoButton_Click" />
-            <wv2:WebView2 x:Name="myBrowser" Width="600" Height="300"/>
+            <wv2:WebView2 x:Name="myBrowser" Width="600" Height="200"/>
         </StackPanel>
       
     </Grid>
