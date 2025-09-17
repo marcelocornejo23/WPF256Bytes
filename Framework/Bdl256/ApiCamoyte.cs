@@ -14,6 +14,14 @@ namespace Bdl256.ApiCamoyte
     }
     #endregion
 
+    #region AutorizacionRequest
+    public class AutorizacionRequest
+    {
+        public int oper { get; set; }
+        public string fcomu { get; set; }
+    }
+    #endregion
+
     #region AutorizacionResponse
     public class AutorizacionResponse
     {
@@ -140,6 +148,158 @@ namespace Bdl256.ApiCamoyte
         public string FEntrega { get; set; }
         public string Abeta1 { get; set; }
         public string Abeta2 { get; set; }
+    }
+    #endregion
+
+    #region TrazabilidadRequest
+    public class TrazabilidadRequest
+    {
+        public string Oper { get; set; }
+        public string Coddrog { get; set; }
+        public string Receta { get; set; }
+        public string Serie { get; set; }
+        public string Gtin { get; set; }
+        public string Lote { get; set; }
+        public string CodFarGLN { get; set; }
+        public string Alfabeta { get; set; }
+        public string Troquel { get; set; }
+        public string Medicamento { get; set; }
+        public string CodFar { get; set; }
+        public string Farmacia { get; set; }
+        public string Comprobante { get; set; }
+        public string Fcomprobante { get; set; }
+        public string TipoComprobante { get; set; }
+        public string FVencimiento { get; set; }
+        public string FCompOrigen { get; set; }
+        public string ComprobanteOrigen { get; set; }
+    }
+
+    #endregion
+
+    #region TrazabilidadResponse
+    public class TrazabilidadResponse
+    {
+        public string Estado { get; set; }
+        public string Receta { get; set; }
+        public string Serie { get; set; }
+        public string Comprobante { get; set; }
+        public long IdRespuesta { get; set; }
+        public List<string> Errores { get; set; }  // Puede ser null si Estado es "OK"
+    }
+    #endregion
+
+    #region RemitoPendienteRequest
+    public class RemitoPendienteRequest
+    {
+        public int Oper { get; set; }
+        public int CodDrog { get; set; }
+        public string FechaComunicacionDesde { get; set; }
+        public string FechaComunicacionHasta { get; set; }
+    }
+    #endregion
+
+    #region RemitoPendienteResponse
+    public class RemitoPendienteResponse
+    {
+        public int Oper { get; set; }
+        public int CodDrog { get; set; }
+        public DateTime FechaComunicacion { get; set; }
+        public string Receta { get; set; }
+        public string NroAfiliado { get; set; }
+        public string Afiliado { get; set; }
+        public string CodFar { get; set; }
+        public string Farmacia { get; set; }
+        public string CodAuto { get; set; }
+        public DateTime Freceta { get; set; }
+        public string Medicamento1 { get; set; }
+        public string Troquel1 { get; set; }
+        public int Cantidad1 { get; set; }
+        public string Medicamento2 { get; set; }
+        public string Troquel2 { get; set; }
+        public int Cantidad2 { get; set; }
+        public string Remito { get; set; }
+        public int DiasAtraso { get; set; }
+    }
+    #endregion
+
+    #region TrazabilidadPendienteRequest
+    public class TrazabilidadPendienteRequest
+    {
+        public int Oper { get; set; }
+        public int CodDrog { get; set; }
+        public string FechaComunicacionDesde { get; set; }
+        public string FechaComunicacionHasta { get; set; }
+    }
+    #endregion
+
+    #region TrazabililidadPendienteResponse
+    public class TrazabilidadPendienteResponse
+    {
+        public string Convenio { get; set; }
+        public string Drogueria { get; set; }
+        public int Oper { get; set; }
+        public int CodDrog { get; set; }
+        public long Receta { get; set; }
+        public DateTime Fcomu { get; set; }
+
+        public int AlfaBeta1 { get; set; }
+        public string Medicamento1 { get; set; }
+        public string Laboratorio1 { get; set; }
+        public int Cantidad1 { get; set; }
+
+        public int AlfaBeta2 { get; set; }
+        public string Medicamento2 { get; set; }
+        public string Laboratorio2 { get; set; }
+        public int Cantidad2 { get; set; }
+
+        public int DiasAtraso { get; set; }
+    }
+    #endregion
+
+    #region ImagenRequest
+    public class ImagenRequest
+    {
+        public int CodDrog { get; set; }
+        public int Oper { get; set; }
+        public string Receta { get; set; }
+        public string NroComprobante { get; set; }
+        public string TipoComprobante { get; set; }
+        public string Imagen { get; set; } // Imagen en base64
+    }
+    #endregion
+
+    #region ImagenResponse
+    public class ImagenItemResponse
+    {
+        public string Estado { get; set; }
+        public string Receta { get; set; }
+        public string NroComprobante { get; set; }
+    }
+    public class ImagenResponse
+    {
+        public List<ImagenItemResponse> Respuesta { get; set; }
+    }
+    #endregion
+
+    #region NotificacionRequest
+    public class NotificacionRequest
+    {
+        public int IdAutorizacion { get; set; }
+        public int Oper { get; set; }
+        public int CodDrog { get; set; }
+        public long Receta { get; set; }
+        public int RP { get; set; }
+        public int AlfaBeta { get; set; }
+        public int Cantidad { get; set; }
+        public string FechaTope { get; set; } // Formato: "yyyyMMdd"
+    }
+    #endregion
+
+    #region NotificacionResponse
+    public class NotificacionResponse
+    {
+        public string Estado { get; set; }
+        public int Id { get; set; }
     }
     #endregion
 
@@ -292,6 +452,20 @@ namespace Bdl256.ApiCamoyte
                 Abeta1 = "16931",
                 Abeta2 = "12995",
                 FEntrega = "20250811"
+            });
+            return oCollection;
+        }
+        #endregion
+
+        #region GetTrazabilidad
+        public List<TrazabilidadRequest> GetTrazabilidad(string CodDrog, string Oper)
+        {
+            List<TrazabilidadRequest> oCollection = new List<TrazabilidadRequest>();
+            oCollection.Add(new TrazabilidadRequest()
+            {
+                Oper = Oper,
+                Coddrog = CodDrog,
+                Receta = "8252024131723",
             });
             return oCollection;
         }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Bdl256;
+using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -56,7 +58,23 @@ namespace AppConsole
                 Console.WriteLine("Response body:");
                 Console.WriteLine(responseBody);
                 Console.ReadLine();
+
+                //string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
+                //string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
+                //string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+                //var apiService = new Bdl256.ApiService(ApiUrl);
+                //var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
+                //var request = new AutorizacionRequest
+                //{
+                //    oper = 5,
+                //    fcomu = "20250912",
+                //};
+                //string endpoint = "Autorizaciones/autorizaciones";
+                //List<AutorizacionResponse> coleccion = await apiService.PostAsync<AutorizacionRequest, List<AutorizacionResponse>>(endpoint, request);
+
             }
         }
     }
 }
+
+

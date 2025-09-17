@@ -6,6 +6,8 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using System.Web;
+using System.Collections.Generic;
 
 namespace Bdl256
 {
@@ -132,7 +134,7 @@ namespace Bdl256
         }
         #endregion
 
-        #region Métodos HTTP
+        #region GetAsync
         public async Task<T> GetAsync<T>(string endpoint)
         {
             AddAuthorizationHeaderIfNeeded();
@@ -153,14 +155,42 @@ namespace Bdl256
             var errorContent = await response.Content.ReadAsStringAsync();
             throw new ApiException(response.StatusCode, errorContent);
         }
+        #endregion
 
+        #region GetWithQueryAsync
+        public async Task<T> GetWithQueryAsync<TRequest, T>(string endpoint, TRequest queryParams)
+        {
+            AddAuthorizationHeaderIfNeeded();
+            var query = ToQueryString(queryParams);
+            var fullUrl = string.IsNullOrWhiteSpace(query) ? endpoint : $"{endpoint}?{query}";
+
+            var response = await _httpClient.GetAsync(fullUrl);
+
+            if (response.StatusCode == HttpStatusCode.Unauthorized && await TryReloginAsync())
+            {
+                AddAuthorizationHeaderIfNeeded();
+                response = await _httpClient.GetAsync(fullUrl);
+            }
+
+            if (response.IsSuccessStatusCode)
+            {
+                var jsonResult = await response.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<T>(jsonResult);
+            }
+
+            var errorContent = await response.Content.ReadAsStringAsync();
+            throw new ApiException(response.StatusCode, errorContent);
+        }
+
+        #endregion
+
+        #region PostAsync
         public async Task<TResponse> PostAsync<TRequest, TResponse>(string endpoint, TRequest data)
         {
             AddAuthorizationHeaderIfNeeded();
 
             var json = JsonConvert.SerializeObject(data);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
-
             var response = await _httpClient.PostAsync(endpoint, content);
 
             if (response.StatusCode == HttpStatusCode.Unauthorized && await TryReloginAsync())
@@ -168,6 +198,37 @@ namespace Bdl256
                 AddAuthorizationHeaderIfNeeded();
                 content = new StringContent(json, Encoding.UTF8, "application/json");
                 response = await _httpClient.PostAsync(endpoint, content);
+            }
+
+            if (response.IsSuccessStatusCode)
+            {
+                var jsonResult = await response.Content.ReadAsStringAsync();
+                return JsonConvert.DeserializeObject<TResponse>(jsonResult);
+            }
+
+            var errorBody = await response.Content.ReadAsStringAsync();
+            throw new ApiException(response.StatusCode, errorBody);
+        }
+        #endregion
+
+        #region PostWithQueryAsync
+        public async Task<TResponse> PostWithQueryAsync<TRequest, TResponse>(string endpoint, TRequest queryParams)
+        {
+            AddAuthorizationHeaderIfNeeded();
+
+            // Convertimos el modelo en query string
+            var query = ToQueryString(queryParams);
+            var fullUrl = string.IsNullOrWhiteSpace(query) ? endpoint : $"{endpoint}?{query}";
+
+            // POST con body vacío
+            var content = new StringContent("", Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PostAsync(fullUrl, content);
+
+            if (response.StatusCode == HttpStatusCode.Unauthorized && await TryReloginAsync())
+            {
+                AddAuthorizationHeaderIfNeeded();
+                response = await _httpClient.PostAsync(fullUrl, content);
             }
 
             if (response.IsSuccessStatusCode)
@@ -196,6 +257,31 @@ namespace Bdl256
             return json;
         }
         #endregion
+
+        #region ToQueryString
+        private string ToQueryString<T>(T obj)
+        {
+            if (obj == null) return string.Empty;
+
+            var properties = typeof(T).GetProperties();
+            var queryString = new StringBuilder();
+
+            foreach (var prop in properties)
+            {
+                var value = prop.GetValue(obj);
+                if (value != null)
+                {
+                    if (queryString.Length > 0)
+                        queryString.Append("&");
+
+                    queryString.Append(WebUtility.UrlEncode(prop.Name));
+                    queryString.Append("=");
+                    queryString.Append(WebUtility.UrlEncode(value.ToString()));
+                }
+            }
+            return queryString.ToString();
+        }
+        #endregion
     }
 
     #region Modelos
@@ -215,11 +301,40 @@ namespace Bdl256
     {
         public HttpStatusCode StatusCode { get; }
 
-        public ApiException(HttpStatusCode statusCode, string content)
-            : base($"API Error ({(int)statusCode} - {statusCode}): {content}")
+        public string ErrorMessage { get; set; }
+        public ValidationErrorResponse ValidationErrors { get; set; }
+
+        public ApiException(HttpStatusCode statusCode, string rawContent)
+            : base($"API Error ({(int)statusCode} - {statusCode}): {rawContent}")
         {
             StatusCode = statusCode;
+
+            try
+            {
+                var msg = JsonConvert.DeserializeObject<ApiErrorMessage>(rawContent);
+                if (!string.IsNullOrWhiteSpace(msg?.message))
+                    ErrorMessage = msg.message;
+            }
+            catch { }
+
+            try
+            {
+                var validation = JsonConvert.DeserializeObject<ValidationErrorResponse>(rawContent);
+                if (validation?.Count > 0)
+                    ValidationErrors = validation;
+            }
+            catch { }
         }
+    }
+
+    public class ApiErrorMessage
+    {
+        public string message { get; set; }
+    }
+
+    public class ValidationErrorResponse : Dictionary<string, List<string>>
+    {
+        // Ejemplo: this["IdAutorizacion"] -> ["ID debe contener solo números."]
     }
     #endregion
 }
