@@ -197,10 +197,20 @@ namespace AppDRO
                 Template.BarTitle = "    " + item.BarTitle;
                 Template.CntMain = item.CntMain;
                 Template.CntChild = item.CntChild;
-                if (objDoc.TemplateID == 1)
+                switch(objDoc.TemplateID)
                 {
-                    Template.CntMain = "AppDRO.cnTempSOrderDoc,AppDRO";
-                    Template.CntChild = "AppDRO.cnTempSOrderDet,AppDRO";
+                    case 2:
+                        Template.CntMain = "AppDRO.cnTempSBudGetDoc,AppDRO";
+                        Template.CntChild = "AppDRO.cnTempSBudGetDet,AppDRO";
+                        break;
+                    case 3:
+                        Template.CntMain = "AppDRO.cnTempSTenderDoc,AppDRO";
+                        Template.CntChild = "AppDRO.cnTempSTenderDet,AppDRO";
+                        break;
+                    default:
+                        Template.CntMain = "AppDRO.cnTempSOrderDoc,AppDRO";
+                        Template.CntChild = "AppDRO.cnTempSOrderDet,AppDRO";
+                        break;
                 }
             }
             if (BarTitle != Template.BarTitle)
