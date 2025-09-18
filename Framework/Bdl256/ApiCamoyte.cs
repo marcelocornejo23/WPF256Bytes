@@ -10,7 +10,7 @@ namespace Bdl256.ApiCamoyte
     #region LoginResponse
     public class LoginResponse : Bdl256.LoginResponse
     {
-        public string CodDrog { get; set; }
+        public int CodDrog { get; set; }
     }
     #endregion
 
@@ -127,8 +127,8 @@ namespace Bdl256.ApiCamoyte
     #region AnulacionRequest
     public class AnulacionRequest
     {
-        public string Oper { get; set; }
-        public string CodDrog { get; set; }
+        public int Oper { get; set; }
+        public int CodDrog { get; set; }
         public string Receta { get; set; }   
         public string Remito { get; set; }
         public string Abeta1 { get; set; }
@@ -143,8 +143,8 @@ namespace Bdl256.ApiCamoyte
         public string Estado { get; set; }
         public string Receta { get; set; }
         public string RemitoAnulado { get; set; }
-        public string Oper { get; set; }
-        public string CodDrog { get; set; }
+        public int Oper { get; set; }
+        public int CodDrog { get; set; }
         public string FEntrega { get; set; }
         public string Abeta1 { get; set; }
         public string Abeta2 { get; set; }
@@ -154,8 +154,8 @@ namespace Bdl256.ApiCamoyte
     #region TrazabilidadRequest
     public class TrazabilidadRequest
     {
-        public string Oper { get; set; }
-        public string Coddrog { get; set; }
+        public int Oper { get; set; }
+        public int Coddrog { get; set; }
         public string Receta { get; set; }
         public string Serie { get; set; }
         public string Gtin { get; set; }
@@ -287,7 +287,7 @@ namespace Bdl256.ApiCamoyte
         public int IdAutorizacion { get; set; }
         public int Oper { get; set; }
         public int CodDrog { get; set; }
-        public long Receta { get; set; }
+        public string Receta { get; set; }
         public int RP { get; set; }
         public int AlfaBeta { get; set; }
         public int Cantidad { get; set; }
@@ -430,7 +430,7 @@ namespace Bdl256.ApiCamoyte
         #endregion
 
         #region GetAnulaciones
-        public List<AnulacionRequest> GetAnulaciones(string CodDrog, string Oper)
+        public List<AnulacionRequest> GetAnulaciones(int CodDrog, int Oper)
         {
             List<AnulacionRequest> oCollection = new List<AnulacionRequest>();
             oCollection.Add(new AnulacionRequest()
@@ -458,7 +458,7 @@ namespace Bdl256.ApiCamoyte
         #endregion
 
         #region GetTrazabilidad
-        public List<TrazabilidadRequest> GetTrazabilidad(string CodDrog, string Oper)
+        public List<TrazabilidadRequest> GetTrazabilidad(int CodDrog, int Oper)
         {
             List<TrazabilidadRequest> oCollection = new List<TrazabilidadRequest>();
             oCollection.Add(new TrazabilidadRequest()
@@ -466,6 +466,49 @@ namespace Bdl256.ApiCamoyte
                 Oper = Oper,
                 Coddrog = CodDrog,
                 Receta = "8252024131723",
+            });
+            return oCollection;
+        }
+        #endregion
+
+        #region GetImagenesRemitos
+        public List<ImagenRequest> GetImagenesRemitos(int CodDrog, int Oper)
+        {
+            List<ImagenRequest> oCollection = new List<ImagenRequest>();
+            oCollection.Add(new ImagenRequest()
+            {
+                Oper = Oper,
+                Receta = "8252024131723",
+            });
+            return oCollection;
+        }
+        #endregion
+
+        #region GetNotificaciones
+        public List<NotificacionRequest> GetNotificaciones(int CodDrog, int Oper)
+        {
+            List<NotificacionRequest> oCollection = new List<NotificacionRequest>();
+            oCollection.Add(new NotificacionRequest()
+            {
+                IdAutorizacion= 5471672,
+                CodDrog = CodDrog,
+                Oper = Oper,
+                Receta = "8252024131723",
+                RP=1,
+                AlfaBeta = 45709,
+                Cantidad =3,
+                FechaTope = "20250811"
+            });
+            oCollection.Add(new NotificacionRequest()
+            {
+                IdAutorizacion = 5471674,
+                CodDrog = CodDrog,
+                Oper = Oper,
+                Receta = "8251823668133",
+                RP = 1,
+                AlfaBeta = 56051,
+                Cantidad = 1,
+                FechaTope = "20250811"
             });
             return oCollection;
         }

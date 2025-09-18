@@ -637,35 +637,6 @@ namespace Wpf256
                 MsgEmpty = MsgEGrid + Environment.NewLine;
             }
             #endregion
-            #region cnDocBas
-            //foreach (Wpf256.cnDocBas ucDocBas in ControlsHelper.FindLogicalChildren<Wpf256.cnDocBas>(this))
-            //{
-            //    foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(ucDocBas))
-            //    {
-            //        string nombre = ctrl.Name;
-            //        string key=ctrl.Key;
-            //        if (!String.IsNullOrEmpty(ctrl.cntKeyRequired))
-            //        {
-            //            key = ctrl.cntKeyRequired + ":";
-            //        }
-            //        if (ctrl is Wpf256.CustomControls.ccLblBase & ctrl.IsVisible)
-            //        {
-            //            if (ctrl.valValidationError.Length != 0)
-            //            {
-            //                MsgError = MsgError + key + " " + ctrl.valValidationError + Environment.NewLine;
-            //                MsgEmpty = MsgEmpty + key.Replace(":", ", ");
-            //            }
-            //            if (ctrl.cntIsRequired)
-            //            {
-            //                if (Edl256.InpcHelper.ValidEmptyProperty(ucDocBas._oEntContext, ctrl.Name.ToString()))
-            //                {
-            //                    MsgEmpty = MsgEmpty + (String.IsNullOrEmpty(key) ? "" : key.Replace(":", ", "));
-            //                }
-            //            }
-            //        }
-            //    }
-            //}
-            #endregion
             #region ccLblBase
             foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
             {
