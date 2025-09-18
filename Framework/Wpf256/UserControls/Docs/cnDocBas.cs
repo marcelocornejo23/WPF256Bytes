@@ -19,6 +19,7 @@ namespace Wpf256
 {
     public class cnDocBas : UserControl
     {
+        public int DesID;
         public ucPopup ucp;
         public cnINPC ucParent;
         public List<Edl256.cmBaseINPC> _oEntCollection = new List<Edl256.cmBaseINPC>();
@@ -28,7 +29,7 @@ namespace Wpf256
         public Edl256.cmBaseINPC _oEntContext;
 
         public static DependencyProperty cntQueryOrderProperty =
-    DependencyProperty.Register("cntQueryOrder", typeof(string), typeof(cnDocTem), new UIPropertyMetadata(""));
+            DependencyProperty.Register("cntQueryOrder", typeof(string), typeof(cnDocTem), new UIPropertyMetadata(""));
         public string cntQueryOrder
         {
             get { return (string)base.GetValue(cntQueryOrderProperty); }

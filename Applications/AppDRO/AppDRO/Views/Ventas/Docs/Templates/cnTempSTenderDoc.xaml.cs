@@ -1,4 +1,5 @@
 ﻿using Brl256;
+using BrlDRO.Compras;
 using System;
 using System.Collections.Generic;
 using System.Drawing.Text;
@@ -43,7 +44,7 @@ namespace AppDRO
                     {
                         case "PV":
                             EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
-                            SerachEnabled = objDocPV.DesID == 0 ? true : false;
+                            DesID = objDocPV.DesID;
                             if (objDocPV.DesID != 0 && objDocPV.Tender.DocID == 0)
                                 UpdTemplate(objDocPV.DesID);
                             else
@@ -54,6 +55,7 @@ namespace AppDRO
                             break;
                         case "RV":
                             EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
+                            DesID = objDocRV.DesID;
                             if (objDocRV.DesID != 0 && objDocRV.Tender.DocID == 0)
                                 UpdTemplate(objDocRV.DesID);
                             else
@@ -64,6 +66,7 @@ namespace AppDRO
                             break;
                         case "FV":
                             EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
+                            DesID = objDocFV.DesID;
                             if (objDocFV.DesID != 0 && objDocFV.Tender.DocID == 0)
                                 UpdTemplate(objDocFV.DesID);
                             else
@@ -73,6 +76,7 @@ namespace AppDRO
                             }
                             break;
                     }
+                    SerachEnabled = DesID == 0 || objDat.DocID == 0 ? true : false;
                     _oEntContext = objDat;
                     SetSearch(SerachEnabled);
                     SetCtrEnabled(SerachEnabled, SerachEnabled);
@@ -215,6 +219,7 @@ namespace AppDRO
                         objDocPV.StockID = objDat.StockID;
                         break;
                 }
+                _oEntContext = objDat;
             }
         }
         #endregion

@@ -642,7 +642,10 @@ namespace Wpf256
             {
                 Edl256.cmBaseINPC oEntContext = _oEntContext;
                 cnDocBas cnDocBas = ControlsHelper.FindParentcnDocBas(ctrl);
-                if (cnDocBas != null) { oEntContext = cnDocBas._oEntContext; }
+                if (cnDocBas != null) 
+                { 
+                    oEntContext = cnDocBas._oEntContext; 
+                }
                 string nombre = ctrl.Name;
                 string key = ctrl.Key;
                 if (!String.IsNullOrEmpty(ctrl.cntKeyRequired))

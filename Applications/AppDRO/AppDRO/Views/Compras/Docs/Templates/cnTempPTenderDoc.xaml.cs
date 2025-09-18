@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrlDRO.Compras;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
@@ -40,7 +41,7 @@ namespace AppDRO
                     {
                         case "OC":
                             EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)ucp.DataContext;
-                            SerachEnabled = objDocOC.DesID == 0 ? true : false;
+                            DesID = objDocOC.DesID;
                             if (objDocOC.DesID != 0 && objDocOC.Tender.DocID == 0)
                                 UpdTemplate(objDocOC.DesID);
                             else
@@ -51,7 +52,7 @@ namespace AppDRO
                             break;
                         case "PC":
                             EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)ucp.DataContext;
-                            SerachEnabled = objDocPC.DesID == 0 ? true : false;
+                            DesID = objDocPC.DesID;
                             if (objDocPC.DesID != 0 && objDocPC.Tender.DocID == 0)
                                 UpdTemplate(objDocPC.DesID);
                             else
@@ -61,6 +62,7 @@ namespace AppDRO
                             }
                             break;
                     }
+                    SerachEnabled = DesID == 0 || objDat.DocID == 0 ? true : false;
                     _oEntContext = objDat;
                     SetSearch(SerachEnabled);
                     SetCtrEnabled(SerachEnabled, SerachEnabled);
@@ -174,6 +176,7 @@ namespace AppDRO
                         objDocPC.StockID = objDat.StockID;
                         break;
                 }
+                _oEntContext = objDat;
             }
         }
         #endregion
