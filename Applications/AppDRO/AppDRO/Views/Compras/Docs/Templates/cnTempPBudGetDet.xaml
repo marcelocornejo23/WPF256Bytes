@@ -29,7 +29,9 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="DocID" 
             Key="Presupuesto:" lblWidth="60" 
             cntTabOrder="4" valBinding="True" 
-            cntMargin="0,0,10,0" cntIsGridQuery="True"
+            cntMargin="0,0,10,0" 
+            cntIsRequired="true" 
+            cntIsGridQuery="True"
             Style="{DynamicResource genDatIDStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="1" x:Name="PurchaseOrder" 
@@ -39,16 +41,15 @@
             Style="{DynamicResource LbvTextBoxStyle}"/>
         
         <erp:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
-            Key="Cliente:" cntTabOrder="1" lblWidth="50"
-            valBinding="true" cntIsRequired="true" 
-            valWidth="287" lbl1Width="65" 
-            cntMargin="0,0,0,0" Key1="Codigo:    "
+            Key="Cliente:" cntMargin="0,0,0,0"
+            valBinding="true"
+            valWidth="280" lblWidth="60" 
+            lbl1Width="60" val2Width="125"
             Style="{DynamicResource genCustomerStyle}"/>        
 
         <erp:ccCboPaymentTypes Grid.Row="9" x:Name="PayTypeID" 
             Key="Cond.Pago:" lblWidth="60" cntMargin="0,0,0,0"
-            valBinding="true" 
-            valWidth="180" cntIsRequired="true"
+            valBinding="true" valWidth="180"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="9" x:Name="DaysDue" 
             Key="Vto (días):" lblWidth="60"

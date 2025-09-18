@@ -29,7 +29,7 @@
         </Grid.RowDefinitions>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="CreDate" 
             Key="Fecha:" lblWidth="40" 
-            cntTabOrder="1" cntIsRequired="True" 
+            cntTabOrder="1" 
             valBinding="True" cntIsGridQuery="True"
             Visibility="Collapsed" 
             Style="{DynamicResource wpfDateStyle}"/>
@@ -55,7 +55,9 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="DocID" 
             Key="Presupuesto:" lblWidth="60" 
             cntTabOrder="4" valBinding="True" 
-            cntMargin="0,0,10,0" cntIsGridQuery="True"
+            cntMargin="0,0,10,0" 
+            cntIsRequired="true" 
+            cntIsGridQuery="True"
             Style="{DynamicResource genDatIDStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="PurchaseOrder" 
             Key="Orden de Compra:" lblWidth="90" 
@@ -63,15 +65,16 @@
             cntMargin="160,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <erp:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
-            Key="Cliente:" cntTabOrder="1" lblWidth="50"
-            valBinding="true" cntIsRequired="true" 
-            valWidth="267" lbl1Width="65" 
-            cntMargin="0,0,0,0" Key1="Codigo:    "
+            Key="Cliente:" cntMargin="0,0,0,0"
+            valBinding="true"
+            valWidth="250" lblWidth="60" 
+            lbl1Width="60" val2Width="125"
             Style="{DynamicResource genCustomerStyle}"/>
         <ui:ccBtnToolBar x:Name="btnSearch"
             Grid.Row="2" Margin="315,0,0,0" VerticalAlignment="Top"
             ToolTip="Buscar" IconName="iconSearch"
             Click="btnSearch_Click"
+            MouseRightButtonDown="btnSearch_MouseRightButtonDown"
             Style="{DynamicResource btnToolBarStyle}"/>
     </Grid>
 </ui:cnDocEnt>

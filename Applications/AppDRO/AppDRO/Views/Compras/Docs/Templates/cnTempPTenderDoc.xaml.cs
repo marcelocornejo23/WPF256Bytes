@@ -61,8 +61,9 @@ namespace AppDRO
                             }
                             break;
                     }
+                    _oEntContext = objDat;
                     SetSearch(SerachEnabled);
-                    SetCtrEnabled(SerachEnabled);
+                    SetCtrEnabled(SerachEnabled, SerachEnabled);
                 }
             }
         }
@@ -95,8 +96,6 @@ namespace AppDRO
                         if (!string.IsNullOrEmpty(objDat.TenderNum)) Condition += " and TenderNum='" + objDat.TenderNum.ToString().Trim() + "'";
                         oBiz = new BrlDRO.Ventas.brDocsTenders();
                         Search(Condition);
-                        //btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
-                        SetCtrEnabled(btnSearch.IsEnabled);
                     }
                 }
             }
@@ -132,6 +131,7 @@ namespace AppDRO
                         }
                     }
                 }
+                SetCtrEnabled(true, true);
             }
             catch (Exception exCmd)
             {

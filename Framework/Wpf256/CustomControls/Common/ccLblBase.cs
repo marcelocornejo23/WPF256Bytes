@@ -88,6 +88,14 @@ namespace Wpf256.CustomControls
             set { SetValue(cntIsRequiredProperty, value); }
         }
 
+        public static DependencyProperty cntKeyRequiredProperty =
+            DependencyProperty.Register("cntKeyRequired", typeof(string), typeof(ccLblBase), new UIPropertyMetadata(""));
+        public string cntKeyRequired
+        {
+            get { return (string)base.GetValue(cntKeyRequiredProperty); }
+            set { SetValue(cntKeyRequiredProperty, value); }
+        }
+
         public static DependencyProperty cntIsGridQueryProperty =
             DependencyProperty.Register("cntIsGridQuery", typeof(bool), typeof(ccLblBase), new UIPropertyMetadata(false));
         public bool cntIsGridQuery

@@ -16,6 +16,7 @@
 
     <Style x:Key="genCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource genEntityStyle}">
+        <Setter Property="cntKeyRequired" Value="Cliente"/>
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>

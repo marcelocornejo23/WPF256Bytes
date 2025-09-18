@@ -20,7 +20,7 @@
         </Grid.RowDefinitions>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="CreDate" 
             Key="Fecha:" lblWidth="40" 
-            cntTabOrder="1" cntIsRequired="True" 
+            cntTabOrder="1" 
             valBinding="True" cntIsGridQuery="True"
             Visibility="Collapsed" 
             Style="{DynamicResource wpfDateStyle}"/>
@@ -46,6 +46,7 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="DocID" 
             Key="Presupuesto:" lblWidth="60" 
             cntTabOrder="4" valBinding="True" 
+            cntIsRequired="True" 
             cntMargin="0,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource genDatIDStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="PurchaseOrder" 
@@ -57,6 +58,7 @@
             Grid.Row="1" Margin="325,0,8,0" VerticalAlignment="Top"
             ToolTip="Buscar" IconName="iconSearch"
             Click="btnSearch_Click"
+            MouseRightButtonDown="btnSearch_MouseRightButtonDown"
             Style="{DynamicResource btnToolBarStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
             Key="Obs:" lblWidth="25" cntMargin="0,0,0,0"

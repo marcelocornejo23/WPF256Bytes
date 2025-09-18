@@ -69,7 +69,6 @@ namespace AppDRO
                         //if (AgentID != 0) Condition += " and AgentID=" + AgentID.ToString();
                         oBiz = new BrlDRO.Compras.brDocsIncomes();
                         Search(Condition);
-                        SetCtrEnabled(btnSearch.IsEnabled);
                     }
                 }
             }

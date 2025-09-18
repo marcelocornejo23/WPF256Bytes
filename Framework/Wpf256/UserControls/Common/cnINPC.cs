@@ -568,9 +568,9 @@ namespace Wpf256
             string MsgError = "";
             string MsgEmpty = "";
             string MsgEGrid = "";
+            #region ceDataGrid
             foreach (Wpf256.CustomControls.ceDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(this))
             {
-                //if ((ctrl.cntIsRequired || ctrl.cntValidate) & ctrl.Visibility == Visibility.Visible)
                 if ((ctrl.cntIsRequired || ctrl.cntValidate) & ctrl.IsVisible == true)
                 {
                     string ValidError = "";
@@ -636,25 +636,65 @@ namespace Wpf256
             {
                 MsgEmpty = MsgEGrid + Environment.NewLine;
             }
+            #endregion
+            #region cnDocBas
+            //foreach (Wpf256.cnDocBas ucDocBas in ControlsHelper.FindLogicalChildren<Wpf256.cnDocBas>(this))
+            //{
+            //    foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(ucDocBas))
+            //    {
+            //        string nombre = ctrl.Name;
+            //        string key=ctrl.Key;
+            //        if (!String.IsNullOrEmpty(ctrl.cntKeyRequired))
+            //        {
+            //            key = ctrl.cntKeyRequired + ":";
+            //        }
+            //        if (ctrl is Wpf256.CustomControls.ccLblBase & ctrl.IsVisible)
+            //        {
+            //            if (ctrl.valValidationError.Length != 0)
+            //            {
+            //                MsgError = MsgError + key + " " + ctrl.valValidationError + Environment.NewLine;
+            //                MsgEmpty = MsgEmpty + key.Replace(":", ", ");
+            //            }
+            //            if (ctrl.cntIsRequired)
+            //            {
+            //                if (Edl256.InpcHelper.ValidEmptyProperty(ucDocBas._oEntContext, ctrl.Name.ToString()))
+            //                {
+            //                    MsgEmpty = MsgEmpty + (String.IsNullOrEmpty(key) ? "" : key.Replace(":", ", "));
+            //                }
+            //            }
+            //        }
+            //    }
+            //}
+            #endregion
+            #region ccLblBase
             foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
             {
+                Edl256.cmBaseINPC oEntContext = _oEntContext;
+                cnDocBas cnDocBas = ControlsHelper.FindParentcnDocBas(ctrl);
+                if (cnDocBas != null) { oEntContext = cnDocBas._oEntContext; }
                 string nombre = ctrl.Name;
+                string key = ctrl.Key;
+                if (!String.IsNullOrEmpty(ctrl.cntKeyRequired))
+                {
+                    key = ctrl.cntKeyRequired + ":";
+                }
                 if (ctrl is Wpf256.CustomControls.ccLblBase & ctrl.IsVisible)
                 {
                     if (ctrl.valValidationError.Length != 0)
                     {
-                        MsgError = MsgError + ctrl.Key + " " + ctrl.valValidationError + Environment.NewLine;
-                        MsgEmpty = MsgEmpty + ctrl.Key.Replace(":", ", ");
+                        MsgError = MsgError + key + " " + ctrl.valValidationError + Environment.NewLine;
+                        MsgEmpty = MsgEmpty + key.Replace(":", ", ");
                     }
                     if (ctrl.cntIsRequired)
                     {
-                        if (Edl256.InpcHelper.ValidEmptyProperty(_oEntContext, ctrl.Name.ToString()))
+                        if (Edl256.InpcHelper.ValidEmptyProperty(oEntContext, ctrl.Name.ToString()))
                         {
-                            MsgEmpty = MsgEmpty + (String.IsNullOrEmpty(ctrl.Key) ? "" : ctrl.Key.Replace(":", ", "));
+                            MsgEmpty = MsgEmpty + (String.IsNullOrEmpty(key) ? "" : key.Replace(":", ", "));
                         }
                     }
                 }
             }
+            #endregion
             string MsgForm = "";
             if (MsgEmpty.Length == 0)
             {

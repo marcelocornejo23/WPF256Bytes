@@ -21,14 +21,22 @@ namespace Wpf256
         #region SetCtrEnabled
         public void SetCtrEnabled(bool ctrlsEnabled)
         {
-            try
+            ucPopup ucp = ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
             {
-                foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
+                cnINPC cnp=(cnINPC)ucp.ucParent;
+                if (cnp != null)
                 {
-                    ctrl.IsEnabled = ctrlsEnabled;
+                    try
+                    {
+                        foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
+                        {
+                            ControlsHelper.SetCtrEnabled(cnp.FormAction, ctrlsEnabled, ctrl, 0);
+                        }
+                    }
+                    catch { }
                 }
             }
-            catch { }
         }
         #endregion
     }

@@ -26,21 +26,21 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <dro:ccCboTenderTypes Grid.Row="1" x:Name="TenderTypeID" 
-            Key="Tipo:" lblWidth="30"
-            valBinding="true" valWidth="180"  
+            Key="Tipo:" lblWidth="40"
+            valBinding="true" valWidth="165"  
             cntMargin="0,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="TenderNum" 
-            Key="Nº:" lblWidth="20" 
+            Key="Nº:" lblWidth="20" cntIsRequired="true" 
             valBinding="True" valWidth="100"
             cntMargin="220,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
 
         <erp:ccCboCustomers Grid.Row="2" x:Name="CustomerID" 
-            Key="Cliente:" cntTabOrder="1" lblWidth="50"
+            Key="Cliente:" cntMargin="0,0,0,0"
             valBinding="true" cntIsRequired="true" 
-            valWidth="287" lbl1Width="65" 
-            cntMargin="0,0,0,0" Key1="Codigo:    "
+            valWidth="300" lblWidth="40" 
+            lbl1Width="40" val2Width="145"
             Style="{DynamicResource genCustomerStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="4" x:Name="ExpProd" 

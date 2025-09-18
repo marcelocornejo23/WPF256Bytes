@@ -343,6 +343,19 @@ namespace Wpf256
         }
         #endregion
 
+        #region FindParentcnDocBas
+        public static cnDocBas FindParentcnDocBas(DependencyObject child)
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            if (parent == null) return null;
+            cnDocBas parentUserControl = parent as cnDocBas;
+            if (parentUserControl != null)
+                return parentUserControl;
+            else
+                return FindParentcnDocBas(parent);
+        }
+        #endregion
+
         #region FindParent
         public static T FindParent<T>(DependencyObject child) where T : DependencyObject
         {

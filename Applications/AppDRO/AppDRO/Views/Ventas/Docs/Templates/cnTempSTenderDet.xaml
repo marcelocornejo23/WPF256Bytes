@@ -55,7 +55,7 @@
         <erp:ccCboPaymentTypes Grid.Row="9" x:Name="PayTypeID" 
             Key="Pago:" lblWidth="30" cntMargin="0,0,0,0"
             valBinding="true" 
-            valWidth="180" cntIsRequired="true"
+            valWidth="180"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="9" x:Name="DaysDue" 
             Key="Vto (días):" lblWidth="60"

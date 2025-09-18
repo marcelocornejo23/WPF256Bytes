@@ -73,8 +73,9 @@ namespace AppDRO
                             }
                             break;
                     }
+                    _oEntContext = objDat;
                     SetSearch(SerachEnabled);
-                    SetCtrEnabled(SerachEnabled);
+                    SetCtrEnabled(SerachEnabled, SerachEnabled);
                 }
             }
         }
@@ -115,8 +116,6 @@ namespace AppDRO
                         if (!string.IsNullOrEmpty(objDat.TenderNum)) Condition += " and TenderNum='" + objDat.TenderNum.ToString().Trim() + "'";
                         oBiz = new BrlDRO.Ventas.brDocsTenders();
                         Search(Condition);
-                        btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
-                        SetCtrEnabled(btnSearch.IsEnabled);
                     }
                 }
             }
@@ -144,6 +143,44 @@ namespace AppDRO
                 TenderTypeID.Visibility = Visibility.Collapsed;
                 x_TenderTypeID.Visibility = Visibility.Visible;
                 TenderNum.Margin = new Thickness(220, 0, 10, 0);
+            }
+        }
+        #endregion
+
+        #region btnSearch_MouseRightButtonDown
+        private void btnSearch_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                DataContext = new EdlDRO.Ventas.cmTender();
+                objDat = (EdlDRO.Ventas.cmTender)DataContext;
+                if (ucp != null)
+                {
+                    objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        switch (objDoc.DocTyp)
+                        {
+                            case "PV":
+                                EdlDRO.Ventas.cmDocOrder objDocPV = (EdlDRO.Ventas.cmDocOrder)ucp.DataContext;
+                                objDocPV.Tender = objDat;
+                                break;
+                            case "RV":
+                                EdlDRO.Ventas.cmDocDispatchNote objDocRV = (EdlDRO.Ventas.cmDocDispatchNote)ucp.DataContext;
+                                objDocRV.Tender = objDat;
+                                break;
+                            case "FV":
+                                EdlDRO.Ventas.cmDocInvoice objDocFV = (EdlDRO.Ventas.cmDocInvoice)ucp.DataContext;
+                                objDocFV.Tender = objDat;
+                                break;
+                        }
+                    }
+                }
+                SetCtrEnabled(true, true);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion

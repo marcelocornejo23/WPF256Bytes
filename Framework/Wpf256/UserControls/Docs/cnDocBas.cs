@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox;
 
 namespace Wpf256
 {
@@ -24,6 +25,7 @@ namespace Wpf256
         public List<ecDataGridColumn> _oGrdCollection = new List<ecDataGridColumn>();
         public Edl256.cmDocs objDoc;
         public Brl256.brDocs oBiz;
+        public Edl256.cmBaseINPC _oEntContext;
 
         public static DependencyProperty cntQueryOrderProperty =
     DependencyProperty.Register("cntQueryOrder", typeof(string), typeof(cnDocTem), new UIPropertyMetadata(""));
@@ -218,6 +220,7 @@ namespace Wpf256
                     {
                         ItemShow(0);
                     }
+                    SetCtrEnabled(false, true);
                 }
             }
             catch (Exception exCmd)
@@ -228,17 +231,17 @@ namespace Wpf256
         #endregion
 
         #region SetCtrEnabled
-        public void SetCtrEnabled(bool ctrlsEnabled)
+        public void SetCtrEnabled(bool ctrlsEnabled, bool btnisEnabled)
         {
             try
             {
                 foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
                 {
-                    ctrl.IsEnabled = ctrlsEnabled;
+                    ControlsHelper.SetCtrEnabled(ucParent.FormAction, ctrlsEnabled, ctrl, 0);
                 }
                 foreach (Wpf256.ccBtnToolBar ctrl in ControlsHelper.FindLogicalChildren<Wpf256.ccBtnToolBar>(this))
                 {
-                    ctrl.IsEnabled = ctrlsEnabled;
+                    ctrl.IsEnabled = btnisEnabled;
                 }
             }
             catch { }

@@ -204,8 +204,8 @@
                         Style="{DynamicResource logDCarrierZoneStyle}"/>
                     <erp:ccCboSuppliers Grid.Row="5" x:Name="SupplierID" 
                         Key="Proveedor:" cntTabOrder="6"
-                        valBinding="true" 
-                        cntIsRequired="False"
+                        valBinding="true" cntIsRequired="False"
+                        lblWidth="100" lbl1Width="100" val2Width="165"
                         Style="{DynamicResource genSupplierStyle}"/>
                     <cc:ccLblTextBox Grid.Row="6" x:Name="AddressStreet" 
                         cntTabOrder="4"

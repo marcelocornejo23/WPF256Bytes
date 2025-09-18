@@ -29,7 +29,7 @@
         </Grid.RowDefinitions>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="CreDate" 
             Key="Fecha:" lblWidth="40" 
-            cntTabOrder="1" cntIsRequired="True" 
+            cntTabOrder="1"
             valBinding="True" cntIsGridQuery="True"
             Visibility="Collapsed" 
             Style="{DynamicResource wpfDateStyle}"/>
@@ -49,9 +49,15 @@
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
             Key="Estado:" Visibility="Collapsed" 
             valWidth="20" valBinding="True" cntIsGridQuery="true" 
-            Style="{DynamicResource LbvTextBoxStyle}"/>        
-        
-        
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+
+
+        <cc:ccLblTextBox Grid.Row="1" x:Name="DocID" 
+            Key="Licitacion:" lblWidth="0" 
+            cntTabOrder="4" valBinding="True" 
+            cntIsRequired="True" valWidth="0"
+            cntMargin="0,0,0,0" 
+            Style="{DynamicResource genDatIDStyle}"/>
         <dro:ccCboTenderTypes Grid.Row="1" x:Name="TenderTypeID" 
             Key="Tipo:" lblWidth="25"
             valBinding="true" valWidth="150"  
@@ -72,6 +78,7 @@
             Grid.Row="1" Margin="325,0,8,0" VerticalAlignment="Top"
             ToolTip="Buscar" IconName="iconSearch"
             Click="btnSearch_Click"
+            
             Style="{DynamicResource btnToolBarStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
             Key="Obs:" lblWidth="25" cntMargin="0,0,0,0"

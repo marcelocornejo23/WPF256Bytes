@@ -60,8 +60,9 @@ namespace AppDRO
                             }
                             break;
                     }
+                    _oEntContext = objDat;
                     SetSearch(SerachEnabled);
-                    SetCtrEnabled(SerachEnabled);
+                    SetCtrEnabled(SerachEnabled, SerachEnabled);
                 }
             }
         }
@@ -94,10 +95,42 @@ namespace AppDRO
                         if (!string.IsNullOrEmpty(objDat.PurchaseOrder)) Condition += " and PurcharseOrder='" + objDat.PurchaseOrder.ToString().Trim() + "'";
                         oBiz = new BrlDRO.Ventas.brDocsBudGets();
                         Search(Condition);
-                        btnSearch.IsEnabled = _oEntCollection.Count != 0 ? false : true;
-                        SetCtrEnabled(btnSearch.IsEnabled);
                     }
                 }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region btnSearch_MouseRightButtonDown
+        private void btnSearch_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                DataContext = new EdlDRO.Ventas.cmBudGet();
+                objDat = (EdlDRO.Ventas.cmBudGet)DataContext;
+                if (ucp != null)
+                {
+                    objDoc = (Edl256.cmDocs)ucp.DataContext;
+                    if (objDoc != null)
+                    {
+                        switch (objDoc.DocTyp)
+                        {
+                            case "OC":
+                                EdlDRO.Compras.cmDocOrder objDocOC = (EdlDRO.Compras.cmDocOrder)objDoc;
+                                objDocOC.BudGet = objDat;
+                                break;
+                            case "PC":
+                                EdlDRO.Compras.cmDocQuoteRequest objDocPC = (EdlDRO.Compras.cmDocQuoteRequest)objDoc;
+                                objDocPC.BudGet = objDat;
+                                break;
+                        }
+                    }
+                }
+                SetCtrEnabled(true, true);
             }
             catch (Exception exCmd)
             {

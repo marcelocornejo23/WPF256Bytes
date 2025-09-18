@@ -25,7 +25,7 @@ namespace Wpf256
             if (ucp != null)
             {
                 SetDataGrid();
-                SetCtrEnabled(false);
+                SetCtrEnabled(false, false);
             }
         }
         #endregion
