@@ -42,41 +42,45 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Button Grid.Row="0" Margin="10,5,10,0" Content="API TEST"  Click="ApiCamoyte_TestButton_Click"/>
-        <Button Grid.Row="1" Margin="10,5,10,0" Content="API PROD"  Click="ApiCamoyte_ProdButton_Click"/>
-        <Button Grid.Row="2" Margin="10,5,10,0" Content="API PUBLICA"  Click="ApiPublButton_Click"/>
+        <Button Grid.Row="0" Margin="10,5,10,0" Content="1-API LOGIN TEST"  Click="ApiCamoyte_TestButton_Click"/>
+        <!--<Button Grid.Row="1" Margin="10,5,10,0" Content="API PROD"  Click="ApiCamoyte_ProdButton_Click"/>
+        <Button Grid.Row="2" Margin="10,5,10,0" Content="API PUBLICA"  Click="ApiPublButton_Click"/>-->
         
-        <Button Grid.Row="3" Margin="10,10,10,0" Content="OBTENER AUTORIZACIONES PAMI AMBULATORIO"
+        <Button Grid.Row="3" Margin="10,10,10,0" Content="2-AUTORIZACIONES 3-CONMFIRMACIONES 10-NOTIFICACIONES"
             Click="ApiCamoyte_ObtenerAutorizaciones_Click" Tag="5"/>
-        <Button Grid.Row="4" Margin="10,10,10,0" Content="ENTREGA DE REMITOS"
+        <Button Grid.Row="4" Margin="10,10,10,0" Content="4-ENTREGA DE REMITOS"
             Click="ApiCamoyte_EntregasRemitos_Click" Tag="5"/>
-        <Button Grid.Row="5" Margin="10,10,10,0" Content="ANULACIONES-ERROR"
+        <Button Grid.Row="5" Margin="10,10,10,0" Content="5-ANULACIONES-ERROR"
             Click="ApiCamoyte_Anulaciones_Click" Tag="5"/>
-        <Button Grid.Row="6" Margin="10,10,10,0" Content="REMITOS PENDIENTES-ERROR"
+        <Button Grid.Row="6" Margin="10,10,10,0" Content="6-REMITOS PENDIENTES-ERROR"
             Click="ApiCamoyte_RemitosPendientes_Click" Tag="5"/>
-        <Button Grid.Row="7" Margin="10,10,10,0" Content="TRAZABILIDAD"
+        <Button Grid.Row="7" Margin="10,10,10,0" Content="7-TRAZABILIDAD"
             Click="ApiCamoyte_Trazabilidad_Click" Tag="5"/>
-        <Button Grid.Row="8" Margin="10,10,10,0" Content="TRAZABILIDAD PENDIENTE"
-            Click="ApiCamoyte_TrazabilidadPendientes_Click" Tag="5"/>        
+        <Button Grid.Row="8" Margin="10,10,10,0" Content="8-TRAZABILIDAD PENDIENTE"
+            Click="ApiCamoyte_TrazabilidadPendientes_Click" Tag="5"/>
+        <Button Grid.Row="9" Margin="10,10,10,0" Content="9-IMAGENES REMITOS"
+            Click="ApiCamoyte_Imagenes_Click" Tag="5"/>
+        <!--<Button Grid.Row="10" Margin="10,10,10,0" Content="NOTIFICACIONES"
+            Click="ApiCamoyte_Notificaciones_Click" Tag="5"/>-->        
 
 
-        <Button Grid.Row="15" Margin="10,10,10,0" Content="OBTENER PADRON MEDICAMENTOS-TOTAL"
+        <Button Grid.Row="15" Margin="10,10,10,0" Content="11-OBTENER PADRON MEDICAMENTOS-TOTAL"
             Click="ApiCamoyte_PadronMedicamentos_Click" Tag=""/>
-        <Button Grid.Row="16" Margin="10,5,10,0" Content="OBTENER PADRON MEDICAMENTOS-FILTRO"
+        <Button Grid.Row="16" Margin="10,5,10,0" Content="11-OBTENER PADRON MEDICAMENTOS-FILTRO"
             Click="ApiCamoyte_PadronMedicamentos_Click" Tag="7897426400902"/>        
-        <Button Grid.Row="17" Margin="10,5,10,0" Content="OBTENER PADRON FARMACIAS-TOTAL"
+        <Button Grid.Row="17" Margin="10,10,10,0" Content="12-OBTENER PADRON FARMACIAS-TOTAL"
             Click="ApiCamoyte_PadronFarmacias_Click" Tag=""/>
-        <Button Grid.Row="18" Margin="10,5,10,0" Content="OBTENER PADRON FARMACIAS-FILTRO"
+        <Button Grid.Row="18" Margin="10,5,10,0" Content="12-OBTENER PADRON FARMACIAS-FILTRO"
             Click="ApiCamoyte_PadronFarmacias_Click" Tag="9990527970003"/>        
-        <Button Grid.Row="19" Margin="10,5,10,0" Content="OBTENER PADRON CONVENIOS-TOTAL"
+        <Button Grid.Row="19" Margin="10,10,10,0" Content="13-OBTENER PADRON CONVENIOS-TOTAL"
             Click="ApiCamoyte_PadronConvenios_Click" Tag=""/>
-        <Button Grid.Row="20" Margin="10,5,10,0" Content="OBTENER PADRON CONVENIOS-FILTRO"
+        <Button Grid.Row="20" Margin="10,5,10,0" Content="13-OBTENER PADRON CONVENIOS-FILTRO"
             Click="ApiCamoyte_PadronConvenios_Click" Tag="21"/>
 
         <StackPanel Grid.Row="21" Margin="10,5,10,0">
             <TextBox x:Name="addressTextBox" Width="600" />
             <Button Content="Go" Click="GoButton_Click" />
-            <wv2:WebView2 x:Name="myBrowser" Width="600" Height="200"/>
+            <wv2:WebView2 x:Name="myBrowser" Width="600" Height="150"/>
         </StackPanel>
       
     </Grid>

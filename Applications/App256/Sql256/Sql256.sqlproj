@@ -186,4 +186,10 @@
   <ItemGroup>
     <None Include="2-Tables\dbo.tbAccessFilters.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <Build Include="0-Data Base\TDE-4-CifrarAutomaticamente.sql" />
+    <Build Include="0-Data Base\TDE-2-Deshabilitar.sql" />
+    <Build Include="0-Data Base\TDE-1-Habilitar.sql" />
+    <Build Include="0-Data Base\TDE-3-RestaurarBD.sql" />
+  </ItemGroup>
 </Project>

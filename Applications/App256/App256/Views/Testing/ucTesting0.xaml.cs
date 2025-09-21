@@ -28,6 +28,9 @@ namespace App256
 {
     public partial class ucTesting0 : Wpf256.bcChildWindow
     {
+        private string ApiUrl;
+        private string ApiUserName;
+        private string ApiPassword;
         public ucTesting0()
         {
             InitializeComponent();
@@ -38,6 +41,9 @@ namespace App256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             addressTextBox.Text = "https://www.google.com/search?sca_esv=cdd4458fa27f824d&rlz=1C1CHBF_esAR1027AR1027&sxsrf=AE3TifOVNunzV1162pc2oA729I0cWosOgQ:1757988095047&udm=2&fbs=AIIjpHx4nJjfGojPVHhEACUHPiMQht6_BFq6vBIoFFRK7qchKEWEvuc0Hbw31oEI7c8o3y4MyqtV5m4rLCGDMco7dQbsONdCIMLjZ0gi6g9hpm4RRs3ExczHjQA8WiV4X1AFUY2a6CEe0GIKjGGw3t6GUt5Lj8WKggGxViK8qUvuVHuRcvfyphFivrexzCvKQZQG7vAmSnwxkxOHud4d11COeGZPJlJYZQ&q=piranesi+grabados&sa=X&ved=2ahUKEwimxLL_l9yPAxXhrJUCHZgKCIAQtKgLegQIIxAB&biw=1920&bih=919&dpr=1";
+            ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
+            ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
+            ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
         }
         #endregion
 
@@ -66,18 +72,15 @@ namespace App256
         #region APICamoyte - 1-Login
         private void ApiCamoyte_TestButton_Click(object sender, RoutedEventArgs e)
         {
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
             ApiCamoyte_LoginApiCamoyte(ApiUrl, ApiUserName, ApiPassword);
         }
 
         private void ApiCamoyte_ProdButton_Click(object sender, RoutedEventArgs e)
         {
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteProd"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteProdUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteProdPassword"];
-            ApiCamoyte_LoginApiCamoyte(ApiUrl, ApiUserName, ApiPassword);
+            string ApiProdUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteProd"];
+            string ApiProdUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteProdUserName"];
+            string ApiProdPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteProdPassword"];
+            ApiCamoyte_LoginApiCamoyte(ApiProdUrl, ApiProdUserName, ApiProdPassword);
         }
 
         private async void ApiCamoyte_LoginApiCamoyte(string ApiUrl, string ApiUserName, string ApiPassword)
@@ -89,7 +92,6 @@ namespace App256
 
                 if (loginResponse != null)
                 {
-                    string codDrog = loginResponse.CodDrog;
                     Wpf256.CustomControls.TaskDialog.Show("LOGIN SUCCESS", "API: " + ApiUrl +
                         Environment.NewLine + "UserName: " + ApiUserName +
                         Environment.NewLine + "Password: " + ApiPassword +
@@ -113,17 +115,14 @@ namespace App256
         }
         #endregion
 
-        #region  ApiCamoyte - 2-ObtenerAutorizaciones Parámetros de la Solicitud (Query String) 3-ConfirmarAutorizaciones Cuerpo de la Solicitud (Request Body)
+        #region  ApiCamoyte - 2-ObtenerAutorizaciones Parámetros de la Solicitud (Query String) 3-ConfirmarAutorizaciones Cuerpo de la Solicitud (Request Body) 10-Notificaciones - Cuerpo de la Solicitud (Request Body)
         private void ApiCamoyte_ObtenerAutorizaciones_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
-            string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+            int Oper = Convert.ToInt32(((Button)btn).Tag);  
             try
             {
-                ApiCamoyte_ObtenerAutorizaciones(ApiUrl, ApiUserName, ApiPassword, Filtro);
+                ApiCamoyte_ObtenerAutorizaciones(ApiUrl, ApiUserName, ApiPassword, Oper);
             }
             catch (Exception ex)
             {
@@ -132,7 +131,7 @@ namespace App256
             }
         }
 
-        private async void ApiCamoyte_ObtenerAutorizaciones(string ApiUrl, string ApiUserName, string ApiPassword, string Filtro)
+        private async void ApiCamoyte_ObtenerAutorizaciones(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
         {
             try
             {
@@ -141,7 +140,7 @@ namespace App256
 
                 if (loginResponse != null)
                 {
-                    string codDrog = loginResponse.CodDrog;
+
                     string Token = loginResponse.token;
                     string fcomu = "20250912"; //DateTime.Now.ToString("yyyyMMdd");
 
@@ -154,7 +153,7 @@ namespace App256
                     //pero es común en sistemas heredados o mal implementados
 
 
-                    //string endpoint = $"Autorizaciones/autorizaciones?fcomu={fcomu}&oper={Filtro}";
+                    //string endpoint = $"Autorizaciones/autorizaciones?fcomu={fcomu}&oper={Oper}";
                     //List<Bdl256.ApiCamoyte.AutorizacionResponse> coleccion = await apiService.PostAsync<object, List<AutorizacionResponse>>(endpoint, new { });
 
                     var request = new AutorizacionRequest
@@ -169,7 +168,7 @@ namespace App256
                     string strcoleccion = "";
                     int items = 0;
                     List<Bdl256.ApiCamoyte.AutorizacionResponse> confirmar = new List<AutorizacionResponse>();
-                    foreach (var data in coleccion)
+                    foreach (var data in coleccion.Where(x=>x.AlfaBeta1!=""))
                     {
                         strcoleccion += data.Convenio.ToString() + "-" + data.ID.ToString() + "-" +
                             data.NroAfiliado.ToString() + " - " + data.Farmacia.ToString() +
@@ -199,6 +198,45 @@ namespace App256
                     }
                     Wpf256.CustomControls.TaskDialog.Show("AUTORIZACIONES CONFIRMADAS", strcoleccion);
                     #endregion
+
+                    #region Notificaciones
+                    List<NotificacionRequest> requestNotif = new List<NotificacionRequest>();
+                    items = 0;
+                    foreach (var data in colconf)
+                    {
+                        NotificacionRequest item = new NotificacionRequest();
+                        item.CodDrog=loginResponse.CodDrog;
+                        item.Oper=Oper;
+                        item.IdAutorizacion = data.ID;
+                        item.Receta = data.Receta;
+                        item.FechaTope = "20250811";
+                        item.RP = 1;
+                        int alfabeta=0;
+                        int cantidad=0;
+                        foreach (var auto in coleccion.Where(x=>x.Receta==item.Receta))
+                        {
+                            alfabeta = Convert.ToInt32(auto.AlfaBeta1.ToString());
+                            cantidad = Convert.ToInt32(auto.Cantidad1.ToString());
+                        }
+                        item.AlfaBeta=alfabeta;
+                        item.Cantidad = cantidad;
+                        requestNotif.Add(item); 
+                        items++;    
+                        if (items > 5) break;
+                    }
+                    endpoint = "Notificaciones/NotificacionesAutorizadas";
+                    List<NotificacionResponse> colnotif = await apiService.PostAsync<List<NotificacionRequest>, List<NotificacionResponse>>(endpoint, requestNotif);
+                    strcoleccion = "";
+                    items = 0;
+                    foreach (var data in colnotif)
+                    {
+                        strcoleccion += data.Estado.ToString() + "-" + data.Id.ToString()
+                            + Environment.NewLine;
+                        items++;
+                        if (items > 20) break;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("NOTIFICACIONES", strcoleccion);
+                    #endregion
                 }
                 else
                 {
@@ -220,14 +258,10 @@ namespace App256
         private void ApiCamoyte_EntregasRemitos_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
-            string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
-            string ApiCodDrog = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteCodDrog"];
+            int Oper = Convert.ToInt32(((Button)btn).Tag);
             try
             {
-                ApiCamoyte_EntregasRemitos(ApiUrl, ApiUserName, ApiPassword, ApiCodDrog, Filtro);
+                ApiCamoyte_EntregasRemitos(ApiUrl, ApiUserName, ApiPassword, Oper);
             }
             catch (Exception ex)
             {
@@ -236,8 +270,7 @@ namespace App256
             }
         }
 
-        private async void ApiCamoyte_EntregasRemitos(string ApiUrl, string ApiUserName, string ApiPassword,
-            string CodDrog, string Oper)
+        private async void ApiCamoyte_EntregasRemitos(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
         {
             try
             {
@@ -247,7 +280,7 @@ namespace App256
                 {
                     string EndPoint = "Entregas/EntregasRemitos";
                     Bdl256.ApiCamoyte.Data oDal = new Data();
-                    var requestList=oDal.GetRemitosEntregas(CodDrog, Oper);
+                    var requestList=oDal.GetRemitosEntregas(loginResponse.CodDrog.ToString(), Oper.ToString());
                     List<Bdl256.ApiCamoyte.RemitoEntregaResponse> coleccion =
                         await apiService.PostAsync<List<Bdl256.ApiCamoyte.RemitoEntregaRequest>, List<Bdl256.ApiCamoyte.RemitoEntregaResponse>>(EndPoint, requestList);
                     string strcoleccion = "";
@@ -278,14 +311,10 @@ namespace App256
         private void ApiCamoyte_Anulaciones_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
-            string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
-            string ApiCodDrog = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteCodDrog"];
+            int Oper = Convert.ToInt32(((Button)btn).Tag);
             try
             {
-                ApiCamoyte_Anulaciones(ApiUrl, ApiUserName, ApiPassword, ApiCodDrog, Filtro);
+                ApiCamoyte_Anulaciones(ApiUrl, ApiUserName, ApiPassword, Oper);
             }
             catch (Exception ex)
             {
@@ -294,8 +323,7 @@ namespace App256
             }
         }
 
-        private async void ApiCamoyte_Anulaciones(string ApiUrl, string ApiUserName, string ApiPassword,
-            string CodDrog, string Oper)
+        private async void ApiCamoyte_Anulaciones(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
         {
             try
             {
@@ -305,7 +333,7 @@ namespace App256
                 {
                     string EndPoint = "Entregas/Anulaciones";
                     Bdl256.ApiCamoyte.Data oDal = new Data();
-                    var requestList = oDal.GetAnulaciones(CodDrog, Oper);
+                    var requestList = oDal.GetAnulaciones(loginResponse.CodDrog, Oper);
                     List<Bdl256.ApiCamoyte.AnulacionResponse> coleccion =
                         await apiService.PostAsync<List<Bdl256.ApiCamoyte.AnulacionRequest>, List<Bdl256.ApiCamoyte.AnulacionResponse>>(EndPoint, requestList);
                     string strcoleccion = "";
@@ -336,13 +364,10 @@ namespace App256
         private void ApiCamoyte_RemitosPendientes_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
-            string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+            int Oper = Convert.ToInt32(((Button)btn).Tag);
             try
             {
-                ApiCamoyte_RemitosPendientes(ApiUrl, ApiUserName, ApiPassword, Filtro);
+                ApiCamoyte_RemitosPendientes(ApiUrl, ApiUserName, ApiPassword, Oper);
             }
             catch (Exception ex)
             {
@@ -351,7 +376,7 @@ namespace App256
             }
         }
 
-        private async void ApiCamoyte_RemitosPendientes(string ApiUrl, string ApiUserName, string ApiPassword, string Filtro)
+        private async void ApiCamoyte_RemitosPendientes(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
         {
             try
             {
@@ -403,14 +428,10 @@ namespace App256
         private void ApiCamoyte_Trazabilidad_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
-            string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
-            string ApiCodDrog = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteCodDrog"];
+            int Oper = Convert.ToInt32(((Button)btn).Tag);
             try
             {
-                ApiCamoyte_Trazabilidad(ApiUrl, ApiUserName, ApiPassword, ApiCodDrog, Filtro);
+                ApiCamoyte_Trazabilidad(ApiUrl, ApiUserName, ApiPassword, Oper);
             }
             catch (Exception ex)
             {
@@ -419,8 +440,7 @@ namespace App256
             }
         }
 
-        private async void ApiCamoyte_Trazabilidad(string ApiUrl, string ApiUserName, string ApiPassword,
-            string CodDrog, string Oper)
+        private async void ApiCamoyte_Trazabilidad(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
         {
             try
             {
@@ -430,7 +450,7 @@ namespace App256
                 {
                     string EndPoint = "Trazabilidad/TrazabilidadRegistros";
                     Bdl256.ApiCamoyte.Data oDal = new Data();
-                    var requestList = oDal.GetTrazabilidad(CodDrog, Oper);
+                    var requestList = oDal.GetTrazabilidad(loginResponse.CodDrog, Oper);
                     List<Bdl256.ApiCamoyte.TrazabilidadResponse> coleccion =
                         await apiService.PostAsync<List<Bdl256.ApiCamoyte.TrazabilidadRequest>, List<Bdl256.ApiCamoyte.TrazabilidadResponse>>(EndPoint, requestList);
                     string strcoleccion = "";
@@ -461,13 +481,10 @@ namespace App256
         private void ApiCamoyte_TrazabilidadPendientes_Click(object sender, RoutedEventArgs e)
         {
             Button btn = (Button)sender;
-            string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
+            int Oper = Convert.ToInt32(((Button)btn).Tag);
             try
             {
-                ApiCamoyte_TrazabilidadPendientes(ApiUrl, ApiUserName, ApiPassword, Filtro);
+                ApiCamoyte_TrazabilidadPendientes(ApiUrl, ApiUserName, ApiPassword, Oper);
             }
             catch (Exception ex)
             {
@@ -476,7 +493,7 @@ namespace App256
             }
         }
 
-        private async void ApiCamoyte_TrazabilidadPendientes(string ApiUrl, string ApiUserName, string ApiPassword, string Filtro)
+        private async void ApiCamoyte_TrazabilidadPendientes(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
         {
             try
             {
@@ -506,7 +523,121 @@ namespace App256
                         items++;
                         if (items > 20) break;
                     }
+                    if (string.IsNullOrEmpty(strcoleccion)) strcoleccion = "NO SE OBTUBIERON REGISTROS";
                     Wpf256.CustomControls.TaskDialog.Show("TRAZABILIADA PENDIENTE", strcoleccion);
+                }
+                else
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN FAILED" +
+                        Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
+                        Environment.NewLine + "UserName: " + ApiUserName +
+                        Environment.NewLine + "Password: " + ApiPassword);
+                }
+            }
+            catch (ApiException ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+        #endregion
+
+        #region  ApiCamoyte - 9-Imagenes - Cuerpo de la Solicitud (Request Body)
+        private void ApiCamoyte_Imagenes_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = (Button)sender;
+            int Oper = Convert.ToInt32(((Button)btn).Tag);
+            try
+            {
+                ApiCamoyte_Imagenes(ApiUrl, ApiUserName, ApiPassword, Oper);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+
+        private async void ApiCamoyte_Imagenes(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
+        {
+            try
+            {
+                var apiService = new Bdl256.ApiService(ApiUrl);
+                var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
+
+                if (loginResponse != null)
+                {
+                    Bdl256.ApiCamoyte.Data oDal = new Data();
+                    var requestList = oDal.GetImagenesRemitos(loginResponse.CodDrog, Oper);
+                    string endpoint = "Imagenes/ImagenesRemitos";
+                    ImagenResponse response = await apiService.PostAsync<List<ImagenRequest>, ImagenResponse>(endpoint, requestList);
+                    string strcoleccion = "";
+                    int items = 0;
+                    foreach (var data in response.Respuesta)
+                    {
+                        strcoleccion += data.Estado.ToString() + "-" +
+                            data.Receta.ToString() + " - " + data.NroComprobante.ToString()
+                            + Environment.NewLine;
+                        items++;
+                        if (items > 20) break;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("IMAGENES REMITOS", strcoleccion);
+                }
+                else
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("LOGIN FAILED" +
+                        Environment.NewLine + Environment.NewLine + "API: " + ApiUrl +
+                        Environment.NewLine + "UserName: " + ApiUserName +
+                        Environment.NewLine + "Password: " + ApiPassword);
+                }
+            }
+            catch (ApiException ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+        #endregion
+
+        #region  ApiCamoyte - 10-Notificaciones - Cuerpo de la Solicitud (Request Body)
+        private void ApiCamoyte_Notificaciones_Click(object sender, RoutedEventArgs e)
+        {
+            Button btn = (Button)sender;
+            int Oper = Convert.ToInt32(((Button)btn).Tag);
+            try
+            {
+                ApiCamoyte_Notificaciones(ApiUrl, ApiUserName, ApiPassword, Oper);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("PROCESS FAILED" +
+                    Environment.NewLine + Environment.NewLine + "API: " + ApiUrl, ex);
+            }
+        }
+
+        private async void ApiCamoyte_Notificaciones(string ApiUrl, string ApiUserName, string ApiPassword, int Oper)
+        {
+            try
+            {
+                var apiService = new Bdl256.ApiService(ApiUrl);
+                var loginResponse = await apiService.LoginAsync<Bdl256.ApiCamoyte.LoginResponse>(ApiUserName, ApiPassword);
+
+                if (loginResponse != null)
+                {
+                    Bdl256.ApiCamoyte.Data oDal = new Data();
+                    var requestList = oDal.GetNotificaciones(loginResponse.CodDrog, Oper);
+                    string endpoint = "Notificaciones/NotificacionesAutorizadas";
+                    List<NotificacionResponse> coleccion = await apiService.PostAsync<List<NotificacionRequest>, List<NotificacionResponse>>(endpoint, requestList);
+                    string strcoleccion = "";
+                    int items = 0;
+                    foreach (var data in coleccion)
+                    {
+                        strcoleccion += data.Estado.ToString() + "-" + data.Id.ToString()
+                            + Environment.NewLine;
+                        items++;
+                        if (items > 20) break;
+                    }
+                    Wpf256.CustomControls.TaskDialog.Show("NOTIFICACIONES", strcoleccion);
                 }
                 else
                 {
@@ -529,9 +660,6 @@ namespace App256
         {
             Button btn = (Button)sender;
             string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
             try
             {
                 ApiCamoyte_PadronMedicamentos(ApiUrl, ApiUserName, ApiPassword, Filtro);
@@ -588,9 +716,6 @@ namespace App256
         {
             Button btn = (Button)sender;
             string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
             try
             {
                 ApiCamoyte_PadronFarmacias(ApiUrl, ApiUserName, ApiPassword, Filtro);
@@ -645,9 +770,6 @@ namespace App256
         {
             Button btn = (Button)sender;
             string Filtro = btn.Tag.ToString();
-            string ApiUrl = System.Configuration.ConfigurationManager.AppSettings["apiUrlCamoyteTest"];
-            string ApiUserName = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestUserName"];
-            string ApiPassword = System.Configuration.ConfigurationManager.AppSettings["apiCamoyteTestPassword"];
             try
             {
                 ApiCamoyte_PadronConvenios(ApiUrl, ApiUserName, ApiPassword, Filtro);

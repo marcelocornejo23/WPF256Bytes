@@ -1300,43 +1300,47 @@ namespace Edl256
         public static bool ValidEmptyProperty(INotifyPropertyChanged obj, string PropertyName)
         {
             bool Result = false;
-            Type type = obj.GetType();
-            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
-                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
-            foreach (PropertyInfo item in properties)
+            if (obj != null)
             {
-                if (item.Name.ToLower() == PropertyName.ToLower())
+                Type type = obj.GetType();
+                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+                foreach (PropertyInfo item in properties)
                 {
-                    switch (item.PropertyType.FullName)
+                    if (item.Name.ToLower() == PropertyName.ToLower())
                     {
-                        case "System.String":
-                            string valstr = (string)item.GetValue(obj);
-                            Result = string.IsNullOrEmpty(valstr);
-                            break;
-                        case "System.Decimal":
-                            decimal valdec = (decimal)item.GetValue(obj);
-                            if (valdec == 0) Result = true;
-                            break;
-                        case "System.Int16":
-                            Int16 valint16 = (Int16)item.GetValue(obj);
-                            if (valint16 == 0) Result = true;
-                            break;
-                        case "System.Int32":
-                            Int32 valint32 = (Int32)item.GetValue(obj);
-                            if (valint32 == 0) Result = true;
-                            break;
-                        case "System.Int64":
-                            Int64 valint64 = (Int64)item.GetValue(obj);
-                            if (valint64 == 0) Result = true;
-                            break;
-                        case "System.DateTime":
-                            DateTime valDT = (DateTime)item.GetValue(obj);
-                            if (valDT == new DateTime(2001, 01, 01)) Result = true;
-                            break;
+                        switch (item.PropertyType.FullName)
+                        {
+                            case "System.String":
+                                string valstr = (string)item.GetValue(obj);
+                                Result = string.IsNullOrEmpty(valstr);
+                                break;
+                            case "System.Decimal":
+                                decimal valdec = (decimal)item.GetValue(obj);
+                                if (valdec == 0) Result = true;
+                                break;
+                            case "System.Int16":
+                                Int16 valint16 = (Int16)item.GetValue(obj);
+                                if (valint16 == 0) Result = true;
+                                break;
+                            case "System.Int32":
+                                Int32 valint32 = (Int32)item.GetValue(obj);
+                                if (valint32 == 0) Result = true;
+                                break;
+                            case "System.Int64":
+                                Int64 valint64 = (Int64)item.GetValue(obj);
+                                if (valint64 == 0) Result = true;
+                                break;
+                            case "System.DateTime":
+                                DateTime valDT = (DateTime)item.GetValue(obj);
+                                if (valDT == new DateTime(2001, 01, 01)) Result = true;
+                                break;
+                        }
+                        break;
                     }
-                    break;
                 }
             }
+            else Result = true;
             return Result;
         }
         #endregion
