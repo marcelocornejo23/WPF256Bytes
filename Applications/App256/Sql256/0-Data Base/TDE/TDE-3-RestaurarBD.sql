@@ -8,7 +8,7 @@
 --TO FILE = 'C:\SQL\Certificate\CertificadoTDE.cer'
 --WITH PRIVATE KEY (
 --    FILE = 'C:\SQL\Certificate\CertificadoTDE.key',
---    ENCRYPTION BY PASSWORD = 'BraveNewWorld'
+--    ENCRYPTION BY PASSWORD = 'Brave!New*World*2025'
 
 --Copia esos dos archivos al nuevo servidor, por ejemplo en C:\Certs\.
 
@@ -35,11 +35,13 @@ GO
 -- ==========================================================================================
 -- PASO 3: Restaura el certificado con su clave privada
 -- ==========================================================================================
-CREATE CERTIFICATE CertificadoTDE
-FROM FILE = 'C:\SQL\Certs\Certificado256BytesTDE.cer'
+Use master;
+GO
+BACKUP CERTIFICATE Certificado256BytesTDE
+TO FILE = 'C:\SQL\Certs\Certificado256BytesTDE.cer'
 WITH PRIVATE KEY (
     FILE = 'C:\SQL\Certs\Certificado256BytesTDE.key',
-    DECRYPTION BY PASSWORD = 'BraveNewWorld'
+    ENCRYPTION BY PASSWORD = 'Brave!New*World*2025'
 );
 GO
 --Esto importa el certificado original, que SQL Server necesita para descifrar 

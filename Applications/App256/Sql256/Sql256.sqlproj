@@ -72,6 +72,7 @@
     <Folder Include="Python" />
     <Folder Include="2-Tables\doc" />
     <Folder Include="8-Stored Procedures\doc" />
+    <Folder Include="0-Data Base\TDE" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256ZZZ.dbSize.sql" />
@@ -124,6 +125,11 @@
     <None Include="2-Tables\doc\doc.tbDocLinks.sql" />
     <None Include="8-Stored Procedures\doc\doc.spDocLinks.sql" />
     <None Include="8-Stored Procedures\dbo.spHelper.sql" />
+    <None Include="0-Data Base\TDE-1-Habilitar Servidor.sql" />
+    <None Include="0-Data Base\TDE-2-Hablidar Cifrado BD.sql" />
+    <None Include="0-Data Base\TDE-3-Ejecutar Cifrado BD.sql" />
+    <None Include="0-Data Base\TDE-4-Restaurar en otro Servidor.sql" />
+    <None Include="0-Data Base\TDE-5-Restaurar.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />
@@ -187,9 +193,15 @@
     <None Include="2-Tables\dbo.tbAccessFilters.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="0-Data Base\TDE-4-CifrarAutomaticamente.sql" />
-    <Build Include="0-Data Base\TDE-2-Deshabilitar.sql" />
-    <Build Include="0-Data Base\TDE-1-Habilitar.sql" />
-    <Build Include="0-Data Base\TDE-3-RestaurarBD.sql" />
+    <None Include="0-Data Base\TDE\TDE-1-Habilitar.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-Data Base\TDE\TDE-2-Deshabilitar.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-Data Base\TDE\TDE-3-RestaurarBD.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-Data Base\TDE\TDE-4-CifrarAutomaticamente.sql" />
   </ItemGroup>
 </Project>

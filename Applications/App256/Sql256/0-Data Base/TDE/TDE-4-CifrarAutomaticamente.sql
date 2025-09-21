@@ -78,3 +78,30 @@ LEFT JOIN sys.dm_database_encryption_keys dek
     ON db.database_id = dek.database_id
 WHERE db.name = @DatabaseName;
 GO
+
+
+?? Requisitos previos
+
+Antes de ejecutar este script, asegúrate de:
+
+Haber creado el certificado TDE en la base de datos master:
+
+USE master;
+GO
+CREATE CERTIFICATE CertificadoTDE
+WITH SUBJECT = 'Certificado para TDE';
+GO
+
+
+--REQUISITOS PREVIOS
+--Tener creada la carpeta especificada en @LogBackupPath (ej. C:\Backups\).
+--¿Quieres que también cree el certificado automáticamente si no existe?
+
+--A continuación tienes un script totalmente automatizado, que Automáticamente:
+--Verifica si el certificado CertificadoTDE existe en master
+--Lo crea si no existe
+--Verifica y ajusta el modelo de recuperación a FULL si es necesario
+--Hace backup del log para limpiar cambios pendientes
+--Crea la Database Encryption Key (si no existe)
+--Activa TDE
+--Muestra el estado final del cifrado

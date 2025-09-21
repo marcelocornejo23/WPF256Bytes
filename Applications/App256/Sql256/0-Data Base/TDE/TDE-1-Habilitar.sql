@@ -111,6 +111,6 @@ BACKUP CERTIFICATE Certificado256BytesTDE
 TO FILE = 'C:\SQL\Certs\Certificado256BytesTDE.cer'
 WITH PRIVATE KEY (
     FILE = 'C:\SQL\Certs\Certificado256BytesTDE.key',
-    ENCRYPTION BY PASSWORD = 'BraveNewWorld'
+    ENCRYPTION BY PASSWORD = 'Brave!New*World*2025'
 );
 GO
