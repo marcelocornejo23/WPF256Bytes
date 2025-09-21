@@ -354,6 +354,11 @@
     <None Include="2-Tables\pur\pur.tbInvoicesOrders.sql" />
     <None Include="8-Stored Procedures\pur\pur.spInvoicesReceivings.sql" />
     <None Include="8-Stored Procedures\pur\pur.spInvoicesOrders.sql" />
+    <None Include="0-Data Base\ServerAudits.sql" />
+    <None Include="0-Data Base\TDE-1-Habilitar Servidor.sql" />
+    <None Include="0-Data Base\TDE-2-Habilitar Cifrado BD.sql" />
+    <None Include="0-Data Base\TDE-3-Ejecutar Cifrado BD.sql" />
+    <None Include="0-Data Base\VersionServidorSQL.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

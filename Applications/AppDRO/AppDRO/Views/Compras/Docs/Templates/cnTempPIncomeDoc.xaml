@@ -56,7 +56,8 @@
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="2" x:Name="IngStd" 
             Key="Pend:" lblWidth="0"
-            cntMargin="320,0,0,0"
+            cntMargin="320,0,0,0" 
+            ToolTip="TILDE AQUI PARA DEJAR LA RECEPCION PENDIENTE PARA OTRO INGRESO"
             valBinding="True" cntTipNote="PENDIENTE"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <ui:ccBtnToolBar x:Name="btnSearch"

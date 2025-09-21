@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrlDRO.Compras;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -28,7 +29,15 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            OnLoaded();
+            ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                EdlDRO.Compras.cmDocReceiving objDocIC = (EdlDRO.Compras.cmDocReceiving)ucp.DataContext;
+                objDat = objDocIC.Income;
+                _oEntContext = objDat;
+                SetDataGrid();
+                SetCtrEnabled(false, false);
+            }
         }
         #endregion
 
@@ -69,6 +78,7 @@ namespace AppDRO
                         //if (AgentID != 0) Condition += " and AgentID=" + AgentID.ToString();
                         oBiz = new BrlDRO.Compras.brDocsIncomes();
                         Search(Condition);
+                        IngStd.IsEnabled = true;
                     }
                 }
             }
@@ -87,6 +97,7 @@ namespace AppDRO
 
                 objDat = (EdlDRO.Compras.cmIncome)_oEntCollection[ItemIndex];
                 UpdData();
+                _oEntContext = objDat;
             }
         }
         #endregion
