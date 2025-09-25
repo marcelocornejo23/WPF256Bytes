@@ -81,6 +81,7 @@
     <Folder Include="8-Stored Procedures\Web" />
     <Folder Include="7-Functions\IMG" />
     <Folder Include="6-Views\IGM" />
+    <Folder Include="9-Data\IGM" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-01-db.sql" />
@@ -126,6 +127,8 @@
     <None Include="2-Tables\82-socPedidos.sql" />
     <None Include="8-Stored Procedures\82-soc.spPedidosOrdenes.sql" />
     <None Include="9-Data\Osde\soc.tbRespuesta02FPedidos.sql" />
+    <None Include="9-Data\IGM\Autorizaciones Repetidas.sql" />
+    <None Include="9-Data\Osde\soc.Control OP-02F.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-Deploy\00-Wpf256\256ROS-02-df.sql" />

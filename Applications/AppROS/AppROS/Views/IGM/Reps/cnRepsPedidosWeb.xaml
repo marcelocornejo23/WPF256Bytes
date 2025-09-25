@@ -23,7 +23,7 @@
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             cntMargin="57,0,0,0"
-            Style="{DynamicResource wpfDateNowStyle}"/>
+            Style="{DynamicResource wpfDateStyle}"/>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DateEnd" 
             Key="Hasta:" valBinding="True"
             cntMargin="230,0,0,0"
@@ -34,14 +34,14 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <ros:ccCboClientes Grid.Row="2" x:Name="CodigoCliente" 
             Key="Farmacia:" valBinding="true" 
-            cntMargin="-5,5,0,0" valWidth="250"
+            Margin="-5,5,0,0" valWidth="250" 
             cntTipNote="Las Búsquedas Pueden Realizarse Ingresando el Código Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"               
             cboIsPreLoaded="False"
             cboIsNumericSearch="True"
             cboMinLengthToSearch="3" 
-            Key1="Codigo:" val1Path="ValStr0" lbl1Width="53" val1Width="40"
-            Key2="Localidad:" val2Path="ValStr3" lbl2Width="55" val2Width="163"
-            Key3="P:" val3Path="ValStr2" lbl3Width="15" val3Width="25" val3HorizontalAlignment="Center"
+            Key1="Codigo:" val1Path="ValStr0" lbl1Width="100" val1Width="40"
+            Key2="Localidad:" val2Path="ValStr3" lbl2Width="55" val2Width="120"
+            Key3="Pcia:" val3Path="ValStr2" lbl3Width="0" val3Width="25" val3HorizontalAlignment="Center"
             col0Header="codigo" col1Header="nombre" col2Header="pcia" col3Header="localidad"
             col0Width="45" col1Width="200" col2Width="35" col3Width="200"
             value1Path="descripcion" value2Path="prv" value3Path="localidad"

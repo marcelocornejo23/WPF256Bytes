@@ -32,7 +32,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <InstallUrl>\\rosfar\NETLOGON\Aplicaciones\AppROS\</InstallUrl>
-    <ApplicationRevision>33</ApplicationRevision>
+    <ApplicationRevision>36</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -603,6 +603,8 @@
     </None>
     <None Include="Docs\AppROS_IGM_Reportes de Pedidos.docx" />
     <None Include="Docs\AppROS_IGM_Reportes de Pedidos.pdf" />
+    <None Include="Docs\Osde\Estructura XMLWebService Farmacias.xls" />
+    <None Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\EjemplosDroguerias.zip" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -909,6 +911,51 @@
     <Resource Include="Resources\RosfarReportVHeader.png" />
   </ItemGroup>
   <ItemGroup />
+  <ItemGroup>
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\02A - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\02A - vuelta.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\02D - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\02F - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\02F - vuelta.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\03R - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\03R - vuelta.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\03S - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\03S - vuelta.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04A AA - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04A AA - vuelta.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04A AF - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04A AF - vuelta.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04B - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04B - vuelta.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04D - ida.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLEjemplos\04D - vuelta.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-IDA-1-Item-Codigo Seguridad 000.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-IDA-1-Item-Sin Codigo Seguridad.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-IDA-1-Item-Sin Matricula.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-IDA-6-Items.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-VUELTA-1-Item-Codigo Seguridad 000.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-VUELTA-1-Item-Sin Codigo Seguridad.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-VUELTA-1-Item-Sin Matricula.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\02F-VUELTA-6-Items.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\03R-IDA.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\03R-VUELTA.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\03S-IDA.xml" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240226\03S-VUELTA.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240227\02F-512367504-PRESCRIPCION NO ENCONTRADA.XML" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240227\02F-512367504.XML" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240227\02F-540575002.XML" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240227\02F-542871727.XML" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240227\02F-549336193.XML" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240227\02F-IDA-SIN RECETA ELECTRONICA.XML" />
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240227\02F-VUELTA-SIN RECETA ELECTRONICA.XML" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Docs\Osde\RecetasElectronicas\XMLPruebas\20240228\02F-VUELTA-551552795.xml" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Microsoft.Web.WebView2.1.0.3351.48\build\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.3351.48\build\Microsoft.Web.WebView2.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
