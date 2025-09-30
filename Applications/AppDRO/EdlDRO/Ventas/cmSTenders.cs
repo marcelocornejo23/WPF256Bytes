@@ -257,6 +257,7 @@ namespace EdlDRO.Ventas
         private bool _fixprice;
         private int _qtyord;
         private int _qtyten;
+        private int _qtypur;
         private string _itemalt = "";
         private bool _itemsup;
         private bool _itemcos;
@@ -325,6 +326,18 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("TotTen");
             }
         }
+
+        public int QtyPur
+        {
+            get { return _qtypur; }
+            set
+            {
+                _qtypur = value;
+                RaisePropertyChanged("QtyPur");
+                RaisePropertyChanged("Flag");
+                RaisePropertyChanged("TotPur");
+            }
+        }
         public decimal PerUti
         {
             get { return _peruti; }
@@ -348,6 +361,14 @@ namespace EdlDRO.Ventas
             get
             {
                 decimal RetVal = Math.Round(PriceUnix * QtyTen, DecPrice);
+                return RetVal;
+            }
+        }
+        public decimal TotPur
+        {
+            get
+            {
+                decimal RetVal = Math.Round(PriceUnix * QtyPur, DecPrice);
                 return RetVal;
             }
         }
@@ -600,7 +621,7 @@ namespace EdlDRO.Ventas
                         DosageUnit=item.DosageUnit,
                         MUnitID=item.MUnitID,   
                         MUnitName=item.MUnitName,   
-                        QtyOrd=item.QtyOrd
+                        QtyTen=item.QtyTen
                     });
                 }
             }

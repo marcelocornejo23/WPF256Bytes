@@ -213,7 +213,7 @@ namespace AppDRO
                             MUnitName = y.First().MUnitName,
                             DosageID = y.First().DosageID,
                             DosageName = y.First().DosageName,
-                            QtyOrd = y.First().QtyOrd
+                            QtyOrd = y.First() .QtyOrd
                         }).ToList().OrderBy(x => x.Item));
                 }
                 catch (Exception exCmd)

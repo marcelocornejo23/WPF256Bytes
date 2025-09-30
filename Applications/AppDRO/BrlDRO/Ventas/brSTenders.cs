@@ -133,6 +133,7 @@ namespace BrlDRO.Ventas
                     oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyTen = Bdl256.fnHelper.ConvertToInt32(dr["QtyTen"]);
+                    oEntity.QtyPur = Bdl256.fnHelper.ConvertToInt32(dr["QtyPur"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.PriceUnit = Bdl256.fnHelper.ConvertToBool(dr["PriceUnit"]);
 

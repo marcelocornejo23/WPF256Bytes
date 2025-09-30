@@ -88,7 +88,7 @@ Begin
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
 			a.DecPrice,a.PriceUnit,a.FixPrice,
 			a.UnitPCost,a.PerUti,
-			a.QtyOrd,a.QtyTen,a.Note
+			a.QtyOrd,a.QtyTen,a.QtyPur,a.Note
 			From [sal].[TendersDetail] a
 			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

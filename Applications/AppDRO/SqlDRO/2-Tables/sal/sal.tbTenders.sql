@@ -153,13 +153,13 @@ CREATE TABLE [sal].[TendersDetail](
 	[UnitPCost] [money] NOT NULL,
 	[QtyOrd] [int] NOT NULL,
 	[QtyTen] [int] NOT NULL,
-	[Quantity] As (case when PriceUnit=0 then QtyTen else QtyTen*Units end) PERSISTED,
+	[QtyPur] [int] NOT NULL Default(0),
 	[Note] [gen].[Note],
 	[ProdCliID] [pro].[ProductID] NOT NULL,
 	[ProdCliName] [varchar](30) NOT NULL default(''),
  CONSTRAINT [PK_sal.TendersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [DrugID] ASC, [Power] ASC,
-		[MUnitID] ASC, [DosageID] ASC, [ProductID] ASC, [ItemAlt] ASC)
+		[MUnitID] ASC, [DosageID] ASC, [ProductID] ASC, [Item]  ASC, [ItemAlt] ASC, [ProdCliID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
@@ -282,3 +282,22 @@ CREATE NONCLUSTERED INDEX IX_salTendersDatCos_ID_PERIOD_COLUMNS
    ON his.salTendersDatCos (ValidFrom, ValidTo, DocID, Item, ItemAlt, ProductID);   
 GO
 
+Create Or Alter Trigger [sal].[fdTenders] On [sal].[Tenders] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [sal].[TendersDetail] Where DocID In 
+			(Select docid From Deleted)
+		Delete From [sal].[TendersDatAdc] Where DocID In 
+			(Select docid From Deleted)
+		Delete From [sal].[TendersDatCos] Where DocID In 
+			(Select docid From Deleted)
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
