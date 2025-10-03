@@ -225,7 +225,7 @@ Begin
 				From [256DRO].[sal].[InvDesProds] y,
 				(Select ProductID=x.ProductID,ProdDesc=x.ProdDesc,UnitDesc=x.UnitDesc,
 					LaboratoryID=x.LaboratoryID,LaboratoryName=x.LaboratoryName,DrugID=x.DrugID,
-					DrugName='',Note=x.Note+case when isnull(w.Gtin,'')='' then '' else 'S' end
+					DrugName='',Note=x.Note+case when w.SNTInf=0 then '' else 'S' end
 					From  OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,ProdDesc varchar(100),UnitDesc varchar(100),LaboratoryID int,
 					LaboratoryName varchar(50),DrugID int,DrugName varchar(50),
@@ -315,7 +315,8 @@ Begin
 	End Catch
 End
 Return @Flag
-gO
+GO
+
 
 
 
