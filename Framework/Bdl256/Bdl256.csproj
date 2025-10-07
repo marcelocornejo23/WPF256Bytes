@@ -61,7 +61,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ApiCamoyte.cs" />
     <Compile Include="ApiService.cs" />
     <Compile Include="bdHelper.cs" />
     <Compile Include="daServices.cs" />
