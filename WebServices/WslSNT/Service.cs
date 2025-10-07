@@ -49,6 +49,14 @@ namespace WslSNT
             IWebServicePortTypeChannel proxy = ChannelFactory<IWebServicePortTypeChannel>.CreateChannel(customBinding, endpointAddress);
             ServicePointManager.ServerCertificateValidationCallback += new System.Net.Security.RemoteCertificateValidationCallback(customXertificateValidation);
             ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Ssl3;
+
+            // CORRECCION PARA WINDOWS 11 ////////////////////
+            System.Net.ServicePointManager.SecurityProtocol =
+                System.Net.SecurityProtocolType.Tls12 |
+                System.Net.SecurityProtocolType.Tls11 |
+                System.Net.SecurityProtocolType.Tls;
+            /////////////////////////////////////////////////
+
             ChannelFactory _bankChannel = new ChannelFactory<IWebServicePortTypeChannel>(customBinding, this.WsUrl);
             ChannelFactory<IWebServicePortTypeChannel> channelFactory = null;
             IWebServicePortTypeChannel client = null;

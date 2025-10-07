@@ -38,8 +38,10 @@ namespace BrlDRO.Ventas
                     oEntity.PurchaseOrder = dr["PurchaseOrder"].ToString().Trim();
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     oEntity.FixPrice = Bdl256.fnHelper.ConvertToInt32(dr["FixPrice"]);
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);

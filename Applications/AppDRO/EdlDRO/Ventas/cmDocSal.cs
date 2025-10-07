@@ -26,7 +26,9 @@ namespace EdlDRO.Ventas
         private string _cityname;
         private int _custsttid;
         private int _paytypeid;
+        private string _paytypename;
         private int _paymethid;
+        private string _paymethname;
         private int _daysval;
         private int _daysdue;
         private int _templateid;
@@ -136,10 +138,20 @@ namespace EdlDRO.Ventas
             get { return _paytypeid; }
             set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
         }
+        public string PayTypeName
+        {
+            get { return _paytypename; }
+            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
         public int PayMethID
         {
             get { return _paymethid; }
             set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+        }
+        public string PayMethName
+        {
+            get { return _paymethname; }
+            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
         }
         public int DaysDue
         {

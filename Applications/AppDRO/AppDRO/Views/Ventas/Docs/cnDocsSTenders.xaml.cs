@@ -122,7 +122,9 @@ namespace AppDRO
                 objDoc.InvTypeID = FacTipoID.oEntity.InvTypeID;
                 objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
                 objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                objDoc.PayTypeName = FacTipoID.oEntity.PayTypeName;
                 objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
+                objDoc.PayMethName = FacTipoID.oEntity.PayMethName;
                 objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
                 objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
                 objDoc.SPersonID = FacTipoID.oEntity.SPersonID;

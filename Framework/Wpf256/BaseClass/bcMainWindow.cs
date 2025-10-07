@@ -406,7 +406,7 @@ namespace Wpf256
                     string TargePath = "";
                     if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
                         || Environment.UserDomainName.ToUpper() == "WS01" || Environment.UserDomainName.ToUpper() == "WS02"
-                        || Environment.UserDomainName.ToUpper() == "PCMARSHALL" ||
+                        || Environment.UserDomainName.ToUpper() == "DESKTOP-TBG0O6R" ||
                             String.IsNullOrEmpty(System.Configuration.ConfigurationManager.AppSettings["AppPathUpdate"]))
                         TargePath = System.AppDomain.CurrentDomain.BaseDirectory + @"\" + ExeName + ".exe";
                     else

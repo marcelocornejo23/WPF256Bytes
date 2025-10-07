@@ -188,7 +188,7 @@ namespace Wpf256
                 if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
                 || Environment.UserDomainName.ToUpper() == "WS01"
                 || Environment.UserDomainName.ToUpper() == "WS02"
-                || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
+                || Environment.UserDomainName.ToUpper() == "DESKTOP-TBG0O6R")
                 {
                     DebugTesting = true;
                     AppTesting = true;
