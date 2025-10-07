@@ -285,16 +285,20 @@ namespace AppDRO
                     {
                         _AddRetVal = oBrl.AddData(_oEntContext, bcApplication._UserLog);
                         AfterAddItem();
-                        Type type = _oEntContext.GetType();
-                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
-                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
-                        _oEntCollection.Add(obj);
                         if (_IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
                                 ItemPrint(oPar.PrintPreview, "SI");
                         }
+                        if (oPar != null && _IsCnDocs && oPar.EmailAfterInsert)
+                        {
+                            SendEmail(false);
+                        }
+                        Type type = _oEntContext.GetType();
+                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
+                        _oEntCollection.Add(obj);
                     }
                     else
                     {

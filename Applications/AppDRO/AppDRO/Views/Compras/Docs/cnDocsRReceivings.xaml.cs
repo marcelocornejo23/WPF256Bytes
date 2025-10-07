@@ -504,17 +504,17 @@ namespace AppDRO
                         {
                             AfterAddItem();
                         }
-                        Type type = _oEntContext.GetType();
-                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
-                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
-                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                        _oEntCollection.Add(obj);
                         if (oPar != null && _IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
                                 ItemPrint(oPar.PrintPreview, "SI");
                         }
+                        Type type = _oEntContext.GetType();
+                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
+                        // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                        _oEntCollection.Add(obj);
                     }
                     else
                     {
