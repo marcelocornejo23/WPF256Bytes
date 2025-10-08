@@ -171,7 +171,8 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(800),@Sql varchar(3000)
 		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vSuppliers]'
-		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
+		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,
+			cuit,ivaid,ivaname,
 			gciainsc,gciainscid,gciacomm,gciaivae,
 			gciaexcini,gciaexcend,gciaexcper,gciaivam,gciaautoretencion,
 			ingbtypeid,ingbinsc,bankid,bankaccount,cbu,email,phone,fax,contact,

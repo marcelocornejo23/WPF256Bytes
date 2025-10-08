@@ -561,6 +561,7 @@ namespace BrlERP
                         oEntity.SuppTypeID = Bdl256.fnHelper.ConvertToInt32(dr["SuppTypeID"]);
                         oEntity.TaxName = dr["TaxName"].ToString().Trim();
                         oEntity.IvaID = Bdl256.fnHelper.ConvertToInt32(dr["IvaID"]);
+                        oEntity.IvaName = dr["IvaName"].ToString().Trim();
                         oEntity.Cuit = dr["Cuit"].ToString().Trim();
                         oEntity.GciaInscID = Bdl256.fnHelper.ConvertToInt32(dr["GciaInscID"]);
                         oEntity.GciaInsc = dr["GciaInsc"].ToString().Trim();

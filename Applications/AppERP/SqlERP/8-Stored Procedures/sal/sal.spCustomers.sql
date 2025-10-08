@@ -193,13 +193,13 @@ Begin
 		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Source='[sal].[vCustomers]'
 		Set @Columns='CustomerID,name,active,enabled,admdoc,CustTypeID,
-			taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
+			taxname,cuit,ivaid,ivaname,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
 			accdeuid,accacrid,addressstreet,addressnumber,addressfloor,addressnote,
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
 			ownchecks,fce,noteinv,custpayid,custpayname,
 			vacations,vacationsdateini,vacationsdateend,
-			limcredctr,limcredinv,limcredval,limcredday,gendaystol,ivaname,
+			limcredctr,limcredinv,limcredval,limcredday,gendaystol,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
 			spersonid,persale,perpaid,datadic' 
