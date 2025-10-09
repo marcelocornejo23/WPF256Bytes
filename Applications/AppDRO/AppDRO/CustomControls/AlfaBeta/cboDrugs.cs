@@ -169,4 +169,58 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class ccCboProductDrug : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboProductDrug));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.Compras.cmRegDrugsCost objReg = (EdlDRO.Compras.cmRegDrugsCost)ucParent._oEntContext;
+            BrlDRO.AlfaBeta.brProductDrugs oBrl = new BrlDRO.AlfaBeta.brProductDrugs();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    List<EdlDRO.AlfaBeta.cmProductDrug> oEntities = oBrl.GetList(objReg.DrugID, Wpf256.bcApplication._UserLog);
+                    var SortedList = oEntities.OrderBy(x => x.PowerName).ThenBy(x => x.DosageName).ToList();
+                    foreach (EdlDRO.AlfaBeta.cmProductDrug oEntity in SortedList)
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.PDrugID,
+                            Name = oEntity.PowerName.ToString(),
+                            ValStr0 = oEntity.PowerName,
+                            ValInt1 = oEntity.DosageID,
+                            ValStr1 = oEntity.DosageName,
+                            ValStr2 = oEntity.AMethName,
+                            ValInt3 = oEntity.MUnitID,
+                            ValStr3 = oEntity.MUnitName,
+                            ValStr4 = oEntity.Power,
+                            ValStr5 = oEntity.DosageComp,
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
 }

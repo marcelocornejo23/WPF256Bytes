@@ -33,7 +33,8 @@
             cntCanUserDropRow="true" cntCanUserDuplicateRow="true"          
             UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LOS USERCONTROLS"
             RowStyle="{DynamicResource DataGridRowEditAlternatingStyle}"
-            Style="{DynamicResource DataGridEditErrorStyle}">
+            Style="{DynamicResource DataGridEditErrorStyle}"
+            DataGridCellValue="dtgParent_DataGridCellValue">
             <DataGrid.GroupStyle>
                 <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
                     <GroupStyle.Panel>

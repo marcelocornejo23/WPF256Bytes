@@ -581,6 +581,9 @@
     <Compile Include="Views\Clipper\cnRegsRecClipper.xaml.cs">
       <DependentUpon>cnRegsRecClipper.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Regs\cnRegsPDrugsCost.xaml.cs">
+      <DependentUpon>cnRegsPDrugsCost.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Estadisticas\cnRepsSttSProdsInv.xaml.cs">
       <DependentUpon>cnRepsSttSProdsInv.xaml</DependentUpon>
     </Compile>
@@ -1417,6 +1420,10 @@
     <Page Include="Views\Clipper\cnRegsRecClipper.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Regs\cnRegsPDrugsCost.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Estadisticas\cnRepsSttSProdsInv.xaml">
       <Generator>MSBuild:Compile</Generator>

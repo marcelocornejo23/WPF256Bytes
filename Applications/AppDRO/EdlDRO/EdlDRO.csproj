@@ -71,6 +71,7 @@
     <Compile Include="Compras\cmRegPDevolution.cs" />
     <Compile Include="Compras\cmPDocInvoices.cs" />
     <Compile Include="Compras\cmPReceivingRev.cs" />
+    <Compile Include="Compras\cnRegPDrugCost.cs" />
     <Compile Include="Compras\cnRegPReceiving.cs" />
     <Compile Include="Deudores\cmAccountsManagers.cs" />
     <Compile Include="Deudores\cdCustomers.cs" />
