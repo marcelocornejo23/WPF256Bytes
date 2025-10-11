@@ -37,6 +37,7 @@ namespace AppDRO
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Compras.cmRegDrugsCost)_oEntContext;
+            dtgPliego.ItemsSource = objReg.Pliego;
             dtgParent.ItemsSource = objReg.Products;
             dtgParent.NotReSize = true;
         }
@@ -58,22 +59,10 @@ namespace AppDRO
         {
             try
             {
-
                 DrugID.IsEnabled = true;
-
-                CostDesc.IsEnabled = true;
+                LaboratoryID.IsEnabled = true;
                 Active.IsEnabled = true;
                 Enabled.IsEnabled = true;
-                UCostCli.IsEnabled = true;
-                ClipStock.IsEnabled = true;
-                RelErpCli.IsEnabled = true;
-                UpdUPrice.IsEnabled = true;
-                UpdLPrice.IsEnabled = true;
-                UpdBaseCost.IsEnabled = true;
-                UpdReplCost.IsEnabled = true;
-                UpdReplCosN.IsEnabled = true;
-                InPriceList.IsEnabled = true;
-                ProductID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
@@ -110,20 +99,10 @@ namespace AppDRO
                             Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                             ucr.btnEnabled(true, true);
                         }
-                        ProductID.IsEnabled = false;
+                        LaboratoryID.IsEnabled = false;
                         DrugID.IsEnabled = false;
-                        CostDesc.IsEnabled = false;
                         Active.IsEnabled = false;
                         Enabled.IsEnabled = false;
-                        UCostCli.IsEnabled = false;
-                        ClipStock.IsEnabled = false;
-                        RelErpCli.IsEnabled = false;
-                        UpdUPrice.IsEnabled = false;
-                        UpdLPrice.IsEnabled = false;
-                        UpdBaseCost.IsEnabled = false;
-                        UpdReplCost.IsEnabled = false;
-                        UpdReplCosN.IsEnabled = false;
-                        InPriceList.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;
@@ -260,5 +239,20 @@ namespace AppDRO
         public override void Debug()
         {
         }
+
+        #region dtgPliego_DataGridColumnEdit
+        private void dtgPliego_DataGridColumnEdit(object sender, RoutedEventArgs e)
+        {
+            if (dtgPliego.SelectedIndex > -1)
+            {
+                DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgPliego, dtgPliego.SelectedIndex);
+                DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgPliego, row, 1);
+                if (cell != null)
+                {
+                    cell.IsTabStop = dtgPliego.cboAlternativeSearch ? false : true;
+                }
+            }
+        }
+        #endregion
     }
 }

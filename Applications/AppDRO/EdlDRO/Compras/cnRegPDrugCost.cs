@@ -617,14 +617,81 @@ namespace EdlDRO.Compras
     }
     #endregion
 
+    #region dgDrugsCostPliego
+    public class dgDrugsCostPliego : Edl256.dgRow
+    {
+        #region Fields
+        private int _drugid;
+        private string _drugname;
+        private string _power;
+        private string _powername;
+        private int _dosageid;
+        private string _dosagename;
+        private string _dosagecomp;
+        private int _munitid;
+        private string _munitname;
+        #endregion
+
+        #region Properties
+        public int DrugID
+        {
+            get { return _drugid; }
+            set { _drugid = value; RaisePropertyChanged("DrugID"); }
+        }
+        public string DrugName
+        {
+            get { return _drugname; }
+            set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        public string Power
+        {
+            get { return _power; }
+            set { _power = value; RaisePropertyChanged("Power"); }
+        }
+        public string PowerName
+        {
+            get { return _powername; }
+            set { _powername = value; RaisePropertyChanged("PowerName"); }
+        }
+        public int DosageID
+        {
+            get { return _dosageid; }
+            set { _dosageid = value; RaisePropertyChanged("DosageID"); }
+        }
+        public string DosageName
+        {
+            get { return _dosagename; }
+            set { _dosagename = value; RaisePropertyChanged("DosageName"); }
+        }
+        public string DosageComp
+        {
+            get { return _dosagecomp; }
+            set { _dosagecomp = value; RaisePropertyChanged("DosageComp"); }
+        }
+        public int MUnitID
+        {
+            get { return _munitid; }
+            set { _munitid = value; RaisePropertyChanged("MUnitID"); }
+        }
+        public string MUnitName
+        {
+            get { return _munitname; }
+            set { _munitname = value; RaisePropertyChanged("MUnitName"); }
+        }
+        #endregion
+    }
+    #endregion
+
     #region cmRegDrugsCost
     public class cmRegDrugsCost : rgPricesCost
     {
         public cmRegDrugsCost()
         {
             Products.CollectionChanged += Products_CollectionChanged;
+            Pliego.Add(new dgDrugsCostPliego());
         }
 
+        public Edl256.FullObservableCollection<dgDrugsCostPliego> Pliego = new Edl256.FullObservableCollection<dgDrugsCostPliego>();
         public Edl256.FullObservableCollection<dgDrugsCostProduct> Products = new Edl256.FullObservableCollection<dgDrugsCostProduct>();
 
         #region Products_CollectionChanged
@@ -644,6 +711,8 @@ namespace EdlDRO.Compras
         #region ResetList
         public override void ResetList()
         {
+            if (Pliego != null) Pliego.Clear();
+            Pliego.Add(new dgDrugsCostPliego());
             if (Products != null) Products.Clear();
         }
         #endregion

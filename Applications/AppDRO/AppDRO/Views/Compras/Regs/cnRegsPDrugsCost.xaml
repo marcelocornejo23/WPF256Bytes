@@ -17,8 +17,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
+
+        <Grid Grid.Row="0" Margin="5,5,5,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -29,18 +31,27 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <dro:ccCboDrugs Grid.Column="1" x:Name="DrugID" 
-                valBinding="true" cntMargin="0,5,0,0"
-                valWidth="200" lblWidth="40" 
-                Style="{DynamicResource alfDrugStyle}"/>
-
+            <dro:ccCboDrugs Grid.Column="0" x:Name="DrugID" 
+                valBinding="true" cntMargin="0,0,0,0"
+                valWidth="200" lblWidth="60" 
+                Style="{DynamicResource alfDrugStyle}"/>            
+            <dro:ccCboLaboratories Grid.Column="1" x:Name="LaboratoryID" 
+                valBinding="true" cntMargin="0,0,0,0"
+                valWidth="200" lblWidth="75" 
+                Style="{DynamicResource alfLaboratoryStyle}"/>
+            <erp:ccCboInclude Grid.Column="2" x:Name="Active" 
+                Key="Activo:" valBinding="true" 
+                valWidth="50" lblWidth="65"
+                cntMargin="0,0,5,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>            
             <cc:ccButton  Grid.Column="6" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="5,-3,0,0"
+                Width="70" Margin="0,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
-        <Grid Grid.Row="1">
+
+        <Grid Grid.Row="1" Margin="5,0,5,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -50,6 +61,27 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <dro:ccCboProductGroups Grid.Column="0" x:Name="GroupID" 
+                Key="Grupo Prod:" valBinding="true" 
+                valWidth="200" lblWidth="60"
+                cntMargin="0,0,0,0" 
+                Style="{DynamicResource genEntityGroupsStyle}"/>
+            <dro:ccCboProdSaleTypes Grid.Column="1" x:Name="HTypeID" 
+                Key="Tipo de Venta:" valBinding="true" 
+                valWidth="200" lblWidth="75" 
+                cntMargin="0,0,0,0"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <erp:ccCboInclude Grid.Column="2" x:Name="Enabled" 
+                Key="Habilitado:" valBinding="true" 
+                valWidth="50" lblWidth="65"
+                cntMargin="0,0,0,0" 
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="5,0,5,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -58,77 +90,58 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <erp:ccCboInclude Grid.Column="0" x:Name="CostDesc" 
-                Key="Costos Desactualizados:" valBinding="true" 
-                valWidth="50" lblWidth="115"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="1" x:Name="ClipStock" 
-                Key="Stock:" valBinding="true" 
-                valWidth="50" lblWidth="40"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="2" x:Name="Active" 
-                Key="Activos/Habilitados:" valBinding="true" 
-                valWidth="50" lblWidth="115"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="3" x:Name="Enabled" 
-                Key="Habilitados:" valBinding="true" 
-                valWidth="50" lblWidth="0"
-                cntMargin="0,0,5,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="4" x:Name="UCostCli" 
-                Key="Clipper Act/Relacionados:" valBinding="true" 
-                valWidth="50" lblWidth="125"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="5" x:Name="RelErpCli" 
-                Key="Clipper Relacionados:" valBinding="true" 
-                valWidth="50" lblWidth="0"
-                cntMargin="0,0,5,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="6" x:Name="UpdUPrice" 
-                Key="P.Base/P.Lista/C.Base:" valBinding="true" 
-                valWidth="50" lblWidth="105"
-                cntMargin="0,0,5,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="7" x:Name="UpdLPrice" 
-                Key="AlfaBeta P.Lista:" valBinding="true" 
-                valWidth="50" lblWidth="0"
-                cntMargin="0,0,0,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="8" x:Name="UpdBaseCost" 
-                Key="Act.Costo.Base:" valBinding="true" 
-                valWidth="50" lblWidth="0"
-                cntMargin="5,0,5,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="9" x:Name="UpdReplCost" 
-                Key="Controlados:" valBinding="true" 
-                valWidth="50" lblWidth="60"
-                cntMargin="0,0,5,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="10" x:Name="UpdReplCosN" 
-                Key="No Controlados:" valBinding="true" 
-                valWidth="50" lblWidth="80"
-                cntMargin="0,0,0,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboInclude Grid.Column="11" x:Name="InPriceList" 
-                Key="LP:" valBinding="true" 
-                valWidth="50" lblWidth="20"
-                cntMargin="0,0,10,0" 
-                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <cc:ceDataGrid x:Name="dtgPliego" Grid.Column="0" Margin="10,0,0,0"
+                VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Hidden"
+                Width="730" Height="40" CanUserAddRows="True" CanUserDeleteRows="False"
+                DataGridColumnEdit="dtgPliego_DataGridColumnEdit"
+                RowStyle="{StaticResource DataGridRowBaseStyle}"
+                Style="{DynamicResource DataGridRectangularStyle}">
+                <DataGrid.Columns>
+                    <cc:dgTemplateColumn Header="DROGA" Width="343" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DrugName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboDrugsCost x:Name="cbo" dtgRowReset="True"
+                                    Style="{DynamicResource prodgDrugProdInfStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="POTENCIA" Width="165" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding PowerName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboDrugsPower x:Name="cbo" 
+                                        Style="{DynamicResource prodgProductDrugStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridTextColumn Header="FORMA FARMACEUTICA" Width="220" IsReadOnly="True"
+                            Binding="{Binding DosageName}" 
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                </DataGrid.Columns>
+            </cc:ceDataGrid>
+
         </Grid>
-        <dro:ccCboProducts Grid.Row="2" x:Name="ProductID" 
-            cntMargin="0,0,0,0"
-            Style="{DynamicResource proProductRepStyle}"/>
-        <Grid Grid.Row="3" Margin="5,5,5,5">
+
+
+
+
+
+        <Grid Grid.Row="4" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
-                Width="1375" Height="460" Margin="10,0,10,0"
+                Width="1375" Height="360" Margin="10,0,10,0"
                 CanUserAddRows="False" CanUserDeleteRows="False" 
                 CanUserResizeColumns="True" CanUserSortColumns="True"
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="5"
@@ -568,7 +581,7 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
-        <Grid Grid.Row="4">
+        <Grid Grid.Row="5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
