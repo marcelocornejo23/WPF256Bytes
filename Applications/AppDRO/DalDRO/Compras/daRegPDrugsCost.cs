@@ -11,10 +11,8 @@ namespace DalDRO.Compras
     public class daRegDrugsCost
     {
         #region GetProducts
-        public DataTable GetProducts(int ProductID, int LaboratoryID, int DrugID, int PTypeID, int HTypeID, int GroupID,
-            int CostDesc, int Active, int Enabled, int UCostCli, int RelErpCli,
-            int UpdUPrice, int UpdLPrice, int UpdBaseCost, int UpdReplCost,
-            int UpdReplCosN, int ClipStock, int InPriceList, string UserLog)
+        public DataTable GetProducts(int DrugID, string Power, int MUnitID, int DosageID, 
+            int LaboratoryID, int GroupID, int HTypeID, int Active, int Enabled, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -23,24 +21,15 @@ namespace DalDRO.Compras
                 SqlCommand oCmd = new SqlCommand("[pur].[uspGetDrugsCostProd]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
-                oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("DrugID", SqlDbType.Int).Value = DrugID;
-                oCmd.Parameters.Add("PTypeID", SqlDbType.Int).Value = PTypeID;
-                oCmd.Parameters.Add("HTypeID", SqlDbType.Int).Value = HTypeID;
+                oCmd.Parameters.Add("Power", SqlDbType.VarChar, 16).Value = Power;
+                oCmd.Parameters.Add("MUnitID", SqlDbType.Int).Value = MUnitID;
+                oCmd.Parameters.Add("DosageID", SqlDbType.Int).Value = DosageID;
+                oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("GroupID", SqlDbType.Int).Value = GroupID;
-                oCmd.Parameters.Add("CostDesc", SqlDbType.Int).Value = CostDesc;
+                oCmd.Parameters.Add("HTypeID", SqlDbType.Int).Value = HTypeID;
                 oCmd.Parameters.Add("Active", SqlDbType.Int).Value = Active;
                 oCmd.Parameters.Add("Enabled", SqlDbType.Int).Value = Enabled;
-                oCmd.Parameters.Add("UCostCli", SqlDbType.Int).Value = UCostCli;
-                oCmd.Parameters.Add("RelErpCli", SqlDbType.Int).Value = RelErpCli;
-                oCmd.Parameters.Add("UpdUPrice", SqlDbType.Int).Value = UpdUPrice;
-                oCmd.Parameters.Add("UpdLPrice", SqlDbType.Int).Value = UpdLPrice;
-                oCmd.Parameters.Add("UpdBaseCost", SqlDbType.Int).Value = UpdBaseCost;
-                oCmd.Parameters.Add("UpdReplCost", SqlDbType.Int).Value = UpdReplCost;
-                oCmd.Parameters.Add("UpdReplCosN", SqlDbType.Int).Value = UpdReplCosN;
-                oCmd.Parameters.Add("ClipStock", SqlDbType.Int).Value = ClipStock;
-                oCmd.Parameters.Add("InPriceList", SqlDbType.Int).Value = InPriceList;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

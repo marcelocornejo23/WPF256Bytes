@@ -32,7 +32,6 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = 1;
             def.Enabled = 1;
-            def.DiscDrog = (decimal)31.03;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -61,6 +60,8 @@ namespace AppDRO
             {
                 DrugID.IsEnabled = true;
                 LaboratoryID.IsEnabled = true;
+                GroupID.IsEnabled = true;
+                HTypeID.IsEnabled = true;
                 Active.IsEnabled = true;
                 Enabled.IsEnabled = true;
                 btnSearch.IsEnabled = true;
@@ -76,9 +77,8 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (objReg.ProductID == 0 & objReg.LaboratoryID == 0 & objReg.DrugID == 0 & objReg.PTypeID == 0 & objReg.HTypeID == 0
-                & objReg.GroupID == 0 & objReg.CostDesc == 0 & objReg.ClipStock == 0 & objReg.UCostCli == 0
-                & objReg.InPriceList == 0 & objReg.RelErpCli == 0 & objReg.UpdReplCost == 0 & objReg.UpdReplCosN == 0)
+            if (objReg.DrugID == 0 & objReg.MUnitID == 0 & objReg.DosageID == 0 & 
+                objReg.LaboratoryID == 0 & objReg.HTypeID == 0 & objReg.GroupID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
             }
@@ -99,8 +99,10 @@ namespace AppDRO
                             Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                             ucr.btnEnabled(true, true);
                         }
-                        LaboratoryID.IsEnabled = false;
                         DrugID.IsEnabled = false;
+                        LaboratoryID.IsEnabled = false;
+                        GroupID.IsEnabled = false;
+                        HTypeID.IsEnabled = false;
                         Active.IsEnabled = false;
                         Enabled.IsEnabled = false;
                         btnSearch.IsEnabled = false;
@@ -138,21 +140,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgParent_DataGridCellValue
-        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
-        {
-            if (dtgParent.SelectedItem != null)
-            {
-                EdlDRO.Compras.dgDrugsCostProduct item = (EdlDRO.Compras.dgDrugsCostProduct)dtgParent.SelectedItem;
-                if (!item.Active)
-                {
-                    item.UpdateCost = false;
-                }
-                objReg.UpdateCost(item, App._UserLog);
-            }
-        }
-        #endregion
-
         #region dtgParent_MouseClick
         private void dtgParent_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
@@ -177,68 +164,27 @@ namespace AppDRO
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                if (IndexCol == 12)
+                foreach (EdlDRO.Compras.dgDrugsCostProduct item in objReg.Products)
                 {
-                    UpdateCost = !UpdateCost;
-                    foreach (EdlDRO.Compras.dgDrugsCostProduct item in objReg.Products)
+                    switch (IndexCol)
                     {
-                        item.UpdateCost = !item.Active ? false : UpdateCost;
-                        objReg.UpdateCost(item, App._UserLog);
-                    }
-                }
-                else
-                {
-                    foreach (EdlDRO.Compras.dgDrugsCostProduct item in objReg.Products)
-                    {
-                        switch (IndexCol)
-                        {
-                            case 25:
-                                item.Active = Enabled;
-                                break;
-                            case 26:
-                                item.Enabled = Enabled;
-                                break;
-                            case 27:
-                                item.UpdUPrice = Enabled;
-                                break;
-                            case 28:
-                                item.UpdLPrice = Enabled;
-                                break;
-                            case 29:
-                                item.UpdBaseCost = Enabled;
-                                break;
-                            case 35:
-                                item.Controlled = Enabled;
-                                break;
-                            case 36:
-                                item.UpdReplCosN = Enabled;
-                                break;
-                        }
+                        case 10:
+                            item.Marketed = Enabled;
+                            break;
+                        case 11:
+                            item.Quote = Enabled;
+                            break;
+                        case 12:
+                            item.Active = Enabled;
+                            break;
+                        case 13:
+                            item.Enabled = Enabled;
+                            break;
                     }
                 }
             }
         }
         #endregion
-
-        #region CheckIsCustom
-        private void CheckBox_Events(object sender, RoutedEventArgs e)
-        {
-            if (dtgParent.SelectedItem != null)
-            {
-                EdlDRO.Compras.dgDrugsCostProduct item = (EdlDRO.Compras.dgDrugsCostProduct)dtgParent.SelectedItem;
-                if (!item.Active)
-                {
-                    item.UpdateCost = false;
-                }
-                objReg.UpdateCost(item, App._UserLog);
-            }
-        }
-
-        #endregion
-
-        public override void Debug()
-        {
-        }
 
         #region dtgPliego_DataGridColumnEdit
         private void dtgPliego_DataGridColumnEdit(object sender, RoutedEventArgs e)
@@ -254,5 +200,20 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region CheckIsCustom
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            if (dtgParent.SelectedItem != null)
+            {
+                EdlDRO.Compras.dgDrugsCostProduct item = (EdlDRO.Compras.dgDrugsCostProduct)dtgParent.SelectedItem;
+            }
+        }
+
+        #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }

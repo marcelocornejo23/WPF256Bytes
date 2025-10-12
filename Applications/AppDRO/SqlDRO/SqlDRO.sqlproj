@@ -359,6 +359,7 @@
     <None Include="0-Data Base\TDE-2-Habilitar Cifrado BD.sql" />
     <None Include="0-Data Base\TDE-3-Ejecutar Cifrado BD.sql" />
     <None Include="0-Data Base\VersionServidorSQL.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spRegDrugsCost.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
