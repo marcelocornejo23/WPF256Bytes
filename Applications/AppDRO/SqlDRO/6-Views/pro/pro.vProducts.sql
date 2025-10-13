@@ -17,7 +17,7 @@ As
 		a.Labelled,a.Serialized,a.PriceUnq,a.Imported,
 		a.SizeHeight,a.SizeLength,a.SizeWeight,a.SizeWidth,
 		a.PTypeID,a.CodeLab,a.CodeDis,a.Tasaiva,a.tasaimpint,a.HTypeID,a.ExpMinMonth,
-		a.StockCri,a.StockMin,a.AllowChg,a.AllowDev,a.QuoteReq,a.InPriceList,
+		a.StockCri,a.StockMin,a.AllowChg,a.AllowDev,a.QuoteReq,a.Marketed,a.InPriceList,
 		a.PDisc1,a.PDisc2,a.PDisc3,a.PDiscDate,
 		a.InfNote,a.InfUser,a.InfDate,a.ProdFraID,
 		a.UpdUPrice,a.UpdBaseCost,a.UpdReplCost,a.UpdReplCosN,
@@ -84,7 +84,7 @@ As
 		a.UTypeID,UTypeName=isnull(j.Name,''),
 		UTypeUnit=isnull(j.unitname,''),
 		a.UPrice,a.UPriceDate,a.LastCost,a.AverageCost,a.BaseCost,
-		a.AllowChg,a.QuoteReq,a.InfNote,a.PriceUnq,a.Discontinued
+		a.AllowChg,a.QuoteReq,a.Marketed,a.InfNote,a.PriceUnq,a.Discontinued
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

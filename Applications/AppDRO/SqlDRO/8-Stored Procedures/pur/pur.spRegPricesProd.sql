@@ -3,8 +3,8 @@
 	@LaboratoryID int,@DrugID int,@PTypeID int,@CTempID int,@HTypeID int,@GroupID int,
 	@LabListRel int,@ClipperRel int,@UpdUPrice int,@InPriceList int,@UpdReplCost int,
 	@Active int,@Enabled int,@InfNote bit,@StockCri bit,
-	@Discontinued bit,@TempLack bit,@AllowChg bit,@AllowDev bit,@QuoteReq bit,
-	@AlfaBeta bit,@ClipperCost int,	@UserLog varchar(20)
+	@Discontinued bit,@TempLack bit,@AllowChg bit,@AllowDev bit,
+	@Marketed bit,@QuoteReq bit,@AlfaBeta bit,@ClipperCost int,	@UserLog varchar(20)
 )
 As
 Begin
@@ -17,7 +17,7 @@ Begin
 			ProductName=a.Name,Detail=a.detail,
 			a.CTempID,CTempName=isnull(e.Name,''),a.CTempNote,
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
-			a.AllowChg,a.AllowDev,a.QuoteReq,a.UpdReplCost,a.UpdUPrice,
+			a.AllowChg,a.AllowDev,a.Marketed,a.QuoteReq,a.UpdReplCost,a.UpdUPrice,
 			a.PAdjCost,a.PAdjPrec,a.PUtiCost,a.PDisc1,a.PDisc2,a.PDisc3,
 			a.BaseCost,a.ReplCostDate,a.ReplCostUser,a.ReplCostUpdID,
 			a.UPrice,a.UPriceDate,a.UPriceUser,a.UPriceUpdID,
@@ -59,6 +59,7 @@ Begin
 			and (@TempLack=0 or a.TempLack=1)
 			and (@AllowChg=0 or a.AllowChg=1)
 			and (@AllowDev=0 or a.AllowDev=1)
+			and (@Marketed=0 or a.Marketed=1)
 			and (@QuoteReq=0 or a.QuoteReq=1)
 			and (@AlfaBeta=0 or a.AlfaBetaID>0)
 			and case when @ClipperCost=0 then 1 when @ClipperCost=1 and a.UCostcli=1 then 1 when @ClipperCost=2 and a.UCostcli=0 then 1 else 0 end=1
@@ -96,7 +97,7 @@ Begin
 					PAdjCost=z.PAdjCost,
 					Discontinued=z.Discontinued,TempLack=z.TempLack,
 					AllowChg=z.AllowChg,AllowDev=z.AllowDev,
-					QuoteReq=z.QuoteReq,UCostCli=z.UCostCli,
+					Marketed=z.Marketed,QuoteReq=z.QuoteReq,UCostCli=z.UCostCli,
 					StockMin=z.StockMin,StockCri=z.StockCri,
 					InfNote=z.InfNote,InPriceList=z.InPriceList,
 					Active=z.Active,Enabled=z.Enabled,
@@ -106,7 +107,7 @@ Begin
 					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
 					Active=x.Active,Enabled=x.Enabled,InPriceList=x.InPriceList,
 					TempLack=x.TempLack,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
-					QuoteReq=x.QuoteReq,UCostCli=x.UCostCli,
+					Marketed=x.Marketed,QuoteReq=x.QuoteReq,UCostCli=x.UCostCli,
 					StockMin=x.StockMin,StockCri=x.StockCri,
 					InfNote=x.InfNote
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
@@ -116,7 +117,7 @@ Begin
 						ReplCost money,UPrice money,
 						PAdjCost decimal(19,7),Discontinued bit,
 						TempLack bit,AllowChg bit,AllowDev bit,
-						QuoteReq bit,UCostCli bit,
+						Marketed bit,QuoteReq bit,UCostCli bit,
 						StockMin int,StockCri int,
 						InfNote varchar(250)) x) z
 				Where y.ProductID=z.ProductID and

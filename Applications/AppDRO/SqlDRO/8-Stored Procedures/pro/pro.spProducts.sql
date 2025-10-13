@@ -107,7 +107,7 @@ Begin
 					TasaIva,TasaImpInt,ExpMinMonth,
 					StockCri,StockMin,PriceUnq,
 					InPriceList,PDisc1,PDisc2,PDisc3,PDiscDate,
-					AllowChg,AllowDev,QuoteReq,InfNote,InfUser,InfDate,
+					AllowChg,AllowDev,QuoteReq,Marketed,InfNote,InfUser,InfDate,
 					CostCtrlNote,CostCtrlUser,CostCtrlDate,
 					UpdUPrice,UpdReplCost,UpdReplCosN,UpdBaseCost,ReplCostUpdDays,
 					ProdCliID,UnitsCli,UCostCli,UNameCli,ProdClnID,ProdFraID,CreUser)
@@ -129,7 +129,7 @@ Begin
 					x.TasaIva,x.TasaImpInt,x.ExpMinMonth,
 					x.StockCri,x.StockMin,x.PriceUnq,
 					x.InPriceList,x.PDisc1,x.PDisc2,x.PDisc3,x.PDiscDate,
-					x.AllowChg,x.AllowDev,x.QuoteReq,x.InfNote,x.InfUser,x.InfDate,
+					x.AllowChg,x.AllowDev,x.QuoteReq,x.Marketed,x.InfNote,x.InfUser,x.InfDate,
 					x.CostCtrlNote,x.CostCtrlUser,x.CostCtrlDate,
 					x.UpdUPrice,x.UpdReplCost,x.UpdReplCosN,x.UpdBaseCost,
 					ReplCostUpdDays=case 
@@ -164,7 +164,7 @@ Begin
 						PDisc2 decimal(19,7),PDisc3 smallmoney,PDiscDate date,
 						StockCri int,StockMin int,UpdUPrice bit,
 						UpdBaseCost bit,UpdReplCost bit,UpdReplCosN bit,ReplCostUpdDays int,
-						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
+						AllowChg bit,AllowDev bit,QuoteReq bit,Marketed bit,InfNote varchar(250),
 						CostCtrlDays int,InfUser varchar(20),InfDate datetime,
 						CostCtrlNote varchar(250),CostCtrlUser varchar(20),CostCtrlDate datetime) x
 					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
@@ -238,7 +238,7 @@ Begin
 					PDisc1=x.PDisc1,PDisc2=x.PDisc2,PDisc3=x.PDisc3,PDiscDate=x.PDiscDate,
 					StockCri=x.StockCri,
 					StockMin=x.StockMin,AllowChg=x.AllowChg,AllowDev=x.AllowDev,
-					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
+					QuoteReq=x.QuoteReq,Marketed=x.Marketed,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
 					CostCtrlNote=x.CostCtrlNote,CostCtrlUser=x.CostCtrlUser,CostCtrlDate=x.CostCtrlDate,
 					UpdUPrice=x.UpdUPrice,UpdBaseCost=x.UpdBaseCost,
@@ -272,7 +272,7 @@ Begin
 						PDisc2 decimal(19,7),PDisc3 smallmoney,PDiscDate date,
 						StockCri int,StockMin int,UpdUPrice bit,
 						UpdBaseCost bit,UpdReplCost bit,UpdReplCosN bit,
-						AllowChg bit,AllowDev bit,QuoteReq bit,InfNote varchar(250),
+						AllowChg bit,AllowDev bit,QuoteReq bit,Marketed bit,InfNote varchar(250),
 						CostCtrlDays int,InfUser varchar(20),InfDate datetime,
 						CostCtrlNote varchar(250),CostCtrlUser varchar(20),CostCtrlDate datetime) x
 					Left Outer Join [alf].[Laboratories] l On x.LaboratoryID=l.LaboratoryID
@@ -512,7 +512,7 @@ Begin
 			laboratoryname,drugname,dosagename,dosagecomp,dosageunit,munitname,
 			utypename,tclassname,amethname,
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,
-			StockMin,AllowChg,AllowDev,QuoteReq,InPriceList,
+			StockMin,AllowChg,AllowDev,QuoteReq,Maketed,InPriceList,
 			PDisc1,PDisc2,PDisc3,PDiscDate,
 			CostCtrlDays,InfNote,InfUser,InfDate,
 			CostCtrlNote,CostCtrlUser,CostCtrlDate,

@@ -41,7 +41,7 @@ namespace BrlDRO.Compras
                     if (oEntity.Units < 1) oEntity.Units = 1;
                     oEntity.BaseCost = Bdl256.fnHelper.ConvertToDecimal(dr["BaseCost"]);
                     oEntity.Marketed = Bdl256.fnHelper.ConvertToBool(dr["Marketed"]);
-                    oEntity.Quote = Bdl256.fnHelper.ConvertToBool(dr["Quote"]);
+                    oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.ProdClipID = Bdl256.fnHelper.ConvertToInt32(dr["ProdClipID"]);
                     oEntity.ProdClipName = dr["ProdClipName"].ToString().Trim();
                     oEntity.ClipUnits = Bdl256.fnHelper.ConvertToInt32(dr["ClipUnits"]);
@@ -69,7 +69,7 @@ namespace BrlDRO.Compras
             int RetVal = 0;
             try
             {
-                EdlDRO.Compras.cmRegPricesCost obj = (EdlDRO.Compras.cmRegPricesCost)oEntity;
+                EdlDRO.Compras.cmRegDrugsCost obj = (EdlDRO.Compras.cmRegDrugsCost)oEntity;
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathProducts = XmlPath + "/Products/dgDrugsCostProduct";

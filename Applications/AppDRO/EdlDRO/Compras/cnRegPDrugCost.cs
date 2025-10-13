@@ -82,7 +82,7 @@ namespace EdlDRO.Compras
         #region Fields
         private bool _enabled;
         private bool _marketed;
-        private bool _quote;
+        private bool _quotereq;
         private decimal _basecost;
         private int _prodclipid;
         private string _prodclipname;
@@ -151,10 +151,10 @@ namespace EdlDRO.Compras
             get { return _marketed; }
             set { _marketed = value; RaisePropertyChanged("Marketed"); }
         }
-        public bool Quote
+        public bool QuoteReq
         {
-            get { return _quote; }
-            set { _quote = value; RaisePropertyChanged("Quote"); }
+            get { return _quotereq; }
+            set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
         }
         #endregion
 

@@ -92,7 +92,7 @@
             <cc:ceDataGrid x:Name="dtgPliego" Grid.Column="0" Margin="10,0,0,0"
                 VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Hidden"
                 Width="730" Height="40" CanUserAddRows="True" CanUserDeleteRows="False"
-                DataGridColumnEdit="dtgPliego_DataGridColumnEdit"
+                DataGridColumnEdit="dtgPliego_DataGridColumnEdit" cntIsRequired="False"
                 RowStyle="{StaticResource DataGridRowBaseStyle}"
                 Style="{DynamicResource DataGridRectangularStyle}">
                 <DataGrid.Columns>
@@ -192,7 +192,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>                    
-                    <DataGridCheckBoxColumn Binding="{Binding marketed, UpdateSourceTrigger=PropertyChanged}" 
+                    <DataGridCheckBoxColumn Binding="{Binding Marketed, UpdateSourceTrigger=PropertyChanged}" 
                         Header="COM" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
@@ -210,7 +210,7 @@
                             </Style>
                         </DataGridCheckBoxColumn.HeaderStyle>
                     </DataGridCheckBoxColumn>
-                    <DataGridCheckBoxColumn Binding="{Binding quoute, UpdateSourceTrigger=PropertyChanged}" 
+                    <DataGridCheckBoxColumn Binding="{Binding QuoteReq, UpdateSourceTrigger=PropertyChanged}" 
                         Header="COT" Width="30" IsReadOnly="False" CanUserSort="False">
                         <DataGridCheckBoxColumn.HeaderStyle>
                             <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
@@ -219,7 +219,7 @@
                                         <DataTemplate>
                                             <ContentControl Content="{Binding}">
                                                 <ToolTipService.ToolTip>
-                                                    <ToolTip Content="SOLICITA COTIZACION" />
+                                                    <ToolTip Content="REQUIERE COTIZACION" />
                                                 </ToolTipService.ToolTip>
                                             </ContentControl>
                                         </DataTemplate>

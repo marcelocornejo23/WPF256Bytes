@@ -31,6 +31,7 @@ namespace EdlDRO.Compras
         private bool _allowchg;
         private bool _allowdev;
         private bool _quotereq;
+        private bool _marketed;
         private bool _alfabeta;
         #endregion
 
@@ -140,6 +141,11 @@ namespace EdlDRO.Compras
             get { return _quotereq; }
             set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
         }
+        public bool Marketed
+        {
+            get { return _marketed; }
+            set { _marketed = value; RaisePropertyChanged("Marketed"); }
+        }
         public bool AlfaBeta
         {
             get { return _alfabeta; }
@@ -178,6 +184,7 @@ namespace EdlDRO.Compras
         private bool _allowchg;
         private bool _allowdev;
         private bool _quotereq;
+        private bool _marketed;
         private string _infnote;
         private string _infuser;
         private DateTime _infdate;
@@ -363,6 +370,11 @@ namespace EdlDRO.Compras
         {
             get { return _allowdev; }
             set { _allowdev = value; RaisePropertyChanged("AllowDev"); }
+        }
+        public bool Marketed
+        {
+            get { return _marketed; }
+            set { _marketed = value; RaisePropertyChanged("Marketed"); }
         }
         public bool QuoteReq
         {

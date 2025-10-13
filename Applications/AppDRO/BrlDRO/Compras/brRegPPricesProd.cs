@@ -20,7 +20,7 @@ namespace BrlDRO.Compras
                 DataTable dt = oDal.GetProducts(objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID, objReg.CTempID, objReg.HTypeID, objReg.GroupID,
                     objReg.LabListRel, objReg.ClipperRel, objReg.UpdUPrice, objReg.InPriceList, objReg.UpdReplCost, objReg.Active, objReg.Enabled,
                     objReg.InfNote, objReg.StockCri,objReg.Discontinued, objReg.TempLack, objReg.AllowChg, 
-                    objReg.AllowDev, objReg.QuoteReq, objReg.AlfaBeta, objReg.ClipperCost, UserLog);  ;
+                    objReg.AllowDev, objReg.Marketed, objReg.QuoteReq, objReg.AlfaBeta, objReg.ClipperCost, UserLog);  ;
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.dgPricesProdProduct oEntity = new EdlDRO.Compras.dgPricesProdProduct();
@@ -71,6 +71,7 @@ namespace BrlDRO.Compras
                     oEntity.TempLack = Bdl256.fnHelper.ConvertToBool(dr["TempLack"]);
                     oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
                     oEntity.AllowDev = Bdl256.fnHelper.ConvertToBool(dr["AllowDev"]);
+                    oEntity.Marketed = Bdl256.fnHelper.ConvertToBool(dr["Marketed"]);
                     oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
                     oEntity.InfUser = dr["InfUser"].ToString().Trim();

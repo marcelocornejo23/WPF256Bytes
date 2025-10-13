@@ -128,7 +128,7 @@ namespace AppDRO
             {
                 pgbBegin(10);
                 pgbUpdate(5);
-                BrlDRO.Compras.brRegPricesCost oBrl = new BrlDRO.Compras.brRegPricesCost();
+                BrlDRO.Compras.brRegDrugsCost oBrl = new BrlDRO.Compras.brRegDrugsCost();
                 RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
@@ -172,7 +172,7 @@ namespace AppDRO
                             item.Marketed = Enabled;
                             break;
                         case 11:
-                            item.Quote = Enabled;
+                            item.QuoteReq = Enabled;
                             break;
                         case 12:
                             item.Active = Enabled;

@@ -14,7 +14,7 @@ namespace DalDRO.Compras
         public DataTable GetProducts(int LaboratoryID, int DrugID, int PTypeID, int CTempID, int HTypeID, int GroupID,
             int LabListRel, int ClipperRel, int UpdUPrice, int InPriceList, int UpdReplCost, int Active, int Enabled,
             bool InfNote, bool StockCri, bool Discontinued, bool TempLack, bool AllowChg, 
-            bool AllowDev, bool QuoteReq, bool AlfaBeta, int ClipperCost, string UserLog)
+            bool AllowDev, bool Marketed, bool QuoteReq, bool AlfaBeta, int ClipperCost, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -42,6 +42,7 @@ namespace DalDRO.Compras
                 oCmd.Parameters.Add("TempLack", SqlDbType.Bit).Value = TempLack;
                 oCmd.Parameters.Add("AllowChg", SqlDbType.Bit).Value = AllowChg;
                 oCmd.Parameters.Add("AllowDev", SqlDbType.Bit).Value = AllowDev;
+                oCmd.Parameters.Add("Marketed", SqlDbType.Bit).Value = Marketed;
                 oCmd.Parameters.Add("QuoteReq", SqlDbType.Bit).Value = QuoteReq;
                 oCmd.Parameters.Add("AlfaBeta", SqlDbType.Bit).Value = AlfaBeta;
                 oCmd.Parameters.Add("ClipperCost", SqlDbType.Int).Value = ClipperCost;

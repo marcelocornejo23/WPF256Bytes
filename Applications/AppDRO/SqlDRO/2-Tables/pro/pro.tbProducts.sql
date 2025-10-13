@@ -101,6 +101,7 @@ CREATE TABLE [pro].[Products](
 	[AllowChg] [bit] NOT NULL DEFAULT(0),
 	[AllowDev] [bit] NOT NULL DEFAULT(0),
 	[QuoteReq] [bit] NOT NULL DEFAULT(0),
+	[Marketed] [bit] NOT NULL DEFAULT(0),
 	[InPriceList] [bit] NOT NULL DEFAULT (0),
 	[PDisc1] [decimal](19,7) NOT NULL DEFAULT (0),
 	[PDisc2] [decimal](19,7) NOT NULL DEFAULT (0),

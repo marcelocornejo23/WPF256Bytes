@@ -158,15 +158,18 @@ namespace AppDRO
                             item.AllowDev = Enabled;
                             break;
                         case 24:
-                            item.QuoteReq = Enabled;
+                            item.Marketed = Enabled;
                             break;
                         case 25:
+                            item.QuoteReq = Enabled;
+                            break;
+                        case 26:
                             item.InPriceList = Enabled;
                             break;
-                        case 29:
+                        case 30:
                             item.Active = Enabled;
                             break;
-                        case 30:
+                        case 31:
                             item.Enabled = Enabled;
                             break;
                     }

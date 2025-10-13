@@ -143,12 +143,16 @@
             <cc:ccLblCheckBox Grid.Column="7" x:Name="AllowDev" 
                 Key="Permite Devoluciones:" valBinding="True"
                 lblWidth="110" cntMargin="10,0,10,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
-            <cc:ccLblCheckBox Grid.Column="8" x:Name="QuoteReq" 
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="8" x:Name="Marketed" 
+                Key="Comercializado:" valBinding="True"
+                lblWidth="110" cntMargin="10,0,10,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="9" x:Name="QuoteReq" 
                 Key="Solicitar Cotizacion:" valBinding="True"
                 lblWidth="110" cntMargin="10,0,10,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="9" x:Name="AlfaBeta" 
+            <cc:ccLblCheckBox Grid.Column="10" x:Name="AlfaBeta" 
                 Key="Productos de Alfabeta:" valBinding="True"
                 lblWidth="110" cntMargin="10,0,10,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
@@ -349,27 +353,196 @@
                     </cc:dgTemplateColumn>
 
                     <DataGridCheckBoxColumn Binding="{Binding Discontinued, UpdateSourceTrigger=PropertyChanged}" 
-                       Header="DIS" Width="30" IsReadOnly="False"/>
+                        Header="DIS" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO DISCONTINUADO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="FAL" Width="30" IsReadOnly="False"/>
+                        Header="FAL" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="FALTA TEMPORAL" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding AllowChg, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="CJE" Width="30" IsReadOnly="False"/>
+                        Header="CJE" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PERMITE CANJE" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding AllowDev, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="DEV" Width="30" IsReadOnly="False"/>                    
+                        Header="DEV" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PERMITE DEVOLUCION" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
+                    <DataGridCheckBoxColumn Binding="{Binding Marketed, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="COM" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO COMERCIALIZADO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding QuoteReq, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="COT" Width="30" IsReadOnly="False"/>
+                        Header="COT" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="REQUIERE COTIZACION" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
                     <DataGridCheckBoxColumn Binding="{Binding InPriceList, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="LIS" Width="30" IsReadOnly="False"/>                    
-                    <DataGridCheckBoxColumn Binding="{Binding LabListRel, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="RLA" Width="30" IsReadOnly="True"/>
-                    <DataGridCheckBoxColumn Binding="{Binding ClipperRel, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="RCL" Width="30" IsReadOnly="True"/>
-                    <DataGridCheckBoxColumn Binding="{Binding ClipperCost, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="CCO" Width="30" IsReadOnly="True"/>
+                        Header="LIS" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="INCLUIDO EN LISTA DE PRECIOS" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
+
+                    <DataGridCheckBoxColumn Binding="{Binding LabListRel, UpdateSourceTrigger=PropertyChanged}"
+                        Header="RLA" Width="30" IsReadOnly="True">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="ToolTip" Value="RELACIONADO LABORATORIO"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    <DataGridCheckBoxColumn Binding="{Binding ClipperRel, UpdateSourceTrigger=PropertyChanged}"
+                        Header="RCL" Width="30" IsReadOnly="True">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="ToolTip" Value="RELACIONADO CON CLIPPER"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+                    <DataGridCheckBoxColumn Binding="{Binding ClipperCost, UpdateSourceTrigger=PropertyChanged}"
+                        Header="CCO" Width="30" IsReadOnly="True">
+                        <DataGridCheckBoxColumn.ElementStyle>
+                            <Style TargetType="CheckBox">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="ToolTip" Value="COSTO CLIPPER"/>
+                            </Style>
+                        </DataGridCheckBoxColumn.ElementStyle>
+                    </DataGridCheckBoxColumn>
+
                     <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="ACT" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="HAB" Width="30" IsReadOnly="False"/>                    
+                        Header="ACT" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO ACTIVO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
+                    <DataGridCheckBoxColumn Binding="{Binding Enable, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="HAB" Width="30" IsReadOnly="False" CanUserSort="False">
+                        <DataGridCheckBoxColumn.HeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource DatagridColumnHeaderBaseStyle}">
+                                <Setter Property="ContentTemplate">
+                                    <Setter.Value>
+                                        <DataTemplate>
+                                            <ContentControl Content="{Binding}">
+                                                <ToolTipService.ToolTip>
+                                                    <ToolTip Content="PRODUCTO HABILITADO" />
+                                                </ToolTipService.ToolTip>
+                                            </ContentControl>
+                                        </DataTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGridCheckBoxColumn.HeaderStyle>
+                    </DataGridCheckBoxColumn>
 
                     <DataGridTextColumn Binding="{Binding InfNote}" 
                         Header="OBSERVACIONES" Width="250" 

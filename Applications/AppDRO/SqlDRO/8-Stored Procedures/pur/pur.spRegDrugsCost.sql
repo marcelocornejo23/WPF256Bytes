@@ -8,13 +8,14 @@
 )
 As
 --EXEC [pur].[uspGetDrugsCostProd] 10235,'10',3,201,0,0,0,1,1,'MC'
+--EXEC [pur].[uspGetDrugsCostProd] 456,'300',3,201,0,0,0,1,1,'MC'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
 		Select a.ProductID,ProductName=a.Name,Detail=a.detail,
 			a.Active,a.Enabled,a.Units,a.BaseCost,
-			a.HTypeID,a.Power,Marketed=0,Quote=0,
+			a.HTypeID,a.Power,a.Marketed,a.QuoteReq,
 			a.DrugID,DrugName=isnull(c.Name,''),
 			a.MUnitID,MUnitName=isnull(d.Name,''),
 			a.DosageID,DosageName=isnull(e.Name,''),e.DosageComp,
@@ -55,7 +56,6 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [pur].[uspUpdDrugsCostProd]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -73,110 +73,15 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set UCostCli=z.UCostCli,UpdReplCost=z.UpdReplCost,
-					LPrice=z.LPrice,BaseCost=z.BaseCost,
-					LPriceDate=case 
-						when isnull(y.LPriceDate,'20010101')<'20240101' 
-						then getdate() else y.LPriceDate end,
-					ReplCostDate=case 
-						when isnull(y.ReplCostDate,'20010101')<'20240101' 
-						then getdate() else y.ReplCostDate end,
-					ReplCostUser=z.ReplCostUser,
-					PAdjPrec=z.PAdjPrec,PUtiCost=z.PUtiCost,
-					PDisc1=z.PDisc1,PDisc2=z.PDisc2,
-					PDisc3=z.PDisc3,CostCtrlNote=z.CostCtrlNote,
-					CostCtrlUser=z.CostCtrlUser,
-					CostCtrlDate=z.CostCtrlDate,
-					UPrice=case when y.UpdUPrice=1 then UPrice else
-						z.BaseCost+round(z.BaseCost*z.PAdjPrec/100,2) end
+				Set Marketed=z.Marketed,QuoteReq=z.QuoteReq
 				From [pro].[Products] y,
 				(Select ProductID=x.ProductID,
-					UCostCli=x.UCostCli,UpdReplCost=x.UpdReplCost,
-					LPrice=x.LPrice,
-					BaseCost=x.BaseCost,ReplCostUser=x.ReplCostUser,
-					PAdjPrec=x.PAdjPrec,PUtiCost=x.PUtiCost,
-					PDisc1=x.PDisc1,PDisc2=x.PDisc2,PDisc3=x.PDisc3,
-					CostCtrlNote=x.CostCtrlNote,
-					CostCtrlUser=x.CostCtrlUser,
-					CostCtrlDate=getdate()
+					Marketed=x.Marketed,QuoteReq=x.QuoteReq
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,UpdateCost bit,
-						UCostCli bit,UpdReplCost bit,
-						LPrice money,BaseCost money,
-						ReplCostUser varchar(20),
-						PAdjPrec decimal(19,7),PUtiCost smallmoney,
-						PDisc1 decimal(19,7),PDisc2 decimal(19,7),
-						PDisc3 smallmoney,CostCtrlNote varchar(250),
-						CostCtrlUser varchar(20)) x 
-					Where x.UpdateCost=1) z
-				Where y.ProductID=z.ProductID
-			Update [pro].[Products]
-				Set Active=z.Active,Enabled=z.Enabled,
-					UpdUPrice=z.UpdUPrice,
-					UpdLPrice=z.UpdLPrice,
-					UpdBaseCost=z.UpdBaseCost,
-					Discontinued=z.Discontinued,
-					Units=z.Units
-				From [pro].[Products] y,
-				(Select ProductID=x.ProductID,
-					Active=x.Active,Enabled=x.Enabled,
-					UpdUPrice=x.UpdUPrice,
-					UpdLPrice=x.UpdLPrice,
-					UpdBaseCost=x.UpdBaseCost,
-					Discontinued=x.Discontinued,
-					Units=x.Units
-					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,Active bit,Enabled bit,
-						UpdUPrice bit,UpdLPrice bit,Units int,
-						UpdBaseCost bit,Discontinued bit) x) z
+					With (ProductID int,Marketed bit,QuoteReq bit) x) z
 				Where y.ProductID=z.ProductID and
-					(y.Enabled<>z.Enabled
-						or y.Active<>z.Active
-						or y.UpdUPrice<>z.UpdUPrice
-						or y.UpdLPrice<>z.UpdLPrice
-						or y.UpdBaseCost<>z.UpdBaseCost
-						or y.Discontinued<>z.Discontinued
-						or y.Units<>z.Units)
-		    --deja de controlar el producto
-			Update [pro].[Products]
-				Set UCostCli=0,UpdReplCost=0
-				From [pro].[Products] y,
-				(Select ProductID=x.ProductID,
-					Controlled=x.Controlled
-					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,UpdateCost bit,Controlled bit) x
-					Where x.UpdateCost=0 and x.Controlled=0) z
-				Where y.ProductID=z.ProductID 
-					and y.UCostCli=1
-		    --marcar como producto no controlado
-			Update [pro].[Products]
-				Set UpdReplCosN=z.UpdReplCosN,
-					UpdReplCost=case when z.UpdReplCosN=1 then 0 else y.UpdReplCost end,
-					UCostCli=case when z.UpdReplCosN=1 then 0 else y.UCostCli end
-				From [pro].[Products] y,
-				(Select ProductID=x.ProductID,
-					UpdReplCosN=x.UpdReplCosN
-					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,UpdReplCosN bit) x) z
-				Where y.ProductID=z.ProductID 
-					and y.UpdReplCosN<>z.UpdReplCosN
-			--CostCtrlDays---------------------------------------------------------------------
-			Update [pro].[Products]
-				Set ReplCostUpdDays=z.CostCtrlDays
-				From [pro].[Products] y,
-				(Select ProductID=x.ProductID,
-					CostCtrlDays=x.CostCtrlDays
-					From OpenXml (@iDoc,@XmlPathProducts,2) 
-					With (ProductID int,CostCtrlDays int) x
-					Left Outer Join [pro].[Products] a On x.ProductID=a.ProductID
-					Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-					Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
-					Where x.CostCtrlDays<>case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
-						when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
-						when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
-						when a.HTypeID=1 then p.DaysUpdCostTroq
-						when a.HTypeID<>1 then p.DaysUpdCostHosp end) z
-				Where y.ProductID=z.ProductID 
+					(y.Marketed<>z.Marketed
+						or y.QuoteReq<>z.QuoteReq) 
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

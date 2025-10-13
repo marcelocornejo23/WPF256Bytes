@@ -206,6 +206,7 @@ namespace BrlDRO
                     oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);
                     oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
                     oEntity.AllowDev = Bdl256.fnHelper.ConvertToBool(dr["AllowDev"]);
+                    oEntity.Marketed = Bdl256.fnHelper.ConvertToBool(dr["Marketed"]);
                     oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.CostCtrlDays = Bdl256.fnHelper.ConvertToInt32(dr["CostCtrlDays"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
@@ -344,6 +345,7 @@ namespace BrlDRO
                     oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);
                     oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
                     oEntity.AllowDev = Bdl256.fnHelper.ConvertToBool(dr["AllowDev"]);
+                    oEntity.Marketed = Bdl256.fnHelper.ConvertToBool(dr["Marketed"]);
                     oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.CostCtrlDays = Bdl256.fnHelper.ConvertToInt32(dr["CostCtrlDays"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
