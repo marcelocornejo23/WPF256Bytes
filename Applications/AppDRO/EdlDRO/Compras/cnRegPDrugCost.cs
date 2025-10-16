@@ -89,6 +89,9 @@ namespace EdlDRO.Compras
         private int _clipunits;
         private decimal _clipcost;
         private int _clipstock;
+        private int _supplierid;
+        private string _suppliername;
+        private int _daysdue;
         #endregion
 
         #region Properties
@@ -145,6 +148,21 @@ namespace EdlDRO.Compras
             set { _clipstock = value; RaisePropertyChanged("ClipStock"); }
         }
 
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public string SupplierName
+        {
+            get { return _suppliername; }
+            set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
+        }
+        public int DaysDue
+        {
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
+        }
 
         public bool Marketed
         {

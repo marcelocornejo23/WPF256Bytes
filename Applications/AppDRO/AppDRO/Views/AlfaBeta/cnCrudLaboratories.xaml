@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"   
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="LaboratoryID"
@@ -19,7 +20,8 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="LaboratoryID" 
             cntTabOrder="1"
@@ -39,32 +41,37 @@
             cntIsRequired="true" txtMaxLength="40"      
             valBinding="True"      
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysUpdCostTroq" 
+        <erp:ccCboSuppliers Grid.Row="3" x:Name="SupplierID" 
+            Key="Proveedor:" cntTabOrder="6"
+            valBinding="true" cntIsRequired="False"
+            lblWidth="100" lbl1Width="100" val2Width="165"
+            Style="{DynamicResource genSupplierStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="DaysUpdCostTroq" 
             Key="Act.Costos Troq/Hosp (Dias):" 
             lblWidth="140" cntMargin="100,0,0,0"
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DaysUpdCostHosp" 
+        <cc:ccLblTextBox Grid.Row="4" x:Name="DaysUpdCostHosp" 
             Key=""  lblWidth="0" cntMargin="280,0,0,0"
             valBinding="True" valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="Disc1" 
+        <cc:ccLblTextBox Grid.Row="5" x:Name="Disc1" 
             Key="Desctos.de Compra:" lblWidth="100"
             valBinding="True" valWidth="45"
             Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="Disc2" 
+        <cc:ccLblTextBox Grid.Row="5" x:Name="Disc2" 
             Key="+" lblWidth="0"
             valBinding="True" valWidth="45"
             cntMargin="150,0,0,0"
             Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="Disc3" 
+        <cc:ccLblTextBox Grid.Row="5" x:Name="Disc3" 
             Key="+" lblWidth="0"
             valBinding="True" valWidth="45"
             cntMargin="200,0,0,0"
             Style="{DynamicResource genPrice2DecStyle}"/>
-        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="5" 
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="6" 
             Margin="10,10,10,10" CanUserAddRows="False" cntIsRequired="False"
             Width="400" Height="180" CanUserDeleteRows="False"
             Style="{DynamicResource DataGridEditErrorStyle}">
