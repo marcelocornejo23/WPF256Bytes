@@ -20,14 +20,25 @@ Begin
 			a.MUnitID,MUnitName=isnull(d.Name,''),
 			a.DosageID,DosageName=isnull(e.Name,''),e.DosageComp,
 			a.LaboratoryID,LaboratoryName=isnull(b.Name,''),
-			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
+			PTypeName=isnull(d.Name,''),a.UCostCli,a.UpdBaseCost,
+			a.UPrice,UPriceDate,a.LPrice,a.LPriceDate,
+			a.UpdUPrice,a.UpdLPrice,a.UpdReplCost,a.UpdReplCosN,
+			a.BaseCost,a.AverageCost,a.ReplCostDate,
+			a.PDisc1,a.PDisc2,a.PDisc3,a.PAdjPrec,a.PUtiCost,
+			a.CostCtrlDate,a.CostCtrlUser,a.CostCtrlNote,
+			CostCtrlDays=case when a.ReplCostUpdDays>0 then a.ReplCostUpdDays
+			when a.HTypeID=1 and b.DaysUpdCostTroq>0 then b.DaysUpdCostTroq
+			when a.HTypeID<>1 and b.DaysUpdCostHosp>0 then b.DaysUpdCostHosp
+			when a.HTypeID=1 then p.DaysUpdCostTroq
+			when a.HTypeID<>1 then p.DaysUpdCostHosp end,
+			StockDis=isnull(z.QtyDisp,0),
 			ProdClipID=isnull(y.COD,0),ProdClipName=isnull(y.NOM,''),
 			ClipUnits=isnull(y.UNI,0),ClipCost=isnull(y.COC,0),
 			ClipStock=isnull(y.STO,0)+isnull(y.DEV,0)+isnull(y.REC,0)
 				-isnull(y.REV,0)-isnull(y.DEC,0),
 			SupplierID=isnull(g.SupplierID,0),
 			SupplierName=isnull(g.Name,''),
-			DaysExp=isnull(g.DaysDue,0)
+			DaysDue=isnull(g.DaysDue,0)
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -35,6 +46,7 @@ Begin
 			Left Outer Join [alf].[DosageForms] e On a.DosageID=e.DosageID
 			Left Outer Join [pro].[DosageCompForms] f On a.DosageID=f.DosageID
 			Left Outer Join [pur].[vSuppliers] g On b.SupplierID=g.SupplierID
+			Left Outer Join [dbo].[Parameters] p On p.ParameterID=1
 			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 				and z.StockID=1
 			Left Outer Join [pro].[ProductsErpHos] x On a.ProductID=x.ProductID

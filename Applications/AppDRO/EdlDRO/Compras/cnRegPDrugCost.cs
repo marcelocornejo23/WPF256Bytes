@@ -92,6 +92,27 @@ namespace EdlDRO.Compras
         private int _supplierid;
         private string _suppliername;
         private int _daysdue;
+        private decimal _uprice;
+        private DateTime _upricedate;
+        private decimal _lprice;
+        private DateTime _lpricedate;
+        private bool _upduprice;
+        private bool _updlprice;
+        private bool _updreplcost;
+        private bool _updreplcosn;
+        private bool _updbasecost;
+        private decimal _pdisc1;
+        private decimal _pdisc2;
+        private decimal _pdisc3;
+        private DateTime _replcostdate;
+        private string _costctrlnote;
+        private string _costctrluser;
+        private DateTime _costctrldate;
+        private int _costctrldays;
+        private bool _ucostcli;
+        private decimal _padjprec;
+        private decimal _puticost;
+        private decimal _averagecost;
         #endregion
 
         #region Properties
@@ -119,7 +140,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return Math.Round(BaseCost / Units, 2);
+                return Math.Round(_basecost / Units, 2);
             }
         }
         public int ProdClipID
@@ -173,6 +194,208 @@ namespace EdlDRO.Compras
         {
             get { return _quotereq; }
             set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
+        }
+        public decimal UPrice
+        {
+            get { return _uprice; }
+            set { _uprice = value; RaisePropertyChanged("UPrice"); }
+        }
+        public DateTime UPriceDate
+        {
+            get { return _upricedate; }
+            set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
+        }
+        public decimal LPrice
+        {
+            get { return _lprice; }
+            set
+            {
+                _lprice = value; RaisePropertyChanged("LPrice");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
+        public DateTime LPriceDate
+        {
+            get { return _lpricedate; }
+            set { _lpricedate = value; RaisePropertyChanged("LPriceDate"); }
+        }
+        public bool UpdLPrice
+        {
+            get { return _updlprice; }
+            set { _updlprice = value; RaisePropertyChanged("UpdLPrice"); }
+        }
+        public bool UpdUPrice
+        {
+            get { return _upduprice; }
+            set { _upduprice = value; RaisePropertyChanged("UpdUPrice"); }
+        }
+        public bool UpdReplCost
+        {
+            get { return _updreplcost; }
+            set
+            {
+                _updreplcost = value; RaisePropertyChanged("UpdReplCost");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor3");
+            }
+        }
+        public bool UpdReplCosN
+        {
+            get { return _updreplcosn; }
+            set
+            {
+                _updreplcosn = value; RaisePropertyChanged("UpdReplCosN");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor3");
+            }
+        }
+        public bool UpdBaseCost
+        {
+            get { return _updbasecost; }
+            set
+            {
+                _updbasecost = value; RaisePropertyChanged("UpdBaseCost");
+                RaisePropertyChanged("FlagColor2");
+            }
+        }
+        public decimal PDisc1
+        {
+            get { return _pdisc1; }
+            set
+            {
+                _pdisc1 = value; RaisePropertyChanged("PDisc1");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
+        public decimal PDisc2
+        {
+            get { return _pdisc2; }
+            set
+            {
+                _pdisc2 = value; RaisePropertyChanged("PDisc2");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
+        public decimal PDisc3
+        {
+            get { return _pdisc3; }
+            set
+            {
+                _pdisc3 = value; RaisePropertyChanged("PDisc3");
+                RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
+        public decimal ReplCost
+        {
+            get
+            {
+                decimal RetVal;
+                RetVal = LPrice;
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
+                return RetVal;
+            }
+        }
+        public decimal ReplCostUnit
+        {
+            get
+            {
+                decimal RetVal;
+                RetVal = LPrice;
+                RetVal -= Math.Round(RetVal * PDisc1 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc2 / 100, 2);
+                RetVal -= Math.Round(RetVal * PDisc3 / 100, 2);
+                RetVal = Math.Round(RetVal / Units, 2);
+                return RetVal;
+            }
+        }
+        public DateTime ReplCostDate
+        {
+            get { return _replcostdate; }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
+        }
+        public decimal AverageCost
+        {
+            get { return _averagecost; }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+        }
+        public string CostCtrlNote
+        {
+            get { return _costctrlnote; }
+            set { _costctrlnote = value; RaisePropertyChanged("CostCtrlNote"); }
+        }
+        public int CostCtrlDays
+        {
+            get { return _costctrldays; }
+            set
+            {
+                _costctrldays = value; RaisePropertyChanged("CostCtrlDays");
+                RaisePropertyChanged("FlagColor1");
+            }
+        }
+        public string CostCtrlUser
+        {
+            get { return _costctrluser; }
+            set { _costctrluser = value; RaisePropertyChanged("CostCtrlUser"); }
+        }
+        public DateTime CostCtrlDate
+        {
+            get { return _costctrldate; }
+            set
+            {
+                _costctrldate = value; RaisePropertyChanged("CostCtrlDate");
+                RaisePropertyChanged("FlagColor1");
+            }
+        }
+        public bool UCostCli
+        {
+            get { return _ucostcli; }
+            set
+            {
+                _ucostcli = value; RaisePropertyChanged("UCostCli");
+                RaisePropertyChanged("FlagColor1");
+                RaisePropertyChanged("FlagColor3");
+            }
+        }
+        public decimal PAdjPrec
+        {
+            get { return _padjprec; }
+            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+        }
+        public decimal PUtiCost
+        {
+            get { return _puticost; }
+            set { _puticost = value; RaisePropertyChanged("PUtiCost"); }
+        }
+        #endregion
+
+        #region Flag
+        public string FlagColor1
+        {
+            get
+            {
+                return EdlDRO.DrogPricesHelper.GetBaseCostColor(ProductID, Active, UpdReplCosN,
+                        UCostCli, BaseCost, CostCtrlDate, CostCtrlDays, UpdBaseCost);
+            }
+        }
+        public string FlagColor2
+        {
+            get
+            {
+                return !_updbasecost ? "gray" : (Math.Round(BaseCost, 0) != Math.Round(ReplCost, 0) & UCostCli ? "yellow" : "");
+            }
+        }
+        public string FlagColor3
+        {
+            get
+            {
+                return UCostCli ? "green" : "";
+            }
         }
         #endregion
 
