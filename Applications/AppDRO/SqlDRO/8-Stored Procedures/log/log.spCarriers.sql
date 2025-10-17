@@ -438,7 +438,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(700),@Sql varchar(1000)
 		Set @Source='[log].[vCarriers]'
 		Set @Columns='CarrierID,name,shortname,active,enabled,postalcode,
-			dcarrierzoneid,supplierid,addressstreet,addressnumber,addressfloor,phone,
+			dcarrierzoneid,supplierid,suppliername,addressstreet,addressnumber,addressfloor,phone,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			fax,email,contact,schedule,pickuptime,pickuprequest,pickuptimestop,note,
 			shipfileemail,shipfileesp,shipfiletxt,shipfilexls,shipfilepdf,

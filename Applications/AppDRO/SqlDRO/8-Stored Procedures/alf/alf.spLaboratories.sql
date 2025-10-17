@@ -261,8 +261,9 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[alf].[Laboratories]'
-		Set @Columns='LaboratoryID,name,active,enabled,supplierid,suppinvid,
+		Set @Source='[alf].[vLaboratories]'
+		Set @Columns='LaboratoryID,name,active,enabled,
+			supplierid,suppinvid,suppliername,
 			DaysUpdCostTroq,DaysUpdCostHosp,Disc1,Disc2,Disc3,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition

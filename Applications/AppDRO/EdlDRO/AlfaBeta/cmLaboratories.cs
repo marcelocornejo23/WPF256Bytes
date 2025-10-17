@@ -23,6 +23,7 @@ namespace EdlDRO.AlfaBeta
         private bool? _active;
         private bool? _enabled;
         private int  _supplierid;
+        private string _suppliername;
         private int _suppinvid;
         private decimal _disc1;
         private decimal _disc2;
@@ -66,6 +67,11 @@ namespace EdlDRO.AlfaBeta
         {
             get { return _supplierid; }
             set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public string SupplierName
+        {
+            get { return _suppliername; }
+            set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
         }
         public int SuppInvID
         {

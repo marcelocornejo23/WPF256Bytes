@@ -120,6 +120,7 @@ namespace EdlDRO
         private bool? _enabled;
         private int _dcarrierzoneid;
         private int _supplierid;
+        private string _suppliername;
         private int _cityid;
         private string _postalcode;
         private string _provcode;
@@ -197,6 +198,11 @@ namespace EdlDRO
         {
             get { return _supplierid; }
             set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public string SupplierName
+        {
+            get { return _suppliername; }
+            set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
         }
         public int DCarrierZoneID
         {

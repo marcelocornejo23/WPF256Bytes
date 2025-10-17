@@ -220,7 +220,8 @@ namespace BrlDRO
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
                     oEntity.Incomes = Bdl256.fnHelper.ConvertToInt32(dr["Incomes"]);
-
+                    oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
+                    oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.ShipFileEmail = dr["ShipFileEmail"].ToString().Trim();
                     oEntity.ShipFileEsp = Bdl256.fnHelper.ConvertToBool(dr["ShipFileEsp"]);
                     oEntity.ShipFileTxt = Bdl256.fnHelper.ConvertToBool(dr["ShipFileTxt"]);
