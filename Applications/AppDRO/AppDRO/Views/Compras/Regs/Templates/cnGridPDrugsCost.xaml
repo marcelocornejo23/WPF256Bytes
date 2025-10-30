@@ -1,0 +1,137 @@
+﻿<UserControl x:Class="AppDRO.cnGridPDrugsCost"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256" 
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1165" HorizontalAlignment="Left">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <cc:ccLblTextBlock x:Name="ProductID" 
+                        Key="CODIGO" cntMargin="0,0,0,0"
+                        valBinding="true" valWidth="60" txtTextAlignment="Center"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="CTempLet" 
+                        Key="TEM" cntMargin="60,0,0,0" 
+                        txtTextAlignment="Center"
+                        valBinding="true" valWidth="30"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="PscLet" 
+                        Key="PSC" cntMargin="90,0,0,0" 
+                        txtTextAlignment="Center"
+                        valBinding="true" valWidth="30"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="EstLet" 
+                        Key="EST" cntMargin="120,0,0,0" 
+                        txtTextAlignment="Center"
+                        valBinding="true" valWidth="30"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="SNTLet" 
+                        Key="SNT" cntMargin="150,0,0,0" 
+                        txtTextAlignment="Center"
+                        valBinding="true" valWidth="30"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBlock x:Name="Troquel" 
+                        Key="TROQUEL" cntMargin="180,0,0,0"
+                        valBinding="true" valWidth="75" txtTextAlignment="Center"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                    <cc:ccLblTextBox x:Name="Certificate" 
+                        Key="CERTIFICADO" cntMargin="255,0,0,0"
+                        valBinding="true" valWidth="80"
+                        Style="{DynamicResource GrdTextBoxStyle}"/>
+                    <cc:ccLblTextBox x:Name="Note" 
+                        Key="OBSERVACIONES" cntMargin="335,0,0,0"
+                        valBinding="true" valWidth="828"
+                        Style="{DynamicResource GrdTextBoxStyle}"/>
+                </Grid>
+                <DockPanel x:Name="dkpEditDetail" Grid.Row="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <cc:ccPopupExpander Grid.Column="0"
+                                IsEntity="True" Height="45"             
+                                BarTitle="    P R O D U C T O"   
+                                BarTitleBackground="LightGray"
+                                BarTitleForeground="Black"
+                                CntMain="AppDRO.cnGrdProduct,AppDRO"     
+                                CntChild="AppDRO.cnGrtProduct,AppDRO"           
+                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <dro:cnProductSto Grid.Row="0"/>
+                                <cc:ccPopupExpander Grid.Row="1" x:Name="popProdsExp"
+                                    BarTitle="    S T O C K   P O R  V E N C I M I E N T O"   
+                                    BarTitleBackground="LightGray"
+                                    BarTitleForeground="Black"
+                                    CntChild="AppDRO.cnProductExp,AppDRO" 
+                                    ChildTop="False" Width="520" IsEntity="False"
+                                    Height="15" HorizontalAlignment="Left" 
+                                    VerticalAlignment="Top"/>
+                            </Grid>
+                            <Grid Grid.Column="2">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="E S T A D I S T I C A S   C O M P R A S / L I C I T A C I O N E S" 
+                                    Grid.Row="0" Height="15" Margin="0,0,0,0"
+                                    Background="LightGray" Foreground="Black" 
+                                    HorizontalAlignment="Stretch" FontSize="9"/>
+                                <ui:ccBtnToolBar Grid.Row="0" x:Name="btnProdsPur" 
+                                    ToolTip="Estadisticas Compras" 
+                                    HorizontalAlignment="Left" IconName="iconQuery" 
+                                    Margin="275,3,10,0" Click="btnProdsPur_Click"
+                                    Style="{DynamicResource btnToolBarStyle}"/>
+                                <erp:ccCboSuppliers Grid.Row="1" x:Name="SuppSttID" 
+                                    valBinding="true" Key="Cta:" lblWidth="25"
+                                    cntMargin="0,5,0,0" valWidth="235"
+                                    Style="{DynamicResource sttSupplierStyle}"/>
+                                <ui:ccBtnToolBar Grid.Row="1" x:Name="btnProdsTen" 
+                                    ToolTip="Estadistica Licitaciones" IconName="iconQuery" 
+                                    Margin="275,2,10,0" Click="btnProdsTen_Click"
+                                    Style="{DynamicResource btnToolBarStyle}"/>
+                            </Grid>
+                        </Grid>
+                        <cc:ccPopupExpander Grid.Row="1" x:Name="popProdsPur"
+                            BarTitle="    D A T O S  C O M P R A S"   
+                            BarTitleBackground="LightGray"
+                            BarTitleForeground="Black" Margin="0,0,0,0"
+                            CntChild="AppDRO.cnGridPProdPur,AppDRO"         
+                            ChildTop="False" Width="1161" IsEntity="False"          
+                            Height="15" HorizontalAlignment="Left" 
+                            VerticalAlignment="Top"/>
+                        <cc:ccPopupExpander Grid.Row="1" x:Name="popProdsTen"
+                            BarTitle="    D A T O S  L I C I T A C I O N E S"   
+                            BarTitleBackground="LightGray"
+                            BarTitleForeground="Black" Margin="0,0,0,0"
+                            CntChild="AppDRO.cnGridPProdTen,AppDRO"         
+                            ChildTop="False" Width="1161" IsEntity="False"          
+                            Height="15" HorizontalAlignment="Left" 
+                            VerticalAlignment="Top"/>
+                    </Grid>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -142,7 +142,13 @@
                 HorizontalScrollBarVisibility="Auto" FrozenColumnCount="4"
                 MouseDoubleClick="dtgParent_MouseDoubleClick"
                 MouseRightButtonUp="dtgParent_MouseRightButtonUp"   
+                RowStyle="{StaticResource DataGridRowBaseStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.RowDetailsTemplate>
+                    <DataTemplate>
+                        <dro:cnGridPDrugsCost/>
+                    </DataTemplate>
+                </DataGrid.RowDetailsTemplate>
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
                         Header="COD" Width="40" IsReadOnly="True"  

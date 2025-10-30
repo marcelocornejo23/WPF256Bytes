@@ -121,7 +121,7 @@ namespace Wpf256
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                Wpf256.cnChildForm cnChild = (Wpf256.cnChildForm)ucp.ucParent;
+                Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(ucp.ucParent);
                 if (cnChild != null)
                 {
                     if (cnChild.FormAction == Wpf256.Forms.Action.Insert || cnChild.FormAction == Wpf256.Forms.Action.Update)

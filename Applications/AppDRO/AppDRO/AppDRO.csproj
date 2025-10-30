@@ -35,7 +35,7 @@
     <InstallUrl>\\drogueriabosch\dfs\Applications\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>937</ApplicationRevision>
+    <ApplicationRevision>938</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -583,6 +583,15 @@
     </Compile>
     <Compile Include="Views\Compras\Regs\cnRegsPDrugsCost.xaml.cs">
       <DependentUpon>cnRegsPDrugsCost.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Compras\Regs\Templates\cnGridPDrugsCost.xaml.cs">
+      <DependentUpon>cnGridPDrugsCost.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Compras\Regs\Templates\cnGridPProdPur.xaml.cs">
+      <DependentUpon>cnGridPProdPur.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Compras\Regs\Templates\cnGridPProdTen.xaml.cs">
+      <DependentUpon>cnGridPProdTen.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Estadisticas\cnRepsSttSProdsInv.xaml.cs">
       <DependentUpon>cnRepsSttSProdsInv.xaml</DependentUpon>
@@ -1424,6 +1433,18 @@
     <Page Include="Views\Compras\Regs\cnRegsPDrugsCost.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Compras\Regs\Templates\cnGridPDrugsCost.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Regs\Templates\cnGridPProdPur.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Regs\Templates\cnGridPProdTen.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Estadisticas\cnRepsSttSProdsInv.xaml">
       <Generator>MSBuild:Compile</Generator>

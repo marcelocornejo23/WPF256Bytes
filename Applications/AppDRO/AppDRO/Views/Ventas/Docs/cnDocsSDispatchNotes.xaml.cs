@@ -276,6 +276,16 @@ namespace AppDRO
         }
         #endregion
 
+        #region ValidDelete
+        public override string ValidDelete()
+        {
+            string RetVal = "";
+            if (objDoc.StdID != "A")
+                return "PARA ELIMINAR EL REMITO PREVIAMENTE TIENE QUE ESTAR ANULADO";
+            return RetVal;
+        }
+        #endregion
+
         public override void Debug()
         {
         }
