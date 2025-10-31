@@ -1,0 +1,188 @@
+﻿<ui:cnRegs x:Class="AppWPF.cnRegsMenu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:my="clr-namespace:AppWPF"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <my:ccCboPadMenu Grid.Row="0" x:Name="PadID" 
+            Key="PadMenu:" cntTabOrder="5" 
+            valWidth="220" lblWidth="50"
+            cntMargin="10,0,0,0" 
+            valQueryWidth="100" valBinding="True"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccButton Grid.Row="0" x:Name="btnBegin"  
+            Content="BUSCAR" ToolTip="Buscar"         
+            Width="70" Margin="1325,0,10,0" 
+            Click="btnBegin_Click" VerticalAlignment="Top"           
+            Style="{DynamicResource ButtonStyle}"/>
+
+
+        <cc:ceDataGrid x:Name="dtgParent" Grid.Row="2" Margin="10,0,10,0"
+            Width="1387" Height="480" CanUserAddRows="False"
+            cntCanUserDropRow="true" cntCanUserDuplicateRow="true"          
+            UniqueErrorMsg="NO PUEDE REPETIRSE LOS NOMBRES DE LOS USERCONTROLS"
+            RowStyle="{DynamicResource DataGridRowEditAlternatingStyle}"
+            Style="{DynamicResource DataGridEditErrorStyle}"
+            DataGridCellValue="dtgParent_DataGridCellValue">
+            <DataGrid.GroupStyle>
+                <GroupStyle ContainerStyle="{StaticResource DataGridGroupHeaderStyle}">
+                    <GroupStyle.Panel>
+                        <ItemsPanelTemplate>
+                            <DataGridRowsPresenter/>
+                        </ItemsPanelTemplate>
+                    </GroupStyle.Panel>
+                </GroupStyle>
+            </DataGrid.GroupStyle>
+            <DataGrid.Columns>
+                <cc:dgTemplateColumn Header="PADNAME" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding PadName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboPadMenu Style="{DynamicResource ComboBoxGridStyle}"  
+                                IsReadOnly="True" cboParentName="PadName"
+                                cboIsEnabledDoubleClickClearText="False"
+                                SelectedValue="{Binding Path=PadID, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>                
+                <DataGridTextColumn Binding="{Binding MenuID, StringFormat='{}{000:000}'}"
+                    Header="ID" Width="25" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridDisabledAlignToCenterCellStyle}"/>
+
+                <DataGridTextColumn Header="SUBMENU" Width="150"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="SubMenu" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="HEADER" Width="225"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Header" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                            <!--<Binding.ValidationRules>
+                                <cc:StringIsNullOrEmptyValidationRule ErrorMessage="LA DESCRIPCION NO PUEDE QUEDAR VACIA" />
+                            </Binding.ValidationRules>-->
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+
+                <cc:dgTemplateColumn Header="FILTRO" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding AccessFilterName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboAccessFilters Style="{DynamicResource ComboBoxGridStyle}"  
+                                IsReadOnly="True" cboParentName="AccessFilterName"
+                                cboIsEnabledDoubleClickClearText="False"
+                                SelectedValue="{Binding Path=AccessFilterID, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+
+                <cc:dgTemplateColumn Header="ASSEMBLY" Width="70">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding AssemblyName}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <my:dgCboAssemblyMenu Style="{DynamicResource ComboBoxGridStyle}"  
+                                IsReadOnly="True" cboParentName="AssemblyName"
+                                SelectedValuePath="IdStr" DisplayMemberPath="Name"
+                                cboIsEnabledDoubleClickClearText="False"
+                                SelectedValue="{Binding Path=AssemblyName, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+
+                <cc:dgTemplateColumn Header="PARENTCONTROL" Width="100">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ParentControl}" 
+                                Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgComboBox Style="{DynamicResource ComboBoxGridStyle}"  
+                                IsReadOnly="True" cboParentName="ParentControl"
+                                cboStringCollection="ucCrud,ucDocs,ucProc,ucProf,ucProm,ucRegs,ucReps,ucCont"
+                                SelectedValuePath="IdStr" DisplayMemberPath="Name"
+                                cboIsEnabledDoubleClickClearText="False"
+                                SelectedValue="{Binding Path=ParentControl, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Header="USERCONTROL" Width="180"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="UserControl" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                            <!--<Binding.ValidationRules>
+                                <cc:StringIsNullOrEmptyValidationRule ErrorMessage="DEBE ESPECIFICAR EL NOMBRE DEL USERCONTROL" />
+                            </Binding.ValidationRules>-->
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="ICONO" Width="100"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Icon" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                            <!--<Binding.ValidationRules>
+                                <cc:StringIsNullOrEmptyValidationRule ErrorMessage="DEBE ESPECIFICAR EL NOMBRE DEL ICONO" />
+                            </Binding.ValidationRules>-->
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="PARAMETROS" Width="100"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Parameter" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="OBSERVACIONES" Width="200"
+                    EditingElementStyle="{StaticResource DataGridTextBoxErrorStyle}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                    <DataGridTextColumn.Binding>
+                        <Binding Path="Note" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged">
+                        </Binding>
+                    </DataGridTextColumn.Binding>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+    </Grid>
+</ui:cnRegs>
+ 
