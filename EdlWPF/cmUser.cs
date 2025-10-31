@@ -5,6 +5,7 @@ using System.Text;
 
 namespace EdlWPF
 {
+    //hice un comentario
     #region enUser
     public class enUser
     {
